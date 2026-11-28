@@ -1,0 +1,23 @@
+{
+ "logline": "Real Madrid are losing 1-2 to Alavés, so Bellingham performs a slow-motion triple-twirl dive near Valentini; the referee gives a penalty and curtains open, but VAR scores it 10-10-10 for art and rules simulation: second yellow, red, and a BEST ACTOR statuette.",
+ "beats": [
+  {"shot": "cu", "idea": "Bellingham, losing 1-2 at home, smirks and cracks his knuckles", "text": "Losing 1-2 at home… 😬"},
+  {"shot": "wide", "idea": "Valentini jogs near with hands up; Bellingham launches a slow-mo triple twirl, belly flop SPLAT, rolls, clutches his shin, wails", "text": "The dive 🏊"},
+  {"shot": "low", "idea": "the referee whistles PENALTY; theatre curtains open, spotlight, roses; Bellingham bows", "text": "Penalty! Take a bow 🌹"},
+  {"shot": "xcu", "idea": "VAR replay ×0.25 on a giant screen; judges' cards 10 · 10 · 10; stamp SIMULATION", "text": "Artistic score: 10 · 10 · 10"},
+  {"shot": "cu", "idea": "penalty cancelled; yellow + yellow = red; Bellingham arms wide", "text": "2nd yellow = red 🟥"},
+  {"shot": "dutch", "idea": "he dives at the red card itself, then again at the whistle; crickets, the referee doesn't move", "text": "\"The card hit me!\" 😭"},
+  {"shot": "wide", "idea": "Mbappé hands him a golden BEST ACTOR diver statuette; he bows… the stage curtain drops on him: ATLÉTICO 34 · REAL 33", "text": "Mbappé: \"Best actor\" 🏆"},
+  {"shot": "low", "idea": "he crawls out from under the curtain, crying, statuette raised; question + CTA", "text": "Penalty or dive? 👇"}
+ ],
+ "techniques": ["escalation", "rule-of-3", "visual pun", "misdirection", "sound gag", "callback", "deadpan"],
+ "gags": ["slowmo-triple-twirl-dive", "theatre-curtains-roses-bow", "var-artistic-scorecards-10-10-10", "yellow-plus-yellow-equals-red", "dive-at-the-red-card", "best-actor-diver-statuette", "stage-curtain-drops-table-printed"],
+ "twist": "the performance that wins the penalty is exactly what gets it taken away: VAR loves the art, hates the foul",
+ "callback": "the theatre curtains that opened for his bow close on him with the LaLiga table printed on them",
+ "ending": "crawl-out + two-sided question + follow card",
+ "hidden_details": ["the dotted '?? cm' gap to Valentini", "VAR replay plays at ×0.25", "the statuette is a golden diver"],
+ "meme_frame": "Bellingham mid triple-twirl above a shocked Valentini with hands up",
+ "style": "chibi-caricature-theatre-pitch",
+ "prev_style": "chibi-caricature-gameshow-table",
+ "hook_frame0": "cover: BEST ACTOR? 🏆 — Bellingham mid-dive"
+}

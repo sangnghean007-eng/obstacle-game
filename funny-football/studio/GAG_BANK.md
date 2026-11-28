@@ -194,3 +194,9 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U117 | Flip a 36-team table: 19th → 18th, the middle never moves (Ep46 v3) | anticlimax | M |
 | U118 | VAR monitor rules "TABLE UPSIDE DOWN ❌" and flips it back, CLUNK (Ep46 v3) | callback | M |
 | U119 | Banner "TOP 2*" — zoom on the asterisk: *counting from the bottom (Ep46 v3) | visual pun | L |
+| U120 | Slow-motion triple-twirl dive with an operatic 'aaah', belly-flop SPLAT, three rolls (Ep47) | escalation | L |
+| U121 | Theatre curtains open on the pitch, spotlight and roses for the diver's bow (Ep47) | visual pun | M |
+| U122 | VAR judges hold scorecards 10 · 10 · 10 for artistic merit, then stamp SIMULATION (Ep47) | misdirection | L |
+| U123 | Player dives at the red card itself; referee doesn't blink; crickets (Ep47) | rule-of-3 | M |
+| U124 | BEST ACTOR statuette shaped like a golden diver (Ep47) | visual pun | M |
+| U125 | Stage curtain drops on the actor with the league table printed on it (Ep47) | callback | M |
