@@ -6,7 +6,7 @@ Sound: our own phonk arrangement of "Flight of the Bumblebee" (Rimsky-Korsakov, 
 Posting plan (all platforms): post 19:00–23:00 Vietnam time · upload the original mp4 (1080×1920) · pin the comment right after posting · reply to every comment in the first hour.
 
 ## YouTube Shorts
-Title (85 chars):
+Title (84 chars):
 The Bees Attack Old Trafford: 0-4 on Pochettino's Debut 🐝 #shorts #manutd #brentford
 
 Description:
