@@ -17,6 +17,11 @@ PROFILES = {  # f0 Hz, tract scale (>1 = smaller head / higher formants), breath
     'haaland': (110, 0.90, .06, .010, .12), 'kid': (290, 1.25, .12, .03, .0), 'big': (90, 0.85, .08, .01, .2),
     'bruno': (158, 1.02, .12, .022, .06), 'pochettino': (118, 0.94, .14, .014, .11), 'amad': (195, 1.10, .10, .025, .02), 'lammens': (150, 1.00, .09, .018, .03), 'oldbee': (230, 1.20, .30, .06, .15),
     'waiterbee': (300, 1.28, .18, .03, .0),
+    # ep49 cast (wordless cartoon voices; 'haaland' above is reused as is)
+    'doku': (205, 1.11, .12, .028, .03), 'timber': (160, 1.03, .10, .015, .02), 'gyokeres': (122, 0.93, .10, .012, .09),
+    'gvardiol': (138, 0.97, .09, .015, .06), 'maresca': (112, 0.93, .13, .016, .08), 'arteta': (132, 0.97, .08, .010, .04),
+    'brooks': (128, 0.96, .10, .010, .04), 'donnarumma': (105, 0.88, .10, .012, .07),
+    'nobot': (96, 0.90, .0, .0, .0),   # the VAR robot: flat pitch, no breath/vibrato/rasp -> Voice.robot() adds the bitcrush
     'generic_m': (140, 1.0, .1, .02, .05), 'generic_f': (230, 1.15, .14, .02, .0)}
 
 def _bp(x, lo, hi): lo = max(40, lo); hi = min(SR / 2 - 100, hi); return sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x)
@@ -100,6 +105,16 @@ class Voice:
         r = self.rng; x = self.syl('u', d, r.uniform(1.0, 1.12), r.uniform(.78, .9), 1.0, shake=.02, breath=self.br + .1)
         b = int(.04 * SR); x[:b] *= np.linspace(0, 1, b) ** 2; return x
     def groan(self, d=1.0): r = self.rng; return self.syl('o', d, r.uniform(1.15, 1.3), r.uniform(.72, .85), 1.0, v2='u', breath=self.br + .1)  # "ohhhh" (home fans)
+    def robot(self, word='no', d=.45, p=1.0, bits=5, hold=5, ring=48.0, squash=0.0):  # ep49 NO-BOT: formant syllable -> sample-hold + bitcrush + ring-mod
+        if word == 'no': x = self._seq([_lp(self.syl('u', .07, p, p, .5), 500), self.syl('o', d, p, p * .97, 1.0, v2='u')], [0, 0])
+        elif word == 'yes': n = int(.16 * SR); x = self._seq([self.syl('i', .06, p * 1.1, p * 1.2, .8), self.syl('e', d, p * 1.2, p * 1.45, 1.0, v2='eh'), _hp(self.rng.standard_normal(n), 4500) * .5 * _env(n, .02, .06)], [0, 0, 0])
+        elif word == 'review': x = self._seq([self.syl('i', .09, p, p, .8), self.syl('i', .12, p * 1.05, p * 1.05, .9), self.syl('u', d, p * 1.05, p * .8, 1.0, v2='u')], [.03, .01, 0])
+        else: x = self.syl(word if word in FORM else 'uh', d, p, p, 1.0)
+        if squash: x = x[::max(1, int(1 + squash))]   # squashed robot: shorter + higher (played back faster)
+        n = len(x); t = np.arange(n) / SR; x = np.repeat(x[::hold], hold)[:n]; q = 2 ** bits
+        x = np.round(x * q) / q; x = x * (.6 + .4 * np.sign(np.sin(2 * np.pi * ring * t))); x = _bp(x, 150, 7000)
+        return x / (np.abs(x).max() + 1e-9) * _env(n, .005, .03)
+
     def whistle(self, up=True): n = int(.5 * SR); t = np.arange(n) / SR; f = np.linspace(900, 2200, n) if up else np.linspace(2200, 900, n); return np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, .05, .1) * .5
 
 
