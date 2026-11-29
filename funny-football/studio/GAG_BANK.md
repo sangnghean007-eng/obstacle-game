@@ -228,3 +228,4 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U151 | Waiter bee with the assist count: "Table for four?" (Ep48 v5) | visual pun | M |
 | U152 | TV copy-pastes the previous 4-0 into this week's 0-4 (Ep48 v5) | visual pun | M |
 | U153 | Never learns: pokes the NEXT opponent's nest (magpies) and the back of the stick taps the hive (Ep48 v5) | callback | L |
+| U154 | Half-time tactics talk hiding in a cave (lantern, bees at the mouth); at the end they hide in the same cave, only eyes in the dark (Ep48 v5, owner idea) | callback | L |

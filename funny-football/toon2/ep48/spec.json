@@ -18,7 +18,7 @@
   },
   {
    "shot": "dutch",
-   "idea": "dressing room: Bruno on a donut cushion; Poch scrawls PLAN B: BIGGER STICK!! with a marker taped to a stick; the team nods three times",
+   "idea": "half-time: the team hides in a CAVE to talk tactics — lantern, stalactites, bees buzzing at the cave mouth; Bruno on a donut on a rock; Poch scrawls PLAN B: BIGGER STICK!! with a marker taped to a stick; triple nod; nervous glances at the mouth",
    "text": "Half-time. Plan B: bigger stick."
   },
   {
@@ -38,7 +38,7 @@
   },
   {
    "shot": "low",
-   "idea": "THEATRE OF DREAMS drops letters to THEATRE OF BEES; Poch lands; his stick grows; Bruno: NO!!; Poch winks and pokes the Newcastle magpie nest instead (next game, away, Wednesday); the back end taps the hive; blackout with blinking eyes; OW!; question + CTA",
+   "idea": "THEATRE OF BEES; Poch's stick grows; Bruno: NO!!; Poch pokes the Newcastle magpie nest; the back end taps the hive; RUN!! — they flee into the same cave; inside looking out: swarm + magpie at the mouth, PLAN B board in the gloom, only their eyes; one bee sneaks in: OW!; question + CTA",
    "text": "Lesson learned?"
   }
  ],
@@ -66,11 +66,12 @@
   "balloon-nose-floats-away",
   "theatre-of-bees-letter-drop",
   "pokes-the-next-nest-magpies",
-  "blackout-blinking-eyes"
+  "tactics-talk-in-a-cave",
+  "hide-in-the-same-cave-eyes-in-the-dark"
  ],
  "twist": "he never learns — he pokes the next nest (Newcastle's magpies) and the back of the stick taps the hive anyway",
- "callback": "the twig from the first shot grows all episode and returns in the last shot; the welt numbers count the goals",
- "ending": "blackout-eyes + two-sided question + follow card",
+ "callback": "the twig from the first shot grows all episode and returns in the last shot; the welt numbers count the goals; the half-time cave returns as the final hiding place",
+ "ending": "cave-eyes + two-sided question + follow card",
  "hidden_details": [
   "Poch's plaster reads LFC 4-0",
   "the waiter bee's '3 assists' tag",

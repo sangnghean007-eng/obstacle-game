@@ -406,21 +406,76 @@ function whiteboard(t) { ctx.save(); const sh = t >= T.slap && t < T.slap + 0.4 
     ctx.save(); ctx.beginPath(); ctx.rect(-330, -80, 660 * clamp(k2 * 1.6 - 0.4), 200); ctx.clip(); ctx.fillStyle = '#c0281c'; ctx.font = `400 92px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('BIGGER STICK!!', 20, -20); ctx.restore();
     const k3 = clamp(k2 * 1.6 - 0.9); if (k3 > 0) { ctx.strokeStyle = '#c0281c'; ctx.lineWidth = 7; ctx.beginPath(); ctx.rect(-20, 120, 90 * k3, 50); ctx.moveTo(40, 120); ctx.lineTo(40 + 180 * k3, 120 - 90 * k3); ctx.lineTo(40 + 180 * k3, 120 - 20 * k3); ctx.stroke(); if (k3 > 0.8) { ctx.strokeRect(200, 110, 70, 26); } } }
   ctx.restore(); }
-function beatD(t) { ctx.fillStyle = '#dcd6c8'; ctx.fillRect(-600, -900, W + 1200, H + 1800); ctx.fillStyle = '#b9b2a2'; ctx.fillRect(-600, 1480, W + 1200, 1200);
-  for (let i = 0; i < 7; i++) { const x = -60 + i * 200; ctx.fillStyle = '#5a5f6a'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillRect(x, 300, 180, 1180); ctx.strokeRect(x, 300, 180, 1180); ctx.fillStyle = '#da291c'; ctx.beginPath(); ctx.moveTo(x + 40, 470); ctx.lineTo(x + 140, 470); ctx.lineTo(x + 150, 650); ctx.lineTo(x + 30, 650); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = `400 50px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(['8', '16', '5', '24', '11', '7', '1'][i], x + 90, 590); }
-  // wall tape
-  ctx.save(); ctx.translate(330, 615); ctx.rotate(-0.04); ctx.fillStyle = '#f2f0e8'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.fillRect(-250, -30, 500, 60); ctx.strokeRect(-250, -30, 500, 60); ctx.fillStyle = INK; ctx.font = `400 38px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('LEAGUE WINS THIS SEASON: 1', 0, 3); ctx.restore();
+// ---------- the CAVE (half-time hideout + the final image): cached rock texture, stalactites, drip, bright irregular mouth, hanging lantern
+const rng = seed => { let s = seed % 2147483647 || 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+function caveTex() { if (BGS.cave) return BGS.cave; const c = document.createElement('canvas'); c.width = W + 1200; c.height = H + 1800; const g = c.getContext('2d'); g.translate(600, 900); const R = rng(4801);
+  const bg = g.createLinearGradient(0, -900, 0, 2700); bg.addColorStop(0, '#2a241f'); bg.addColorStop(0.5, '#4a3f35'); bg.addColorStop(1, '#2b241e'); g.fillStyle = bg; g.fillRect(-600, -900, W + 1200, H + 1800);
+  // rock slabs: irregular polygons with a lit top edge
+  for (let i = 0; i < 170; i++) { const x = -600 + R() * (W + 1200), y = -900 + R() * (H + 1800), r = 60 + R() * 150, n = 7, sh = 0.75 + R() * 0.4;
+    g.beginPath(); for (let j = 0; j < n; j++) { const a = j / n * 6.283 + R() * 0.4, rr = r * (0.7 + R() * 0.45); g.lineTo(x + Math.cos(a) * rr * 1.25, y + Math.sin(a) * rr * 0.8); } g.closePath();
+    const v = Math.round(58 * sh + R() * 18); g.fillStyle = `rgb(${v + 12},${v + 4},${v - 6})`; g.fill(); g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 5; g.stroke();
+    g.save(); g.clip(); g.strokeStyle = 'rgba(255,225,180,.12)'; g.lineWidth = 14; g.beginPath(); g.ellipse(x, y - r * 0.55, r * 1.1, r * 0.4, 0, Math.PI, 2 * Math.PI); g.stroke(); g.restore(); }
+  // cracks
+  g.strokeStyle = 'rgba(0,0,0,.5)'; g.lineWidth = 4; for (let i = 0; i < 60; i++) { let x = -600 + R() * (W + 1200), y = -900 + R() * (H + 1800); g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 4; j++) { x += (R() - 0.5) * 90; y += 20 + R() * 50; g.lineTo(x, y); } g.stroke(); }
+  // floor (y >= 1480): darker ground + pebbles
+  g.fillStyle = '#2a221c'; g.beginPath(); g.moveTo(-600, 1500); for (let x = -600; x <= W + 600; x += 60) g.lineTo(x, 1480 + Math.sin(x * 0.03) * 14 + R() * 10); g.lineTo(W + 600, 2700); g.lineTo(-600, 2700); g.closePath(); g.fill(); g.strokeStyle = INK; g.lineWidth = 6; g.stroke();
+  for (let i = 0; i < 90; i++) { const x = -600 + R() * (W + 1200), y = 1510 + R() * 1100; g.fillStyle = R() > 0.5 ? '#3c3229' : '#463a2f'; g.beginPath(); g.ellipse(x, y, 10 + R() * 26, 6 + R() * 12, 0, 0, 7); g.fill(); }
+  BGS.cave = c; return c; }
+function stalactites(x0, x1, y, t, s = 1, seed = 11) { const R = rng(seed); ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineJoin = 'round';
+  ctx.fillStyle = '#2f2721'; ctx.beginPath(); ctx.moveTo(x0 - 40, y - 400); ctx.lineTo(x0 - 40, y); for (let x = x0; x <= x1; x += 40 * s) ctx.lineTo(x, y + Math.sin(x * 0.05) * 12 * s); ctx.lineTo(x1 + 40, y - 400); ctx.closePath(); ctx.fill();
+  for (let x = x0; x < x1; x += (50 + R() * 70) * s) { const w = (20 + R() * 26) * s, h = (60 + R() * 140) * s, yy = y + Math.sin(x * 0.05) * 12 * s - 4;
+    const gr = ctx.createLinearGradient(x - w, 0, x + w, 0); gr.addColorStop(0, '#2b231d'); gr.addColorStop(0.4, '#6a5a4a'); gr.addColorStop(1, '#2b231d'); ctx.fillStyle = gr;
+    ctx.beginPath(); ctx.moveTo(x - w, yy); ctx.quadraticCurveTo(x - w * 0.4, yy + h * 0.6, x, yy + h); ctx.quadraticCurveTo(x + w * 0.4, yy + h * 0.6, x + w, yy); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  ctx.restore(); }
+// one water drip: drop forms at (x, y0), falls to y1, ripple ring
+function drip(x, y0, y1, t, per = 1.1, s = 1) { const p = (t % per) / per; ctx.save(); ctx.fillStyle = 'rgba(170,210,240,.95)'; ctx.strokeStyle = 'rgba(20,30,40,.8)'; ctx.lineWidth = 3;
+  if (p < 0.45) { const r = Math.max(0.1, 4 + p * 16) * s; ctx.beginPath(); ctx.ellipse(x, y0 + r, Math.max(0.1, r * 0.8), Math.max(0.1, r), 0, 0, 7); ctx.fill(); ctx.stroke(); }
+  else if (p < 0.75) { const k = (p - 0.45) / 0.3, y = lerp(y0 + 10 * s, y1, k * k); ctx.beginPath(); ctx.ellipse(x, y, Math.max(0.1, 7 * s), Math.max(0.1, 12 * s), 0, 0, 7); ctx.fill(); ctx.stroke(); }
+  else { const k = (p - 0.75) / 0.25; ctx.strokeStyle = `rgba(170,210,240,${1 - k})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(x, y1, Math.max(0.1, (10 + k * 60) * s), Math.max(0.1, (3 + k * 14) * s), 0, 0, 7); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(120,160,190,.35)'; ctx.beginPath(); ctx.ellipse(x, y1, Math.max(0.1, 46 * s), Math.max(0.1, 12 * s), 0, 0, 7); ctx.fill(); ctx.restore(); }
+// irregular cave-mouth outline (closed path)
+function mouthPath(cx, cy, rx, ry, seed = 3) { const R = rng(seed); ctx.beginPath(); for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283, j = 0.86 + R() * 0.2; ctx.lineTo(cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j * (Math.sin(a) > 0.6 ? 0.92 : 1)); } ctx.closePath(); }
+// the bright outside seen through the mouth: sky, Old Trafford stands, grass; inside() draws extra stuff (bees, magpie) clipped to the opening
+function caveMouth(cx, cy, rx, ry, t, inside, o = {}) { const top = cy - ry, bot = cy + ry, hz0 = lerp(top, bot, o.horizon ?? 0.62);
+  ctx.save(); const glow = ctx.createRadialGradient(cx, cy, Math.max(0.1, Math.min(rx, ry) * 0.6), cx, cy, Math.max(0.2, Math.max(rx, ry) * 1.7)); glow.addColorStop(0, 'rgba(255,244,205,.38)'); glow.addColorStop(1, 'rgba(255,244,205,0)'); ctx.fillStyle = glow; ctx.fillRect(cx - rx * 2, cy - ry * 2, rx * 4, ry * 4);
+  mouthPath(cx, cy, rx, ry, o.seed); ctx.save(); ctx.clip();
+  const sky = ctx.createLinearGradient(0, top, 0, hz0); sky.addColorStop(0, '#bfe0ff'); sky.addColorStop(1, '#fffbe8'); ctx.fillStyle = sky; ctx.fillRect(cx - rx - 10, top - 10, rx * 2 + 20, hz0 - top + 10);
+  const sb = hz0 - (bot - top) * 0.16; ctx.fillStyle = '#e04a40'; ctx.fillRect(cx - rx - 10, sb, rx * 2 + 20, hz0 - sb); ctx.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 0; i < 30; i++) { ctx.beginPath(); ctx.arc(cx - rx + i * rx / 14 + (i % 2) * 8, sb + 14 + (i % 3) * 16, Math.max(0.1, 5 * (o.dotS || 1)), 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#7fd36a'; ctx.fillRect(cx - rx - 10, hz0, rx * 2 + 20, bot - hz0 + 10); ctx.fillStyle = '#6cc45a'; for (let i = 0; i < 5; i++) ctx.fillRect(cx - rx - 10, hz0 + i * (bot - hz0) / 5, rx * 2 + 20, (bot - hz0) / 10);
+  if (inside) inside(); ctx.restore();
+  // rock lip: thick dark rim + a lit inner edge
+  mouthPath(cx, cy, rx, ry, o.seed); ctx.strokeStyle = '#17120e'; ctx.lineWidth = 34; ctx.stroke(); ctx.strokeStyle = 'rgba(255,220,160,.35)'; ctx.lineWidth = 8; mouthPath(cx, cy, rx * 0.965, ry * 0.965, o.seed); ctx.stroke(); ctx.restore(); }
+function lantern(x, y, t, s = 1, lit = 1) { const sw = Math.sin(t * 2.2) * 0.08, fl = 0.85 + Math.sin(t * 23) * 0.1 + Math.sin(t * 37) * 0.05; ctx.save(); ctx.translate(x, y); ctx.rotate(sw); ctx.scale(s, s);
+  ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, -260); ctx.lineTo(0, -60); ctx.stroke();
+  if (lit) { const g = ctx.createRadialGradient(0, 0, 4, 0, 0, 180); g.addColorStop(0, `rgba(255,210,110,${0.55 * fl * lit})`); g.addColorStop(1, 'rgba(255,170,60,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 180, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#2a2a2a'; ctx.beginPath(); ctx.moveTo(-34, -40); ctx.lineTo(34, -40); ctx.lineTo(22, -62); ctx.lineTo(-22, -62); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, -66, 10, Math.PI, 2 * Math.PI); ctx.stroke();
+  ctx.fillStyle = lit ? `rgba(255,${Math.round(200 + 40 * fl)},120,.95)` : 'rgba(60,60,70,.8)'; ctx.fillRect(-28, -40, 56, 70); ctx.strokeRect(-28, -40, 56, 70);
+  if (lit) { ctx.fillStyle = '#fff6c0'; ctx.beginPath(); ctx.ellipse(0, 4 - fl * 4, Math.max(0.1, 8 * fl), Math.max(0.1, 18 * fl), 0, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#2a2a2a'; ctx.fillRect(-36, 30, 72, 12); ctx.strokeRect(-36, 30, 72, 12); ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(0, 30); ctx.stroke(); ctx.restore(); }
+function beatD(t) { ctx.drawImage(caveTex(), -600, -900);
+  const MX = 95, MY = 930, MRX = 150, MRY = 225;   // cave mouth, top-left corner of the set
+  const mouthBees = () => { for (let i = 0; i < 5; i++) { const a = t * (1.6 + i * 0.3) + i * 1.3; bee(MX + Math.sin(a) * 70, MY - 40 + Math.cos(a * 1.3) * 110 + i * 20, 0.38, t, null, Math.cos(a) > 0 ? -1 : 1, i); } };
+  caveMouth(MX, MY, MRX, MRY, t, mouthBees, { seed: 5, horizon: 0.6, dotS: 0.6 });
+  stalactites(-200, 90, 545, t, 0.9, 29); stalactites(640, 1300, 590, t, 1, 23);
+  // the "wall tape" is now a note taped to the rock
+  ctx.save(); ctx.translate(360, 612); ctx.rotate(-0.04); ctx.fillStyle = '#f2f0e8'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.fillRect(-250, -30, 500, 60); ctx.strokeRect(-250, -30, 500, 60); ctx.fillStyle = 'rgba(220,220,200,.8)'; ctx.fillRect(-270, -20, 40, 18); ctx.fillRect(230, -20, 40, 18); ctx.fillStyle = INK; ctx.font = `400 38px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('LEAGUE WINS THIS SEASON: 1', 0, 3); ctx.restore();
+  // whiteboard propped against the rock: two wooden props down to the floor
+  ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(320, 1040); ctx.lineTo(290, 1500); ctx.moveTo(800, 1040); ctx.lineTo(830, 1500); ctx.stroke(); ctx.strokeStyle = '#8a5a2a'; ctx.lineWidth = 12; ctx.stroke(); ctx.restore();
   whiteboard(t);
-  // bench
-  ctx.fillStyle = '#8a5a2a'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.fillRect(40, 1560, 720, 36); ctx.strokeRect(40, 1560, 720, 36); ctx.fillRect(80, 1596, 24, 110); ctx.strokeRect(80, 1596, 24, 110); ctx.fillRect(700, 1596, 24, 110); ctx.strokeRect(700, 1596, 24, 110);
+  // rock ledge (was the bench) + a couple of boulders
+  ctx.save(); ctx.fillStyle = '#5a4b3e'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(30, 1600); ctx.lineTo(50, 1566); ctx.quadraticCurveTo(200, 1548, 400, 1560); ctx.quadraticCurveTo(600, 1550, 760, 1566); ctx.lineTo(790, 1620); ctx.lineTo(770, 1720); ctx.lineTo(40, 1720); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,220,170,.25)'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(60, 1572); ctx.quadraticCurveTo(200, 1556, 400, 1566); ctx.quadraticCurveTo(600, 1558, 750, 1572); ctx.stroke(); ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(250, 1600); ctx.lineTo(280, 1690); ctx.moveTo(560, 1590); ctx.lineTo(540, 1700); ctx.stroke(); ctx.restore();
   const nodK = Math.max(pulse(t, T.nod1, 0.22), pulse(t, T.nod2, 0.22), pulse(t, T.nod3, 0.22)), slump = k01(t, T.nod3 + 0.1, T.nod3 + 0.4);
   const sq = t >= T.donut && t < T.donut + 0.3 ? Math.sin((t - T.donut) / 0.3 * Math.PI) * 0.3 : 0;
   const sitY = (s, lift = 0) => 1560 - lift + 104 * s;
-  const drop = eOut(k01(t, T.D, T.donut)), bo = { x: 210, y: lerp(sitY(1.15, 120), sitY(1.15, 30), drop) + Math.sin(t * 7) * 3, s: 1.15, f: 1, lean: -slump * 0.25 + hz(t, 1) * 0.03, sq: sq * 0.5 + slump * 0.06, tilt: nodK * 0.35 };
+  // nervous glances at the cave mouth (left): Lammens first, then Amad, then Bruno
+  const glance = d => (t >= 10.15 + d && t < 10.45 + d) || (t >= 11.5 + d && t < 11.8);
+  ANCH.mouth = toS(MX + 20, MY - 60);
+  const drop = eOut(k01(t, T.D, T.donut)), bo = { x: 210, y: lerp(sitY(1.15, 120), sitY(1.15, 30), drop) + Math.sin(t * 7) * 3, s: 1.15, f: glance(0.1) ? -1 : 1, lean: -slump * 0.25 + hz(t, 1) * 0.03 - (glance(0.1) ? 0.12 : 0), sq: sq * 0.5 + slump * 0.06, tilt: nodK * 0.35 + (glance(0.1) ? 0.25 : 0) };
   CB('bruno', Object.assign({}, bo, { expr: t < T.donut + 0.4 ? 'cry' : slump > 0 ? 'cry' : 'deadpan', pose: { bArm: [-40, -20], fArm: [40 + hz(t, 3) * 8, 20], bLeg: [80, 0], fLeg: [90, 0] } }), t, 0.2); welt(bo, t);
   const bh = headAt('bruno', bo); icePack(bh[0] + 10, bh[1] - 110 * 1.15 + Math.sin(t * 7) * 3, 1.0, 0.2 + nodK * 0.3); donut(210, 1555, 0.95, sq); anchor('bruno', 'bruno', bo);
-  const ao = { x: 420, y: sitY(1.1) + Math.sin(t * 5 + 1) * 3, s: 1.1, f: 1, tilt: nodK * 0.35, lean: hz(t, 0.8) * 0.04 }; CB('amad', Object.assign({}, ao, { expr: 'deadpan', pose: { bArm: [-30, -10], fArm: [30, 10], bLeg: [80, 0], fLeg: [90, 0] } }), t, 1.1); anchor('amad', 'amad', ao);
-  const lo = { x: 620, y: sitY(1.1) + Math.sin(t * 6 + 2) * 3, s: 1.1, f: 1, tilt: nodK * 0.35, lean: hz(t, 0.7) * 0.04 }; CB('lammens', Object.assign({}, lo, { expr: 'shock', pose: { bArm: [-30, -10], fArm: [30, 10], bLeg: [80, 0], fLeg: [90, 0] } }), t, 0.6); anchor('lammens', 'lammens', lo);
+  const ao = { x: 420, y: sitY(1.1) + Math.sin(t * 5 + 1) * 3, s: 1.1, f: glance(0.05) ? -1 : 1, tilt: nodK * 0.35 + (glance(0.05) ? 0.25 : 0), lean: hz(t, 0.8) * 0.04 }; CB('amad', Object.assign({}, ao, { expr: 'deadpan', pose: { bArm: [-30, -10], fArm: [30, 10], bLeg: [80, 0], fLeg: [90, 0] } }), t, 1.1); anchor('amad', 'amad', ao);
+  const lo = { x: 620, y: sitY(1.1) + Math.sin(t * 6 + 2) * 3, s: 1.1, f: glance(0) ? -1 : 1, tilt: nodK * 0.35 + (glance(0) ? 0.25 : 0), lean: hz(t, 0.7) * 0.04 }; CB('lammens', Object.assign({}, lo, { expr: 'shock', pose: { bArm: [-30, -10], fArm: [30, 10], bLeg: [80, 0], fLeg: [90, 0] } }), t, 0.6); anchor('lammens', 'lammens', lo);
   // Poch: marker taped to a stick, bouncing on his toes; slap; double thumbs-up
   const writing = t >= T.marker && t < T.slap - 0.05, slapping = t >= T.slap - 0.05 && t < T.slap + 0.2, thumbs = t >= T.bounce;
   const po = { x: 855, y: 1560, s: 1.25, f: -1, hop: Math.abs(hz(t, thumbs ? 3.5 : 2.5)) * (thumbs ? 70 : 26), lean: writing ? Math.sin(t * 30) * 0.06 : 0 };
@@ -433,6 +488,13 @@ function beatD(t) { ctx.fillStyle = '#dcd6c8'; ctx.fillRect(-600, -900, W + 1200
   // bottom band: kit bag + honey jar
   ctx.save(); ctx.fillStyle = '#1b2340'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(560, 1640, 260, 120, 40); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#da291c'; ctx.fillRect(560, 1680, 260, 22); ctx.restore();
   jar(930, 1690 + Math.sin(t * 4) * 4, 0.85, 'SNACK?', Math.sin(t * 3) * 0.06);
+  drip(1000, 560, 1500, t, 1.05, 1);
+  // darkness outside the lantern's warm flickering pool, then the bright mouth on top again (it's daylight out there)
+  const fl = 0.9 + Math.sin(t * 23) * 0.06 + Math.sin(t * 37) * 0.04, LX = 960, LY = 700;
+  ctx.save(); const dk = ctx.createRadialGradient(640, 1180, 260 * fl, 640, 1180, 900 * fl); dk.addColorStop(0, 'rgba(10,6,2,0)'); dk.addColorStop(0.55, 'rgba(10,6,2,.25)'); dk.addColorStop(1, 'rgba(10,6,2,.78)'); ctx.fillStyle = dk; ctx.fillRect(-600, -900, W + 1200, H + 1800);
+  ctx.globalCompositeOperation = 'lighter'; const wm = ctx.createRadialGradient(LX, LY + 120, 40, LX, LY + 300, 760 * fl); wm.addColorStop(0, `rgba(255,170,70,${0.22 * fl})`); wm.addColorStop(1, 'rgba(255,140,40,0)'); ctx.fillStyle = wm; ctx.fillRect(-600, -900, W + 1200, H + 1800); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(-600, 0, 818, 1400); ctx.clip(); caveMouth(MX, MY, MRX, MRY, t, mouthBees, { seed: 5, horizon: 0.6, dotS: 0.6 }); ctx.restore();
+  lantern(LX, LY, t, 1, 1);
 }
 // B5 (11.8–15.6) WIDE: the crane, the STICK log, wobble, silence, uh-oh, ERUPTION, everyone flees, corner, AJER header into the empty net
 function beatE(t) { pitchBG(); board(t); goalBack(t, bulgeAt(t, T.g3, 400, 1150));
@@ -540,64 +602,137 @@ function beatG(t) { ctx.fillStyle = '#16233f'; ctx.fillRect(-600, -900, W + 1200
   for (let i = 0; i < 5; i++) { const ph = (t * 1.6 + i * 0.37) % 1; if (ph < 0.07) { ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.beginPath(); ctx.arc(120 + i * 210, 1550 + (i % 2) * 60, 60, 0, 7); ctx.fill(); ctx.restore(); } }
 }
 // B8 (23.2–29.8) LOW finale: balloon descent, THEATRE OF BEES, the absurd stick, tiptoe, wink, magpie, hive, brawl → blackout
+// rocky cave entrance at the left side of the pitch (Poch + Bruno dive in at 26.45–26.9)
+const CAVE_IN = { cx: 50, base: 1720, rx: 120, ry: 175 };
+function openingPath() { const o = CAVE_IN, cy = o.base - o.ry; ctx.moveTo(o.cx - o.rx, o.base); ctx.lineTo(o.cx - o.rx, cy); ctx.ellipse(o.cx, cy, o.rx, o.ry * 0.95, 0, Math.PI, 2 * Math.PI); ctx.lineTo(o.cx + o.rx, o.base); ctx.closePath(); }
+function caveEntrance(t) { const o = CAVE_IN, b = o.base, x = o.cx; ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.lineJoin = 'round';
+  ctx.beginPath(); [[-330, 40], [-320, -250], [-240, -430], [-110, -520], [40, -500], [170, -410], [250, -250], [290, -60], [300, 40]].forEach(([dx, dy]) => ctx.lineTo(x + dx, b + dy)); ctx.closePath();
+  const gr = ctx.createLinearGradient(0, b - 520, 0, b + 40); gr.addColorStop(0, '#8a7a68'); gr.addColorStop(1, '#5a4b3e'); ctx.fillStyle = gr; ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.clip(); ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 5; for (const [a, c, d, e] of [[-250, -300, -150, -200], [100, -420, 200, -300], [150, -150, 260, -80], [-300, -100, -200, -60]]) { ctx.beginPath(); ctx.moveTo(x + a, b + c); ctx.lineTo(x + (a + d) / 2 + 20, b + (c + e) / 2); ctx.lineTo(x + d, b + e); ctx.stroke(); }
+  ctx.fillStyle = 'rgba(255,240,200,.18)'; ctx.beginPath(); ctx.ellipse(x - 40, b - 440, 160, 50, -0.1, 0, 7); ctx.fill(); ctx.restore();
+  // moss tufts
+  ctx.fillStyle = '#3f8f3a'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.ellipse(x - 220 + i * 80, b - 470 + Math.abs(i - 2.5) * 40 + Math.sin(t * 2 + i) * 2, 34, 14, 0, 0, 7); ctx.fill(); }
+  // the dark opening
+  ctx.beginPath(); openingPath(); const ig = ctx.createRadialGradient(x, b - 120, 10, x, b - 120, 220); ig.addColorStop(0, '#000'); ig.addColorStop(1, '#1a130e'); ctx.fillStyle = ig; ctx.fill(); ctx.lineWidth = 14; ctx.strokeStyle = '#2a211a'; ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = '#2a211a'; for (let i = 0; i < 4; i++) { const sx = x - 80 + i * 50; ctx.beginPath(); ctx.moveTo(sx - 14, b - o.ry * 1.9 + 30 + i % 2 * 10); ctx.lineTo(sx, b - o.ry * 1.9 + 90 + (i % 2) * 20); ctx.lineTo(sx + 14, b - o.ry * 1.9 + 30 + i % 2 * 10); ctx.fill(); }
+  ctx.restore(); }
+// flee: everything inside the opening is hidden (they're in the cave); clip = everywhere except the opening
+const outsideOpening = () => {};
+// whoever is in the doorway fades into the dark: re-fill the opening with darkness (alpha = how deep they are)
+function swallow(x) { const o = CAVE_IN, d = k01(o.cx + o.rx * 0.7 - x, 0, o.rx * 0.9); if (d <= 0) return; ctx.save(); ctx.beginPath(); openingPath(); ctx.clip(); ctx.globalAlpha = d; const ig = ctx.createRadialGradient(o.cx, o.base - 120, 10, o.cx, o.base - 120, 220); ig.addColorStop(0, '#000'); ig.addColorStop(1, '#1a130e'); ctx.fillStyle = ig; ctx.fillRect(o.cx - o.rx - 10, o.base - o.ry * 2.2, o.rx * 2 + 20, o.ry * 2.4); ctx.restore(); }
+const pochFleeX = t => lerp(770, CAVE_IN.cx - 30, Math.pow(k01(t, T.erupt2, T.black - 0.06), 1.25));
 function beatH(t) { pitchBG(); board(t);
   goalBack(t, null);
   const er = t >= T.erupt2, hw = t >= T.backTap && t < T.backTap + 0.5 ? Math.sin((t - T.backTap) * 50) * 0.12 : Math.sin(t * 3) * 0.02; hiveAt(540, 1205, 0.95, hw);
-  goalFront();
+  goalFront(); caveEntrance(t);
   // doormat
   ctx.save(); ctx.translate(540, 1450); ctx.fillStyle = '#8a5a2a'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-230, -26); ctx.lineTo(230, -26); ctx.lineTo(260, 26); ctx.lineTo(-260, 26); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff3b0'; ctx.font = `400 40px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('HOME SWEET HOME 🐝', 0, 2); ctx.restore();
   if (!er) for (let i = 0; i < 4; i++) bee(540 - 120 + i * 80 + Math.sin(t * 6 + i) * 30, 980 + Math.cos(t * 5 + i * 2) * 30, 0.42, t, null, i % 2 ? 1 : -1, i);
   // signpost + magpie nest (right)
   ctx.save(); ctx.fillStyle = '#6b4a2a'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillRect(955, 1250, 18, 400); ctx.strokeRect(955, 1250, 18, 400); ctx.restore(); sign(935, 1330, 'NEXT:\nNEWCASTLE (A)\nWED', -0.05 + Math.sin(t * 2) * 0.02, '#fffaf0', 36, false);
   const nestShake = t >= T.poke4 && t < T.magpie ? 1 : 0; if (t < T.magpie) nest(960, 1215, 0.8, t, nestShake); else nest(960, 1215, 0.8, t, 0);
+  const chasers = () => {
+  if (t >= T.magpie) { const k = eOut(k01(t, T.magpie, T.magpie + 0.2)), ck = eIO(k01(t, T.erupt2 + 0.05, T.black)), mx = lerp(lerp(960, 900, k), pochFleeX(t) + 260, ck) + (er ? Math.sin(t * 25) * 20 : 0), my = lerp(lerp(1200, 1000, k), 1300, ck) + (er ? Math.cos(t * 22) * 20 : 0);
+    magpie(mx, my, 1.2, t, { f: 1, scream: true, rot: er ? -0.35 + Math.sin(t * 30) * 0.1 : -0.2 }); ANCH.magpie = toS(mx, my); }
+  if (er) { const k = k01(t, T.erupt2, T.erupt2 + 0.3), ck = eIO(k01(t, T.erupt2 + 0.08, T.black)); erupt(t, 540, 1320, k, 40, lerp(520, pochFleeX(t) + 330, ck), lerp(1150, 1330, ck), lerp(380, 260, ck), lerp(260, 200, ck), 0.78); }
+  }; if (er) chasers();
   // Bruno: crutch, ice pack, welt 4, shaking → "NO!!" waving the crutch → covers his eyes
-  const no = t >= T.brunoNo && t < T.tiptoe2, cover = t >= T.tiptoe2 && t < T.brawl, bo = { x: 175, y: 1650, s: 1.2, f: 1, lean: hz(t, 9) * 0.04, hop: no ? Math.abs(Math.sin(t * 20)) * 30 : 0 };
-  const bpose = no ? { bArm: [-160 + Math.sin(t * 30) * 30, -175], fArm: [100, 120], bLeg: [-14, -6], fLeg: [14, 6] } : cover ? { bArm: aimArm('bruno', bo, 'b', bo.x + 30, bo.y - 390), fArm: aimArm('bruno', bo, 'f', bo.x + 60, bo.y - 390), bLeg: [-14, -6], fLeg: [14, 6] } : Object.assign({ bArm: [-30, -20], fArm: [30, 20] }, knock(t));
-  if (!er || t < T.brawl) { CB('bruno', Object.assign({}, bo, { expr: no || cover ? 'shock' : 'cry', pose: bpose, hands: cover ? { f: 'open', b: 'open' } : { b: 'fist' } }), t, 0.2); welt(bo, t); const bh = headAt('bruno', bo); icePack(bh[0] - 10, bh[1] - 135, 1.05, -0.2);
-    const ch = handPos('bruno', bo, 'b', bpose.bArm); ctx.save(); ctx.translate(ch[0], ch[1]); ctx.rotate(no ? Math.sin(t * 30) * 0.5 - 0.6 : 0.15); ctx.strokeStyle = INK; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(0, 300); ctx.stroke(); ctx.strokeStyle = '#b0b6bd'; ctx.lineWidth = 9; ctx.stroke(); ctx.restore(); anchor('bruno', 'bruno', bo); }
+  const no = t >= T.brunoNo && t < T.tiptoe2, cover = t >= T.tiptoe2 && t < T.erupt2, bo = { x: 175, y: 1650, s: 1.2, f: 1, lean: hz(t, 9) * 0.04, hop: no ? Math.abs(Math.sin(t * 20)) * 30 : 0 };
+  const bFlee = er ? k01(t, T.erupt2, T.erupt2 + 0.3) : 0; if (er) { const dv = k01(t, T.erupt2 + 0.16, T.erupt2 + 0.3); Object.assign(bo, { x: lerp(185, CAVE_IN.cx - 40, eIn(bFlee)), f: -1, lean: -1.1 * eOut(dv), hop: Math.sin(dv * Math.PI) * 60 + Math.abs(Math.sin(t * 30)) * 14 * (1 - dv), s: 1.2 * (1 - 0.12 * dv) }); }
+  const bpose = er ? P.run(t, 34) : no ? { bArm: [-160 + Math.sin(t * 30) * 30, -175], fArm: [100, 120], bLeg: [-14, -6], fLeg: [14, 6] } : cover ? { bArm: aimArm('bruno', bo, 'b', bo.x + 30, bo.y - 390), fArm: aimArm('bruno', bo, 'f', bo.x + 60, bo.y - 390), bLeg: [-14, -6], fLeg: [14, 6] } : Object.assign({ bArm: [-30, -20], fArm: [30, 20] }, knock(t));
+  if (er) { ctx.save(); ctx.translate(300, 1712); ctx.rotate(-0.08); ctx.strokeStyle = INK; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-170, 0); ctx.lineTo(170, 0); ctx.stroke(); ctx.strokeStyle = '#b0b6bd'; ctx.lineWidth = 9; ctx.stroke(); ctx.restore(); }   // dropped crutch
+  if (bFlee < 1) { ctx.save(); if (er) outsideOpening(); CB('bruno', Object.assign({}, bo, { expr: er || no || cover ? 'shock' : 'cry', pose: bpose, hands: cover ? { f: 'open', b: 'open' } : { b: 'fist' } }), t, 0.2); welt(bo, t); const bh = headAt('bruno', bo); icePack(bh[0] - 10 * bo.f, bh[1] - 135 * bo.s / 1.2, 1.05, -0.2 + bo.lean); ctx.restore(); if (er) swallow(bo.x); }
+  if (!er) { const ch = handPos('bruno', bo, 'b', bpose.bArm); ctx.save(); ctx.translate(ch[0], ch[1]); ctx.rotate(no ? Math.sin(t * 30) * 0.5 - 0.6 : 0.15); ctx.strokeStyle = INK; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, -40); ctx.lineTo(0, 300); ctx.stroke(); ctx.strokeStyle = '#b0b6bd'; ctx.lineWidth = 9; ctx.stroke(); ctx.restore(); anchor('bruno', 'bruno', bo); }
   // Poch: floats down on the balloon nose → deflates (zigzag) → lands; letters bonk him; the absurd stick; tiptoe; wink; swivel; poke
   const desc = t < T.landP; let po; if (desc) { const k = k01(t, T.H, T.landP), dk = k01(t, T.deflate, T.landP); po = { x: 800 + Math.sin(dk * 30) * 90 * (1 - dk), y: lerp(1100, 1640, eIn(k)), s: 1.25, f: -1, lean: Math.sin(dk * 30) * 0.4 * (1 - dk) }; }
-  else { const tip = k01(t, T.tiptoe2, T.brace), land = pulse(t, T.landP, 0.2); po = { x: lerp(840, 770, tip), y: 1640, s: 1.25, f: t >= T.turn + 0.06 ? 1 : -1, sq: land * 0.2 + (t >= T.tiptoe2 && t < T.brace ? 0.06 : 0), hop: t >= T.tiptoe2 && t < T.brace ? Math.abs(Math.sin(t * 9)) * 24 : t < T.tiptoe2 ? Math.abs(hz(t, 2)) * 10 : 0, lean: t >= T.brawl ? Math.sin(t * 30) * 0.15 : 0 }; }
+  else { const tip = k01(t, T.tiptoe2, T.brace), land = pulse(t, T.landP, 0.2); po = { x: lerp(840, 770, tip), y: 1640, s: 1.25, f: t >= T.turn + 0.06 ? 1 : -1, sq: land * 0.2 + (t >= T.tiptoe2 && t < T.brace ? 0.06 : 0), hop: t >= T.tiptoe2 && t < T.brace ? Math.abs(Math.sin(t * 9)) * 24 : t < T.tiptoe2 ? Math.abs(hz(t, 2)) * 10 : 0, lean: 0 };
+    if (er) { const dv = k01(t, T.black - 0.16, T.black - 0.02); Object.assign(po, { x: pochFleeX(t), f: -1, sq: 0, hop: Math.abs(Math.sin(t * 28)) * 30 * (1 - dv) + Math.sin(dv * Math.PI) * 70, lean: -0.15 - 1.0 * eOut(dv), s: 1.25 * (1 - 0.12 * dv) }); } }
   // the stick: hand pivot; front length + angle (pre: points left at the hive; swivel; post: pokes the nest; back end swings round and taps the hive)
   let ang = Math.PI + 0.42, Lf = 170, Lb = 0; const growK = k01(t, T.grow, T.growEnd);
   if (t >= T.grow) Lb = 1400 * eOut(growK);
   if (t >= T.turn && t < T.poke4) ang = lerp(Math.PI + 0.42, 2 * Math.PI - 0.95, eIO(k01(t, T.turn + 0.03, T.poke4)));
   else if (t >= T.poke4 && t < T.backTap) ang = 2 * Math.PI - 0.95 + pulse(t, T.poke4, 0.12) * 0.05;
   else if (t >= T.backTap) ang = lerp(2 * Math.PI - 0.95, 2 * Math.PI + 0.32, eOut(k01(t, T.magpie, T.backTap)));
-  const holding = !desc && t >= T.grow - 0.1; let pose;
+  const holding = !desc && t >= T.grow - 0.1 && !er; let pose;
   if (desc) pose = { bArm: [-150 + Math.sin(t * 20) * 20, -170], fArm: [150 - Math.sin(t * 20) * 20, 170], bLeg: [-30 * Math.sin(t * 10), -10], fLeg: [30 * Math.sin(t * 10), 10] };
-  else if (t >= T.brawl) pose = { bArm: [-150 + Math.sin(t * 40) * 40, -170], fArm: [150 - Math.sin(t * 40) * 40, 170], bLeg: [-40 * Math.sin(t * 30), -20], fLeg: [40 * Math.sin(t * 30), 20] };
+  else if (er) pose = { bArm: [-150 + Math.sin(t * 40) * 30, -170], fArm: [150 - Math.sin(t * 40) * 30, 170], bLeg: [-50 * Math.sin(t * 34), -20], fLeg: [50 * Math.sin(t * 34), 20] };
   else if (holding) { pose = tipPose(t >= T.tiptoe2 && t < T.brace ? t : 0, null, null); }
   else pose = { bArm: [-60 + hz(t, 2) * 20, -90], fArm: [60, 90], bLeg: [-12, -6], fLeg: [12, 6] };
-  if (holding && t < T.brawl) { const pv = W2(po, 0, lay('pochettino').shY + 110); const hx = pv[0] + Math.cos(ang) * 60, hy = pv[1] + Math.sin(ang) * 60; po.grip = [hx, hy]; pose.fArm = aimArm('pochettino', po, 'f', hx, hy); pose.bArm = aimArm('pochettino', po, 'b', hx - Math.cos(ang) * 50, hy - Math.sin(ang) * 50); }
-  const wink = t >= T.turn && t < T.turn + 0.35; CB('pochettino', Object.assign({}, po, { expr: t >= T.brawl ? 'shock' : wink ? 'smug' : t >= T.landP && t < T.bees ? 'shock' : t >= T.brace ? 'smug' : 'laugh', pose, hands: holding ? { f: 'fist', b: 'fist' } : undefined }), t, 0.3);
-  plaster('pochettino', po); if (!desc) plaster('pochettino', po, 'BRE 4-0', 40, -62, -0.5); anchor('poch', 'pochettino', po);
+  if (holding) { const pv = W2(po, 0, lay('pochettino').shY + 110); const hx = pv[0] + Math.cos(ang) * 60, hy = pv[1] + Math.sin(ang) * 60; po.grip = [hx, hy]; pose.fArm = aimArm('pochettino', po, 'f', hx, hy); pose.bArm = aimArm('pochettino', po, 'b', hx - Math.cos(ang) * 50, hy - Math.sin(ang) * 50); }
+  const wink = t >= T.turn && t < T.turn + 0.35; ctx.save(); if (er) outsideOpening(); CB('pochettino', Object.assign({}, po, { expr: er ? 'shock' : wink ? 'smug' : t >= T.landP && t < T.bees ? 'shock' : t >= T.brace ? 'smug' : 'laugh', pose, hands: holding ? { f: 'fist', b: 'fist' } : undefined }), t, 0.3);
+  plaster('pochettino', po); if (!desc) plaster('pochettino', po, 'BRE 4-0', 40, -62, -0.5); ctx.restore(); if (er) swallow(po.x); anchor('poch', 'pochettino', po);
+  if (er) { for (let i = 0; i < 6; i++) { const tp = T.erupt2 + i * 0.07; if (t >= tp) puff(pochFleeX(tp) + 50, 1655, k01(t, tp, tp + 0.4), 0.55); } for (let i = 0; i < 3; i++) { const tp = T.erupt2 + 0.03 + i * 0.08; if (t >= tp) puff(lerp(175, CAVE_IN.cx, i / 3) + 40, 1665, k01(t, tp, tp + 0.4), 0.45); }
+    // the dropped absurd stick, still rolling
+    ctx.save(); ctx.translate(820, 1700); ctx.rotate(-0.03 + Math.sin(t * 20) * 0.01); ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(-300, 0); ctx.lineTo(400, 0); ctx.stroke(); ctx.lineWidth = 22; for (let i = 0; i < 10; i++) { ctx.strokeStyle = i % 2 ? '#f2c230' : '#2a2a2a'; ctx.beginPath(); ctx.moveTo(-300 + i * 70, 0); ctx.lineTo(-230 + i * 70, 0); ctx.stroke(); } ctx.restore(); }
   if (wink) { const hd = headAt('pochettino', po); ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(hd[0] + 26, hd[1] - 30, 18, 0.2, Math.PI - 0.2); ctx.stroke(); ctx.restore(); ctx.save(); ctx.font = '60px serif'; ctx.textAlign = 'center'; ctx.fillText('✨', hd[0] + 110, hd[1] - 120); ctx.restore(); }
   if (desc) { const h = headAt('pochettino', po), r = Math.max(0.1, lerp(120, 22, eOut(k01(t, T.deflate, T.landP)))); ctx.save(); ctx.fillStyle = '#e8303a'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(h[0] - 40, h[1] - 10 - r * 0.6, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); if (t >= T.deflate) puff(h[0] - 40, h[1] - 120, k01(t, T.deflate, T.deflate + 0.5), 0.5, '#fff'); }
-  if (holding && t < T.brawl && po.grip) { const g = po.grip, fx = g[0] + Math.cos(ang) * Lf, fy = g[1] + Math.sin(ang) * Lf, bx = g[0] - Math.cos(ang) * Lb, by = g[1] - Math.sin(ang) * Lb;
+  if (holding && po.grip) { const g = po.grip, fx = g[0] + Math.cos(ang) * Lf, fy = g[1] + Math.sin(ang) * Lf, bx = g[0] - Math.cos(ang) * Lb, by = g[1] - Math.sin(ang) * Lb;
     ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(fx, fy); ctx.stroke(); ctx.lineWidth = 22; const L = Math.hypot(fx - bx, fy - by), n = Math.max(2, Math.round(L / 70)); for (let i = 0; i < n; i++) { ctx.strokeStyle = i % 2 ? '#f2c230' : '#2a2a2a'; ctx.beginPath(); ctx.moveTo(lerp(bx, fx, i / n), lerp(by, fy, i / n)); ctx.lineTo(lerp(bx, fx, (i + 1) / n), lerp(by, fy, (i + 1) / n)); ctx.stroke(); } ctx.restore();
     if (t >= T.grow && t < T.growEnd) for (let i = 0; i < 3; i++) { const q = clamp(growK * 3 - i); motionLines(lerp(g[0], bx, 0.5 + i * 0.15), lerp(g[1], by, 0.5 + i * 0.15), 30, t, 4); }
     if (t >= T.turn && t < T.poke4) { ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(g[0], g[1], 200, ang - 1.2, ang); ctx.stroke(); ctx.restore(); }
     if (t >= T.backTap && t < T.backTap + 0.3) starsAt(560, 1300, t, 5, 90); }
-  if (!desc && t < T.brawl) { const hd = headAt('pochettino', po); if (t >= T.drop[5] + 0.18 && t < T.drop[5] + 1.0) starsAt(hd[0], hd[1] - 150, t, 4, 80); }
+  if (!desc && !er) { const hd = headAt('pochettino', po); if (t >= T.drop[5] + 0.18 && t < T.drop[5] + 1.0) starsAt(hd[0], hd[1] - 150, t, 4, 80); }
   fallenLetters(t, po);
   // the magpie bursts up and screeches; the hive erupts; brawl cloud
-  if (t >= T.magpie) { const k = eOut(k01(t, T.magpie, T.magpie + 0.2)), mx = lerp(960, 900, k) + (t >= T.brawl ? Math.sin(t * 25) * 40 : 0), my = lerp(1200, 1000, k) + (t >= T.brawl ? Math.cos(t * 22) * 30 : 0);
-    magpie(mx, my, 1.2, t, { f: 1, scream: true, rot: t >= T.brawl ? Math.sin(t * 30) * 0.3 : -0.2 }); ANCH.magpie = toS(mx, my); }
-  if (er) { const k = k01(t, T.erupt2, T.erupt2 + 0.3); erupt(t, 540, 1320, k, 40, 520, 1150, 380, 260, 0.78); }
-  if (t >= T.brawl) { const k = k01(t, T.brawl, T.black); ctx.save(); for (let i = 0; i < 14; i++) { const a = i * 0.45 + t * 5; ctx.fillStyle = i % 2 ? '#e8e2d4' : '#d8cfbd'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(770 + Math.cos(a) * 170, 1350 + Math.sin(a) * 150, Math.max(0.1, 70 + Math.sin(t * 20 + i) * 15), 0, 7); ctx.fill(); ctx.stroke(); } ctx.restore();
-    for (let i = 0; i < 6; i++) { ctx.save(); ctx.translate(770 + Math.sin(t * 9 + i) * 220, 1350 + Math.cos(t * 7 + i * 2) * 200); ctx.rotate(t * 8 + i); ctx.fillStyle = i % 2 ? '#fff' : '#111'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 0, 30, 9, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
-    starsAt(770, 1180, t, 5, 140); for (let i = 0; i < 6; i++) bee(770 + Math.sin(t * 11 + i * 2) * 200, 1300 + Math.cos(t * 13 + i) * 180, 0.75, t, null, i % 2 ? 1 : -1, i); const hd = headAt('pochettino', po); }
+  if (!er) chasers();
+  if (er) for (let i = 0; i < 4; i++) motionLines(pochFleeX(t) + 120 + i * 30, 1500 + i * 20, 20, t, 3);
 }
-// ---------- the black frame after 26.9: Poch's eyes blink, angry bee eyes, a beady magpie eye; then the CTA on black
-function blackout(t) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); if (t < T.eyes) { ctx.restore(); return; }
-  const eye = (x, y, rx, ry, col, pupil, lidK) => { ctx.save(); ctx.translate(x, y); ctx.scale(1, Math.max(0.05, 1 - lidK)); ctx.fillStyle = col; ctx.beginPath(); ctx.ellipse(0, 0, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, 7); ctx.fill(); if (pupil) { ctx.fillStyle = pupil; ctx.beginPath(); ctx.arc(rx * 0.15, ry * 0.15, Math.max(0.1, rx * 0.45), 0, 7); ctx.fill(); } ctx.restore(); };
-  const bl = (t0) => t >= t0 && t < t0 + 0.08 ? 1 : 0; const shut = t >= T.ow;
-  const pk = eBack(k01(t, T.eyes, T.eyes + 0.12)), y0 = 940, jit = t >= T.ow ? Math.sin(t * 90) * (t < T.ow + 0.3 ? 8 : 3) : 0, bx = Math.sin(t * 2.4) * 40, by = Math.cos(t * 3.1) * 14;
-  if (!shut) { eye(470 + jit, y0, 46 * pk, 60 * pk, '#fff', '#111', bl(T.eyes + 0.08) || bl(T.eyes + 0.32)); eye(610 + jit, y0, 46 * pk, 60 * pk, '#fff', '#111', bl(T.eyes + 0.08) || bl(T.eyes + 0.32)); }
-  else { ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 12; ctx.lineCap = 'round'; for (const [x, s] of [[470, 1], [610, -1]]) { ctx.beginPath(); ctx.moveTo(x - 40 * s + jit, y0 - 30); ctx.lineTo(x + 30 * s + jit, y0); ctx.lineTo(x - 40 * s + jit, y0 + 30); ctx.stroke(); } ctx.restore(); }
-  if (t >= T.eyes + 0.1) { const k = eBack(k01(t, T.eyes + 0.1, T.eyes + 0.2)); const bb = (t % 0.9) < 0.07 ? 1 : 0; ctx.save(); ctx.translate(bx, by); eye(170, 880, 30 * k, 24 * k, '#ff2a2a', null, bb); eye(250, 870, 30 * k, 24 * k, '#ff2a2a', null, bb); ctx.strokeStyle = '#ff2a2a'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(140, 840); ctx.lineTo(200, 856); ctx.moveTo(280, 834); ctx.lineTo(222, 852); ctx.stroke(); ctx.font = `400 40px ${FONT}`; ctx.fillStyle = 'rgba(255,60,60,.7)'; ctx.textAlign = 'center'; ctx.fillText('bzz', 210, 800 - (t * 40) % 40); ctx.restore(); }
-  if (t >= T.eyes + 0.15) { const k = eBack(k01(t, T.eyes + 0.15, T.eyes + 0.25)); eye(890 - bx * 0.5, 900 + Math.sin(t * 9) * 10, 26 * k, 26 * k, '#fff', '#000', ((t + 0.4) % 1.1) < 0.07 ? 1 : 0); }
+// ---------- the final image (26.9–29.8): INSIDE the same cave as half-time, looking out. Bright mouth crowded by the swarm + the magpie,
+// the PLAN B whiteboard in the gloom, only Poch's and Bruno's eyes in the dark foreground; at 27.2 one bee sneaks in → OW!
+const hash1 = i => { const x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); };
+const dart = (t, rate, seed) => { const s = t * rate + seed, i = Math.floor(s), f = s - i; return lerp(hash1(i) * 2 - 1, hash1(i + 1) * 2 - 1, eOut(Math.min(1, f * 5))); };
+function caveEnd(t) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const sh = t >= T.ow && t < T.ow + 0.25 ? 12 * (1 - (t - T.ow) / 0.25) : 0; ctx.translate(Math.sin(t * 91) * sh, Math.cos(t * 77) * sh);
+  ctx.drawImage(caveTex(), -640, -1100); ctx.fillStyle = 'rgba(8,5,3,.5)'; ctx.fillRect(-50, -50, W + 100, H + 100);
+  const MX = 610, MY = 900, MRX = 320, MRY = 320;
+  // light shaft from the mouth down onto the floor + floating dust motes
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; const sg = ctx.createLinearGradient(0, MY, 0, H); sg.addColorStop(0, 'rgba(255,240,200,.16)'); sg.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = sg;
+  ctx.beginPath(); ctx.moveTo(MX - 260, MY + 120); ctx.lineTo(MX + 260, MY + 120); ctx.lineTo(MX + 520, H); ctx.lineTo(MX - 520, H); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(255,240,200,.5)'; for (let i = 0; i < 22; i++) { const x = MX - 380 + hash1(i) * 760 + Math.sin(t * 0.7 + i) * 30, y = 1250 + ((hash1(i + 50) * 600 - t * 40) % 600 + 600) % 600; ctx.beginPath(); ctx.arc(x, y, Math.max(0.1, 2 + hash1(i + 9) * 3), 0, 7); ctx.fill(); } ctx.restore();
+  caveMouth(MX, MY, MRX, MRY, t, () => {
+    // the swarm churns in the entrance (they won't come in… yet)
+    for (let i = 0; i < 26; i++) { const r = 0.25 + 0.65 * ((i * 37) % 100) / 100, a = i * 2.39 + t * (0.7 + (i % 3) * 0.25) * (i % 2 ? 1 : -1);
+      bee(MX - 60 + Math.cos(a) * MRX * 0.75 * r + Math.sin(t * 9 + i) * 8, MY + 10 + Math.sin(a) * MRY * 0.62 * r + Math.cos(t * 8 + i) * 8, 0.45 + 0.3 * r, t, null, Math.cos(a) > 0 ? -1 : 1, i); }
+    // the magpie peers in from the right, beak first
+    magpie(MX + 215 + Math.sin(t * 3) * 10, MY + 70 + Math.cos(t * 4) * 8, 1.15, t, { f: 1, scream: (t % 0.9) < 0.25, rot: -0.12 + Math.sin(t * 2.5) * 0.05 });
+    // a couple of angry bees press right up to the lip (big, close)
+    for (let i = 0; i < 3; i++) bee(MX - 200 + i * 170 + Math.sin(t * 5 + i * 2) * 25, MY + 190 + Math.cos(t * 6 + i) * 15, 0.95, t, null, i % 2 ? 1 : -1, i + 30);
+  }, { seed: 9, horizon: 0.56 });
+  // the PLAN B whiteboard, propped in the gloom (callback)
+  ctx.save(); ctx.translate(165, 1095); ctx.rotate(-0.09); ctx.strokeStyle = INK; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-120, 80); ctx.lineTo(-150, 330); ctx.moveTo(120, 80); ctx.lineTo(150, 330); ctx.stroke(); ctx.strokeStyle = '#5a3e22'; ctx.lineWidth = 9; ctx.stroke();
+  ctx.scale(0.5, 0.5); ctx.translate(-560, -860); whiteboard(t); ctx.restore();
+  ctx.save(); ctx.translate(165, 1095); ctx.rotate(-0.09); ctx.fillStyle = 'rgba(12,8,4,.42)'; ctx.fillRect(-176, -100, 352, 206); ctx.restore();
+  // ceiling: stalactites hang in front of the top of the mouth; one drips
+  stalactites(-60, 1140, 520, t, 1.15, 41); drip(948, 640, 1300, t, 0.95, 1.2);
+  // dark foreground floor (rim-lit by the daylight)
+  ctx.save(); ctx.fillStyle = '#0d0907'; ctx.beginPath(); ctx.moveTo(-20, 1340); ctx.quadraticCurveTo(200, 1250, 470, 1300); ctx.quadraticCurveTo(760, 1340, 1100, 1260); ctx.lineTo(1100, H + 20); ctx.lineTo(-20, H + 20); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,225,170,.22)'; ctx.lineWidth = 6; ctx.stroke(); ctx.restore();
+  // Poch + Bruno: near-black silhouettes against the bright mouth, only the eyes alive
+  const bob = Math.sin(t * 3) * 4, trem = Math.sin(t * 40) * 3, owK = t >= T.ow ? k01(t, T.ow, T.ow + 0.15) : 0;
+  const sil = (x, y, r, spikes, pack) => { ctx.save(); ctx.fillStyle = '#060404'; ctx.beginPath(); ctx.ellipse(x, y + r * 1.6, Math.max(0.1, r * 1.35), Math.max(0.1, r * 1.0), 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(x, y, Math.max(0.1, r), 0, 7); ctx.fill();
+    if (spikes) { ctx.beginPath(); for (let i = 0; i < 7; i++) { const a = Math.PI * 1.1 + i * 0.15; ctx.lineTo(x + Math.cos(a) * r * 1.0, y + Math.sin(a) * r * 1.0); ctx.lineTo(x + Math.cos(a + 0.07) * r * 1.22, y + Math.sin(a + 0.07) * r * 1.22); } ctx.lineTo(x + r, y); ctx.fill(); }
+    if (pack) { ctx.beginPath(); ctx.ellipse(x - 10, y - r * 0.95, Math.max(0.1, r * 0.55), Math.max(0.1, r * 0.22), -0.2, 0, 7); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(255,230,180,.35)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(x, y, Math.max(0.1, r), Math.PI * 1.15, Math.PI * 1.85); ctx.stroke(); ctx.restore(); };
+  const PX = 700, PY = 1235 + bob, BX = 380, BY = 1262 + trem; sil(BX, BY, 92, false, true); sil(PX, PY, 104, true, false);
+  if (t >= T.eyes) { const pk = eBack(k01(t, T.eyes, T.eyes + 0.12));
+    const eye = (x, y, rx, ry, px, py, lid) => { ctx.save(); ctx.translate(x, y); ctx.scale(1, Math.max(0.05, 1 - lid)); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(0, 0, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, 7); ctx.fill(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(px * rx * 0.45, py * ry * 0.4, Math.max(0.1, rx * 0.45), 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px * rx * 0.45 - rx * 0.15, py * ry * 0.4 - ry * 0.15, Math.max(0.1, rx * 0.12), 0, 7); ctx.fill(); ctx.restore(); };
+    const blink = (per, off) => ((t + off) % per) < 0.08 ? 1 : 0;
+    // Bruno: wide, trembling, darting (wider after the OW)
+    const bw = 1 + owK * 0.35, bpx = dart(t, 2.6, 3), bpy = dart(t, 1.7, 9) * 0.5, bl = blink(1.3, 0.2);
+    eye(BX - 30, BY - 4, 24 * pk * bw, 32 * pk * bw, bpx, bpy, bl); eye(BX + 30, BY - 4, 24 * pk * bw, 32 * pk * bw, bpx, bpy, bl);
+    // Poch: darting until the sting, squeezed shut > < (27.2–27.75), then reopens, teary
+    const squeeze = t >= T.ow && t < T.ow + 0.55, jit = squeeze ? Math.sin(t * 90) * (t < T.ow + 0.3 ? 8 : 3) : 0;
+    if (!squeeze) { const ppx = t < T.ow ? lerp(dart(t, 2.2, 1), -0.2, k01(t, T.eyes + 0.05, T.ow) ** 2 * (t < T.ow ? 1 : 0)) : dart(t, 2.4, 5), ppy = t < T.ow ? lerp(0, -0.8, k01(t, T.eyes + 0.05, T.ow)) * 0 + dart(t, 1.5, 7) * 0.4 : dart(t, 1.5, 7) * 0.4, pl = blink(1.6, 0.9) || (t >= T.eyes + 0.08 && t < T.eyes + 0.16 ? 1 : 0);
+      eye(PX - 38, PY - 6, 30 * pk, 40 * pk, ppx, ppy, pl); eye(PX + 38, PY - 6, 30 * pk, 40 * pk, ppx, ppy, pl);
+      if (t >= T.ow + 0.55) { ctx.save(); ctx.fillStyle = 'rgba(150,200,255,.9)'; const d = ((t - T.ow - 0.55) % 0.8) / 0.8; ctx.beginPath(); ctx.ellipse(PX + 62, PY + 30 + d * 70, Math.max(0.1, 7), Math.max(0.1, 11), 0, 0, 7); ctx.fill(); ctx.restore(); } }
+    else { ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 12; ctx.lineCap = 'round'; for (const [x, s] of [[PX - 38, 1], [PX + 38, -1]]) { ctx.beginPath(); ctx.moveTo(x - 26 * s + jit, PY - 30); ctx.lineTo(x + 20 * s + jit, PY - 6); ctx.lineTo(x - 26 * s + jit, PY + 18); ctx.stroke(); } ctx.restore(); }
+    // the sneaky bee: tiptoes in from the swarm (27.0–27.2), stings, zips back out (27.2–27.5)
+    if (t < T.ow + 0.3) { let bx, by, bs; if (t < T.ow) { const k = eIO(k01(t, T.eyes, T.ow)); bx = lerp(MX - 40, PX + 70, k) + Math.sin(t * 30) * 6 * (1 - k); by = lerp(MY + 60, PY - 10, k) - Math.sin(k * Math.PI) * 60; bs = lerp(0.45, 0.6, k); }
+      else { const k = eOut(k01(t, T.ow, T.ow + 0.3)); bx = lerp(PX + 70, MX + 40, k); by = lerp(PY - 10, MY - 20, k) - Math.sin(k * Math.PI) * 90; bs = lerp(0.6, 0.45, k); }
+      bee(bx, by, bs, t, null, t < T.ow ? -1 : 1, 77); }
+    if (t >= T.ow && t < T.ow + 0.14) { const k = (t - T.ow) / 0.14; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const fg = ctx.createRadialGradient(PX + 60, PY - 10, 5, PX + 60, PY - 10, 150); fg.addColorStop(0, `rgba(255,255,230,${1 - k})`); fg.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(PX + 60, PY - 10, 150, 0, 7); ctx.fill(); ctx.restore(); }
+  }
+  // vignette
+  const v = ctx.createRadialGradient(MX, MY + 100, 380, MX, MY + 100, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = v; ctx.fillRect(-50, -50, W + 100, H + 100);
   ctx.restore(); }
 
 // =================================== frame: cameras per beat ===================================
@@ -629,7 +764,7 @@ function frame(t) { const dr = Math.sin(t * 1.3) * 12;
     shoot('dutch', fx + dr * 0.4, fy, z, 0.06 + Math.sin(t * 1.8) * 0.015, beatG.bind(null, t)); }
   else { // B8 LOW
     const tiltDown = 1 - eOut(k01(t, T.H, T.landP)), pull = eIO(k01(t, T.grow, T.growEnd)), creep = k01(t, T.tiptoe2, T.brace); let z = lerp(1.2, 1.0, pull) + creep * 0.08, fx = 560 + dr * 0.4;
-    if (t >= T.turn) fx = lerp(560, 700, eOut(k01(t, T.turn + 0.05, T.poke4 + 0.05))); let fy = lerp(1150, 1650 - 690 / (z * 1.18), 1) - tiltDown * 420;
+    if (t >= T.turn) fx = lerp(560, 700, eOut(k01(t, T.turn + 0.05, T.poke4 + 0.05))); if (t >= T.erupt2) fx = lerp(700, 440, eIO(k01(t, T.erupt2, T.erupt2 + 0.25))); let fy = lerp(1150, 1650 - 690 / (z * 1.18), 1) - tiltDown * 420;
     shoot('low', fx, fy, z, 0, beatH.bind(null, t)); }
 }
 // =================================== HUD: score bug, captions, pops ===================================
@@ -657,6 +792,8 @@ function pops(t) {
   // B4
   popAt(t, T.donut, 0.45, 'SQUEAK', [ANCH.bruno ? ANCH.bruno[0] + 120 : 300, 1500], '#ff7aa8', 90); popAt(t, T.slap, 0.45, 'SLAP!', [700, 700], '#fff', 140);
   for (const n of [T.nod1, T.nod2, T.nod3]) for (const k of ['bruno', 'amad', 'lammens']) popAt(t, n, 0.22, 'nod', above(k, 20), '#fff', 50);
+  if (ANCH.mouth) { popAt(t, 10.05, 0.4, 'bzz…', [ANCH.mouth[0] + 60, ANCH.mouth[1] - 40], '#ffd23f', 70); popAt(t, 11.42, 0.4, 'BZZ', [ANCH.mouth[0] + 60, ANCH.mouth[1] - 40], '#ffd23f', 80); }
+  for (const d of [0, 0.05, 0.1]) { const k = ['lammens', 'amad', 'bruno'][Math.round(d * 20)]; popAt(t, 10.15 + d, 0.3, '!', above(k, 30), '#fff', 60); popAt(t, 11.5 + d, 0.28, '!', above(k, 30), '#fff', 60); }
   // B5
   popAt(t, T.crane, 0.7, 'BEEP BEEP', [300, 640], '#ffd23f', 100); popAt(t, T.poke3, 0.6, 'WOBBLE', [930, 980], '#fff', 120);
   if (t >= T.uhoh && t < T.erupt) { const k = k01(t, T.uhoh, T.erupt); ctx.save(); ctx.font = `400 ${lerp(50, 110, k)}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.fillStyle = '#fff'; const a = above('bruno', 0); ctx.strokeText('…uh-oh', clamp(a[0] + 140, 240, 840), clamp(a[1], 640, 1600)); ctx.fillText('…uh-oh', clamp(a[0] + 140, 240, 840), clamp(a[1], 640, 1600)); ctx.restore(); }
@@ -670,11 +807,11 @@ function pops(t) {
   popAt(t, T.sting5, 0.35, 'OW!', [300, 1120], '#ff6b6b', 130); popAt(t, 22.4, 0.5, 'squeeeak', ANCH.balloon ? [ANCH.balloon[0] + 120, ANCH.balloon[1] - 40] : [700, 700], '#fff', 80);
   // B8
   popAt(t, T.deflate, 0.5, 'pfffft', [380, 900], '#fff', 100); popAt(t, T.drop[5], 0.5, 'BONK', above('poch', 20), '#ff6b6b', 110); popAt(t, T.brunoNo, 0.7, 'NO!!', above('bruno', 20), '#ffd23f', 130);
-  popAt(t, T.magpie, 0.5, 'KRAAA!', ANCH.magpie ? [ANCH.magpie[0] - 120, ANCH.magpie[1] - 160] : [860, 1000], '#fff', 120); popAt(t, T.erupt2, 0.45, 'BZZZZZZ', [480, 760], '#ffd23f', 120);
+  popAt(t, T.magpie, 0.5, 'KRAAA!', ANCH.magpie ? [ANCH.magpie[0] - 120, ANCH.magpie[1] - 160] : [860, 1000], '#fff', 120); popAt(t, T.erupt2, 0.45, 'BZZZZZZ', [480, 760], '#ffd23f', 120); popAt(t, T.brawl, 0.4, 'RUN!!', [840, 1480], '#fff', 130);
   // stamps
   if (t >= T.g2 && t < T.D) stamp('0-2', 540, 900, 150, k01(t, T.g2, T.g2 + 1.2)); if (t >= T.g4 && t < T.g4 + 0.9) stamp('0-4', 540, 760, 150, k01(t, T.g4, T.g4 + 1.2));
   // the blackout "OW!"
-  if (t >= T.ow && t < T.CTA) popAt(t, T.ow, 0.4, 'OW!', [540, 1150], '#ff6b6b', 120);
+  if (t >= T.ow && t < T.CTA) popAt(t, T.ow, 0.4, 'OW!', [760, 1110], '#ff6b6b', 120);
 }
 const CAPS = [[0, T.B, "Poch's home debut. Brentford = the Bees."], [T.B, T.C, 'Poke 1: a tiny stick.'], [T.C, T.D, 'Poke 2: a MUCH longer stick.'], [T.D, T.E, 'Half-time. Plan B: bigger stick.'], [T.E, T.F, 'Poke 3: Plan B arrives.'], [T.F, T.G, 'Plan C: hide in the net.'],
   [T.quote, T.H, '"It doesn\'t look good… 4-0 and 4-0"'], [23.4, T.black, 'Lesson learned?']];
@@ -688,7 +825,7 @@ function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx
 window.DURATION = T.END; window.render = function (t) { window.T2T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#1b1b22'; ctx.fillRect(0, 0, W, H);
   for (const k in ANCH) delete ANCH[k];
   const hs = SHAKE.reduce((m, a) => Math.max(m, t >= a && t < a + 0.25 ? 16 * (1 - (t - a) / 0.25) : 0), 0);
-  if (t < T.black) { ctx.save(); ctx.translate(Math.sin(t * 91) * hs, Math.cos(t * 77) * hs); frame(t); ctx.restore(); grade(); } else blackout(t);
+  if (t < T.black) { ctx.save(); ctx.translate(Math.sin(t * 91) * hs, Math.cos(t * 77) * hs); frame(t); ctx.restore(); grade(); } else caveEnd(t);
   ctx.setTransform(1, 0, 0, 1, 0, 0); if (t < T.black) for (const [tc, kind] of CUTS) MOTION.cut(ctx, t, tc, kind);
   if (!window.NO_HUD) { scorebug(t); pops(t); hud(t); CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1650, line: "Don't poke. LIKE instead 🐝" }); } };
 if (!location.search.includes('render')) { const t0 = performance.now(); (window.CAST_READY || Promise.resolve()).then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }

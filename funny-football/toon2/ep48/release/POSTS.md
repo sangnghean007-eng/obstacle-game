@@ -13,12 +13,13 @@ Description:
 Pochettino's home debut. Brentford = the Bees 🐝 "POKE IT!"
 🪵 Poke 1, a twig: Wilson 19', 0-1
 🪵🪵 Poke 2, a longer pole: Wilson 32', 0-2
+🕯️ Half-time tactics… hiding in a cave
 🏗️ Plan B, a crane: Ajer 82', 0-3
 🥅 Plan C, hide in the net: Schade 90+1', 0-4
 👴 Brentford's first win at Old Trafford since 1937
 📊 2 league games · 0 scored · 8 conceded · 10 without a win
 🎤 "It doesn't look good… 4-0 and 4-0"
-Lesson learned? Next up: Newcastle, the Magpies 🐦‍⬛
+Lesson learned? He pokes the Magpies' nest next (Newcastle) 🐦‍⬛… back to the cave
 🎵 Sound: Bumblebee Phonk
 Blame Poch or the players? 👇
 Follow for more 🍿
@@ -55,7 +56,7 @@ Cartoon parody · invented lines
 .
 #manutd #manchesterunited #brentford #premierleague #footballfunny #footballcartoon
 Cover: cover-9x16.jpg
-Alt text: Cartoon parody. On Pochettino's home debut, Man United poke Brentford's beehive with ever bigger sticks: a twig, a telescopic pole and finally a crane. Each bee sting becomes a goal and a numbered welt on Bruno Fernandes until 0-4; the team hides in its own net, a turnstile clicks to 40 goals conceded, Pochettino's nose swells like a balloon at the press conference, and in the end he pokes Newcastle's magpie nest while the back of the stick taps the hive again.
+Alt text: Cartoon parody. On Pochettino's home debut, Man United poke Brentford's beehive with ever bigger sticks: a twig, a telescopic pole and finally a crane. Each bee sting becomes a goal and a numbered welt on Bruno Fernandes until 0-4; the team hides in its own net, a turnstile clicks to 40 goals conceded, Pochettino's nose swells like a balloon at the press conference, in the end he pokes Newcastle's magpie nest, the back of the stick taps the hive again, and they flee into a cave where only their eyes show.
 Pinned comment: Blame Poch or the players for 4-0 and 4-0? 👇
 Settings: Share to Feed on · Audio name "Bumblebee Phonk – Soccer 365".
 
