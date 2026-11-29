@@ -1,0 +1,197 @@
+<!doctype html><html><head><meta charset="utf-8"><title>The Bees</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../styles.js"></script><script src="../pro.js"></script><script src="../fx.js"></script><script src="../shots.js"></script><script src="../chibi.js"></script><script src="../chibi_cast.js"></script><script src="../rig2.js"></script><script src="../castimg.js"></script><script src="../motion.js"></script><script src="../cta2.js"></script><script src="../cast/skins.js"></script>
+<script>
+// Ep40 "PENALTY PODIUM" (facts: ep40/facts.md). Barça 36, Real 33, Atlético 28; Yamal and Mbappé both missed penalties this weekend; both teams won.
+// (helpers from Ep37) Ep37 "THE EXCUSES" (facts: ep37/facts.md, checked 22 Nov 2026). Messi 8 Ballons d'Or, Ronaldo 5. Real words on screen in quotes only:
+// 2021 Instagram "…lie in this way"; 2023 to Record "losing credibility" / "the numbers don't deceive" (he scored 54 in 2023). Everything else is cartoon.
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIO = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2; };
+const eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+const FONT = '"Bangers","Impact",Inter,sans-serif', INK = '#1a1410', GOLD = '#f2c230';
+CASTIMG.preload(['pochettino', 'bruno']); const CODEH = new Set(['dembele', 'pres', 'valverde', 'bellingham', 'vini', 'gordon', 'adeyemi', 'jesus', 'lammens', 'amad', 'tielemans', 'j1999', 'j2013', 'fan', 'keeper']); window.CAST_READY = Promise.all([window.CAST_READY, document.fonts.load('40px Bangers'), document.fonts.load('40px Anton')]);
+function card(s, x, y, size, o = {}) { ctx.save(); ctx.font = `400 ${size}px ${o.font || FONT}`; const tw = ctx.measureText(s).width, pw = tw + size * 0.9, ph = size * 1.35;
+  ctx.translate(x, y); ctx.rotate(o.rot || 0); const sc = o.pop != null ? eBack(o.pop) : 1; ctx.scale(sc, sc);
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.roundRect(-pw / 2 + 8, -ph / 2 + 10, pw, ph, 18); ctx.fill();
+  ctx.fillStyle = o.bg || '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, 18); ctx.fill(); ctx.stroke();
+  if (o.tail) { ctx.beginPath(); ctx.moveTo(o.tail * 40 - 30, ph / 2 - 3); ctx.lineTo(o.tail * 110, ph / 2 + 70); ctx.lineTo(o.tail * 40 + 30, ph / 2 - 3); ctx.fill(); ctx.stroke(); ctx.fillRect(o.tail * 40 - 27, ph / 2 - 8, 54, 8); }
+  ctx.fillStyle = o.col || INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 4); ctx.restore(); }
+function stamp(s, x, y, size, k, col = '#c0281c') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(-0.07); const sc = 1.6 - 0.6 * eOut(k * 2.5); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 4);
+  ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 16; ctx.strokeStyle = '#fffaf0'; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0);
+  const tw = ctx.measureText(s).width; ctx.lineWidth = 7; ctx.strokeStyle = col; ctx.strokeRect(-tw / 2 - 30, -size * 0.65, tw + 60, size * 1.3); ctx.restore(); }
+// ---------------- cast: both in tuxedos (gala), caricature heads
+const kit = (shirt, trim, shorts, sock, num, boot = '#111') => ({ shirt, sleeve: shirt, cuff: trim, collar: trim, shorts, sock, sockShade: sock, sockBand: shirt, boot, num });
+const shadeOf = h => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * 0.8).toString(16).padStart(2, '0')).join('');
+const BASE = { yamal: Object.assign({}, CH.mate1, { kit: Object.assign(kit('#a50044', '#004d98', '#004d98', '#004d98', '#ffd60a'), { stripes: '#004d98' }), num: '10', numSize: 56, name: 'YAMAL' }),
+  mbappe: Object.assign({}, CH.mate2, { kit: kit('#f7f7f7', '#c9a227', '#f7f7f7', '#f7f7f7', '#1b2a5c', '#f2f2f2'), num: '10', numSize: 56, name: 'MBAPPÉ' }),
+  raphinha: Object.assign({}, CH.mate3, { kit: Object.assign(kit('#a50044', '#004d98', '#004d98', '#004d98', '#ffd60a'), { stripes: '#004d98' }), num: '11', numSize: 56, name: 'RAPHINHA' }),
+  // DEMBÉLÉ (med, code likeness): dark skin, short black twists, thin beard + moustache, slim, PSG navy #10
+  dembele: Object.assign({}, CH.mate4, { kit: kit('#0b1f4d', '#d6203a', '#0b1f4d', '#0b1f4d', '#ffffff'), num: '10', numSize: 56, name: 'DEMBÉLÉ', shoulderW: 70,
+    head: { R: 100, hair: 'twists', hairCol: '#0d0d0d', twistH: -0.02, beard: 'trim', beardCol: '#141010', faceH: 1.06, faceW: 0.92, jaw: 0.45, chin: 0.5, browW: 0.12, browCol: '#111', iris: '#2a1a10', nose: 0.45, mouthW: 1.12, earSize: 1.05 } }),
+  // PSG PRESIDENT NASSER AL-KHELAIFI (code likeness, med): short dark hair, short salt-and-pepper beard, dark suit, PSG tie
+  pres: Object.assign({}, CH.mate4, { kit: kit('#20222e', '#f2f2f2', '#20222e', '#20222e', '#20222e', '#0a0a0a'), num: '', numSize: 10, name: 'AL-KHELAIFI',
+    head: { R: 100, hair: 'sidepart', hairCol: '#1e1e1e', stubble: true, faceW: 1.06, faceH: 1.0, jaw: 0.85, chin: 0.7, browW: 0.15, browCol: '#1a1a1a', iris: '#2a1a10', nose: 0.45, mouthW: 1.05 } }),
+  // VALVERDE (med, code likeness): light-olive skin, short dark-brown hair, light beard stubble, strong jaw
+  valverde: Object.assign({}, CH.mate4, { kit: kit('#f7f7f7', '#c9a227', '#f7f7f7', '#f7f7f7', '#1b2a5c', '#f2f2f2'), num: '8', numSize: 56, name: 'VALVERDE', head: { R: 100, hair: 'short', hairCol: '#3a2616', stubble: true, faceH: 1.08, faceW: 0.95, jaw: 0.75, chin: 0.6, browW: 0.14, browCol: '#2a1a10', iris: '#3a2416', nose: 0.45, mouthW: 1.0 } }),
+  // BELLINGHAM (med, code likeness): light-brown skin, black buzz cut, heavy brows, light stubble, broad
+  bellingham: Object.assign({}, CH.mate4, { kit: kit('#f7f7f7', '#c9a227', '#f7f7f7', '#f7f7f7', '#1b2a5c', '#f2f2f2'), num: '5', numSize: 56, name: 'BELLINGHAM', shoulderW: 82, head: { R: 100, hair: 'buzz', hairCol: '#141010', stubble: true, faceH: 1.06, faceW: 0.95, jaw: 0.75, chin: 0.6, browW: 0.16, browCol: '#141010', iris: '#2a1a10', nose: 0.42, mouthW: 1.05 } }),
+  // VINÍCIUS (med, code likeness): dark skin, short black twists, slim, big grin
+  vini: Object.assign({}, CH.mate4, { kit: kit('#f7f7f7', '#c9a227', '#f7f7f7', '#f7f7f7', '#1b2a5c', '#f2f2f2'), num: '7', numSize: 56, name: 'VINÍCIUS', shoulderW: 68, head: { R: 100, hair: 'twists', hairCol: '#0d0d0d', twistH: 0.04, faceH: 1.06, faceW: 0.9, jaw: 0.4, chin: 0.5, browW: 0.11, browCol: '#111', iris: '#2a1a10', nose: 0.45, mouthW: 1.2, earSize: 1.08 } }),
+  // GORDON (med, code likeness): fair skin, brown hair swept up, light stubble, lean
+  gordon: Object.assign({}, CH.mate4, { kit: Object.assign(kit('#a50044', '#004d98', '#004d98', '#004d98', '#ffd60a'), { stripes: '#004d98' }), num: '', numSize: 10, name: 'GORDON', shoulderW: 70, head: { R: 100, hair: 'swept', hairCol: '#5a3a22', stubble: true, faceH: 1.1, faceW: 0.92, jaw: 0.7, chin: 0.6, browW: 0.13, browCol: '#3a2616', iris: '#4a3018', nose: 0.42, mouthW: 1.0 } }),
+  // ADEYEMI (med, code likeness): brown skin, short dark twists, slim and quick
+  adeyemi: Object.assign({}, CH.mate4, { kit: Object.assign(kit('#a50044', '#004d98', '#004d98', '#004d98', '#ffd60a'), { stripes: '#004d98' }), num: '', numSize: 10, name: 'ADEYEMI', shoulderW: 68, head: { R: 100, hair: 'twists', hairCol: '#1a1410', twistH: 0.0, faceH: 1.04, faceW: 0.92, jaw: 0.45, chin: 0.5, browW: 0.12, browCol: '#111', iris: '#2a1a10', nose: 0.42, mouthW: 1.08 } }),
+  // GABRIEL JESUS (med, code likeness): light-brown skin, short black hair, stubble, compact
+  jesus: Object.assign({}, CH.mate4, { kit: Object.assign(kit('#a50044', '#004d98', '#004d98', '#004d98', '#ffd60a'), { stripes: '#004d98' }), num: '', numSize: 10, name: 'JESUS', head: { R: 100, hair: 'short', hairCol: '#141010', stubble: true, faceH: 1.0, faceW: 0.98, jaw: 0.6, chin: 0.55, browW: 0.14, browCol: '#141010', iris: '#2a1a10', nose: 0.45, mouthW: 1.12 } }),
+  // MAN UNITED (code likeness; Bruno from cast/mu_lfc_likeness.js)
+  bruno: Object.assign({}, CH.mate4, { kit: kit('#da291c', '#ffffff', '#ffffff', '#111111', '#ffffff'), num: '8', numSize: 56, name: 'FERNANDES', head: { R: 100, hair: 'fade', quiff: 0.5, hairCol: '#3a2616', stubble: true, faceH: 1.14, faceW: 0.9, jaw: 0.5, chin: 0.6, chinPoint: 0.3, browW: 0.16, browArch: 0.5, browCol: '#2a1a10', eyeShape: 'almond', lidBase: 0.12, nose: 0.35, noseLen: 1.15, mouthW: 1.1, iris: '#3a2416' } }),
+  lammens: Object.assign({}, CH.mate4, { kit: kit('#2fbf71', '#111', '#111', '#2fbf71', '#111'), num: '', numSize: 10, name: 'LAMMENS', leg: 122, head: { R: 100, hair: 'short', hairCol: '#6b4a2a', faceH: 1.08, faceW: 0.94, jaw: 0.6, browW: 0.12, browCol: '#5a3a22', iris: '#4a6fa5', nose: 0.4, mouthW: 1.0 } }),
+  amad: Object.assign({}, CH.mate4, { kit: kit('#da291c', '#ffffff', '#ffffff', '#111111', '#ffffff'), num: '', numSize: 10, name: 'AMAD', leg: 98, shoulderW: 64, head: { R: 98, hair: 'buzz', hairCol: '#111', faceH: 1.0, faceW: 0.92, jaw: 0.4, browW: 0.11, browCol: '#111', iris: '#2a1a10', nose: 0.42, mouthW: 1.1 } }),
+  tielemans: Object.assign({}, CH.mate4, { kit: kit('#da291c', '#ffffff', '#ffffff', '#111111', '#ffffff'), num: '', numSize: 10, name: 'TIELEMANS', head: { R: 100, hair: 'short', hairCol: '#7a5230', stubble: true, faceH: 1.06, faceW: 0.96, jaw: 0.65, browW: 0.13, browCol: '#6a4422', iris: '#5a7a5a', nose: 0.42, mouthW: 1.0 } }),
+  j1999: Object.assign({}, CH.mate2, { kit: kit('#da291c', '#ffffff', '#ffffff', '#111111', '#ffffff'), num: '99', numSize: 52, name: '1999' }),
+  j2013: Object.assign({}, CH.mate3, { kit: kit('#da291c', '#111111', '#ffffff', '#111111', '#ffffff'), num: '13', numSize: 52, name: '2013' }),
+  fan: Object.assign({}, CH.mate1, { kit: kit('#da291c', '#111', '#2a2a33', '#2a2a33', '#fff'), num: '', numSize: 10, name: '', head: { R: 100, hair: 'short', hairCol: '#cfcfcf', faceH: 1.0, faceW: 1.0, jaw: 0.6, browW: 0.14, browCol: '#cfcfcf', iris: '#3a2416', nose: 0.5, mouthW: 1.0 } }),
+  keeper: Object.assign({}, CH.mate1, { kit: kit('#3d5a3d', '#3d5a3d', '#3d5a3d', '#3d5a3d', '#fff'), num: '', numSize: 10, name: '', head: { R: 100, hair: 'bald', hairCol: '#777', faceH: 1.0, faceW: 1.05, jaw: 0.7, browW: 0.14, browCol: '#555', iris: '#3a2416', nose: 0.5, mouthW: 1.0 } }),
+  pochettino: Object.assign({}, CH.mate1, { kit: kit('#1b2340', '#1b2340', '#2a2a33', '#2a2a33', '#fff', '#111'), num: '', numSize: 10, name: '' }),
+  ronaldo: Object.assign({}, CH.mate4, { kit: kit('#f5d000', '#1f3f8f', '#1f3f8f', '#f5d000', '#1f3f8f'), num: '7', numSize: 56, name: 'RONALDO' }) };
+CAST_SKIN.dembele = '#5a3622'; CAST_SKIN.valverde = '#d9a27c'; CAST_SKIN.bellingham = '#a8724c'; CAST_SKIN.vini = '#5a3622'; CAST_SKIN.gordon = '#f1c7a5'; CAST_SKIN.adeyemi = '#7a4a2e'; CAST_SKIN.jesus = '#a8724c'; CAST_SKIN.lammens = '#f1c7a5'; CAST_SKIN.amad = '#5a3622'; CAST_SKIN.tielemans = '#f1c7a5'; CAST_SKIN.j1999 = '#e9b48a'; CAST_SKIN.j2013 = '#c98a5e'; CAST_SKIN.fan = '#e9b48a'; CAST_SKIN.keeper = '#c98a5e'; CAST_SKIN.pres = '#c49470';
+const CC = {}; for (const k in BASE) CC[k] = Object.assign({}, BASE[k], { arm: BASE[k].arm * 0.82, armW: BASE[k].armW * 1.35, skin: CAST_SKIN[k], shade: shadeOf(CAST_SKIN[k]) });
+const SC = { yamal: 1.0, mbappe: 1.05, raphinha: 1.0, ronaldo: 1.05, dembele: 1.08, pres: 1.05, valverde: 1.05, bellingham: 1.08, vini: 1.02, gordon: 1.04, adeyemi: 1.0, jesus: 0.96, bruno: 1.05, lammens: 1.05, amad: 0.95, tielemans: 1.02, j1999: 1.0, j2013: 1.0, fan: 1.0, keeper: 1.0, pochettino: 1.05 };
+const lay = n => { const C = CC[n], hipY = -C.leg * 0.95, shY = hipY - C.torsoH; return { hipY, shY, fs: [C.shoulderW * 0.8, shY + 30], bs: [-C.shoulderW * 0.72, shY + 30] }; };
+function W2(o, lx, ly) { const s = o.s, f = o.f || 1, r = o.lean || 0, X = lx * s * f, Y = ly * s; return [o.x + X * Math.cos(r) - Y * Math.sin(r), o.y + X * Math.sin(r) + Y * Math.cos(r)]; }
+function reach(n, o, side, tx, ty) { const L = lay(n), p = side === 'f' ? L.fs : L.bs, S = W2(o, p[0], p[1]), r = o.lean || 0, f = o.f || 1;
+  const dx = tx - S[0], dy = ty - S[1], lx = (dx * Math.cos(-r) - dy * Math.sin(-r)) / f, ly = dx * Math.sin(-r) + dy * Math.cos(-r);
+  const a = Math.atan2(lx, ly) * 180 / Math.PI; return [a - 10, a + 10]; }
+const handAt = (n, o, side, dist = 0.95) => { const L = lay(n), C = CC[n], p = side === 'f' ? L.fs : L.bs, S = W2(o, p[0], p[1]); return S; };   // shoulder (for aiming)
+function CB(n, o, t, ph = 0) { const k = o.life ?? 1, sw = Math.sin(t * 2.1 + ph);
+  const pose = o.pose || { bArm: [-18 + sw * 6 * k, -8], fArm: [18 - sw * 6 * k, 8], bLeg: [-8, -4], fLeg: [8, 4] };
+  const q = Object.assign({ s: SC[n] }, o);
+  chibi.draw(ctx, CC[n], pose, CODEH.has(n) ? (CODEX[o.expr] || 'neutral') : 'neutral', q.x + Math.sin(t * 0.9 + ph) * 4 * k, q.y - (o.hop || 0), q.s, { f: o.f || 1, lean: (o.lean || 0) + Math.sin(t * 1.3 + ph) * 0.015 * k, sq: (o.sq || 0) + Math.sin(t * 3.1 + ph) * 0.012 * k,
+    headTilt: (o.tilt || 0) + Math.sin(t * 1.7 + ph) * 0.05 * k, hands: o.hands, headFn: CODEH.has(n) ? undefined : CASTIMG.head(ctx, n, o.expr || 'smug', { collar: CC[n].kit.collar }) }); return;
+  // bow tie + shirt front over the collar
+  const L = lay(n), b = W2(q, 0, L.shY + 26); ctx.save(); ctx.translate(b[0], b[1]); ctx.rotate(q.lean || 0); const z = q.s;
+  ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.moveTo(-26 * z, -6 * z); ctx.lineTo(26 * z, -6 * z); ctx.lineTo(0, 70 * z); ctx.closePath(); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-30 * z, -14 * z); ctx.lineTo(-30 * z, 14 * z); ctx.closePath(); ctx.moveTo(0, 0); ctx.lineTo(30 * z, -14 * z); ctx.lineTo(30 * z, 14 * z); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, 7 * z, 0, 7); ctx.fill(); ctx.restore(); }
+
+
+
+
+
+
+
+
+// ---------------- Ep48 THE BEES (facts: ep48/facts.md). Man United 0-4 Brentford ("the Bees"), Pochettino's home debut, a week after 0-4 at Liverpool.
+// Wilson 2 (first 19'), Ajer 82' (corner), Schade 90+. Brentford's first win at Old Trafford in 89 years. United 19th, 8 pts, 9 league games without a win.
+const CODEX = { smug: 'smug', strain: 'strain', shock: 'shock', angry: 'angry', laugh: 'happy', cry: 'sad', deadpan: 'bored', sad: 'sad', scared: 'shock' };
+const T = { A: 0, B: 3.2, g1: 5.4, C: 6.8, sting1: 7.6, g2: 8.4, D: 9.8, E: 13.0, g3: 15.2, F: 16.4, g4: 18.3, old: 18.9, G: 20.0, land: 21.6, sting2: 22.3, H: 24.0, END: 29.4 };
+const GROUND = 1480, GOALX = 120;
+function handPos(n, o, side, ang) { const L = lay(n), C = CC[n], p = side === 'f' ? L.fs : L.bs, r = Math.PI / 180, a = C.arm * 0.5; return W2(o, p[0] + (Math.sin(ang[0] * r) + Math.sin(ang[1] * r)) * a, p[1] + (Math.cos(ang[0] * r) + Math.cos(ang[1] * r)) * a); }
+function headAt(n, o) { const L = lay(n), R = (CC[n].head && CC[n].head.R) || 100; return W2(o, 0, L.shY - R * 0.95); }
+function pop(txt, x, y, k, col = '#ffd23f', size = 110) { if (k < 0 || k > 1) return; ctx.save(); ctx.globalAlpha = 1 - k * k; ctx.font = `400 ${size + k * 30}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.fillStyle = col; ctx.strokeText(txt, x, y - k * 60); ctx.fillText(txt, x, y - k * 60); ctx.restore(); }
+function ball(x, y, r = 28, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = i * 1.2566; ctx.lineTo(Math.cos(a) * r * 0.38, Math.sin(a) * r * 0.38); } ctx.fill(); ctx.restore(); }
+const P = { run: (t, sp = 16) => ({ bArm: [-50 * Math.sin(t * sp), -30], fArm: [50 * Math.sin(t * sp), 30], bLeg: [-40 * Math.sin(t * sp), -20], fLeg: [40 * Math.sin(t * sp), 20] }), up: { bArm: [-160, -170], fArm: [160, 170], bLeg: [-8, -4], fLeg: [8, 4] },
+  swat: t => ({ bArm: [-14, -6], fArm: [120 + Math.sin(t * 30) * 50, 150], bLeg: [-8, -4], fLeg: [8, 4] }), panic: t => ({ bArm: [-150 + Math.sin(t * 25) * 20, -170], fArm: [150 - Math.sin(t * 25) * 20, 170], bLeg: [-45 * Math.sin(t * 18), -20], fLeg: [45 * Math.sin(t * 18), 20] }),
+  give: { bArm: [-14, -6], fArm: [80, 100], bLeg: [-8, -4], fLeg: [8, 4] }, thumbs: { bArm: [-14, -6], fArm: [150, 170], bLeg: [-8, -4], fLeg: [8, 4] }, hop: { bArm: [-150, -170], fArm: [150, 170], bLeg: [-40, -80], fLeg: [40, 80] } };
+// ---------- a Brentford bee: red-and-white striped body, black head, flapping wings, stinger, name sash
+function bee(x, y, s, t, name, f = -1, ph = 0) { ctx.save(); ctx.translate(x, y); ctx.scale(s * f, s); const fl = Math.sin(t * 80 + ph);
+  ctx.fillStyle = 'rgba(220,240,255,.75)'; ctx.strokeStyle = INK; ctx.lineWidth = 3; for (const k of [-1, 1]) { ctx.save(); ctx.rotate(-0.4 * k + fl * 0.35); ctx.beginPath(); ctx.ellipse(6 * k, -34, 18, 30, 0.3 * k, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, 46, 30, 0, 0, 7); ctx.clip(); for (let i = -3; i < 4; i++) { ctx.fillStyle = i % 2 ? '#e30613' : '#ffffff'; ctx.fillRect(i * 14 - 7, -40, 14, 80); } ctx.restore();
+  ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(0, 0, 46, 30, 0, 0, 7); ctx.stroke(); ctx.fillStyle = '#1a1a1a'; ctx.beginPath(); ctx.moveTo(44, -6); ctx.lineTo(64, 0); ctx.lineTo(44, 6); ctx.fill();
+  ctx.beginPath(); ctx.arc(-50, -6, 22, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-58, -12, 8, 0, 7); ctx.fill(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-61, -12, 4, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-56, -26); ctx.quadraticCurveTo(-66, -44, -74, -46); ctx.moveTo(-46, -27); ctx.quadraticCurveTo(-50, -46, -58, -52); ctx.stroke();
+  ctx.restore(); if (name) { ctx.save(); ctx.font = `400 ${Math.round(34 * s)}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.fillStyle = '#fff'; ctx.strokeText(name, x, y - 62 * s); ctx.fillText(name, x, y - 62 * s); ctx.restore(); } }
+function swarm(t, cx, cy, n, spread, shape) { for (let i = 0; i < n; i++) { let dx = Math.sin(t * 3.1 + i * 1.7) * spread + Math.cos(t * 2.3 + i) * spread * 0.5, dy = Math.cos(t * 2.7 + i * 2.3) * spread * 0.6;
+    if (shape) { const p = shape(i, n); dx = lerp(dx, p[0], shape.k); dy = lerp(dy, p[1], shape.k); } bee(cx + dx, cy + dy, 0.7, t, null, Math.sin(t * 2 + i) > 0 ? -1 : 1, i); } }
+function veil(n, o) { const h = headAt(n, o), z = o.s; ctx.save(); ctx.translate(h[0], h[1]); ctx.fillStyle = '#e9e2c8'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(0, -110 * z, 150 * z, 34 * z, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(0, -130 * z, 80 * z, 46 * z, 0, Math.PI, 0); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(40,40,40,.12)'; ctx.beginPath(); ctx.moveTo(-140 * z, -104 * z); ctx.lineTo(140 * z, -104 * z); ctx.lineTo(120 * z, 120 * z); ctx.lineTo(-120 * z, 120 * z); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.14)'; ctx.lineWidth = 2; for (let i = -6; i <= 6; i++) { ctx.beginPath(); ctx.moveTo(i * 22 * z, -104 * z); ctx.lineTo(i * 19 * z, 120 * z); ctx.stroke(); } ctx.restore(); }
+const BGS = {}; function stadium(t) { if (!BGS.c) { const c = document.createElement('canvas'); c.width = W + 1200; c.height = H + 1800; const g = c.getContext('2d'); g.translate(600, 900);
+    const sky = g.createLinearGradient(0, -900, 0, 700); sky.addColorStop(0, '#7f9cc4'); sky.addColorStop(1, '#c9d6e6'); g.fillStyle = sky; g.fillRect(-600, -900, W + 1200, H + 1800);
+    g.fillStyle = '#3a3a44'; g.fillRect(-600, 120, W + 1200, 80); g.fillStyle = '#fff'; g.font = '400 64px Bangers, Impact'; g.textAlign = 'center'; g.fillText('OLD TRAFFORD', 540, 182);
+    g.fillStyle = '#b0171c'; g.fillRect(-600, 200, W + 1200, 620); for (let r = 0; r < 10; r++) for (let i = 0; i < 46; i++) { g.fillStyle = (i * 3 + r) % 5 ? '#d02a24' : '#f0e6e6'; g.beginPath(); g.arc(-580 + i * 52 + (r % 2) * 26, 240 + r * 58, 21, 0, 7); g.fill(); }
+    g.fillStyle = '#3b9a42'; g.fillRect(-600, 830, W + 1200, 1600); g.fillStyle = '#358e3c'; for (let i = 0; i < 14; i++) g.fillRect(-600, 830 + i * 120, W + 1200, 60);
+    g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 8; g.beginPath(); g.moveTo(-600, 900); g.lineTo(W + 600, 900); g.stroke(); BGS.c = c; }
+  ctx.drawImage(BGS.c, -600, -900); }
+function goal() { ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(GOALX + 100, GROUND); ctx.lineTo(GOALX + 100, 1170); ctx.lineTo(GOALX - 80, 1150); ctx.lineTo(GOALX - 80, GROUND); ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 2;
+  for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(GOALX - 80 + i * 22, 1150 + i * 2); ctx.lineTo(GOALX - 80 + i * 22, GROUND); ctx.stroke(); } for (let j = 0; j < 12; j++) { ctx.beginPath(); ctx.moveTo(GOALX - 80, 1160 + j * 28); ctx.lineTo(GOALX + 100, 1170 + j * 26); ctx.stroke(); } ctx.restore(); }
+function boo(t) { if (t < T.F || t >= T.G) return; ctx.save(); ctx.font = `400 64px ${FONT}`; ctx.textAlign = 'center'; for (let i = 0; i < 5; i++) { const k = ((t * 0.9 + i / 5) % 1); ctx.globalAlpha = 1 - k; ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.fillStyle = '#fff'; const x = 120 + i * 210, y = 560 - k * 120; ctx.strokeText('BOO!', x, y); ctx.fillText('BOO!', x, y); } ctx.restore(); }
+// a goal: the named bee pushes the ball into the net
+function beeGoal(t, t0, x0, name, y0 = GROUND - 30) { const d = t - t0 + 1.0; if (d < 0 || d > 1.6) return; const k = clamp(d / 1.0), bx = lerp(x0, GOALX + 20, eIO(k)); ball(bx, y0 + (GROUND - 30 - y0) * k, 28, -d * 12); bee(bx + 100, y0 - 70 + (GROUND - 30 - y0) * k + Math.sin(t * 9) * 10, 1.5, t, name); }
+// ---------- scene
+function scene(t) { stadium(t); boo(t);
+  if (t >= T.G) return finale(t);
+  if (t < T.B) { // cold open: Pochettino, home debut, plaster from Liverpool
+    ctx.save(); ctx.translate(540, 900); ctx.rotate(-0.03); ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.fillRect(-380, -80, 760, 150); ctx.strokeRect(-380, -80, 760, 150); ctx.font = `400 92px ${FONT}`; ctx.fillStyle = '#c0281c'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('HOME DEBUT 🏠', 0, 0); ctx.restore();
+    const o = { x: 540, y: GROUND, f: 1, s: 1.25 }; CB('pochettino', Object.assign({}, o, { expr: t < 1.7 ? 'sad' : 'smug', pose: t > 1.9 ? P.thumbs : undefined }), t, 0.3); const h = headAt('pochettino', o);
+    ctx.save(); ctx.translate(h[0] + 40, h[1] - 70); ctx.rotate(0.5); ctx.fillStyle = '#f0c8a0'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.fillRect(-60, -20, 120, 40); ctx.strokeRect(-60, -20, 120, 40); ctx.fillStyle = '#c0281c'; ctx.font = `400 28px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('0-4', 0, 2); ctx.restore(); return; }
+  goal();
+  const vF = t >= T.D, chase = t >= T.F && t < T.g4 + 0.2;
+  // Lammens (code likeness) in goal
+  let lo = { x: GOALX + 170, y: GROUND, f: 1, s: 1.0 }, lex = 'smug', lpose; if (t >= T.sting1 && t < T.sting1 + 0.9) { const d = t - T.sting1; lo.y = GROUND - Math.sin(clamp(d / 0.7) * Math.PI) * 300; lex = 'shock'; lpose = P.hop; }
+  if (t >= T.g3 - 0.4 && t < T.F) { lex = 'shock'; lpose = P.panic(t); }
+  if (chase) { lo.x = lerp(GOALX + 170, 1400, clamp((t - T.F - 0.2) / 1.4)); lo.f = 1; lpose = P.panic(t); lex = 'shock'; }
+  if (!(t >= T.F + 1.6 && t < T.G)) { CB('lammens', Object.assign({}, lo, { expr: lex, pose: lpose }), t, 0.6); if (vF) veil('lammens', lo); }
+  // Amad + Bruno
+  const ao = { x: chase ? lerp(560, 1500, clamp((t - T.F) / 1.4)) : 560, y: GROUND, f: 1, s: 0.95 }; if (!(t >= T.F + 1.5 && t < T.G)) { CB('amad', Object.assign({}, ao, { expr: chase ? 'shock' : 'angry', pose: chase ? P.panic(t) : undefined }), t, 1.1); if (vF) veil('amad', ao); }
+  const swatting = (t > 3.9 && t < 4.9) || (t > T.C + 0.2 && t < T.sting1);
+  const bo = { x: chase ? lerp(820, 1600, clamp((t - T.F - 0.1) / 1.4)) : 820, y: GROUND, f: chase ? 1 : -1, s: 1.1 };
+  if (!(t >= T.F + 1.6 && t < T.G)) { CB('bruno', Object.assign({}, bo, { expr: chase ? 'shock' : t < T.g1 ? 'smug' : t < T.D ? 'angry' : t < T.g3 ? 'smug' : 'shock', pose: chase ? P.panic(t) : swatting ? P.swat(t) : t >= T.g2 && t < T.D ? { bArm: [-110, -100], fArm: [110, 100], bLeg: [-12, -6], fLeg: [12, 6] } : undefined }), t, 0.2); if (vF) veil('bruno', bo); }
+  // half-time: Pochettino hands out beekeeper hats
+  if (t >= T.D && t < T.E) { const po = { x: 1000, y: GROUND, f: -1, s: 1.05 }; CB('pochettino', Object.assign({}, po, { expr: 'smug', pose: t < T.D + 1.6 ? P.give : P.thumbs }), t, 0.8); veil('pochettino', po); }
+  // goal 1: a single bee, Bruno swats and misses
+  if (t >= T.B && t < T.C) { const d = t - T.B; if (t < T.g1 - 1.0) bee(lerp(1200, 700, clamp(d / 1.2)) + Math.sin(t * 6) * 60, 1000 + Math.cos(t * 5) * 80, 1.6, t, 'WILSON'); else beeGoal(t, T.g1, 760, 'WILSON'); }
+  if (t >= T.B && t < T.g1 - 1.0) ball(760, GROUND - 28, 28, 0);
+  // goal 2: the bee stings Lammens, the ball rolls in
+  if (t >= T.C && t < T.D) { if (t < T.sting1) { const k = clamp((t - T.C) / (T.sting1 - T.C)); bee(lerp(1100, lo.x - 40, eIO(k)), lerp(1000, GROUND - 120, eIO(k)), 1.6, t, 'WILSON'); } else beeGoal(t, T.g2, 520, 'WILSON'); }
+  // goal 3: 82' corner — the swarm forms an arrow, AJER heads it in
+  if (t >= T.E && t < T.F) { const k = clamp((t - T.E - 0.4) / 0.8); const arrow = (i, n) => { const a = i / n; return a < 0.6 ? [-(a / 0.6) * 520, 0] : [-((a - 0.6) / 0.4) * 140, ((i % 2) ? 1 : -1) * ((a - 0.6) / 0.4) * 140]; }; arrow.k = k;
+    swarm(t, 760, 1060, 26, 160, arrow); if (t > T.g3 - 1.2) beeGoal(t, T.g3, 700, 'AJER', 1040); else { ball(980, lerp(1500, 1040, clamp((t - T.E) / 0.8)), 28, t * 6); }
+    ctx.save(); ctx.font = `400 50px ${FONT}`; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.textAlign = 'center'; ctx.strokeText('CORNER ⚑', 960, 1580); ctx.fillText('CORNER ⚑', 960, 1580); ctx.restore(); }
+  // stoppage time: the whole swarm chases everyone off; SCHADE walks it into an empty net
+  if (t >= T.F && t < T.G) { swarm(t, lerp(400, 1500, clamp((t - T.F) / 1.6)), 1150, 40, 220); if (t > T.g4 - 1.0) beeGoal(t, T.g4, 800, 'SCHADE');
+    if (t >= T.old) { const k = eOut(clamp((t - T.old) / 0.6)), x = lerp(1250, 760, k); bee(x, 1100 + Math.sin(t * 3) * 8, 1.8, t, null); ctx.save(); ctx.strokeStyle = '#6b4a2a'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x - 30, 1120); ctx.lineTo(x - 50, 1260); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(x - 70, 1060, 30, 14, 0, 0, 7); ctx.fill(); ctx.translate(x + 10, 920); ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(-300, -80, 600, 150, 14); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.font = `400 56px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('FINALLY! (89 YEARS) 👴', 0, -6); ctx.restore(); } } }
+function finale(t) { // two scoreboards, the real quote, the sting; then the table and the honey jar
+  const sb = (x, top, bot) => { ctx.save(); ctx.translate(x, 700); ctx.fillStyle = '#14161f'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-210, -110, 420, 220, 16); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffd23f'; ctx.font = `400 40px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(top, 0, -55); ctx.fillStyle = '#fff'; ctx.font = `400 90px ${FONT}`; ctx.fillText(bot, 0, 30); ctx.restore(); };
+  if (t < T.H) { sb(280, 'LAST WEEK · LIVERPOOL', '4-0'); sb(800, 'TODAY · BRENTFORD', '0-4');
+    const o = { x: 540, y: GROUND, f: 1, s: 1.25 }, stung = t >= T.sting2; CB('pochettino', Object.assign({}, o, { expr: stung ? 'cry' : t < T.land ? 'deadpan' : 'shock', pose: stung ? P.up : undefined }), t, 0.3); const h = headAt('pochettino', o);
+    if (stung) { const k = eBack(clamp((t - T.sting2) / 0.4)); ctx.save(); ctx.fillStyle = '#e8503a'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(h[0] + 10, h[1] + 40, Math.max(0.1, 60 * k), 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.arc(h[0] - 10, h[1] + 20, Math.max(0.1, 16 * k), 0, 7); ctx.fill(); ctx.restore(); }
+    const bk = clamp((t - T.G - 0.6) / (T.land - T.G - 0.6)); if (t < T.sting2 + 0.4) bee(lerp(1100, h[0] + 60, eIO(bk)) + Math.sin(t * 7) * 40 * (1 - bk), lerp(500, h[1] + 30, eIO(bk)), 1.3, t, null); else bee(lerp(h[0] + 60, 1300, clamp((t - T.sting2 - 0.4) / 0.8)), h[1] - 100, 1.3, t, null);
+    return; }
+  // table + bees fly off with the honey jar '3 POINTS'
+  ctx.save(); ctx.translate(540, 760); ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-420, -190, 840, 380, 20); ctx.fill(); ctx.stroke(); ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  ctx.font = `400 50px ${FONT}`; ctx.fillStyle = INK; ctx.fillText('PREMIER LEAGUE', -380, -130); ctx.font = `400 62px ${FONT}`; ctx.fillStyle = '#e30613'; ctx.fillText('5  BRENTFORD  20 pts 🐝', -380, -40); ctx.fillStyle = '#c0281c'; ctx.fillText('19 MAN UTD  8 pts', -380, 50);
+  ctx.font = `400 38px ${FONT}`; ctx.fillStyle = INK; ctx.fillText('9 league games without a win', -380, 130); ctx.restore();
+  const k = clamp((t - T.H - 0.4) / 2.6), jx = lerp(300, 1250, k), jy = lerp(1250, 380, k) + Math.sin(t * 4) * 20; ctx.save(); ctx.translate(jx, jy); ctx.fillStyle = '#f2a516'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-70, -80, 140, 160, 24); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#c0281c'; ctx.fillRect(-76, -96, 152, 30); ctx.strokeRect(-76, -96, 152, 30);
+  ctx.fillStyle = '#fffaf0'; ctx.fillRect(-56, -30, 112, 70); ctx.fillStyle = INK; ctx.font = `400 30px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('3', 0, -10); ctx.fillText('POINTS', 0, 22); ctx.restore(); bee(jx - 90, jy - 110, 0.7, t, null, 1); bee(jx + 90, jy - 110, 0.7, t, null, -1, 2);
+  const po = { x: 360, y: GROUND, f: 1, s: 1.1 }, bo = { x: 760, y: GROUND, f: -1, s: 1.1 }; CB('pochettino', Object.assign({}, po, { expr: 'cry' }), t, 0.3); const h = headAt('pochettino', po); ctx.fillStyle = '#e8503a'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(h[0] + 10, h[1] + 40, 50, 0, 7); ctx.fill(); ctx.stroke();
+  CB('bruno', Object.assign({}, bo, { expr: 'deadpan' }), t, 0.2); const bh = headAt('bruno', bo); ctx.fillStyle = '#e8503a'; for (const [dx, dy] of [[-40, -20], [30, 10], [-10, 50]]) { ctx.beginPath(); ctx.arc(bh[0] + dx, bh[1] + dy, 16, 0, 7); ctx.fill(); ctx.stroke(); } }
+function scorebug(t) { if (t < T.B || t >= T.G) return; const s = t < T.g1 ? '0-0' : t < T.g2 ? '0-1' : t < T.g3 ? '0-2' : t < T.g4 ? '0-3' : '0-4', m = t < T.g1 ? "15'" : t < T.g2 ? "19'" : t < T.E ? 'HT' : t < T.g3 ? "82'" : t < T.g4 ? "88'" : '90+';
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 420); ctx.fillStyle = 'rgba(10,12,28,.92)'; ctx.beginPath(); ctx.roundRect(-330, -50, 660, 100, 16); ctx.fill(); ctx.font = `400 54px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText(`MAN UTD ${s} BRENTFORD`, -20, 2); ctx.fillStyle = '#ffd23f'; ctx.font = `400 38px ${FONT}`; ctx.fillText(m, 280, 2); ctx.restore(); }
+function frame(t) { const S = () => scene(t);
+  if (t < T.B) SHOT.cu(ctx, S, { x: 540, y: 1120, zoom: lerp(1.3, 1.15, t / T.B) });
+  else if (t < T.C) SHOT.wide(ctx, S, { x: 560, y: 1150, zoom: 0.9 });
+  else if (t < T.D) SHOT.low(ctx, S, { x: 420, y: 1250, zoom: 1.05, lift: 0 });
+  else if (t < T.E) SHOT.dutch(ctx, S, { x: 700, y: 1150, zoom: 0.95, rot: -0.08 });
+  else if (t < T.F) SHOT.xcu(ctx, S, { x: lerp(820, 420, eIO(clamp((t - T.E - 1.0) / 1.4))), y: 1150, zoom: 1.2 });
+  else if (t < T.G) SHOT.cu(ctx, S, { x: 600, y: 1150, zoom: 0.95 });
+  else if (t < T.H) SHOT.wide(ctx, S, { x: 540, y: 1080, zoom: 1.05 });
+  else SHOT.low(ctx, S, { x: 560, y: 1050, zoom: 0.92, lift: 0 });
+  ctx.setTransform(1, 0, 0, 1, 0, 0); scorebug(t);
+  for (const g of [T.g1, T.g2, T.g3, T.g4]) pop('GOAL 🐝', 540, 760, (t - g) / 0.8, '#ffd23f', 130);
+  pop('SWAT!', 700, 900, (t - 4.3) / 0.6, '#fff', 100); pop('MISS 🤦', 700, 900, (t - 4.9) / 0.6, '#fff', 100); pop('STING! 😱', 420, 820, (t - T.sting1) / 0.8, '#ff6b6b', 120);
+  pop('BZZZZZ 🐝🐝🐝', 540, 760, (t - T.E - 0.3) / 1.0, '#ffd23f', 100); pop('AAAAH! 🏃', 540, 760, (t - T.F - 0.2) / 1.0, '#fff', 120); pop('STING! 😭', 540, 760, (t - T.sting2) / 0.9, '#ff6b6b', 130); }
+const CAPS = [[0.2, 1.7, 'Last week: 0-4 at Liverpool 🤕'], [1.7, T.B, 'Today: Pochettino\'s home debut 🏠'], [T.B + 0.1, T.g1, 'Brentford = the Bees 🐝'], [T.g1, T.C, "19': Wilson 0-1"],
+  [T.C, T.g2, 'Wilson again… 🐝'], [T.g2, T.D, '0-2 before half-time'], [T.D, T.E, 'Half-time plan: beekeeper hats 🧑‍🌾'], [T.E, T.F, "82': the swarm's corner → 0-3"],
+  [T.F, T.old, 'Stoppage time: everyone runs 🏃'], [T.old, T.G, 'First Bees win here in 89 years'], [T.G, T.H, 'Poch: "It doesn\'t look good… 4-0 and 4-0"'],
+  [T.H, T.END, '19th, 8 pts: who\'s to blame? 👇']];
+function hud(t) { for (const c of CAPS) if (t >= c[0] && t < c[1]) card(c[2], 540, t >= T.END - CTA2.DUR ? 1420 : 250, c[2].length > 26 ? 46 : c[2].length > 22 ? 54 : 62, { pop: (t - c[0]) / 0.3, bg: /🤕|🐝|🏃|👇|0-/.test(c[2]) ? '#fff3b0' : '#fffaf0' });
+  ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 40, 1890); }
+const CUTS = [[T.B, 'whip'], [T.C, 'whip'], [T.D, 'flash'], [T.E, 'whip'], [T.F, 'whip'], [T.G, 'leak'], [T.H, 'whip']];
+const SHAKE = [T.g1, T.sting1, T.g2, T.g3, T.g4, T.sting2];
+function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.28)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+window.DURATION = T.END; window.render = function (t) { window.T2T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#7f9cc4'; ctx.fillRect(0, 0, W, H);
+  const hs = SHAKE.reduce((m, a) => Math.max(m, t >= a && t < a + 0.25 ? 14 * (1 - (t - a) / 0.25) : 0), 0);
+  ctx.save(); ctx.translate(Math.sin(t * 91) * hs, Math.cos(t * 77) * hs); frame(t); ctx.restore(); grade(); ctx.setTransform(1, 0, 0, 1, 0, 0); for (const [tc, kind] of CUTS) MOTION.cut(ctx, t, tc, kind);
+  if (!window.NO_HUD) { hud(t); CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1650 }); } };
+if (!location.search.includes('render')) { const t0 = performance.now(); (window.CAST_READY || Promise.resolve()).then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
+</script></body></html>

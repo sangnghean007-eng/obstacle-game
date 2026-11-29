@@ -205,9 +205,11 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U128 | A judge leaps over the desk to imitate the dive (Ep47 v2) | escalation | M |
 | U129 | Goggles and a rubber duck ring dropped on the diver on the podium, quack (Ep47 v2) | callback | M |
 | U130 | On the podium the diver gets slapped by his own teammate, then his coach quoting his real post-match line (Ep47 v3) | rule-of-3 | M |
-| U131 | A club nickname made literal: Brentford arrive as real striped bees and push the ball in (Ep48) | visual pun | L |
-| U132 | One bee → two → a swarm in an arrow formation for a corner (Ep48) | escalation | L |
-| U133 | The manager's half-time plan: beekeeper hats for everyone (Ep48) | visual pun | M |
-| U134 | Swarm chases the whole team off their own pitch; a bee walks it into the empty net (Ep48) | escalation | L |
-| U135 | An old bee with a cane: "Finally! (89 years)" (Ep48) | visual pun | M |
-| U136 | The manager says his real post-match line, then a bee stings his nose (Ep48) | deadpan | M |
+| U131 | The manager's own gift (a honey jar) is what attracts the opponents, nicknamed the Bees (Ep48) | misdirection | L |
+| U132 | Captain swats the bee with a rolled newspaper and BONKs his own keeper (Ep48) | visual pun | M |
+| U133 | Bug spray with the nozzle backwards: green cloud in the keeper's face (Ep48) | escalation | M |
+| U134 | Half-time whiteboard 'PLAN B: 🍯 = TRAP' — the keeper gets stuck in his own trap (Ep48) | callback | L |
+| U135 | Swarm chases the whole team off; fans hold 4-0 AGAIN? / BOO / POCH 🙏 (Ep48) | escalation | M |
+| U136 | An old bee with a walker: "Finally! (89 years)" (Ep48) | visual pun | M |
+| U137 | Press conference: real quote, bee on the mic, swat = mic feedback, sting on the nose (Ep48) | sound gag | M |
+| U138 | The opponents build a hive in your goal: NEW HOME (Ep48) | visual pun | M |

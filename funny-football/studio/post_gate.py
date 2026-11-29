@@ -50,6 +50,13 @@ def check(path):
     if ep and int(ep.group(1)) >= 40 and os.path.exists(scene):
         sc = open(scene).read(); need('cta2.js' in sc and 'CTA2.draw' in sc, 'video has no end-card support call (include ../cta2.js and call CTA2.draw on the last 2.4 s)')
         au = os.path.join(os.path.dirname(scene), 'audio.py'); need(os.path.exists(au) and 'm.cta(' in open(au).read(), 'audio has no CTA sound (m.cta)')
+    # reusable sound (owner 29 Nov: "âm thanh chưa có sự đột phá để mọi người có lý do dùng lại") — from Ep48 on:
+    # audio.py must build a named HOOK (a recognisable, loopable motif), release/ must hold a clean music-only *-sound.mp3, TikTok names the sound
+    if ep and int(ep.group(1)) >= 48 and os.path.exists(scene):
+        au = os.path.join(os.path.dirname(scene), 'audio.py'); rel = os.path.dirname(path)
+        need(os.path.exists(au) and 'HOOK' in open(au).read(), 'audio.py has no named HOOK (build the episode sound around one recognisable, loopable motif)')
+        need(any(f.endswith('-sound.mp3') for f in os.listdir(rel)), 'release/ has no clean music-only *-sound.mp3 for reuse')
+        need(bool(re.search(r'Sound name "[^"]+"', section(md, 'TikTok') or '')), 'TikTok section does not name the sound (Sound name "…")')
     for sec in ('YouTube Shorts', 'TikTok', 'Instagram'):
         b = section(md, sec)
         if b and ep and int(ep.group(1)) >= 41: need('follow' in b.lower(), f'{sec} caption has no follow ask')

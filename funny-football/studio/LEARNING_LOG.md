@@ -18,3 +18,8 @@ Rotation: (a) animation & timing → (b) gag writing → (c) retention & hooks �
 ## 26 Nov 2026: 'Bruno đâu nữa' (Ep46)
 - A code-drawn face for the LEAD character is not recognisable. Leads must use a caricature head sheet (cast/<name>/caric). Made cast/bruno (ElevenLabs gpt-image-2, 185 credits; cut by grid when heads touch).
 - Make the lead do his real signature behaviours (Bruno: captain's armband, skip-hop penalty run-up, arms-wide complaint) so viewers recognise him even before the face.
+
+## 29 Nov — Ep48 remake: variety + a reusable sound (owner: "hình ảnh chưa đa dạng · khung thành chưa hợp lý · đơn điệu · âm thanh chưa có sự đột phá để mọi người dùng lại")
+- One location + one goal mechanic repeated 4× = monotonous. Now: ≥3 locations per episode, props in every beat, and every repeat (goals, hits) must use a DIFFERENT accident with a causal chain (the honey gift → the trap → the hive).
+- Goals are drawn front-on (posts, crossbar, net with depth + bulge), never a crooked side frame.
+- Sound: build each episode around one recognisable, loopable HOOK (public-domain melody or an original riff) arranged in a trending style, with a drop on the key beat; export a clean music-only *-sound.mp3 and name it on TikTok/Reels. Enforced by post_gate (Ep48+).
