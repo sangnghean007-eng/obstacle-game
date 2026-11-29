@@ -204,3 +204,4 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U127 | Rivals as Olympic diving judges in goggles: 10 · 10 · 10, then 0 · 0 · 0 for the encore (Ep47 v2) | rule-of-3 | L |
 | U128 | A judge leaps over the desk to imitate the dive (Ep47 v2) | escalation | M |
 | U129 | Goggles and a rubber duck ring dropped on the diver on the podium, quack (Ep47 v2) | callback | M |
+| U130 | On the podium the diver gets slapped by his own teammate, then his coach quoting his real post-match line (Ep47 v3) | rule-of-3 | M |

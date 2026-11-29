@@ -8,7 +8,7 @@ const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIO = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2; };
 const eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
 const FONT = '"Bangers","Impact",Inter,sans-serif', INK = '#1a1410', GOLD = '#f2c230';
-CASTIMG.preload(['bellingham', 'yamal', 'raphinha', 'simeone']); const CODEH = new Set(['valentini', 'ref', 'dembele', 'pres', 'valverde', 'vini', 'gordon', 'adeyemi', 'jesus', 'lammens', 'amad', 'tielemans', 'j1999', 'j2013', 'fan', 'keeper']); window.CAST_READY = Promise.all([window.CAST_READY, document.fonts.load('40px Bangers'), document.fonts.load('40px Anton')]);
+CASTIMG.preload(['bellingham', 'yamal', 'raphinha', 'simeone', 'mbappe']); const CODEH = new Set(['valentini', 'ref', 'mourinho', 'dembele', 'pres', 'valverde', 'vini', 'gordon', 'adeyemi', 'jesus', 'lammens', 'amad', 'tielemans', 'j1999', 'j2013', 'fan', 'keeper']); window.CAST_READY = Promise.all([window.CAST_READY, document.fonts.load('40px Bangers'), document.fonts.load('40px Anton')]);
 function card(s, x, y, size, o = {}) { ctx.save(); ctx.font = `400 ${size}px ${o.font || FONT}`; const tw = ctx.measureText(s).width, pw = tw + size * 0.9, ph = size * 1.35;
   ctx.translate(x, y); ctx.rotate(o.rot || 0); const sc = o.pop != null ? eBack(o.pop) : 1; ctx.scale(sc, sc);
   ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.roundRect(-pw / 2 + 8, -ph / 2 + 10, pw, ph, 18); ctx.fill();
@@ -55,11 +55,13 @@ const BASE = { yamal: Object.assign({}, CH.mate1, { kit: Object.assign(kit('#a50
   // ALAVÉS defender VALENTINI (minor, generic code figure + name): blue-white stripes, blue shorts
   valentini: Object.assign({}, CH.mate4, { kit: Object.assign(kit('#ffffff', '#0a3a8c', '#0a3a8c', '#0a3a8c', '#0a3a8c'), { stripes: '#0a3a8c' }), num: '', numSize: 10, name: 'VALENTINI', head: { R: 100, hair: 'short', hairCol: '#2a1a10', stubble: true, faceH: 1.06, faceW: 0.96, jaw: 0.65, browW: 0.13, browCol: '#2a1a10', iris: '#3a2416', nose: 0.45, mouthW: 1.0 } }),
   ref: Object.assign({}, CH.mate1, { kit: kit('#151515', '#f2c230', '#151515', '#151515', '#f2c230'), num: '', numSize: 10, name: 'REFEREE', head: { R: 100, hair: 'bald', hairCol: '#555', faceH: 1.0, faceW: 1.04, jaw: 0.7, browW: 0.16, browCol: '#222', iris: '#3a2416', nose: 0.5, mouthW: 0.95 } }),
+  // MOURINHO (Real Madrid coach; code likeness, no caricature credits left): grey hair swept back, grey stubble, heavy dark brows, long dark overcoat
+  mourinho: Object.assign({}, CH.mate1, { kit: kit('#1c2333', '#1c2333', '#22262e', '#22262e', '#fff', '#111'), num: '', numSize: 10, name: '', head: { R: 100, hair: 'swept', hairCol: '#a8a8a8', stubble: true, faceH: 1.06, faceW: 0.98, jaw: 0.75, chin: 0.6, browW: 0.17, browCol: '#3a3a3a', iris: '#2a1a10', nose: 0.5, noseLen: 1.1, mouthW: 0.95 } }),
   simeone: Object.assign({}, CH.mate1, { kit: kit('#151515', '#151515', '#202020', '#202020', '#fff', '#111'), num: '', numSize: 10, name: '' }),
   ronaldo: Object.assign({}, CH.mate4, { kit: kit('#f5d000', '#1f3f8f', '#1f3f8f', '#f5d000', '#1f3f8f'), num: '7', numSize: 56, name: 'RONALDO' }) };
-CAST_SKIN.dembele = '#5a3622'; CAST_SKIN.valverde = '#d9a27c'; CAST_SKIN.valentini = '#e9b48a'; CAST_SKIN.ref = '#c98a5e'; CAST_SKIN.vini = '#5a3622'; CAST_SKIN.gordon = '#f1c7a5'; CAST_SKIN.adeyemi = '#7a4a2e'; CAST_SKIN.jesus = '#a8724c'; CAST_SKIN.lammens = '#f1c7a5'; CAST_SKIN.amad = '#5a3622'; CAST_SKIN.tielemans = '#f1c7a5'; CAST_SKIN.j1999 = '#e9b48a'; CAST_SKIN.j2013 = '#c98a5e'; CAST_SKIN.fan = '#e9b48a'; CAST_SKIN.keeper = '#c98a5e'; CAST_SKIN.pres = '#c49470';
+CAST_SKIN.dembele = '#5a3622'; CAST_SKIN.valverde = '#d9a27c'; CAST_SKIN.mourinho = '#d9a27c'; CAST_SKIN.valentini = '#e9b48a'; CAST_SKIN.ref = '#c98a5e'; CAST_SKIN.vini = '#5a3622'; CAST_SKIN.gordon = '#f1c7a5'; CAST_SKIN.adeyemi = '#7a4a2e'; CAST_SKIN.jesus = '#a8724c'; CAST_SKIN.lammens = '#f1c7a5'; CAST_SKIN.amad = '#5a3622'; CAST_SKIN.tielemans = '#f1c7a5'; CAST_SKIN.j1999 = '#e9b48a'; CAST_SKIN.j2013 = '#c98a5e'; CAST_SKIN.fan = '#e9b48a'; CAST_SKIN.keeper = '#c98a5e'; CAST_SKIN.pres = '#c49470';
 const CC = {}; for (const k in BASE) CC[k] = Object.assign({}, BASE[k], { arm: BASE[k].arm * 0.82, armW: BASE[k].armW * 1.35, skin: CAST_SKIN[k], shade: shadeOf(CAST_SKIN[k]) });
-const SC = { yamal: 1.0, mbappe: 1.05, raphinha: 1.0, ronaldo: 1.05, dembele: 1.08, pres: 1.05, valverde: 1.05, bellingham: 1.08, vini: 1.02, gordon: 1.04, adeyemi: 1.0, jesus: 0.96, bruno: 1.05, lammens: 1.05, amad: 0.95, tielemans: 1.02, j1999: 1.0, j2013: 1.0, fan: 1.0, keeper: 1.0, pochettino: 1.05, valentini: 1.05, ref: 1.05, simeone: 1.05 };
+const SC = { yamal: 1.0, mbappe: 1.05, raphinha: 1.0, ronaldo: 1.05, dembele: 1.08, pres: 1.05, valverde: 1.05, bellingham: 1.08, vini: 1.02, gordon: 1.04, adeyemi: 1.0, jesus: 0.96, bruno: 1.05, lammens: 1.05, amad: 0.95, tielemans: 1.02, j1999: 1.0, j2013: 1.0, fan: 1.0, keeper: 1.0, pochettino: 1.05, valentini: 1.05, ref: 1.05, simeone: 1.05, mourinho: 1.05 };
 const lay = n => { const C = CC[n], hipY = -C.leg * 0.95, shY = hipY - C.torsoH; return { hipY, shY, fs: [C.shoulderW * 0.8, shY + 30], bs: [-C.shoulderW * 0.72, shY + 30] }; };
 function W2(o, lx, ly) { const s = o.s, f = o.f || 1, r = o.lean || 0, X = lx * s * f, Y = ly * s; return [o.x + X * Math.cos(r) - Y * Math.sin(r), o.y + X * Math.sin(r) + Y * Math.cos(r)]; }
 function reach(n, o, side, tx, ty) { const L = lay(n), p = side === 'f' ? L.fs : L.bs, S = W2(o, p[0], p[1]), r = o.lean || 0, f = o.f || 1;
@@ -88,7 +90,7 @@ function CB(n, o, t, ph = 0) { const k = o.life ?? 1, sw = Math.sin(t * 2.1 + ph
 // Facts (ep47/facts.md): Real 1-2 Alavés; penalty for Bellingham after a Valentini challenge → VAR → cancelled, 2nd yellow for simulation (red).
 // Table after Saturday: Barça 36 (13 games), Atlético 34 (won 3-2 at Elche), Real 33. Invented: the swimmer's dive + splash, the diving judges (Yamal, Raphinha, Simeone), every line.
 const CODEX = { smug: 'smug', strain: 'strain', shock: 'shock', angry: 'angry', laugh: 'happy', cry: 'sad', deadpan: 'bored' };
-const T = { A: 0, B: 3.0, slide: 3.4, dive: 4.2, splash: 5.0, C: 6.4, wink: 7.4, D: 8.8, E: 12.2, sim: 12.8, card: 13.4, F: 15.2, d2: 15.5, J2: 16.6, imit: 17.4, G: 18.8, H: 22.8, ring: 23.4, END: 28.4 };
+const T = { A: 0, B: 3.0, slide: 3.4, dive: 4.2, splash: 5.0, C: 6.4, wink: 7.4, D: 8.8, E: 12.2, sim: 12.8, card: 13.4, F: 15.2, d2: 15.5, J2: 16.6, imit: 17.4, G: 18.8, mb: 21.4, slap1: 22.0, mo: 22.3, slap2: 23.2, slap3: 23.9, H: 24.6, ring: 25.2, END: 29.6 };
 const GROUND = 1480;
 function handPos(n, o, side, ang) { const L = lay(n), C = CC[n], p = side === 'f' ? L.fs : L.bs, r = Math.PI / 180, a = C.arm * 0.5; return W2(o, p[0] + (Math.sin(ang[0] * r) + Math.sin(ang[1] * r)) * a, p[1] + (Math.cos(ang[0] * r) + Math.cos(ang[1] * r)) * a); }
 function headAt(n, o) { const L = lay(n), R = (CC[n].head && CC[n].head.R) || 100; return W2(o, 0, L.shY - R * 0.95); }
@@ -160,7 +162,15 @@ function scene(t) {
     CB('simeone', { x: si.x, y: si.y, f: 1, s: 0.95, expr: t < T.G + 2.6 ? 'smug' : 'laugh', pose: t > T.G + 2.6 && t < T.H ? { bArm: [-14, -6], fArm: [70, 85], bLeg: [-8, -4], fLeg: [8, 4] } : t >= T.H ? P.up : undefined }, t, 0.3);
     CB('yamal', { x: y1.x, y: y1.y, f: 1, s: 0.9, expr: t < T.G + 2.4 ? 'smug' : 'laugh', pose: t > T.G + 2.4 ? { bArm: [-14, -6], fArm: [100, 85], bLeg: [-8, -4], fLeg: [8, 4] } : undefined }, t, 0.9);
     CB('raphinha', { x: y2.x, y: y2.y, f: -1, s: 0.9, expr: 'laugh', pose: t > T.G + 2.4 ? P.up : undefined }, t, 1.5);
-    const bo = { x: bx, y: by, f: -1, s: 0.95 }; CB('bellingham', Object.assign({}, bo, { expr: t < T.H ? 'deadpan' : 'cry', pose: bk < 1 ? { bArm: [-20 * wet, -10], fArm: [20 * wet, 10], bLeg: [-25 * wet, -10], fLeg: [25 * wet, 10] } : undefined, sq: 0.03 }), t, 0.2);
+    const sl = [T.slap1, T.slap2, T.slap3].reduce((m, a) => t >= a && t < a + 0.5 ? (t - a) : m, -1), side = t >= T.slap2 && t < T.slap3 ? 1 : -1;
+    // Mbappé and Mourinho walk in and slap him on the podium
+    if (t >= T.mb) { const k = eOut(clamp((t - T.mb) / 0.5)), mo = { x: lerp(1350, 1000, k), y: GROUND, f: -1, s: 0.95 }, sw = (t >= T.slap1 - 0.15 && t < T.slap1 + 0.3) || (t >= T.slap3 - 0.15 && t < T.slap3 + 0.3);
+      CB('mbappe', Object.assign({}, mo, { expr: t < T.slap1 ? 'angry' : t < T.H ? 'angry' : 'laugh', pose: sw ? { bArm: [-14, -6], fArm: [150, 120], bLeg: [-8, -4], fLeg: [8, 4] } : k < 1 ? P.run(t) : undefined }), t, 0.5); }
+    if (t >= T.mo) { const k = eOut(clamp((t - T.mo) / 0.6)), oo = { x: lerp(1450, 1140, k), y: GROUND, f: -1, s: 1.0 }, sw = (t >= T.slap2 - 0.15 && t < T.slap2 + 0.3) || (t >= T.slap3 - 0.15 && t < T.slap3 + 0.3);
+      CB('mourinho', Object.assign({}, oo, { expr: t < T.slap2 ? 'smug' : 'angry', pose: sw ? { bArm: [-14, -6], fArm: [160, 130], bLeg: [-8, -4], fLeg: [8, 4] } : k < 1 ? { bArm: [-20 * Math.sin(t * 9), -10], fArm: [20 * Math.sin(t * 9), 10], bLeg: [-25 * Math.sin(t * 9), -10], fLeg: [25 * Math.sin(t * 9), 10] } : { bArm: [40, 120], fArm: [-40, -120], bLeg: [-8, -4], fLeg: [8, 4] } }), t, 1.2);
+      ctx.save(); ctx.font = `400 34px ${FONT}`; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.textAlign = 'center'; ctx.strokeText('MOURINHO', oo.x, GROUND + 60); ctx.fillText('MOURINHO', oo.x, GROUND + 60); ctx.restore(); }
+    const bo = { x: bx, y: by, f: -1, s: 0.95, lean: sl >= 0 ? side * 0.35 * Math.exp(-sl * 6) * Math.cos(sl * 30) : 0 }; CB('bellingham', Object.assign({}, bo, { tilt: sl >= 0 ? side * 0.5 * Math.exp(-sl * 5) : 0, expr: sl >= 0 ? 'shock' : t < T.slap1 ? 'deadpan' : 'cry', pose: bk < 1 ? { bArm: [-20 * wet, -10], fArm: [20 * wet, 10], bLeg: [-25 * wet, -10], fLeg: [25 * wet, 10] } : undefined, sq: 0.03 }), t, 0.2);
+    if (sl >= 0 && sl < 0.4) { const hh = headAt('bellingham', bo); ctx.font = `${80 + sl * 80}px serif`; ctx.textAlign = 'center'; ctx.globalAlpha = 1 - sl * 2; ctx.fillText('👋', hh[0] + 90, hh[1]); ctx.globalAlpha = 1; for (let i = 0; i < 6; i++) { const a = i * 1.05 + sl * 4; ctx.font = '36px serif'; ctx.fillText('⭐', hh[0] + Math.cos(a) * 120, hh[1] + Math.sin(a) * 70); } }
     ctx.font = '40px serif'; ctx.textAlign = 'center'; for (let i = 0; i < 3; i++) { const k = (t * 1.3 + i / 3) % 1; ctx.globalAlpha = 1 - k; ctx.fillText('💧', bx - 60 + i * 60, by - 300 + k * 260); } ctx.globalAlpha = 1;
     if (t >= T.H) { // Yamal drops goggles + a duck ring over Bellingham
       const k = clamp((t - T.ring) / 0.5), rx = lerp(470, 810, k), ry = lerp(1000, by - 140, k) - Math.sin(k * Math.PI) * 200; const z = 0.95;
@@ -189,22 +199,24 @@ function frame(t) { const S = () => scene(t);
   else if (t < T.E) SHOT.cu(ctx, S, { x: 540, y: 1080, zoom: 1.12 });
   else if (t < T.F) SHOT.xcu(ctx, S, { x: lerp(360, 480, eIO((t - T.E) / 2.5)), y: 1080, zoom: lerp(1.5, 1.05, eIO(clamp((t - T.card + 0.3) / 0.6))) });
   else if (t < T.G) SHOT.dutch(ctx, S, { x: t < T.J2 ? 700 : 560, y: t < T.J2 ? 1150 : 1000, zoom: t < T.J2 ? 1.0 : 0.9, rot: -0.1 });
-  else if (t < T.H) SHOT.wide(ctx, S, { x: 560, y: 1050, zoom: 0.9 });
+  else if (t < T.mb) SHOT.wide(ctx, S, { x: 560, y: 1050, zoom: 0.9 });
+  else if (t < T.H) SHOT.cu(ctx, S, { x: 900, y: 1150, zoom: 1.15 });
   else SHOT.low(ctx, S, { x: 640, y: 1150, zoom: 1.05, lift: 0 });
   ctx.setTransform(1, 0, 0, 1, 0, 0); scorebug(t);
   pop('SPLASH! 🏊', 600, 820, (t - T.splash) / 0.9, '#7fd0ff', 130); pop('AAARGH! 😭', 540, 700, (t - T.splash - 0.6) / 0.9, '#ffd23f', 110);
   pop('PENALTY! 🫵', 540, 760, (t - T.C - 0.2) / 0.9, '#ffd23f', 120); pop('HA HA HA 😂', 540, 760, (t - T.D - 2.2) / 1.0, '#ffd23f', 110);
   pop('PENALTY ❌', 600, 760, (t - T.card - 0.1) / 0.9, '#ff6b6b', 120); pop('🟨 + 🟨 = 🟥', 600, 640, (t - T.card) / 1.2, '#fff', 110);
   pop('SPLASH! 🏊', 600, 820, (t - T.d2 - 0.8) / 0.8, '#7fd0ff', 120); pop('KHA KHA KHA 😂', 540, 700, (t - T.imit) / 1.2, '#ffd23f', 100);
+  pop('SLAP!', 820, 860, (t - T.slap1) / 0.6, '#fff', 130); pop('SLAP!', 820, 860, (t - T.slap2) / 0.6, '#fff', 130); pop('DOUBLE SLAP!', 760, 860, (t - T.slap3) / 0.7, '#ffd23f', 120);
   pop('PLOP 🦆', 760, 900, (t - T.ring - 0.5) / 0.8, '#ffd23f', 110); }
 const CAPS = [[0.2, T.B, 'Real losing 1-2 at home… 😬'], [T.B, T.dive, 'Valentini slides in… short 👀'], [T.dive, T.C, '…and Bellingham DIVES 🏊'], [T.C + 0.2, T.wink, 'Penalty! 🫵'], [T.wink, T.D, 'Wink 😉'],
   [T.D, T.D + 2.0, 'The diving judges are in 🏊'], [T.D + 2.0, T.E, 'Barça + Atlético judges: 10/10/10 😂'], [T.E, T.card, 'VAR: simulation'], [T.card, T.F, 'No penalty. 2nd yellow = red 🟥'],
-  [T.F, T.J2, 'Dive again? 😭'], [T.J2, T.imit, 'Judges: 0 · 0 · 0'], [T.imit, T.G, 'Raphinha shows how it\'s done 🤣'], [T.G, T.H, 'Barça 36, Atlético 34, Real 33'],
+  [T.F, T.J2, 'Dive again? 😭'], [T.J2, T.imit, 'Judges: 0 · 0 · 0'], [T.imit, T.G, 'Raphinha shows how it\'s done 🤣'], [T.G, T.mb, 'Barça 36, Atlético 34, Real 33'], [T.mb, T.slap2 - 0.3, 'Mbappé: "You cost us 3 points!" 👋'], [T.slap2 - 0.3, T.slap3, 'Mourinho: "I have to believe the player…" 👋'], [T.slap3, T.H, 'Both: 👋👋'],
   [T.H, T.END, 'Penalty or dive? 👇']];
 function hud(t) { for (const c of CAPS) if (t >= c[0] && t < c[1]) card(c[2], 540, t >= T.END - CTA2.DUR ? 1420 : 250, c[2].length > 24 ? 50 : 62, { pop: (t - c[0]) / 0.3, bg: /🟥|😭|🤣|😂|👇|🏊|😉/.test(c[2]) ? '#fff3b0' : '#fffaf0' });
   ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 40, 1890); }
 const CUTS = [[T.B, 'whip'], [T.C, 'flash'], [T.D, 'whip'], [T.E, 'whip'], [T.F, 'flash'], [T.J2, 'whip'], [T.G, 'leak'], [T.H, 'whip']];
-const SHAKE = [T.splash, T.C + 0.2, T.card + 0.4, T.d2 + 0.8, T.imit + 1.0, T.ring + 0.5];
+const SHAKE = [T.splash, T.C + 0.2, T.card + 0.4, T.d2 + 0.8, T.imit + 1.0, T.slap1, T.slap2, T.slap3, T.ring + 0.5];
 function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.3)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 window.DURATION = T.END; window.render = function (t) { window.T2T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#0b1030'; ctx.fillRect(0, 0, W, H);
   const hs = SHAKE.reduce((m, a) => Math.max(m, t >= a && t < a + 0.25 ? 14 * (1 - (t - a) / 0.25) : 0), 0);

@@ -6,7 +6,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(
 from music import Song, SR
 from mix import Desk
 from fx2 import Mix2
-D = 28.4; d = Desk(D); m = Mix2(D, ep=47)
+D = 29.6; d = Desk(D); m = Mix2(D, ep=47)
 song = Song('latin', key='D', minor=True, seed=4748).form([('intro', 2), ('verse', 3), ('drop', 3), ('break', 2), ('drop', 3), ('outro', 3)]); st = song.render()
 L = min(len(st['drums']), int(D * SR)); env = np.ones(L)
 for a, b, g in ((4.2, 5.0, 0.15), (12.2, 13.0, 0.3)): env[int(a * SR):int(b * SR)] = g
@@ -44,9 +44,13 @@ m.crowd(17.4, 'laugh', 1.4, .4); m.slide_whistle(17.6, False, .6, .2); m.smack(1
 # G: podium hops, Bellingham drips onto 3rd
 for i, t0 in enumerate((18.9, 19.1, 19.4)): m.spring(t0 + .25, .2); m.thump(t0 + .5, .3)
 fanfare(19.0, .25); [m.squeak(19.8 + i * .4, .15) for i in range(4)]; m.fail_horn(21.2, .2); m.crowd(21.6, 'laugh', 1.2, .3)
+# G2: Mbappé and Mourinho slap him on the podium
+[m.thump(21.4 + i * .15, .2) for i in range(4)]; m.vo('generic_m', 'no', 21.7, .5, .3); m.smack(22.0, .8, .2); m.vo('generic_m', 'yelp', 22.1, .55, 0)
+[m.thump(22.3 + i * .3, .15) for i in range(3)]; m.vo('generic_m', 'hmm', 22.6, .5, .4); m.smack(23.2, .85, .3); m.vo('generic_m', 'yelp', 23.3, .55, 0); m.crowd(23.4, 'laugh', 1.0, .3)
+m.smack(23.9, .9, .2); m.smack(23.95, .9, -.2); m.boom(23.95, .4); m.vo('generic_m', 'cry', 24.1, .55, 0, 'wail')
 # H: goggles + duck ring PLOP, quack
-m.whoosh(23.4, .5, .3); m.thump(23.9, .4); m.honk(24.0, .3); m.honk(24.3, .25); m.vo('generic_m', 'cry', 24.3, .5, 0, 'wail'); m.crowd(24.6, 'laugh', 1.2, .3)
+m.whoosh(25.2, .5, .3); m.thump(25.7, .4); m.honk(25.8, .3); m.honk(26.1, .25); m.vo('generic_m', 'cry', 26.1, .5, 0, 'wail'); m.crowd(26.4, 'laugh', 1.2, .3)
 m.cta(D - 2.4)
 d.add('fx', (m.fx + m.music).T, 0, 1.0); d.add('vox', m.vox.T, 0, 1.25)
-d.duck('music', [5.0, 6.6, 12.8, 13.4, 16.3, 18.4, 24.0], .45, .15, .4); d.room('fx', 'stadium', .12)
+d.duck('music', [5.0, 6.6, 12.8, 13.4, 16.3, 18.4, 22.0, 23.2, 23.9, 25.8], .45, .15, .4); d.room('fx', 'stadium', .12)
 print(d.master(sys.argv[1], os.path.join(H, 'release', 'stems')))

@@ -2,12 +2,12 @@
  [
   "length",
   "PASS",
-  "28.6 s"
+  "29.7 s"
  ],
  [
   "loudness",
   "PASS",
-  "-14.1 LUFS, true peak -3.3 dBTP"
+  "-14.1 LUFS, true peak -4.0 dBTP"
  ],
  [
   "silence",
@@ -32,6 +32,6 @@
  [
   "safe zones",
   "LOOK",
-  "ep47/release/qa/safezones.png"
+  "toon2/ep47/release/qa/safezones.png"
  ]
 ]

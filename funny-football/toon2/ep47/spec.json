@@ -1,5 +1,5 @@
 {
- "logline": "Losing 1-2 to Alavés, Bellingham dives like a swimmer though Valentini never touches him; Barça and Atlético rivals score it 10-10-10 as diving judges, VAR rules simulation and a red, and the LaLiga podium leaves him third in a duck ring.",
+ "logline": "Losing 1-2 to Alavés, Bellingham dives like a swimmer though Valentini never touches him; Barça and Atlético rivals judge it 10-10-10, VAR gives him a red, and on the podium Mbappé and Mourinho slap him before he gets a duck ring.",
  "beats": [
   {
    "shot": "cu",
@@ -32,9 +32,9 @@
    "text": "Judges: 0 · 0 · 0"
   },
   {
-   "shot": "wide",
-   "idea": "LaLiga podium: Barça 36 on top, Simeone hops onto Atlético 34, dripping Bellingham trudges onto Real 33 in 3rd",
-   "text": "Barça 36, Atlético 34, Real 33"
+   "shot": "cu",
+   "idea": "LaLiga podium (Barça 36 · Atlético 34 · Real 33), dripping Bellingham on 3rd; Mbappé storms in and slaps him, Mourinho says 'I have to believe the player…' and slaps the other cheek, then a double slap",
+   "text": "Mbappé + Mourinho: 👋👋"
   },
   {
    "shot": "low",
@@ -58,7 +58,8 @@
   "rival-diving-judges-10-10-10",
   "judges-flip-to-0-0-0",
   "rival-imitates-the-dive",
-  "duck-ring-and-goggles-on-the-podium"
+  "duck-ring-and-goggles-on-the-podium",
+  "teammate-and-coach-slap-on-podium"
  ],
  "twist": "the rivals judging the dive are the two teams above Real in the table — and the podium proves it",
  "callback": "the 'dive' becomes literal: splash, goggles and a rubber duck ring at the end",

@@ -1,0 +1,214 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Best Actor</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../styles.js"></script><script src="../pro.js"></script><script src="../fx.js"></script><script src="../shots.js"></script><script src="../chibi.js"></script><script src="../chibi_cast.js"></script><script src="../rig2.js"></script><script src="../castimg.js"></script><script src="../motion.js"></script><script src="../cta2.js"></script><script src="../cast/skins.js"></script>
+<script>
+// Ep40 "PENALTY PODIUM" (facts: ep40/facts.md). Barça 36, Real 33, Atlético 28; Yamal and Mbappé both missed penalties this weekend; both teams won.
+// (helpers from Ep37) Ep37 "THE EXCUSES" (facts: ep37/facts.md, checked 22 Nov 2026). Messi 8 Ballons d'Or, Ronaldo 5. Real words on screen in quotes only:
+// 2021 Instagram "…lie in this way"; 2023 to Record "losing credibility" / "the numbers don't deceive" (he scored 54 in 2023). Everything else is cartoon.
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIO = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2; };
+const eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+const FONT = '"Bangers","Impact",Inter,sans-serif', INK = '#1a1410', GOLD = '#f2c230';
+CASTIMG.preload(['bellingham', 'yamal', 'raphinha', 'simeone']); const CODEH = new Set(['valentini', 'ref', 'dembele', 'pres', 'valverde', 'vini', 'gordon', 'adeyemi', 'jesus', 'lammens', 'amad', 'tielemans', 'j1999', 'j2013', 'fan', 'keeper']); window.CAST_READY = Promise.all([window.CAST_READY, document.fonts.load('40px Bangers'), document.fonts.load('40px Anton')]);
+function card(s, x, y, size, o = {}) { ctx.save(); ctx.font = `400 ${size}px ${o.font || FONT}`; const tw = ctx.measureText(s).width, pw = tw + size * 0.9, ph = size * 1.35;
+  ctx.translate(x, y); ctx.rotate(o.rot || 0); const sc = o.pop != null ? eBack(o.pop) : 1; ctx.scale(sc, sc);
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.roundRect(-pw / 2 + 8, -ph / 2 + 10, pw, ph, 18); ctx.fill();
+  ctx.fillStyle = o.bg || '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, 18); ctx.fill(); ctx.stroke();
+  if (o.tail) { ctx.beginPath(); ctx.moveTo(o.tail * 40 - 30, ph / 2 - 3); ctx.lineTo(o.tail * 110, ph / 2 + 70); ctx.lineTo(o.tail * 40 + 30, ph / 2 - 3); ctx.fill(); ctx.stroke(); ctx.fillRect(o.tail * 40 - 27, ph / 2 - 8, 54, 8); }
+  ctx.fillStyle = o.col || INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 4); ctx.restore(); }
+function stamp(s, x, y, size, k, col = '#c0281c') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(-0.07); const sc = 1.6 - 0.6 * eOut(k * 2.5); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 4);
+  ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 16; ctx.strokeStyle = '#fffaf0'; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0);
+  const tw = ctx.measureText(s).width; ctx.lineWidth = 7; ctx.strokeStyle = col; ctx.strokeRect(-tw / 2 - 30, -size * 0.65, tw + 60, size * 1.3); ctx.restore(); }
+// ---------------- cast: both in tuxedos (gala), caricature heads
+const kit = (shirt, trim, shorts, sock, num, boot = '#111') => ({ shirt, sleeve: shirt, cuff: trim, collar: trim, shorts, sock, sockShade: sock, sockBand: shirt, boot, num });
+const shadeOf = h => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * 0.8).toString(16).padStart(2, '0')).join('');
+const BASE = { yamal: Object.assign({}, CH.mate1, { kit: Object.assign(kit('#a50044', '#004d98', '#004d98', '#004d98', '#ffd60a'), { stripes: '#004d98' }), num: '10', numSize: 56, name: 'YAMAL' }),
+  mbappe: Object.assign({}, CH.mate2, { kit: kit('#f7f7f7', '#c9a227', '#f7f7f7', '#f7f7f7', '#1b2a5c', '#f2f2f2'), num: '10', numSize: 56, name: 'MBAPPÉ' }),
+  raphinha: Object.assign({}, CH.mate3, { kit: Object.assign(kit('#a50044', '#004d98', '#004d98', '#004d98', '#ffd60a'), { stripes: '#004d98' }), num: '11', numSize: 56, name: 'RAPHINHA' }),
+  // DEMBÉLÉ (med, code likeness): dark skin, short black twists, thin beard + moustache, slim, PSG navy #10
+  dembele: Object.assign({}, CH.mate4, { kit: kit('#0b1f4d', '#d6203a', '#0b1f4d', '#0b1f4d', '#ffffff'), num: '10', numSize: 56, name: 'DEMBÉLÉ', shoulderW: 70,
+    head: { R: 100, hair: 'twists', hairCol: '#0d0d0d', twistH: -0.02, beard: 'trim', beardCol: '#141010', faceH: 1.06, faceW: 0.92, jaw: 0.45, chin: 0.5, browW: 0.12, browCol: '#111', iris: '#2a1a10', nose: 0.45, mouthW: 1.12, earSize: 1.05 } }),
+  // PSG PRESIDENT NASSER AL-KHELAIFI (code likeness, med): short dark hair, short salt-and-pepper beard, dark suit, PSG tie
+  pres: Object.assign({}, CH.mate4, { kit: kit('#20222e', '#f2f2f2', '#20222e', '#20222e', '#20222e', '#0a0a0a'), num: '', numSize: 10, name: 'AL-KHELAIFI',
+    head: { R: 100, hair: 'sidepart', hairCol: '#1e1e1e', stubble: true, faceW: 1.06, faceH: 1.0, jaw: 0.85, chin: 0.7, browW: 0.15, browCol: '#1a1a1a', iris: '#2a1a10', nose: 0.45, mouthW: 1.05 } }),
+  // VALVERDE (med, code likeness): light-olive skin, short dark-brown hair, light beard stubble, strong jaw
+  valverde: Object.assign({}, CH.mate4, { kit: kit('#f7f7f7', '#c9a227', '#f7f7f7', '#f7f7f7', '#1b2a5c', '#f2f2f2'), num: '8', numSize: 56, name: 'VALVERDE', head: { R: 100, hair: 'short', hairCol: '#3a2616', stubble: true, faceH: 1.08, faceW: 0.95, jaw: 0.75, chin: 0.6, browW: 0.14, browCol: '#2a1a10', iris: '#3a2416', nose: 0.45, mouthW: 1.0 } }),
+  // BELLINGHAM (med, code likeness): light-brown skin, black buzz cut, heavy brows, light stubble, broad
+  bellingham: Object.assign({}, CH.mate4, { kit: kit('#f7f7f7', '#c9a227', '#f7f7f7', '#f7f7f7', '#1b2a5c', '#f2f2f2'), num: '5', numSize: 56, name: 'BELLINGHAM', shoulderW: 82, head: { R: 100, hair: 'buzz', hairCol: '#141010', stubble: true, faceH: 1.06, faceW: 0.95, jaw: 0.75, chin: 0.6, browW: 0.16, browCol: '#141010', iris: '#2a1a10', nose: 0.42, mouthW: 1.05 } }),
+  // VINÍCIUS (med, code likeness): dark skin, short black twists, slim, big grin
+  vini: Object.assign({}, CH.mate4, { kit: kit('#f7f7f7', '#c9a227', '#f7f7f7', '#f7f7f7', '#1b2a5c', '#f2f2f2'), num: '7', numSize: 56, name: 'VINÍCIUS', shoulderW: 68, head: { R: 100, hair: 'twists', hairCol: '#0d0d0d', twistH: 0.04, faceH: 1.06, faceW: 0.9, jaw: 0.4, chin: 0.5, browW: 0.11, browCol: '#111', iris: '#2a1a10', nose: 0.45, mouthW: 1.2, earSize: 1.08 } }),
+  // GORDON (med, code likeness): fair skin, brown hair swept up, light stubble, lean
+  gordon: Object.assign({}, CH.mate4, { kit: Object.assign(kit('#a50044', '#004d98', '#004d98', '#004d98', '#ffd60a'), { stripes: '#004d98' }), num: '', numSize: 10, name: 'GORDON', shoulderW: 70, head: { R: 100, hair: 'swept', hairCol: '#5a3a22', stubble: true, faceH: 1.1, faceW: 0.92, jaw: 0.7, chin: 0.6, browW: 0.13, browCol: '#3a2616', iris: '#4a3018', nose: 0.42, mouthW: 1.0 } }),
+  // ADEYEMI (med, code likeness): brown skin, short dark twists, slim and quick
+  adeyemi: Object.assign({}, CH.mate4, { kit: Object.assign(kit('#a50044', '#004d98', '#004d98', '#004d98', '#ffd60a'), { stripes: '#004d98' }), num: '', numSize: 10, name: 'ADEYEMI', shoulderW: 68, head: { R: 100, hair: 'twists', hairCol: '#1a1410', twistH: 0.0, faceH: 1.04, faceW: 0.92, jaw: 0.45, chin: 0.5, browW: 0.12, browCol: '#111', iris: '#2a1a10', nose: 0.42, mouthW: 1.08 } }),
+  // GABRIEL JESUS (med, code likeness): light-brown skin, short black hair, stubble, compact
+  jesus: Object.assign({}, CH.mate4, { kit: Object.assign(kit('#a50044', '#004d98', '#004d98', '#004d98', '#ffd60a'), { stripes: '#004d98' }), num: '', numSize: 10, name: 'JESUS', head: { R: 100, hair: 'short', hairCol: '#141010', stubble: true, faceH: 1.0, faceW: 0.98, jaw: 0.6, chin: 0.55, browW: 0.14, browCol: '#141010', iris: '#2a1a10', nose: 0.45, mouthW: 1.12 } }),
+  // MAN UNITED (code likeness; Bruno from cast/mu_lfc_likeness.js)
+  bruno: Object.assign({}, CH.mate4, { kit: kit('#da291c', '#ffffff', '#ffffff', '#111111', '#ffffff'), num: '8', numSize: 56, name: 'FERNANDES', head: { R: 100, hair: 'fade', quiff: 0.5, hairCol: '#3a2616', stubble: true, faceH: 1.14, faceW: 0.9, jaw: 0.5, chin: 0.6, chinPoint: 0.3, browW: 0.16, browArch: 0.5, browCol: '#2a1a10', eyeShape: 'almond', lidBase: 0.12, nose: 0.35, noseLen: 1.15, mouthW: 1.1, iris: '#3a2416' } }),
+  lammens: Object.assign({}, CH.mate4, { kit: kit('#2fbf71', '#111', '#111', '#2fbf71', '#111'), num: '', numSize: 10, name: 'LAMMENS', leg: 122, head: { R: 100, hair: 'short', hairCol: '#6b4a2a', faceH: 1.08, faceW: 0.94, jaw: 0.6, browW: 0.12, browCol: '#5a3a22', iris: '#4a6fa5', nose: 0.4, mouthW: 1.0 } }),
+  amad: Object.assign({}, CH.mate4, { kit: kit('#da291c', '#ffffff', '#ffffff', '#111111', '#ffffff'), num: '', numSize: 10, name: 'AMAD', leg: 98, shoulderW: 64, head: { R: 98, hair: 'buzz', hairCol: '#111', faceH: 1.0, faceW: 0.92, jaw: 0.4, browW: 0.11, browCol: '#111', iris: '#2a1a10', nose: 0.42, mouthW: 1.1 } }),
+  tielemans: Object.assign({}, CH.mate4, { kit: kit('#da291c', '#ffffff', '#ffffff', '#111111', '#ffffff'), num: '', numSize: 10, name: 'TIELEMANS', head: { R: 100, hair: 'short', hairCol: '#7a5230', stubble: true, faceH: 1.06, faceW: 0.96, jaw: 0.65, browW: 0.13, browCol: '#6a4422', iris: '#5a7a5a', nose: 0.42, mouthW: 1.0 } }),
+  j1999: Object.assign({}, CH.mate2, { kit: kit('#da291c', '#ffffff', '#ffffff', '#111111', '#ffffff'), num: '99', numSize: 52, name: '1999' }),
+  j2013: Object.assign({}, CH.mate3, { kit: kit('#da291c', '#111111', '#ffffff', '#111111', '#ffffff'), num: '13', numSize: 52, name: '2013' }),
+  fan: Object.assign({}, CH.mate1, { kit: kit('#da291c', '#111', '#2a2a33', '#2a2a33', '#fff'), num: '', numSize: 10, name: '', head: { R: 100, hair: 'short', hairCol: '#cfcfcf', faceH: 1.0, faceW: 1.0, jaw: 0.6, browW: 0.14, browCol: '#cfcfcf', iris: '#3a2416', nose: 0.5, mouthW: 1.0 } }),
+  keeper: Object.assign({}, CH.mate1, { kit: kit('#3d5a3d', '#3d5a3d', '#3d5a3d', '#3d5a3d', '#fff'), num: '', numSize: 10, name: '', head: { R: 100, hair: 'bald', hairCol: '#777', faceH: 1.0, faceW: 1.05, jaw: 0.7, browW: 0.14, browCol: '#555', iris: '#3a2416', nose: 0.5, mouthW: 1.0 } }),
+  pochettino: Object.assign({}, CH.mate1, { kit: kit('#1b2340', '#1b2340', '#2a2a33', '#2a2a33', '#fff', '#111'), num: '', numSize: 10, name: '' }),
+  // ALAVÉS defender VALENTINI (minor, generic code figure + name): blue-white stripes, blue shorts
+  valentini: Object.assign({}, CH.mate4, { kit: Object.assign(kit('#ffffff', '#0a3a8c', '#0a3a8c', '#0a3a8c', '#0a3a8c'), { stripes: '#0a3a8c' }), num: '', numSize: 10, name: 'VALENTINI', head: { R: 100, hair: 'short', hairCol: '#2a1a10', stubble: true, faceH: 1.06, faceW: 0.96, jaw: 0.65, browW: 0.13, browCol: '#2a1a10', iris: '#3a2416', nose: 0.45, mouthW: 1.0 } }),
+  ref: Object.assign({}, CH.mate1, { kit: kit('#151515', '#f2c230', '#151515', '#151515', '#f2c230'), num: '', numSize: 10, name: 'REFEREE', head: { R: 100, hair: 'bald', hairCol: '#555', faceH: 1.0, faceW: 1.04, jaw: 0.7, browW: 0.16, browCol: '#222', iris: '#3a2416', nose: 0.5, mouthW: 0.95 } }),
+  simeone: Object.assign({}, CH.mate1, { kit: kit('#151515', '#151515', '#202020', '#202020', '#fff', '#111'), num: '', numSize: 10, name: '' }),
+  ronaldo: Object.assign({}, CH.mate4, { kit: kit('#f5d000', '#1f3f8f', '#1f3f8f', '#f5d000', '#1f3f8f'), num: '7', numSize: 56, name: 'RONALDO' }) };
+CAST_SKIN.dembele = '#5a3622'; CAST_SKIN.valverde = '#d9a27c'; CAST_SKIN.valentini = '#e9b48a'; CAST_SKIN.ref = '#c98a5e'; CAST_SKIN.vini = '#5a3622'; CAST_SKIN.gordon = '#f1c7a5'; CAST_SKIN.adeyemi = '#7a4a2e'; CAST_SKIN.jesus = '#a8724c'; CAST_SKIN.lammens = '#f1c7a5'; CAST_SKIN.amad = '#5a3622'; CAST_SKIN.tielemans = '#f1c7a5'; CAST_SKIN.j1999 = '#e9b48a'; CAST_SKIN.j2013 = '#c98a5e'; CAST_SKIN.fan = '#e9b48a'; CAST_SKIN.keeper = '#c98a5e'; CAST_SKIN.pres = '#c49470';
+const CC = {}; for (const k in BASE) CC[k] = Object.assign({}, BASE[k], { arm: BASE[k].arm * 0.82, armW: BASE[k].armW * 1.35, skin: CAST_SKIN[k], shade: shadeOf(CAST_SKIN[k]) });
+const SC = { yamal: 1.0, mbappe: 1.05, raphinha: 1.0, ronaldo: 1.05, dembele: 1.08, pres: 1.05, valverde: 1.05, bellingham: 1.08, vini: 1.02, gordon: 1.04, adeyemi: 1.0, jesus: 0.96, bruno: 1.05, lammens: 1.05, amad: 0.95, tielemans: 1.02, j1999: 1.0, j2013: 1.0, fan: 1.0, keeper: 1.0, pochettino: 1.05, valentini: 1.05, ref: 1.05, simeone: 1.05 };
+const lay = n => { const C = CC[n], hipY = -C.leg * 0.95, shY = hipY - C.torsoH; return { hipY, shY, fs: [C.shoulderW * 0.8, shY + 30], bs: [-C.shoulderW * 0.72, shY + 30] }; };
+function W2(o, lx, ly) { const s = o.s, f = o.f || 1, r = o.lean || 0, X = lx * s * f, Y = ly * s; return [o.x + X * Math.cos(r) - Y * Math.sin(r), o.y + X * Math.sin(r) + Y * Math.cos(r)]; }
+function reach(n, o, side, tx, ty) { const L = lay(n), p = side === 'f' ? L.fs : L.bs, S = W2(o, p[0], p[1]), r = o.lean || 0, f = o.f || 1;
+  const dx = tx - S[0], dy = ty - S[1], lx = (dx * Math.cos(-r) - dy * Math.sin(-r)) / f, ly = dx * Math.sin(-r) + dy * Math.cos(-r);
+  const a = Math.atan2(lx, ly) * 180 / Math.PI; return [a - 10, a + 10]; }
+const handAt = (n, o, side, dist = 0.95) => { const L = lay(n), C = CC[n], p = side === 'f' ? L.fs : L.bs, S = W2(o, p[0], p[1]); return S; };   // shoulder (for aiming)
+function CB(n, o, t, ph = 0) { const k = o.life ?? 1, sw = Math.sin(t * 2.1 + ph);
+  const pose = o.pose || { bArm: [-18 + sw * 6 * k, -8], fArm: [18 - sw * 6 * k, 8], bLeg: [-8, -4], fLeg: [8, 4] };
+  const q = Object.assign({ s: SC[n] }, o);
+  chibi.draw(ctx, CC[n], pose, CODEH.has(n) ? (CODEX[o.expr] || 'neutral') : 'neutral', q.x + Math.sin(t * 0.9 + ph) * 4 * k, q.y - (o.hop || 0), q.s, { f: o.f || 1, lean: (o.lean || 0) + Math.sin(t * 1.3 + ph) * 0.015 * k, sq: (o.sq || 0) + Math.sin(t * 3.1 + ph) * 0.012 * k,
+    headTilt: (o.tilt || 0) + Math.sin(t * 1.7 + ph) * 0.05 * k, hands: o.hands, headFn: CODEH.has(n) ? undefined : CASTIMG.head(ctx, n, o.expr || 'smug', { collar: CC[n].kit.collar }) }); return;
+  // bow tie + shirt front over the collar
+  const L = lay(n), b = W2(q, 0, L.shY + 26); ctx.save(); ctx.translate(b[0], b[1]); ctx.rotate(q.lean || 0); const z = q.s;
+  ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.moveTo(-26 * z, -6 * z); ctx.lineTo(26 * z, -6 * z); ctx.lineTo(0, 70 * z); ctx.closePath(); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
+  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-30 * z, -14 * z); ctx.lineTo(-30 * z, 14 * z); ctx.closePath(); ctx.moveTo(0, 0); ctx.lineTo(30 * z, -14 * z); ctx.lineTo(30 * z, 14 * z); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.arc(0, 0, 7 * z, 0, 7); ctx.fill(); ctx.restore(); }
+
+
+
+
+
+
+
+
+// ---------------- Ep47 v2 BEST ACTOR → "OLYMPIC DIVE" (owner: "chưa rõ pha ăn vạ · xoay vòng tròn là sao · thêm Barça và Atlético châm chọc · đừng đơn điệu").
+// Facts (ep47/facts.md): Real 1-2 Alavés; penalty for Bellingham after a Valentini challenge → VAR → cancelled, 2nd yellow for simulation (red).
+// Table after Saturday: Barça 36 (13 games), Atlético 34 (won 3-2 at Elche), Real 33. Invented: the swimmer's dive + splash, the diving judges (Yamal, Raphinha, Simeone), every line.
+const CODEX = { smug: 'smug', strain: 'strain', shock: 'shock', angry: 'angry', laugh: 'happy', cry: 'sad', deadpan: 'bored' };
+const T = { A: 0, B: 3.0, slide: 3.4, dive: 4.2, splash: 5.0, C: 6.4, wink: 7.4, D: 8.8, E: 12.2, sim: 12.8, card: 13.4, F: 15.2, d2: 15.5, J2: 16.6, imit: 17.4, G: 18.8, H: 22.8, ring: 23.4, END: 28.4 };
+const GROUND = 1480;
+function handPos(n, o, side, ang) { const L = lay(n), C = CC[n], p = side === 'f' ? L.fs : L.bs, r = Math.PI / 180, a = C.arm * 0.5; return W2(o, p[0] + (Math.sin(ang[0] * r) + Math.sin(ang[1] * r)) * a, p[1] + (Math.cos(ang[0] * r) + Math.cos(ang[1] * r)) * a); }
+function headAt(n, o) { const L = lay(n), R = (CC[n].head && CC[n].head.R) || 100; return W2(o, 0, L.shY - R * 0.95); }
+function pop(txt, x, y, k, col = '#ffd23f', size = 110) { if (k < 0 || k > 1) return; ctx.save(); ctx.globalAlpha = 1 - k * k; ctx.font = `400 ${size + k * 30}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.fillStyle = col; ctx.strokeText(txt, x, y - k * 60); ctx.fillText(txt, x, y - k * 60); ctx.restore(); }
+function ball(x, y, r = 30, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = i * 1.2566; ctx.lineTo(Math.cos(a) * r * 0.38, Math.sin(a) * r * 0.38); } ctx.fill(); ctx.restore(); }
+const BGS = {}; function stadium(t) { if (!BGS.c) { const c = document.createElement('canvas'); c.width = W + 1200; c.height = H + 1800; const g = c.getContext('2d'); g.translate(600, 900);
+    const sky = g.createLinearGradient(0, -900, 0, 900); sky.addColorStop(0, '#0b1030'); sky.addColorStop(1, '#2a2f5a'); g.fillStyle = sky; g.fillRect(-600, -900, W + 1200, H + 1800);
+    for (const x of [-300, 200, 880, 1380]) { g.fillStyle = '#ddd'; g.fillRect(x - 6, -500, 12, 700); g.fillStyle = '#fffbe0'; g.fillRect(x - 70, -560, 140, 70); const gl = g.createRadialGradient(x, -525, 10, x, -525, 260); gl.addColorStop(0, 'rgba(255,250,210,.6)'); gl.addColorStop(1, 'rgba(255,250,210,0)'); g.fillStyle = gl; g.fillRect(x - 260, -785, 520, 520); }
+    g.fillStyle = '#e8e8f0'; g.fillRect(-600, 280, W + 1200, 40); for (let r = 0; r < 9; r++) for (let i = 0; i < 46; i++) { g.fillStyle = ['#f4f4f8', '#d9d9e2', '#bcc3e0', '#f2c230'][(i * 7 + r * 3) % 4]; g.beginPath(); g.arc(-580 + i * 52 + (r % 2) * 26, 360 + r * 52, 20, 0, 7); g.fill(); }
+    g.fillStyle = '#2f8f3a'; g.fillRect(-600, 830, W + 1200, 1400); g.fillStyle = '#2a8034'; for (let i = 0; i < 12; i++) g.fillRect(-600, 830 + i * 120, W + 1200, 60);
+    g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 8; g.beginPath(); g.moveTo(-600, 900); g.lineTo(W + 600, 900); g.moveTo(80, 900); g.lineTo(-40, 1500); g.moveTo(1000, 900); g.lineTo(1120, 1500); g.moveTo(-40, 1500); g.lineTo(1120, 1500); g.stroke();
+    g.fillStyle = '#fff'; g.beginPath(); g.ellipse(540, 1620, 18, 10, 0, 0, 7); g.fill(); BGS.c = c; }
+  ctx.drawImage(BGS.c, -600, -900); }
+// pose library
+const P = { stand: undefined, run: t => ({ bArm: [-50 * Math.sin(t * 16), -30], fArm: [50 * Math.sin(t * 16), 30], bLeg: [-40 * Math.sin(t * 16), -20], fLeg: [40 * Math.sin(t * 16), 20] }),
+  superman: { bArm: [175, 178], fArm: [170, 175], bLeg: [-12, -6], fLeg: [8, 4] }, clutch: { bArm: [30, 80], fArm: [40, 95], bLeg: [-20, -10], fLeg: [60, 120] },
+  thumbs: { bArm: [30, 80], fArm: [150, 170], bLeg: [-20, -10], fLeg: [60, 120] }, up: { bArm: [-160, -170], fArm: [160, 170], bLeg: [-8, -4], fLeg: [8, 4] }, wide: { bArm: [-110, -100], fArm: [110, 100], bLeg: [-12, -6], fLeg: [12, 6] },
+  slide: { bArm: [-60, -40], fArm: [60, 40], bLeg: [-10, -4], fLeg: [80, 88] }, card: { bArm: [-14, -6], fArm: [-170, -178], bLeg: [-8, -4], fLeg: [8, 4] }, holdUp: { bArm: [-14, -6], fArm: [160, 175], bLeg: [-8, -4], fLeg: [8, 4] } };
+// a forward 'swimmer' dive: run → launch horizontal, arms out front → belly-flop SPLASH
+function diveAt(t, t0, x0, x1) { const d = t - t0; if (d < 0) return null; const k = clamp(d / 0.8); if (d < 0.8) return { x: lerp(x0, x1, k), y: GROUND - 40 - Math.sin(k * Math.PI) * 200 + k * 0, lean: lerp(0.3, 1.5, eOut(k * 1.3)), pose: P.superman, ex: 'smug' }; return { x: x1, y: GROUND - 40, lean: 1.5, pose: P.clutch, ex: 'cry', down: true }; }
+function bellState(t) { const st = { x: 220, y: GROUND, f: 1, ex: 'smug', pose: undefined, lean: 0, sq: 0 };
+  if (t < T.dive) { st.x = lerp(140, 260, clamp(t / T.dive)); st.pose = P.run(t); st.ex = t > 2.0 ? 'laugh' : 'smug'; return st; }
+  if (t < T.C) { const d = diveAt(t, T.dive, 250, 340); Object.assign(st, d); if (d.down) { st.sq = Math.sin(t * 22) * 0.03; st.lean = 1.5 + Math.sin(t * 9) * 0.06; } return st; }
+  if (t < T.D) { Object.assign(st, { x: 340, y: GROUND - 40, lean: 1.5, pose: t > T.wink ? P.thumbs : P.clutch, ex: t > T.wink ? 'smug' : 'cry' }); return st; }
+  if (t < T.F) { st.x = 640; st.ex = t < T.sim ? 'smug' : t < T.card + 0.3 ? 'shock' : 'angry'; st.pose = t > T.card + 0.4 ? P.wide : undefined; return st; }
+  if (t < T.J2) { const d = diveAt(t, T.d2, 640, 820); Object.assign(st, d || { x: 640 }); if (d && d.down) st.ex = 'cry'; return st; }
+  return st; }
+function splash(t, t0, x, y) { const d = t - t0; if (d < 0 || d > 1.2) return; ctx.save(); const k = d / 1.2; ctx.fillStyle = `rgba(90,170,255,${0.75 * (1 - k)})`; ctx.beginPath(); ctx.ellipse(x, y + 30, 220 * (0.6 + k), 40 * (0.6 + k), 0, 0, 7); ctx.fill();
+  for (let i = 0; i < 16; i++) { const a = -Math.PI * (i / 15), v = 300 + (i * 53) % 200; const px = x + Math.cos(a) * v * d * 1.4, py = y + Math.sin(a) * v * d * 1.6 + 600 * d * d; ctx.fillStyle = `rgba(120,190,255,${1 - k})`; ctx.strokeStyle = `rgba(20,60,120,${1 - k})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(px, py, 14, 20, a, 0, 7); ctx.fill(); ctx.stroke(); } ctx.restore(); }
+function gap(t) { if (t < T.slide + 0.4 || t >= T.splash + 0.2) return; ctx.save(); ctx.setLineDash([16, 12]); ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; const x0 = t < T.dive ? 360 : 650; ctx.beginPath(); ctx.moveTo(x0, GROUND - 20); ctx.lineTo(1040, GROUND - 20); ctx.stroke(); ctx.setLineDash([]);
+  ctx.font = `400 46px ${FONT}`; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.textAlign = 'center'; ctx.strokeText('NO TOUCH?', (x0 + 1040) / 2, GROUND - 50); ctx.fillText('NO TOUCH?', (x0 + 1040) / 2, GROUND - 50); ctx.restore(); }
+function cardShape(x, y, col, rot = 0, s = 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillRect(-36, -52, 72, 104); ctx.strokeRect(-36, -52, 72, 104); ctx.restore(); }
+function monitor(t) { if (t < T.E || t >= T.F) return; const k = eBack(clamp((t - T.E) / 0.4)); ctx.save(); ctx.translate(300, 1040); ctx.scale(k, k); ctx.fillStyle = '#333'; ctx.fillRect(-10, 60, 20, 380); ctx.fillStyle = '#1a1a22'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-240, -170, 480, 300, 16); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#2f8f3a'; ctx.fillRect(-220, -150, 440, 260); ctx.save(); ctx.beginPath(); ctx.rect(-220, -150, 440, 260); ctx.clip();
+  const r = ((t - T.E) * 0.6) % 1; CB('valentini', { x: 110, y: 80, f: -1, s: 0.3, expr: 'shock', lean: -0.5, pose: P.slide, life: 0 }, t, 0); CB('bellingham', { x: lerp(-150, 0, r), y: 70 - Math.sin(r * Math.PI) * 60, f: 1, s: 0.3, expr: 'smug', lean: lerp(0.3, 1.5, r), pose: P.superman, life: 0 }, t, 0);
+  ctx.setLineDash([8, 6]); ctx.strokeStyle = '#ff5252'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-20, 95); ctx.lineTo(70, 95); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(-220, -150, 440, 48); ctx.fillStyle = '#fff'; ctx.font = `400 34px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('VAR · REPLAY', -205, -126); ctx.restore();
+  if (t >= T.sim) stamp('SIMULATION', 0, 0, 76, (t - T.sim) / 0.6); ctx.restore(); }
+function goggles(n, o) { const h = headAt(n, o), z = o.s; ctx.save(); ctx.translate(h[0], h[1] - 70 * z); ctx.strokeStyle = '#111'; ctx.lineWidth = 6 * z; ctx.beginPath(); ctx.moveTo(-95 * z, 6 * z); ctx.lineTo(95 * z, 6 * z); ctx.stroke(); for (const s of [-1, 1]) { ctx.fillStyle = 'rgba(80,200,255,.85)'; ctx.strokeStyle = INK; ctx.lineWidth = 4 * z; ctx.beginPath(); ctx.ellipse(s * 34 * z, 0, 28 * z, 20 * z, 0, 0, 7); ctx.fill(); ctx.stroke(); } ctx.restore(); }
+// ---------- the judges' table (Olympic diving): Yamal, Raphinha (Barça), Simeone (Atlético)
+const JUD = [['yamal', 250, 'YAMAL', '#a50044'], ['raphinha', 540, 'RAPHINHA', '#a50044'], ['simeone', 830, 'SIMEONE', '#c8102e']];
+function judges(t) { const g = ctx.createLinearGradient(0, -400, 0, 2200); g.addColorStop(0, '#0d5fa8'); g.addColorStop(1, '#063a6b'); ctx.fillStyle = g; ctx.fillRect(-600, -900, W + 1200, H + 1800);
+  ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 3; for (let i = 0; i < 30; i++) { ctx.beginPath(); ctx.moveTo(-600, 200 + i * 60 + Math.sin(t * 2 + i) * 10); ctx.bezierCurveTo(0, 180 + i * 60, 600, 230 + i * 60, W + 600, 200 + i * 60); ctx.stroke(); }
+  ctx.save(); ctx.translate(540, 520); ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-430, -80, 860, 160, 20); ctx.fill(); ctx.stroke(); ctx.font = `400 88px ${FONT}`; ctx.fillStyle = '#0d5fa8'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('DIVING JUDGES 🏊', 0, 6); ctx.restore();
+  const zero = t >= T.J2, inF = t >= T.F;
+  JUD.forEach(([n, x, name, col], i) => { const imit = n === 'raphinha' && t >= T.imit; let o = { x, y: 1480, f: 1, s: 1.25 }, ex, pose;
+    if (!inF) { const up = t > T.D + 0.8 + i * 0.35; ex = up ? (n === 'simeone' ? 'smug' : 'laugh') : 'smug'; pose = up ? P.holdUp : undefined; }
+    else if (!zero) { ex = 'laugh'; }
+    else if (!imit) { const up = t > T.J2 + 0.2 + i * 0.25; ex = n === 'yamal' ? 'laugh' : n === 'simeone' ? 'laugh' : 'smug'; pose = up ? P.holdUp : undefined; if (n === 'yamal' && t > T.imit) { o.lean = Math.sin(t * 14) * 0.12; pose = { bArm: [20 + Math.sin(t * 20) * 30, 60], fArm: [-20 - Math.sin(t * 20) * 30, -60], bLeg: [-8, -4], fLeg: [8, 4] }; } }
+    if (imit) { const d = diveAt(t, T.imit + 0.2, 480, 600); o = Object.assign(o, { x: d ? d.x : 540, y: d ? d.y + (d.down ? 300 : 0) + 0 : 1500, lean: d ? d.lean : 0 }); if (d && !d.down) o.y = 1260 - Math.sin(clamp((t - T.imit - 0.2) / 0.8) * Math.PI) * 220; ex = 'laugh'; pose = d ? d.pose : undefined; }
+    CB(n, Object.assign({}, o, { expr: ex, pose }), t, i * 0.7); if (!imit) goggles(n, o);
+    if (pose === P.holdUp) { const hp = handPos(n, o, 'f', P.holdUp.fArm); ctx.save(); ctx.translate(hp[0], hp[1] - 70); ctx.rotate((i - 1) * 0.08); ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-75, -70, 150, 130, 12); ctx.fill(); ctx.stroke(); ctx.fillStyle = zero ? '#c0281c' : '#0d5fa8'; ctx.font = `400 96px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(zero ? '0' : '10', 0, 2); ctx.restore(); } });
+  // the judges' desk in front
+  ctx.save(); ctx.fillStyle = '#f2f2f2'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.fillRect(40, 1250, 1000, 380); ctx.strokeRect(40, 1250, 1000, 380); JUD.forEach(([n, x, name, col]) => { ctx.fillStyle = col; ctx.fillRect(x - 130, 1300, 260, 80); ctx.fillStyle = '#fff'; ctx.font = `400 50px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(name, x, 1342); });
+  ctx.fillStyle = INK; ctx.font = `400 40px ${FONT}`; ctx.fillText('BARÇA 🔵🔴      ·      ATLÉTICO 🔴⚪', 540, 1480); ctx.restore();
+  if (t >= T.imit + 1.0) splash(t, T.imit + 1.0, 640, 1740); }
+// ---------- podium (LaLiga after Saturday)
+const STEPS = [[540, 1160, '1', 'BARÇA 36', '#a50044'], [270, 1280, '2', 'ATLÉTICO 34', '#c8102e'], [810, 1370, '3', 'REAL 33', '#f2f2f2']];
+function podium(t) { ctx.save(); for (const [x, top, n, lab, col] of STEPS) { ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.fillRect(x - 135, top, 270, GROUND + 40 - top); ctx.strokeRect(x - 135, top, 270, GROUND + 40 - top);
+    ctx.fillStyle = col === '#f2f2f2' ? INK : '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 90px ${FONT}`; ctx.fillText(n, x, top + 70); ctx.font = `400 42px ${FONT}`; ctx.fillText(lab, x, top + 150); } ctx.restore(); }
+function scene(t) {
+  if ((t >= T.D && t < T.E) || (t >= T.J2 && t < T.G)) { judges(t); return; }
+  stadium(t);
+  if (t >= T.G) { podium(t);
+    const hop = (t0, x0, x1, y1) => { const k = clamp((t - t0) / 0.5); return { x: lerp(x0, x1, k), y: lerp(GROUND, y1, k) - Math.sin(k * Math.PI) * 160 }; };
+    const y1 = hop(T.G + 0.1, 380, 470, 1160), y2 = hop(T.G + 0.3, 700, 610, 1160), si = hop(T.G + 0.6, -150, 270, 1280);
+    const bk = clamp((t - T.G - 1.0) / 1.2), bx = lerp(1250, 810, eOut(bk)), by = bk < 1 ? GROUND : lerp(GROUND, 1370, clamp((t - T.G - 2.2) / 0.3)), wet = Math.sin(t * 7);
+    const ringOn = t >= T.ring + 0.5;
+    CB('simeone', { x: si.x, y: si.y, f: 1, s: 0.95, expr: t < T.G + 2.6 ? 'smug' : 'laugh', pose: t > T.G + 2.6 && t < T.H ? { bArm: [-14, -6], fArm: [70, 85], bLeg: [-8, -4], fLeg: [8, 4] } : t >= T.H ? P.up : undefined }, t, 0.3);
+    CB('yamal', { x: y1.x, y: y1.y, f: 1, s: 0.9, expr: t < T.G + 2.4 ? 'smug' : 'laugh', pose: t > T.G + 2.4 ? { bArm: [-14, -6], fArm: [100, 85], bLeg: [-8, -4], fLeg: [8, 4] } : undefined }, t, 0.9);
+    CB('raphinha', { x: y2.x, y: y2.y, f: -1, s: 0.9, expr: 'laugh', pose: t > T.G + 2.4 ? P.up : undefined }, t, 1.5);
+    const bo = { x: bx, y: by, f: -1, s: 0.95 }; CB('bellingham', Object.assign({}, bo, { expr: t < T.H ? 'deadpan' : 'cry', pose: bk < 1 ? { bArm: [-20 * wet, -10], fArm: [20 * wet, 10], bLeg: [-25 * wet, -10], fLeg: [25 * wet, 10] } : undefined, sq: 0.03 }), t, 0.2);
+    ctx.font = '40px serif'; ctx.textAlign = 'center'; for (let i = 0; i < 3; i++) { const k = (t * 1.3 + i / 3) % 1; ctx.globalAlpha = 1 - k; ctx.fillText('💧', bx - 60 + i * 60, by - 300 + k * 260); } ctx.globalAlpha = 1;
+    if (t >= T.H) { // Yamal drops goggles + a duck ring over Bellingham
+      const k = clamp((t - T.ring) / 0.5), rx = lerp(470, 810, k), ry = lerp(1000, by - 140, k) - Math.sin(k * Math.PI) * 200; const z = 0.95;
+      if (t >= T.ring) { ctx.save(); ctx.translate(ringOn ? bx : rx, ringOn ? by - 150 * z : ry); ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(0, 0, 120, 44, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(0, -6, 70, 18, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(-100, -50, 34, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ff8c1a'; ctx.beginPath(); ctx.moveTo(-134, -50); ctx.lineTo(-160, -42); ctx.lineTo(-134, -38); ctx.fill(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-110, -58, 5, 0, 7); ctx.fill(); ctx.restore(); if (ringOn) goggles('bellingham', bo); } } return; }
+  // pitch: Valentini slides (short!), the ref, the VAR monitor, Bellingham
+  const vk = clamp((t - T.slide) / 0.6);
+  if (t < T.E) { const vo = t < T.slide ? { x: 1150, y: GROUND, f: -1, s: 1.05 } : t < T.C ? { x: lerp(1400, 1230, eOut(vk)), y: GROUND - 10, f: -1, s: 1.0, lean: -0.55 } : { x: 1150, y: GROUND, f: -1, s: 1.0 };
+    CB('valentini', Object.assign({}, vo, { expr: t < T.dive ? 'smug' : 'shock', pose: t < T.slide ? P.run(t) : t < T.C ? P.slide : P.up }), t, 0.6); }
+  gap(t);
+  if (t < T.dive + 0.1) ball(lerp(180, 320, clamp(t / T.dive)) + 40, GROUND - 26, 28, t * 8); else if (t < T.C) ball(lerp(440, 1300, clamp((t - T.dive) / 1.5)), GROUND - 26, 28, t * 8);
+  monitor(t);
+  if (t >= T.C - 0.3) { const rk = eOut(clamp((t - T.C + 0.3) / 0.5)), ro = { x: t < T.E ? lerp(-150, 200, rk) : 420, y: GROUND, f: 1, s: 1.05 }; const showCard = t >= T.card && t < T.F;
+    CB('ref', Object.assign({}, ro, { expr: t < T.sim && t >= T.E ? 'deadpan' : t < T.E ? 'shock' : 'angry', pose: rk < 1 ? P.run(t) : t < T.E ? { bArm: [-14, -6], fArm: [70, 80], bLeg: [-8, -4], fLeg: [8, 4] } : showCard ? { bArm: [170, 178], fArm: [14, 6], bLeg: [-8, -4], fLeg: [8, 4] } : undefined }), t, 0.9);
+    if (showCard) { const hp = handPos('ref', ro, 'b', [170, 178]); if (t < T.card + 0.5) cardShape(hp[0] + 50, hp[1] - 150, '#f2c230', 0.15); cardShape(hp[0] + 20, hp[1] - 160, t < T.card + 0.4 ? '#f2c230' : '#e53935', -0.1); } }
+  if (t < T.J2) { const b = bellState(t); CB('bellingham', { x: b.x, y: b.y, f: b.f, s: 1.15, lean: b.lean, expr: b.ex, pose: b.pose, sq: b.sq }, t, 0.2);
+    if (t >= T.wink && t < T.D) { ctx.font = '80px serif'; ctx.textAlign = 'center'; ctx.fillText('😉', 520, GROUND - 230); } }
+  splash(t, T.splash, 470, GROUND - 20); splash(t, T.d2 + 0.8, 860, GROUND - 20);
+  if (t >= T.splash + 0.2 && t < T.C + 0.6) { ctx.font = '50px serif'; for (let i = 0; i < 2; i++) { const k = ((t * 1.6 + i / 2) % 1); ctx.globalAlpha = 1 - k; ctx.fillText('💧', 640 + i * 60, GROUND - 160 - k * 120); } ctx.globalAlpha = 1; } }
+function scorebug(t) { if (t >= T.D && t < T.E || t >= T.J2) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 420); ctx.fillStyle = 'rgba(10,12,28,.92)'; ctx.beginPath(); ctx.roundRect(-300, -46, 600, 92, 16); ctx.fill();
+  ctx.font = `400 50px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('REAL MADRID 1-2 ALAVÉS', 0, 2); if (t >= T.card + 0.4) { ctx.font = '40px serif'; ctx.fillText('🟥', 262, 0); } ctx.restore(); }
+function frame(t) { const S = () => scene(t);
+  if (t < T.B) SHOT.cu(ctx, S, { x: lerp(260, 420, t / T.B), y: 1150, zoom: 1.5 });
+  else if (t < T.C) SHOT.wide(ctx, S, { x: 720, y: 1120, zoom: 0.76 });
+  else if (t < T.D) SHOT.low(ctx, S, { x: 520, y: 1250, zoom: 1.0, lift: 0 });
+  else if (t < T.E) SHOT.cu(ctx, S, { x: 540, y: 1080, zoom: 1.12 });
+  else if (t < T.F) SHOT.xcu(ctx, S, { x: lerp(360, 480, eIO((t - T.E) / 2.5)), y: 1080, zoom: lerp(1.5, 1.05, eIO(clamp((t - T.card + 0.3) / 0.6))) });
+  else if (t < T.G) SHOT.dutch(ctx, S, { x: t < T.J2 ? 700 : 560, y: t < T.J2 ? 1150 : 1000, zoom: t < T.J2 ? 1.0 : 0.9, rot: -0.1 });
+  else if (t < T.H) SHOT.wide(ctx, S, { x: 560, y: 1050, zoom: 0.9 });
+  else SHOT.low(ctx, S, { x: 640, y: 1150, zoom: 1.05, lift: 0 });
+  ctx.setTransform(1, 0, 0, 1, 0, 0); scorebug(t);
+  pop('SPLASH! 🏊', 600, 820, (t - T.splash) / 0.9, '#7fd0ff', 130); pop('AAARGH! 😭', 540, 700, (t - T.splash - 0.6) / 0.9, '#ffd23f', 110);
+  pop('PENALTY! 🫵', 540, 760, (t - T.C - 0.2) / 0.9, '#ffd23f', 120); pop('HA HA HA 😂', 540, 760, (t - T.D - 2.2) / 1.0, '#ffd23f', 110);
+  pop('PENALTY ❌', 600, 760, (t - T.card - 0.1) / 0.9, '#ff6b6b', 120); pop('🟨 + 🟨 = 🟥', 600, 640, (t - T.card) / 1.2, '#fff', 110);
+  pop('SPLASH! 🏊', 600, 820, (t - T.d2 - 0.8) / 0.8, '#7fd0ff', 120); pop('KHA KHA KHA 😂', 540, 700, (t - T.imit) / 1.2, '#ffd23f', 100);
+  pop('PLOP 🦆', 760, 900, (t - T.ring - 0.5) / 0.8, '#ffd23f', 110); }
+const CAPS = [[0.2, T.B, 'Real losing 1-2 at home… 😬'], [T.B, T.dive, 'Valentini slides in… short 👀'], [T.dive, T.C, '…and Bellingham DIVES 🏊'], [T.C + 0.2, T.wink, 'Penalty! 🫵'], [T.wink, T.D, 'Wink 😉'],
+  [T.D, T.D + 2.0, 'The diving judges are in 🏊'], [T.D + 2.0, T.E, 'Barça + Atlético judges: 10/10/10 😂'], [T.E, T.card, 'VAR: simulation'], [T.card, T.F, 'No penalty. 2nd yellow = red 🟥'],
+  [T.F, T.J2, 'Dive again? 😭'], [T.J2, T.imit, 'Judges: 0 · 0 · 0'], [T.imit, T.G, 'Raphinha shows how it\'s done 🤣'], [T.G, T.H, 'Barça 36, Atlético 34, Real 33'],
+  [T.H, T.END, 'Penalty or dive? 👇']];
+function hud(t) { for (const c of CAPS) if (t >= c[0] && t < c[1]) card(c[2], 540, t >= T.END - CTA2.DUR ? 1420 : 250, c[2].length > 24 ? 50 : 62, { pop: (t - c[0]) / 0.3, bg: /🟥|😭|🤣|😂|👇|🏊|😉/.test(c[2]) ? '#fff3b0' : '#fffaf0' });
+  ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 40, 1890); }
+const CUTS = [[T.B, 'whip'], [T.C, 'flash'], [T.D, 'whip'], [T.E, 'whip'], [T.F, 'flash'], [T.J2, 'whip'], [T.G, 'leak'], [T.H, 'whip']];
+const SHAKE = [T.splash, T.C + 0.2, T.card + 0.4, T.d2 + 0.8, T.imit + 1.0, T.ring + 0.5];
+function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.3)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+window.DURATION = T.END; window.render = function (t) { window.T2T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#0b1030'; ctx.fillRect(0, 0, W, H);
+  const hs = SHAKE.reduce((m, a) => Math.max(m, t >= a && t < a + 0.25 ? 14 * (1 - (t - a) / 0.25) : 0), 0);
+  ctx.save(); ctx.translate(Math.sin(t * 91) * hs, Math.cos(t * 77) * hs); frame(t); ctx.restore(); grade(); ctx.setTransform(1, 0, 0, 1, 0, 0); for (const [tc, kind] of CUTS) MOTION.cut(ctx, t, tc, kind);
+  if (!window.NO_HUD) { hud(t); CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1650 }); } };
+if (!location.search.includes('render')) { const t0 = performance.now(); (window.CAST_READY || Promise.resolve()).then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
+</script></body></html>
