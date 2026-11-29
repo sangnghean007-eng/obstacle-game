@@ -1,81 +1,84 @@
 {
- "logline": "Pochettino calls it an easy home game and sends Bruno to poke Brentford's hive: one poke, one sting, 0-1; a longer stick, 0-2; Plan B 'shake it', 0-3; they hide in their own net, 0-4; and at the end he pokes it again.",
+ "logline": "Pochettino's home debut: United poke Brentford's beehive with ever-bigger sticks (twig, pole, crane). Every sting is a goal, and it swells onto Bruno's backside as a number until 0-4. Lesson learned? He pokes the next nest: Newcastle's magpies.",
  "beats": [
   {
-   "shot": "cu",
-   "idea": "a Brentford hive humming on the Old Trafford pitch; Poch (0-4 plaster) hands Bruno a stick: 'Easy home game. Poke it!'",
-   "text": "Poch: \"Easy home game. Poke it!\""
+   "shot": "xcu",
+   "idea": "a dozing Brentford bee is booped by a twig; pull back: Poch (LFC 4-0 plaster) hands Bruno the twig: POKE IT!",
+   "text": "Poch's home debut. Brentford = the Bees."
   },
   {
    "shot": "wide",
-   "idea": "Bruno tiptoes, pokes; WILSON stings his backside, he rockets up; Amad laughs; 0-1",
-   "text": "Poke 1 → 0-1 🐝"
+   "idea": "Bruno tiptoes, pokes; freeze; WILSON stings his backside, he rockets up; the bee volleys in 19'; welt '1'; Amad laughs",
+   "text": "Poke 1: a tiny stick."
   },
   {
    "shot": "low",
-   "idea": "a much longer stick from much further away; the bee chases the laughing Amad round the pitch; keeper dives the wrong way; 0-2",
-   "text": "Poke 2: a longer stick → 0-2"
+   "idea": "a telescopic pole; the bee chases the laughing Amad (laugh cut off), then stings Bruno anyway; Wilson 32'; welt '2'",
+   "text": "Poke 2: a MUCH longer stick."
   },
   {
    "shot": "dutch",
-   "idea": "dressing room: whiteboard PLAN B: SHAKE IT!; Poch demonstrates shaking; the team nods; Bruno sighs",
-   "text": "Half-time plan: SHAKE IT! 🐝"
-  },
-  {
-   "shot": "xcu",
-   "idea": "Bruno and the keeper shake the hive; '…uh-oh'; the swarm erupts, the goal is empty; AJER heads in: 0-3",
-   "text": "…uh-oh → 0-3"
-  },
-  {
-   "shot": "cu",
-   "idea": "they run in circles, then hide in their own net; SCHADE scores anyway: 0-4; the board loses letters; an old bee on a walker: FINALLY (89 YEARS)",
-   "text": "Hide in the net… 0-4 anyway"
+   "idea": "dressing room: Bruno on a donut cushion; Poch scrawls PLAN B: BIGGER STICK!! with a marker taped to a stick; the team nods three times",
+   "text": "Half-time. Plan B: bigger stick."
   },
   {
    "shot": "wide",
-   "idea": "press room: stat card 2 games · 0 scored · 8 conceded; real quote; bee on the mic, feedback; sting; balloon nose lifts him",
+   "idea": "a crane swings a giant log into the hive; wobble, silence, '…uh-oh'; the swarm erupts; everyone flees; corner; AJER heads into the empty net 82'",
+   "text": "Poke 3: Plan B arrives."
+  },
+  {
+   "shot": "cu",
+   "idea": "they hide in their own net, Bruno head-down with the '3' welt; SCHADE strolls up and chips it 90+1'; a turnstile ticks 39→40 conceded (most in Europe's top five); welt '4'; boos; waiter bee: TABLE FOR FOUR?",
+   "text": "Plan C: hide in the net."
+  },
+  {
+   "shot": "dutch",
+   "idea": "press room: TV copy-pastes 4-0; real quote; banner '2 league games · 0 scored · 8 conceded'; ticker 19th, 10 league games without a win (club record); old bee 'first win here since 1937'; a bee stings Poch's nose into a balloon that floats him off",
    "text": "\"It doesn't look good… 4-0 and 4-0\""
   },
   {
    "shot": "low",
-   "idea": "THEATRE OF BEES; the hive now lives in United's goal; Poch tiptoes back with the stick; Bruno: NO!!; he pokes anyway → blackout, BZZZZZZZ; question + CTA",
-   "text": "Who poked the hive? 👇"
+   "idea": "THEATRE OF DREAMS drops letters to THEATRE OF BEES; Poch lands; his stick grows; Bruno: NO!!; Poch winks and pokes the Newcastle magpie nest instead (next game, away, Wednesday); the back end taps the hive; blackout with blinking eyes; OW!; question + CTA",
+   "text": "Lesson learned?"
   }
  ],
  "techniques": [
-  "visual pun",
   "rule-of-3",
   "escalation",
+  "visual pun",
   "callback",
   "sound gag",
+  "misdirection",
   "4th-wall",
-  "deadpan"
+  "anticlimax"
  ],
  "gags": [
   "poke-the-hive-easy-home-game",
-  "sting-rocket-jump",
-  "longer-stick-from-further",
+  "stick-grows-twig-pole-crane",
+  "number-shaped-sting-welts",
   "laughing-teammate-gets-chased",
-  "whiteboard-plan-b-shake-it",
-  "shake-the-hive-uh-oh",
-  "hide-in-own-net",
-  "theatre-of-dreams-loses-letters",
-  "stat-card-2-games-0-scored-8-conceded",
-  "press-mic-swat-sting-balloon-nose",
-  "pokes-it-again-blackout"
+  "donut-cushion-plan-b-bigger-stick",
+  "crane-log-uh-oh-eruption",
+  "hide-in-own-net-chip",
+  "turnstile-40-conceded",
+  "waiter-bee-table-for-four",
+  "tv-copy-paste-4-0",
+  "balloon-nose-floats-away",
+  "theatre-of-bees-letter-drop",
+  "pokes-the-next-nest-magpies",
+  "blackout-blinking-eyes"
  ],
- "twist": "the manager never learns: after 0-4 he tiptoes back to poke the hive again",
- "callback": "the stick from the first shot returns in the last shot — and the 0-4 plaster from Liverpool stays on his forehead",
- "ending": "poke-again-blackout + who-poked question + follow card",
+ "twist": "he never learns — he pokes the next nest (Newcastle's magpies) and the back of the stick taps the hive anyway",
+ "callback": "the twig from the first shot grows all episode and returns in the last shot; the welt numbers count the goals",
+ "ending": "blackout-eyes + two-sided question + follow card",
  "hidden_details": [
-  "Pochettino's plaster reads 0-4",
-  "the lockers carry real-looking numbers",
-  "the old bee leans on a walker: first win there in 89 years"
+  "Poch's plaster reads LFC 4-0",
+  "the waiter bee's '3 assists' tag",
+  "the next-game signpost: Newcastle (A) Wed"
  ],
- "meme_frame": "Bruno rocketing into the air after the sting while Amad laughs",
- "style": "chibi-caricature-poke-the-hive",
+ "meme_frame": "Bruno rocketing up with the '1' welt while Amad laughs",
+ "style": "chibi-caricature-poke-the-hive-team",
  "prev_style": "chibi-caricature-diving-judges",
- "hook_frame0": "cover: BEE ATTACK 🐝 0-4 — the newspaper swat",
- "sound_hook": "phonk arrangement of Flight of the Bumblebee (public domain): music-box intro, drop on the first bee, break, harder drop, sad press-room bell, reprise; clean loop exported as the-bees-sound.mp3",
- "sound_cues": "CUES table in audio.py: 84 cues / 65 kinds; per-character voices (bruno, pochettino, amad, lammens, oldbee)"
+ "hook_frame0": "cover: POKE THE HIVE 🐝 — Bruno rocketing up",
+ "team": "v5 made by a 5-role team at the owner's request: writer, fact-checker, critic, animator, sound designer (script: ep48/script_team.md)"
 }

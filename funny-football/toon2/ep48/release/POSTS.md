@@ -1,78 +1,78 @@
-# Ep48 "The Bees" v4 "Poke the Hive" — posts (the-bees-9x16.mp4, 29.9 s) + reusable sound (the-bees-sound.mp3, 30 s)
-Idea by the owner (United's latest 4-0 defeat). Facts: ep48/facts.md. Real: Saturday 28 Nov 2026, Man United 0-4 Brentford at Old Trafford on Pochettino's home debut; Callum Wilson 2 (first on 19'), Kristoffer Ajer 82' (corner), Kevin Schade (stoppage time); Brentford's first win at Old Trafford in 89 years; United's second straight 4-0 league defeat after 0-4 at Liverpool; United 19th on 8 points, 9 league games without a win; Brentford 5th on 20. Pochettino: "It doesn't look good when you lose 4-0 and 4-0."
-Invented: Brentford as actual bees and their hive, the stick, the stings, Plan B 'shake it', the swarm, the fans' signs, the old bee, the press-room bee, the balloon nose, every line except Pochettino's quote.
+# Ep48 "The Bees" v5 "Poke the Hive" (team remake) — posts (the-bees-9x16.mp4, 29.9 s) + reusable sound (the-bees-sound.mp3)
+Idea by the owner ("poke the hive and get attacked back"). Made by a 5-role team (writer, fact-checker, critic, animator, sound designer). Facts: ep48/facts.md (team-checked). Real: Saturday 28 Nov 2026, Man United 0-4 Brentford at Old Trafford on Pochettino's home debut; Callum Wilson 19' and 32', Kristoffer Ajer 82' (from a corner), Kevin Schade 90+1'; Brentford's first win at Old Trafford in 89 years (since 1937); United's second straight 4-0 league defeat after 0-4 at Liverpool; 19th on 8 points, 10 league games without a win (club record); 40 conceded in all competitions, most in Europe's top five leagues; fans booed; next: Newcastle away on Wednesday. Pochettino: "It doesn't look good when you lose 4-0 and 4-0."
+Invented: the bees and hive, the twig/pole/crane, the stings and number welts, 'POKE IT!', 'PLAN B: BIGGER STICK', the turnstile, the waiter bee, the TV copy-paste, the balloon nose, the magpie nest, every line except Pochettino's quote.
 Sound: our own phonk arrangement of "Flight of the Bumblebee" (Rimsky-Korsakov, public domain). Upload the-bees-sound.mp3 as the original sound where a platform allows it.
 
 Posting plan (all platforms): post 19:00–23:00 Vietnam time · upload the original mp4 (1080×1920) · pin the comment right after posting · reply to every comment in the first hour.
 
 ## YouTube Shorts
-Title (75 chars):
-Man Utd Poked the Hive… Brentford Bees Won 4-0 🐝 #shorts #manutd #brentford
+Title (77 chars):
+Man Utd Poked the Hive… Every Sting = a Goal 🐝 0-4 #shorts #manutd #brentford
 
 Description:
-Pochettino's home debut: "Easy home game. Poke it!" 🪵🐝
-🐝 Poke 1: Bruno gets stung, Wilson 0-1
-🐝🐝 Poke 2, longer stick: Wilson again, 0-2
-🧠 Half-time plan: SHAKE IT… uh-oh, Ajer 0-3
-🏃 They hide in their own net… Schade 0-4
-👴 Brentford's first win at Old Trafford in 89 years
-📊 Poch in the league: 2 games · 0 scored · 8 conceded
-🎤 "It doesn't look good… 4-0 and 4-0" 🐝 STING
-…and then he pokes it again 😱
+Pochettino's home debut. Brentford = the Bees 🐝 "POKE IT!"
+🪵 Poke 1, a twig: Wilson 19', 0-1
+🪵🪵 Poke 2, a longer pole: Wilson 32', 0-2
+🏗️ Plan B, a crane: Ajer 82', 0-3
+🥅 Plan C, hide in the net: Schade 90+1', 0-4
+👴 Brentford's first win at Old Trafford since 1937
+📊 2 league games · 0 scored · 8 conceded · 10 without a win
+🎤 "It doesn't look good… 4-0 and 4-0"
+Lesson learned? Next up: Newcastle, the Magpies 🐦‍⬛
 🎵 Sound: Bumblebee Phonk
-Who poked the hive? 👇
+Blame Poch or the players? 👇
 Follow for more 🍿
 Cartoon parody · invented lines
 #manutd #brentford #premierleague
 
 Tags (YouTube Studio → Tags field):
-man utd, manchester united, man utd vs brentford, man utd 0-4 brentford, brentford, the bees, pochettino, pochettino man utd, old trafford, callum wilson, schade, bruno fernandes, premier league, bumblebee phonk, flight of the bumblebee, football cartoon, football funny, soccer 365
+man utd, manchester united, man utd vs brentford, man utd 0-4 brentford, brentford, the bees, pochettino, pochettino man utd, old trafford, callum wilson, kevin schade, ajer, bruno fernandes, premier league, newcastle, bumblebee phonk, football cartoon, football funny, soccer 365
 
-Pinned comment: Who's to blame for 4-0 and 4-0: Pochettino or the players? 👇
+Pinned comment: Blame Poch or the players for 4-0 and 4-0? 👇
 
 Upload settings: Category Comedy · Not made for kids · Altered or synthetic content: No (clearly animated cartoon) · Language English · Comments on · Thumbnail = first frame (cover is built in).
 
 ## TikTok
 Caption:
-"Easy home game. Poke it!" 🪵🐝
-Poke, poke, shake… 0-4 😭
-And then he pokes it again 😱
-Who poked the hive? 👇 Follow for more 🍿
+Poch: "Easy home game. POKE IT!" 🪵🐝
+Twig, pole, crane… 0-4 😭
+Next nest: Newcastle 🐦‍⬛
+Blame Poch or the players? 👇 Follow for more 🍿
 Cartoon parody
 #manutd #brentford #pochettino #premierleague #footballtiktok
-Pinned comment: Use this sound for your team's worst defeat 🐝👇
+Pinned comment: Use this sound when your team pokes the wrong hive 🐝👇
 Settings: Sound name "Bumblebee Phonk – Soccer 365" · Comments on · Duet and Stitch on.
 
 ## Instagram (Reels)
 Caption:
-"Easy home game. Poke it!" 🪵🐝
-Poke 1: 0-1 · Poke 2: 0-2 · Shake it: 0-3 · Hide: 0-4 😭
-Poch in the league: 2 games, 0 scored, 8 conceded 📊
-…and he pokes it again 😱
-Who poked the hive? 👇 Follow for more 🍿
+"POKE IT!" 🪵🐝
+Twig: 0-1 · Pole: 0-2 · Crane: 0-3 · Hide: 0-4 😭
+2 league games, 0 scored, 8 conceded 📊
+Lesson learned? Next nest: Newcastle 🐦‍⬛
+Blame Poch or the players? 👇 Follow for more 🍿
 
 Cartoon parody · invented lines
 .
 #manutd #manchesterunited #brentford #premierleague #footballfunny #footballcartoon
 Cover: cover-9x16.jpg
-Alt text: Cartoon parody. On Pochettino's home debut he hands Bruno a stick to poke a Brentford beehive on the Old Trafford pitch; a bee stings Bruno and scores, a longer stick brings a second goal, a half-time plan to shake the hive releases the whole swarm for a third, the team hides in its own net and concedes a fourth, Pochettino is stung at his press conference, and at the end he tiptoes back to poke the hive again.
-Pinned comment: Who's to blame for 4-0 and 4-0: Pochettino or the players? 👇
+Alt text: Cartoon parody. On Pochettino's home debut, Man United poke Brentford's beehive with ever bigger sticks: a twig, a telescopic pole and finally a crane. Each bee sting becomes a goal and a numbered welt on Bruno Fernandes until 0-4; the team hides in its own net, a turnstile clicks to 40 goals conceded, Pochettino's nose swells like a balloon at the press conference, and in the end he pokes Newcastle's magpie nest while the back of the stick taps the hive again.
+Pinned comment: Blame Poch or the players for 4-0 and 4-0? 👇
 Settings: Share to Feed on · Audio name "Bumblebee Phonk – Soccer 365".
 
 ## X (Twitter) — upload the mp4 natively
-"Easy home game. Poke it!" 🪵🐝
-Man Utd 0-4 Brentford, the Bees
-Last week: 0-4 at Liverpool 🤕
-Who poked the hive? 👇
+Poch: "POKE IT!" 🪵🐝
+Twig 0-1 · Pole 0-2 · Crane 0-3 · Hide 0-4
+Next nest: Newcastle 🐦‍⬛
+Blame Poch or the players? 👇
 (cartoon parody) #MUFC #Brentford
-Alt text (media): Cartoon parody: Man United poke Brentford's beehive on Pochettino's home debut and the bees win 4-0.
-Replies ready: (1) "Poke, poke, shake… 0-4 🐝" (2) "Who's to blame? 👇"
+Alt text (media): Cartoon parody: Man United poke Brentford's beehive with bigger and bigger sticks and every sting becomes a goal in a 4-0 defeat.
+Replies ready: (1) "4-0 and 4-0. Copy, paste 🐝" (2) "Blame Poch or the players? 👇"
 
 ## Facebook (Reels)
-"Easy home game. Poke it!" 🪵🐝
-Man United poke Brentford's hive on Pochettino's home debut
-Poke, poke, shake… and the Bees win 4-0 😭
-Then he pokes it again 😱
-Who poked the hive?
+Pochettino's home debut: "Poke it!" 🪵🐝
+A twig, a pole, then a crane… Brentford, the Bees, win 4-0 😭
+Two league games, eight goals conceded
+Next nest: Newcastle on Wednesday 🐦‍⬛
+Blame Poch or the players?
 Cartoon parody · invented lines
 #ManUtd #Brentford #PremierLeague

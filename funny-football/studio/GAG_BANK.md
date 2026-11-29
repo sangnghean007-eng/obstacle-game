@@ -222,3 +222,9 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U145 | The teammate who laughed is the next one chased round the pitch (Ep48 v4) | callback | M |
 | U146 | Plan B: SHAKE IT! … uh-oh (Ep48 v4) | escalation | L |
 | U147 | The manager never learns: tiptoes back to poke it again → blackout + BZZZZ (Ep48 v4) | callback | L |
+| U148 | The stick grows every poke: twig → telescopic pole → crane with a log (Ep48 v5, team) | escalation | L |
+| U149 | Each goal leaves a sting welt shaped like the score number on the victim's backside (Ep48 v5) | visual pun | L |
+| U150 | Turnstile on the goal net clicks to the real goals-conceded total (Ep48 v5) | visual pun | M |
+| U151 | Waiter bee with the assist count: "Table for four?" (Ep48 v5) | visual pun | M |
+| U152 | TV copy-pastes the previous 4-0 into this week's 0-4 (Ep48 v5) | visual pun | M |
+| U153 | Never learns: pokes the NEXT opponent's nest (magpies) and the back of the stick taps the hive (Ep48 v5) | callback | L |
