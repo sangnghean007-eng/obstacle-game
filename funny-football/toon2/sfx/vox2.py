@@ -16,6 +16,7 @@ PROFILES = {  # f0 Hz, tract scale (>1 = smaller head / higher formants), breath
     'kane': (125, 0.95, .08, .012, .08), 'mbappe': (165, 1.04, .10, .030, .03), 'rodri': (120, 0.94, .12, .010, .10),
     'haaland': (110, 0.90, .06, .010, .12), 'kid': (290, 1.25, .12, .03, .0), 'big': (90, 0.85, .08, .01, .2),
     'bruno': (158, 1.02, .12, .022, .06), 'pochettino': (118, 0.94, .14, .014, .11), 'amad': (195, 1.10, .10, .025, .02), 'lammens': (150, 1.00, .09, .018, .03), 'oldbee': (230, 1.20, .30, .06, .15),
+    'waiterbee': (300, 1.28, .18, .03, .0),
     'generic_m': (140, 1.0, .1, .02, .05), 'generic_f': (230, 1.15, .14, .02, .0)}
 
 def _bp(x, lo, hi): lo = max(40, lo); hi = min(SR / 2 - 100, hi); return sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x)
@@ -95,6 +96,10 @@ class Voice:
     def hmm(self): return self.syl('u', .6, 1.0, 1.15, .6, breath=.2)
     def siu(self): return self._seq([_hp(self.rng.standard_normal(int(.18 * SR)), 3000) * .4, self.syl('i', .25, 1.3, 1.5, 1.0, v2='u'), self.syl('u', .6, 1.6, 1.4, 1.0)], [0, 0, 0])
     def grunt(self): return self.syl('uh', .25, .8, .7, 1.0, h=.03)
+    def boo(self, d=1.6):  # one fan's "BOOOO": soft b-onset + long low 'oo' sliding down (for crowd('boo'))
+        r = self.rng; x = self.syl('u', d, r.uniform(1.0, 1.12), r.uniform(.78, .9), 1.0, shake=.02, breath=self.br + .1)
+        b = int(.04 * SR); x[:b] *= np.linspace(0, 1, b) ** 2; return x
+    def groan(self, d=1.0): r = self.rng; return self.syl('o', d, r.uniform(1.15, 1.3), r.uniform(.72, .85), 1.0, v2='u', breath=self.br + .1)  # "ohhhh" (home fans)
     def whistle(self, up=True): n = int(.5 * SR); t = np.arange(n) / SR; f = np.linspace(900, 2200, n) if up else np.linspace(2200, 900, n); return np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, .05, .1) * .5
 
 
@@ -102,7 +107,8 @@ def crowd(kind='laugh', d=2.0, n=14, seed=0):
     rng = np.random.default_rng(seed); out = np.zeros(int((d + .6) * SR))
     for i in range(n):
         v = Voice(['generic_m', 'generic_f', 'big', 'kid'][i % 4], ep=seed, var=i)
-        x = v.laugh(['belly', 'point', 'giggle', 'snicker'][i % 4], d * rng.uniform(.6, 1.0)) if kind == 'laugh' else v.yay() if kind == 'cheer' else v.gasp() if kind == 'gasp' else v.ow()
+        x = v.laugh(['belly', 'point', 'giggle', 'snicker'][i % 4], d * rng.uniform(.6, 1.0)) if kind == 'laugh' else v.yay() if kind == 'cheer' else v.gasp() if kind == 'gasp' else v.boo(d * rng.uniform(.75, 1.0)) if kind == 'boo' else v.groan(d * rng.uniform(.6, .9)) if kind == 'groan' else v.ow()
         o = int(rng.uniform(0, .4) * SR); m = min(len(x), len(out) - o); out[o:o + m] += x[:m] * rng.uniform(.3, .7)
     if kind == 'cheer': out += _bp(rng.standard_normal(len(out)), 300, 3000) * .15 * _env(len(out), .3, .8)
+    if kind in ('boo', 'groan'): out += _lp(_bp(rng.standard_normal(len(out)), 120, 900), 700) * .5 * _env(len(out), .25, .6)  # low stadium rumble under it
     return out / (np.abs(out).max() + 1e-9) * .9
