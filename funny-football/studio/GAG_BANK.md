@@ -217,3 +217,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U140 | Stadium board THEATRE OF DREAMS drops a letter at every goal → THEATRE OF BEES (Ep48 v3) | visual pun | L |
 | U141 | Team runs in circles from the swarm, then hides inside its own net — conceding anyway (Ep48 v3) | escalation | L |
 | U142 | Manager's stung nose swells into a balloon that lifts him off the floor (Ep48 v3) | escalation | M |
+| U143 | "Easy home game — poke it!": the team pokes the opponents' hive (Ep48 v4, owner idea) | visual pun | L |
+| U144 | Sting on the backside → rocket jump with slide whistle (Ep48 v4) | sound gag | M |
+| U145 | The teammate who laughed is the next one chased round the pitch (Ep48 v4) | callback | M |
+| U146 | Plan B: SHAKE IT! … uh-oh (Ep48 v4) | escalation | L |
+| U147 | The manager never learns: tiptoes back to poke it again → blackout + BZZZZ (Ep48 v4) | callback | L |

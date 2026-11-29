@@ -1,25 +1,26 @@
-# Ep48 "The Bees" v3 — posts (the-bees-9x16.mp4, 29.9 s) + reusable sound (the-bees-sound.mp3, 30 s)
+# Ep48 "The Bees" v4 "Poke the Hive" — posts (the-bees-9x16.mp4, 29.9 s) + reusable sound (the-bees-sound.mp3, 30 s)
 Idea by the owner (United's latest 4-0 defeat). Facts: ep48/facts.md. Real: Saturday 28 Nov 2026, Man United 0-4 Brentford at Old Trafford on Pochettino's home debut; Callum Wilson 2 (first on 19'), Kristoffer Ajer 82' (corner), Kevin Schade (stoppage time); Brentford's first win at Old Trafford in 89 years; United's second straight 4-0 league defeat after 0-4 at Liverpool; United 19th on 8 points, 9 league games without a win; Brentford 5th on 20. Pochettino: "It doesn't look good when you lose 4-0 and 4-0."
-Invented: Brentford as actual bees, the honey jar, the newspaper, the bug spray, the honey trap, the swarm, the fans' signs, the old bee, the press-room bee, the hive, every line except Pochettino's quote.
+Invented: Brentford as actual bees and their hive, the stick, the stings, Plan B 'shake it', the swarm, the fans' signs, the old bee, the press-room bee, the balloon nose, every line except Pochettino's quote.
 Sound: our own phonk arrangement of "Flight of the Bumblebee" (Rimsky-Korsakov, public domain). Upload the-bees-sound.mp3 as the original sound where a platform allows it.
 
 Posting plan (all platforms): post 19:00–23:00 Vietnam time · upload the original mp4 (1080×1920) · pin the comment right after posting · reply to every comment in the first hour.
 
 ## YouTube Shorts
-Title (84 chars):
-The Bees Attack Old Trafford: 0-4 on Pochettino's Debut 🐝 #shorts #manutd #brentford
+Title (75 chars):
+Man Utd Poked the Hive… Brentford Bees Won 4-0 🐝 #shorts #manutd #brentford
 
 Description:
-Pochettino brings honey to his home debut 🍯… and Brentford are the Bees 🐝
-🗞️ Bruno swats a bee three times: Amad, the keeper… himself: 0-1
-🧴 Bug spray… nozzle backwards, the keeper spins like a top: 0-2
-🍯 Half-time plan: a honey trap… the keeper gets stuck in it: 0-3
-🏃 Stoppage time: they hide in their own net… 0-4 anyway
+Pochettino's home debut: "Easy home game. Poke it!" 🪵🐝
+🐝 Poke 1: Bruno gets stung, Wilson 0-1
+🐝🐝 Poke 2, longer stick: Wilson again, 0-2
+🧠 Half-time plan: SHAKE IT… uh-oh, Ajer 0-3
+🏃 They hide in their own net… Schade 0-4
 👴 Brentford's first win at Old Trafford in 89 years
 📊 Poch in the league: 2 games · 0 scored · 8 conceded
 🎤 "It doesn't look good… 4-0 and 4-0" 🐝 STING
+…and then he pokes it again 😱
 🎵 Sound: Bumblebee Phonk
-Theatre of Dreams → Theatre of Bees 🐝 Who's to blame? 👇
+Who poked the hive? 👇
 Follow for more 🍿
 Cartoon parody · invented lines
 #manutd #brentford #premierleague
@@ -33,10 +34,10 @@ Upload settings: Category Comedy · Not made for kids · Altered or synthetic co
 
 ## TikTok
 Caption:
-Pochettino's home debut gift: honey 🍯
-Brentford = the Bees 🐝 → 0-4
-Swat, spray, honey trap… all backfire 🤦
-Who's to blame? 👇 Follow for more 🍿
+"Easy home game. Poke it!" 🪵🐝
+Poke, poke, shake… 0-4 😭
+And then he pokes it again 😱
+Who poked the hive? 👇 Follow for more 🍿
 Cartoon parody
 #manutd #brentford #pochettino #premierleague #footballtiktok
 Pinned comment: Use this sound for your team's worst defeat 🐝👇
@@ -44,34 +45,34 @@ Settings: Sound name "Bumblebee Phonk – Soccer 365" · Comments on · Duet and
 
 ## Instagram (Reels)
 Caption:
-Pochettino's home debut gift: honey 🍯
-Brentford, the Bees, take it all: 0-4 🐝
-Swat 🗞️, spray 🧴, honey trap 🍯… everything backfires
-"It doesn't look good… 4-0 and 4-0" 🎤🐝
-Who's to blame? 👇 Follow for more 🍿
+"Easy home game. Poke it!" 🪵🐝
+Poke 1: 0-1 · Poke 2: 0-2 · Shake it: 0-3 · Hide: 0-4 😭
+Poch in the league: 2 games, 0 scored, 8 conceded 📊
+…and he pokes it again 😱
+Who poked the hive? 👇 Follow for more 🍿
 
 Cartoon parody · invented lines
 .
 #manutd #manchesterunited #brentford #premierleague #footballfunny #footballcartoon
 Cover: cover-9x16.jpg
-Alt text: Cartoon parody. Pochettino walks out of the Old Trafford tunnel with a honey jar as a home-debut gift and the smell attracts Brentford, drawn as real bees: Bruno swats a bee with a newspaper and hits his own goalkeeper, the keeper's bug spray fires backwards, a half-time honey trap glues the keeper to the ground, the swarm chases the team off while fans hold 4-0 again signs, an old bee on a walker celebrates the first win there in 89 years, a bee stings Pochettino at his press conference, and the bees build a hive in United's goal.
+Alt text: Cartoon parody. On Pochettino's home debut he hands Bruno a stick to poke a Brentford beehive on the Old Trafford pitch; a bee stings Bruno and scores, a longer stick brings a second goal, a half-time plan to shake the hive releases the whole swarm for a third, the team hides in its own net and concedes a fourth, Pochettino is stung at his press conference, and at the end he tiptoes back to poke the hive again.
 Pinned comment: Who's to blame for 4-0 and 4-0: Pochettino or the players? 👇
 Settings: Share to Feed on · Audio name "Bumblebee Phonk – Soccer 365".
 
 ## X (Twitter) — upload the mp4 natively
-Pochettino's home debut gift: honey 🍯
-Brentford, the Bees: 0-4 🐝
+"Easy home game. Poke it!" 🪵🐝
+Man Utd 0-4 Brentford, the Bees
 Last week: 0-4 at Liverpool 🤕
-Who's to blame? 👇
+Who poked the hive? 👇
 (cartoon parody) #MUFC #Brentford
-Alt text (media): Cartoon parody: Pochettino brings honey to his Old Trafford debut and Brentford arrive as real bees; every fix backfires and they win 4-0.
-Replies ready: (1) "Swat, spray, honey trap… 0-4 🐝" (2) "Who's to blame? 👇"
+Alt text (media): Cartoon parody: Man United poke Brentford's beehive on Pochettino's home debut and the bees win 4-0.
+Replies ready: (1) "Poke, poke, shake… 0-4 🐝" (2) "Who's to blame? 👇"
 
 ## Facebook (Reels)
-Pochettino brings honey to his home debut 🍯
-Brentford, the Bees, win 4-0 at Old Trafford 🐝
-The swat, the spray and the honey trap all backfire 🤦
-After 0-4 at Liverpool, it's 4-0 and 4-0
-Who's to blame: the manager or the players?
+"Easy home game. Poke it!" 🪵🐝
+Man United poke Brentford's hive on Pochettino's home debut
+Poke, poke, shake… and the Bees win 4-0 😭
+Then he pokes it again 😱
+Who poked the hive?
 Cartoon parody · invented lines
 #ManUtd #Brentford #PremierLeague

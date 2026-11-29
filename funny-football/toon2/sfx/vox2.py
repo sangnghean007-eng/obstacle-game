@@ -15,6 +15,7 @@ PROFILES = {  # f0 Hz, tract scale (>1 = smaller head / higher formants), breath
     'ronaldo': (150, 1.00, .10, .020, .05), 'messi': (175, 1.06, .18, .015, .02), 'yamal': (210, 1.12, .12, .025, .02),
     'kane': (125, 0.95, .08, .012, .08), 'mbappe': (165, 1.04, .10, .030, .03), 'rodri': (120, 0.94, .12, .010, .10),
     'haaland': (110, 0.90, .06, .010, .12), 'kid': (290, 1.25, .12, .03, .0), 'big': (90, 0.85, .08, .01, .2),
+    'bruno': (158, 1.02, .12, .022, .06), 'pochettino': (118, 0.94, .14, .014, .11), 'amad': (195, 1.10, .10, .025, .02), 'lammens': (150, 1.00, .09, .018, .03), 'oldbee': (230, 1.20, .30, .06, .15),
     'generic_m': (140, 1.0, .1, .02, .05), 'generic_f': (230, 1.15, .14, .02, .0)}
 
 def _bp(x, lo, hi): lo = max(40, lo); hi = min(SR / 2 - 100, hi); return sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x)

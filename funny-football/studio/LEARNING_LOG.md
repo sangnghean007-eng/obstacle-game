@@ -23,3 +23,8 @@ Rotation: (a) animation & timing → (b) gag writing → (c) retention & hooks �
 - One location + one goal mechanic repeated 4× = monotonous. Now: ≥3 locations per episode, props in every beat, and every repeat (goals, hits) must use a DIFFERENT accident with a causal chain (the honey gift → the trap → the hive).
 - Goals are drawn front-on (posts, crossbar, net with depth + bulge), never a crooked side frame.
 - Sound: build each episode around one recognisable, loopable HOOK (public-domain melody or an original riff) arranged in a trending style, with a drop on the key beat; export a clean music-only *-sound.mp3 and name it on TikTok/Reels. Enforced by post_gate (Ep48+).
+
+## 29 Nov — Ep48 v4 "Poke the Hive" (owner idea) + sound design (owner: "chưa có âm thanh hợp lý đa dạng khi hành động hay tiếng cười khóc va đập")
+- Every on-screen action now gets its own sound from a CUES table in audio.py (time, kind, fn): pokes, rumble, stings, rocket jump, landings, falls, net, kicks, footsteps, scribble, mic feedback, inflate, screams.
+- Per-character voices (vox2 PROFILES: bruno, pochettino, amad, lammens, oldbee) so laughs/cries/yelps sound like different people.
+- Enforced by post_gate (Ep48+): CUES with ≥20 cues and ≥12 kinds, incl. character laughs/cries and impacts. Also: score bug font ≥110 px (owner said "too small" twice).

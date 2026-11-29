@@ -57,6 +57,16 @@ def check(path):
         need(os.path.exists(au) and 'HOOK' in open(au).read(), 'audio.py has no named HOOK (build the episode sound around one recognisable, loopable motif)')
         need(any(f.endswith('-sound.mp3') for f in os.listdir(rel)), 'release/ has no clean music-only *-sound.mp3 for reuse')
         need(bool(re.search(r'Sound name "[^"]+"', section(md, 'TikTok') or '')), 'TikTok section does not name the sound (Sound name "…")')
+    # a real SFX cue sheet (owner 29 Nov: "chưa có âm thanh hợp lý đa dạng khi hành động hay tiếng cười khóc va đập") — from Ep48 on:
+    # audio.py must hold CUES = [(t, 'kind', fn), …] with ≥20 cues and ≥12 distinct kinds, including character laughs/cries and impacts
+    if ep and int(ep.group(1)) >= 48 and os.path.exists(scene):
+        au = open(os.path.join(os.path.dirname(scene), 'audio.py')).read(); kinds = re.findall(r"\(\s*[\d.]+, '([^']+)'", au)
+        need('CUES' in au and len(kinds) >= 20 and len(set(kinds)) >= 12, f'audio cue sheet too thin ({len(kinds)} cues / {len(set(kinds))} kinds; need CUES with ≥20 / ≥12)')
+        need(bool(re.search(r"'(?:laugh|cry)'", au)) and bool(re.search(r'bonk|thud|smack|thwack', au)), 'cue sheet lacks character laughs/cries or impact sounds')
+    # big, readable score bug (owner, Ep44 and again Ep48: "bảng tỷ số còn quá nhỏ") — from Ep48 on, the scorebug() score must be drawn ≥110 px
+    if ep and int(ep.group(1)) >= 48 and os.path.exists(scene):
+        sc = open(scene).read(); m_ = re.search(r'function scorebug\(t\)(.*?)\n(?:function|const) ', sc, re.S)
+        if m_: sizes = [int(x) for x in re.findall(r'(\d+)px', m_.group(1))]; need(sizes and max(sizes) >= 110, f'score bug too small (largest font {max(sizes) if sizes else 0}px, need ≥110px)')
     for sec in ('YouTube Shorts', 'TikTok', 'Instagram'):
         b = section(md, sec)
         if b and ep and int(ep.group(1)) >= 41: need('follow' in b.lower(), f'{sec} caption has no follow ask')

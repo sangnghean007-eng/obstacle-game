@@ -7,4 +7,4 @@
 | Run | United's second straight 4-0 league defeat (0-4 at Liverpool on Pochettino's debut); winless in 9 league games; 19th on 8 points from 12; Brentford 5th on 20 | Sky Sports; The Sun (MY); Dawn |
 | Pochettino | "It doesn't look good when you lose 4-0 and 4-0 with Liverpool and today at Old Trafford"; said the job is tougher than expected | Dawn/AFP; Sky Sports |
 | Fans | booed the team | The Sun (MY); Legit.ng |
-Invented (cartoon): Brentford as actual bees (their nickname), every bee, the sting, the beekeeper hats, the swarm arrow and chase, the 89-year-old bee, the honey jar, every line except Pochettino's quote.
+Invented (v4 cartoon, owner idea 'poke the hive'): Brentford as actual bees (their nickname) and their hive, the stick, the stings, Plan B 'shake it', the swarm, the old bee, the press-room bee, the balloon nose, 'Easy home game. Poke it!' and every other line except Pochettino's quote. Earlier versions kept as scene_v1_pitch / v2_static / v3_honey.
