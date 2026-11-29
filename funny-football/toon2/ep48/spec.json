@@ -1,0 +1,23 @@
+{
+ "logline": "On Pochettino's home debut, a week after 0-4 at Liverpool, Brentford arrive as actual bees: one stings, then two, then a swarm takes a corner and chases United off their own pitch; 0-4 again, and the last bee stings Pochettino on the nose.",
+ "beats": [
+  {"shot": "cu", "idea": "Pochettino with a '0-4' plaster from Liverpool proudly under a HOME DEBUT banner", "text": "Today: Pochettino's home debut 🏠"},
+  {"shot": "wide", "idea": "a single striped Brentford bee WILSON buzzes in; Bruno swats, misses; the bee pushes the ball in: 0-1", "text": "Brentford = the Bees 🐝"},
+  {"shot": "low", "idea": "WILSON again stings Lammens on the bottom, he jumps, the ball rolls in: 0-2", "text": "Wilson again: 0-2"},
+  {"shot": "dutch", "idea": "half-time: Pochettino hands out beekeeper hats, thumbs up", "text": "Half-time plan: beekeeper hats"},
+  {"shot": "xcu", "idea": "82' corner: the swarm forms an arrow, AJER bee heads it in: 0-3", "text": "82': the swarm's corner → 0-3"},
+  {"shot": "cu", "idea": "stoppage time: the whole swarm chases everyone off, BOOs, SCHADE walks it into an empty net: 0-4; an old bee with a cane: FINALLY (89 years)", "text": "Everyone runs → 0-4"},
+  {"shot": "wide", "idea": "two scoreboards LIVERPOOL 4-0 / TODAY 0-4; Pochettino's real quote; a bee lands on his nose: STING, red swollen nose", "text": "\"It doesn't look good… 4-0 and 4-0\""},
+  {"shot": "low", "idea": "table: Brentford 5th 20 pts, Man Utd 19th 8 pts, 9 without a win; two bees carry off a honey jar '3 POINTS'; stung Poch and Bruno; question + CTA", "text": "19th, 8 pts: who's to blame? 👇"}
+ ],
+ "techniques": ["visual pun", "escalation", "rule-of-3", "callback", "sound gag", "deadpan"],
+ "gags": ["brentford-as-real-bees", "swat-and-miss", "sting-the-keeper", "beekeeper-hats-plan", "swarm-arrow-corner", "swarm-chase-empty-net", "old-bee-89-years", "quote-then-sting-on-the-nose", "honey-jar-3-points"],
+ "twist": "the manager's 'plan' (beekeeper hats) doesn't stop a single goal — and he gets stung himself",
+ "callback": "the 0-4 plaster from Liverpool in the first shot returns as the two 4-0 scoreboards",
+ "ending": "honey-jar + two-sided question + follow card",
+ "hidden_details": ["Pochettino's plaster reads 0-4", "the old bee holds a cane: first win here in 89 years", "BOO! signs in the stands"],
+ "meme_frame": "the swarm chasing United off the Old Trafford pitch",
+ "style": "chibi-caricature-bee-attack",
+ "prev_style": "chibi-caricature-diving-judges",
+ "hook_frame0": "cover: BEE ATTACK 🐝 0-4 — the swarm chase"
+}
