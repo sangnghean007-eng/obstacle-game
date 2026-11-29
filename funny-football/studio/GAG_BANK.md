@@ -229,3 +229,9 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U152 | TV copy-pastes the previous 4-0 into this week's 0-4 (Ep48 v5) | visual pun | M |
 | U153 | Never learns: pokes the NEXT opponent's nest (magpies) and the back of the stick taps the hive (Ep48 v5) | callback | L |
 | U154 | Half-time tactics talk hiding in a cave (lantern, bees at the mouth); at the end they hide in the same cave, only eyes in the dark (Ep48 v5, owner idea) | callback | L |
+| U155 | VAR as a robot that says NO three times with ever-bigger stamps (cute stamp → hydraulic press → bus through the ceiling) (Ep49) | rule-of-3 | L |
+| U156 | A hair-pull claim drawn as the afro stretching like a rope; VAR traces the strand to a bow tied to nothing (Ep49) | visual pun | L |
+| U157 | Keeper's gloves are bars of soap; the ball pinballs off a hip with DING-DING (Ep49) | visual pun | M |
+| U158 | "Left hand, tucked in": the arm is tucked into a little bed with a lullaby (Ep49) | visual pun | L |
+| U159 | The manager's sarcasm comes true: the player poofs into keeper kit, and the NO robot finally stamps YES (Ep49) | misdirection | L |
+| U160 | Managers' tug-of-war with the hair rope; the afro snaps back and swallows both (Ep49) | callback | M |

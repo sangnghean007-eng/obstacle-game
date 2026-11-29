@@ -1,0 +1,87 @@
+{
+ "logline": "VAR's robot says NO three times, each stamp bigger: Doku's rope-length hair claim, Timber's soap-and-hip equaliser, Gyökeres' arm \"tucked in\" to bed. Then Maresca's joke lands: Gyökeres becomes a goalkeeper, and the robot finally stamps YES. Arsenal 2-2 City.",
+ "beats": [
+  {
+   "shot": "xcu",
+   "idea": "Doku's afro yanked like a rope (his claim), TWANG; Timber's empty hands and halo: 'I would never do that' (real quote)",
+   "text": "17': Doku says Timber pulled his hair."
+  },
+  {
+   "shot": "dutch",
+   "idea": "VAR room: the NO-BOT traces the strand with a magnifier to a bow tied to nothing; tiny cute NO stamp (×1)",
+   "text": "VAR check 1: the hair."
+  },
+  {
+   "shot": "wide",
+   "idea": "fast-forward goals: Haaland 34', Havertz 40' header (spring neck), Enzo 48'; cutaway: Cherki in DETENTION writing 'training sessions dictate my decision'",
+   "text": "Meanwhile, some actual football happened."
+  },
+  {
+   "shot": "low",
+   "idea": "Eze corner; Donnarumma's soap gloves juggle it, Gabriel's fingertip boop, the ball pinballs off Timber's hip: 2-2 (LATE); hydraulic NO stamp (×2)",
+   "text": "VAR check 2: soap and hip."
+  },
+  {
+   "shot": "cu",
+   "idea": "97' Foden corner, Gvardiol header hits Gyökeres' hand/arm, Brooks plays on whistling; pundit TV: SHOCKER! (opinion)",
+   "text": "97': Foden corner, Gvardiol header…"
+  },
+  {
+   "shot": "dutch",
+   "idea": "the NO-BOT reads 'left hand, tucked in' and tucks the arm into a little bed with lullaby; bus-sized NO stamp crashes through the ceiling (×3); PL: checked and confirmed by VAR",
+   "text": "VAR check 3: 'left hand, tucked in.'"
+  },
+  {
+   "shot": "xcu",
+   "idea": "press room: Maresca's real line; Gyökeres poofs into keeper kit and catches cleanly; the dented robot bursts in and stamps its first green YES ✔ NATURAL!",
+   "text": "'Natural position for a goalkeeper, maybe!'"
+  },
+  {
+   "shot": "wide",
+   "idea": "Arteta and Maresca tug-of-war with Doku's hair (callback), the 2-2 ribbon never moves, the hair snaps back and swallows both; the robot stamps YOUR CALL on the screen glass; question + CTA",
+   "text": "Arsenal 1st, City 2nd. Still 2-2."
+  }
+ ],
+ "techniques": [
+  "rule-of-3",
+  "escalation",
+  "visual pun",
+  "callback",
+  "cutaway",
+  "4th-wall",
+  "sound gag",
+  "anticlimax",
+  "misdirection",
+  "deadpan"
+ ],
+ "gags": [
+  "hair-pull-claim-rope-twang",
+  "var-nobot-stamps-escalate",
+  "strand-traced-to-bow-on-nothing",
+  "fast-forward-goals-montage",
+  "cherki-detention-lines",
+  "soap-gloves-keeper",
+  "pinball-hip-goal",
+  "arm-tucked-into-bed-lullaby",
+  "bus-stamp-through-ceiling",
+  "pundit-tv-shocker-opinion",
+  "sarcasm-comes-true-keeper-poof",
+  "robot-first-yes-green-stamp",
+  "managers-hair-tug-of-war",
+  "afro-swallows-managers",
+  "your-call-stamp-on-glass"
+ ],
+ "twist": "Maresca's sarcastic 'natural position for a goalkeeper' comes true and the robot finally says YES",
+ "callback": "Doku's hair rope from the first shot becomes the managers' tug-of-war rope",
+ "ending": "afro-swallow + your-call stamp + two-sided question + follow card",
+ "hidden_details": [
+  "the NO ×1/×2/×3 counter flips to YES ×1",
+  "the robot stays dented after the bus stamp",
+  "Maresca's bald dome lens-flares"
+ ],
+ "meme_frame": "Gyökeres in keeper kit with the green YES ✔ NATURAL! stamp",
+ "style": "chibi-code-var-robot-team",
+ "prev_style": "chibi-caricature-poke-the-hive-team",
+ "hook_frame0": "cover: YES ✔ NATURAL! — Gyökeres as keeper",
+ "team": "made by a 5-role team: fact-checker, writer, animator, sound designer, critic (script: ep49/script_team.md)"
+}
