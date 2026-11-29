@@ -200,3 +200,7 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U123 | Player dives at the red card itself; referee doesn't blink; crickets (Ep47) | rule-of-3 | M |
 | U124 | BEST ACTOR statuette shaped like a golden diver (Ep47) | visual pun | M |
 | U125 | Stage curtain drops on the actor with the league table printed on it (Ep47) | callback | M |
+| U126 | 'Dive' made literal: the player launches like a swimmer and belly-flops into a SPLASH (Ep47 v2) | visual pun | L |
+| U127 | Rivals as Olympic diving judges in goggles: 10 · 10 · 10, then 0 · 0 · 0 for the encore (Ep47 v2) | rule-of-3 | L |
+| U128 | A judge leaps over the desk to imitate the dive (Ep47 v2) | escalation | M |
+| U129 | Goggles and a rubber duck ring dropped on the diver on the podium, quack (Ep47 v2) | callback | M |

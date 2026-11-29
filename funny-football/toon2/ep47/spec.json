@@ -1,23 +1,76 @@
 {
- "logline": "Real Madrid are losing 1-2 to Alavés, so Bellingham performs a slow-motion triple-twirl dive near Valentini; the referee gives a penalty and curtains open, but VAR scores it 10-10-10 for art and rules simulation: second yellow, red, and a BEST ACTOR statuette.",
+ "logline": "Losing 1-2 to Alavés, Bellingham dives like a swimmer though Valentini never touches him; Barça and Atlético rivals score it 10-10-10 as diving judges, VAR rules simulation and a red, and the LaLiga podium leaves him third in a duck ring.",
  "beats": [
-  {"shot": "cu", "idea": "Bellingham, losing 1-2 at home, smirks and cracks his knuckles", "text": "Losing 1-2 at home… 😬"},
-  {"shot": "wide", "idea": "Valentini jogs near with hands up; Bellingham launches a slow-mo triple twirl, belly flop SPLAT, rolls, clutches his shin, wails", "text": "The dive 🏊"},
-  {"shot": "low", "idea": "the referee whistles PENALTY; theatre curtains open, spotlight, roses; Bellingham bows", "text": "Penalty! Take a bow 🌹"},
-  {"shot": "xcu", "idea": "VAR replay ×0.25 on a giant screen; judges' cards 10 · 10 · 10; stamp SIMULATION", "text": "Artistic score: 10 · 10 · 10"},
-  {"shot": "cu", "idea": "penalty cancelled; yellow + yellow = red; Bellingham arms wide", "text": "2nd yellow = red 🟥"},
-  {"shot": "dutch", "idea": "he dives at the red card itself, then again at the whistle; crickets, the referee doesn't move", "text": "\"The card hit me!\" 😭"},
-  {"shot": "wide", "idea": "Mbappé hands him a golden BEST ACTOR diver statuette; he bows… the stage curtain drops on him: ATLÉTICO 34 · REAL 33", "text": "Mbappé: \"Best actor\" 🏆"},
-  {"shot": "low", "idea": "he crawls out from under the curtain, crying, statuette raised; question + CTA", "text": "Penalty or dive? 👇"}
+  {
+   "shot": "cu",
+   "idea": "Bellingham dribbles into the box, losing 1-2, grinning",
+   "text": "Real losing 1-2 at home… 😬"
+  },
+  {
+   "shot": "wide",
+   "idea": "Valentini slides in and stops short (dotted NO TOUCH? gap); Bellingham launches forward like a swimmer, arms out front, belly-flop SPLASH, clutches his shin",
+   "text": "…and Bellingham DIVES 🏊"
+  },
+  {
+   "shot": "low",
+   "idea": "the referee gives the penalty; Bellingham winks at the camera",
+   "text": "Penalty! Wink 😉"
+  },
+  {
+   "shot": "cu",
+   "idea": "DIVING JUDGES: Yamal, Raphinha (Barça) and Simeone (Atlético) in goggles hold up 10 · 10 · 10, laughing",
+   "text": "Rival judges: 10/10/10 😂"
+  },
+  {
+   "shot": "xcu",
+   "idea": "VAR replay shows the gap; SIMULATION; penalty cancelled; yellow + yellow = red",
+   "text": "2nd yellow = red 🟥"
+  },
+  {
+   "shot": "dutch",
+   "idea": "he dives again in protest → the judges flip to 0 · 0 · 0; Raphinha leaps over the desk to imitate the dive; Yamal 'kha kha kha'",
+   "text": "Judges: 0 · 0 · 0"
+  },
+  {
+   "shot": "wide",
+   "idea": "LaLiga podium: Barça 36 on top, Simeone hops onto Atlético 34, dripping Bellingham trudges onto Real 33 in 3rd",
+   "text": "Barça 36, Atlético 34, Real 33"
+  },
+  {
+   "shot": "low",
+   "idea": "Yamal drops goggles and a rubber duck ring on Bellingham: PLOP, quack; he cries; question + CTA",
+   "text": "Penalty or dive? 👇"
+  }
  ],
- "techniques": ["escalation", "rule-of-3", "visual pun", "misdirection", "sound gag", "callback", "deadpan"],
- "gags": ["slowmo-triple-twirl-dive", "theatre-curtains-roses-bow", "var-artistic-scorecards-10-10-10", "yellow-plus-yellow-equals-red", "dive-at-the-red-card", "best-actor-diver-statuette", "stage-curtain-drops-table-printed"],
- "twist": "the performance that wins the penalty is exactly what gets it taken away: VAR loves the art, hates the foul",
- "callback": "the theatre curtains that opened for his bow close on him with the LaLiga table printed on them",
- "ending": "crawl-out + two-sided question + follow card",
- "hidden_details": ["the dotted '?? cm' gap to Valentini", "VAR replay plays at ×0.25", "the statuette is a golden diver"],
- "meme_frame": "Bellingham mid triple-twirl above a shocked Valentini with hands up",
- "style": "chibi-caricature-theatre-pitch",
+ "techniques": [
+  "visual pun",
+  "rule-of-3",
+  "escalation",
+  "4th-wall",
+  "callback",
+  "sound gag",
+  "misdirection"
+ ],
+ "gags": [
+  "swimmer-dive-belly-flop-splash",
+  "no-touch-dotted-gap",
+  "wink-to-camera-after-penalty",
+  "rival-diving-judges-10-10-10",
+  "judges-flip-to-0-0-0",
+  "rival-imitates-the-dive",
+  "duck-ring-and-goggles-on-the-podium"
+ ],
+ "twist": "the rivals judging the dive are the two teams above Real in the table — and the podium proves it",
+ "callback": "the 'dive' becomes literal: splash, goggles and a rubber duck ring at the end",
+ "ending": "duck-ring + two-sided question + follow card",
+ "hidden_details": [
+  "the dotted NO TOUCH? gap",
+  "the judges' desk reads BARÇA · ATLÉTICO",
+  "Bellingham drips water onto 3rd place"
+ ],
+ "meme_frame": "Bellingham flying horizontally like a swimmer past a sliding Valentini who never touched him",
+ "style": "chibi-caricature-diving-judges",
  "prev_style": "chibi-caricature-gameshow-table",
- "hook_frame0": "cover: BEST ACTOR? 🏆 — Bellingham mid-dive"
+ "hook_frame0": "cover: 10 · 10 · 10 🏊 — Bellingham mid-dive, NO TOUCH?",
+ "supporting_cast": "Yamal, Raphinha (Barça) and Simeone (Atlético) as mocking judges — added at the owner's request (\"thêm cầu thủ Barcelona với Atletico Madrid vào châm chọc\"); lead is Bellingham"
 }

@@ -8,7 +8,7 @@ const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIO = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2; };
 const eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
 const FONT = '"Bangers","Impact",Inter,sans-serif', INK = '#1a1410', GOLD = '#f2c230';
-CASTIMG.preload(['bellingham', 'mbappe']); const CODEH = new Set(['valentini', 'ref', 'dembele', 'pres', 'valverde', 'vini', 'gordon', 'adeyemi', 'jesus', 'lammens', 'amad', 'tielemans', 'j1999', 'j2013', 'fan', 'keeper']); window.CAST_READY = Promise.all([window.CAST_READY, document.fonts.load('40px Bangers'), document.fonts.load('40px Anton')]);
+CASTIMG.preload(['bellingham', 'yamal', 'raphinha', 'simeone']); const CODEH = new Set(['valentini', 'ref', 'dembele', 'pres', 'valverde', 'vini', 'gordon', 'adeyemi', 'jesus', 'lammens', 'amad', 'tielemans', 'j1999', 'j2013', 'fan', 'keeper']); window.CAST_READY = Promise.all([window.CAST_READY, document.fonts.load('40px Bangers'), document.fonts.load('40px Anton')]);
 function card(s, x, y, size, o = {}) { ctx.save(); ctx.font = `400 ${size}px ${o.font || FONT}`; const tw = ctx.measureText(s).width, pw = tw + size * 0.9, ph = size * 1.35;
   ctx.translate(x, y); ctx.rotate(o.rot || 0); const sc = o.pop != null ? eBack(o.pop) : 1; ctx.scale(sc, sc);
   ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.roundRect(-pw / 2 + 8, -ph / 2 + 10, pw, ph, 18); ctx.fill();
@@ -55,10 +55,11 @@ const BASE = { yamal: Object.assign({}, CH.mate1, { kit: Object.assign(kit('#a50
   // ALAVÉS defender VALENTINI (minor, generic code figure + name): blue-white stripes, blue shorts
   valentini: Object.assign({}, CH.mate4, { kit: Object.assign(kit('#ffffff', '#0a3a8c', '#0a3a8c', '#0a3a8c', '#0a3a8c'), { stripes: '#0a3a8c' }), num: '', numSize: 10, name: 'VALENTINI', head: { R: 100, hair: 'short', hairCol: '#2a1a10', stubble: true, faceH: 1.06, faceW: 0.96, jaw: 0.65, browW: 0.13, browCol: '#2a1a10', iris: '#3a2416', nose: 0.45, mouthW: 1.0 } }),
   ref: Object.assign({}, CH.mate1, { kit: kit('#151515', '#f2c230', '#151515', '#151515', '#f2c230'), num: '', numSize: 10, name: 'REFEREE', head: { R: 100, hair: 'bald', hairCol: '#555', faceH: 1.0, faceW: 1.04, jaw: 0.7, browW: 0.16, browCol: '#222', iris: '#3a2416', nose: 0.5, mouthW: 0.95 } }),
+  simeone: Object.assign({}, CH.mate1, { kit: kit('#151515', '#151515', '#202020', '#202020', '#fff', '#111'), num: '', numSize: 10, name: '' }),
   ronaldo: Object.assign({}, CH.mate4, { kit: kit('#f5d000', '#1f3f8f', '#1f3f8f', '#f5d000', '#1f3f8f'), num: '7', numSize: 56, name: 'RONALDO' }) };
 CAST_SKIN.dembele = '#5a3622'; CAST_SKIN.valverde = '#d9a27c'; CAST_SKIN.valentini = '#e9b48a'; CAST_SKIN.ref = '#c98a5e'; CAST_SKIN.vini = '#5a3622'; CAST_SKIN.gordon = '#f1c7a5'; CAST_SKIN.adeyemi = '#7a4a2e'; CAST_SKIN.jesus = '#a8724c'; CAST_SKIN.lammens = '#f1c7a5'; CAST_SKIN.amad = '#5a3622'; CAST_SKIN.tielemans = '#f1c7a5'; CAST_SKIN.j1999 = '#e9b48a'; CAST_SKIN.j2013 = '#c98a5e'; CAST_SKIN.fan = '#e9b48a'; CAST_SKIN.keeper = '#c98a5e'; CAST_SKIN.pres = '#c49470';
 const CC = {}; for (const k in BASE) CC[k] = Object.assign({}, BASE[k], { arm: BASE[k].arm * 0.82, armW: BASE[k].armW * 1.35, skin: CAST_SKIN[k], shade: shadeOf(CAST_SKIN[k]) });
-const SC = { yamal: 1.0, mbappe: 1.05, raphinha: 1.0, ronaldo: 1.05, dembele: 1.08, pres: 1.05, valverde: 1.05, bellingham: 1.08, vini: 1.02, gordon: 1.04, adeyemi: 1.0, jesus: 0.96, bruno: 1.05, lammens: 1.05, amad: 0.95, tielemans: 1.02, j1999: 1.0, j2013: 1.0, fan: 1.0, keeper: 1.0, pochettino: 1.05, valentini: 1.05, ref: 1.05 };
+const SC = { yamal: 1.0, mbappe: 1.05, raphinha: 1.0, ronaldo: 1.05, dembele: 1.08, pres: 1.05, valverde: 1.05, bellingham: 1.08, vini: 1.02, gordon: 1.04, adeyemi: 1.0, jesus: 0.96, bruno: 1.05, lammens: 1.05, amad: 0.95, tielemans: 1.02, j1999: 1.0, j2013: 1.0, fan: 1.0, keeper: 1.0, pochettino: 1.05, valentini: 1.05, ref: 1.05, simeone: 1.05 };
 const lay = n => { const C = CC[n], hipY = -C.leg * 0.95, shY = hipY - C.torsoH; return { hipY, shY, fs: [C.shoulderW * 0.8, shY + 30], bs: [-C.shoulderW * 0.72, shY + 30] }; };
 function W2(o, lx, ly) { const s = o.s, f = o.f || 1, r = o.lean || 0, X = lx * s * f, Y = ly * s; return [o.x + X * Math.cos(r) - Y * Math.sin(r), o.y + X * Math.sin(r) + Y * Math.cos(r)]; }
 function reach(n, o, side, tx, ty) { const L = lay(n), p = side === 'f' ? L.fs : L.bs, S = W2(o, p[0], p[1]), r = o.lean || 0, f = o.f || 1;
@@ -83,15 +84,16 @@ function CB(n, o, t, ph = 0) { const k = o.life ?? 1, sw = Math.sin(t * 2.1 + ph
 
 
 
-// ---------------- Ep47 BEST ACTOR (facts: ep47/facts.md). Real Madrid 1-2 Alavés (28 Nov): late on, a penalty for Bellingham after a challenge by Valentini;
-// VAR → the referee cancels it and shows a 2nd yellow for simulation (red). Mbappé scored Madrid's goal. Atlético (34) went above Madrid (33).
-// Invented: the theatre, the twirling dive, roses, the VAR judges' scorecards, diving at the red card, the BEST ACTOR statuette, every line.
+// ---------------- Ep47 v2 BEST ACTOR → "OLYMPIC DIVE" (owner: "chưa rõ pha ăn vạ · xoay vòng tròn là sao · thêm Barça và Atlético châm chọc · đừng đơn điệu").
+// Facts (ep47/facts.md): Real 1-2 Alavés; penalty for Bellingham after a Valentini challenge → VAR → cancelled, 2nd yellow for simulation (red).
+// Table after Saturday: Barça 36 (13 games), Atlético 34 (won 3-2 at Elche), Real 33. Invented: the swimmer's dive + splash, the diving judges (Yamal, Raphinha, Simeone), every line.
 const CODEX = { smug: 'smug', strain: 'strain', shock: 'shock', angry: 'angry', laugh: 'happy', cry: 'sad', deadpan: 'bored' };
-const T = { A: 0, B: 3.0, dive: 4.0, land: 5.4, C: 7.0, whistle: 7.4, D: 9.4, judge: 10.8, sim: 12.2, E: 13.0, card: 13.6, F: 15.6, d1: 15.9, d2: 18.0, G: 19.4, drop: 21.6, H: 23.2, END: 28.0 };
+const T = { A: 0, B: 3.0, slide: 3.4, dive: 4.2, splash: 5.0, C: 6.4, wink: 7.4, D: 8.8, E: 12.2, sim: 12.8, card: 13.4, F: 15.2, d2: 15.5, J2: 16.6, imit: 17.4, G: 18.8, H: 22.8, ring: 23.4, END: 28.4 };
 const GROUND = 1480;
 function handPos(n, o, side, ang) { const L = lay(n), C = CC[n], p = side === 'f' ? L.fs : L.bs, r = Math.PI / 180, a = C.arm * 0.5; return W2(o, p[0] + (Math.sin(ang[0] * r) + Math.sin(ang[1] * r)) * a, p[1] + (Math.cos(ang[0] * r) + Math.cos(ang[1] * r)) * a); }
 function headAt(n, o) { const L = lay(n), R = (CC[n].head && CC[n].head.R) || 100; return W2(o, 0, L.shY - R * 0.95); }
 function pop(txt, x, y, k, col = '#ffd23f', size = 110) { if (k < 0 || k > 1) return; ctx.save(); ctx.globalAlpha = 1 - k * k; ctx.font = `400 ${size + k * 30}px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.fillStyle = col; ctx.strokeText(txt, x, y - k * 60); ctx.fillText(txt, x, y - k * 60); ctx.restore(); }
+function ball(x, y, r = 30, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = i * 1.2566; ctx.lineTo(Math.cos(a) * r * 0.38, Math.sin(a) * r * 0.38); } ctx.fill(); ctx.restore(); }
 const BGS = {}; function stadium(t) { if (!BGS.c) { const c = document.createElement('canvas'); c.width = W + 1200; c.height = H + 1800; const g = c.getContext('2d'); g.translate(600, 900);
     const sky = g.createLinearGradient(0, -900, 0, 900); sky.addColorStop(0, '#0b1030'); sky.addColorStop(1, '#2a2f5a'); g.fillStyle = sky; g.fillRect(-600, -900, W + 1200, H + 1800);
     for (const x of [-300, 200, 880, 1380]) { g.fillStyle = '#ddd'; g.fillRect(x - 6, -500, 12, 700); g.fillStyle = '#fffbe0'; g.fillRect(x - 70, -560, 140, 70); const gl = g.createRadialGradient(x, -525, 10, x, -525, 260); gl.addColorStop(0, 'rgba(255,250,210,.6)'); gl.addColorStop(1, 'rgba(255,250,210,0)'); g.fillStyle = gl; g.fillRect(x - 260, -785, 520, 520); }
@@ -100,94 +102,109 @@ const BGS = {}; function stadium(t) { if (!BGS.c) { const c = document.createEle
     g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 8; g.beginPath(); g.moveTo(-600, 900); g.lineTo(W + 600, 900); g.moveTo(80, 900); g.lineTo(-40, 1500); g.moveTo(1000, 900); g.lineTo(1120, 1500); g.moveTo(-40, 1500); g.lineTo(1120, 1500); g.stroke();
     g.fillStyle = '#fff'; g.beginPath(); g.ellipse(540, 1620, 18, 10, 0, 0, 7); g.fill(); BGS.c = c; }
   ctx.drawImage(BGS.c, -600, -900); }
-// Bellingham's state: the dive (slow-mo triple twirl, belly flop, three rolls), the bows, the dives at the red card, the curtain
-function bellState(t) { const st = { x: 400, y: GROUND, f: 1, ex: 'smug', pose: undefined, lean: 0, sq: 0 };
-  const swan = { bArm: [-100, -125], fArm: [100, 125], bLeg: [-10, 30], fLeg: [10, 40] }, clutch = { bArm: [30, 80], fArm: [40, 95], bLeg: [-60, -100], fLeg: [20, 90] }, bow = { bArm: [-40, -20], fArm: [120, 160], bLeg: [-8, -4], fLeg: [8, 4] };
-  const lying = (x, ex) => Object.assign(st, { x, y: GROUND - 40, lean: Math.PI / 2 * 0.95, ex, pose: clutch, sq: Math.sin(t * 22) * 0.03 });
-  if (t < T.dive) { st.ex = t < 1.8 ? 'smug' : 'laugh'; if (t > 2.2 && t < 3.0) st.pose = { bArm: [-30, -150], fArm: [30, 150], bLeg: [-8, -4], fLeg: [8, 4] }; if (t >= T.B) { st.x = lerp(400, 430, (t - T.B)); st.ex = 'smug'; } return st; }
-  if (t < T.land) { const k = (t - T.dive) / (T.land - T.dive), e = k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k); st.x = lerp(430, 560, e); st.y = GROUND - Math.sin(k * Math.PI) * 560; st.lean = e * (6 * Math.PI + Math.PI / 2 * 0.95); st.pose = swan; st.ex = 'shock'; return st; }
-  if (t < T.land + 1.0) { const k = eOut((t - T.land) / 1.0); lying(lerp(560, 600, k), 'cry'); st.lean = Math.PI / 2 * 0.95 + k * 4 * Math.PI; st.pose = swan; return st; }
-  if (t < T.whistle + 0.4) return lying(600, 'cry');
-  if (t < T.D) { const k = eOut((t - T.whistle - 0.4) / 0.3); st.x = 600; st.lean = lerp(Math.PI / 2 * 0.95, 0, k); st.ex = 'laugh'; if (t > T.whistle + 0.9) { const b = Math.max(0, Math.sin((t - T.whistle - 0.9) * 5)); st.lean = b * 0.45; st.pose = bow; } return st; }
-  if (t < T.E) { st.x = 600; st.f = -1; st.ex = t < T.sim ? 'smug' : 'shock'; return st; }
-  if (t < T.F) { st.x = 640; st.f = 1; st.ex = t < T.card + 0.3 ? 'shock' : 'angry'; st.pose = t > T.card + 0.5 ? { bArm: [-110, -100], fArm: [110, 100], bLeg: [-12, -6], fLeg: [12, 6] } : undefined; return st; }
-  if (t < T.G) { for (const [t0, x0, x1] of [[T.d1, 640, 470], [T.d2, 470, 330]]) { const d = t - t0; if (d >= 0 && d < 0.7) { const k = d / 0.7; st.x = lerp(x0, x1, eOut(k)); st.y = GROUND - Math.sin(k * Math.PI) * 260; st.lean = -k * (2 * Math.PI + Math.PI / 2 * 0.95); st.pose = swan; st.ex = 'shock'; return st; } if (d >= 0.7 && d < 1.7) return Object.assign(lying(x1, 'cry'), { lean: -Math.PI / 2 * 0.95 }); }
-    st.x = t < T.d1 ? 640 : t < T.d2 ? 470 : 330; st.ex = 'deadpan'; return st; }
-  if (t < T.drop) { st.x = 520; st.ex = t < T.G + 0.9 ? 'deadpan' : 'laugh'; if (t > T.G + 0.9) { st.pose = { bArm: [-40, -20], fArm: [160, 175], bLeg: [-8, -4], fLeg: [8, 4] }; const b = Math.max(0, Math.sin((t - T.G - 1.2) * 5)); st.lean = b * 0.3; } return st; }
-  if (t < T.H) { st.x = 520; st.ex = 'shock'; return st; }
-  const k = clamp((t - T.H - 0.3) / 1.4); Object.assign(st, { x: lerp(380, 560, eOut(k)), y: GROUND + 230, lean: Math.PI / 2 * 0.95, ex: 'cry', pose: { bArm: [-160, -170], fArm: [170, 178], bLeg: [-30 * Math.sin(t * 9), -10], fLeg: [30 * Math.sin(t * 9), 10] } }); return st; }
-function statue(x, y, s = 1, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.fillStyle = '#e8b923'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
-  ctx.fillRect(-26, 40, 52, 22); ctx.strokeRect(-26, 40, 52, 22); ctx.beginPath(); ctx.ellipse(0, -10, 14, 48, -0.9, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(-34, -40, 13, 0, 7); ctx.fill(); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(-38, -50); ctx.lineTo(-60, -76); ctx.moveTo(-28, -50); ctx.lineTo(-44, -80); ctx.stroke(); ctx.beginPath(); ctx.moveTo(4, 30); ctx.lineTo(0, 40); ctx.stroke(); ctx.restore(); }
-function curtains(t) { const k = eOut(clamp((t - T.whistle - 0.2) / 0.6)); if (k <= 0) return; ctx.save(); for (const s of [-1, 1]) { const x = s < 0 ? lerp(-260, 120, k) : lerp(W + 260, W - 120, k); ctx.fillStyle = '#9b1020';
-    for (let i = 0; i < 4; i++) { const xx = x + s * i * 40; ctx.fillStyle = i % 2 ? '#7d0c19' : '#a8142a'; ctx.beginPath(); ctx.moveTo(xx, -600); ctx.lineTo(xx + s * 40, -600); ctx.quadraticCurveTo(xx + s * 30 + Math.sin(t * 2 + i) * 6, 900, xx + s * 40, 2400); ctx.lineTo(xx, 2400); ctx.fill(); } }
-  ctx.fillStyle = '#9b1020'; ctx.fillRect(0, lerp(-200, 0, k), W, 110); ctx.fillStyle = '#e8b923'; for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.arc(40 + i * 80, lerp(-90, 110, k), 14, 0, 7); ctx.fill(); } ctx.restore(); }
-function spot(t, x) { if (t < T.whistle + 0.3 || t >= T.H) return; ctx.save(); const g = ctx.createRadialGradient(x, GROUND - 200, 40, x, GROUND - 200, 420); g.addColorStop(0, 'rgba(255,250,210,.35)'); g.addColorStop(1, 'rgba(255,250,210,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x - 60, -400); ctx.lineTo(x + 60, -400); ctx.lineTo(x + 380, GROUND + 60); ctx.lineTo(x - 380, GROUND + 60); ctx.closePath(); ctx.fill(); ctx.restore(); }
-function roses(t, x) { if (t < T.whistle + 0.9 || t >= T.E) return; for (let i = 0; i < 9; i++) { const t0 = T.whistle + 0.9 + i * 0.13, k = clamp((t - t0) / 0.7); if (k <= 0) continue; const sx = i % 2 ? -100 : W + 100, ex = x - 220 + i * 50, px = lerp(sx, ex, k), py = lerp(500, GROUND + 20, k) - Math.sin(k * Math.PI) * 300;
-    ctx.save(); ctx.translate(px, py); ctx.rotate(k * 8 + i); ctx.strokeStyle = '#2f7a2f'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 60); ctx.stroke(); ctx.fillStyle = '#d0142a'; ctx.beginPath(); ctx.arc(0, 0, 16, 0, 7); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); } }
-function varScreen(t) { if (t < T.D || t >= T.E + 0.3) return; const k = eBack(clamp((t - T.D) / 0.5)); ctx.save(); ctx.translate(540, 620); ctx.scale(k, k); ctx.fillStyle = '#1a1a22'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-330, -230, 660, 420, 20); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#2f8f3a'; ctx.fillRect(-300, -200, 600, 360); ctx.save(); ctx.beginPath(); ctx.rect(-300, -200, 600, 360); ctx.clip();
-  const r = ((t - T.D) * 0.55) % 1, rx = lerp(-160, 120, r), ry = 110 - Math.sin(r * Math.PI) * 180; CB('bellingham', { x: rx, y: ry, f: 1, s: 0.32, expr: 'shock', lean: r * 6 * Math.PI, pose: { bArm: [-100, -125], fArm: [100, 125], bLeg: [-10, 30], fLeg: [10, 40] }, life: 0 }, t, 0);
-  CB('valentini', { x: 170, y: 120, f: -1, s: 0.32, expr: 'shock', pose: { bArm: [-150, -170], fArm: [150, 170], bLeg: [-8, -4], fLeg: [8, 4] }, life: 0 }, t, 0);
-  ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(-300, -200, 600, 56); ctx.fillStyle = '#fff'; ctx.font = `400 40px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('VAR · REPLAY ×0.25', -280, -172); ctx.restore();
-  if (t >= T.sim) stamp('SIMULATION', 0, 0, 96, (t - T.sim) / 0.6); ctx.restore();
-  ['10', '10', '10'].forEach((s, i) => { const kk = clamp((t - T.judge - i * 0.3) / 0.25); if (kk <= 0 || t >= T.E) return; ctx.save(); ctx.translate(320 + i * 220, 1010); ctx.rotate((i - 1) * 0.08); ctx.scale(eBack(kk), eBack(kk)); ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-80, -70, 160, 140, 12); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#555'; ctx.fillRect(-6, 70, 12, 120); ctx.fillStyle = '#c0281c'; ctx.font = `400 90px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 6); ctx.restore(); }); }
-function card2(x, y, col, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillRect(-36, -52, 72, 104); ctx.strokeRect(-36, -52, 72, 104); ctx.restore(); }
-function refState(t) { const st = { x: 1300, ex: 'deadpan', pose: undefined, f: -1 }; const run = k => ({ bArm: [-50 * Math.sin(t * 18), -30], fArm: [50 * Math.sin(t * 18), 30], bLeg: [-40 * Math.sin(t * 18), -20], fLeg: [40 * Math.sin(t * 18), 20] });
-  if (t < T.whistle - 0.5) return st; if (t < T.D) { const k = eOut((t - T.whistle + 0.5) / 0.5); st.x = lerp(1300, 900, k); st.pose = k < 1 ? run() : { bArm: [-14, -6], fArm: [-120, -130], bLeg: [-8, -4], fLeg: [8, 4] }; st.ex = 'shock'; return st; }
-  if (t < T.E) { st.x = 900; st.ex = t < T.sim ? 'deadpan' : 'angry'; st.f = -1; return st; }
-  if (t < T.G) { st.x = 860; st.ex = t < T.F ? 'angry' : 'deadpan'; st.pose = t >= T.card - 0.1 && t < T.d2 + 1.6 ? { bArm: [170, 178], fArm: [14, 6], bLeg: [-8, -4], fLeg: [8, 4] } : undefined; return st; }
-  return { x: lerp(860, 1400, clamp((t - T.G) / 0.8)), ex: 'deadpan', pose: run(), f: 1 }; }
-function scene(t) { stadium(t); const b = bellState(t); spot(t, t < T.G ? 600 : 520);
-  // Valentini: jogs in, hands up — never close
-  if (t >= 2.6 && t < T.D) { const k = eOut(clamp((t - 2.6) / 1.2)); CB('valentini', { x: lerp(1250, 1010, k) + 600 * eIO(clamp((t - T.C) / 0.8)), y: GROUND, f: -1, s: 1.05, expr: t < T.dive ? 'smug' : 'shock', pose: t > T.dive - 0.2 ? { bArm: [-160, -170], fArm: [160, 170], bLeg: [-8, -4], fLeg: [8, 4] } : (k < 1 ? { bArm: [-40 * Math.sin(t * 16), -20], fArm: [40 * Math.sin(t * 16), 20], bLeg: [-35 * Math.sin(t * 16), -20], fLeg: [35 * Math.sin(t * 16), 20] } : undefined) }, t, 0.6);
-    if (t >= T.dive - 0.2 && t < T.land) { ctx.save(); ctx.setLineDash([16, 12]); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(660, GROUND - 40); ctx.lineTo(820, GROUND - 40); ctx.stroke(); ctx.setLineDash([]); ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('?? cm', 740, GROUND - 60); ctx.restore(); } }
-  varScreen(t);
-  const r = refState(t); if (t >= T.whistle - 0.5) { const ro = { x: r.x, y: GROUND, f: r.f, s: 1.05 }; CB('ref', Object.assign({}, ro, { expr: r.ex, pose: r.pose }), t, 0.9);
-    if (t >= T.card - 0.1 && t < T.d2 + 1.6) { const hp = handPos('ref', ro, 'b', [170, 178]); const twoCards = t < T.card + 0.5; if (twoCards) card2(hp[0] + 70, hp[1] - 150, '#f2c230', 0.15); card2(hp[0] + 40, hp[1] - 160, t < T.card + 0.4 ? '#f2c230' : '#e53935', -0.1); } }
-  roses(t, 600);
-  if (t >= T.G - 0.2 && t < T.drop + 0.6) { const k = eOut(clamp((t - T.G + 0.2) / 0.7)), mo = { x: lerp(-200, 260, k), y: GROUND, f: 1, s: 1.08 }, give = t > T.G + 0.8;
-    CB('mbappe', Object.assign({}, mo, { expr: 'smug', pose: give ? { bArm: [-14, -6], fArm: [80, 100], bLeg: [-8, -4], fLeg: [8, 4] } : { bArm: [-14, -6], fArm: [60, 80], bLeg: [-8, -4], fLeg: [8, 4] } }), t, 0.4);
-    if (!give) { const hp = handPos('mbappe', mo, 'f', [60, 80]); statue(hp[0] + 20, hp[1] - 50, 1.2); } }
-  // the main curtain drops on him: LaLiga table printed on it
-  if (t >= T.drop && t >= T.H) { const k = clamp((t - T.drop) / 0.4), y = lerp(-1000, GROUND + 40, k * k); ctx.save(); ctx.fillStyle = '#9b1020'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.fillRect(90, -1500, 900, y + 1500); for (let i = 0; i < 9; i++) { ctx.fillStyle = i % 2 ? '#7d0c19' : '#a8142a'; ctx.fillRect(90 + i * 100, -1500, 50, y + 1500); }
-    ctx.translate(540, y - 560); ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.roundRect(-330, -170, 660, 340, 20); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 54px ${FONT}`; ctx.fillText('LALIGA', 0, -115);
-    ctx.font = `400 64px ${FONT}`; ctx.fillStyle = '#c0281c'; ctx.fillText('ATLÉTICO  34', 0, -35); ctx.fillStyle = INK; ctx.fillText('REAL MADRID  33', 0, 45); ctx.font = `400 30px ${FONT}`; ctx.fillText('(after 14 games)', 0, 120); ctx.restore(); }
-  // BELLINGHAM
-  const bo = { x: b.x, y: b.y, f: b.f, s: 1.15, lean: b.lean }; if (!(t >= T.drop + 0.4 && t < T.H)) CB('bellingham', Object.assign({}, bo, { expr: b.ex, pose: b.pose, sq: b.sq }), t, 0.2);
-  if ((t >= T.G + 0.8 && t < T.drop + 0.4) || t >= T.H) { const hp = handPos('bellingham', bo, 'f', b.pose ? b.pose.fArm : [160, 175]); statue(hp[0], hp[1] - 60, 1.3, b.lean || 0); }
-  if (t >= T.land + 1.0 && t < T.whistle + 0.4) { ctx.font = '50px serif'; for (let i = 0; i < 2; i++) { const k = ((t * 1.6 + i / 2) % 1); ctx.globalAlpha = 1 - k; ctx.fillText('💧', 760 + i * 60, GROUND - 160 - k * 120); } ctx.globalAlpha = 1; }
-  if (t >= T.F && t < T.G) { ctx.font = '46px serif'; ctx.textAlign = 'center'; for (const [t0, x1] of [[T.d1, 470], [T.d2, 330]]) { const d = t - t0; if (d > 0.8 && d < 1.7) ctx.fillText('🦗', x1 + 140, GROUND - 120 - ((d * 1.2) % 1) * 60); } }
-  // the main curtain drops on him: LaLiga table printed on it
-  if (t >= T.drop && t < T.H) { const k = clamp((t - T.drop) / 0.4), y = lerp(-1000, GROUND + 40, k * k); ctx.save(); ctx.fillStyle = '#9b1020'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.fillRect(90, -1500, 900, y + 1500); for (let i = 0; i < 9; i++) { ctx.fillStyle = i % 2 ? '#7d0c19' : '#a8142a'; ctx.fillRect(90 + i * 100, -1500, 50, y + 1500); }
-    ctx.translate(540, y - 560); ctx.fillStyle = '#fffaf0'; ctx.beginPath(); ctx.roundRect(-330, -170, 660, 340, 20); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 54px ${FONT}`; ctx.fillText('LALIGA', 0, -115);
-    ctx.font = `400 64px ${FONT}`; ctx.fillStyle = '#c0281c'; ctx.fillText('ATLÉTICO  34', 0, -35); ctx.fillStyle = INK; ctx.fillText('REAL MADRID  33', 0, 45); ctx.font = `400 30px ${FONT}`; ctx.fillText('(after 14 games)', 0, 120); ctx.restore(); }
- }
-function scorebug(t) { if (t >= T.H + 1.4) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 420); ctx.fillStyle = 'rgba(10,12,28,.92)'; ctx.beginPath(); ctx.roundRect(-300, -46, 600, 92, 16); ctx.fill();
+// pose library
+const P = { stand: undefined, run: t => ({ bArm: [-50 * Math.sin(t * 16), -30], fArm: [50 * Math.sin(t * 16), 30], bLeg: [-40 * Math.sin(t * 16), -20], fLeg: [40 * Math.sin(t * 16), 20] }),
+  superman: { bArm: [175, 178], fArm: [170, 175], bLeg: [-12, -6], fLeg: [8, 4] }, clutch: { bArm: [30, 80], fArm: [40, 95], bLeg: [-20, -10], fLeg: [60, 120] },
+  thumbs: { bArm: [30, 80], fArm: [150, 170], bLeg: [-20, -10], fLeg: [60, 120] }, up: { bArm: [-160, -170], fArm: [160, 170], bLeg: [-8, -4], fLeg: [8, 4] }, wide: { bArm: [-110, -100], fArm: [110, 100], bLeg: [-12, -6], fLeg: [12, 6] },
+  slide: { bArm: [-60, -40], fArm: [60, 40], bLeg: [-10, -4], fLeg: [80, 88] }, card: { bArm: [-14, -6], fArm: [-170, -178], bLeg: [-8, -4], fLeg: [8, 4] }, holdUp: { bArm: [-14, -6], fArm: [160, 175], bLeg: [-8, -4], fLeg: [8, 4] } };
+// a forward 'swimmer' dive: run → launch horizontal, arms out front → belly-flop SPLASH
+function diveAt(t, t0, x0, x1) { const d = t - t0; if (d < 0) return null; const k = clamp(d / 0.8); if (d < 0.8) return { x: lerp(x0, x1, k), y: GROUND - 40 - Math.sin(k * Math.PI) * 200 + k * 0, lean: lerp(0.3, 1.5, eOut(k * 1.3)), pose: P.superman, ex: 'smug' }; return { x: x1, y: GROUND - 40, lean: 1.5, pose: P.clutch, ex: 'cry', down: true }; }
+function bellState(t) { const st = { x: 220, y: GROUND, f: 1, ex: 'smug', pose: undefined, lean: 0, sq: 0 };
+  if (t < T.dive) { st.x = lerp(140, 260, clamp(t / T.dive)); st.pose = P.run(t); st.ex = t > 2.0 ? 'laugh' : 'smug'; return st; }
+  if (t < T.C) { const d = diveAt(t, T.dive, 250, 340); Object.assign(st, d); if (d.down) { st.sq = Math.sin(t * 22) * 0.03; st.lean = 1.5 + Math.sin(t * 9) * 0.06; } return st; }
+  if (t < T.D) { Object.assign(st, { x: 340, y: GROUND - 40, lean: 1.5, pose: t > T.wink ? P.thumbs : P.clutch, ex: t > T.wink ? 'smug' : 'cry' }); return st; }
+  if (t < T.F) { st.x = 640; st.ex = t < T.sim ? 'smug' : t < T.card + 0.3 ? 'shock' : 'angry'; st.pose = t > T.card + 0.4 ? P.wide : undefined; return st; }
+  if (t < T.J2) { const d = diveAt(t, T.d2, 640, 820); Object.assign(st, d || { x: 640 }); if (d && d.down) st.ex = 'cry'; return st; }
+  return st; }
+function splash(t, t0, x, y) { const d = t - t0; if (d < 0 || d > 1.2) return; ctx.save(); const k = d / 1.2; ctx.fillStyle = `rgba(90,170,255,${0.75 * (1 - k)})`; ctx.beginPath(); ctx.ellipse(x, y + 30, 220 * (0.6 + k), 40 * (0.6 + k), 0, 0, 7); ctx.fill();
+  for (let i = 0; i < 16; i++) { const a = -Math.PI * (i / 15), v = 300 + (i * 53) % 200; const px = x + Math.cos(a) * v * d * 1.4, py = y + Math.sin(a) * v * d * 1.6 + 600 * d * d; ctx.fillStyle = `rgba(120,190,255,${1 - k})`; ctx.strokeStyle = `rgba(20,60,120,${1 - k})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(px, py, 14, 20, a, 0, 7); ctx.fill(); ctx.stroke(); } ctx.restore(); }
+function gap(t) { if (t < T.slide + 0.4 || t >= T.splash + 0.2) return; ctx.save(); ctx.setLineDash([16, 12]); ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; const x0 = t < T.dive ? 360 : 650; ctx.beginPath(); ctx.moveTo(x0, GROUND - 20); ctx.lineTo(1040, GROUND - 20); ctx.stroke(); ctx.setLineDash([]);
+  ctx.font = `400 46px ${FONT}`; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.textAlign = 'center'; ctx.strokeText('NO TOUCH?', (x0 + 1040) / 2, GROUND - 50); ctx.fillText('NO TOUCH?', (x0 + 1040) / 2, GROUND - 50); ctx.restore(); }
+function cardShape(x, y, col, rot = 0, s = 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillRect(-36, -52, 72, 104); ctx.strokeRect(-36, -52, 72, 104); ctx.restore(); }
+function monitor(t) { if (t < T.E || t >= T.F) return; const k = eBack(clamp((t - T.E) / 0.4)); ctx.save(); ctx.translate(300, 1040); ctx.scale(k, k); ctx.fillStyle = '#333'; ctx.fillRect(-10, 60, 20, 380); ctx.fillStyle = '#1a1a22'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-240, -170, 480, 300, 16); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#2f8f3a'; ctx.fillRect(-220, -150, 440, 260); ctx.save(); ctx.beginPath(); ctx.rect(-220, -150, 440, 260); ctx.clip();
+  const r = ((t - T.E) * 0.6) % 1; CB('valentini', { x: 110, y: 80, f: -1, s: 0.3, expr: 'shock', lean: -0.5, pose: P.slide, life: 0 }, t, 0); CB('bellingham', { x: lerp(-150, 0, r), y: 70 - Math.sin(r * Math.PI) * 60, f: 1, s: 0.3, expr: 'smug', lean: lerp(0.3, 1.5, r), pose: P.superman, life: 0 }, t, 0);
+  ctx.setLineDash([8, 6]); ctx.strokeStyle = '#ff5252'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-20, 95); ctx.lineTo(70, 95); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(-220, -150, 440, 48); ctx.fillStyle = '#fff'; ctx.font = `400 34px ${FONT}`; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('VAR · REPLAY', -205, -126); ctx.restore();
+  if (t >= T.sim) stamp('SIMULATION', 0, 0, 76, (t - T.sim) / 0.6); ctx.restore(); }
+function goggles(n, o) { const h = headAt(n, o), z = o.s; ctx.save(); ctx.translate(h[0], h[1] - 70 * z); ctx.strokeStyle = '#111'; ctx.lineWidth = 6 * z; ctx.beginPath(); ctx.moveTo(-95 * z, 6 * z); ctx.lineTo(95 * z, 6 * z); ctx.stroke(); for (const s of [-1, 1]) { ctx.fillStyle = 'rgba(80,200,255,.85)'; ctx.strokeStyle = INK; ctx.lineWidth = 4 * z; ctx.beginPath(); ctx.ellipse(s * 34 * z, 0, 28 * z, 20 * z, 0, 0, 7); ctx.fill(); ctx.stroke(); } ctx.restore(); }
+// ---------- the judges' table (Olympic diving): Yamal, Raphinha (Barça), Simeone (Atlético)
+const JUD = [['yamal', 250, 'YAMAL', '#a50044'], ['raphinha', 540, 'RAPHINHA', '#a50044'], ['simeone', 830, 'SIMEONE', '#c8102e']];
+function judges(t) { const g = ctx.createLinearGradient(0, -400, 0, 2200); g.addColorStop(0, '#0d5fa8'); g.addColorStop(1, '#063a6b'); ctx.fillStyle = g; ctx.fillRect(-600, -900, W + 1200, H + 1800);
+  ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 3; for (let i = 0; i < 30; i++) { ctx.beginPath(); ctx.moveTo(-600, 200 + i * 60 + Math.sin(t * 2 + i) * 10); ctx.bezierCurveTo(0, 180 + i * 60, 600, 230 + i * 60, W + 600, 200 + i * 60); ctx.stroke(); }
+  ctx.save(); ctx.translate(540, 520); ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-430, -80, 860, 160, 20); ctx.fill(); ctx.stroke(); ctx.font = `400 88px ${FONT}`; ctx.fillStyle = '#0d5fa8'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('DIVING JUDGES 🏊', 0, 6); ctx.restore();
+  const zero = t >= T.J2, inF = t >= T.F;
+  JUD.forEach(([n, x, name, col], i) => { const imit = n === 'raphinha' && t >= T.imit; let o = { x, y: 1480, f: 1, s: 1.25 }, ex, pose;
+    if (!inF) { const up = t > T.D + 0.8 + i * 0.35; ex = up ? (n === 'simeone' ? 'smug' : 'laugh') : 'smug'; pose = up ? P.holdUp : undefined; }
+    else if (!zero) { ex = 'laugh'; }
+    else if (!imit) { const up = t > T.J2 + 0.2 + i * 0.25; ex = n === 'yamal' ? 'laugh' : n === 'simeone' ? 'laugh' : 'smug'; pose = up ? P.holdUp : undefined; if (n === 'yamal' && t > T.imit) { o.lean = Math.sin(t * 14) * 0.12; pose = { bArm: [20 + Math.sin(t * 20) * 30, 60], fArm: [-20 - Math.sin(t * 20) * 30, -60], bLeg: [-8, -4], fLeg: [8, 4] }; } }
+    if (imit) { const d = diveAt(t, T.imit + 0.2, 480, 600); o = Object.assign(o, { x: d ? d.x : 540, y: d ? d.y + (d.down ? 300 : 0) + 0 : 1500, lean: d ? d.lean : 0 }); if (d && !d.down) o.y = 1260 - Math.sin(clamp((t - T.imit - 0.2) / 0.8) * Math.PI) * 220; ex = 'laugh'; pose = d ? d.pose : undefined; }
+    CB(n, Object.assign({}, o, { expr: ex, pose }), t, i * 0.7); if (!imit) goggles(n, o);
+    if (pose === P.holdUp) { const hp = handPos(n, o, 'f', P.holdUp.fArm); ctx.save(); ctx.translate(hp[0], hp[1] - 70); ctx.rotate((i - 1) * 0.08); ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-75, -70, 150, 130, 12); ctx.fill(); ctx.stroke(); ctx.fillStyle = zero ? '#c0281c' : '#0d5fa8'; ctx.font = `400 96px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(zero ? '0' : '10', 0, 2); ctx.restore(); } });
+  // the judges' desk in front
+  ctx.save(); ctx.fillStyle = '#f2f2f2'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.fillRect(40, 1250, 1000, 380); ctx.strokeRect(40, 1250, 1000, 380); JUD.forEach(([n, x, name, col]) => { ctx.fillStyle = col; ctx.fillRect(x - 130, 1300, 260, 80); ctx.fillStyle = '#fff'; ctx.font = `400 50px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(name, x, 1342); });
+  ctx.fillStyle = INK; ctx.font = `400 40px ${FONT}`; ctx.fillText('BARÇA 🔵🔴      ·      ATLÉTICO 🔴⚪', 540, 1480); ctx.restore();
+  if (t >= T.imit + 1.0) splash(t, T.imit + 1.0, 640, 1740); }
+// ---------- podium (LaLiga after Saturday)
+const STEPS = [[540, 1160, '1', 'BARÇA 36', '#a50044'], [270, 1280, '2', 'ATLÉTICO 34', '#c8102e'], [810, 1370, '3', 'REAL 33', '#f2f2f2']];
+function podium(t) { ctx.save(); for (const [x, top, n, lab, col] of STEPS) { ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.fillRect(x - 135, top, 270, GROUND + 40 - top); ctx.strokeRect(x - 135, top, 270, GROUND + 40 - top);
+    ctx.fillStyle = col === '#f2f2f2' ? INK : '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 90px ${FONT}`; ctx.fillText(n, x, top + 70); ctx.font = `400 42px ${FONT}`; ctx.fillText(lab, x, top + 150); } ctx.restore(); }
+function scene(t) {
+  if ((t >= T.D && t < T.E) || (t >= T.J2 && t < T.G)) { judges(t); return; }
+  stadium(t);
+  if (t >= T.G) { podium(t);
+    const hop = (t0, x0, x1, y1) => { const k = clamp((t - t0) / 0.5); return { x: lerp(x0, x1, k), y: lerp(GROUND, y1, k) - Math.sin(k * Math.PI) * 160 }; };
+    const y1 = hop(T.G + 0.1, 380, 470, 1160), y2 = hop(T.G + 0.3, 700, 610, 1160), si = hop(T.G + 0.6, -150, 270, 1280);
+    const bk = clamp((t - T.G - 1.0) / 1.2), bx = lerp(1250, 810, eOut(bk)), by = bk < 1 ? GROUND : lerp(GROUND, 1370, clamp((t - T.G - 2.2) / 0.3)), wet = Math.sin(t * 7);
+    const ringOn = t >= T.ring + 0.5;
+    CB('simeone', { x: si.x, y: si.y, f: 1, s: 0.95, expr: t < T.G + 2.6 ? 'smug' : 'laugh', pose: t > T.G + 2.6 && t < T.H ? { bArm: [-14, -6], fArm: [70, 85], bLeg: [-8, -4], fLeg: [8, 4] } : t >= T.H ? P.up : undefined }, t, 0.3);
+    CB('yamal', { x: y1.x, y: y1.y, f: 1, s: 0.9, expr: t < T.G + 2.4 ? 'smug' : 'laugh', pose: t > T.G + 2.4 ? { bArm: [-14, -6], fArm: [100, 85], bLeg: [-8, -4], fLeg: [8, 4] } : undefined }, t, 0.9);
+    CB('raphinha', { x: y2.x, y: y2.y, f: -1, s: 0.9, expr: 'laugh', pose: t > T.G + 2.4 ? P.up : undefined }, t, 1.5);
+    const bo = { x: bx, y: by, f: -1, s: 0.95 }; CB('bellingham', Object.assign({}, bo, { expr: t < T.H ? 'deadpan' : 'cry', pose: bk < 1 ? { bArm: [-20 * wet, -10], fArm: [20 * wet, 10], bLeg: [-25 * wet, -10], fLeg: [25 * wet, 10] } : undefined, sq: 0.03 }), t, 0.2);
+    ctx.font = '40px serif'; ctx.textAlign = 'center'; for (let i = 0; i < 3; i++) { const k = (t * 1.3 + i / 3) % 1; ctx.globalAlpha = 1 - k; ctx.fillText('💧', bx - 60 + i * 60, by - 300 + k * 260); } ctx.globalAlpha = 1;
+    if (t >= T.H) { // Yamal drops goggles + a duck ring over Bellingham
+      const k = clamp((t - T.ring) / 0.5), rx = lerp(470, 810, k), ry = lerp(1000, by - 140, k) - Math.sin(k * Math.PI) * 200; const z = 0.95;
+      if (t >= T.ring) { ctx.save(); ctx.translate(ringOn ? bx : rx, ringOn ? by - 150 * z : ry); ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(0, 0, 120, 44, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.ellipse(0, -6, 70, 18, 0, 0, 7); ctx.fill();
+        ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(-100, -50, 34, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ff8c1a'; ctx.beginPath(); ctx.moveTo(-134, -50); ctx.lineTo(-160, -42); ctx.lineTo(-134, -38); ctx.fill(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-110, -58, 5, 0, 7); ctx.fill(); ctx.restore(); if (ringOn) goggles('bellingham', bo); } } return; }
+  // pitch: Valentini slides (short!), the ref, the VAR monitor, Bellingham
+  const vk = clamp((t - T.slide) / 0.6);
+  if (t < T.E) { const vo = t < T.slide ? { x: 1150, y: GROUND, f: -1, s: 1.05 } : t < T.C ? { x: lerp(1400, 1230, eOut(vk)), y: GROUND - 10, f: -1, s: 1.0, lean: -0.55 } : { x: 1150, y: GROUND, f: -1, s: 1.0 };
+    CB('valentini', Object.assign({}, vo, { expr: t < T.dive ? 'smug' : 'shock', pose: t < T.slide ? P.run(t) : t < T.C ? P.slide : P.up }), t, 0.6); }
+  gap(t);
+  if (t < T.dive + 0.1) ball(lerp(180, 320, clamp(t / T.dive)) + 40, GROUND - 26, 28, t * 8); else if (t < T.C) ball(lerp(440, 1300, clamp((t - T.dive) / 1.5)), GROUND - 26, 28, t * 8);
+  monitor(t);
+  if (t >= T.C - 0.3) { const rk = eOut(clamp((t - T.C + 0.3) / 0.5)), ro = { x: t < T.E ? lerp(-150, 200, rk) : 420, y: GROUND, f: 1, s: 1.05 }; const showCard = t >= T.card && t < T.F;
+    CB('ref', Object.assign({}, ro, { expr: t < T.sim && t >= T.E ? 'deadpan' : t < T.E ? 'shock' : 'angry', pose: rk < 1 ? P.run(t) : t < T.E ? { bArm: [-14, -6], fArm: [70, 80], bLeg: [-8, -4], fLeg: [8, 4] } : showCard ? { bArm: [170, 178], fArm: [14, 6], bLeg: [-8, -4], fLeg: [8, 4] } : undefined }), t, 0.9);
+    if (showCard) { const hp = handPos('ref', ro, 'b', [170, 178]); if (t < T.card + 0.5) cardShape(hp[0] + 50, hp[1] - 150, '#f2c230', 0.15); cardShape(hp[0] + 20, hp[1] - 160, t < T.card + 0.4 ? '#f2c230' : '#e53935', -0.1); } }
+  if (t < T.J2) { const b = bellState(t); CB('bellingham', { x: b.x, y: b.y, f: b.f, s: 1.15, lean: b.lean, expr: b.ex, pose: b.pose, sq: b.sq }, t, 0.2);
+    if (t >= T.wink && t < T.D) { ctx.font = '80px serif'; ctx.textAlign = 'center'; ctx.fillText('😉', 520, GROUND - 230); } }
+  splash(t, T.splash, 470, GROUND - 20); splash(t, T.d2 + 0.8, 860, GROUND - 20);
+  if (t >= T.splash + 0.2 && t < T.C + 0.6) { ctx.font = '50px serif'; for (let i = 0; i < 2; i++) { const k = ((t * 1.6 + i / 2) % 1); ctx.globalAlpha = 1 - k; ctx.fillText('💧', 640 + i * 60, GROUND - 160 - k * 120); } ctx.globalAlpha = 1; } }
+function scorebug(t) { if (t >= T.D && t < T.E || t >= T.J2) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 420); ctx.fillStyle = 'rgba(10,12,28,.92)'; ctx.beginPath(); ctx.roundRect(-300, -46, 600, 92, 16); ctx.fill();
   ctx.font = `400 50px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('REAL MADRID 1-2 ALAVÉS', 0, 2); if (t >= T.card + 0.4) { ctx.font = '40px serif'; ctx.fillText('🟥', 262, 0); } ctx.restore(); }
-function frame(t) { const S = () => scene(t), b = bellState(t);
-  if (t < T.B) SHOT.cu(ctx, S, { x: 420, y: 1150, zoom: lerp(1.6, 1.4, t / T.B) });
-  else if (t < T.C) SHOT.wide(ctx, S, { x: 600, y: 1100, zoom: 0.92 });
-  else if (t < T.D) SHOT.low(ctx, S, { x: 660, y: 1250, zoom: 1.0, lift: 0 });
-  else if (t < T.E) SHOT.xcu(ctx, S, { x: 560, y: t < T.judge ? 640 : 820, zoom: t < T.judge ? 1.45 : 1.15 });
-  else if (t < T.F) SHOT.cu(ctx, S, { x: 760, y: 1150, zoom: 1.2 });
-  else if (t < T.G) SHOT.dutch(ctx, S, { x: lerp(640, 520, (t - T.F) / 3.8), y: 1150, zoom: 0.9, rot: -0.1 });
-  else if (t < T.H) SHOT.wide(ctx, S, { x: 520, y: 1050, zoom: 0.9 });
-  else SHOT.low(ctx, S, { x: 640, y: 1150, zoom: 1.0, lift: 0 });
-  ctx.setTransform(1, 0, 0, 1, 0, 0); if (t < T.drop) curtains(t); scorebug(t);
-  pop('SPLAT', 700, 1100, (t - T.land) / 0.7, '#fff', 130); pop('AAARGH! 😭', 540, 760, (t - T.land - 0.6) / 1.0, '#ffd23f', 110);
-  pop('PENALTY! 🫵', 540, 760, (t - T.whistle) / 0.9, '#ffd23f', 120); pop('BRAVO! 🌹', 540, 700, (t - T.whistle - 1.0) / 1.0, '#ff8fa3', 110);
-  pop('PENALTY ❌', 540, 760, (t - T.card - 0.1) / 0.9, '#ff6b6b', 120); pop('🟨 + 🟨 = 🟥', 540, 620, (t - T.card) / 1.2, '#fff', 110);
-  pop('OUCH?! 😱', 540, 700, (t - T.d1 - 0.5) / 0.9, '#ffd23f', 110); pop('THUD', 540, 1100, (t - T.drop - 0.4) / 0.8, '#fff', 150); }
-const CAPS = [[0.2, T.B, 'Losing 1-2 at home… 😬'], [T.B, T.land, 'Then Bellingham sees Valentini 👀'], [T.land, T.C, 'The dive 🏊'], [T.C + 0.4, T.D, 'Penalty! Take a bow 🌹'],
-  [T.D, T.judge, 'VAR checks it 📺'], [T.judge, T.sim, 'Artistic score: 10 · 10 · 10'], [T.sim, T.E, 'Verdict: simulation'], [T.E + 0.2, T.F, 'No penalty. 2nd yellow = red 🟥'],
-  [T.F + 0.2, T.d2 + 0.6, '"The card hit me!" 😭'], [T.d2 + 0.6, T.G, 'Nobody falls for it 🦗'], [T.G, T.drop, 'Mbappé: "Best actor" 🏆'], [T.drop, T.H, 'And Atlético jump above Real 📉'],
+function frame(t) { const S = () => scene(t);
+  if (t < T.B) SHOT.cu(ctx, S, { x: lerp(260, 420, t / T.B), y: 1150, zoom: 1.5 });
+  else if (t < T.C) SHOT.wide(ctx, S, { x: 720, y: 1120, zoom: 0.76 });
+  else if (t < T.D) SHOT.low(ctx, S, { x: 520, y: 1250, zoom: 1.0, lift: 0 });
+  else if (t < T.E) SHOT.cu(ctx, S, { x: 540, y: 1080, zoom: 1.12 });
+  else if (t < T.F) SHOT.xcu(ctx, S, { x: lerp(360, 480, eIO((t - T.E) / 2.5)), y: 1080, zoom: lerp(1.5, 1.05, eIO(clamp((t - T.card + 0.3) / 0.6))) });
+  else if (t < T.G) SHOT.dutch(ctx, S, { x: t < T.J2 ? 700 : 560, y: t < T.J2 ? 1150 : 1000, zoom: t < T.J2 ? 1.0 : 0.9, rot: -0.1 });
+  else if (t < T.H) SHOT.wide(ctx, S, { x: 560, y: 1050, zoom: 0.9 });
+  else SHOT.low(ctx, S, { x: 640, y: 1150, zoom: 1.05, lift: 0 });
+  ctx.setTransform(1, 0, 0, 1, 0, 0); scorebug(t);
+  pop('SPLASH! 🏊', 600, 820, (t - T.splash) / 0.9, '#7fd0ff', 130); pop('AAARGH! 😭', 540, 700, (t - T.splash - 0.6) / 0.9, '#ffd23f', 110);
+  pop('PENALTY! 🫵', 540, 760, (t - T.C - 0.2) / 0.9, '#ffd23f', 120); pop('HA HA HA 😂', 540, 760, (t - T.D - 2.2) / 1.0, '#ffd23f', 110);
+  pop('PENALTY ❌', 600, 760, (t - T.card - 0.1) / 0.9, '#ff6b6b', 120); pop('🟨 + 🟨 = 🟥', 600, 640, (t - T.card) / 1.2, '#fff', 110);
+  pop('SPLASH! 🏊', 600, 820, (t - T.d2 - 0.8) / 0.8, '#7fd0ff', 120); pop('KHA KHA KHA 😂', 540, 700, (t - T.imit) / 1.2, '#ffd23f', 100);
+  pop('PLOP 🦆', 760, 900, (t - T.ring - 0.5) / 0.8, '#ffd23f', 110); }
+const CAPS = [[0.2, T.B, 'Real losing 1-2 at home… 😬'], [T.B, T.dive, 'Valentini slides in… short 👀'], [T.dive, T.C, '…and Bellingham DIVES 🏊'], [T.C + 0.2, T.wink, 'Penalty! 🫵'], [T.wink, T.D, 'Wink 😉'],
+  [T.D, T.D + 2.0, 'The diving judges are in 🏊'], [T.D + 2.0, T.E, 'Barça + Atlético judges: 10/10/10 😂'], [T.E, T.card, 'VAR: simulation'], [T.card, T.F, 'No penalty. 2nd yellow = red 🟥'],
+  [T.F, T.J2, 'Dive again? 😭'], [T.J2, T.imit, 'Judges: 0 · 0 · 0'], [T.imit, T.G, 'Raphinha shows how it\'s done 🤣'], [T.G, T.H, 'Barça 36, Atlético 34, Real 33'],
   [T.H, T.END, 'Penalty or dive? 👇']];
-function hud(t) { for (const c of CAPS) if (t >= c[0] && t < c[1]) card(c[2], 540, t >= T.END - CTA2.DUR ? 1420 : 250, c[2].length > 24 ? 52 : 62, { pop: (t - c[0]) / 0.3, bg: /🟥|😭|🦗|📉|👇|🏊/.test(c[2]) ? '#fff3b0' : '#fffaf0' });
+function hud(t) { for (const c of CAPS) if (t >= c[0] && t < c[1]) card(c[2], 540, t >= T.END - CTA2.DUR ? 1420 : 250, c[2].length > 24 ? 50 : 62, { pop: (t - c[0]) / 0.3, bg: /🟥|😭|🤣|😂|👇|🏊|😉/.test(c[2]) ? '#fff3b0' : '#fffaf0' });
   ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 40, 1890); }
-const CUTS = [[T.B, 'whip'], [T.C, 'flash'], [T.D, 'whip'], [T.E, 'flash'], [T.F, 'whip'], [T.G, 'leak'], [T.H, 'whip']];
-const SHAKE = [T.land, T.whistle, T.card + 0.4, T.d1 + 0.7, T.d2 + 0.7, T.drop + 0.4];
+const CUTS = [[T.B, 'whip'], [T.C, 'flash'], [T.D, 'whip'], [T.E, 'whip'], [T.F, 'flash'], [T.J2, 'whip'], [T.G, 'leak'], [T.H, 'whip']];
+const SHAKE = [T.splash, T.C + 0.2, T.card + 0.4, T.d2 + 0.8, T.imit + 1.0, T.ring + 0.5];
 function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.3)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 window.DURATION = T.END; window.render = function (t) { window.T2T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#0b1030'; ctx.fillRect(0, 0, W, H);
   const hs = SHAKE.reduce((m, a) => Math.max(m, t >= a && t < a + 0.25 ? 14 * (1 - (t - a) / 0.25) : 0), 0);

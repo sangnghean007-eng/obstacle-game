@@ -5,6 +5,7 @@
 | Goals | Toni Martínez 22' (after a Huijsen error), Ángel Pérez 61' for Alavés; Mbappé 70' for Madrid | Tu Futbolero; Fanzword; Yahoo |
 | The dive | late on (reported 86'–88'), referee Soto Grado gave a penalty when Bellingham went down under a challenge from Valentini; VAR sent him to the monitor; he cancelled the penalty and showed Bellingham a second yellow for simulation → sent off, Madrid down to 10 | Goal; DAZN Football; Yahoo; ESPN; Dailysports |
 | Run | the defeat ended Madrid's 10-match run (reported as winning/unbeaten) | SI; Tu Futbolero |
-| Table | Madrid 33 pts from 14 games; Atlético moved to 34 (3-2 v Elche) and went above them | Tu Futbolero |
+| Table | after Saturday 28 Nov: Barcelona 1st 36 (13 games, at Deportivo on Sunday), Atlético 2nd 34 (won 3-2 at Elche: Grimaldo pen, Lee Kang-in, Julián Álvarez), Real Madrid 3rd 33 (14 games) | Tu Futbolero; Sofascore; Yahoo; theScore; Ebnewsdaily; SSBCrack; La Prensa |
+| Simeone | Atlético coach; next: Atlético at Barcelona on Wednesday | Goal; Into the Calderón; Yahoo |
 Not used (single source / unclear): manager quotes, suspension length, exact minute (shown as "late on"/no minute on the card).
-Invented (cartoon): the theatre curtain, roses, the twirling dive, the VAR judges' scorecards, diving at the red card, the BEST ACTOR statuette, every line.
+Invented (v2 cartoon): the forward swimmer's dive into a splash, the Olympic diving judges' table with Yamal, Raphinha and Simeone, their scorecards, Raphinha's imitation, the podium scene, the goggles and rubber ring, every line. v1 (theatre) kept as scene_v1_theatre.html.
