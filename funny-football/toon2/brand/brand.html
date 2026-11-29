@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Soccer 365 brand</title><style>html,body{margin:0;background:transparent}</style></head><body><canvas id="c"></canvas>
+<script src="../styles.js"></script>
+<script>
+// Soccer 365 — channel identity (logo, banners, watermark). Same palette + type as the episode covers: navy ink, gold, stamp red, Bangers.
+const NAVY = '#14161f', NAVY2 = '#1f2440', GOLD = '#ffd23f', RED = '#c0281c', INK = '#111', CREAM = '#fffaf0', F = '"Bangers","Impact",sans-serif';
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const HEADS = ['ronaldo', 'messi', 'mbappe', 'yamal', 'bellingham', 'bruno', 'simeone', 'pochettino', 'raphinha'];
+const IMG = {}; window.READY = Promise.all([document.fonts.load('80px Bangers'), ...HEADS.map(n => new Promise(r => { const i = new Image(); i.onload = () => { IMG[n] = i; r(); }; i.onerror = r; i.src = `../cast/${n}/caric/${['laugh', 'smug'][HEADS.indexOf(n) % 2]}.png`; }))]);
+function rays(cx, cy, R, n, c1, c2, rot = 0) { for (let i = 0; i < n; i++) { ctx.fillStyle = i % 2 ? c1 : c2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, rot + i * 2 * Math.PI / n, rot + (i + 1) * 2 * Math.PI / n); ctx.fill(); } }
+// mascot: a cartoon football with a cheeky grin + wink
+function ball(cx, cy, r) { ctx.save(); ctx.translate(cx, cy); ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(r * 0.06, r * 0.1, r, r, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = r * 0.07; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.save(); ctx.clip();
+  ctx.fillStyle = '#20222b'; const pent = (x, y, s, a) => { ctx.beginPath(); for (let i = 0; i < 5; i++) { const t = a + i * 1.2566; ctx.lineTo(x + Math.cos(t) * s, y + Math.sin(t) * s); } ctx.closePath(); ctx.fill(); };
+  pent(0, -r * 0.62, r * 0.26, -Math.PI / 2); pent(-r * 0.86, -r * 0.1, r * 0.24, 0.3); pent(r * 0.86, -r * 0.1, r * 0.24, 2.8); pent(-r * 0.55, r * 0.82, r * 0.24, 1.0); pent(r * 0.55, r * 0.82, r * 0.24, 2.2);
+  ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.beginPath(); ctx.arc(r * 0.35, r * 0.35, r, 0, 7); ctx.fill(); ctx.restore(); ctx.lineWidth = r * 0.07; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke();
+  // face
+  ctx.fillStyle = '#fff'; ctx.lineWidth = r * 0.045; ctx.beginPath(); ctx.ellipse(-r * 0.3, -r * 0.08, r * 0.2, r * 0.24, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-r * 0.25, -r * 0.04, r * 0.1, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-r * 0.22, -r * 0.08, r * 0.035, 0, 7); ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = r * 0.06; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(r * 0.14, -r * 0.08); ctx.quadraticCurveTo(r * 0.3, -r * 0.2, r * 0.48, -r * 0.06); ctx.stroke();   // wink
+  ctx.beginPath(); ctx.moveTo(-r * 0.5, -r * 0.4); ctx.lineTo(-r * 0.14, -r * 0.34); ctx.moveTo(r * 0.14, -r * 0.36); ctx.lineTo(r * 0.5, -r * 0.46); ctx.stroke();   // brows
+  ctx.fillStyle = '#7a1a14'; ctx.beginPath(); ctx.moveTo(-r * 0.36, r * 0.22); ctx.quadraticCurveTo(r * 0.0, r * 0.68, r * 0.42, r * 0.16); ctx.quadraticCurveTo(r * 0.02, r * 0.34, -r * 0.36, r * 0.22); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ff7a7a'; ctx.beginPath(); ctx.ellipse(r * 0.06, r * 0.42, r * 0.14, r * 0.07, 0, 0, 7); ctx.fill(); ctx.restore(); }
+function outlined(txt, x, y, size, fill, line = INK, lw = size * 0.12, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `400 ${size}px ${F}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = lw * 1.8; ctx.strokeStyle = INK; ctx.strokeText(txt, size * 0.04, size * 0.06); ctx.lineWidth = lw; ctx.strokeStyle = line; ctx.strokeText(txt, 0, 0); ctx.fillStyle = fill; ctx.fillText(txt, 0, 0); ctx.restore(); }
+function arcText(txt, cx, cy, R, size, fill, start) { ctx.save(); ctx.font = `400 ${size}px ${F}`; const ws = [...txt].map(ch => ctx.measureText(ch).width + size * 0.08), tot = ws.reduce((a, b) => a + b, 0); let a = start - tot / R / 2;
+  [...txt].forEach((ch, i) => { const w = ws[i], m = a + w / R / 2; ctx.save(); ctx.translate(cx + Math.cos(m) * R, cy + Math.sin(m) * R); ctx.rotate(m + Math.PI / 2); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = size * 0.22; ctx.strokeStyle = INK; ctx.strokeText(ch, 0, 0); ctx.fillStyle = fill; ctx.fillText(ch, 0, 0); ctx.restore(); a += w / R; }); ctx.restore(); }
+// LOGO: round badge (survives circle crops on every platform)
+function logo(cx, cy, S) { ctx.save(); const R = S / 2;
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip(); rays(cx, cy, R * 1.2, 24, NAVY, NAVY2, 0.07); ctx.restore();
+  ctx.save(); ctx.lineWidth = R * 0.06; ctx.strokeStyle = GOLD; ctx.beginPath(); ctx.arc(cx, cy, R * 0.95, 0, 7); ctx.stroke(); ctx.lineWidth = R * 0.02; ctx.strokeStyle = INK; ctx.beginPath(); ctx.arc(cx, cy, R * 0.9, 0, 7); ctx.stroke(); ctx.restore();
+  ball(cx, cy - R * 0.12, R * 0.46);
+  arcText('SOCCER', cx, cy - R * 0.12, R * 0.66, R * 0.26, CREAM, -Math.PI / 2);
+  ctx.save(); ctx.translate(cx, cy + R * 0.6); ctx.rotate(-0.05); ctx.fillStyle = RED; ctx.strokeStyle = INK; ctx.lineWidth = R * 0.035; const w = R * 0.95, h = R * 0.36; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, R * 0.06); ctx.fill(); ctx.stroke(); ctx.restore();
+  outlined('365', cx, cy + R * 0.585, R * 0.36, GOLD, INK, R * 0.04, -0.05); }
+function halftone(x, y, w, h, col, step = 26) { ctx.save(); ctx.fillStyle = col; for (let j = 0; j < h / step; j++) for (let i = 0; i < w / step; i++) { const r = step * 0.18 * (1 - j / (h / step)) + 1; ctx.beginPath(); ctx.arc(x + i * step + (j % 2) * step / 2, y + j * step, Math.max(0.1, r), 0, 7); ctx.fill(); } ctx.restore(); }
+function headRow(cx, cy, size, gap, n) { const list = HEADS.slice(0, n), x0 = cx - (n - 1) * gap / 2; list.forEach((k, i) => { const im = IMG[k]; if (!im) return; const h = size * (i % 2 ? 0.92 : 1), w = h * im.width / im.height; ctx.save(); ctx.translate(x0 + i * gap, cy + (i % 2 ? 10 : 0)); ctx.rotate((i % 2 ? 1 : -1) * 0.06); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore(); }); }
+// BANNER: works for every aspect; key content in a centred safe box (sw × sh)
+function banner(W, H, sw, sh, opt = {}) { cv.width = W; cv.height = H; const cx = W / 2, cy = H / 2;
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, NAVY2); g.addColorStop(1, NAVY); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = 0.5; rays(cx, cy, Math.max(W, H), 40, 'rgba(255,210,63,.07)', 'rgba(0,0,0,0)'); ctx.restore(); halftone(0, H * 0.55, W, H * 0.45, 'rgba(255,210,63,.10)', Math.max(18, H / 50));
+  if (opt.heads) headRow(cx, H - H * 0.1 - opt.heads * 0.28, opt.heads, opt.heads * 0.66, 9);   // the cast peeks over the pitch, outside the safe box
+  // pitch strip
+  ctx.fillStyle = '#2f8f3a'; ctx.fillRect(0, H - H * 0.1, W, H * 0.1); ctx.fillStyle = '#2a8034'; for (let i = 0; i < W / 160; i++) ctx.fillRect(i * 160, H - H * 0.1, 80, H * 0.1); ctx.fillStyle = '#fff'; ctx.fillRect(0, H - H * 0.1, W, Math.max(3, H * 0.006));
+  const s = sh * 0.92; logo(cx - sw / 2 + s / 2 + sw * 0.02, cy, s);
+  const tx = cx - sw / 2 + s + sw * 0.05, tw = sw - s - sw * 0.07, mid = tx + tw / 2, ty = cy;
+  outlined('SOCCER 365', mid, ty - sh * 0.17, Math.min(sh * 0.36, tw / 5.6), GOLD, INK);
+  ctx.save(); ctx.font = `400 ${Math.min(sh * 0.15, tw / 13)}px ${F}`; const tag = 'REAL FOOTBALL NEWS · CARTOON PARODY', tw2 = ctx.measureText(tag).width + sh * 0.12; ctx.translate(mid, ty + sh * 0.12); ctx.rotate(-0.02); ctx.fillStyle = RED; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3, sh * 0.02); ctx.beginPath(); ctx.roundRect(-tw2 / 2, -sh * 0.1, tw2, sh * 0.2, sh * 0.03); ctx.fill(); ctx.stroke(); ctx.fillStyle = CREAM; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(tag, 0, sh * 0.005); ctx.restore();
+  ctx.save(); ctx.font = `400 ${Math.min(sh * 0.11, tw / 18)}px ${F}`; ctx.fillStyle = CREAM; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('NEW EPISODE EVERY DAY  ·  ⚽😂', mid, ty + sh * 0.36); ctx.restore(); }
+function drawLogo(S) { cv.width = S; cv.height = S; ctx.clearRect(0, 0, S, S); logo(S / 2, S / 2, S); }
+function drawMark(S) { cv.width = S; cv.height = S; ctx.clearRect(0, 0, S, S); ctx.globalAlpha = 0.9; logo(S / 2, S / 2, S); ctx.globalAlpha = 1; }
+window.BRAND = { banner, drawLogo, drawMark };
+</script></body></html>
