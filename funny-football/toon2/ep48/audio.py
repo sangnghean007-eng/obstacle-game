@@ -218,6 +218,37 @@ def raspberry(t, d=.5, g=.35):  # balloon "pfffft"
 def scratch(t, g=.5): k = tt(.45); f = 900 * np.exp(-k * 7) + 80; F(bp(noise(.45), 300, 3000) * (1 + np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-k * 5) * g, t, 0)
 def sub_boom(t, g=.8): k = tt(1.6); F((np.sin(2 * np.pi * np.cumsum(np.linspace(60, 32, len(k))) / SR) * np.exp(-k * 2.2) + lp(noise(1.6), 180) * np.exp(-k * 6) * .6) * g, t, 0)
 def plip(t, g=.2, pan=0): m.pop(t, g, 2200, pan)
+# ---------- CAVE (owner change: half-time 9.4-11.8 and the ending 26.9-29.8 happen hiding in a cave)
+CAVE_WIN = [(T['D'], T['E'], T['E'] + .05), (T['black'], D, D)]          # (start, end, where the cave echo tail must stop)
+def cave_drips(t0, t1, g=.2, seed=0):  # irregular water drips: pitched plinks at random gaps, random pans
+    q = np.random.default_rng(seed); t = t0 + q.uniform(.05, .3)
+    while t < t1 - .1:
+        f0 = q.uniform(900, 1700); k = tt(.07); F(np.sin(2 * np.pi * np.cumsum(np.linspace(f0, f0 * 1.9, len(k))) / SR) * np.exp(-k * 45) * g * q.uniform(.5, 1), t, q.uniform(-.8, .8))
+        t += q.uniform(.22, .65)
+def cave_tone(t0, d, g=.09):  # low cave room tone: dark rumble + faint 55 Hz resonance, breathing slowly
+    k = tt(d); x = lp(noise(d), 160) * 3 + .25 * np.sin(2 * np.pi * 55 * k); F(x * (.8 + .2 * np.sin(2 * np.pi * .4 * k)) * fade(len(k), .25, .3) * g, t0, 0)
+def swarm_outside(t0, d, g=.12, pan=.7):  # the swarm at the cave mouth, heard through rock: low-passed buzz
+    k = tt(d); x = sum(saw(185 * (1 + .05 * r.standard_normal()) * (1 + .05 * np.sin(2 * np.pi * (3 + i) * k + i))) for i in range(8)) / 3
+    F(lp(lp(x, 380), 380) * (.75 + .25 * np.sin(2 * np.pi * .7 * k)) * fade(len(k), .3, .3) * g, t0, pan)
+def echo_steps(t0, n=5, rate=11, g=.3):  # running into the cave: footsteps with slap echoes off the rock
+    for i in range(n):
+        t = t0 + i / rate; p_ = (i % 2 - .5) * .5; m.footstep(t, g, p_)
+        for j, (dl, a) in enumerate(((.07, .45), (.15, .28), (.24, .16))): m.footstep(t + dl, g * a, -p_)
+def hollow_thud(t, g=.7):  # diving into the cave: body thump with a hollow, boomy cave resonance
+    m.thump(t, g); k = tt(.6); F((np.sin(2 * np.pi * np.cumsum(np.linspace(140, 70, len(k))) / SR) * .7 + bp(noise(.6), 180, 600) * .4) * np.exp(-k * 6) * g, t, 0)
+def cave_ir(t60=1.7):  # dark rocky cave: strong early slaps + long dull tail (stereo, decorrelated)
+    q = np.random.default_rng(77); n = int(t60 * SR); k = np.arange(n) / SR; ir = []
+    for c in range(2):
+        x = lp(q.standard_normal(n), 2200) * np.exp(-6.9 * k / t60)
+        for dl, a in ((.045, .9), (.11, .6), (.19, .45), (.29, .3), (.42, .2)): i = int((dl + .007 * c) * SR); x[i] += a * 25
+        ir.append(x / np.sqrt((x ** 2).sum()))
+    return ir
+def cave_verb(wet=.55):  # everything inside the cave windows (fx + voices) gets the cave echo
+    out = np.zeros((N, 2)); ir = cave_ir()
+    for t0, t1, te in CAVE_WIN:
+        i0, i1, ie = int(t0 * SR), min(N, int(t1 * SR)), min(N, int(te * SR)); src = (m.fx[i0:i1] + m.vox[i0:i1] * 1.3).mean(1)
+        for c in range(2): w = fftconvolve(src, ir[c])[:ie - i0]; out[i0:i0 + len(w), c] += w * fade(len(w), .005, .04) * wet
+    return out
 # ---------- per-character voices (vox2 formant voices; no TTS, no samples)
 def P(dur=.02, lo=300, hi=1800, a=.6): return lambda v: bp(v.rng.standard_normal(int(dur * SR)), lo, hi) * np.exp(-np.arange(int(dur * SR)) / SR * 90) * a  # plosive p/b/t/k
 def Ss(dur=.12, a=.35): return lambda v: hp(v.rng.standard_normal(int(dur * SR)), 4000) * fade(int(dur * SR), .02, .04) * a
@@ -271,7 +302,9 @@ CUES = [
  (8.6, 'goal', lambda t: goal(t, 2)),
  (9.1, 'squash SPLAT', lambda t: splat(t, .7)), (9.15, 'amad mmf', lambda t: vx('amad', t, [('u', .16, 1.2, 1.0, 1.0, {}), ('u', .12, 1.0, .9, .8, {})], [.06, 0], .6, lpf=450)),
  # B4 · half-time dressing room (music -8 dB, lo-fi)
- (9.4, 'dressing door', lambda t: (m.thud(t, .3), m.clang(t + .02, .06))),
+ (9.4, 'cave scramble', lambda t: (echo_steps(t - .05, 3, 12, .22), m.thud(t + .1, .3))),
+ (9.4, 'cave room tone', lambda t: cave_tone(t, T['E'] - t, .1)), (9.45, 'cave drips', lambda t: cave_drips(t, T['E'], .2, 1)),
+ (9.4, 'swarm outside (muffled)', lambda t: swarm_outside(t, T['E'] - t, .12, .7)),
  (9.55, 'donut squeak', lambda t: squeak_rubber(t, .3, 520, 780, .35, -.6)), (9.6, 'bruno ngh', lambda t: vx('bruno', t, [('uh', .22, 1.3, 1.5, 1.0, {})], g=.5, pan=-.6, lpf=1300)),
  (9.6, 'marker squeaks', lambda t: [marker(t + o, d_, .2, f_) for o, d_, f_ in ((0, .06, 2300), (.08, .06, 2500), (.17, .05, 2200), (.24, .05, 2400), (.3, .1, 2000), (.42, .05, 2600))]),
  (10.0, 'marker PLAN B', lambda t: ([marker(t + i * .045, .035, .18, 2100 + 90 * (i % 3)) for i in range(4)], marker(t + .2, .24, .26, 2700))),
@@ -345,8 +378,12 @@ CUES = [
  (26.45, 'swarm roar', lambda t: (buzz(t, .45, 22, .2, -.3, 185), rumble(t, .45, .3))),
  (26.5, 'brawl pecks', lambda t: [m.tick(t + i * .06, i % 2 == 0, .3) for i in range(6)]), (26.55, 'sting', lambda t: sting(t, .35, 3900, -.3)),
  (26.5, 'poch ow-ow-ow', lambda t: vx('pochettino', t, [('a', .11, 2.0, 1.5, 1.0, {'v2': 'u'})] * 3, [.03, .03, 0], .75)),
+ (26.5, 'running echo', lambda t: echo_steps(t, 5, 11, .3)),
  (26.6, 'brawl smacks', lambda t: [m.smack(t + i * .09, .3, (-.4, .4)[i % 2]) for i in range(3)]),
  (26.9, 'hard cut to silence', lambda t: None),  # TRUE BLACK: 0.1 s of nothing (GATE + CUTS)
+ (27.0, 'cave dive thud', lambda t: hollow_thud(t, .5)),  # lands in the dark right after the 0.1 s true black
+ (27.0, 'cave room tone', lambda t: cave_tone(t, D - t, .1)), (27.05, 'cave drips', lambda t: cave_drips(t, D, .18, 2)),
+ (27.0, 'swarm outside (muffled)', lambda t: swarm_outside(t, D - t, .14, .75)),
  (27.0, 'eyes blink plip', lambda t: (plip(t, .2), plip(t + .07, .2))), (27.08, 'soft bzz', lambda t: buzz(t, .25, 1, .05, -.6, 210)), (27.12, 'soft kra', lambda t: magpie(t, .08)),
  (27.2, 'sting', lambda t: sting(t, .5, 3200)), (27.22, 'poch OW', lambda t: vx('pochettino', t, [('a', .32, 2.2, 1.6, 1.0, {'v2': 'u'})], g=.9)),
 ]
@@ -362,6 +399,7 @@ for t0, kind, fn in sorted(CUES, key=lambda c: c[0]):
     fn(t0)
 for c in pending: cut_all(c)
 m.cta(D - 2.4)
+desk.b['cave'] = np.zeros((2, desk.n)); desk.sends['cave'] = ('none', 0); desk.add('cave', cave_verb().T, 0, 1.0)   # cave echo bus (GATE keeps the true black)
 desk.add('fx', (m.fx + m.music).T, 0, 1.0); desk.add('vox', m.vox.T, 0, 1.35); desk.add('crowd', CR.T, 0, 1.0)
 desk.duck('music', [T['sting1'], T['g1'], T['sting2'], T['g2'], T['poke3'], T['g3'], T['g4'], T['sting5'], T['brunoNo'], T['magpie']], .4, .15, .4)
 desk.room('fx', 'stadium', .12); desk.room('crowd', 'stadium', .22)
