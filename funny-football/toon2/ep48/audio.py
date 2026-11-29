@@ -68,19 +68,19 @@ def fanfare(t, g=.3, notes=(392, 494, 587, 784)):
 # A: tunnel, honey jar gift, first 'bzz?'
 m.crowd(0.2, 'cheer', 1.6, .3); fanfare(0.5, .25); m.cork(1.6, .35); m.vo('generic_m', 'yay', 1.8, .5, 0); buzz(2.2, .9, 1, .07, .5)
 # B: newspaper swat → BONK on the keeper, goal 1
-buzz(3.1, 2.3, 1, .1, .3); m.whip(4.15, .5); m.smack(4.45, .7, -.2); m.vo('generic_m', 'yelp', 4.5, .6, -.2); m.spring(4.55, .25); m.thump(5.4, .7); m.crowd(5.5, 'gasp', 1.0, .25)
+buzz(3.1, 2.3, 1, .1, .3); [m.whip(a - .15, .45) for a in (3.9, 4.6, 5.15)]; m.smack(3.9, .7, -.4); m.vo('generic_m', 'yelp', 3.95, .55, -.4); m.smack(4.6, .7, 0); m.vo('generic_m', 'yelp', 4.65, .6, 0); m.smack(5.15, .8, .3); m.vo('generic_m', 'no', 5.2, .6, .3); m.spring(5.25, .25); m.thump(5.4, .7); m.crowd(5.5, 'gasp', 1.0, .25)
 # C: bug spray backwards, cough, goal 2
-buzz(6.6, 2.0, 2, .1, -.2); m.f(np.convolve(r.standard_normal(len(tt(.7))), np.ones(6) / 6, 'same') * .25 * np.minimum(1, tt(.7) * 10), 7.4, 0); m.vo('generic_m', 'gasp', 7.9, .55, -.2); m.vo('generic_m', 'gasp', 8.2, .5, -.2); m.thump(8.6, .7)
+buzz(6.6, 2.0, 2, .1, -.2); m.f(np.convolve(r.standard_normal(len(tt(.7))), np.ones(6) / 6, 'same') * .25 * np.minimum(1, tt(.7) * 10), 7.4, 0); m.slide_whistle(7.7, True, .8, .2); m.slide_whistle(8.3, False, .5, .2); m.vo('generic_m', 'gasp', 8.0, .55, -.2); m.thump(8.6, .4); m.thump(8.6, .7)
 # D: dressing room, Plan B on the whiteboard
 m.record_scratch(9.6, .3); [m.squeak(9.9 + i * .18, .12) for i in range(6)]; m.vo('generic_m', 'hmm', 11.0, .5, .3); m.cork(11.3, .3); m.vo('generic_m', 'yay', 11.6, .45, .3); m.vo('generic_m', 'gasp', 11.9, .45, -.3)
 # E: corner, the keeper slips into the honey trap, STUCK, goal 3
-buzz(13.2, 3.2, 10, .12, .2); m.smack(13.9, .5); m.f(np.sin(2 * np.pi * np.cumsum(200 - 120 * tt(.5) / .5) / SR) * np.exp(-tt(.5) * 4) * .3, 13.92, 0); m.vo('generic_m', 'yelp', 14.0, .55, 0); [m.squeak(14.3 + i * .3, .15) for i in range(4)]; m.thump(15.6, .7); m.boom(15.6, .35)
+buzz(13.2, 3.2, 10, .12, .2); m.smack(13.9, .5); m.f(np.sin(2 * np.pi * np.cumsum(200 - 120 * tt(.5) / .5) / SR) * np.exp(-tt(.5) * 4) * .3, 13.92, 0); m.vo('generic_m', 'yelp', 14.0, .55, 0); [m.spring(14.1 + i * .33, .18) for i in range(3)]; m.smack(15.0, .7); m.rain(15.0, .5, .2); m.thump(15.6, .7); m.boom(15.6, .35)
 # F: everyone runs, boos, goal 4, old bee
-buzz(16.6, 3.4, 16, .14, 0); m.vo('generic_m', 'yelp', 16.8, .6, -.3); m.vo('generic_m', 'yelp', 17.0, .6, .3); m.crowd(16.7, 'gasp', 2.4, .25); [m.honk(16.9 + i * .5, .12) for i in range(3)]; m.thump(18.4, .7); m.fail_horn(18.6, .16); m.vo('generic_m', 'yay', 19.1, .45, .3)
+buzz(16.6, 3.4, 16, .14, 0); m.vo('generic_m', 'yelp', 16.8, .6, -.3); m.vo('generic_m', 'yelp', 17.0, .6, .3); m.crowd(16.7, 'gasp', 2.4, .25); [m.honk(16.9 + i * .5, .12) for i in range(3)]; m.zip(17.9, .3); m.thump(18.1, .5); m.thump(18.4, .7); m.fail_horn(18.6, .16); m.vo('generic_m', 'yay', 19.1, .45, .3)
 # G: press conference: camera clicks, the quote, mic feedback, the sting
 for i in range(8): m.f(r.standard_normal(len(tt(.03))) * np.exp(-tt(.03) * 120) * .3, 20.3 + i * .21, (i % 3 - 1) * .4)
 m.vo('generic_m', 'hmm', 20.8, .5, 0); buzz(20.8, 2.4, 1, .1, .4); k = tt(.7); m.f(np.sin(2 * np.pi * 2900 * k) * np.minimum(1, k * 20) * np.exp(-k * 2) * .2, 22.0, 0); m.thump(22.0, .4)
-m.f(np.sin(2 * np.pi * 1800 * tt(.06)) * np.exp(-tt(.06) * 50) * .4, 22.8, 0); m.vo('generic_m', 'yelp', 22.82, .7, 0); m.spring(22.9, .3)
+m.f(np.sin(2 * np.pi * 1800 * tt(.06)) * np.exp(-tt(.06) * 50) * .4, 22.8, 0); m.vo('generic_m', 'yelp', 22.82, .7, 0); m.slide_whistle(22.9, True, 1.2, .22)
 # H: the hive in United's goal, table
 m.whoosh(24.4, .5, .3); buzz(24.6, 2.6, 6, .1, 0); m.kazoo(24.8, ['G4', 'E4', 'C4'], .3, .16); m.vo('generic_m', 'cry', 25.5, .45, 0, 'wail')
 m.cta(D - 2.4)

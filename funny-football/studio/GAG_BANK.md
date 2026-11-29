@@ -213,3 +213,7 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U136 | An old bee with a walker: "Finally! (89 years)" (Ep48) | visual pun | M |
 | U137 | Press conference: real quote, bee on the mic, swat = mic feedback, sting on the nose (Ep48) | sound gag | M |
 | U138 | The opponents build a hive in your goal: NEW HOME (Ep48) | visual pun | M |
+| U139 | Swat ×3 with a newspaper: teammate, keeper… himself (Ep48 v3) | rule-of-3 | L |
+| U140 | Stadium board THEATRE OF DREAMS drops a letter at every goal → THEATRE OF BEES (Ep48 v3) | visual pun | L |
+| U141 | Team runs in circles from the swarm, then hides inside its own net — conceding anyway (Ep48 v3) | escalation | L |
+| U142 | Manager's stung nose swells into a balloon that lifts him off the floor (Ep48 v3) | escalation | M |

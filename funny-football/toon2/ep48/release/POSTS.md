@@ -1,4 +1,4 @@
-# Ep48 "The Bees" v2 — posts (the-bees-9x16.mp4, 29.9 s) + reusable sound (the-bees-sound.mp3, 30 s)
+# Ep48 "The Bees" v3 — posts (the-bees-9x16.mp4, 29.9 s) + reusable sound (the-bees-sound.mp3, 30 s)
 Idea by the owner (United's latest 4-0 defeat). Facts: ep48/facts.md. Real: Saturday 28 Nov 2026, Man United 0-4 Brentford at Old Trafford on Pochettino's home debut; Callum Wilson 2 (first on 19'), Kristoffer Ajer 82' (corner), Kevin Schade (stoppage time); Brentford's first win at Old Trafford in 89 years; United's second straight 4-0 league defeat after 0-4 at Liverpool; United 19th on 8 points, 9 league games without a win; Brentford 5th on 20. Pochettino: "It doesn't look good when you lose 4-0 and 4-0."
 Invented: Brentford as actual bees, the honey jar, the newspaper, the bug spray, the honey trap, the swarm, the fans' signs, the old bee, the press-room bee, the hive, every line except Pochettino's quote.
 Sound: our own phonk arrangement of "Flight of the Bumblebee" (Rimsky-Korsakov, public domain). Upload the-bees-sound.mp3 as the original sound where a platform allows it.
@@ -11,14 +11,15 @@ The Bees Attack Old Trafford: 0-4 on Pochettino's Debut 🐝 #shorts #manutd #br
 
 Description:
 Pochettino brings honey to his home debut 🍯… and Brentford are the Bees 🐝
-🗞️ Bruno swats a bee… and bonks his own keeper: 0-1
-🧴 Bug spray… nozzle backwards: 0-2
+🗞️ Bruno swats a bee three times: Amad, the keeper… himself: 0-1
+🧴 Bug spray… nozzle backwards, the keeper spins like a top: 0-2
 🍯 Half-time plan: a honey trap… the keeper gets stuck in it: 0-3
-🏃 Stoppage time: everyone runs: 0-4
+🏃 Stoppage time: they hide in their own net… 0-4 anyway
 👴 Brentford's first win at Old Trafford in 89 years
-🎤 Poch: "It doesn't look good… 4-0 and 4-0" 🐝 STING
+📊 Poch in the league: 2 games · 0 scored · 8 conceded
+🎤 "It doesn't look good… 4-0 and 4-0" 🐝 STING
 🎵 Sound: Bumblebee Phonk
-The Bees' new home: United's goal 🐝 Who's to blame? 👇
+Theatre of Dreams → Theatre of Bees 🐝 Who's to blame? 👇
 Follow for more 🍿
 Cartoon parody · invented lines
 #manutd #brentford #premierleague

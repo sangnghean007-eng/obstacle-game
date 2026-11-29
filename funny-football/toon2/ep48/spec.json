@@ -8,12 +8,12 @@
   },
   {
    "shot": "wide",
-   "idea": "front-on goal; bee WILSON; Bruno swats with a rolled newspaper and BONKs his own keeper; the ball goes in, net bulges: 0-1",
-   "text": "Bruno swats… the keeper 🤦"
+   "idea": "Bruno chases bee WILSON round the pitch with a rolled newspaper: swat 1 flattens Amad, swat 2 the keeper, swat 3 himself; the bee pushes it in: 0-1",
+   "text": "Swat 1: Amad. Swat 2: the keeper 🤦"
   },
   {
    "shot": "low",
-   "idea": "Lammens fires bug spray — the nozzle is backwards, green cloud, cough; WILSON again: 0-2",
+   "idea": "bug spray backwards: the keeper spins like a top and drops, Amad panics in circles, the bee loops: 0-2",
    "text": "Bug spray… wrong way 🤦"
   },
   {
@@ -23,23 +23,23 @@
   },
   {
    "shot": "xcu",
-   "idea": "82' corner: the swarm forms an arrow; the keeper slips in the spilled honey trap, STUCK; AJER heads in: 0-3",
+   "idea": "82': the keeper steps in his own honey trap, pulls (the honey stretches), snaps free face-first SPLAT; AJER heads in: 0-3; the stadium board loses another letter",
    "text": "Keeper stuck in the trap → 0-3"
   },
   {
    "shot": "cu",
-   "idea": "stoppage time: swarm chases everyone off, fans' signs 4-0 AGAIN? / BOO / POCH 🙏, SCHADE scores; an old bee with a walker: FINALLY (89 YEARS)",
-   "text": "Everyone runs → 0-4"
+   "idea": "stoppage time: they run in circles from the swarm, then dive into their own net to hide; SCHADE scores anyway: 0-4; old bee on a walker; fans' signs",
+   "text": "Hide in the net… 0-4 anyway"
   },
   {
    "shot": "wide",
-   "idea": "press conference: logos, mics, flashes; Poch's real quote; a bee lands on the mic, he swats it (SKREEE), the bee stings his nose",
+   "idea": "press room: stat card POCHETTINO · PL: 2 games, 0 scored, 8 conceded; real quote; bee on the mic; sting; his nose swells into a balloon and lifts him",
    "text": "\"It doesn't look good… 4-0 and 4-0\""
   },
   {
    "shot": "low",
-   "idea": "the Bees build a hive in United's goal 'NEW HOME 🐝'; table Brentford 5th 20 / United 19th 8; Poch holds the EMPTY jar; question + CTA",
-   "text": "The Bees' new home 🐝 👇"
+   "idea": "the board now reads THEATRE OF BEES; hive in United's goal; Bruno sits on the ball; Poch floats with his balloon nose holding the EMPTY jar; fans: NEXT WIN IN 89 YEARS?; question + CTA",
+   "text": "Theatre of Bees 🐝 👇"
   }
  ],
  "techniques": [
@@ -53,13 +53,15 @@
  ],
  "gags": [
   "honey-gift-attracts-the-bees",
-  "newspaper-swat-hits-own-keeper",
-  "bug-spray-backwards",
+  "swat-x3-amad-keeper-himself",
+  "bug-spray-backwards-spin-top",
   "whiteboard-honey-trap-plan",
-  "keeper-stuck-in-own-honey-trap",
-  "swarm-chase-fans-signs",
+  "keeper-stuck-honey-stretch-faceplant",
+  "run-in-circles-hide-in-own-net",
   "old-bee-with-walker-89-years",
-  "press-mic-swat-then-sting",
+  "theatre-of-dreams-loses-letters",
+  "stat-card-2-games-0-scored-8-conceded",
+  "press-mic-swat-sting-balloon-nose",
   "hive-in-uniteds-goal"
  ],
  "twist": "every goal is caused by United's own fix — the honey gift, the swat, the spray, the trap",
