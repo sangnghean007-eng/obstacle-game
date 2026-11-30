@@ -33,6 +33,8 @@ Talk to the owner in **Vietnamese**; everything on screen and in posts is **Engl
 - `music.py` genre not used in the last 6 episodes (registry column `music`); new seed/key.
 - `fx2.py`: a signature sound per gag (`record_scratch`, `sub_boom`, `fail_horn`, `clang`, `boom`, ...). Voices `vo()`; running laugh/catchphrase grows each time. ElevenLabs only if free credits remain.
 
+- **Length** (owner 30 Nov: "Ai giới hạn"): no 30 s cap. Let the story set the length (15–60 s); never shorten one beat to make room for another.
+
 ## 5. Render + QA
 ```
 cd funny-football/toon2
