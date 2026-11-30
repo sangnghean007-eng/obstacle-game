@@ -63,6 +63,11 @@ def check(path):
         au = open(os.path.join(os.path.dirname(scene), 'audio.py')).read(); kinds = re.findall(r"\(\s*[\d.]+, '([^']+)'", au)
         need('CUES' in au and len(kinds) >= 20 and len(set(kinds)) >= 12, f'audio cue sheet too thin ({len(kinds)} cues / {len(set(kinds))} kinds; need CUES with ≥20 / ≥12)')
         need(bool(re.search(r"'(?:laugh|cry)'", au)) and bool(re.search(r'bonk|thud|smack|thwack', au)), 'cue sheet lacks character laughs/cries or impact sounds')
+    # no 'invented/fictional' labels (owner 30 Nov: "Không ai mượn ghi là hư cấu đâu, mọi người hiểu mà") — from Ep50 on
+    if ep and int(ep.group(1)) >= 50:
+        body = md.split('## YouTube Shorts', 1)[-1]; bad = re.findall(r'(?i)\b(invented|fictional|imaginary|made[- ]up)\b', body)
+        need(not bad, f'posts still label the cartoon as made up ({sorted(set(w.lower() for w in bad))}) — keep only "Cartoon parody"')
+        if os.path.exists(scene): need(not re.search(r'REAL QUOTE', open(scene).read()), 'scene shows a "REAL QUOTE" tag (owner: no such labels)')
     # big, readable score bug (owner, Ep44 and again Ep48: "bảng tỷ số còn quá nhỏ") — from Ep48 on, the scorebug() score must be drawn ≥110 px
     if ep and int(ep.group(1)) >= 48 and os.path.exists(scene):
         sc = open(scene).read(); m_ = re.search(r'function scorebug\(t\)(.*?)\n(?:function|const) ', sc, re.S)
