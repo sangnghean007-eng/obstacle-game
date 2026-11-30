@@ -16,11 +16,11 @@ from fx2 import Mix2
 from vox2 import crowd as crowd_mix, Voice
 from scipy.signal import fftconvolve, lfilter
 # ---------- the LOCKED timeline (copy of `const T` in script_team.md; the animation and the sound share this clock)
-T = dict(A=0.0, play=0.05, def_=0.5, shadow=0.9, touch=1.1, tip=1.2, land=1.7, roll=[1.8, 2.05, 2.3], clutch=2.45, whistle=2.6, pen=2.75, pause=3.0,
-         B=3.2, reveal=3.2, revealEnd=3.7, pointer=3.8, lean=4.1, line1=4.3, line2=4.9, shrug=5.1, wink=5.4, nod=[5.5, 5.65, 5.8], notes=5.9,
-         C=6.2, mb=6.35, feather=6.6, fall1=6.75, flop1=7.0, card1=7.15, vini=7.55, torch=7.7, fall2=7.9, flop2=8.15, card2=8.3, jude=8.7, point=8.9, fall3=9.05, flop3=9.35, bounce=9.55, card3=9.6, kiss=9.85, star=10.05,
-         D=10.4, run=10.5, def2=10.8, dust=11.1, fall4=11.15, flop4=11.5, whistle2=11.75, wink2=12.0, kiss2=12.15, beep=12.5, cup=12.6, uhoh=12.9, sweat=13.1,
-         E=13.4, screen=13.5, wm=13.9, squint=14.1, erase=14.6, y1=15.0, y2=15.35, red=15.7, flex=15.8, jaw=16.1, starOff=16.4,
+T = dict(A=0.0, play=0.05, def_=0.4, shadow=0.7, touch=0.9, tip=1.0, land=1.5, roll=[1.6, 1.8, 2.0], clutch=2.15, whistle=2.3, pen=2.4, pause=2.6,
+         B=2.8, reveal=2.8, revealEnd=3.15, pointer=3.2, lean=3.4, line1=3.55, line2=4.0, shrug=4.15, wink=4.3, nod=[4.45, 4.55, 4.65], notes=4.7,
+         C=5.0, mb=5.1, feather=5.3, fall1=5.4, flop1=5.62, card1=5.75, vini=6.05, torch=6.18, fall2=6.35, flop2=6.57, card2=6.7, jude=6.95, point=7.1, fall3=7.25, flop3=7.55, bounce=7.7, card3=7.75, kiss=7.85, star=8.1,
+         D=8.4, run=8.5, def2=8.85, stop=9.2, gap=9.3, fall4=9.6, flop4=10.6, whistle2=10.95, wink2=11.3, kiss2=11.5, beep=11.9, cup=12.0, uhoh=12.25, sweat=12.45,
+         E=12.8, screen=12.95, wm=13.15, frz=13.5, circle=13.6, ruler=13.9, contact=14.2, shake=14.6, erase=15.0, y1=15.45, y2=15.7, red=15.95, flex=16.05, jaw=16.3, starOff=16.5,
          F=16.8, trudge=16.9, yamal=17.2, raph=17.6, flop5=17.95, fingers=18.3, table=18.5, sign=18.9, haha=19.2, zap=19.4,
          G=19.8, lineup=19.9, tick=20.2, mou=20.4, slap1=21.05, mbap=21.5, slap2=21.85, vini2=22.2, jump=22.75, whiff=22.9, spin=23.0, fallV=23.4, cutout=23.6, freeze=23.9,
          H=24.4, snort=24.5, laugh=24.7, lift=25.1, pat=25.6, hug=25.9, bounce2=[26.0, 26.3, 26.6], tv=26.7, ask=26.9,
@@ -102,10 +102,10 @@ def harmony(t0, t1, s8, style='pad', g=.3, major=False, e0=0, tr=0):
         if style == 'waltz':
             put('bass', basses(bass + 12 + tr, s8 * 1.5), t, g * .8); [put('chords', ens(n + tr, s8 * .8, 4, .006, .004, .02, .06, 3000), t + o * s8, g * .35) for n in tri for o in (2,)]
         t += 4 * s8; e += 4
-def swell(t0, t1, g=.6, note=59):  # the PLANK SWELL: strings crescendo + timpani roll into the landing, cymbal + bass drum on impact
+def swell(t0, t1, g=.6, note=59, step=.045):  # the PLANK SWELL: strings crescendo + timpani roll into the landing, cymbal + bass drum on impact
     d = t1 - t0 + .05; k = tt(d); e = (k / d) ** 1.5
     for n in (note, note + 7, note + 12, note + 19): put('chords', violins(n, d) * (.15 + e), t0, g * .35)
-    for j in range(int((t1 - t0) / .045)): put('drums', timp(47, .3) * .35, t0 + j * .045, g * (.15 + .7 * j * .045 / (t1 - t0)))
+    for j in range(int((t1 - t0) / step)): put('drums', timp(47, .3) * .35, t0 + j * step, g * (.15 + .7 * j * step / (t1 - t0)))
     put('drums', I.crash(1.6) * .9, t1, g); put('drums', bdrum(), t1, g * .9); put('drums', timp(35, 1.2), t1, g * .9)
 def stab(t, chord=(59, 62, 66, 71), g=.6, crash=True, bass=35):  # orchestral tutti hit
     for n in chord: put('chords', violins(n, .4) + horn(n - 12, .4), t, g * .3)
@@ -115,37 +115,56 @@ def snare_roll(t0, t1, g0=.08, g1=.6, step=.035):
     t = t0
     while t < t1 - 1e-3: put('drums', I.snare(.08, 1.2), t, g0 + (g1 - g0) * (t - t0) / (t1 - t0)); t += step
 
-# ---- B1 0-3.2 (XCU, the tape): the theme ALONE on oboe + violins (clean, motif done by 1.6 s); harp + soft strings under; SWELL on the Plank
+# ---- B1 0-2.8 (XCU, the tape): the theme ALONE on oboe + violins (clean, motif done by 1.6 s); harp + soft strings under; SWELL on the Plank
 melody(0.0, T['B'], .1, 'oboe', .9); melody(0.0, T['B'], .1, 'violins', .35, 'chords', oct=-1)
 harmony(0.0, T['B'], .1, 'pad', .18)
 for j, n in enumerate((47, 54, 59, 62, 66, 71)): put('chords', harp(n), .02 + j * .05, .25)
 swell(T['tip'], T['land'], .75); stab(T['pen'], (59, 62, 66, 71), .45, crash=False)
-# ---- B2 3.2-6.2 (video room): a tiny MUSIC-BOX Swan Lake from the TV speaker (band-passed below), celesta-ish, pizz bass ticks
+# ---- B2 2.8-5.0 (video room): a tiny MUSIC-BOX Swan Lake from the TV speaker (band-passed below), pizz bass ticks
 melody(T['B'], T['C'], .1, 'mbox', .8); melody(T['B'], T['C'], .2, 'pizz', .25, 'bass', oct=-2)
-# ---- B3 6.2-10.4 (training): brisk march: violins + flute up top, horn after-beats, snare march; a SWELL on each Plank, choir dip on Jude's
-melody(T['C'], 10.4, .1, 'violins', .55); melody(T['C'], 10.4, .1, 'flute', .35, 'chords', oct=1)
-harmony(T['C'], 10.4, .1, 'after', .55)
-for j in range(int((10.4 - T['C']) / .2)):
-    tq = T['C'] + j * .2; put('drums', I.snare(.1, .9), tq + .1, .14 if j % 2 else .1)
+# ---- B3 5.0-8.4 (training): brisk march (faster): violins + flute up top, horn after-beats, snare; a SWELL on each Plank, choir dip on Jude's
+s3 = .085
+melody(T['C'], T['D'], s3, 'violins', .55); melody(T['C'], T['D'], s3, 'flute', .35, 'chords', oct=1)
+harmony(T['C'], T['D'], s3, 'after', .55)
+for j in range(int((T['D'] - T['C']) / (2 * s3))):
+    tq = T['C'] + j * 2 * s3; put('drums', I.snare(.1, .9), tq + s3, .14 if j % 2 else .1)
     if j % 4 == 0: put('drums', timp(47, .6), tq, .35)
 for a, b in ((T['fall1'], T['flop1']), (T['fall2'], T['flop2'])): swell(a, b, .55)
-swell(T['fall3'] - .05, T['flop3'], .8, 54); put('chords', choir((71, 74, 78, 83), .9), T['fall3'] - .1, .9)   # angelic "aaah" on the slow-mo
+swell(T['fall3'] - .05, T['flop3'], .8, 54); put('chords', choir((71, 74, 78, 83), .8), T['fall3'] - .1, .9)   # angelic "aaah" on the slow-mo
 stab(T['star'], (59, 63, 66, 71), .35, crash=False, bass=35)    # a bright B MAJOR chord for the gold star
-# ---- B4 10.4-12.5 (Bernabeu): FULL TUTTI, faster: violins + horns + flute, tremolo strings, driving timpani; swell on Jude's Plank; HARD CUT at 12.5
+# ---- B4 8.4-11.9 (Bernabeu): FULL TUTTI run-in -> the boot STOPS SHORT (orchestra halts on a held question chord) -> SLOW-MO x0.4 Plank:
+#      the theme at 0.4x speed an octave down + a slowed-down swell into the THUD -> penalty stab, tutti again -> HARD CUT on BEEP BEEP (11.9)
 s4 = .09
-melody(T['D'], T['beep'], s4, 'violins', .6); melody(T['D'], T['beep'], s4, 'horn', .6, 'chords', oct=-1); melody(T['D'], T['beep'], s4, 'flute', .3, 'chords', oct=1)
-harmony(T['D'], T['beep'], s4, 'trem', .45)
-for j in range(int((T['beep'] - T['D']) / s4)): put('drums', timp(47 if (j // 4) % 2 == 0 else 42, .4), T['D'] + j * s4, .32 if j % 2 == 0 else .18)
-stab(T['D'], (59, 62, 66, 71), .55); swell(T['fall4'], T['flop4'], .75); stab(T['whistle2'], (59, 62, 66, 71, 78), .6)
-# ---- B5 13.4-16.8 (VAR monitor): tense low tremolo drone (B + C cluster), high harmonics, timpani heartbeat; tutti stab on RED, brass "power" flex
-put('bass', basses(35, 15.7 - T['E']) * fade(int((15.7 - T['E']) * SR), .3, .05), T['E'], .7); put('bass', cellos(48, 15.7 - T['E'], 9) * .7, T['E'], .5)
-put('chords', violins(83, 15.7 - T['E'], 13) * .5 + violins(84, 15.7 - T['E'], 13) * .4, T['E'], .25)
-for j in range(int((15.7 - T['E']) / .5)): put('drums', timp(35, .5), T['E'] + .1 + j * .5, .3 + .04 * j)
+melody(T['D'], T['stop'], s4, 'violins', .6); melody(T['D'], T['stop'], s4, 'horn', .6, 'chords', oct=-1); melody(T['D'], T['stop'], s4, 'flute', .3, 'chords', oct=1)
+harmony(T['D'], T['stop'], s4, 'trem', .45)
+for j in range(int((T['stop'] - T['D']) / s4)): put('drums', timp(47 if (j // 4) % 2 == 0 else 42, .4), T['D'] + j * s4, .32 if j % 2 == 0 else .18)
+stab(T['D'], (59, 62, 66, 71), .55)
+put('chords', sum(violins(n, T['fall4'] - T['stop'] + .1, 12) for n in (66, 71, 73)) * .5, T['stop'], .35)       # held "?" (F#sus4 tremolo)
+put('bass', pizz(42, .3) * 1.4, T['stop'], .6); put('chords', pizz(78, .3), T['gap'], .5)
+s_slow = s4 / .4                                                                                                     # x0.4 slow motion
+melody(T['fall4'], T['flop4'], s_slow, 'cellos', .8, 'lead', oct=-1); melody(T['fall4'], T['flop4'], s_slow, 'horn', .45, 'chords', oct=-1)
+put('bass', basses(35, T['flop4'] - T['fall4']), T['fall4'], .5)
+swell(T['fall4'], T['flop4'], .9, 47, step=.11)
+stab(T['whistle2'], (59, 62, 66, 71, 78), .6)
+melody(T['whistle2'] + .05, T['beep'], s4, 'violins', .6); melody(T['whistle2'] + .05, T['beep'], s4, 'horn', .55, 'chords', oct=-1)
+harmony(T['whistle2'] + .05, T['beep'], s4, 'trem', .45)
+for j in range(int((T['beep'] - T['whistle2']) / s4)): put('drums', timp(47 if (j // 4) % 2 == 0 else 42, .4), T['whistle2'] + .05 + j * s4, .32 if j % 2 == 0 else .18)
+# ---- B5 12.8-16.8 (VAR): x0.25 replay = the theme crawling at quarter speed on low cellos (deep, slowed) -> FREEZE: high string tension, low drone,
+#      timpani heartbeat; stingers on circle / CONTACT? / "nope"; pizz stabs on the yellows, tutti stab on RED, brass "power" flex
+melody(T['screen'], T['frz'], s4 / .25, 'cellos', .7, 'lead', oct=-1); put('bass', basses(35, T['frz'] - T['screen'] + .05), T['screen'], .5)
+dz = T['red'] - T['frz']
+put('bass', basses(35, dz) * fade(int(dz * SR), .2, .05), T['frz'], .7); put('bass', cellos(48, dz, 9) * .7, T['frz'], .5)
+put('chords', violins(83, dz, 13) * .5 + violins(84, dz, 13) * .4, T['frz'], .25)
+for j in range(int(dz / .45)): put('drums', timp(35, .5), T['frz'] + .1 + j * .45, .3 + .04 * j)
+put('chords', sum(pizz(n, .3) for n in (71, 78, 83)) * .6, T['circle'], .5)                                          # circle "plink"
+for n in (59, 65, 70): put('chords', horn(n, .6) * 1.2, T['contact'], .45)                                          # CONTACT? (dissonant question)
+put('drums', timp(42, .8), T['contact'], .5)
+for o, n in ((0, 47), (.18, 42)): put('bass', pizz(n, .3) * 1.5, T['shake'] + o, .7)                                 # "nope." (two pizz notes down)
 for tq in (T['y1'], T['y2']): put('bass', pizz(35, .3) * 1.5, tq, .7); put('chords', pizz(66, .3), tq, .4)
-stab(T['red'], (59, 62, 65, 71), .8)                                                     # diminished-ish shock
-for n in (47, 54, 59, 66): put('chords', horn(n, .9) * 1.3 + trombone(n - 12, .9) * .8, T['flex'], .5)  # the brass "POWER" chord
-for j in range(8): put('drums', timp(35, .3) * .4, T['flex'] + j * .04, .5)
-put('chords', cellos(47, 16.8 - 16.15, 0) * .6, 16.15, .3)
+stab(T['red'], (59, 62, 65, 71), .8)                                                                                 # diminished-ish shock
+for n in (47, 54, 59, 66): put('chords', horn(n, .7) * 1.3 + trombone(n - 12, .7) * .8, T['flex'], .5)           # the brass "POWER" chord
+for j in range(6): put('drums', timp(35, .3) * .4, T['flex'] + j * .04, .5)
+put('chords', cellos(47, 16.8 - 16.4, 0) * .6, 16.4, .3)
 # ---- B6 16.8-19.8 (tunnel): the SAD version: slow trombone (an octave down, drooping), mournful cellos, harp drops in the rain
 melody(T['F'] + .1, T['G'], .17, 'trombone', .75, oct=-1); harmony(T['F'] + .1, T['G'], .17, 'pad', .3)
 for j, n in enumerate((83, 78, 74, 71, 66)): put('chords', harp(n), 18.4 + j * .12, .12)
@@ -179,9 +198,10 @@ def wow(x, t0, t1, depth=.0013, rate=.75):
 for k_ in stems: stems[k_] = wow(stems[k_], 0, T['B'])
 
 # ---------- music dynamics: the contrast plan (dB, applied AFTER the bus compressors so it survives)
-ENV = [(0, -1), (1.15, -1), (1.7, 1.5), (2.2, -1), (3.15, -1), (3.25, -9), (6.15, -9), (6.25, -1), (6.7, -1), (7.0, .5), (7.3, -1), (8.15, .5), (8.4, -1), (9.0, -1),
-       (9.1, -9), (9.3, -9), (9.36, 1), (9.7, -1), (10.35, -1), (10.42, 3), (11.5, 4), (12.0, 3), (12.48, 3), (12.5, -80), (13.38, -80), (13.4, -14), (15.65, -8),
-       (15.7, 1), (16.15, 0), (16.6, -10), (16.78, -10), (16.85, -7), (19.75, -8), (19.8, -80), (19.88, -80), (19.9, -5), (20.95, -6), (21.05, -4), (21.85, -3),
+ENV = [(0, -1), (.95, -1), (1.5, 1.5), (2.0, -1), (2.75, -1), (2.85, -9), (4.95, -9), (5.05, -1), (5.4, -1), (5.62, .5), (5.9, -1), (6.57, .5), (6.8, -1),
+       (7.2, -1), (7.27, -9), (7.5, -9), (7.56, 1), (7.9, -1), (8.35, -1), (8.42, 3), (9.18, 3), (9.22, -6), (9.55, -6), (9.6, -3), (10.55, 3), (10.65, 4), (10.9, 1),
+       (10.95, 3), (11.88, 3), (11.9, -80), (12.78, -80), (12.8, -12), (13.45, -10), (13.5, -6), (13.6, -12), (15.9, -7), (15.95, 1), (16.4, 0), (16.6, -10),
+       (16.78, -10), (16.85, -7), (19.75, -8), (19.8, -80), (19.88, -80), (19.9, -5), (20.95, -6), (21.05, -4), (21.85, -3),
        (22.2, -8), (22.88, -1), (22.9, -80), (24.68, -80), (24.7, 4), (25.5, 3), (26.65, 2), (26.75, -3), (27.38, -3), (27.4, -1), (27.8, -4), (D - .15, -4), (D, -80)]
 def env_curve(pts):
     k = np.arange(int((D + .5) * SR) + 10) / SR; db = np.interp(k, [p[0] for p in pts], [p[1] for p in pts]); return np.where(db <= -79, 0, 10 ** (db / 20))
@@ -205,6 +225,7 @@ def filt(bus, t0, t1, fn):  # apply a filter to a music bus inside a window (40 
     msk = np.clip(np.minimum((k - t0) / .04, (t1 - k) / .04), 0, 1); desk.b[bus] = x * (1 - msk) + y * msk
 for b_ in ('music', 'drums', 'bass'): filt(b_, T['B'] + .03, T['C'], lambda x: bp(x, 350, 3200) * 1.6)   # "TV speaker"
 for b_ in ('music', 'drums'): filt(b_, T['fall3'], T['flop3'] + .05, lambda x: lp(x, 900))                # slow-mo underwater dip
+for b_ in ('music', 'drums', 'bass'): filt(b_, T['screen'], T['frz'], lambda x: lp(x, 1300))                # the x0.25 replay through the monitor
 
 # ================= SFX =================
 def F(x, t, pan=0, g=1.0): m.put(m.fx, x, t, g, pan)
@@ -261,8 +282,8 @@ def make_thud(d=.6):  # the landing: deep body THUD + wooden THOCK
     return x / np.abs(x).max() * fade(len(k), .001, .05)
 CREAK, THUD = make_creak(), make_thud()
 def resamp(x, rate): return x if rate == 1 else np.interp(np.arange(0, len(x) - 1, rate), np.arange(len(x)), x)
-def plank(tip, land, g=.7, pan=0, thud_rate=1.0, thud_g=None):
-    L = land - tip; rate = min(1.5, max(1.0, len(CREAK) / SR / L)); c = resamp(CREAK, rate); n = int(L * SR)
+def plank(tip, land, g=.7, pan=0, thud_rate=1.0, thud_g=None, rate=None):  # rate < 1 = slow motion (slower, deeper creak)
+    L = land - tip; rate = rate or min(1.5, max(1.0, len(CREAK) / SR / L)); c = resamp(CREAK, rate); n = int(L * SR)
     c = c[-n:] if len(c) > n else c; F(c * g, land - len(c) / SR, pan); F(resamp(THUD, thud_rate) * (thud_g or g), land, pan)
 def mattress(t, g=.4, d=.35): k = tt(d); F(lp(noise(d), 450) * np.sin(np.pi * k / d) ** .6 * np.exp(-k * 4) * g, t, 0); F(hp(noise(.5), 2500) * fade(len(tt(.5)), .05, .4) * g * .15, t + .05, .3)   # PFUMP + dust
 def fwump(t, g=.3, f=180, pan=0): k = tt(.2); F((lp(noise(.2), 600) * np.exp(-k * 14) + .6 * sine(gl(f, f * .6, .2)) * np.exp(-k * 12)) * g, t, pan)
@@ -346,73 +367,83 @@ def snort(t, g=.6): vx('bellingham', t, [P(.02, 200, 900, .5), ('u', .14, .75, .
 CUES = [
  # B1 · XCU on the TV: the Ronaldo tape, "THE PLANK"
  (0.0, 'VHS hiss + 60 Hz hum', lambda t: tape_hiss(t, T['B'] - t, .035)), (0.0, 'tracking wobble', lambda t: tracking(t, .18, .2)),
- (0.05, 'VCR PLAY clunk', lambda t: vcr_clunk(t, .3)), (0.1, 'ronaldo jog steps', lambda t: footsteps(t, 4, .2, .08, -.1)),
- (0.5, 'defender trots (soft)', lambda t: footsteps(t, 3, .14, .05, .4)),
- (0.9, 'shadow shhhh slide', lambda t: shadow_slide(t, .22, .22)),
- (1.1, 'tik spark', lambda t: (m.tick(t, True, .25), plink(t, 4186, .1, -.1))),
- (1.2, 'THE PLANK: creak + TIMBER whoosh + THUD', lambda t: plank(t, T['land'], .75, -.1)),
+ (0.05, 'VCR PLAY clunk', lambda t: vcr_clunk(t, .3)), (0.1, 'ronaldo jog steps', lambda t: footsteps(t, 4, .18, .08, -.1)),
+ (0.4, 'defender trots (soft)', lambda t: footsteps(t, 3, .1, .05, .4)),
+ (0.7, 'shadow shhhh slide', lambda t: shadow_slide(t, .2, .22)),
+ (0.9, 'tik spark', lambda t: (m.tick(t, True, .25), plink(t, 4186, .1, -.1))),
+ (1.0, 'THE PLANK: creak + TIMBER whoosh + THUD', lambda t: plank(t, T['land'], .75, -.1)),
  *[(h, f'roll {j + 1} fwump', (lambda j_: lambda t: fwump(t, .3, 160 + 50 * j_, -.2 + .2 * j_))(j)) for j, h in enumerate(T['roll'])],
- (2.3, 'ronaldo AIII!', lambda t: vx('ronaldo', t + .02, [('a', .1, 1.5, 1.9, 1.0), ('i', .32, 2.1, 1.7, 1.0, {'shake': .05})], [0, 0], .75, -.1)),
- (2.45, 'clutch smacks x3 + ohhh', lambda t: ([m.smack(t + j * .05, .2, -.2 + .2 * j) for j in range(3)], vx('ronaldo', t + .12, [('o', .25, 1.2, .9, .7, {'v2': 'u'})], g=.45))),
- (2.6, 'tape whistle (lo-fi)', lambda t: ref_whistle(t, .25, .16, .5, True)),
- (2.75, 'PENALTY stamp KA-CHUNK', lambda t: (m.thump(t, .7), m.clang(t + .01, .12), m.smack(t, .45))),
- (3.0, 'tape pause kh-chk + laser bip', lambda t: (tape_pause(t, .3), beep(t + .08, 2200, .06, .12, .3, False))),
+ (2.0, 'ronaldo AIII!', lambda t: vx('ronaldo', t + .02, [('a', .08, 1.5, 1.9, 1.0), ('i', .26, 2.1, 1.7, 1.0, {'shake': .05})], [0, 0], .75, -.1)),
+ (2.15, 'clutch smacks x3 + ohhh', lambda t: ([m.smack(t + j * .04, .2, -.2 + .2 * j) for j in range(3)], vx('ronaldo', t + .08, [('o', .12, 1.2, .9, .7, {'v2': 'u'})], g=.4))),
+ (2.3, 'tape whistle (lo-fi)', lambda t: ref_whistle(t, .12, .16, .5, True)),
+ (2.4, 'PENALTY stamp KA-CHUNK', lambda t: (m.thump(t, .7), m.clang(t + .01, .12), m.smack(t, .45))),
+ (2.6, 'tape pause kh-chk + laser bip', lambda t: (tape_pause(t, .3), beep(t + .08, 2200, .06, .12, .3, False))),
  # B2 · WIDE video room: Ronaldo leans out of the TV
- (3.2, 'pull-back whoosh + projector whirr', lambda t: (m.whoosh(t, .45, .2, False), projector(t, T['C'] - t, .05))),
- (3.7, 'chairs creak', lambda t: (squeak_rubber(t, .12, 400, 330, .08, -.5), squeak_rubber(t + .1, .1, 450, 380, .06, -.2))),
- (3.8, 'pointer tok-tok', lambda t: pointer_tok(t, .25)),
- (4.1, 'glass bloop (leans out)', lambda t: glass_bloop(t, .3)),
- (4.3, 'ronaldo "simple as that" (mumble)', lambda t: mumble('ronaldo', t, 4, .1, 1.0, .7, .3, seed=1)),
- (4.9, 'ronaldo "what do you think, lads?" (mumble, rising)', lambda t: mumble('ronaldo', t, 5, .085, 1.0, .7, .3, seed=2, rise=.35)),
- (5.1, 'shrug fwip', lambda t: m.whoosh(t, .12, .15, True, .3)),
- (5.4, 'wink sparkle TING', lambda t: (sly_ting(t, .28, .3), m.sparkle(t + .05, .4, .08))),
+ (2.8, 'pull-back whoosh + projector whirr', lambda t: (m.whoosh(t, .35, .2, False), projector(t, T['C'] - t, .05))),
+ (3.15, 'chairs creak', lambda t: squeak_rubber(t, .1, 400, 330, .08, -.5)),
+ (3.2, 'pointer tok-tok', lambda t: pointer_tok(t, .25)),
+ (3.4, 'glass bloop (leans out)', lambda t: glass_bloop(t, .3)),
+ (3.55, 'ronaldo "simple as that" (mumble)', lambda t: mumble('ronaldo', t, 4, .085, 1.0, .7, .3, seed=1)),
+ (4.0, 'ronaldo "what do you think, lads?" (mumble, rising)', lambda t: mumble('ronaldo', t, 5, .06, 1.0, .7, .3, seed=2, rise=.35)),
+ (4.15, 'shrug fwip', lambda t: m.whoosh(t + .05, .1, .15, True, .3)),
+ (4.3, 'wink sparkle TING', lambda t: (sly_ting(t, .28, .3), m.sparkle(t + .05, .3, .08))),
  *[(h, f'nod {j + 1} boop', (lambda j_: lambda t: boop(t, .22, 700 + 180 * j_, 500 + 180 * j_, -.7 + .3 * j_))(j)) for j, h in enumerate(T['nod'])],
- (5.66, 'popcorn scatter', lambda t: popcorn(t, .12)), (5.8, 'chair tips (jude)', lambda t: squeak_rubber(t + .05, .15, 380, 250, .1, -.1)),
- (5.9, 'pencil skritch-skritch', lambda t: scribble(t, .4, .14)),
- # B3 · LOW training pitch: three Planks, less contact each time
- (6.2, 'cut whoosh + morning birds', lambda t: (m.whoosh(t - .1, .2, .2), m.tweet(t + .3, 2, .05))),
- (6.35, 'mbappe sprints in', lambda t: footsteps(t, 4, .07, .12, .5)),
- (6.6, 'feather fffft', lambda t: feather(t, .25, .22)),
- (6.75, 'PLANK 1 (mbappe)', lambda t: plank(t, T['flop1'], .6, .2)), (7.0, 'mattress PFUMP', lambda t: mattress(t, .4)),
- (7.15, 'cardboard ref boing + flip + ding', lambda t: cardboard(t, .42, 1)),
- (7.55, 'vini step-overs', lambda t: footsteps(t, 5, .06, .1, .5)),
- (7.7, 'torch click + bunny BOOP', lambda t: (torch_click(t, .25), boop(t + .12, .3, 1200, 800, .1))),
- (7.9, 'PLANK 2 (vini) + samba whistle', lambda t: (plank(t, T['flop2'], .6, .2), ref_whistle(t, .08, .1, .3), ref_whistle(t + .12, .08, .1, .3))),
- (8.15, 'mattress PFUMP', lambda t: mattress(t, .42)),
- (8.3, 'cardboard ref boing + flip + ding', lambda t: cardboard(t, .42, 1)),
- (8.7, 'jude jogs in (heavier)', lambda t: footsteps(t, 3, .1, .12, .5, True)),
- (8.9, 'mourinho POINT pew-PING', lambda t: ping(t, .3, -.5)),
- (9.05, 'PLANK 3 (jude, slow-mo) + slowdown', lambda t: (plank(t, T['flop3'], .7, 0, .8), m.slowdown(t - .05, .4, .15))),
- (9.36, 'mattress deep PFUMMMP', lambda t: mattress(t, .55, .5)),
- (9.55, 'second bounce boing', lambda t: m.boing(t, .4, .45, 200, 520)),
- (9.6, 'cardboard ref DOUBLE ding-ding', lambda t: cardboard(t, .45, 2)),
- (9.85, 'mourinho mwah!', lambda t: (vx('mourinho', t, [Mm(.05, 1.3), ('a', .2, 1.45, 1.0, 1.0, {'v2': 'u'})], [0, 0], .7, -.5), kiss(t + .05, .3, -.5))),
- (10.05, 'gold star thwip + chime', lambda t: sticker(t, .3)),
- # B4 · Bernabeu: Jude's Plank, penalty given, then the earpiece
- (10.4, 'stadium bed + cut whoosh', lambda t: (m.crowd(t, T['beep'] - t, .09, False), m.whoosh(t - .1, .2, .2))),
- (10.5, 'jude dribble steps + ball taps', lambda t: (footsteps(t, 4, .1, .12, -.2, True), [m.thwack(t + .05 + j * .2, .12, -.2) for j in range(2)])),
- (10.8, 'alaves slide SHHHK', lambda t: slide_shhk(t, .35, .5)),
- (11.1, 'dust POOF + muffled thmp', lambda t: poof(t, .45)),
- (11.15, 'PLANK 4 (jude, grass: dry THUD)', lambda t: plank(t, T['flop4'], .75, 0, .9, .85)),
- (11.5, 'grass dust puff + crowd ohhh', lambda t: (hiss(t + .02, .3, .06, 1500), crowd_voices(t + .05, .7, 'o', 1.15, .85, 14, .18, 115))),
- (11.75, 'ref whistle FWEEET + home roar', lambda t: (ref_whistle(t, .45, .3, .5), roar(t + .05, .75, 1.5, 1175))),
- (12.0, 'jude sly wink ting', lambda t: sly_ting(t, .25, 0)),
- (12.15, 'tiny mwah from the inset', lambda t: vx('mourinho', t, [Mm(.04, 1.3), ('a', .15, 1.45, 1.0, 1.0, {'v2': 'u'})], [0, 0], .4, -.6, post=lambda x: bp(x, 500, 3000))),
- (12.5, 'MUSIC CUT + earpiece BEEP BEEP', lambda t: earpiece(t, .25)),
- (12.6, 'radio static kssh', lambda t: static(t, .3, .16)),
- (12.9, 'jude uh-oh + wom-wom', lambda t: (V('bellingham', 'uhoh')(t, .65, -.1), womwom(t + .05, .3))),
- (13.1, 'sweat plip', lambda t: plink(t, 1200, .2, -.1)),
- # B5 · CU monitor: the watermark, the eraser, yellow + yellow = red
- (13.4, 'tape-reverse wheeeooop', lambda t: rewind(t, .45, .25)), (13.5, 'monitor buzz', lambda t: hum(t, 1.5, .03)),
- (13.9, 'watermark ding?', lambda t: question_ding(t, .25)),
- (14.1, 'squint eeeeh', lambda t: squeak_rubber(t, .3, 900, 1150, .14, .3)),
- (14.6, 'eraser squeak x3 + crumbs', lambda t: ([squeak_rubber(t + j * .14, .12, 650 + 80 * (j % 2), 560, .2, -.2 + .2 * j) for j in range(3)], hiss(t + .42, .35, .08, 3000))),
- (15.0, 'bicep fwoomp + ref HUP', lambda t: (inflate(t, .3), hup('ref', t + .05, 1.0, .6, .3))),
- (15.35, 'bicep fwoomp + ref HUP', lambda t: (inflate(t, .32), hup('ref', t + .05, 1.1, .65, -.1))),
- (15.7, 'yellow+yellow fuse KA-CLANG zap + alarm', lambda t: fuse(t, .6)),
- (15.8, 'power chord + ref HNNG', lambda t: (power_chord(t, .7, .22), vx('ref', t + .05, [('uh', .3, .9, 1.1, 1.0, {'shake': .08})], g=.5, pan=.3, lpf=1500))),
- (16.1, 'jaw slide-whistle down + CLUNK', lambda t: (m.slide_whistle(t, False, .25, .25), clunk(t + .26, .6))),
- (16.4, 'star flutter + plink', lambda t: (flutter(t, .35, .14), plink(t + .38, 2637, .2, -.5))),
+ (4.56, 'popcorn scatter', lambda t: popcorn(t, .12)), (4.66, 'chair tips (jude)', lambda t: squeak_rubber(t + .02, .1, 380, 250, .1, -.1)),
+ (4.7, 'pencil skritch-skritch', lambda t: scribble(t + .03, .27, .14)),
+ # B3 · LOW training pitch: three Planks, less contact each time (faster)
+ (5.0, 'cut whoosh + morning birds', lambda t: (m.whoosh(t - .1, .2, .2), m.tweet(t + .2, 2, .05))),
+ (5.1, 'mbappe sprints in', lambda t: footsteps(t, 3, .06, .12, .5)),
+ (5.3, 'feather fffft', lambda t: feather(t, .16, .22)),
+ (5.4, 'PLANK 1 (mbappe)', lambda t: plank(t, T['flop1'], .6, .2)), (5.62, 'mattress PFUMP', lambda t: mattress(t, .4)),
+ (5.75, 'cardboard ref boing + flip + ding', lambda t: cardboard(t, .42, 1)),
+ (6.05, 'vini step-overs', lambda t: footsteps(t, 3, .045, .1, .5)),
+ (6.18, 'torch click + bunny BOOP', lambda t: (torch_click(t, .25), boop(t + .08, .3, 1200, 800, .1))),
+ (6.35, 'PLANK 2 (vini) + samba whistle', lambda t: (plank(t, T['flop2'], .6, .2), ref_whistle(t, .07, .1, .3), ref_whistle(t + .1, .07, .1, .3))),
+ (6.57, 'mattress PFUMP', lambda t: mattress(t, .42)),
+ (6.7, 'cardboard ref boing + flip + ding', lambda t: cardboard(t, .42, 1)),
+ (6.95, 'jude jogs in (heavier)', lambda t: footsteps(t, 2, .07, .12, .5, True)),
+ (7.1, 'mourinho POINT pew-PING', lambda t: ping(t, .3, -.5)),
+ (7.25, 'PLANK 3 (jude, slow-mo) + slowdown', lambda t: (plank(t, T['flop3'], .7, 0, .8), m.slowdown(t - .05, .35, .15))),
+ (7.56, 'mattress deep PFUMMMP', lambda t: mattress(t, .55, .4)),
+ (7.7, 'second bounce boing', lambda t: m.boing(t, .4, .3, 200, 520)),
+ (7.75, 'cardboard ref DOUBLE ding-ding', lambda t: cardboard(t, .45, 2)),
+ (7.85, 'mourinho mwah!', lambda t: (vx('mourinho', t, [Mm(.04, 1.3), ('a', .16, 1.45, 1.0, 1.0, {'v2': 'u'})], [0, 0], .7, -.5), kiss(t + .04, .3, -.5))),
+ (8.1, 'gold star thwip + chime', lambda t: sticker(t, .3)),
+ # B4 · Bernabeu: the boot stops short (the gap), SLOW-MO x0.4 Plank anyway, penalty given, then the earpiece
+ (8.4, 'stadium bed + cut whoosh', lambda t: (m.crowd(t, T['beep'] - t, .09, False), m.whoosh(t - .1, .2, .2))),
+ (8.5, 'jude dribble steps + ball taps', lambda t: (footsteps(t, 3, .1, .12, -.2, True), [m.thwack(t + .05 + j * .15, .12, -.2) for j in range(2)])),
+ (8.85, 'alaves slide SHHHK', lambda t: slide_shhk(t, .3, .5)),
+ (9.2, 'boot STOPS short: skid eerk + tiny thmp', lambda t: (squeak_rubber(t, .12, 1300, 900, .22, .4), m.thud(t + .02, .2, .4))),
+ (9.3, 'the gap "?" plink', lambda t: (plink(t, 1568, .22, .1), plink(t + .09, 2093, .2, .1))),
+ (9.4, 'defender pulls foot back (whoosh) + innocent hm?', lambda t: (m.whoosh(t, .2, .22, False, .5), vx('generic_m', t + .2, [Mm(.1, 1.2), Mm(.14, 1.45)], [.05, 0], .45, .5))),
+ (9.6, 'SLOW-MO x0.4 PLANK (jude): slowed deeper creak + deep THUD', lambda t: (m.slowdown(t - .05, 1.0, .22), plank(t, T['flop4'], .8, 0, .6, .95, rate=.5))),
+ (9.75, 'jude slow-mo "nooooo" (deep, slowed)', lambda t: vx('bellingham', t, [('o', .75, .55, .42, 1.0, {'v2': 'u', 'shake': .02})], g=.45, pan=0, lpf=1200)),
+ (10.6, 'grass dust puff + crowd ohhh', lambda t: (hiss(t + .02, .3, .06, 1500), crowd_voices(t + .05, .6, 'o', 1.15, .85, 14, .18, 115))),
+ (10.95, 'ref whistle FWEEET + home roar', lambda t: (ref_whistle(t, .4, .3, .5), roar(t + .05, .75, .9, 1175))),
+ (11.3, 'jude sly wink ting', lambda t: sly_ting(t, .25, 0)),
+ (11.5, 'tiny mwah from the inset', lambda t: vx('mourinho', t, [Mm(.04, 1.3), ('a', .15, 1.45, 1.0, 1.0, {'v2': 'u'})], [0, 0], .4, -.6, post=lambda x: bp(x, 500, 3000))),
+ (11.9, 'MUSIC CUT + earpiece BEEP BEEP', lambda t: earpiece(t, .25)),
+ (12.0, 'radio static kssh', lambda t: static(t, .3, .16)),
+ (12.25, 'jude uh-oh + wom-wom', lambda t: (V('bellingham', 'uhoh')(t, .65, -.1), womwom(t + .05, .3))),
+ (12.45, 'sweat plip', lambda t: plink(t, 1200, .2, -.1)),
+ # B5 · CU monitor: x0.25 replay, the FREEZE (circle, tape, CONTACT?), "nope", eraser, yellow + yellow = red
+ (12.8, 'VAR tape rewind wheeeooop', lambda t: (m.whoosh(t - .08, .16, .2), rewind(t, .2, .25))),
+ (12.95, 'slow replay: monitor buzz + slowed-down groan', lambda t: (hum(t, T['red'] - t, .03), m.slowdown(t, .5, .18))),
+ (13.15, 'watermark ding?', lambda t: question_ding(t, .25)),
+ (13.5, 'FREEZE-FRAME: record stop + flash', lambda t: (m.record_scratch(t, .4), m.tick(t, True, .3), hiss(t, .15, .1, 5000))),
+ (13.6, 'red circle marker squeak + ding', lambda t: (squeak_rubber(t, .22, 900, 1400, .16, .2), m.ding(t + .22, 1046, .18, .2))),
+ (13.9, 'measuring tape zip-ratchet + "? cm" plink', lambda t: ([m.tick(t + j * .022, j % 2 == 0, .12) for j in range(10)], m.zip(t, .2), plink(t + .25, 1760, .18, .3))),
+ (14.2, 'CONTACT? sting', lambda t: (question_ding(t, .3), m.thump(t, .3))),
+ (14.6, 'ref head-shake "nope." (uh-uh) + whooshes', lambda t: (m.whoosh(t, .1, .15, True, -.4), m.whoosh(t + .12, .1, .15, False, .4),
+                                                              vx('ref', t + .02, [('uh', .1, 1.05, 1.15, .9, {}), ('uh', .16, .95, .8, .9, {})], [.07, 0], .65, .3))),
+ (15.0, 'eraser squeak x3 + crumbs', lambda t: ([squeak_rubber(t + j * .14, .12, 650 + 80 * (j % 2), 560, .22, -.2 + .2 * j) for j in range(3)], hiss(t + .38, .3, .08, 3000))),
+ (15.42, 'CANCELLED stamp', lambda t: (m.thump(t, .45), m.smack(t, .3, .1))),
+ (15.45, 'bicep fwoomp + ref HUP', lambda t: (inflate(t, .3), hup('ref', t + .05, 1.0, .6, .3))),
+ (15.7, 'bicep fwoomp + ref HUP', lambda t: (inflate(t, .32), hup('ref', t + .05, 1.1, .65, -.1))),
+ (15.95, 'yellow+yellow fuse KA-CLANG zap + alarm', lambda t: fuse(t, .6)),
+ (16.05, 'power chord + ref HNNG', lambda t: (power_chord(t, .6, .22), vx('ref', t + .05, [('uh', .28, .9, 1.1, 1.0, {'shake': .08})], g=.5, pan=.3, lpf=1500))),
+ (16.3, 'jaw slide-whistle down + CLUNK', lambda t: (m.slide_whistle(t, False, .15, .25), clunk(t + .15, .6))),
+ (16.5, 'star flutter + tink', lambda t: (flutter(t, .22, .14), plink(t + .24, 2637, .2, -.5))),
  # B6 · tunnel walk of shame
  (16.8, 'FT whistle (distant) + rain', lambda t: ([ref_whistle(t + o, d_, .08, .5) for o, d_ in ((0, .1), (.14, .1), (.28, .25))], m.rain(t, T['G'] - t, .07))),
  (16.9, 'wet squelch steps', lambda t: [squelch(t + j * .42, .2, 260 + 20 * (j % 2), .3 - .1 * j) for j in range(7)]),
