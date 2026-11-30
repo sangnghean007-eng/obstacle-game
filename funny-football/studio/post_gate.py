@@ -49,7 +49,9 @@ def check(path):
     ep = re.search(r'ep(\d+)', path); scene = os.path.join(os.path.dirname(os.path.dirname(path)), 'scene.html')
     if ep and int(ep.group(1)) >= 40 and os.path.exists(scene):
         sc = open(scene).read(); need('cta2.js' in sc and 'CTA2.draw' in sc, 'video has no end-card support call (include ../cta2.js and call CTA2.draw on the last 2.4 s)')
-        au = os.path.join(os.path.dirname(scene), 'audio.py'); need(os.path.exists(au) and 'm.cta(' in open(au).read(), 'audio has no CTA sound (m.cta)')
+        au = os.path.join(os.path.dirname(scene), 'audio.py'); atxt = open(au).read() if os.path.exists(au) else ''
+        for part in re.findall(r"'(audio_part[^']+\.py)'", atxt): pp = os.path.join(os.path.dirname(scene), part); atxt += open(pp).read() if os.path.exists(pp) else ''
+        need('m.cta(' in atxt, 'audio has no CTA sound (m.cta)')
     # reusable sound (owner 29 Nov: "âm thanh chưa có sự đột phá để mọi người có lý do dùng lại") — from Ep48 on:
     # audio.py must build a named HOOK (a recognisable, loopable motif), release/ must hold a clean music-only *-sound.mp3, TikTok names the sound
     if ep and int(ep.group(1)) >= 48 and os.path.exists(scene):
@@ -60,7 +62,9 @@ def check(path):
     # a real SFX cue sheet (owner 29 Nov: "chưa có âm thanh hợp lý đa dạng khi hành động hay tiếng cười khóc va đập") — from Ep48 on:
     # audio.py must hold CUES = [(t, 'kind', fn), …] with ≥20 cues and ≥12 distinct kinds, including character laughs/cries and impacts
     if ep and int(ep.group(1)) >= 48 and os.path.exists(scene):
-        au = open(os.path.join(os.path.dirname(scene), 'audio.py')).read(); kinds = re.findall(r"\(\s*[\d.]+, '([^']+)'", au)
+        au = open(os.path.join(os.path.dirname(scene), 'audio.py')).read()
+        for part in re.findall(r"'(audio_part[^']+\.py)'", au): pp = os.path.join(os.path.dirname(scene), part); au += open(pp).read() if os.path.exists(pp) else ''   # spliced sound: read its parts
+        kinds = re.findall(r"\(\s*[\d.]+, '([^']+)'", au)
         need('CUES' in au and len(kinds) >= 20 and len(set(kinds)) >= 12, f'audio cue sheet too thin ({len(kinds)} cues / {len(set(kinds))} kinds; need CUES with ≥20 / ≥12)')
         need(bool(re.search(r"'(?:laugh|cry)'", au)) and bool(re.search(r'bonk|thud|smack|thwack', au)), 'cue sheet lacks character laughs/cries or impact sounds')
     # no 'invented/fictional' labels (owner 30 Nov: "Không ai mượn ghi là hư cấu đâu, mọi người hiểu mà") — from Ep50 on
