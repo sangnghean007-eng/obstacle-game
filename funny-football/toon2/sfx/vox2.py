@@ -21,6 +21,9 @@ PROFILES = {  # f0 Hz, tract scale (>1 = smaller head / higher formants), breath
     'doku': (205, 1.11, .12, .028, .03), 'timber': (160, 1.03, .10, .015, .02), 'gyokeres': (122, 0.93, .10, .012, .09),
     'gvardiol': (138, 0.97, .09, .015, .06), 'maresca': (112, 0.93, .13, .016, .08), 'arteta': (132, 0.97, .08, .010, .04),
     'brooks': (128, 0.96, .10, .010, .04), 'donnarumma': (105, 0.88, .10, .012, .07),
+    # ep50 cast ('ronaldo', 'mbappe', 'yamal' above are reused as is)
+    'bellingham': (134, 0.95, .10, .018, .04), 'vinicius': (198, 1.10, .11, .030, .02), 'raphinha': (176, 1.06, .13, .022, .05),
+    'mourinho': (106, 0.91, .15, .012, .11), 'ref': (98, 0.89, .09, .008, .14),
     'nobot': (96, 0.90, .0, .0, .0),   # the VAR robot: flat pitch, no breath/vibrato/rasp -> Voice.robot() adds the bitcrush
     'generic_m': (140, 1.0, .1, .02, .05), 'generic_f': (230, 1.15, .14, .02, .0)}
 
