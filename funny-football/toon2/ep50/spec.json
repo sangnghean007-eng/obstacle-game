@@ -1,0 +1,87 @@
+{
+ "logline": "Mourinho shows Mbappé, Vinícius and Bellingham a Ronaldo diving tape. In training all three are perfect; at the Bernabéu, Bellingham's penalty gets VAR'd into a red. The walk of shame: Barça laugh, three wake-up slaps, Vinícius can't reach. Then everyone laughs.",
+ "beats": [
+  {
+   "shot": "xcu",
+   "idea": "VHS 'PENALTY MASTERCLASS': a defender's shadow touches Ronaldo's boot and he does THE PLANK — rigid tip-over, three rolls, penalty",
+   "text": "Mourinho's class: the Ronaldo tape."
+  },
+  {
+   "shot": "wide",
+   "idea": "video room: Ronaldo leans out of the TV — 'Simple as that.' 'What do you think, lads?' — shrug, wink; Jude's notebook: COPY RONALDO ✔✔✔",
+   "text": "Ronaldo: simple as that."
+  },
+  {
+   "shot": "low",
+   "idea": "training on mattresses: a feather fells Mbappé, a bunny hand-shadow fells Vinícius, Mourinho just points from 10 m and Jude planks; cardboard ref flips PENALTY ✔ each time; gold star for Jude",
+   "text": "Training: all three, perfect."
+  },
+  {
+   "shot": "wide",
+   "idea": "Bernabéu, bug REAL 1-2 ALAVÉS, late on: Jude does the Plank, penalty given… then the ref's earpiece goes BEEP BEEP",
+   "text": "Bernabéu, late on: Jude goes down."
+  },
+  {
+   "shot": "cu",
+   "idea": "VAR monitor replay with a RONALDO MASTERCLASS watermark; giant eraser rubs out PENALTY; two flexed yellows fuse into a red; Jude's jaw hits the floor, the star falls off",
+   "text": "VAR: penalty off. Second yellow. Red."
+  },
+  {
+   "shot": "dutch",
+   "idea": "tunnel walk of shame under a personal rain cloud; Yamal laughs and points, Raphinha does the Plank on a mini mattress and shows 5 and 1 on his fingers; TV: BARÇA 39 · ATLÉTICO 34 · REAL 33; 'NOT YOU' note on NEXT: REAL SOCIEDAD (WED)",
+   "text": "Barça won 5-1. Top by six."
+  },
+  {
+   "shot": "low",
+   "idea": "slap line-up under SAME REF · SENT OFF: MBAPPÉ ✔ VINÍCIUS ✔ JUDE ✔: Mourinho 'I have to believe the player.' slap → 360° head spin; Mbappé → 720°; Vinícius' huge wind-up whiffs under Jude's chin (height chart 1.86 / 1.76), he spins into an accidental Plank, cardboard ref: PENALTY ✔",
+   "text": "Same ref sent off all three."
+  },
+  {
+   "shot": "cu",
+   "idea": "Jude lifts Vinícius onto his shoulders, the slap lands as a tiny 'pat.'; group hug and laugh; Ronaldo's TV rolls back in: 'What do you think, lads?'; question + CTA",
+   "text": "All forgiven. He misses Wednesday anyway."
+  }
+ ],
+ "techniques": [
+  "rule-of-3",
+  "escalation",
+  "callback",
+  "visual pun",
+  "anticlimax",
+  "sound gag",
+  "4th-wall",
+  "cutaway",
+  "deadpan",
+  "misdirection"
+ ],
+ "gags": [
+  "vhs-penalty-masterclass-plank",
+  "tv-host-leans-out-simple-as-that",
+  "less-contact-each-fall-feather-bunny-point",
+  "cardboard-ref-penalty-flip",
+  "gold-star-pupil",
+  "earpiece-beep-var",
+  "eraser-rubs-out-penalty",
+  "two-yellows-fuse-red",
+  "jaw-hits-floor",
+  "personal-rain-cloud",
+  "rival-mimics-the-dive",
+  "same-ref-sent-off-all-three-banner",
+  "slap-line-up-head-spins",
+  "height-whiff-under-chin",
+  "shoulder-lift-tiny-pat"
+ ],
+ "twist": "the smallest slapper can't reach — and ends up doing the Plank himself, which the cardboard ref rewards",
+ "callback": "Ronaldo's 'What do you think, lads?' from the tape returns at the end; the Plank fall repeats in every beat",
+ "ending": "group-laugh + tv-callback + two-sided question + follow card",
+ "hidden_details": [
+  "RONALDO MASTERCLASS watermark on the VAR replay",
+  "the gold star falls off at the red card",
+  "NOT YOU note on the next-match sign"
+ ],
+ "meme_frame": "Vinícius' slap whiffing under Jude's chin in front of the height chart",
+ "style": "chibi-caricature-diving-school-team",
+ "prev_style": "chibi-code-var-robot-team",
+ "hook_frame0": "cover: WHIFF! — the height-chart slap",
+ "team": "owner's story; built by the 5-role team (script: ep50/script_team.md)"
+}

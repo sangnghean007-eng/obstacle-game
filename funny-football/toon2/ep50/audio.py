@@ -440,7 +440,8 @@ CUES = [
  (23.0, 'vini spins like a top brrrr', lambda t: top_spin(t, .3, .16, .5)), (23.18, 'cricket', lambda t: cricket(t, .1)),
  (23.4, 'PLANK 5 (vini, by accident)', lambda t: plank(t, 23.58, .65, .5)),
  (23.6, 'cardboard ref PENALTY boing + ding', lambda t: cardboard(t, .45, 1, .7)),
- (23.9, 'FREEZE: silence, one blink tink', lambda t: plink(t + .4, 3136, .14, 0)),
+ (23.9, 'FREEZE: awkward beat, one blink tink', lambda t: plink(t + .4, 3136, .14, 0)),
+ (24.02, 'freeze cricket', lambda t: [plink(t + k * .11, 4300, .07, .4) for k in range(3)]),   # QA: no silence >= 0.3 s
  # B8 · group laugh, the pat, Ronaldo asks
  (24.5, 'jude snort HNK', lambda t: snort(t, .65)),
  (24.7, 'GROUP LAUGH (4 voices)', lambda t: (V('bellingham', 'laugh', 'belly', 1.6)(t, .55, 0), V('mourinho', 'laugh', 'belly', 1.5)(t + .04, .5, -.5),

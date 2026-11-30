@@ -235,3 +235,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U158 | "Left hand, tucked in": the arm is tucked into a little bed with a lullaby (Ep49) | visual pun | L |
 | U159 | The manager's sarcasm comes true: the player poofs into keeper kit, and the NO robot finally stamps YES (Ep49) | misdirection | L |
 | U160 | Managers' tug-of-war with the hair rope; the afro snaps back and swallows both (Ep49) | callback | M |
+| U161 | A star's 'masterclass' VHS tape teaches "THE PLANK": rigid tip-over, three rolls (Ep50, owner story) | visual pun | L |
+| U162 | Less contact each fall in training: feather → hand-shadow bunny → coach pointing from 10 m (Ep50) | escalation | L |
+| U163 | VAR's eraser rubs out PENALTY; two flexed yellows fuse into a red (Ep50) | visual pun | M |
+| U164 | Slap line-up: 360° → 720° head spin → the shortest slapper whiffs under the chin (real height chart) (Ep50, owner story) | rule-of-3 | L |
+| U165 | He lifts the short one onto his shoulders so the slap can land — a tiny 'pat.' (Ep50) | anticlimax | M |
