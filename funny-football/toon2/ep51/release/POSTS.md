@@ -55,7 +55,7 @@ Cartoon parody
 .
 #manutd #manchesterunited #premierleague #mufc #footballfunny #footballcartoon
 Cover: cover-9x16.jpg
-Alt text: Cartoon parody. One Manchester United fan grows up in the same seat: a five-year-old on his dad's shoulders for the 1999 Treble, a teenager in the Moscow rain in 2008, nineteen and crying at Ferguson's farewell in 2013, then a sky full of managers' banner-planes, a bus reversing with changing drivers, and a hope elevator that reaches third and crashes to the bottom. In 2026 he carries his own kid on his shoulders, who asks if United were ever good, and he answers: 1999.
+Alt text: Cartoon parody. One Manchester United fan grows up in the same seat: a five-year-old on his dad's shoulders for the 1999 Treble, a teenager in the Moscow rain in 2008, nineteen and crying at Ferguson's farewell in 2013, then a sky full of managers' banner-planes, a bus reversing with changing drivers, and a hope elevator that reaches third and then crashes down. In 2026 he carries his own kid on his shoulders, who asks if United were ever good, and he answers: 1999.
 Pinned comment: Which era did you start supporting United? 👇
 Settings: Share to Feed on · Audio name "Auld Lang United – Soccer 365".
 
