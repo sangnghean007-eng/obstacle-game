@@ -240,3 +240,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U163 | VAR's eraser rubs out PENALTY; two flexed yellows fuse into a red (Ep50) | visual pun | M |
 | U164 | Slap line-up: 360° → 720° head spin → the shortest slapper whiffs under the chin (real height chart) (Ep50, owner story) | rule-of-3 | L |
 | U165 | He lifts the short one onto his shoulders so the slap can land — a tiny 'pat.' (Ep50) | anticlimax | M |
+| U166 | One fan grows up in the same seat across eras: tear-off calendar + age tag at every cut (Ep51, owner idea) | callback | L |
+| U167 | A sky jammed with managers' banner-planes; ATC: SKY FULL (Ep51) | visual pun | L |
+| U168 | "___'s at the wheel" bus driving backwards while the nameplate flips (Ep51) | visual pun | M |
+| U169 | The hope elevator: dings at 3rd, cable snaps, crash, HOPE WHIPLASH neck brace (Ep51) | escalation | L |
+| U170 | The boy on Dad's shoulders becomes the dad with his kid on his shoulders: "Were we ever good?" "1999." (Ep51) | callback | L |

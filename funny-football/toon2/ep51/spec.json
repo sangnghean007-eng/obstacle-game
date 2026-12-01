@@ -1,0 +1,84 @@
+{
+ "logline": "One Manchester United fan, one scarf, 27 years. At 5 he sees the 1999 Treble from his dad's shoulders; he grows up through Moscow, Fergie's goodbye and a sky jammed with managers. Now 19th, his own kid asks: \"Dad, were we ever good?\"",
+ "beats": [
+  {
+   "shot": "xcu",
+   "idea": "1999 Camp Nou, age 5 on Dad's shoulders: two injury-time goals, thrown in the air, three trophies land in his arms; Fergie from behind",
+   "text": "1999. Age 5. Dad's shoulders."
+  },
+  {
+   "shot": "low",
+   "idea": "2008 Moscow in the rain, age 14: penalty off the post, the keeper's accordion arm, 6-5; 2010 the scarf flips green-and-gold",
+   "text": "2008. Age 14. Moscow rain."
+  },
+  {
+   "shot": "cu",
+   "idea": "2013 Old Trafford, age 19: the 20th title, Fergie waves goodbye, tear fountains; 2014 the crowd boos the 'Wrong One – Moyes Out' plane",
+   "text": "2013. Fergie leaves. Back the next man."
+  },
+  {
+   "shot": "wide",
+   "idea": "a sky jammed with manager banner-planes while he ages; trophy parcels drop (FA Cup 2016, League Cup + Europa League 2017, League Cup 2023, FA Cup 2024); ATC: SKY FULL; deadpan juggling",
+   "text": "Then came the planes. Lots of planes."
+  },
+  {
+   "shot": "dutch",
+   "idea": "the '___'S AT THE WHEEL' bus drives backwards as nameplates flip; Bilbao 2025 sign: Europa final lost 1-0 to Spurs; 15th milestone; forward at last",
+   "text": "Whoever's at the wheel: reverse gear."
+  },
+  {
+   "shot": "cu",
+   "idea": "the hope elevator dings at 3 · Champions League (May 2026); in November the cable snaps, Carrick's pink slip flies past, crash at 18, HOPE WHIPLASH neck brace; Pochettino steps in",
+   "text": "May 2026: third! Champions League!"
+  },
+  {
+   "shot": "low",
+   "idea": "today, age 32, his own kid on his shoulders, Grandpa (the 1999 dad) beside him: two 0-4s, 19th, 8 pts, 10 without a win (longest in the PL era); 'Dad, were we ever good?'; the cowlick droops",
+   "text": "19th. Eight points. Ten without a win."
+  },
+  {
+   "shot": "xcu",
+   "idea": "1999 replays in his eyes: 'Two goals. Injury time. 1999.' — the kid yawns, Grandpa: 'Football, bloody hell.' — he ties the frayed scarf on the kid; both cowlicks spring up; question + CTA",
+   "text": "Dad's answer: 1999. Always 1999."
+  }
+ ],
+ "techniques": [
+  "callback",
+  "escalation",
+  "rule-of-3",
+  "visual pun",
+  "sound gag",
+  "anticlimax",
+  "deadpan",
+  "4th-wall",
+  "cutaway",
+  "misdirection"
+ ],
+ "gags": [
+  "boy-on-dads-shoulders-1999",
+  "same-fan-grows-up-scarf-frays",
+  "accordion-arm-save",
+  "tear-fountains-fergie-farewell",
+  "crowd-boos-moyes-out-plane",
+  "sky-jammed-with-manager-planes",
+  "trophy-parcels-juggled",
+  "at-the-wheel-bus-reversing",
+  "hope-elevator-cable-snaps",
+  "hope-whiplash-neck-brace",
+  "kid-asks-were-we-ever-good",
+  "always-1999-answer"
+ ],
+ "twist": "the boy on the shoulders in 1999 is the dad carrying his own kid in 2026 — and the only answer he has is 1999",
+ "callback": "same shoulders, same scarf, same seat: 1999 framing returns at the end; Grandpa repeats 'Football, bloody hell'",
+ "ending": "scarf-handover + yes/no question + follow card",
+ "hidden_details": [
+  "tear-off calendar and age tag at every era",
+  "the scarf patch and knot as the years pass",
+  "NEXT: NEWCASTLE (A) · WED sign"
+ ],
+ "meme_frame": "the boy on his dad's shoulders in 1999 vs the man with his kid on his shoulders in 2026",
+ "style": "chibi-original-fan-through-eras-team",
+ "prev_style": "chibi-caricature-diving-school-team",
+ "hook_frame0": "cover: SAME SHOULDERS — 1999 vs 2026 split",
+ "team": "owner's idea; built by the 5-role team (script: ep51/script_team.md)"
+}
