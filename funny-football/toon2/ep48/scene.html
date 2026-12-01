@@ -81,7 +81,7 @@ function CB(n, o, t, ph = 0) { const k = o.life ?? 1, sw = Math.sin(t * 2.1 + ph
 
 
 // ---------------- Ep48 THE BEES (facts: ep48/facts.md). Man United 0-4 Brentford ("the Bees"), Pochettino's home debut, a week after 0-4 at Liverpool.
-// Wilson 2 (first 19'), Ajer 82' (corner), Schade 90+. Brentford's first win at Old Trafford in 89 years. United 19th, 8 pts, 10 league games without a win (club record).
+// Wilson 2 (first 19'), Ajer 82' (corner), Schade 90+. Brentford's first win at Old Trafford in 89 years. United 19th, 8 pts, 10 league games without a win (longest in the Premier League era).
 const CODEX = { smug: 'smug', strain: 'strain', shock: 'shock', angry: 'angry', laugh: 'happy', cry: 'sad', deadpan: 'bored', sad: 'sad', scared: 'shock' };
 const GROUND = 1480, GOALX = 120;
 function handPos(n, o, side, ang) { const L = lay(n), C = CC[n], p = side === 'f' ? L.fs : L.bs, r = Math.PI / 180, a = C.arm * 0.5; return W2(o, p[0] + (Math.sin(ang[0] * r) + Math.sin(ang[1] * r)) * a, p[1] + (Math.cos(ang[0] * r) + Math.cos(ang[1] * r)) * a); }
@@ -576,7 +576,7 @@ function beatG(t) { ctx.fillStyle = '#16233f'; ctx.fillRect(-600, -900, W + 1200
   if (t >= T.copy - 0.15) { ctx.fillStyle = '#2b6cff'; ctx.fillRect(520, r1y - 46, 150, 92); } ctx.fillStyle = '#ffd23f'; ctx.fillText('4-0', 595, r1y);
   if (row2) { ctx.save(); ctx.translate(540, 740); ctx.scale(pk, pk); ctx.fillStyle = '#fff'; ctx.fillText('UTD', -270, 0); ctx.fillText('BRENTFORD', 200, 0); ctx.fillStyle = '#ff4d4d'; ctx.fillText('0-4', -120, 0); ctx.restore(); }
   if (t >= T.copy - 0.5 && t < T.paste + 0.5) { const k = eOut(k01(t, T.copy - 0.5, T.copy - 0.1)), cx0 = lerp(870, 640, k), cy0 = lerp(790, r1y + 20, k), cl = (t >= T.copy && t < T.copy + 0.1) || (t >= T.paste && t < T.paste + 0.1); ctx.save(); ctx.translate(cx0, cy0); ctx.scale(cl ? 0.85 : 1, cl ? 0.85 : 1); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 60); ctx.lineTo(16, 46); ctx.lineTo(28, 72); ctx.lineTo(38, 66); ctx.lineTo(26, 42); ctx.lineTo(46, 42); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
-  ctx.fillStyle = '#c0281c'; ctx.fillRect(-200, 830, 1480, 54); ctx.strokeRect(-200, 830, 1480, 54); ctx.fillStyle = '#fff'; ctx.font = `400 40px ${FONT}`; ctx.textAlign = 'left'; const tick = 'UNITED 19TH · 10 LEAGUE GAMES WITHOUT A WIN (CLUB RECORD) · '; const tw = ctx.measureText(tick).width, off = ((t - T.G) * 260) % tw; ctx.save(); ctx.beginPath(); ctx.rect(-200, 830, 1480, 54); ctx.clip(); for (let i = -1; i < 3; i++) ctx.fillText(tick, 200 - off + i * tw, 859); ctx.restore(); ctx.restore();
+  ctx.fillStyle = '#c0281c'; ctx.fillRect(-200, 830, 1480, 54); ctx.strokeRect(-200, 830, 1480, 54); ctx.fillStyle = '#fff'; ctx.font = `400 40px ${FONT}`; ctx.textAlign = 'left'; const tick = 'UNITED 19TH · 10 LEAGUE GAMES WITHOUT A WIN (WORST IN THE PREMIER LEAGUE ERA) · '; const tw = ctx.measureText(tick).width, off = ((t - T.G) * 260) % tw; ctx.save(); ctx.beginPath(); ctx.rect(-200, 830, 1480, 54); ctx.clip(); for (let i = -1; i < 3; i++) ctx.fillText(tick, 200 - off + i * tw, 859); ctx.restore(); ctx.restore();
   // Poch seated (desk hides his legs) → leans back → swat → sting → balloon nose lifts him out
   const stung = t >= T.sting5, inflate = eOut(k01(t, T.inflate, T.lift)), lift = eIn(k01(t, T.lift, T.H)) * 1500, S = 1.45;
   const back = t >= T.micBee && t < T.swat ? -0.16 : 0; const po = { x: 540 + Math.sin(t * 2) * 6, y: 1580 - lift - (stung && t < T.lift ? Math.abs(Math.sin(t * 14)) * 12 : 0), s: S, f: 1, lean: back + Math.sin(t * 1.7) * 0.03 + (t >= T.lift ? Math.sin(t * 5) * 0.12 : 0) };
@@ -816,7 +816,7 @@ function pops(t) {
 const CAPS = [[0, T.B, "Poch's home debut. Brentford = the Bees."], [T.B, T.C, 'Poke 1: a tiny stick.'], [T.C, T.D, 'Poke 2: a MUCH longer stick.'], [T.D, T.E, 'Half-time. Plan B: bigger stick.'], [T.E, T.F, 'Poke 3: Plan B arrives.'], [T.F, T.G, 'Plan C: hide in the net.'],
   [T.quote, T.H, '"It doesn\'t look good… 4-0 and 4-0"'], [23.4, T.black, 'Lesson learned?']];
 function hud(t) { for (const c of CAPS) if (t >= c[0] && t < c[1]) card(c[2], 540, 190, c[2].length > 32 ? 50 : c[2].length > 24 ? 56 : 64, { pop: c[0] === 0 ? 1 : (t - c[0]) / 0.3, bg: '#fff3b0' });
-  if (t >= T.quote && t < T.H) { ctx.save(); ctx.font = `400 30px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.strokeText('REAL QUOTE · POCHETTINO', 540, 525); ctx.fillText('REAL QUOTE · POCHETTINO', 540, 525); ctx.restore(); }
+  if (t >= T.quote && t < T.H) { ctx.save(); ctx.font = `400 30px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.strokeText('POCHETTINO', 540, 525); ctx.fillText('POCHETTINO', 540, 525); ctx.restore(); }
   if (t >= T.CTA) card('Blame Poch or the players? 👇', 540, 1420, 62, { pop: (t - T.CTA) / 0.3, bg: '#fff3b0' });
   ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 40, 1890); }
 const CUTS = [[T.B, 'whip'], [T.C, 'whip'], [T.D, 'flash'], [T.E, 'whip'], [T.F, 'whip'], [T.G, 'leak'], [T.H, 'iris']];
