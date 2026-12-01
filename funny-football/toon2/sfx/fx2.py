@@ -70,3 +70,17 @@ class Mix2(Mix):
     def wahwah(self, t, g=.22):  # muted-trumpet fail, randomized key
         k = self.r.integers(-3, 3)
         for i, n in enumerate([0, -1, -2, -3]): d = .35 if i < 3 else 1.0; tt = T(d); f = 330 * 2 ** ((n + k) / 12); o = osc(f, d, 'saw'); w = (np.sin(2 * np.pi * 4 * tt) > 0); x = bp(o, 300, 1300) * (1 - w) + bp(o, 300, 2800) * w; self.m(x * env(len(tt), .02, .1), t + i * .36, g, 0, .3)
+    # ---------- ep51 additions (new methods only) ----------
+    def prop_plane(self, t, d=1.6, semis=0, g=.3, pan0=-.8, pan1=.8, sputter=False):  # small prop plane "nyeeeow" fly-by with doppler
+        tt = T(d); k = tt / d; f = 95 * 2 ** (semis / 12) * self.j(.98, 1.02) * (1.12 - .24 * k)
+        x = osc(f, d, 'saw') * .6 + osc(f * 2, d, 'sq') * .2; x = x * (.6 + .4 * np.sin(2 * np.pi * np.cumsum(f * .5) / SR) ** 2)
+        x = bp(x, 150, 3000) + .2 * bp(noise(d), 500, 3000); a = np.sin(np.pi * k) ** 1.2
+        if sputter: a = a * np.where((np.sin(2 * np.pi * 7 * tt) > .7) & (k > .55), .15, 1.0)
+        for i, seg in enumerate(np.array_split(np.arange(len(tt)), 8)): self.f(x[seg] * a[seg], t + seg[0] / SR, g, pan0 + (pan1 - pan0) * (i + .5) / 8, .12)
+    def reverse_beeper(self, t0, t1, g=.18, f=1050, pan=-.3):  # truck reversing beeper: beep ... beep ... (stops at t1)
+        t = t0
+        while t < t1 - .05: d = min(.32, t1 - t); self.f(osc(f, d, 'sq') * .5 * env(int(d * SR), .005, .02), t, g, pan, .05); t += .64
+    def cable_twang(self, t, g=.5):  # steel cable snap: high crack + low detuned string twang bending down
+        d = 1.2; tt = T(d); f = 110 * (1 + .25 * np.exp(-tt * 6)); x = sum(osc(f * m * (1 + .004 * m), d, 'saw') / m for m in (1, 2, 3)) * dec(d, 3.2)
+        self.f(lp(x, 2500) * (1 + .3 * np.sin(2 * np.pi * 7 * tt)), t, g, 0, .3); self.f(hp(noise(.04), 2000) * dec(.04, 80), t, g * 1.2)
+

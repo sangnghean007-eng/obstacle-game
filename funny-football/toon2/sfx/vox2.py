@@ -25,6 +25,10 @@ PROFILES = {  # f0 Hz, tract scale (>1 = smaller head / higher formants), breath
     'bellingham': (134, 0.95, .10, .018, .04), 'vinicius': (198, 1.10, .11, .030, .02), 'raphinha': (176, 1.06, .13, .022, .05),
     'mourinho': (106, 0.91, .15, .012, .11), 'ref': (98, 0.89, .09, .008, .14),
     'nobot': (96, 0.90, .0, .0, .0),   # the VAR robot: flat pitch, no breath/vibrato/rasp -> Voice.robot() adds the bitcrush
+    # ep51 cast: ONE fan growing up (5 -> 14/16 -> 19..32), his dad (1999) who becomes grandpa (2026), his kid, Fergie (wordless gruff)
+    'fan_kid': (300, 1.27, .14, .035, .0), 'fan_teen': (188, 1.10, .14, .030, .03), 'fan': (136, 0.98, .11, .018, .05),
+    'dad': (112, 0.92, .10, .014, .10), 'grandpa': (100, 0.90, .22, .035, .16), 'kid2': (318, 1.30, .14, .030, .0),
+    'fergie': (98, 0.89, .12, .012, .18),
     'generic_m': (140, 1.0, .1, .02, .05), 'generic_f': (230, 1.15, .14, .02, .0)}
 
 def _bp(x, lo, hi): lo = max(40, lo); hi = min(SR / 2 - 100, hi); return sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x)
@@ -118,6 +122,15 @@ class Voice:
         x = np.round(x * q) / q; x = x * (.6 + .4 * np.sign(np.sin(2 * np.pi * ring * t))); x = _bp(x, 150, 7000)
         return x / (np.abs(x).max() + 1e-9) * _env(n, .005, .03)
 
+    # --- ep51 additions (new methods only; nothing above changes) ---
+    def yawn(self, d=1.1):  # huge "hwaaaaah": breathy onset, vowel opens a->o, pitch rises then sags
+        r = self.rng; x = self.syl('a', d, 1.05, .78, 1.0, v2='o', h=.12, breath=self.br + .35, shake=.01)
+        n = len(x); k = np.linspace(0, 1, n); return x * np.clip(np.sin(np.pi * k ** .7), 0, 1) ** .5
+    def crack(self):  # teen voice-crack cheer: "YEAH-eek" (jumps an octave in the middle)
+        return self._seq([self.syl('e', .18, 1.2, 1.35, 1.0, v2='a'), self.syl('i', .16, 2.6, 2.9, .8), self.syl('a', .3, 1.3, 1.1, 1.0)], [0, 0, 0])
+    def gulp(self):  # cartoon GULP: closed 'u' that drops + a throat click
+        x = self.syl('u', .16, .95, .6, 1.0, breath=.05); c = int(.012 * SR); x[:c] += _bp(self.rng.standard_normal(c), 300, 2000) * .8; return x
+    def boo1(self, d=.9): return self.boo(d)
     def whistle(self, up=True): n = int(.5 * SR); t = np.arange(n) / SR; f = np.linspace(900, 2200, n) if up else np.linspace(2200, 900, n); return np.sin(2 * np.pi * np.cumsum(f) / SR) * _env(n, .05, .1) * .5
 
 
