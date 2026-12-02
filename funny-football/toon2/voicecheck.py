@@ -1,0 +1,41 @@
+"""voicecheck.py — are the spoken lines in the FINAL video actually intelligible? (owner 2 Dec: "Voice ít mà chất rõ ràng")
+Transcribes each voice line from the finished mp4 (music + SFX included) with offline Whisper tiny.en (sherpa-onnx) and scores word recall.
+    python3 voicecheck.py epNN/release/<name>-9x16.mp4 epNN/audio.py
+Lines come from the episode's VOICE_LINES = [(t, "text", ...)] and NARR = [(t, ..., "text", ...)] lists. PASS needs every line ≥ 70% words recognised.
+Model files: sfx/asr/ (git-ignored; fetched from the sherpa-onnx GitHub release on first use). The mp4 has a 0.1 s cover frame, so audio times are +0.1.
+"""
+import os, re, sys, subprocess, numpy as np
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sfx', 'asr')
+def model():
+    if not os.path.exists(os.path.join(D, 'tiny.en-encoder.int8.onnx')):
+        os.makedirs(D, exist_ok=True); t = '/tmp/whisper-tiny.en.tar.bz2'
+        subprocess.run(['curl', '-sfL', '-o', t, 'https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-tiny.en.tar.bz2'], check=True)
+        subprocess.run(['tar', 'xjf', t, '-C', '/tmp'], check=True)
+        for f in ('tiny.en-encoder.int8.onnx', 'tiny.en-decoder.int8.onnx', 'tiny.en-tokens.txt'): os.rename(f'/tmp/sherpa-onnx-whisper-tiny.en/{f}', os.path.join(D, f))
+    import sherpa_onnx
+    return sherpa_onnx.OfflineRecognizer.from_whisper(encoder=os.path.join(D, 'tiny.en-encoder.int8.onnx'), decoder=os.path.join(D, 'tiny.en-decoder.int8.onnx'), tokens=os.path.join(D, 'tiny.en-tokens.txt'), language='en', task='transcribe')
+def lines(audio_py):
+    s = open(audio_py).read(); out = []
+    for name in ('NARR', 'VOICE_LINES'):
+        m = re.search(name + r'\s*=\s*\[(.*?)\]\s*\n', s, re.S)
+        if not m: continue
+        for row in re.findall(r'\(([^()]*?"[^"]{2,}"[^()]*?)\)', m.group(1)):
+            t = re.match(r"\s*(?:T\['(\w+)'\]|([\d.]+))", row); txt = re.search(r'"([^"]+)"', row).group(1)
+            if t.group(1):
+                tv = re.search(r"\b" + t.group(1) + r"\s*[:=]\s*([\d.]+)", s); t0 = float(tv.group(1))
+            else: t0 = float(t.group(2))
+            out.append((t0, txt))
+    return out
+NUM = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve'}
+words = lambda x: [NUM.get(w, w) for w in re.findall(r"[a-z0-9']+", x.lower().replace('’', "'"))]
+def main(mp4, audio_py, cover=.1):
+    rec = model(); ok = True
+    for t0, txt in lines(audio_py):
+        dur = max(1.2, len(words(txt)) * .45 + .8)
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(t0 + cover - .15), '-t', str(dur), '-i', mp4, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
+        x = np.frombuffer(raw, np.float32); st = rec.create_stream(); st.accept_waveform(16000, x); rec.decode_stream(st); heard = st.result.text.strip()
+        want = words(txt); got = set(words(heard)); score = sum(w in got for w in want) / max(1, len(want))
+        ok &= score >= .7; print(f"{'PASS' if score >= .7 else 'FAIL'} {score:4.0%} @{t0:5.2f}  want: {txt!r}  heard: {heard!r}")
+    print('VOICE CHECK', 'PASS' if ok else 'FAIL')
+    q = os.path.join(os.path.dirname(os.path.abspath(mp4)), 'qa'); os.makedirs(q, exist_ok=True); open(os.path.join(q, 'voicecheck.txt'), 'w').write(('PASS' if ok else 'FAIL') + '\n'); return ok
+if __name__ == '__main__': sys.exit(0 if main(sys.argv[1], sys.argv[2]) else 1)

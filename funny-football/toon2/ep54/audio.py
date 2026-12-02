@@ -425,13 +425,13 @@ d.duck('music', VOX + HITS, .45, .15, .35); d.duck('drums', VOX, .25, .12, .3); 
 d.room('fx', 'room', .1); d.room('vox', 'room', .05)
 # ---- NARRATOR (owner 2 Dec: "voice hay thấm thía") — Kokoro bm_george via sfx/narrate.py; funny at the start, heartfelt at the end
 from narrate import say
-NARR = [(0.30, "Monday. Al-Nassr training. A legend brings his son to work.", .95),
+NARR = [(0.30, "Monday training. A legend brings his son to work.", .95),
         (19.30, "Even legends get sent to the ice bath.", 1.0),
         (30.35, "Nothing ever felt like this.", .9),
         (32.75, "One dream left. Same shirt. Father and son.", 1.0)]
 for t0, line, sp in NARR:
-    x = say(line, 'bm_george', sp); d.add('vox', x, t0, .95, 0)
-    tl = list(np.arange(t0, t0 + len(x) / SR, .1)); d.duck('music', tl, .55, .12, .4); d.duck('drums', tl, .5, .12, .4); d.duck('bass', tl, .35, .12, .4); d.duck('fx', tl, .3, .12, .3)
+    x = say(line, 'bm_george', sp); d.add('crowd', x, t0, 1.15, 0)   # narrator on its own bus so the cartoon voices can duck under it
+    tl = list(np.arange(t0, t0 + len(x) / SR, .1)); d.duck('music', tl, .78, .12, .3); d.duck('drums', tl, .75, .12, .3); d.duck('bass', tl, .6, .12, .3); d.duck('fx', tl, .7, .12, .3); d.duck('vox', tl, .75, .12, .3)
     CUES.append((t0, 'narrator ' + line.split('.')[0].lower()[:24], None))
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, 'release', 'ep54-sound.wav')
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
