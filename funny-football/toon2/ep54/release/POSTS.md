@@ -15,6 +15,7 @@ Level 4: a Siuuu… for a 2-metre pass 🙈
 Level 5: the coach has seen enough. ICE BATH. NOW. 🧊
 Then Junior scores… and the Siuuu runs in the family 😭
 Contract ends June 2027. Junior turns 17 that month 📅
+One dream left. Same shirt. Father and son ❤️
 Together on the pitch by June 2027? YES or NOT YET? 👇
 Follow for Dad Mode, part 2 🍿
 Cartoon parody
@@ -32,6 +33,7 @@ Caption:
 Ronaldo finally trains with his son… and turns into the most embarrassing dad in football 😳
 Sunscreen. Paparazzi. A Siuuu for a 2-metre pass 🙈
 Ice bath. Then Junior's own Siuuu 😭
+One dream left. Same shirt. Father and son ❤️
 Together by June 2027? 👇 Follow for more 🍿
 Cartoon parody
 #ronaldo #cristianojr #alnassr #siuuu #footballtiktok
@@ -45,6 +47,7 @@ Junior, 16, trains with Dad's first team 👶➡️⚽
 Sticker → sunscreen → paparazzi → a Siuuu for a 2-metre pass 🙈
 Coach: "Ice bath. Now." 🧊
 Then Junior scores… the Siuuu runs in the family 😭
+One dream left. Same shirt. Father and son ❤️
 Together on the pitch by June 2027? 👇 Follow for more 🍿
 
 Cartoon parody
@@ -58,7 +61,8 @@ Settings: Share to Feed on · Audio name "Rock-a-bye Siuuu – Soccer 365".
 ## X (Twitter) — upload the mp4 natively
 Ronaldo's son trains with Al-Nassr's first team.
 Ronaldo: Dad Mode activated 😳
-Sunscreen. Paparazzi. Ice bath. Then Junior's own Siuuu 😭
+Ice bath. Then Junior's own Siuuu 😭
+One dream left. Same shirt. Father and son ❤️
 Together by June 2027? 👇
 (cartoon parody) #Ronaldo #AlNassr
 Alt text (media): Cartoon parody: Ronaldo embarrasses his son at Al-Nassr training until the coach sends him to the ice bath, then cries when his son does his own Siuuu.
@@ -69,6 +73,7 @@ Ronaldo's son trains with Al-Nassr's first team for the first time 👶⚽
 Dad Mode: sticker, sunscreen, paparazzi, a Siuuu for a short pass 🙈
 Coach: ice bath, now 🧊
 Then Junior scores and does his own Siuuu 😭
+One dream left. Same shirt. Father and son ❤️
 Together on the pitch by June 2027?
 Cartoon parody
 #Ronaldo #AlNassr #CristianoJr
