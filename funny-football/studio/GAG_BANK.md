@@ -249,3 +249,9 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U172 | A bee buzzes round Poch in the Old Trafford rain — callback to Ep48's hive (Ep52) | callback | S |
 | U173 | A storm cloud parked over one head flashes lightning at St James' with the score still ? - ? (Ep52) | visual pun | M |
 | U174 | December fixtures light up one by one while a clock ticks where the boardroom would be (Ep52) | rule-of-3 | M |
+| U175 | A 16-year-old carried into first-team training in a giant baby car seat (Ep54) | visual pun | L |
+| U176 | EMBARRASSING DAD meter climbs a level per stunt, explodes into PROUD DAD: ∞ (Ep54) | escalation | L |
+| U177 | Coach's deadpan "ICE BATH. NOW." — dad cools down in the tub holding a THAT'S MY SON foam finger (Ep54) | deadpan | L |
+| U178 | Son's first Siuuu cracks ("siu?"), dad yells AGAIN from the ice bath, second one is perfect (Ep54) | rule-of-3 | M |
+| U179 | Drone banner wraps the son like a burrito: MY SON (Ep54) | visual pun | M |
+| U180 | Opening MY SON sticker returned at the end as MY DAD (Ep54) | callback | M |
