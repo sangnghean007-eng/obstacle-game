@@ -73,6 +73,10 @@ def check(path):
         au2 = open(os.path.join(os.path.dirname(scene), 'audio.py')).read()
         blk = re.search(r'NARR\s*=\s*\[(.*?)\]\s*\n', au2, re.S); nl = re.findall(r'"[^"]{8,}"', blk.group(1)) if blk else []
         need('from narrate import say' in au2 and 'say(' in au2 and len(nl) >= 2, 'no narrator voice (need ≥2 narrate.say lines in audio.py: funny early, heartfelt at the end)')
+    # voice lines must be intelligible in the FINAL mix (owner 2 Dec: "Voice ít mà chất rõ ràng") — from Ep55 on: run toon2/voicecheck.py
+    if ep and int(ep.group(1)) >= 55:
+        vcp = os.path.join(os.path.dirname(path), 'qa', 'voicecheck.txt')
+        need(os.path.exists(vcp) and open(vcp).read().startswith('PASS'), 'voice lines not verified clear: run python3 toon2/voicecheck.py <mp4> <audio.py> until VOICE CHECK PASS')
     # no 'invented/fictional' labels (owner 30 Nov: "Không ai mượn ghi là hư cấu đâu, mọi người hiểu mà") — from Ep50 on
     if ep and int(ep.group(1)) >= 50:
         body = md.split('## YouTube Shorts', 1)[-1]; bad = re.findall(r'(?i)\b(invented|fictional|imaginary|made[- ]up)\b', body)

@@ -50,3 +50,9 @@ Every item below came from an owner complaint. They are applied by default, neve
 
 ## Narrator voice (owner 2 Dec 2026: "Lâu giờ video chúng ta không có một ít voice hay thấm thía gì nhỉ")
 - Every episode from Ep54 has a narrator: `from narrate import say` (sfx/narrate.py, Kokoro, offline, free; default voice bm_george). ≥2 lines: one wry line early, one heartfelt line near the end that gives the story its meaning. Short (≤10 words), placed in gaps between big SFX/voice moments, music ducked under it. Generic narrator voice only — never imitate a real person. post_gate enforces it.
+
+## Clear characters, clear story, few clear voices (owner 2 Dec 2026, on Ep55: "Nhân vật và câu chuyện cho rõ ràng chứ" + "Voice ít mà chất rõ ràng")
+- Every character gets a big name tag (≥48 px) on first appearance; real people in the story appear AS CHARACTERS (not only as symbols/magnets).
+- One always-visible through-line HUD that tells the story at a glance (e.g. "FIT FOR FRIDAY: 0 / 11").
+- Voices: few lines (≈5–7 per episode), real English via sfx/narrate.py (Kokoro), no wordless gibberish speech. Spoken lines go on their own bus ('crowd'); under them duck music/drums/bass/fx and the cartoon 'vox' bus hard (~−12 dB). Speech bubbles match the spoken words.
+- Verify on the FINAL mp4: `python3 toon2/voicecheck.py <mp4> <audio.py>` (offline Whisper) → every line ≥70% → VOICE CHECK PASS. post_gate blocks Ep55+ without it.

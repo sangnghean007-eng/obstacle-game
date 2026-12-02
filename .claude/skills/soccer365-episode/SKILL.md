@@ -34,6 +34,7 @@ Talk to the owner in **Vietnamese**; everything on screen and in posts is **Engl
 - `fx2.py`: a signature sound per gag (`record_scratch`, `sub_boom`, `fail_horn`, `clang`, `boom`, ...). Voices `vo()`; running laugh/catchphrase grows each time. ElevenLabs only if free credits remain.
 
 - **Narrator** (owner 2 Dec: "voice hay thấm thía"): ≥2 narrator lines via `sfx/narrate.py` `say()` (Kokoro, offline): a wry one early, a heartfelt one near the end; duck the music under them. post_gate enforces it from Ep54.
+- **Clear voices** (owner 2 Dec: "Voice ít mà chất rõ ràng"): ≈5–7 real English lines (VOICE_LINES + NARR via `say()`), on the crowd bus with hard ducking; run `python3 voicecheck.py <mp4> epNN/audio.py` until VOICE CHECK PASS (post_gate enforces from Ep55). Characters get big name tags; real people appear as characters.
 - **Length** (owner 30 Nov: "Ai giới hạn"): no 30 s cap. Let the story set the length (15–60 s); never shorten one beat to make room for another.
 
 ## 5. Render + QA
