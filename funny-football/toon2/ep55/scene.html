@@ -220,7 +220,7 @@ function lyingPlayer(n, x, y, t, o = {}) { const pose = legs({ bArm: [-10, 10], 
   if (o.mag !== false) { const ch = W2(q, 34, lay(n).shY + 70); magnet(ch[0], ch[1] - 10, n.toUpperCase(), { rot: -0.08, s: 0.9 }); } return q; }
 function poof(x, y, t, t0, s = 1) { if (t < t0 || t > t0 + 0.6) return; puff(x, y, k01(t, t0, t0 + 0.5), s, '#ffffff'); if (t < t0 + 0.35) for (let i = 0; i < 5; i++) { const a = i * 1.256 + t0, d = 60 + (t - t0) * 500; star(x + Math.cos(a) * d * s, y + Math.sin(a) * d * 0.7 * s, 16 * s, '#ffd23f', t * 8); } }
 // spoken lines (bubbles match the voice lines exactly); talking = mouth moves for the first 1.0 s
-const SPEECH = [[3.0, 'I just need eleven.', 'k'], [16.5, 'Return dates?', 'k'], [17.3, 'No. Just a queue.', 'nurse'], [20.1, 'Michael? Luis?', 'off'], [30.8, "I'll walk.", 'k']];
+const SPEECH = [[3.0, 'I just need eleven.', 'k'], [16.05, 'Return dates?', 'k'], [17.3, 'No. Just a queue.', 'nurse'], [20.1, 'Michael? Luis?', 'off'], [30.8, "I'll walk.", 'k']];
 const talking = (who, t) => SPEECH.some(([a, , w]) => w === who && t >= a && t < a + 1.0);
 const talkE = (base, t) => Math.floor(t * 9) % 2 ? Object.assign({}, base, { mouth: 'o' }) : Object.assign({}, base, { mouth: 'grin' });
 // =================================== shared props ===================================

@@ -291,14 +291,7 @@ def squeaky_toy(t, g=.35, pan=.6, f=None, d=.24):  # rubber toy "nee": nasal squ
     f = f or mtof(HI + 12); k = tt(d); fr = f * (1 + .06 * np.sin(np.pi * k / d)); x = bp(saw(fr) + .3 * np.sign(np.sin(2 * np.pi * np.cumsum(fr * 2) / SR)), 900, 5000)
     F((x + .15 * bp(noise(d), 2000, 6000)) * fade(len(k), .01, .05), t, pan, g, .1)
 def gulp_fx(t, g=.3, pan=0): d = .14; k = tt(d); F(np.sin(2 * np.pi * np.cumsum(gl(420, 140, d)) / SR) * np.exp(-k * 18), t, pan, g, .05); m.pop(t + .1, g * .5, 300, pan)   # cartoon GLK (no voice)
-def yawn(t, g=.4, pan=.3): m.put(m.vox, m.v('medic').yawn(1.0), t, g, pan, .06)
 def crutches(t, g=.2): [brick_tok(t + j * .16, g * (1 - .1 * j), (-.2, .3)[j % 2]) for j in range(5)]
-def hup(t, g=.4):
-    for j, who in enumerate(('generic_m', 'generic_f', 'medic', 'generic_m')):
-        x = Voice(who, ep=55, var=j + 3).syl('uh', .16, 1.25, 1.35, 1.0, h=.04); m.put(m.vox, x, t + j * .012, g / 2.2, (-.4, .2, .5, -.1)[j], .1)
-def hoo_hoo(t, g=.6): vx('berni', t, [S('u', .17, 1.3, 1.55, 1.0, h=.05), S('u', .22, 1.4, 1.75, 1.0, h=.05)], [.08, 0], g, pan=.2)
-def wheee(t, g=.55):
-    v = m.v('berni'); x = v.syl('i', 1.0, 1.3, 2.3, 1.0, h=.04); x = x * np.linspace(1, .35, len(x)); m.put(m.vox, lp(x, 3500), t, g, -.1, .15)
 def marker_squeak(t, g=.2): d = .25; k = tt(d); F(bp(saw(gl(2400, 2900, d)) * (np.sin(2 * np.pi * 30 * k) > -.2), 1500, 6000) * fade(len(k), .01, .05), t, .1, g)
 def hubcap(t, d=1.3, g=.2):
     k = tt(d); wr = np.cumsum(gl(4, 22, d, 2)) / SR; x = (np.sin(2 * np.pi * 1850 * k) + .5 * np.sin(2 * np.pi * 2960 * k)) * np.abs(np.sin(2 * np.pi * wr)) * (1 - k / d) ** .5

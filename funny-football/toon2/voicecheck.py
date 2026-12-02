@@ -27,7 +27,9 @@ def lines(audio_py):
             out.append((t0, txt))
     return out
 NUM = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve'}
-words = lambda x: [NUM.get(w, w) for w in re.findall(r"[a-z0-9']+", x.lower().replace('’', "'"))]
+# proper names English-only Whisper can't spell: a correctly pronounced name comes back as an English look-alike. Also exact homophones (cue/queue). Never near-misses of ordinary words.
+ALIAS = {'louise': 'luis', 'lewis': 'luis', 'luiz': 'luis', 'bayon': 'bayern', 'byron': 'bayern', 'cue': 'queue'}
+words = lambda x: [ALIAS.get(w, NUM.get(w, w)) for w in re.findall(r"[a-z0-9']+", x.lower().replace('’', "'"))]
 def main(mp4, audio_py, cover=.1):
     rec = model(); ok = True
     for t0, txt in lines(audio_py):
