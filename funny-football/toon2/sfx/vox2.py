@@ -31,6 +31,9 @@ PROFILES = {  # f0 Hz, tract scale (>1 = smaller head / higher formants), breath
     'fergie': (98, 0.89, .12, .012, .18),
     # ep54 cast ('ronaldo' above is reused as is): Junior (16, teen, a bit breathy + wobbly so a crack sits naturally), the coach (gruff, low, flat)
     'junior': (182, 1.09, .15, .032, .03), 'postecoglou': (96, 0.88, .13, .008, .17),
+    # ep55 cast: Kompany (calm, warm, low), Olise + Diaz (nervous), the nurse, Berni the bear (big, happy), a bored medic
+    'kompany': (106, 0.92, .12, .010, .06), 'olise': (172, 1.07, .12, .030, .02), 'diaz': (150, 1.01, .12, .026, .04),
+    'nurse': (238, 1.16, .14, .020, .0), 'berni': (118, 0.86, .14, .035, .10), 'medic': (128, 0.96, .16, .010, .05),
     'generic_m': (140, 1.0, .1, .02, .05), 'generic_f': (230, 1.15, .14, .02, .0)}
 
 def _bp(x, lo, hi): lo = max(40, lo); hi = min(SR / 2 - 100, hi); return sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x)
