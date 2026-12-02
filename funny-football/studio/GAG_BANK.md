@@ -245,3 +245,7 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U168 | "___'s at the wheel" bus driving backwards while the nameplate flips (Ep51) | visual pun | M |
 | U169 | The hope elevator: dings at 3rd, cable snaps, crash, HOPE WHIPLASH neck brace (Ep51) | escalation | L |
 | U170 | The boy on Dad's shoulders becomes the dad with his kid on his shoulders: "Were we ever good?" "1999." (Ep51) | callback | L |
+| U171 | The owner's painted strip comes alive panel by panel: chant notes float out of the Kop, a red card glows (Ep52) | escalation | M |
+| U172 | A bee buzzes round Poch in the Old Trafford rain — callback to Ep48's hive (Ep52) | callback | S |
+| U173 | A storm cloud parked over one head flashes lightning at St James' with the score still ? - ? (Ep52) | visual pun | M |
+| U174 | December fixtures light up one by one while a clock ticks where the boardroom would be (Ep52) | rule-of-3 | M |

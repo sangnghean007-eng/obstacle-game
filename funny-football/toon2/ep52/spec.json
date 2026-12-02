@@ -1,0 +1,64 @@
+{
+ "logline": "The owner's four-panel strip comes alive: Pochettino's week by week at Man United — red card and 'sacked in the morning' at Anfield, rain and 0-4 at Old Trafford, a storm cloud before Newcastle tonight, and a December calendar ticking.",
+ "beats": [
+  {
+   "shot": "split",
+   "idea": "the whole corrected 4-panel strip: Pochettino at Man Utd, week by week",
+   "text": "Pochettino at Man Utd: week by week"
+  },
+  {
+   "shot": "cu",
+   "idea": "Anfield 22 Nov: 8' red card glows, Liverpool fans sing 'sacked in the morning', 4-0",
+   "text": "Liverpool fans: \"Sacked in the morning!\""
+  },
+  {
+   "shot": "xcu",
+   "idea": "Old Trafford 28 Nov: rain, a bee buzzes round Poch, his real words 'We feel the pain', the real 'Save Old Trafford' banner, 0-4",
+   "text": "His words: \"We feel the pain.\""
+  },
+  {
+   "shot": "dutch",
+   "idea": "St James' Park tonight: the storm cloud flashes lightning, Newcastle fans laugh, KO 8:15pm, ? - ?",
+   "text": "Kick-off 8:15pm. Please… not five."
+  },
+  {
+   "shot": "wide",
+   "idea": "December: 'tougher than expected? Of course, yes', the six fixtures light up one by one, a ticking clock",
+   "text": "December: six more games. Tick tock."
+  },
+  {
+   "shot": "split",
+   "idea": "zoom back out to the whole strip; question + CTA",
+   "text": "How many weeks does he get? 👇"
+  }
+ ],
+ "techniques": [
+  "rule-of-3",
+  "escalation",
+  "visual pun",
+  "sound gag",
+  "deadpan",
+  "callback"
+ ],
+ "gags": [
+  "owner-strip-animated-week-by-week",
+  "sacked-in-the-morning-chant-notes",
+  "rain-bee-over-poch",
+  "storm-cloud-lightning-over-head",
+  "fixtures-light-up-tick-tock",
+  "clock-replaces-executive"
+ ],
+ "twist": "the strip's 'next week' panel is tonight — the score is still ? - ?",
+ "callback": "the bee from Ep48 (Brentford) buzzes round him again; the clock ticks over the December fixtures",
+ "ending": "zoom-out + question + follow card",
+ "hidden_details": [
+  "the clock's second hand",
+  "the real 'Save Old Trafford' banner",
+  "KO 8:15pm"
+ ],
+ "meme_frame": "Pochettino under the storm cloud before St James' Park",
+ "style": "owner-painted-strip-animated",
+ "prev_style": "chibi-original-fan-through-eras-team",
+ "hook_frame0": "cover: the whole strip + 'Tonight: week 3'",
+ "source": "owner-supplied image ep52/weekbyweek.png; corrections per ep52/facts_team.md"
+}
