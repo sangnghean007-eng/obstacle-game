@@ -255,3 +255,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U178 | Son's first Siuuu cracks ("siu?"), dad yells AGAIN from the ice bath, second one is perfect (Ep54) | rule-of-3 | M |
 | U179 | Drone banner wraps the son like a burrito: MY SON (Ep54) | visual pun | M |
 | U180 | Opening MY SON sticker returned at the end as MY DAD (Ep54) | callback | M |
+| U181 | Stretcher crew carries off the NAME MAGNET (bandaged) the moment it touches the tactics board (Ep55) | visual pun | L |
+| U182 | Rescue escalates per name: stretcher → ambulance through the wall → helicopter through the roof (Ep55) | escalation | L |
+| U183 | Dressing room flips into WARD 7; heart monitors beep the siren hook (Ep55) | sound gag | M |
+| U184 | Fit players sneak out disguised as toilet-paper mummies with crutches upside down (Ep55) | misdirection | M |
+| U185 | Coach writes his own name — all three crews crash into one heap; "I'll walk." and lies on top (Ep55) | anticlimax | L |

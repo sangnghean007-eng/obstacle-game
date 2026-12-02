@@ -1,0 +1,822 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Magnet Board</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../styles.js"></script><script src="../pro.js"></script><script src="../fx.js"></script><script src="../shots.js"></script><script src="../chibi.js"></script><script src="../chibi_cast.js"></script><script src="../rig2.js"></script><script src="../motion.js"></script><script src="../cta2.js"></script>
+<script>
+// Ep55 "MAGNET BOARD" (facts: ep55/facts.md; beat sheet + LOCKED T: ep55/script_team.md). Bayern dressing room, week of Fri 4 Dec 2026 (Paderborn, home).
+// Injured (cartoon bandages only, never faces): Neuer, Davies, Laimer, Musiala, Saibari, Gnabry, Kane. Fit: Olise, Luis Díaz. Everything else is obvious cartoon.
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d'); window.ctx = ctx;
+// safety: a negative radius throws and truncates the render, so clamp every arc/ellipse/roundRect radius
+(function () { const P = CanvasRenderingContext2D.prototype, A = P.arc, E = P.ellipse, RR = P.roundRect; P.arc = function (x, y, r, a0, a1, ccw) { return A.call(this, x, y, Math.max(0.1, r || 0), a0, a1, ccw); }; P.ellipse = function (x, y, rx, ry, rot, a0, a1, ccw) { return E.call(this, x, y, Math.max(0.1, rx || 0), Math.max(0.1, ry || 0), rot, a0, a1, ccw); };
+  if (RR) P.roundRect = function (x, y, w, h, r) { const m = Math.min(Math.abs(w), Math.abs(h)) / 2; const f = v => Math.max(0, Math.min(m, v || 0)); return RR.call(this, x, y, w, h, Array.isArray(r) ? r.map(f) : f(r)); }; })();
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIO = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2; };
+const eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; }, eIn = k => clamp(k) ** 2;
+const k01 = (t, a, b) => clamp((t - a) / (b - a)), hz = (t, f) => Math.sin(t * f * 6.2832), pulse = (t, a, d) => t >= a && t < a + d ? Math.sin((t - a) / d * Math.PI) : 0;
+const decay = (t, a, f = 9, d = 6) => t >= a ? Math.exp(-(t - a) * d) * Math.sin((t - a) * f * 6.2832) : 0;
+const FONT = '"Bangers","Impact",Inter,sans-serif', INK = '#1a1410', GOLD = '#f2c230', SKY = '#6cabdd', NAVY = '#1c2c5b', RED = '#db0007', GREEN = '#1fa34a';
+const rng = seed => { let s = seed % 2147483647 || 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+function card(s, x, y, size, o = {}) { ctx.save(); ctx.font = `400 ${size}px ${o.font || FONT}`; const tw = ctx.measureText(s).width, pw = tw + size * 0.9, ph = size * 1.35;
+  ctx.translate(x, y); ctx.rotate(o.rot || 0); const sc = o.pop != null ? eBack(o.pop) : 1; ctx.scale(sc, sc); if (o.alpha != null) ctx.globalAlpha = o.alpha;
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.roundRect(-pw / 2 + 8, -ph / 2 + 10, pw, ph, 18); ctx.fill();
+  ctx.fillStyle = o.bg || '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = o.col || INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 4); ctx.restore(); }
+function stamp(s, x, y, size, k, col = '#c0281c', o = {}) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot ?? -0.07); const sc = 1.6 - 0.6 * eOut(k * 2.5); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 4) * (o.alpha ?? 1);
+  ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(6, size * 0.14); ctx.strokeStyle = '#fffaf0'; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0);
+  const tw = ctx.measureText(s).width; ctx.lineWidth = Math.max(4, size * 0.06); ctx.strokeStyle = col; ctx.strokeRect(-tw / 2 - size * 0.25, -size * 0.65, tw + size * 0.5, size * 1.3);
+  if (o.sub) { ctx.font = `400 ${Math.round(size * 0.24)}px ${FONT}`; ctx.lineWidth = 6; ctx.strokeStyle = '#fffaf0'; ctx.strokeText(o.sub, 0, size * 0.92); ctx.fillStyle = col; ctx.fillText(o.sub, 0, size * 0.92); } ctx.restore(); }
+// multi-line speech bubble, tail to a point
+function bubble(lines, x, y, size, o = {}) { if (typeof lines === 'string') lines = [lines]; ctx.save(); ctx.font = `400 ${size}px ${FONT}`; const tw = Math.max(...lines.map(l => ctx.measureText(l).width)), pw = (o.w || tw) + size * 1.0, lh = size * 1.1, ph = lines.length * lh + size * 0.5;
+  const sc = o.pop != null ? eBack(o.pop) : 1; ctx.translate(x, y); ctx.scale(sc, sc); ctx.rotate(o.rot || 0);
+  ctx.fillStyle = o.bg || '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineJoin = 'round'; let bx = 0, by = 0, tx = 0, ty = 0;
+  if (o.tail) { tx = (o.tail[0] - x) / sc; ty = (o.tail[1] - y) / sc; const d = Math.hypot(tx, ty), mx = Math.min(d, 150) / Math.max(1, d); tx *= mx * 1.0; ty *= mx; tx = tx; bx = clamp(tx * 0.6, -pw / 2 + 50, pw / 2 - 50); by = ty > 0 ? ph / 2 - 6 : -ph / 2 + 6; tx = (o.tail[0] - x) / sc; ty = (o.tail[1] - y) / sc; const dd = Math.hypot(tx - bx, ty - by), L = Math.min(dd, o.tailLen || 110); tx = bx + (tx - bx) / dd * L; ty = by + (ty - by) / dd * L;
+    ctx.beginPath(); ctx.moveTo(bx - 24, by); ctx.lineTo(tx, ty); ctx.lineTo(bx + 24, by); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, size * 0.45); ctx.fill(); ctx.stroke();
+  if (o.tail) { ctx.beginPath(); ctx.moveTo(bx - 19, by - Math.sign(ty - by) * 8); ctx.lineTo(bx + (tx - bx) * 0.25, by + (ty - by) * 0.25); ctx.lineTo(bx + 19, by - Math.sign(ty - by) * 8); ctx.fill(); }
+  ctx.fillStyle = o.col || INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; lines.forEach((l, i) => ctx.fillText(l, 0, (i - (lines.length - 1) / 2) * lh + 3));
+  if (o.tag) { ctx.font = `400 ${Math.round(size * 0.5)}px ${FONT}`; ctx.fillStyle = '#c0281c'; ctx.fillText(o.tag, 0, -ph / 2 - size * 0.35); } ctx.restore(); }
+function sign(x, y, txt, rot, col = '#fffaf0', size = 40, post = true, ink = INK) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); if (post) { ctx.fillStyle = '#6b4a2a'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.fillRect(-7, 20, 14, 130); ctx.strokeRect(-7, 20, 14, 130); } ctx.font = `400 ${size}px ${FONT}`; const L = txt.split('\n'), w = Math.max(...L.map(l => ctx.measureText(l).width)) + 36, h = L.length * size * 1.05 + 26; ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.strokeRect(-w / 2, -h / 2, w, h); ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; L.forEach((l, i) => ctx.fillText(l, 0, 3 + (i - (L.length - 1) / 2) * size * 1.05)); ctx.restore(); }
+function pop(txt, x, y, k, col = '#ffd23f', size = 110) { if (k < 0 || k > 1) return; ctx.save(); const sc = k < 0.15 ? eBack(k / 0.15) : 1; ctx.globalAlpha = 1 - k * k; ctx.translate(x, y - k * 60); ctx.scale(sc, sc); ctx.font = `400 ${size + k * 30}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(6, size * 0.11); ctx.strokeStyle = INK; ctx.fillStyle = col; ctx.strokeText(txt, 0, 0); ctx.fillText(txt, 0, 0); ctx.restore(); }
+function popAt(t, t0, dur, txt, xy, col = '#ffd23f', size = 110) { const k = (t - t0) / dur; if (k < 0 || k > 1) return; ctx.save(); ctx.font = `400 ${size + 30}px ${FONT}`; const w = ctx.measureText(txt).width / 2 + 20; ctx.restore();
+  const x = clamp(xy[0], Math.min(540, w), Math.max(540, W - w)), y = clamp(xy[1], 540 + size * 0.5, 1640); pop(txt, x, y, k, col, size); }
+function ball(x, y, r = 28, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, Math.max(0.1, r), 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = i * 1.2566; ctx.lineTo(Math.cos(a) * r * 0.38, Math.sin(a) * r * 0.38); } ctx.fill(); ctx.restore(); }
+function puff(x, y, k, s = 1, col = '#e8e2d4') { if (k <= 0 || k >= 1) return; ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = col; ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 4; for (let i = 0; i < 7; i++) { const a = i * 0.9, r = (40 + k * 90) * s; ctx.beginPath(); ctx.arc(x + Math.cos(a) * r * 0.8, y + Math.sin(a) * r * 0.5, Math.max(0.1, (30 + k * 30) * s), 0, 7); ctx.fill(); ctx.stroke(); } ctx.restore(); }
+function motionLines(x, y, r, t, n = 6, col = INK) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (let i = 0; i < n; i++) { const a = i / n * 6.283 + Math.sin(t * 20) * 0.1; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); ctx.lineTo(x + Math.cos(a) * (r + 50), y + Math.sin(a) * (r + 50)); ctx.stroke(); } ctx.restore(); }
+function speedStreaks(x, y, dir, t, n = 5, len = 160, col = 'rgba(255,255,255,.8)') { ctx.save(); ctx.strokeStyle = col; ctx.lineCap = 'round'; for (let i = 0; i < n; i++) { ctx.lineWidth = 8 - i; const yy = y - 80 + i * 40 + Math.sin(t * 30 + i) * 6, xx = x + dir * (40 + (i % 2) * 30); ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx + dir * len * (0.6 + (i % 3) * 0.2), yy); ctx.stroke(); } ctx.restore(); }
+function star(x, y, r, col = '#ffd23f', rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2, r * 0.12); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function starsAt(x, y, t, n = 4, r = 70, sz = 22) { for (let i = 0; i < n; i++) { const a = t * 7 + i * 6.283 / n; star(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.35, sz, '#ffd23f', t * 5 + i); } }
+function flare(x, y, r, k) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k); ctx.translate(x, y); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(255,250,210,.6)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff'; for (let i = 0; i < 4; i++) { ctx.save(); ctx.rotate(i * Math.PI / 2 + 0.3); ctx.beginPath(); ctx.moveTo(0, -r * 1.3); ctx.lineTo(r * 0.09, 0); ctx.lineTo(0, r * 1.3); ctx.lineTo(-r * 0.09, 0); ctx.fill(); ctx.restore(); } ctx.restore(); }
+function grassBlades(y0, t, x0 = -200, x1 = 1300, h = 70, col = '#2e7d32') { ctx.save(); ctx.fillStyle = col; ctx.strokeStyle = '#1b4d1e'; ctx.lineWidth = 2; for (let x = x0; x < x1; x += 26) { const hh = h * (0.6 + ((x * 7) % 10) / 20), sw = Math.sin(t * 3 + x * 0.05) * 10; ctx.beginPath(); ctx.moveTo(x - 9, y0); ctx.quadraticCurveTo(x + sw * 0.5, y0 - hh * 0.6, x + sw, y0 - hh); ctx.quadraticCurveTo(x + 4, y0 - hh * 0.5, x + 9, y0); ctx.fill(); ctx.stroke(); } ctx.restore(); }
+function confetti(x, y, k, n = 30, spread = 520, seed = 5) { if (k <= 0 || k >= 1) return; const R = rng(seed), cols = ['#ffd23f', '#ff6b6b', SKY, '#fff', '#4ade80', '#c084fc']; ctx.save(); for (let i = 0; i < n; i++) { const a = R() * 6.283, v = (0.4 + R() * 0.6) * spread, px = x + Math.cos(a) * v * eOut(k), py = y + Math.sin(a) * v * eOut(k) * 0.8 + k * k * 400;
+    ctx.save(); ctx.translate(px, py); ctx.rotate(k * 12 * (R() - 0.5) * 3); ctx.globalAlpha = 1 - k * 0.7; ctx.fillStyle = cols[i % cols.length]; ctx.fillRect(-10, -6, 20, 12); ctx.restore(); } ctx.restore(); }
+
+// ======================= LOCKED timeline (ep55/script_team.md) =======================
+const T = {
+  // B1 XCU -> pull-back. TACTICS BOARD: KANE magnet CLACK -> siren -> two medics carry the MAGNET off on a stretcher (crew 1)
+  A: 0.0, clack1: 0.2, siren1: 0.35, pullBack: 0.4, medicsIn: 0.6, pullEnd: 1.0, skid1: 1.1, scoop: 1.5, bandageMag: 1.8, medicsOut: 2.2, doorSwing: 2.6, smile: 3.0, nextMag: 3.6,
+  // B2 WIDE. DRESSING ROOM side-on: NARRATOR 1 over a quiet pick; MUSIALA + DAVIES -> AMBULANCE reverses through the wall (crew 2), vacuums 4 magnets
+  B: 4.4, blink: 4.5, N1: 4.6, pick2: 5.2, showMags: 6.0, clack2: 7.45, beep: 7.55, wallCrash: 7.9, doorsOpen: 8.3, suck: 8.5, magsFly: [8.55, 8.7, 8.85, 9.0], slam: 9.2, driveOff: 9.35, dust: 9.6,
+  // B3 LOW (floor level, looking up). NEUER slowly in goal: silence, relief (misdirection) -> LAIMER slides in by itself -> HELICOPTER through the roof (crew 3)
+  C: 9.8, slowPlace: 10.0, clack3: 10.5, silence: 10.6, relief: 10.9, laimerSlide: 11.2, siren3: 11.5, ambFull: 11.6, roofRip: 11.8, heli: 12.0, downdraft: 12.2, basket: 12.5, liftOff: 13.0, deadpan: 13.4, heliOut: 14.0,
+  // B4 HIGH (top-down). WARD 7: sign flips, 7 beds roll in, "Return dates?", queue 1-7, calendar turned to the wall, monitors beep the hook
+  D: 14.6, wardReveal: 14.7, signFlip: 15.0, beds: 15.2, drips: 15.6, nurse: 16.0, rank: 16.5, queueEnd: 17.5, calendar: 17.8, deadpanSmile: 18.3, monitorBeep: 18.7,
+  // B5 DUTCH. CORRIDOR: Olise + Díaz disguised as mummies -> "Michael? Luis?" -> unravel spin -> own magnets... silence... squeak (false alarm)
+  E: 19.2, sneak: 19.3, creak: 19.7, freeze: 20.0, call: 20.1, pull: 20.6, spin: 20.7, spinEnd: 21.3, sweat: 21.5, offer: 21.9, gulp: 22.2, place: 22.5, wait: 22.6, squeak: 23.2, collapse: 23.4,
+  // B6 OTS (over Kompany's shoulder at the board). PLAN B rule of 3: KIT MAN -> PHYSIO -> BERNI
+  F: 23.8, kitMan: 24.0, siren6a: 24.1, stretcher6: 24.3, physio: 25.2, siren6b: 25.3, wheelOut: 25.5, berni: 26.4, siren6c: 26.5, berniWave: 26.6, hook: 27.0, lifted: 27.2, wave: 27.6,
+  // B7 SLOWMO. TWIST: his own name; first stroke of the K -> ALL THREE CREWS at once -> heap; he lies down on the stretcher (MEME 30.6-32.4)
+  G: 28.2, marker: 28.3, writeK: 28.6, sirenAll: 28.65, slowmo: 28.7, slowEnd: 30.0, crash: 30.1, dust7: 30.3, look: 30.6, walk: 30.8, liesDown: 31.0, thumbs: 31.5,
+  // B8 WIDE. TRAINING PITCH LINE-UP: stretcher wheeled out, the ward rolls behind, NARRATOR 2, count 11?, photo flash, question
+  H: 32.6, rollOut: 32.7, N2: 32.8, ward: 33.0, berniDown: 33.6, count: 34.3, smileAll: 35.0, photo: 35.95, question: 35.95,
+  CTA: 36.0, END: 38.4
+};
+
+// ---------------- cast: all code-drawn. Kompany, Olise, Díaz, nurse, kit man, physio = chibi code heads; medics = dot faces under caps + masks; Berni = bear head
+const BRED = '#dc052d', BRED2 = '#a8001f', DARK = '#262b38', WHITE = '#fbfbf6';
+window.CAST_READY = Promise.all([window.CAST_READY, document.fonts.load('40px Bangers'), document.fonts.load('40px Anton')]);
+const CODEH = new Set(['kompany', 'olise', 'diaz', 'nurse', 'kitman', 'physio']);
+const kit = (shirt, trim, shorts, sock, num, boot = '#111') => ({ shirt, sleeve: shirt, cuff: trim, collar: trim, shorts, sock, sockShade: sock, sockBand: shirt, boot, num });
+const shadeOf = h => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * 0.8).toString(16).padStart(2, '0')).join('');
+const BAY = () => Object.assign(kit(BRED, '#ffffff', BRED2, BRED, '#fff', '#111'), { sockBand: '#fff', sockShade: BRED2 });
+const M4 = CH.mate4, M1 = CH.mate1, mk = (b, o) => Object.assign({}, b, o);
+const BASE = {
+  // KOMPANY: shaved head, short dark beard, calm smile, dark Bayern training top (red trim)
+  kompany: mk(M4, { kit: Object.assign(kit(DARK, BRED, DARK, DARK, '#fff', '#111'), { collar: BRED, sockBand: BRED }), num: '', name: '', shoulderW: 78, blinkSeed: 0.7,
+    head: { R: 100, hair: 'buzz', hairCol: '#1d140f', fadeCol: 'rgba(25,16,10,.25)', beard: 'trim', beardCol: '#140d09', faceH: 1.05, faceW: 0.97, jaw: 0.55, chin: 0.35, browW: 0.15, browCol: '#140d09', iris: '#2a1a10', nose: 0.5, noseLen: 0.9, mouthW: 1.0, earSize: 1.05 } }),
+  // OLISE: short dark hair, slim, big nervous eyes
+  olise: mk(M1, { kit: BAY(), num: '', name: '', shoulderW: 62, waistW: 50, legW: 30, blinkSeed: 1.9, head: { R: 96, hair: 'buzz', hairCol: '#120c08', fadeCol: 'rgba(18,12,8,.3)', faceH: 1.06, faceW: 0.92, jaw: 0.2, chin: 0.25, eyeSize: 1.18, browW: 0.12, browCol: '#120c08', iris: '#2a1a10', nose: 0.35, mouthW: 0.9 } }),
+  // LUIS DÍAZ: dark curly hair, short beard
+  diaz: mk(M1, { kit: BAY(), num: '', name: '', shoulderW: 66, blinkSeed: 0.4, head: { R: 98, hair: 'curls', hairCol: '#130d09', beard: 'trim', beardCol: '#1a120c', faceH: 1.05, faceW: 0.95, jaw: 0.35, chin: 0.3, eyeSize: 1.05, browW: 0.14, browCol: '#130d09', iris: '#2a1a10', nose: 0.45, mouthW: 1.0 } }),
+  nurse: mk(M1, { kit: kit('#8fd0e0', '#ffffff', '#8fd0e0', '#ffffff', '#fff', '#ffffff'), num: '', name: '', shoulderW: 62, waistW: 56, blinkSeed: 2.7, head: { R: 96, hair: 'bun', hairCol: '#5a3519', eyeSize: 1.1, iris: '#3a5a2a', browCol: '#5a3519', nose: 0.3, mouthW: 0.85 } }),
+  kitman: mk(M1, { kit: kit('#5b6470', BRED, '#2a2f3a', '#2a2f3a', '#fff'), num: '', name: '', shoulderW: 80, waistW: 72, blinkSeed: 1.1, head: { R: 98, hair: 'short', hairCol: '#6f6f6f', beard: true, beardCol: '#808080', iris: '#4a3a2a', nose: 0.55 } }),
+  physio: mk(M1, { kit: kit('#f2f2f2', BRED, '#2a2f3a', '#ffffff', '#fff'), num: '', name: '', blinkSeed: 0.9, head: { R: 96, hair: 'sidepart', hairCol: '#8a5a2a', iris: '#3a5a7a', nose: 0.4 } }),
+  medic: mk(M1, { kit: kit('#e0461e', '#ffd23f', '#2a2f3a', '#2a2f3a', '#fff'), num: '', name: '' }),
+  berni: mk(M1, { kit: BAY(), num: '', name: '', shoulderW: 86, waistW: 80, head: { R: 106, hair: 'bald', hairCol: '#7a4a22' } }),
+  pat: mk(M1, { kit: BAY(), num: '', name: '' }),
+};
+const SKIN = { kompany: '#6a4430', olise: '#5e3a26', diaz: '#c48c62', nurse: '#f1c7a5', kitman: '#e6b48e', physio: '#dba47c', medic: '#e3b089', berni: '#8b5a2b', pat: '#c98a5e' };
+const CC = {}; for (const k in BASE) CC[k] = Object.assign({}, BASE[k], { arm: BASE[k].arm * 0.82, armW: BASE[k].armW * 1.35, skin: SKIN[k], shade: shadeOf(SKIN[k]) });
+const SC = { kompany: 1.0, olise: 0.97, diaz: 0.97, nurse: 0.92, kitman: 0.95, physio: 0.95, medic: 0.92, berni: 1.0, pat: 0.9 };
+const lay = n => { const C = CC[n], hipY = -C.leg * 0.95, shY = hipY - C.torsoH; return { hipY, shY, fs: [C.shoulderW * 0.8, shY + 30], bs: [-C.shoulderW * 0.72, shY + 30] }; };
+function W2(o, lx, ly) { const s = o.s, f = o.f || 1, r = o.lean || 0, X = lx * s * f, Y = ly * s; return [o.x + X * Math.cos(r) - Y * Math.sin(r), o.y + X * Math.sin(r) + Y * Math.cos(r)]; }
+function reach(n, o, side, tx, ty, bend = 10) { const L = lay(n), p = side === 'f' ? L.fs : L.bs, S = W2(o, p[0], p[1]), r = o.lean || 0, f = o.f || 1;
+  const dx = tx - S[0], dy = ty - S[1], lx = (dx * Math.cos(-r) - dy * Math.sin(-r)) / f, ly = dx * Math.sin(-r) + dy * Math.cos(-r);
+  const a = Math.atan2(lx, ly) * 180 / Math.PI; return [a - bend, a + bend]; }
+function handPos(n, o, side, ang, armK = 1) { const L = lay(n), C = CC[n], p = side === 'f' ? L.fs : L.bs, r = Math.PI / 180, a = C.arm * 0.5 * armK; return W2(o, p[0] + (Math.sin(ang[0] * r) + Math.sin(ang[1] * r)) * a, p[1] + (Math.cos(ang[0] * r) + Math.cos(ang[1] * r)) * a); }
+const shoulderAt = (n, q, side) => { const L = lay(n), p = side === 'f' ? L.fs : L.bs; return W2(q, p[0], p[1]); };
+const needK = (n, q, side, tx, ty) => { const S = shoulderAt(n, q, side); return Math.hypot(tx - S[0], ty - S[1]) / (CC[n].arm * q.s * 0.98); };
+function armTo(n, q, side, tx, ty, armK) { const S = shoulderAt(n, q, side), d = Math.hypot(tx - S[0], ty - S[1]), len = CC[n].arm * q.s * armK; return reach(n, q, side, tx, ty, Math.acos(clamp(d / len, 0, 1)) * 180 / Math.PI); }
+const shortArm = (a, k) => { const b = Math.acos(clamp(1 / k, 0, 1)) * 57.2958; return [a - b, a + b]; };
+const mapPt = (m, x, y) => { const p = m.transformPoint(new DOMPoint(x, y)); return [p.x, p.y]; };
+function inM(m, fn) { ctx.save(); ctx.transform(m.a, m.b, m.c, m.d, m.e, m.f); fn(); ctx.restore(); }
+function CBq(n, o, t, ph = 0) { const k = o.life ?? 1; return Object.assign({ s: SC[n], f: 1 }, o, { x: o.x + Math.sin(t * 0.9 + ph) * 4 * k, y: o.y - (o.hop || 0), lean: (o.lean || 0) + Math.sin(t * 1.3 + ph) * 0.015 * k, sq: (o.sq || 0) + Math.sin(t * 3.1 + ph) * 0.012 * k, tilt: (o.tilt || 0) + Math.sin(t * 1.7 + ph) * 0.05 * k }); }
+const qOf = (n, o, t, ph = 0) => CBq(n, o.s == null ? Object.assign({}, o, { s: SC[n] * (o.k || 1) }) : o, t, ph);
+function charOf(n, o) { let C = CC[n]; if (o.armK || o.kitX || o.headX || o.mummy) { C = Object.assign({}, C); if (o.armK) C.arm = C.arm * o.armK; if (o.kitX) C.kit = Object.assign({}, C.kit, o.kitX); if (o.headX) C.head = Object.assign({}, C.head, o.headX);
+    if (o.mummy) { C.kit = Object.assign({}, C.kit, { shirt: WHITE, sleeve: WHITE, cuff: '#ddd8c8', collar: '#ddd8c8', shorts: WHITE, sock: WHITE, sockShade: '#e2ddd0', sockBand: '#ddd8c8', boot: '#e9e4d6' }); C.skin = WHITE; C.shade = '#e2ddd0'; } } return C; }
+function headM(n, q, t) { const C = charOf(n, q), R = C.head.R, hipY = -C.leg * 0.95, shY = hipY - C.torsoH, headY = shY - R * 0.72, br = Math.sin(t * 3.2 + (C.blinkSeed || 0)), f = q.f || 1, sq = q.sq || 0;
+  return new DOMMatrix().translate(q.x, q.y).rotate(q.lean * 57.2958).scale(q.s * f * (1 + sq), q.s * (1 - sq)).translate(0, headY + br * 2).rotate(q.tilt * 57.2958); }
+const LBL = [];
+function label(txt, x, y, col = '#fff', size = 40) { if (!txt) return; LBL.push([txt, x, y, col, size, ctx.getTransform()]); }
+function flushLabels() { for (const [s, x, y, col, size, m] of LBL) { const p = m.transformPoint(new DOMPoint(x, y)); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; const w = ctx.measureText(s).width / 2 + 14;
+    const px = clamp(p.x, w + 10, 920 - w), py = clamp(p.y, 300, 1640); ctx.fillStyle = 'rgba(10,12,28,.78)'; ctx.beginPath(); ctx.roundRect(px - w, py - size - 2, w * 2, size + 8, 10); ctx.fill(); ctx.fillStyle = col; ctx.fillText(s, px, py + 3); ctx.restore(); } LBL.length = 0; }
+const P = { run: (t, sp = 16, a = 1) => ({ bArm: [-50 * Math.sin(t * sp) * a, -30 * a], fArm: [50 * Math.sin(t * sp) * a, 30 * a], bLeg: [-40 * Math.sin(t * sp) * a, -20 * a], fLeg: [40 * Math.sin(t * sp) * a, 20 * a] }),
+  walk: (t, sp = 9) => ({ bArm: [-25 * Math.sin(t * sp), -12], fArm: [25 * Math.sin(t * sp), 12], bLeg: [-26 * Math.sin(t * sp), -8], fLeg: [26 * Math.sin(t * sp), 8] }),
+  tip: (t, sp = 7) => ({ bArm: [-60, -150], fArm: [70, 160], bLeg: [-30 + 45 * Math.max(0, Math.sin(t * sp)), -60 * Math.max(0, Math.sin(t * sp))], fLeg: [30 + 45 * Math.max(0, -Math.sin(t * sp)), -60 * Math.max(0, -Math.sin(t * sp))] }),
+  stand: (t, a = 1) => ({ bArm: [-18 + hz(t, 0.5) * 6 * a, -8], fArm: [18 - hz(t, 0.5) * 6 * a, 8], bLeg: [-8, -4], fLeg: [8, 4] }),
+  up: { bArm: [-160, -170], fArm: [160, 170], bLeg: [-8, -4], fLeg: [8, 4] }, wave: t => ({ bArm: [-20, -10], fArm: [150 + Math.sin(t * 14) * 25, 175 + Math.sin(t * 14) * 25], bLeg: [-8, -4], fLeg: [8, 4] }),
+  sit: { bArm: [-30, -10], fArm: [30, 10], bLeg: [80, 0], fLeg: [90, 0] }, tuck: { bArm: [60, 150], fArm: [70, 160], bLeg: [110, -20], fLeg: [120, -10] }, lie: { bArm: [-10, 20], fArm: [60, 150], bLeg: [-4, 0], fLeg: [4, 0] } };
+const legs = (o, b = [-8, -4], f = [8, 4]) => Object.assign({ bLeg: b, fLeg: f }, o);
+// code-head expressions
+const KX = { calm: { mouth: 'smile', brow: 0.15, lid: 0.18 }, cam: { mouth: 'smile', brow: 0.22, lid: 0.12, look: [-0.25, 0] }, raised: { mouth: 'smirk', brow: 0.6, browTilt: -0.4, look: [-0.2, 0] },
+  dead: { lid: 0.5, mouth: 'flat', brow: 0.05 }, panic: { mouth: 'shock', brow: 1, noBlink: true, small: true }, focus: { mouth: 'sip', lidTilt: 0.25, browTilt: 0.45, look: [0.8, 0.3], noBlink: true },
+  relief: { eyes: 'happy', mouth: 'smile', brow: 0.3 }, up: { mouth: 'smile', brow: 0.3, look: [0, -1] }, side: { mouth: 'smile', brow: 0.15, look: [0.9, 0], lid: 0.15 }, grin: { eyes: 'happy', mouth: 'grin' },
+  blink: { lid: 1, mouth: 'smile' }, glance: { mouth: 'flat', brow: 0.4, look: [0.95, -0.2], noBlink: true }, talk: { mouth: 'o', brow: 0.2, lid: 0.15 } };
+const OX = { nerv: { mouth: 'wavy', brow: 0.6, browTilt: -0.5, sweat: true, look: [0.3, 0] }, grin: { mouth: 'grin', browTilt: -0.5, brow: 0.4, sweat: true }, gulp: { mouth: 'o', brow: 0.9, browTilt: -0.4, sweat: true, noBlink: true },
+  shut: { lid: 1, mouth: 'grit', browTilt: 0.5, noBlink: true }, peek: { lid: 0.62, mouth: 'grit', look: [0.6, 0], noBlink: true }, jump: { mouth: 'shock', brow: 1, noBlink: true, sweat: true, small: true }, phew: { eyes: 'happy', mouth: 'wavy' },
+  smile: { mouth: 'grin', eyes: 'happy' }, ask: { mouth: 'o', brow: 0.5, look: [0.4, 0] }, polite: { mouth: 'smile', brow: 0.35 }, puzzled: { mouth: 'wavy', browTilt: -0.4, brow: 0.3, look: [0.5, -0.4] },
+  bored: { lid: 0.55, mouth: 'flat', look: [0.6, 0.2] }, happy: { eyes: 'happy', mouth: 'grin' }, dizzy: { eyes: 'dizzy', mouth: 'wavy' } };
+// ---------------- generic heads
+function dotHead(R, hair = '#2a1a10', skin = '#b77b52') { ctx.save(); ctx.fillStyle = skin; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(0, -6, R * 0.92, R * 0.98, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = hair; ctx.beginPath(); ctx.ellipse(0, -R * 0.32, R * 0.95, R * 0.7, 0, Math.PI * 1.0, Math.PI * 2.0); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = INK; for (const x of [-R * 0.05, R * 0.42]) { ctx.beginPath(); ctx.arc(x, R * 0.05, R * 0.1, 0, 7); ctx.fill(); } ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(R * 0.08, R * 0.45); ctx.lineTo(R * 0.32, R * 0.45); ctx.stroke(); ctx.restore(); }
+// medic: dot face, red cap with a white cross, light-blue mask
+function medicHead(R, o = {}) { dotHead(R, '#2a1a10', SKIN.medic); ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 6;
+  if (o.dizzy) { ctx.fillStyle = SKIN.medic; ctx.beginPath(); ctx.ellipse(R * 0.2, R * 0.05, R * 0.45, R * 0.2, 0, 0, 7); ctx.fill(); starsAt(0, -R * 1.2, o.t || 0, 3, R * 0.8, R * 0.16); ctx.lineWidth = 4; for (const x of [-R * 0.05, R * 0.42]) { ctx.beginPath(); ctx.moveTo(x - 10, R * 0.05 - 10); ctx.lineTo(x + 10, R * 0.05 + 10); ctx.moveTo(x + 10, R * 0.05 - 10); ctx.lineTo(x - 10, R * 0.05 + 10); ctx.stroke(); } ctx.lineWidth = 6; }
+  if (o.yawn) { ctx.fillStyle = SKIN.medic; ctx.beginPath(); ctx.ellipse(R * 0.18, R * 0.05, R * 0.42, R * 0.16, 0, 0, 7); ctx.fill(); ctx.lineWidth = 5; for (const x of [-R * 0.05, R * 0.42]) { ctx.beginPath(); ctx.moveTo(x - 12, R * 0.07); ctx.lineTo(x + 12, R * 0.07); ctx.stroke(); } ctx.lineWidth = 6; }
+  ctx.fillStyle = '#e0461e'; ctx.beginPath(); ctx.ellipse(0, -R * 0.42, R * 0.98, R * 0.66, 0, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(R * 0.62, -R * 0.44, R * 0.58, R * 0.13, 0.06, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.fillRect(-R * 0.1, -R * 0.98, R * 0.2, R * 0.44); ctx.fillRect(-R * 0.3, -R * 0.86, R * 0.6, R * 0.17);
+  ctx.fillStyle = o.yawn ? '#5e1414' : '#bfe6f5'; ctx.beginPath(); ctx.roundRect(-R * 0.22, R * 0.24, R * 0.95, R * 0.48, R * 0.2); ctx.fill(); ctx.stroke();
+  if (!o.yawn) { ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.35)'; for (const y of [0.38, 0.5, 0.62]) { ctx.beginPath(); ctx.moveTo(-R * 0.1, R * y); ctx.lineTo(R * 0.6, R * y); ctx.stroke(); } }
+  ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-R * 0.22, R * 0.34); ctx.lineTo(-R * 0.88, R * 0.1); ctx.stroke(); ctx.restore(); }
+// BERNI: round bear head, ears, light muzzle, huge happy eyes
+function bearHead(R, t, o = {}) { ctx.save(); const F = '#8b5a2b', L = '#e2b47a'; ctx.strokeStyle = INK; ctx.lineWidth = 7;
+  for (const sx of [-1, 1]) { ctx.fillStyle = F; ctx.beginPath(); ctx.arc(sx * R * 0.74, -R * 0.8, R * 0.33, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = L; ctx.beginPath(); ctx.arc(sx * R * 0.74, -R * 0.8, R * 0.17, 0, 7); ctx.fill(); }
+  ctx.fillStyle = F; ctx.beginPath(); ctx.ellipse(0, -R * 0.05, R * 1.05, R * 0.98, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = L; ctx.beginPath(); ctx.ellipse(R * 0.18, R * 0.4, R * 0.55, R * 0.42, 0, 0, 7); ctx.fill(); ctx.lineWidth = 5; ctx.stroke();
+  const bl = (Math.floor((t + 0.3) * 5) % 13) === 0;
+  for (const ex of [-R * 0.24, R * 0.5]) { if (bl) { ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(ex - R * 0.2, -R * 0.2); ctx.quadraticCurveTo(ex, -R * 0.32, ex + R * 0.2, -R * 0.2); ctx.stroke(); continue; }
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(ex, -R * 0.22, R * 0.23, R * 0.28, 0, 0, 7); ctx.fill(); ctx.lineWidth = 5; ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ex + R * 0.05, -R * 0.17, R * 0.15, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex + R * 0.1, -R * 0.25, R * 0.055, 0, 7); ctx.fill(); }
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.ellipse(R * 0.2, R * 0.2, R * 0.15, R * 0.1, 0, 0, 7); ctx.fill();
+  ctx.fillStyle = '#5e1414'; ctx.beginPath(); ctx.moveTo(-R * 0.08, R * 0.42); ctx.quadraticCurveTo(R * 0.2, R * (0.86 + (o.open || 0) * 0.15), R * 0.5, R * 0.42); ctx.closePath(); ctx.fill(); ctx.lineWidth = 5; ctx.stroke();
+  ctx.fillStyle = '#e0646a'; ctx.beginPath(); ctx.ellipse(R * 0.21, R * 0.62, R * 0.12, R * 0.07, 0, 0, 7); ctx.fill(); ctx.restore(); }
+// back-on head (patients, never a face): ears, nape, hair cap, optional head bandage
+function backHead(R, hair, skin, o = {}) { ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.fillStyle = skin; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sx * R * 0.95, R * 0.1, R * 0.18, R * 0.25, 0, 0, 7); ctx.fill(); ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(0, R * 0.5, R * 0.5, R * 0.45, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = hair; ctx.beginPath(); ctx.ellipse(0, -R * 0.12, R * 0.98, R * 0.95, 0, 0, 7); ctx.fill(); ctx.stroke();
+  if (o.band) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.rect(-R * 0.98, -R * 0.35, R * 1.96, R * 0.3); ctx.fill(); ctx.stroke(); ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 3; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(i * R * 0.25, -R * 0.35); ctx.lineTo(i * R * 0.25 + R * 0.12, -R * 0.05); ctx.stroke(); } }
+  ctx.restore(); }
+// toilet-paper mummy head (eyes peeking through a gap)
+function mummyHead(R, t, o = {}) { ctx.save(); ctx.fillStyle = WHITE; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(0, -6, R * 1.0, R * 1.02, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(120,110,90,.45)'; ctx.lineWidth = 4; for (let i = 0; i < 7; i++) { const y = -R * 0.85 + i * R * 0.28; ctx.beginPath(); ctx.moveTo(-R * 0.95, y + R * 0.12); ctx.quadraticCurveTo(0, y - R * 0.08, R * 0.95, y + R * 0.05); ctx.stroke(); }
+  ctx.fillStyle = o.skin || '#6a4430'; ctx.beginPath(); ctx.roundRect(-R * 0.45, -R * 0.24, R * 1.25, R * 0.36, R * 0.1); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.stroke();
+  const sh = o.shut; for (const ex of [-R * 0.12, R * 0.45]) { if (sh) { ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(ex - 16, -R * 0.06); ctx.lineTo(ex + 16, -R * 0.06); ctx.stroke(); continue; } ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex, -R * 0.06, R * 0.14, 0, 7); ctx.fill(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(ex + R * 0.04 + Math.sin(t * 9) * R * 0.03, -R * 0.06, R * 0.075, 0, 7); ctx.fill(); }
+  if (o.sweat) sweatDrop(R * 0.95, -R * 0.5, (t * 1.4) % 1); ctx.restore(); }
+// CB: draw one character. o: x,y (feet), s | k (x SC), f, lean, sq, tilt, hop, pose, expr, hands, armK, post(R), label, back, mummy, noHead
+function CB(n, o, t, ph = 0) { if (o.s == null) o = Object.assign({}, o, { s: SC[n] * (o.k || 1) }); const life = o.life ?? 1, pose = o.pose || P.stand(t + ph, life);
+  const q = CBq(n, o, t, ph), C = charOf(n, q), code = CODEH.has(n), ex = o.expr || KX.calm; let hf;
+  if (o.noHead) hf = () => {};
+  else if (o.mummy) hf = R => mummyHead(R, t, { skin: SKIN[n], shut: o.shut, sweat: o.sweat });
+  else if (n === 'medic') hf = R => medicHead(R, Object.assign({ t }, o.mh || {}));
+  else if (n === 'berni') hf = R => bearHead(R, t, o.bh || {});
+  else if (o.back || n === 'pat') hf = R => backHead(R, o.hair || '#2a1a10', C.skin, { band: o.band });
+  chibi.draw(ctx, C, pose, code && !hf ? ex : 'neutral', q.x, q.y, q.s, { f: q.f, lean: q.lean, sq: q.sq, headTilt: q.tilt, hands: o.hands, headFn: hf, still: o.still });
+  if (o.post) inM(headM(n, q, t), () => o.post(C.head.R));
+  if (o.label) { const tp = headTop(n, q); label(o.label, tp[0], tp[1] - 10, o.labCol || '#fff', 38); }
+  return q; }
+const headTop = (n, q) => W2(q, 0, lay(n).shY - 72 - 128 * (n === 'berni' ? 1.25 : 1));
+const faceAt = (n, q) => W2(q, 0, lay(n).shY - 72);
+function sweatDrop(x, y, k) { ctx.save(); ctx.fillStyle = '#9fdcff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, y - 30 + k * 60); ctx.quadraticCurveTo(x + 22, y + 10 + k * 60, x, y + 22 + k * 60); ctx.quadraticCurveTo(x - 22, y + 10 + k * 60, x, y - 30 + k * 60); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function emoji(s, x, y, size, a = 1, rot = 0) { if (a <= 0) return; ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y); ctx.rotate(rot); ctx.font = `${size}px serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 0); ctx.restore(); }
+function rect(x, y, w, h, fill, stroke = INK, lw = 6, r = 0) { ctx.save(); ctx.fillStyle = fill; ctx.beginPath(); if (r) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } ctx.restore(); }
+function txt(s, x, y, size, col = '#fff', o = {}) { ctx.save(); ctx.font = `400 ${size}px ${o.font || FONT}`; ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'middle'; if (o.stroke !== false) { ctx.lineJoin = 'round'; ctx.lineWidth = o.lw || Math.max(4, size * 0.14); ctx.strokeStyle = o.stroke || INK; ctx.strokeText(s, x, y); } ctx.fillStyle = col; ctx.fillText(s, x, y); ctx.restore(); }
+function heart(x, y, r, col = '#ff3b6b', rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2, r * 0.12); ctx.beginPath(); ctx.moveTo(0, r * 0.9); ctx.bezierCurveTo(-r * 1.4, -r * 0.1, -r * 0.7, -r * 1.1, 0, -r * 0.4); ctx.bezierCurveTo(r * 0.7, -r * 1.1, r * 1.4, -r * 0.1, 0, r * 0.9); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function dust(x, y, t, t0, n = 1) { FX.burst(ctx, 'dust', x, y, t, t0, { n: Math.round(14 * n) }); }
+function noodleArm(a, b, skin, sleeve, hand = 'open', w = 30, hang = null) { ctx.save(); ctx.lineCap = 'round'; const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - 40; ctx.strokeStyle = INK; ctx.lineWidth = w + 14; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(mx, my, b[0], b[1]); ctx.stroke(); ctx.strokeStyle = skin; ctx.lineWidth = w; ctx.stroke(); ctx.strokeStyle = sleeve; ctx.lineWidth = w * 1.3; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(lerp(a[0], b[0], 0.3), lerp(a[1], b[1], 0.3)); ctx.stroke(); RIG2.hand(ctx, b[0], b[1], w * 0.85, skin, hand, hang ?? Math.atan2(b[0] - mx, b[1] - my), INK); ctx.restore(); }
+// siren blue light sweep (screen space), k = strength
+const SIRENS = [[T.siren1, 2.3], [T.wallCrash - 0.35, 1.9], [T.siren3, 2.7], [T.siren6a, 0.9], [T.siren6b, 0.7], [T.siren6c, 0.5], [T.sirenAll, 1.6]];
+
+// =================================== shared props ===================================
+const FLOOR = 1470;
+function jagPath(x0, y0, x1, y1, seed, amp = 30) { const R = rng(seed), pts = [], n = 9;
+  for (let i = 0; i <= n; i++) pts.push([lerp(x0, x1, i / n), y0 + (R() - 0.5) * amp]); for (let i = 1; i <= n; i++) pts.push([x1 + (R() - 0.5) * amp, lerp(y0, y1, i / n)]);
+  for (let i = n - 1; i >= 0; i--) pts.push([lerp(x0, x1, i / n), y1 + (R() - 0.5) * amp * 0.3]); for (let i = n - 1; i >= 1; i--) pts.push([x0 + (R() - 0.5) * amp, lerp(y0, y1, i / n)]);
+  ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); }
+function outside(x0, y0, x1, y1, t) { const g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#7cc3f2'); g.addColorStop(1, '#d8efff'); ctx.fillStyle = g; ctx.fillRect(x0 - 50, y0 - 50, x1 - x0 + 100, y1 - y0 + 100);
+  ctx.fillStyle = '#fff'; for (let i = 0; i < 3; i++) { const cx = x0 + 60 + i * 160 + Math.sin(t * 0.5 + i) * 10, cy = y0 + 60 + i * 30; ctx.beginPath(); ctx.arc(cx, cy, 26, 0, 7); ctx.arc(cx + 30, cy - 10, 30, 0, 7); ctx.arc(cx + 60, cy, 24, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#9aa3ad'; ctx.fillRect(x0 - 50, y1 - 120, x1 - x0 + 100, 140); ctx.fillStyle = '#6dbb5a'; ctx.fillRect(x0 - 50, y1 - 150, x1 - x0 + 100, 34); }
+// the dressing room. o: ceil (y), roof (0 none, 0..1 ripping, >=1 open hole), door {x, swing, side}, hole [x0,x1] (wall hole), poster [x,y,rot], amb (draw fn shown through the hole)
+function room(t, o = {}) { const CY = o.ceil ?? 300;
+  ctx.fillStyle = '#e6eaf0'; ctx.fillRect(-900, CY - 10, W + 1800, FLOOR - CY + 10);
+  ctx.strokeStyle = 'rgba(120,135,150,.22)'; ctx.lineWidth = 3; for (let y = CY + 180; y < FLOOR; y += 70) { ctx.beginPath(); ctx.moveTo(-900, y); ctx.lineTo(W + 900, y); ctx.stroke(); }
+  rect(-900, CY + 90, W + 1800, 64, BRED, INK, 5, 0); for (let i = -2; i < 4; i++) txt('FC BAYERN · DRESSING ROOM', 140 + i * 620 + (o.bandX || 0), CY + 124, 36, '#fff', { stroke: false });
+  // lockers (blank plates: no names on lockers)
+  for (let i = -3; i < 11; i++) { const x = i * 150 - 40, y0 = CY + 210; rect(x, y0, 140, FLOOR - y0 - 24, '#b3001e', INK, 6, 6); for (let v = 0; v < 4; v++) rect(x + 30, y0 + 30 + v * 18, 80, 7, '#7d0015', null, 0, 3); rect(x + 35, y0 + 120, 70, 30, '#f2e9d8', INK, 3, 4); ctx.fillStyle = '#e8c547'; ctx.beginPath(); ctx.arc(x + 118, y0 + 320, 7, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#5b4632'; ctx.fillRect(-900, FLOOR - 26, W + 1800, 26);
+  // floor
+  const g = ctx.createLinearGradient(0, FLOOR, 0, 2100); g.addColorStop(0, '#56657a'); g.addColorStop(1, '#2b3442'); ctx.fillStyle = g; ctx.fillRect(-900, FLOOR, W + 1800, 1400);
+  ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 4; for (let i = -12; i < 14; i++) { ctx.beginPath(); ctx.moveTo(540 + i * 90, FLOOR); ctx.lineTo(540 + i * 260, 2200); ctx.stroke(); } for (const y of [1560, 1680, 1830]) { ctx.beginPath(); ctx.moveTo(-900, y); ctx.lineTo(W + 900, y); ctx.stroke(); }
+  // ceiling + strip lights + the roof hole
+  ctx.fillStyle = '#3a404c'; ctx.fillRect(-900, -1200, W + 1800, CY + 1200); ctx.fillStyle = '#2a2f38'; ctx.fillRect(-900, CY - 14, W + 1800, 14);
+  for (let i = -2; i < 6; i++) { const lx = i * 360 - 60, on = !(o.roof > 0 && lx > 180 && lx < 820); if (!on) continue; rect(lx, CY - 70, 230, 28, '#fffbe6', INK, 4, 10); ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#fff9d0'; ctx.beginPath(); ctx.moveTo(lx, CY - 42); ctx.lineTo(lx + 230, CY - 42); ctx.lineTo(lx + 300, CY + 140); ctx.lineTo(lx - 70, CY + 140); ctx.fill(); ctx.restore(); }
+  if (o.roof > 0) { const k = Math.min(1, o.roof); ctx.save(); jagPath(230, -1300, 850, CY - 4, 77, 40); ctx.clip(); const sg = ctx.createLinearGradient(0, -400, 0, CY); sg.addColorStop(0, '#5aa8e6'); sg.addColorStop(1, '#cfeaff'); ctx.fillStyle = sg; ctx.fillRect(200, -1300, 700, CY + 1300);
+      ctx.fillStyle = '#fff'; for (let i = 0; i < 3; i++) { const cx = 300 + i * 200 + Math.sin(t * 0.4 + i) * 20, cy = CY - 160 - i * 40; ctx.beginPath(); ctx.arc(cx, cy, 30, 0, 7); ctx.arc(cx + 36, cy - 12, 36, 0, 7); ctx.arc(cx + 72, cy, 28, 0, 7); ctx.fill(); } ctx.restore();
+    ctx.save(); jagPath(230, -1300, 850, CY - 4, 77, 40); ctx.strokeStyle = '#9aa3ad'; ctx.lineWidth = 16; ctx.stroke(); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke(); ctx.restore();
+    if (k < 1) { ctx.save(); ctx.translate(850, CY); ctx.rotate(-k * 2.4); ctx.translate(-k * 300, -k * 500); rect(-620, -60, 620, 60, '#3a404c', INK, 6, 0); rect(-560, -40, 230, 24, '#fffbe6', INK, 4, 8); ctx.restore(); } }
+  // swing door
+  if (o.door) { const d = o.door, x = d.x, sw = d.swing || 0; rect(x - 12, 930, 184, FLOOR - 930, '#8a929c', INK, 6, 4); ctx.fillStyle = '#1b1f27'; ctx.fillRect(x, 942, 160, FLOOR - 950);
+    const hx = d.side === 'L' ? x : x + 160, sc = Math.cos(sw); ctx.save(); ctx.translate(hx, 0); ctx.scale((d.side === 'L' ? 1 : -1) * Math.max(0.06, Math.abs(sc)), 1); rect(0, 944, 160, FLOOR - 952, '#c9d2dc', INK, 6, 4); ctx.fillStyle = '#9fd3ff'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(80, 1080, 38, 0, 7); ctx.fill(); ctx.stroke(); rect(20, 1240, 120, 22, '#8a929c', INK, 3, 8); ctx.restore();
+    if (d.sign) { ctx.save(); ctx.translate(x + 80, 905); ctx.scale(1, d.signK ?? 1); rect(-100, -26, 200, 52, '#fffaf0', INK, 4, 6); txt(d.sign, 0, 2, 30, INK, { stroke: false }); ctx.restore(); } }
+  if (o.poster) { const [px, py, pr] = o.poster; ctx.save(); ctx.translate(px, py); ctx.rotate(pr || 0); rect(-80, -105, 160, 210, '#fffaf0', INK, 5, 6); rect(-80, -105, 160, 46, '#e11d2a', INK, 5, [6, 6, 0, 0]); txt('FIRE', 0, -82, 34, '#fff', { stroke: false }); txt('SAFETY', 0, -30, 32, '#e11d2a', { stroke: false }); emoji('🧯', 0, 40, 64); ctx.restore(); }
+  if (o.hole) { const [x0, x1] = o.hole, y0 = o.holeY || 980; ctx.save(); jagPath(x0, y0, x1 + 200, FLOOR + 30, 31, 60); ctx.clip(); outside(x0, y0, x1 + 200, FLOOR + 30, t); if (o.amb) o.amb(); ctx.restore();
+    ctx.save(); jagPath(x0, y0, x1 + 200, FLOOR + 30, 31, 60); ctx.strokeStyle = '#b5523a'; ctx.lineWidth = 22; ctx.stroke(); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke(); ctx.restore();
+    ctx.strokeStyle = INK; ctx.lineWidth = 4; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(x0 - 10, y0 + 80 + i * 90); ctx.lineTo(x0 - 50 - i * 8, y0 + 100 + i * 90); ctx.lineTo(x0 - 70, y0 + 140 + i * 90); ctx.stroke(); } } }
+function brick(x, y, rot, s = 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); rect(-34, -16, 68, 32, '#b5523a', INK, 4, 3); ctx.fillStyle = 'rgba(0,0,0,.15)'; ctx.fillRect(-30, 2, 60, 10); ctx.restore(); }
+// ---- the tactics board. Local: 580 x 500 (main 0..480, bench column 490..580). Slots in a 4-4-2 facing right (GK at left).
+const BS = { GK: [55, 275], D1: [165, 110], D2: [165, 220], D3: [165, 330], D4: [165, 440], M1: [285, 110], M2: [285, 220], M3: [285, 330], M4: [285, 440], S1: [410, 220], S2: [410, 330] };
+const COLX = 535, COLY = [100, 170, 240, 310, 380], COLN = ['MUSIALA', 'DAVIES', 'SAIBARI', 'GNABRY', 'NEUER'];
+const bW = (bx, by, s, p) => [bx + p[0] * s, by + p[1] * s];
+function magnet(x, y, name, o = {}) { const w = o.w || 96, h = o.h || 40; ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); const s = o.s || 1; ctx.scale(s * (o.sx ?? 1), s); if (o.alpha != null) ctx.globalAlpha *= clamp(o.alpha);
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.roundRect(-w / 2 + 4, -h / 2 + 5, w, h, 10); ctx.fill();
+  ctx.fillStyle = o.blank ? '#fff' : (o.col || BRED); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 10); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fillRect(-w / 2 + 8, -h / 2 + 5, w - 16, 4);
+  if (o.pillow) rect(-w / 2 - 6, -h * 0.55, 26, h * 0.7, '#fff', INK, 3, 8);
+  if (name) { let fs = h * 0.74; ctx.font = `400 ${fs}px ${FONT}`; const mw = ctx.measureText(name).width; if (mw > w - 12) fs *= (w - 12) / mw; ctx.font = `400 ${fs}px ${FONT}`; ctx.fillStyle = o.blank ? INK : '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(name, 0, 2); }
+  if (o.kStroke != null) { ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-8, -h * 0.34); ctx.lineTo(-8, -h * 0.34 + h * 0.68 * clamp(o.kStroke)); ctx.stroke(); if (o.kStroke > 1) { ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(-8 + 16 * clamp(o.kStroke - 1), -h * 0.34 * clamp(o.kStroke - 1)); ctx.stroke(); } }
+  if (o.band) { const k = clamp(o.band); ctx.save(); ctx.beginPath(); ctx.rect(-w / 2 - 4, -h / 2 - 6, w * 0.22 * k + 4, h + 12); ctx.clip(); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.rect(-w / 2 - 3, -h / 2 - 3, w * 0.22 + 3, h + 6); ctx.fill(); ctx.stroke(); ctx.strokeStyle = 'rgba(0,0,0,.3)'; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-w / 2 + i * 6, -h / 2); ctx.lineTo(-w / 2 + i * 6 + 8, h / 2); ctx.stroke(); } ctx.restore(); }
+  if (o.blanket) { const k = clamp(o.blanket); ctx.fillStyle = '#7fb8f0'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(w * 0.18, -h / 2 - 4, w * 0.36 * k, h + 8, 8); ctx.fill(); ctx.stroke(); }
+  if (o.newS) { const k = clamp(o.newS); ctx.save(); ctx.translate(w / 2 - 6, -h / 2 - 4); ctx.scale(eBack(k), eBack(k)); ctx.rotate(0.2); star(0, 0, 30, '#ffd23f'); txt('NEW!', 0, 2, 16, BRED, { stroke: '#fff', lw: 3 }); ctx.restore(); }
+  ctx.restore(); }
+function hiddenSheet(bx, by, s) { ctx.save(); ctx.translate(bx + 470 * s, by - 30 * s); ctx.rotate(0.14); ctx.scale(s, s); rect(-110, -60, 220, 120, '#fff8dc', INK, 4, 4); txt('TUE 8 DEC', 0, -30, 26, '#1d3f8a', { stroke: false }); txt('SLAVIA PRAGUE', 0, 0, 24, '#1d3f8a', { stroke: false }); txt('help', 60, 34, 16, '#c0281c', { stroke: false, font: 'Inter' }); ctx.restore(); }
+// mags: [name, lx, ly, opts] in board-local coords. o: s, floor (world y of the wheels), spin (scaleX), noCol
+function board(bx, by, t, mags = [], o = {}) { const s = o.s || 1, fl = ((o.floor ?? (by + 560 * s)) - by) / s, sp = o.spin ?? 1; hiddenSheet(bx, by, s); ctx.save(); ctx.translate(bx, by); ctx.scale(s, s);
+  for (const lx of [70, 510]) { rect(lx - 11, 495, 22, fl - 520, '#8a929c', INK, 5, 4); rect(lx - 40, fl - 34, 80, 14, '#8a929c', INK, 4, 6); for (const wx of [-28, 28]) { ctx.fillStyle = '#222'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(lx + wx, fl - 10, 13, 0, 7); ctx.fill(); ctx.stroke(); } }
+  ctx.translate(290, 0); ctx.scale(Math.sign(sp || 1) * Math.max(0.04, Math.abs(sp)), 1); ctx.translate(-290, 0);
+  if (sp < 0) { rect(-12, -12, 604, 524, '#9aa3ad', INK, 7, 14); ctx.strokeStyle = '#7a838d'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(20, 20); ctx.lineTo(560, 480); ctx.moveTo(560, 20); ctx.lineTo(20, 480); ctx.stroke(); ctx.restore(); return; }
+  rect(-12, -12, 604, 524, '#c9ced6', INK, 7, 14); rect(0, 56, 480, 444, '#3f9d4a', INK, 4, 4); rect(490, 56, 90, 444, '#eef1f5', INK, 4, 4);
+  ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 4; ctx.strokeRect(14, 70, 452, 416); ctx.beginPath(); ctx.moveTo(240, 70); ctx.lineTo(240, 486); ctx.stroke(); ctx.beginPath(); ctx.arc(240, 278, 50, 0, 7); ctx.stroke(); ctx.strokeRect(14, 190, 70, 176); ctx.strokeRect(396, 190, 70, 176);
+  rect(0, 0, 580, 56, BRED, INK, 5, [8, 8, 0, 0]); txt('FRI 4 DEC · PADERBORN', 290, 30, 40, '#fff', { lw: 6 }); txt('BENCH', COLX, 74, 20, '#556', { stroke: false });
+  ctx.save(); ctx.setLineDash([8, 7]); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 3; for (const k in BS) { const [x, y] = BS[k]; ctx.beginPath(); ctx.roundRect(x - 48, y - 20, 96, 40, 10); ctx.stroke(); } ctx.strokeStyle = 'rgba(80,90,110,.6)'; for (const y of COLY) { ctx.beginPath(); ctx.roundRect(COLX - 42, y - 17, 84, 34, 9); ctx.stroke(); } ctx.restore();
+  for (const [nm, x, y, mo] of mags) magnet(x, y, nm, mo || {});
+  ctx.restore(); }
+// ---- stretcher: y = mattress top; wheels on the floor at y + 175
+function stretcher(cx, y, t, o = {}) { const L = o.len || 340, roll = o.roll || 0; ctx.save(); ctx.translate(cx, y); ctx.rotate(o.rot || 0); ctx.scale(o.s || 1, o.s || 1);
+  if (!o.noLegs) { ctx.lineCap = 'round'; for (const [w, c] of [[16, INK], [9, '#9aa3ad']]) { ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(-L * 0.36, 20); ctx.lineTo(L * 0.3, 158); ctx.moveTo(L * 0.36, 20); ctx.lineTo(-L * 0.3, 158); ctx.stroke(); }
+    for (const sx of [-1, 1]) { const wx = sx * L * 0.36, wy = 160; ctx.fillStyle = '#222'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(wx, wy, 17, 0, 7); ctx.fill(); ctx.stroke(); ctx.strokeStyle = '#bbb'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(wx + Math.cos(roll) * 12, wy + Math.sin(roll) * 12); ctx.lineTo(wx - Math.cos(roll) * 12, wy - Math.sin(roll) * 12); ctx.stroke(); } }
+  rect(-L / 2 - 20, 6, L + 40, 16, '#aab2bc', INK, 5, 8); for (const sx of [-1, 1]) rect(sx * (L / 2 + 22) - 18, 4, 36, 14, '#636b75', INK, 4, 6);
+  rect(-L / 2, -24, L, 34, '#f3f6fa', INK, 6, 14); rect(-L / 2 + 6, -14, L - 12, 8, '#e11d2a', null, 0, 4);
+  if (o.cargo) o.cargo(); ctx.restore(); }
+// two medics carrying a stretcher. cx = stretcher centre, y = feet. o: dir (facing), run 0..1, sp, half, f [L,R], arms [fnL, fnR], lean, cargo, mh (medic head opts), roll
+function crew(cx, t, o = {}) { const dir = o.dir ?? -1, y = o.y ?? 1615, k = o.k ?? 1, half = (o.half ?? 225) * k, run = o.run ?? 1, sp = o.sp ?? 20, L = 340;
+  const hopA = Math.abs(Math.sin(t * sp)) * 16 * run * k, bedY = y - 192 * k - hopA * 0.4 + (o.dy || 0);
+  const out = {};
+  [[cx - half, 0], [cx + half, 1]].forEach(([mx, i]) => { const f = (o.f && o.f[i]) || dir, tt = t + i * 0.13;
+    const base = { x: mx, y, k, f, hop: Math.abs(Math.sin(tt * sp)) * 16 * run * k + (o.hop ? o.hop[i] || 0 : 0), lean: o.lean != null ? (Array.isArray(o.lean) ? o.lean[i] : o.lean) : dir * 0.1 * run, mh: o.mh ? o.mh[i] : null };
+    const q = qOf('medic', base, t, i * 1.7), hx = cx + (i ? 1 : -1) * (L / 2 + 22) * k, hy = bedY + 12 * k;
+    let pose = run > 0 ? P.run(tt, sp, run) : P.stand(tt), hands = { f: 'grab', b: 'grab' }, aK = 1;
+    const custom = o.arms && o.arms[i] ? o.arms[i](q) : null;
+    if (custom) { pose = Object.assign({}, pose, custom.pose); hands = custom.hands || hands; aK = custom.aK || 1; }
+    else if (!o.free) { aK = Math.max(1, needK('medic', q, 'f', hx, hy), needK('medic', q, 'b', hx, hy)); pose = Object.assign({}, pose, { fArm: armTo('medic', q, 'f', hx, hy, aK), bArm: armTo('medic', q, 'b', hx, hy, aK) }); }
+    if (run > 0.4 && !o.noDust) dust(mx, y, t, Math.floor(tt * sp / Math.PI) * Math.PI / sp, 0.35);
+    out[i ? 'R' : 'L'] = CB('medic', Object.assign(base, { pose, hands, armK: aK }), t, i * 1.7); });
+  stretcher(cx, bedY, t, { s: k, roll: o.roll || 0, cargo: o.cargo, rot: o.rot });
+  if (run > 0.6 && !o.noStreak) { ctx.save(); ctx.globalAlpha = 0.6 * run; speedStreaks(cx - dir * (half + 120), y - 260 * k, -dir, t, 6, 220); ctx.restore(); }
+  out.bed = [cx, bedY]; return out; }
+// ---- ambulance (side view, cab on the right). x0 = rear end, y = ground. o: doors 0..1, tally, beacon, poster
+function ambulance(x0, y, s, t, o = {}) { ctx.save(); ctx.translate(x0, y); ctx.scale(s, s); ctx.rotate(o.rot || 0);
+  const bo = o.bounce || 0; ctx.translate(0, -bo);
+  rect(0, -340, 560, 280, '#fafafa', INK, 7, 18); ctx.fillStyle = '#fafafa'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(556, -300); ctx.lineTo(680, -300); ctx.lineTo(760, -190); ctx.lineTo(770, -70); ctx.lineTo(556, -60); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#9fd3ff'; ctx.beginPath(); ctx.moveTo(600, -285); ctx.lineTo(670, -285); ctx.lineTo(735, -195); ctx.lineTo(600, -195); ctx.closePath(); ctx.fill(); ctx.stroke();
+  for (let i = 0; i < 12; i++) rect(i * 64, -176, 32, 30, i % 2 ? '#ff7a1a' : '#1d4ed8', null, 0, 0); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.strokeRect(0, -176, 766, 30);
+  txt('AMBULANCE', 330, -240, 64, '#e11d2a', { stroke: '#fff', lw: 6 }); ctx.save(); ctx.translate(470, -110); ctx.fillStyle = '#e11d2a'; ctx.fillRect(-12, -36, 24, 72); ctx.fillRect(-36, -12, 72, 24); ctx.restore();
+  const on = Math.floor(t * 8) % 2; for (const [bx, by] of [[60, -350], [620, -312]]) { rect(bx - 30, by - 22, 60, 28, on ? '#3fa0ff' : '#1d4ed8', INK, 4, 8); if (on && (o.beacon ?? 1)) { ctx.save(); ctx.globalAlpha = 0.35; ctx.fillStyle = '#7fc4ff'; ctx.beginPath(); ctx.arc(bx, by - 8, 70, 0, 7); ctx.fill(); ctx.restore(); } }
+  for (const wx of [130, 620]) { ctx.fillStyle = '#222'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(wx, -50, 52, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#bbb'; ctx.beginPath(); ctx.arc(wx, -50, 20, 0, 7); ctx.fill(); ctx.strokeStyle = '#777'; ctx.lineWidth = 4; const a = (o.roll || 0); ctx.beginPath(); ctx.moveTo(wx + Math.cos(a) * 44, -50 + Math.sin(a) * 44); ctx.lineTo(wx - Math.cos(a) * 44, -50 - Math.sin(a) * 44); ctx.stroke(); }
+  // rear doors (the end facing the room): dark inside + two leaves swinging out
+  const dk = clamp(o.doors || 0); ctx.fillStyle = '#20242c'; ctx.fillRect(10, -330, 150, 262); ctx.fillStyle = '#39404c'; ctx.fillRect(30, -300, 110, 14); ctx.fillRect(30, -230, 110, 14);
+  { const sc = lerp(1, -0.9, dk); ctx.save(); ctx.translate(10, 0); ctx.scale(Math.sign(sc) * Math.max(0.05, Math.abs(sc)), 1); rect(0, -330, 150, 262, '#f3f3f3', INK, 6, 6); rect(18, -310, 110, 70, '#9fd3ff', INK, 4, 6); rect(0, -176, 150, 30, '#ff7a1a', INK, 3, 0); ctx.fillStyle = '#e11d2a'; ctx.fillRect(63, -136, 24, 60); ctx.fillRect(45, -118, 60, 24); ctx.restore();
+    if (dk < 0.3 && o.tally) txt('TRIPS: ' + o.tally, 85, -215, 28, INK, { stroke: '#fff', lw: 4 }); }
+  if (o.poster) { ctx.save(); ctx.translate(-20, -200); ctx.rotate(-0.3 + Math.sin(t * 22) * 0.25); rect(-80, -100, 120, 160, '#fffaf0', INK, 4, 6); rect(-80, -100, 120, 36, '#e11d2a', INK, 4, 0); txt('FIRE', -20, -82, 26, '#fff', { stroke: false }); emoji('🧯', -20, -10, 50); ctx.restore(); }
+  if (o.dent) { ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, -330); ctx.lineTo(40, -290); ctx.lineTo(10, -250); ctx.lineTo(50, -200); ctx.stroke(); }
+  ctx.restore(); }
+// ---- rescue helicopter. (x,y) = cabin centre. o: rot, droop, s
+function heli(x, y, s, t, o = {}) { ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.scale(s * (o.fl || 1), s);
+  ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.fillStyle = '#e3262e'; ctx.beginPath(); ctx.moveTo(90, -50); ctx.lineTo(380, -40); ctx.lineTo(380, -10); ctx.lineTo(90, 30); ctx.closePath(); ctx.fill(); ctx.stroke();
+  rect(360, -110, 44, 90, '#e3262e', INK, 6, 10); ctx.save(); ctx.translate(382, -60); ctx.scale(1, Math.cos(t * 60)); ctx.fillStyle = 'rgba(220,220,220,.7)'; ctx.beginPath(); ctx.ellipse(0, 0, 14, 60, 0, 0, 7); ctx.fill(); ctx.restore();
+  for (const sx of [-90, 60]) { ctx.beginPath(); ctx.moveTo(sx, 70); ctx.lineTo(sx - 10, 118); ctx.stroke(); } ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-150, 120); ctx.lineTo(120, 120); ctx.quadraticCurveTo(150, 120, 160, 100); ctx.stroke(); ctx.lineWidth = 7;
+  ctx.fillStyle = '#e3262e'; ctx.beginPath(); ctx.ellipse(0, 0, 160, 100, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#9fd3ff'; ctx.beginPath(); ctx.ellipse(-80, -10, 70, 62, -0.2, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.ellipse(-100, -35, 18, 10, -0.6, 0, 7); ctx.fill();
+  rect(-20, 30, 150, 24, '#fff', null, 0, 6); txt('RESCUE', 55, 43, 26, BRED, { stroke: false });
+  rect(-10, -125, 20, 30, '#555', INK, 5, 4);
+  if (o.droop) { ctx.strokeStyle = '#333'; ctx.lineWidth = 12; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, -120); ctx.quadraticCurveTo(sx * 150, -120, sx * 260, -20 + Math.sin(t * 3 + sx) * 6); ctx.stroke(); } }
+  else { const bl = Math.cos(t * 40); ctx.fillStyle = 'rgba(200,205,215,.45)'; ctx.beginPath(); ctx.ellipse(0, -125, 330, 26, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#333'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(-320 * bl, -125); ctx.lineTo(320 * bl, -125); ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(40,40,40,.5)'; ctx.beginPath(); ctx.moveTo(-320 * Math.sin(t * 40), -125); ctx.lineTo(320 * Math.sin(t * 40), -125); ctx.stroke(); }
+  ctx.fillStyle = Math.floor(t * 6) % 2 ? '#3fa0ff' : '#1d4ed8'; ctx.beginPath(); ctx.arc(0, -102, 9, 0, 7); ctx.fill();
+  ctx.restore(); }
+function winch(x0, y0, x1, y1, kind, t) { ctx.save(); ctx.strokeStyle = '#333'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+  if (kind === 'basket') { ctx.translate(x1, y1); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-90, 40); ctx.moveTo(0, 0); ctx.lineTo(90, 40); ctx.stroke(); ctx.fillStyle = '#ff9a1a'; ctx.beginPath(); ctx.moveTo(-100, 40); ctx.lineTo(100, 40); ctx.lineTo(80, 100); ctx.lineTo(-80, 100); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 3; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(i * 25, 42); ctx.lineTo(i * 20, 98); ctx.stroke(); } }
+  else { ctx.translate(x1, y1); ctx.strokeStyle = INK; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 30); ctx.arc(18, 30, 18, Math.PI, 0.2, true); ctx.stroke(); ctx.strokeStyle = '#c9ced6'; ctx.lineWidth = 6; ctx.stroke(); }
+  ctx.restore(); }
+function clipboard(x, y, rot, s = 1, flutter = 0, t = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); rect(-38, -50, 76, 100, '#b07a42', INK, 5, 8); rect(-30, -40, 60, 84, '#fff', INK, 3, 3);
+  if (flutter) { ctx.save(); ctx.translate(0, -40); ctx.rotate(-flutter * (0.6 + Math.sin(t * 30) * 0.3)); rect(-30, 0, 60, 70, '#fff', INK, 3, 3); ctx.restore(); }
+  ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-20, -18 + i * 16); ctx.lineTo(20, -18 + i * 16); ctx.stroke(); } rect(-16, -58, 32, 16, '#c0281c', INK, 3, 4); ctx.restore(); }
+function paper(x, y, rot, s = 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); rect(-30, -38, 60, 76, '#fff', INK, 3, 2); ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 2; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-20, -20 + i * 13); ctx.lineTo(20, -20 + i * 13); ctx.stroke(); } ctx.restore(); }
+function bandageRoll(x, y, rot = 0, s = 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(0, 0, 34, 34, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, 12, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(30, 14); ctx.quadraticCurveTo(80, 30, 120, 18); ctx.lineTo(120, 40); ctx.quadraticCurveTo(80, 50, 26, 26); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function tpRoll(x, y, rot = 0, s = 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); rect(-34, -40, 68, 80, '#fff', INK, 4, 10); ctx.fillStyle = '#c9b48a'; ctx.beginPath(); ctx.ellipse(0, -40, 14, 6, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function kitBasket(x, y, s = 1, t = 0) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(-40 + i * 40, -60); ctx.rotate(-0.3 + i * 0.3 + Math.sin(t * 4 + i) * 0.05); rect(-24, -30, 48, 60, ['#ff7a1a', '#ffd23f', BRED][i], INK, 4, 6); ctx.restore(); } ctx.fillStyle = '#2f6fe0'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-80, -60); ctx.lineTo(80, -60); ctx.lineTo(66, 0); ctx.lineTo(-66, 0); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 3; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(i * 26, -54); ctx.lineTo(i * 22, -6); ctx.stroke(); } ctx.restore(); }
+function squeakBall(x, y, r, sq = 0) { ctx.save(); ctx.translate(x, y); ctx.scale(1 + sq * 0.3, 1 - sq * 0.3); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = BRED; ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = i * 1.2566; ctx.lineTo(Math.cos(a) * r * 0.4, Math.sin(a) * r * 0.4); } ctx.fill(); ctx.restore(); }
+function crutch(x0, y0, x1, y1, w = 10) { ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = w + 6; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.strokeStyle = '#b8c0ca'; ctx.lineWidth = w; ctx.stroke(); const a = Math.atan2(y1 - y0, x1 - x0) + Math.PI / 2; ctx.strokeStyle = INK; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(x0 + Math.cos(a) * 26, y0 + Math.sin(a) * 26); ctx.lineTo(x0 - Math.cos(a) * 26, y0 - Math.sin(a) * 26); ctx.stroke(); ctx.strokeStyle = '#555'; ctx.lineWidth = 7; ctx.stroke(); ctx.restore(); }
+function sling(q, n) { const a = W2(q, -30, lay(n).shY + 20), b = W2(q, 60, lay(n).shY + 120); ctx.save(); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0] + 40 * q.s, b[1] - 20 * q.s); ctx.lineTo(b[0] - 40 * q.s, b[1] + 20 * q.s); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function speechDots(x, y, t) { for (let i = 0; i < 3; i++) { ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(x - 30 + i * 30, y - Math.abs(Math.sin(t * 6 + i)) * 8, 9, 0, 7); ctx.fill(); } }
+function bubbleDots(x, y, t, k) { ctx.save(); ctx.translate(x, y); ctx.scale(eBack(k), eBack(k)); rect(-80, -45, 160, 90, '#fff', INK, 6, 40); ctx.beginPath(); ctx.moveTo(-30, 40); ctx.lineTo(-60, 80); ctx.lineTo(0, 44); ctx.fillStyle = '#fff'; ctx.fill(); ctx.stroke(); speechDots(0, 0, t); ctx.restore(); }
+function sirenSweep(t) { let k = 0; for (const [a, d] of SIRENS) if (t >= a && t < a + d) k = Math.max(k, Math.min(1, (t - a) / 0.1, (a + d - t) / 0.3)); if (k <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'lighter';
+  const ang = t * 7; for (const off of [0, Math.PI]) { const a = ang + off; ctx.fillStyle = `rgba(40,110,255,${0.22 * k})`; ctx.beginPath(); ctx.moveTo(540, 300); ctx.arc(540, 300, 2400, a - 0.28, a + 0.28); ctx.closePath(); ctx.fill(); }
+  ctx.fillStyle = `rgba(60,120,255,${0.1 * k * (0.5 + 0.5 * Math.sin(t * 25))})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+
+// =================================== B1: XCU -> pull-back. The magnet on a stretcher ===================================
+const BD1 = [340, 940], KANE1 = bW(340, 940, 1, BS.S1);
+function crew1X(t) { if (t < T.medicsIn) return 1600; if (t < T.skid1) return lerp(1340, 690, k01(t, T.medicsIn, T.skid1)); if (t < T.medicsOut) return 690 - 34 * Math.sin(k01(t, T.skid1, T.skid1 + 0.35) * Math.PI);
+  return lerp(690, 1800, eIn(k01(t, T.medicsOut, T.medicsOut + 0.45))); }
+function door1(t) { if (t < 0.48) return 0; if (t < 0.62) return 1.45 * k01(t, 0.48, 0.62); if (t < 2.32) return 1.45 * Math.exp(-(t - 0.62) * 2.6) * Math.cos((t - 0.62) * 11);
+  if (t < 2.48) return 1.45 * k01(t, 2.32, 2.48); return 1.45 * Math.exp(-(t - 2.48) * 1.5) * Math.cos((t - 2.48) * 13); }
+function kane1(t, bed) { // KANE magnet position: hand -> board -> tweezers -> stretcher
+  if (t < T.clack1) { const u = eOut(k01(t, -0.05, T.clack1)); return { x: lerp(680, KANE1[0], u), y: lerp(1250, KANE1[1], u), rot: lerp(-0.4, 0, u), where: 'hand' }; }
+  if (t < T.scoop) return { x: KANE1[0], y: KANE1[1], rot: 0, where: 'board' };
+  if (t < T.scoop + 0.28) { const u = eIO(k01(t, T.scoop, T.scoop + 0.28)); return { x: lerp(KANE1[0], bed[0], u), y: lerp(KANE1[1], bed[1] - 42, u) - Math.sin(u * Math.PI) * 90, rot: Math.sin(u * Math.PI) * 0.5, where: 'tweezers' }; }
+  return { where: 'bed' }; }
+function tweezers(hx, hy, tx, ty) { ctx.save(); ctx.lineCap = 'round'; const a = Math.atan2(ty - hy, tx - hx), n = [Math.cos(a + 1.57) * 7, Math.sin(a + 1.57) * 7];
+  for (const sx of [-1, 1]) { ctx.strokeStyle = INK; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(tx + n[0] * sx, ty + n[1] * sx); ctx.stroke(); ctx.strokeStyle = '#d9dee5'; ctx.lineWidth = 6; ctx.stroke(); } ctx.restore(); }
+function b1(t) { const cx = crew1X(t), dir = t < T.medicsOut ? -1 : 1, skid = t >= T.skid1 && t < T.skid1 + 0.3, atBoard = t >= T.skid1 && t < T.medicsOut, out = {};
+  room(t, { door: { x: 920, swing: door1(t), side: 'R', sign: 'DRESSING ROOM' } });
+  const mags = COLN.map((n, i) => [n, COLX, COLY[i], { w: 84, h: 34 }]);
+  const bedP = [cx, 1615 - 192 - Math.abs(Math.sin(t * 20)) * 16 * (atBoard ? 0 : 1) * 0.4], K = kane1(t, bedP);
+  if (K.where === 'board') mags.push(['KANE', BS.S1[0], BS.S1[1], { s: t < T.clack1 + 0.12 ? 1.25 - 0.25 * k01(t, T.clack1, T.clack1 + 0.12) : 1 }]);
+  board(BD1[0], BD1[1], t, mags);
+  // KOMPANY: slaps KANE on, steps back to watch, smiles to camera, goes for the next magnets
+  const o = { x: 300, y: 1620, k: 1.25, f: 1, expr: KX.calm };
+  if (t < 0.45) { o.x = 470; o.lean = 0.12 - 0.12 * k01(t, 0.3, 0.45); o.expr = t < T.clack1 ? KX.calm : KX.cam; }
+  else if (t < 1.0) { const u = eIO(k01(t, 0.45, 1.0)); o.x = lerp(470, 290, u); o.pose = P.walk(-t, 11); o.hop = Math.abs(Math.sin(t * 11)) * 8; o.expr = KX.side; }
+  else if (t < T.nextMag) { o.x = 290 + Math.sin(t * 2) * 4; o.expr = t < T.smile - 0.1 ? (t > T.doorSwing && t < T.doorSwing + 0.12 ? KX.blink : KX.side) : KX.cam; o.hop = t >= T.smile && t < T.smile + 0.3 ? Math.sin(k01(t, T.smile, T.smile + 0.3) * Math.PI) * 14 : 0; }
+  else { const u = eIO(k01(t, T.nextMag, T.B)); o.x = lerp(290, 660, u); o.pose = P.walk(t, 10); o.hop = Math.abs(Math.sin(t * 10)) * 8; o.expr = KX.side; }
+  const q = qOf('kompany', o, t, 0); let pose = o.pose || P.stand(t), aK = 1, hands = { f: 'relax', b: 'grab' };
+  if (t < 0.4) { const tg = K.where === 'hand' ? [K.x - 10, K.y + 5] : [KANE1[0] - 10, KANE1[1] + 5]; aK = Math.max(1, needK('kompany', q, 'f', tg[0], tg[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tg[0], tg[1], aK), bArm: shortArm(-25, aK) }); hands.f = 'open'; }
+  else if (t >= T.smile && t < T.nextMag) { pose = Object.assign({}, pose, { fArm: [110, 135] }); hands.f = 'thumb'; }
+  else if (t >= 4.0) { const tg = [bW(BD1[0], BD1[1], 1, [COLX, COLY[0]])[0], 1100], kk = Math.max(1, needK('kompany', q, 'f', tg[0], tg[1])), ex = k01(t, 4.0, 4.3); aK = lerp(1, Math.min(kk, 1.9), ex); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', lerp(q.x + 80, tg[0], ex), lerp(1400, tg[1], ex), aK), bArm: shortArm(-20, aK) }); hands.f = 'open'; }
+  const kq = CB('kompany', Object.assign(o, { pose, hands, armK: aK, label: t >= T.pullEnd && t < 3.5 ? 'KOMPANY' : false }), t, 0); out.k = faceAt('kompany', kq);
+  const bh = handPos('kompany', kq, 'b', pose.bArm, aK); clipboard(bh[0] + 6, bh[1] - 30, 0.15, 0.8);
+  if (K.where === 'hand') magnet(K.x, K.y, 'KANE', { rot: K.rot });
+  if (t >= T.smile && t < T.smile + 0.5) { const fp = faceAt('kompany', kq); star(fp[0] + 110, fp[1] + 40, 26 * pulse(t, T.smile, 0.5), '#fff', t * 6); }
+  // CREW 1: two medics + stretcher, the KANE magnet as the patient
+  if (cx < 1500) { const run = t < T.skid1 ? 1 : t < T.medicsOut ? 0 : clamp((t - T.medicsOut) * 6), cargo = () => { if (t < T.scoop + 0.28) return; const bk = k01(t, T.bandageMag, T.bandageMag + 0.3), bl = k01(t, T.bandageMag + 0.2, T.bandageMag + 0.4); magnet(0, -42, 'KANE', { s: 1.25, pillow: true, band: bk, blanket: bl }); };
+    const arms = [null, null];
+    if (atBoard && t >= T.scoop - 0.15 && t < T.scoop + 0.32) arms[1] = (mq) => { const tip = K.where === 'board' || t < T.scoop ? KANE1 : [K.x, K.y], hp = [tip[0] + 60, tip[1] + 120], kk = Math.max(1, needK('medic', mq, 'f', hp[0], hp[1])); return { pose: { fArm: armTo('medic', mq, 'f', hp[0], hp[1], kk), bArm: armTo('medic', mq, 'b', cx + 192, bedP[1] + 12, kk) }, hands: { f: 'grab', b: 'grab' }, aK: kk }; };
+    if (atBoard && t >= T.bandageMag - 0.08 && t < T.medicsOut - 0.05) arms[0] = (mq) => { const hp = [cx - 70 + Math.cos(t * 28) * 26, bedP[1] - 46 + Math.sin(t * 28) * 18], kk = Math.max(1, needK('medic', mq, 'f', hp[0], hp[1]), needK('medic', mq, 'b', hp[0] - 20, hp[1] + 10)); return { pose: { fArm: armTo('medic', mq, 'f', hp[0], hp[1], kk), bArm: armTo('medic', mq, 'b', hp[0] - 30, hp[1] + 14, kk) }, hands: { f: 'open', b: 'open' }, aK: kk }; };
+    const c = crew(cx, t, { dir, run, sp: 22, cargo, arms, f: atBoard && t >= T.bandageMag - 0.1 ? [1, -1] : null, lean: skid ? 0.28 * Math.exp(-(t - T.skid1) * 6) : atBoard ? 0 : dir * 0.12, hop: atBoard ? [Math.abs(Math.sin(t * 9)) * 8, Math.abs(Math.sin(t * 9 + 1)) * 8] : null, roll: -cx / 17 });
+    out.bed = c.bed; if (skid) { FX.burst(ctx, 'dust', cx - 200, 1610, t, T.skid1, { n: 20 }); FX.burst(ctx, 'dust', cx + 260, 1610, t, T.skid1, { n: 16 }); }
+    if (t >= T.scoop - 0.15 && t < T.scoop + 0.32) { const tip = K.where === 'board' || t < T.scoop ? KANE1 : [K.x, K.y]; tweezers(tip[0] + 60, tip[1] + 120, tip[0] + 6, tip[1] + 10); if (K.where === 'tweezers') magnet(K.x, K.y, 'KANE', { rot: K.rot }); }
+    if (t >= T.bandageMag && t < T.bandageMag + 0.35) { ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx - 40, bedP[1] - 46, 46, t * 20, t * 20 + 2.2); ctx.stroke(); ctx.restore(); } }
+  // bottom band: a bandage roll, a dropped blank magnet, a kit basket
+  bandageRoll(150, 1760, 0.2); magnet(520, 1790, '', { blank: true, rot: 0.3 }); kitBasket(860, 1800, 0.9, t);
+  out.door = [990, 1100]; return out; }
+
+// =================================== B2: WIDE. Two more names. The ambulance (crew 2) ===================================
+const BD2 = [160, 940], MUS2 = bW(160, 940, 1, BS.M2), DAV2 = bW(160, 940, 1, BS.D1), COL2 = COLY.map(y => bW(160, 940, 1, [COLX, y]));
+function ambX2(t) { if (t < T.wallCrash) return 1300; if (t < T.driveOff) return lerp(1300, 790, eOut(k01(t, T.wallCrash, T.wallCrash + 0.16))) + 16 * Math.sin(k01(t, T.wallCrash + 0.16, T.wallCrash + 0.45) * Math.PI);
+  return lerp(790, 1950, eIn(k01(t, T.driveOff, T.driveOff + 0.34))); }
+const AMB_IN = x0 => [x0 + 130, 1300];
+function flyMag(t, t0, from, to, name, i) { const u = k01(t, t0, t0 + 0.26); if (t < t0 || u >= 1) return; const e = eIn(u); magnet(lerp(from[0], to[0], e), lerp(from[1], to[1], e) - Math.sin(u * Math.PI) * 120, name, { rot: u * 7 * (i % 2 ? 1 : -1), s: 1.25 - u * 0.5 }); }
+function b2(t) { const x0 = ambX2(t), crashed = t >= T.wallCrash, out = {};
+  room(t, { door: null, hole: crashed ? [800, 1080] : null, holeY: 1000, poster: crashed ? null : [930, 1180, 0.02 + (t >= T.beep ? Math.sin(t * 30) * 0.04 : 0)] });
+  // the board (column has the bench magnets until picked / vacuumed)
+  const mags = [], magsFly = T.magsFly;
+  COLN.forEach((n, i) => { if ((n === 'MUSIALA' || n === 'DAVIES') && t >= T.pick2) return; if (n === 'SAIBARI' && t >= magsFly[2]) return; if (n === 'GNABRY' && t >= magsFly[3]) return; mags.push([n, COLX, COLY[i], { w: 84, h: 34, rot: t >= T.suck - 0.1 && t < 9.1 ? Math.sin(t * 50 + i) * 0.12 : 0 }]); });
+  if (t >= T.clack2 && t < magsFly[0]) mags.push(['MUSIALA', BS.M2[0], BS.M2[1], { s: t < T.clack2 + 0.12 ? 1.25 - 0.25 * k01(t, T.clack2, T.clack2 + 0.12) : 1, rot: t >= T.suck ? Math.sin(t * 60) * 0.15 : 0 }]);
+  if (t >= T.clack2 && t < magsFly[1]) mags.push(['DAVIES', BS.D1[0], BS.D1[1], { s: t < T.clack2 + 0.12 ? 1.25 - 0.25 * k01(t, T.clack2, T.clack2 + 0.12) : 1, rot: t >= T.suck ? Math.sin(t * 55) * 0.15 : 0 }]);
+  board(BD2[0], BD2[1], t, mags);
+  // KOMPANY
+  const o = { x: 200, y: 1620, k: 1.25, f: 1, expr: KX.side }; let hold = false, slap = false, reachCol = false;
+  if (t < T.N1) { o.expr = t >= T.blink && t < T.blink + 0.09 ? KX.blink : KX.side; }
+  else if (t < 5.1) { const u = eIO(k01(t, T.N1, 5.1)); o.x = lerp(200, 590, u); o.pose = P.walk(t, 10); o.hop = Math.abs(Math.sin(t * 10)) * 8; }
+  else if (t < 5.4) { o.x = 590; o.hop = Math.sin(k01(t, 5.1, 5.4) * Math.PI) * 70; reachCol = true; }
+  else if (t < T.showMags) { const u = eIO(k01(t, 5.4, 5.95)); o.x = lerp(590, 430, u); o.f = u < 0.85 ? -1 : 1; o.pose = P.walk(t, 10); o.hop = Math.abs(Math.sin(t * 10)) * 8; hold = true; o.expr = KX.cam; }
+  else if (t < T.clack2 - 0.2) { o.x = 430 + Math.sin(t * 3) * 6; o.hop = Math.abs(Math.sin(t * 2.6)) * 10; hold = true; o.expr = KX.raised; o.tilt = Math.sin(t * 2.6) * 0.06; }
+  else if (t < T.clack2 + 0.25) { o.x = lerp(430, 385, k01(t, T.clack2 - 0.2, T.clack2)); o.hop = Math.sin(k01(t, T.clack2 - 0.2, T.clack2 + 0.25) * Math.PI) * 60; slap = true; o.expr = KX.calm; }
+  else if (t < T.wallCrash) { const u = eIO(k01(t, T.clack2 + 0.25, T.wallCrash - 0.05)); o.x = lerp(385, 265, u); if (u > 0 && u < 1) { o.pose = P.walk(-t, 10); o.hop = Math.abs(Math.sin(t * 10)) * 8; } o.expr = t >= T.beep ? KX.glance : KX.calm; }
+  else { o.x = 265 - 25 * eOut(k01(t, T.wallCrash, T.wallCrash + 0.3)); o.lean = -0.18 * Math.exp(-(t - T.wallCrash) * 4) * Math.cos((t - T.wallCrash) * 14); o.expr = t < T.wallCrash + 0.3 ? KX.raised : KX.dead; if (t >= T.dust) o.expr = KX.calm; }
+  const q = qOf('kompany', o, t, 0); let pose = o.pose || P.stand(t), aK = 1, hands = { f: 'relax', b: 'grab' }, hm = null;
+  if (reachCol) { const tf = [COL2[0][0], COL2[0][1]], tb = [COL2[1][0], COL2[1][1]]; aK = Math.max(1, needK('kompany', q, 'f', tf[0], tf[1]), needK('kompany', q, 'b', tb[0], tb[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tf[0], tf[1], aK), bArm: armTo('kompany', q, 'b', tb[0], tb[1], aK) }); hands = { f: 'grab', b: 'grab' }; if (t >= T.pick2) hm = 'both'; }
+  else if (hold) { const fp = faceAt('kompany', q), tf = [q.x + (o.f) * 175, fp[1] - 40], tb = [q.x - (o.f) * 175, fp[1] - 40]; aK = Math.max(1, needK('kompany', q, 'f', tf[0], tf[1]), needK('kompany', q, 'b', tb[0], tb[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tf[0], tf[1], aK), bArm: armTo('kompany', q, 'b', tb[0], tb[1], aK) }); hands = { f: 'grab', b: 'grab' }; hm = 'both'; }
+  else if (slap) { const tf = [MUS2[0] - 8, MUS2[1] + 8], tb = [DAV2[0] - 8, DAV2[1] + 8]; aK = Math.max(1, needK('kompany', q, 'f', tf[0], tf[1]), needK('kompany', q, 'b', tb[0], tb[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tf[0], tf[1], aK), bArm: armTo('kompany', q, 'b', tb[0], tb[1], aK) }); hands = { f: 'open', b: 'open' }; if (t < T.clack2) hm = 'both'; }
+  else if (t >= T.dust + 0.05) { const fp = faceAt('kompany', q), tg = [fp[0] - 80 + Math.sin(t * 30) * 20, fp[1] + 150]; aK = Math.max(1, needK('kompany', q, 'f', tg[0], tg[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tg[0], tg[1], aK) }); hands.f = 'open'; }
+  const kq = CB('kompany', Object.assign(o, { pose, hands, armK: aK, label: t < T.B + 1.2 ? 'KOMPANY' : false }), t, 0); out.k = faceAt('kompany', kq);
+  if (hm) { const hf = handPos('kompany', kq, 'f', pose.fArm, aK), hb = handPos('kompany', kq, 'b', pose.bArm, aK), big = hold && t >= T.showMags ? 1.25 : 1; magnet(hf[0], hf[1] - 24, 'MUSIALA', { s: big, rot: -0.15 }); magnet(hb[0], hb[1] - 24, 'DAVIES', { s: big, rot: 0.15 }); }
+  else if (!hold && !slap && !reachCol) { const bh = handPos('kompany', kq, 'b', pose.bArm, aK); clipboard(bh[0] + 6, bh[1] - 30, 0.15, 0.8, t >= T.suck && t < T.slam ? 1 : 0, t); }
+  if (t >= T.suck && t < T.slam) for (let i = 0; i < 3; i++) { const u = ((t - T.suck) * 1.6 + i / 3) % 1, a = AMB_IN(x0); paper(lerp(out.k[0] + 40, a[0], u), lerp(out.k[1] + 200, a[1], u) - Math.sin(u * Math.PI) * 140, u * 9 + i, 0.8 * (1 - u * 0.5)); }
+  // the AMBULANCE reverses through the wall, opens, vacuums 4 magnets, slams, drives off
+  if (x0 < 1280) { const dk = t < T.doorsOpen ? 0 : t < T.slam ? eOut(k01(t, T.doorsOpen, T.doorsOpen + 0.15)) : 1 - eIn(k01(t, T.slam - 0.06, T.slam)); ambulance(x0, 1600, 1.6, t, { doors: dk, tally: 'I', poster: t < T.dust, roll: -x0 / 50 }); }
+  if (t >= T.suck && t < T.slam) { const a = AMB_IN(x0); ctx.save(); ctx.globalAlpha = 0.5; ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; for (let i = 0; i < 7; i++) { const u = ((t * 3 + i / 7) % 1); ctx.beginPath(); ctx.arc(a[0], a[1], 40 + (1 - u) * 260, 2.4 + i * 0.1, 3.6 + i * 0.1); ctx.stroke(); } ctx.restore(); }
+  const A = AMB_IN(x0); flyMag(t, magsFly[0], MUS2, A, 'MUSIALA', 0); flyMag(t, magsFly[1], DAV2, A, 'DAVIES', 1); flyMag(t, magsFly[2], COL2[2], A, 'SAIBARI', 2); flyMag(t, magsFly[3], COL2[3], A, 'GNABRY', 3);
+  if (t >= T.wallCrash && t < T.wallCrash + 1.2) { FX.burst(ctx, 'debris', 820, 1250, t, T.wallCrash, { n: 30, dir: Math.PI, col: ['#b5523a', '#ddd', '#999'] });
+    for (let i = 0; i < 4; i++) { const u = (t - T.wallCrash) / 1.2, vx = -300 - i * 140, vy = -700 + i * 120, yy = 1150 + i * 60 + vy * u + 1600 * u * u; brick(820 + vx * u, Math.min(yy, 1660 + i * 20), u * (8 + i), 1); } }
+  if (t >= T.dust) { puff(900, 1430, k01(t, T.dust, T.dust + 0.6), 1.0, '#e8e2d4'); const u = k01(t, T.dust - 0.12, T.dust + 0.02); brick(lerp(420, 300, u), lerp(1000, 1650, eIn(u)) - (u >= 1 ? Math.abs(Math.sin((t - T.dust) * 20)) * 20 * Math.exp(-(t - T.dust) * 6) : 0), u * 4, 1); }
+  // bottom band: bench + boots + a magnet
+  rect(-60, 1700, 560, 34, '#c08a4e', INK, 5, 8); for (const bx of [40, 420]) rect(bx, 1734, 26, 120, '#8a5a2e', INK, 4, 0); ctx.fillStyle = '#111'; for (const bx of [140, 230]) { ctx.beginPath(); ctx.ellipse(bx, 1690, 44, 20, 0, 0, 7); ctx.fill(); } magnet(760, 1800, '', { blank: true, rot: -0.2 });
+  out.amb = [x0 + 120, 1250]; return out; }
+
+// =================================== B3: LOW. Neuer slowly... Laimer slides in. The helicopter (crew 3) ===================================
+const BD3 = [340, 900], GK3 = bW(340, 900, 1, BS.GK), LAI3 = bW(340, 900, 1, BS.D3);
+const DD = (() => { const R = rng(55), a = []; for (let i = 0; i < 40; i++) a.push({ r: 180 + R() * 380, a0: R() * 6.283, w: 3 + R() * 3.5, cy: 980 + R() * 380, kind: i % 5, rx: R() * 1080, ry: 1600 + R() * 120, ph: R() * 6 }); return a; })();
+function heli3(t) { if (t < T.heli) return null; let x = 560, y = lerp(150, 640, eOut(k01(t, T.heli, T.heli + 0.35))), rot = Math.sin(t * 2.3) * 0.04;
+  y += Math.sin(t * 3.1) * 10; if (t >= T.heliOut) { const u = eIn(k01(t, T.heliOut, T.heliOut + 0.6)); x = lerp(560, -320, u); y = lerp(y, 120, u); rot = -0.35 * Math.min(1, u * 3); } return { x, y, rot }; }
+function cabFront(x, y, t, sk) { ctx.save(); ctx.translate(x, y); rect(-150, -380, 300, 330, '#fafafa', INK, 7, 20); rect(-120, -350, 240, 120, '#9fd3ff', INK, 5, 10); for (let i = 0; i < 5; i++) rect(-150 + i * 60, -180, 30, 28, i % 2 ? '#ff7a1a' : '#1d4ed8', null, 0, 0);
+  const on = Math.floor(t * 8) % 2; for (const bx of [-90, 90]) rect(bx - 30, -404, 60, 26, (bx < 0) === !!on ? '#3fa0ff' : '#1d4ed8', INK, 4, 8);
+  for (const wx of [-100, 100]) { ctx.fillStyle = '#222'; ctx.fillRect(wx - 30, -60, 60, 60); } if (sk > 0) { ctx.save(); ctx.translate(0, -290); ctx.scale(1, eBack(sk)); rect(-110, -50, 220, 100, '#ffd23f', INK, 5, 8); txt('AMBULANCE', 0, -22, 30, INK, { stroke: false }); txt('FULL', 0, 18, 44, '#c0281c', { stroke: false }); ctx.restore(); } ctx.restore(); }
+function b3(t) { const out = {}, ripK = t < T.roofRip ? 0 : t < T.roofRip + 0.28 ? k01(t, T.roofRip, T.roofRip + 0.28) : 1.5, gale = clamp((t - T.downdraft) / 0.4) * (1 - clamp((t - T.heliOut - 0.1) / 0.5));
+  const ambX = t < T.ambFull - 0.1 ? 1400 : lerp(1400, 1000, eOut(k01(t, T.ambFull - 0.1, T.ambFull + 0.15)));
+  room(t, { ceil: 520, roof: ripK, hole: [880, 1080], holeY: 1020, amb: () => { if (ambX < 1300) cabFront(ambX, 1500, t, k01(t, T.ambFull + 0.05, T.ambFull + 0.3)); } });
+  // downdraft debris behind the cast (papers, bibs, a sock)
+  const drawDD = (front) => { if (gale <= 0) return; DD.forEach((d, i) => { if ((i % 2 === 0) !== front) return; const a = d.a0 + t * d.w, ox = 560 + Math.cos(a) * d.r, oy = d.cy + Math.sin(a) * d.r * 0.4, x = lerp(d.rx, ox, gale), y = lerp(d.ry, oy, gale), rot = t * d.w * 2 + d.ph;
+    if (d.kind < 2) paper(x, y, rot, 0.7); else if (d.kind < 4) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rect(-26, -32, 52, 64, d.kind === 2 ? '#ff7a1a' : '#c6f23a', INK, 4, 8); ctx.restore(); } else { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(0, 20); ctx.lineTo(30, 30); ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 22; ctx.stroke(); ctx.strokeStyle = BRED; ctx.lineWidth = 22; ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(0, -14); ctx.stroke(); ctx.restore(); } }); };
+  drawDD(false);
+  // board: NEUER placed slowly, LAIMER slides in, both lifted out; the board spins in the downdraft
+  const mags = [], H = heli3(t), bsk = t < T.basket ? 0 : eOut(k01(t, T.basket, T.basket + 0.4)) * (1 - eIO(k01(t, T.liftOff + 0.1, T.liftOff + 0.7)));
+  const hook = H ? [H.x + 40, H.y + 90] : [560, 300], bpos = [lerp(hook[0], 410, bsk), lerp(hook[1] + 40, 1080, bsk)];
+  if (t >= T.clack3 && t < T.liftOff) mags.push(['NEUER', BS.GK[0], BS.GK[1], { rot: gale > 0 ? Math.sin(t * 40) * 0.1 : 0 }]);
+  if (t >= T.laimerSlide && t < T.liftOff + 0.08) { const u = eOut(k01(t, T.laimerSlide, T.laimerSlide + 0.28)); mags.push(['LAIMER', lerp(560, BS.D3[0], u), BS.D3[1], { newS: k01(t, T.laimerSlide + 0.2, T.laimerSlide + 0.45), rot: gale > 0 ? Math.sin(t * 37) * 0.12 : 0 }]); }
+  const spin = t < T.downdraft ? 1 : t < T.liftOff ? Math.cos(Math.sin(t * 18) * 0.35 * gale) : Math.cos((t - T.liftOff) * 6.5 * (1 - 0.6 * k01(t, T.heliOut, T.C + 4.8)));
+  board(BD3[0], BD3[1], t, mags, { floor: 1500, spin });
+  if (t >= T.laimerSlide && t < T.laimerSlide + 0.3) { ctx.save(); ctx.globalAlpha = 0.6; speedStreaks(BD3[0] + 300, LAI3[1] + 80, 1, t, 3, 120); ctx.restore(); }
+  // KOMPANY (seen from below)
+  const o = { x: 215, y: 1640, k: 1.35, f: 1, expr: KX.calm }; let hold = false, place = false, wipe = false;
+  if (t < T.slowPlace) { o.x = lerp(150, 215, k01(t, T.C, T.slowPlace)); o.pose = P.tip(t * 1.2, 9); o.hop = Math.abs(Math.sin(t * 9)) * 10; hold = true; o.expr = KX.focus; }
+  else if (t < T.clack3) { place = true; o.expr = KX.focus; o.lean = 0.06 * k01(t, T.slowPlace, T.clack3); }
+  else if (t < T.relief) { o.expr = t < T.silence ? KX.focus : KX.glance; o.tilt = t >= T.silence ? -0.08 : 0; }
+  else if (t < T.laimerSlide) { o.expr = KX.relief; wipe = true; o.sq = 0.04 * Math.sin(k01(t, T.relief, T.laimerSlide) * Math.PI); }
+  else if (t < T.roofRip) { o.expr = t < T.siren3 ? KX.raised : KX.glance; }
+  else if (t < T.deadpan) { o.expr = t < T.downdraft ? KX.up : KX.dead; o.lean = -0.07 * gale + Math.sin(t * 9) * 0.02 * gale; o.tilt = t < T.downdraft ? -0.15 : 0; }
+  else { o.expr = KX.cam; o.lean = -0.07 * gale + Math.sin(t * 9) * 0.02 * gale; }
+  const q = qOf('kompany', o, t, 0); let pose = o.pose || P.stand(t), aK = 1, hands = { f: 'relax', b: 'grab' };
+  const kfp = faceAt('kompany', q);
+  if (hold) { pose = Object.assign({}, pose, { fArm: [90, 140] }); hands.f = 'grab'; }
+  if (place) { const u = eIO(k01(t, T.slowPlace, T.clack3)), tg = [lerp(q.x + 120, GK3[0] - 6, u) + Math.sin(t * 40) * 3, lerp(kfp[1] + 120, GK3[1] + 8, u)]; aK = Math.max(1, needK('kompany', q, 'f', tg[0], tg[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tg[0], tg[1], aK) }); hands.f = 'grab'; }
+  if (wipe) { const tg = [kfp[0] + 30 + Math.sin(t * 16) * 30, kfp[1] - 70]; aK = Math.max(1, needK('kompany', q, 'f', tg[0], tg[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tg[0], tg[1], aK) }); hands.f = 'open'; }
+  if (aK > 1.02) pose.bArm = shortArm(-20, aK);
+  const beardFlap = gale > 0.3 ? (R) => { ctx.save(); ctx.strokeStyle = '#140d09'; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (let i = 0; i < 4; i++) { const x = R * (0.0 + i * 0.22), w = Math.sin(t * 30 + i) * 12; ctx.beginPath(); ctx.moveTo(x, R * 0.95); ctx.quadraticCurveTo(x + 10 + w, R * 1.05, x + 20 + w * 1.4, R * 1.12); ctx.stroke(); } ctx.restore(); } : null;
+  const paperFace = t >= T.heliOut + 0.1 ? (R) => { const k = eOut(k01(t, T.heliOut + 0.1, T.heliOut + 0.25)); ctx.save(); ctx.translate(lerp(R * 2.5, R * 0.15, k), lerp(-R * 2.5, -R * 0.1, k)); ctx.rotate(lerp(1.4, -0.1, k) + Math.sin(t * 12) * 0.05 * (1 - k01(t, 14.4, 14.6))); paper(0, 0, 0, R / 75); ctx.restore(); } : null;
+  const kq = CB('kompany', Object.assign(o, { pose, hands, armK: aK, post: (beardFlap || paperFace) ? (R) => { if (beardFlap) beardFlap(R); if (paperFace) paperFace(R); } : null, label: t < T.C + 1.2 ? 'KOMPANY' : false }), t, 0); out.k = faceAt('kompany', kq);
+  if (hold || (place && t < T.clack3)) { const hp = handPos('kompany', kq, 'f', pose.fArm, aK); magnet(hp[0] + 8, hp[1] - 18, 'NEUER', { rot: hold ? -0.1 : 0 }); }
+  else { const bh = handPos('kompany', kq, 'b', pose.bArm, aK); clipboard(bh[0] + 6, bh[1] - 30, 0.15, 0.8, gale, t); }
+  if (t >= T.deadpan && t < T.deadpan + 0.4) star(out.k[0] + 120, out.k[1] + 50, 28 * pulse(t, T.deadpan, 0.4), '#fff', t * 6);
+  // HELICOPTER + rescue basket (NEUER + LAIMER lift off)
+  if (H) { const hk = [H.x + 40, H.y + 90]; if (bsk > 0.01 || (t >= T.basket && t < T.liftOff + 0.7)) { winch(hk[0], hk[1], bpos[0], bpos[1], 'basket', t);
+      if (t >= T.liftOff - 0.05) { const u = eOut(k01(t, T.liftOff - 0.05, T.liftOff + 0.12)); magnet(lerp(GK3[0], bpos[0] - 40, u), lerp(GK3[1], bpos[1] + 30, u), 'NEUER', { rot: -0.3 * u, s: 0.8 }); magnet(lerp(LAI3[0], bpos[0] + 40, u), lerp(LAI3[1], bpos[1] + 30, u), 'LAIMER', { rot: 0.3 * u, s: 0.8, band: u >= 1 ? 1 : 0 }); } }
+    heli(H.x, H.y, 1.0, t, { rot: H.rot }); out.heli = [H.x, H.y]; }
+  drawDD(true);
+  // bottom band: floor tiles, a stray bandage, a crutch
+  bandageRoll(820, 1740, -0.3, 1.1); crutch(80, 1700, 420, 1780, 12);
+  return out; }
+
+// =================================== B4: HIGH (top-down). WARD 7 ===================================
+const WARD = ['NEUER', 'DAVIES', 'LAIMER', 'MUSIALA', 'SAIBARI', 'GNABRY', 'KANE'], BX = i => 150 + i * 125, BYC = 820;
+const BOFF = [[-12, 46, 0.12], [16, -52, -0.1], [-20, 30, 0.09], [12, -36, -0.14], [-14, 58, 0.1], [20, -44, -0.08], [-6, 26, 0.12]];
+const rankT = i => T.rank + i * 0.14;
+function bedTop(x, y, name, t, o = {}) { ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0);
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.roundRect(-52, -142, 120, 306, 14); ctx.fill();
+  rect(-58, -150, 116, 300, '#d9dee5', INK, 6, 12); rect(-60, -164, 120, 22, '#8a929c', INK, 5, 6); rect(-50, -140, 100, 280, '#fff', null, 0, 10); rect(-40, -134, 80, 44, '#fff', INK, 4, 14);
+  const br = Math.sin(t * 2 + x * 0.01) * 3; rect(-52, -96 + br * 0.3, 104, 232, '#7fb8f0', INK, 5, 14); rect(-52, -96 + br * 0.3, 104, 18, '#fff', INK, 4, 8);
+  ctx.fillStyle = 'rgba(40,80,140,.25)'; ctx.beginPath(); ctx.ellipse(0, -20, 34 + br, 70, 0, 0, 7); ctx.fill(); for (const fx of [-18, 18]) { ctx.beginPath(); ctx.ellipse(fx, 112, 14, 16, 0, 0, 7); ctx.fill(); }
+  if (o.arm) { ctx.save(); ctx.translate(38, -40); ctx.rotate(0.25 + Math.sin(t * 3 + x) * 0.15); rect(-12, 0, 24, 80, '#fff', INK, 4, 10); ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 2; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(-12, 12 + i * 14); ctx.lineTo(12, 18 + i * 14); ctx.stroke(); } ctx.fillStyle = SKIN.pat; ctx.beginPath(); ctx.arc(0, 86, 12, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  if (o.cast) { ctx.save(); ctx.translate(-22, 150); ctx.rotate(Math.sin(t * 2.5) * 0.08); rect(-20, -16, 40, 62, '#fff', INK, 5, 12); ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 2; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-20, -4 + i * 13); ctx.lineTo(20, 2 + i * 13); ctx.stroke(); } ctx.restore(); }
+  rect(-58, 166, 116, 42, '#fffaf0', INK, 4, 6); let fs = 30; ctx.font = `400 ${fs}px ${FONT}`; const mw = ctx.measureText(name).width; if (mw > 104) fs *= 104 / mw; txt(name, 0, 189, fs, INK, { stroke: false });
+  if (o.num > 0) { const k = eBack(o.num); ctx.save(); ctx.translate(0, 10); ctx.scale(k, k); ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, 38, 0, 7); ctx.fill(); ctx.stroke(); txt(String(o.n), 0, 3, 54, BRED, { stroke: '#fff', lw: 6 }); ctx.restore(); }
+  ctx.restore(); }
+function dripTop(x, y, k, t) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(eBack(k), eBack(k)); ctx.fillStyle = '#8a929c'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 20, 0, 7); ctx.fill(); ctx.stroke(); ctx.rotate(Math.sin(t * 2 + x) * 0.2); rect(-14, -20, 28, 38, 'rgba(170,220,255,.9)', INK, 3, 8); ctx.restore(); }
+function monitorTop(x, y, t, beep) { ctx.save(); ctx.translate(x, y); rect(-30, -22, 60, 44, beep ? '#d7ffd9' : '#1a2420', INK, 4, 6); ctx.strokeStyle = beep ? '#0a8a2a' : '#3cff6a'; ctx.lineWidth = 3; ctx.beginPath(); for (let i = 0; i <= 20; i++) { const px = -24 + i * 2.4, ph = (i / 20 + t * 1.5) % 1; ctx.lineTo(px, ph > 0.45 && ph < 0.55 ? -14 * Math.sin((ph - 0.45) * 31) : 0); } ctx.stroke(); ctx.restore(); }
+function calendar4(x, y, flip, t) { ctx.save(); ctx.translate(x, y); rect(-8, 40, 16, 180, '#8a929c', INK, 4, 4); rect(-50, 210, 100, 18, '#8a929c', INK, 4, 6); const sc = Math.cos(clamp(flip) * Math.PI); ctx.scale(Math.sign(sc || 1) * Math.max(0.05, Math.abs(sc)), 1);
+  if (sc >= 0) { rect(-80, -90, 160, 170, '#fffdf5', INK, 6, 8); rect(-80, -90, 160, 44, BRED, INK, 6, [8, 8, 0, 0]); txt('DEC', 0, -66, 36, '#fff', { stroke: false }); ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 2; for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) ctx.strokeRect(-70 + c * 28, -38 + r * 28, 28, 28); }
+  else { rect(-80, -90, 160, 170, '#c9b48a', INK, 6, 8); ctx.strokeStyle = 'rgba(0,0,0,.2)'; ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-70, -60 + i * 40); ctx.lineTo(70, -50 + i * 40); ctx.stroke(); } }
+  ctx.restore(); }
+function b4(t) { const out = {};
+  ctx.fillStyle = '#cfe3dc'; ctx.fillRect(-900, -900, W + 1800, 3200); ctx.strokeStyle = 'rgba(80,120,110,.18)'; ctx.lineWidth = 3; for (let x = -900; x < W + 900; x += 90) { ctx.beginPath(); ctx.moveTo(x, -900); ctx.lineTo(x, 2400); ctx.stroke(); } for (let y = -900; y < 2400; y += 90) { ctx.beginPath(); ctx.moveTo(-900, y); ctx.lineTo(W + 900, y); ctx.stroke(); }
+  // the roof hole edge (we look down through it)
+  ctx.fillStyle = '#3a404c'; for (const sx of [0, 1]) { ctx.beginPath(); const X = sx ? W + 200 : -200; ctx.moveTo(X, 100); ctx.lineTo(sx ? 990 : 90, 100); ctx.lineTo(sx ? 1010 : 70, 260); ctx.lineTo(sx ? 970 : 110, 340); ctx.lineTo(sx ? 1020 : 60, 520); ctx.lineTo(X, 560); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#9aa3ad'; ctx.lineWidth = 8; ctx.stroke(); }
+  // the door sign flips DRESSING ROOM -> WARD 7
+  { const fk = k01(t, T.signFlip, T.signFlip + 0.22), sc = Math.abs(Math.cos(fk * Math.PI)), ward = fk >= 0.5; ctx.save(); ctx.translate(540, 545); ctx.scale(1, Math.max(0.05, sc)); rect(-230, -54, 460, 108, ward ? BRED : '#fffaf0', INK, 7, 12); txt(ward ? 'WARD 7' : 'DRESSING ROOM', 0, 4, ward ? 82 : 58, ward ? '#fff' : INK, { stroke: ward ? INK : false, lw: 8 }); if (ward) { ctx.fillStyle = '#fff'; ctx.fillRect(160, -16, 44, 14); ctx.fillRect(175, -31, 14, 44); } ctx.restore(); }
+  // seven beds roll in, park crooked; the numbers snap them into a queue
+  WARD.forEach((nm, i) => { const ti = T.beds + i * 0.07, u = eOut(k01(t, ti, ti + 0.45)); if (t < ti) return; const [dx, dy, dr] = BOFF[i], rk = rankT(i), al = t < rk ? 0 : eBack(k01(t, rk, rk + 0.15));
+    const x = lerp(lerp(-260, BX(i) + dx, u), BX(i), al), y = lerp(BYC + dy, BYC, al) + (u < 1 ? Math.sin(t * 40 + i) * 4 : 0), rot = lerp(dr, 0, al) + (u < 1 ? -0.1 : 0);
+    if (t >= T.drips) monitorTop(x - 58, y - 196, t, t >= T.monitorBeep && Math.floor((t - T.monitorBeep) * 4) % 2 === 0);
+    bedTop(x, y, nm, t, { rot, cast: nm === 'LAIMER', arm: i === 1 || i === 4, num: t >= rk ? k01(t, rk, rk + 0.15) : 0, n: i + 1 });
+    dripTop(x + 74, y - 140, k01(t, T.drips + i * 0.06, T.drips + i * 0.06 + 0.15), t);
+    if (u < 1 && u > 0) { ctx.save(); ctx.globalAlpha = 0.5; speedStreaks(x - 120, y + 40, -1, t, 3, 120, 'rgba(255,255,255,.9)'); ctx.restore(); } });
+  if (t >= T.monitorBeep) for (let i = 0; i < 7; i++) { const u = ((t - T.monitorBeep) * 1.4 + i * 0.13) % 1; emoji(i % 2 ? '♪' : '♫', BX(i) - 50 + Math.sin(t * 5 + i) * 10, 600 - u * 120, 40, 1 - u); }
+  // TAKE A NUMBER machine
+  if (t >= T.queueEnd) { const k = eBack(k01(t, T.queueEnd, T.queueEnd + 0.25)); ctx.save(); ctx.translate(110, 1100); ctx.scale(k, k); rect(-50, -60, 100, 120, BRED, INK, 6, 12); rect(-36, -46, 72, 34, '#fff', INK, 3, 4); txt('TAKE A', 0, -36, 16, INK, { stroke: false }); txt('NUMBER', 0, -20, 16, INK, { stroke: false }); rect(-20, 10, 40, 40 + Math.sin(t * 4) * 6, '#fffaf0', INK, 3, 2); txt('8', 0, 34, 22, BRED, { stroke: false }); ctx.restore(); }
+  // calendar on a stand: turned to the wall
+  calendar4(900, 1330, k01(t, T.calendar + 0.08, T.calendar + 0.32), t);
+  // NURSE (left) + KOMPANY
+  const asking = t >= T.nurse && t < T.rank, pointing = t >= T.calendar - 0.05 && t < T.deadpanSmile;
+  const no = { x: 140, y: 1600, k: 1.05, f: 1, expr: asking ? (Math.floor(t * 8) % 2 ? OX.ask : OX.polite) : pointing ? OX.ask : t >= T.monitorBeep ? OX.happy : OX.puzzled, hop: t >= T.monitorBeep ? Math.abs(Math.sin(t * 9.4)) * 12 : 0 };
+  const nq0 = qOf('nurse', no, t, 1.3); let npose = P.stand(t), nh = { f: 'relax', b: 'grab' }, nk = 1;
+  if (pointing) { npose = Object.assign({}, npose, { fArm: [110 + Math.sin(t * 8) * 6, 120] }); nh.f = 'point'; } else if (asking) { npose = Object.assign({}, npose, { fArm: [60 + Math.sin(t * 10) * 15, 100] }); nh.f = 'open'; }
+  const nq = CB('nurse', Object.assign(no, { pose: npose, hands: nh, armK: nk, post: (R) => { ctx.save(); ctx.translate(0, -R * 0.95); rect(-R * 0.45, -R * 0.2, R * 0.9, R * 0.34, '#fff', INK, 5, 8); ctx.fillStyle = BRED; ctx.fillRect(-R * 0.06, -R * 0.16, R * 0.12, R * 0.26); ctx.fillRect(-R * 0.15, -R * 0.08, R * 0.3, R * 0.1); ctx.restore(); } }), t, 1.3); out.nurse = faceAt('nurse', nq);
+  { const bh = handPos('nurse', nq, 'b', npose.bArm); clipboard(bh[0] - 4, bh[1] - 30, -0.15, 0.7); }
+  const ko = { x: 420, y: 1610, k: 1.05, f: -1, expr: KX.calm }; let throwing = -1, flip = false;
+  if (t < T.beds) { ko.expr = KX.calm; ko.f = 1; ko.x = lerp(480, 420, k01(t, T.D, T.beds)); ko.pose = P.walk(t, 8); }
+  else if (t < T.nurse) { ko.expr = KX.up; ko.f = 1; }
+  else if (t < T.rank - 0.1) { ko.expr = Math.floor(t * 3) % 3 === 0 ? KX.calm : KX.cam; ko.f = -1; }
+  else if (t < T.queueEnd) { const u = k01(t, T.rank - 0.1, T.queueEnd); ko.x = lerp(420, 700, u); ko.f = 1; ko.pose = P.walk(t, 11); ko.hop = Math.abs(Math.sin(t * 11)) * 8; ko.expr = KX.side; for (let i = 0; i < 7; i++) if (t >= rankT(i) - 0.14 && t < rankT(i)) throwing = i; }
+  else if (t < T.deadpanSmile) { ko.x = 700; ko.f = 1; ko.expr = KX.calm; flip = t >= T.calendar && t < T.calendar + 0.4; }
+  else { ko.x = 700; ko.f = 1; ko.expr = KX.up; ko.tilt = -0.22; if (t >= T.monitorBeep) ko.hop = Math.abs(Math.sin(t * 9.4)) * 10; }
+  const kq0 = qOf('kompany', ko, t, 0); let kpose = ko.pose || P.stand(t), kh = { f: 'relax', b: 'relax' }, kk = 1;
+  if (throwing >= 0) { const u = k01(t, rankT(throwing) - 0.14, rankT(throwing)); kpose = Object.assign({}, kpose, { fArm: [lerp(20, 170, u), lerp(60, 175, u)] }); kh.f = 'open'; }
+  if (flip) { const tg = [900 - 70 + 120 * k01(t, T.calendar + 0.08, T.calendar + 0.32), 1330]; kk = Math.max(1, needK('kompany', kq0, 'f', tg[0], tg[1])); kpose = Object.assign({}, kpose, { fArm: armTo('kompany', kq0, 'f', tg[0], tg[1], kk) }); kh.f = 'grab'; }
+  const kq = CB('kompany', Object.assign(ko, { pose: kpose, hands: kh, armK: kk }), t, 0); out.k = faceAt('kompany', kq);
+  for (let i = 0; i < 7; i++) { const t0 = rankT(i) - 0.14, u = k01(t, t0, rankT(i)); if (t < t0 || u >= 1) continue; const hp = handPos('kompany', kq, 'f', kpose.fArm, kk); ctx.save(); ctx.translate(lerp(hp[0], BX(i), u), lerp(hp[1], BYC + 10, u) - Math.sin(u * Math.PI) * 160); ctx.rotate(u * 8); ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 26, 0, 7); ctx.fill(); ctx.stroke(); txt(String(i + 1), 0, 2, 34, BRED, { stroke: false }); ctx.restore(); }
+  if (t >= T.deadpanSmile && t < T.deadpanSmile + 0.4) star(out.k[0] + 110, out.k[1] + 30, 26 * pulse(t, T.deadpanSmile, 0.4), '#fff', t * 6);
+  // bottom band: a wheelchair, crutches, a bedpan (top-down-ish)
+  ctx.save(); ctx.translate(300, 1790); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillStyle = '#4a5568'; ctx.beginPath(); ctx.roundRect(-60, -50, 120, 100, 14); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#222'; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.roundRect(sx * 70 - 12, -60, 24, 120, 10); ctx.fill(); ctx.stroke(); } ctx.restore();
+  crutch(620, 1700, 900, 1830, 12); crutch(660, 1690, 960, 1790, 12); ctx.save(); ctx.translate(520, 1820); ctx.fillStyle = '#d9dee5'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(0, 0, 60, 34, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore();
+  return out; }
+
+// =================================== B5: DUTCH. CORRIDOR: the fit two in disguise ===================================
+const WB5 = [510, 1420];
+function corridor(t) { ctx.fillStyle = '#dfe8d6'; ctx.fillRect(-900, -900, W + 1800, FLOOR + 900); ctx.fillStyle = '#c9d6c0'; ctx.fillRect(-900, 1180, W + 1800, FLOOR - 1180); rect(-900, 1170, W + 1800, 14, '#9fb08f', null, 0, 0);
+  ctx.fillStyle = '#3a404c'; ctx.fillRect(-900, -900, W + 1800, 1200); for (let i = -1; i < 4; i++) rect(i * 360 + 40, 240, 230, 26, '#fffbe6', INK, 4, 10);
+  for (const dx of [-120, 1180]) { rect(dx - 90, 860, 180, FLOOR - 860, '#8a929c', INK, 6, 4); rect(dx - 76, 874, 152, FLOOR - 880, '#b8c4cf', INK, 5, 4); }
+  rect(810, 860, 190, FLOOR - 860, '#5f6b77', INK, 6, 4); rect(826, 874, 158, FLOOR - 880, '#2f8a4a', INK, 5, 4); rect(840, 1120, 60, 18, '#ddd', INK, 3, 6);
+  ctx.save(); ctx.translate(905, 800); const gl = 0.85 + 0.15 * Math.sin(t * 6); ctx.globalAlpha = gl; rect(-90, -36, 180, 72, '#1aa64a', INK, 5, 8); txt('EXIT', 10, 3, 52, '#fff', { stroke: false }); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-58, -10, 8, 0, 7); ctx.fill(); ctx.fillRect(-62, -2, 8, 22); ctx.restore();
+  // the small wall magnet board (their own magnets go here)
+  for (const lx of [-50, 50]) rect(WB5[0] + lx - 7, WB5[1], 14, 230, '#8a929c', INK, 4, 4); rect(WB5[0] - 78, WB5[1] - 110, 156, 210, '#c9ced6', INK, 6, 10); rect(WB5[0] - 66, WB5[1] - 98, 132, 186, '#fff', INK, 3, 4); txt('FIT?', WB5[0], WB5[1] - 76, 30, BRED, { stroke: false });
+  const g = ctx.createLinearGradient(0, FLOOR, 0, 2100); g.addColorStop(0, '#b9a98e'); g.addColorStop(1, '#8f8068'); ctx.fillStyle = g; ctx.fillRect(-900, FLOOR, W + 1800, 1400); ctx.strokeStyle = 'rgba(0,0,0,.1)'; ctx.lineWidth = 4; for (let i = -10; i < 14; i++) { ctx.beginPath(); ctx.moveTo(540 + i * 110, FLOOR); ctx.lineTo(540 + i * 300, 2200); ctx.stroke(); }
+  // Kompany: only a long shadow across the floor + wall from the left
+  ctx.save(); ctx.fillStyle = 'rgba(20,20,40,.28)'; ctx.beginPath(); ctx.moveTo(-200, 1560); ctx.lineTo(330, 1500); ctx.quadraticCurveTo(420, 1490, 430, 1520); ctx.lineTo(380, 1560); ctx.lineTo(-200, 1700); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.ellipse(440, 1510, 80, 40, -0.1, 0, 7); ctx.fill(); ctx.restore(); }
+function fit5(t, i) { const base = i ? 680 : 255, sn = eIO(k01(t, T.sneak, T.freeze)), o = { x: base + 60 * sn, y: 1620, k: 1.2, f: 1, expr: OX.nerv };
+  const frozenPh = T.freeze * 1.1 + i; let pose = null, spinF = 1, mum = 1, hop = 0, lean = 0;
+  if (t < T.freeze) { pose = P.tip(t * 1.1 + i, 7); hop = Math.abs(Math.sin(t * 7 + i)) * 12; }
+  else if (t < T.pull) { pose = P.tip(frozenPh, 7); o.x += Math.sin(t * 50 + i) * 2; hop = Math.abs(Math.sin(frozenPh * 7)) * 12; }
+  else if (t < T.spin) { pose = P.tip(frozenPh, 7); o.x -= 18 * k01(t, T.pull, T.spin); lean = -0.12; }
+  else if (t < T.spinEnd) { const u = k01(t, T.spin, T.spinEnd); o.x = lerp(base + 42, base + 20, u); spinF = Math.cos(u * 6.283 * 4.8); pose = legs({ bArm: [-100, -120], fArm: [100, 120] }); mum = 1 - eIO(k01(t, T.spin + 0.05, T.spinEnd - 0.05)); hop = Math.sin(u * Math.PI) * 40; }
+  else { o.x = base + 20; mum = 0; }
+  o.f = (i ? -1 : 1) * (t < T.spin ? (i ? -1 : 1) : 1); if (t < T.spin) o.f = 1; else if (t >= T.spinEnd) o.f = i ? -1 : 1; else o.f = Math.sign(spinF || 1) * Math.max(0.08, Math.abs(spinF)) * (i ? -1 : 1);
+  if (t >= T.spinEnd) { if (t < T.sweat) o.expr = OX.dizzy; else if (t < T.offer) o.expr = OX.grin; else if (t < T.gulp) o.expr = Object.assign({}, OX.nerv, { look: [-0.9, 0.2] }); else if (t < T.place) o.expr = OX.gulp; else if (t < T.squeak) o.expr = (i === 1 && t > T.wait + 0.3) ? OX.peek : OX.shut; else if (t < T.collapse) o.expr = OX.jump; else o.expr = OX.phew; }
+  if (t >= T.gulp && t < T.gulp + 0.2) o.sq = -0.06 * Math.sin(k01(t, T.gulp, T.gulp + 0.2) * Math.PI);
+  if (t >= T.squeak && t < T.collapse + 0.05) hop = Math.sin(k01(t, T.squeak, T.collapse + 0.05) * Math.PI) * 150;
+  if (t >= T.collapse) { const u = eOut(k01(t, T.collapse, T.collapse + 0.25)); o.sq = 0.12 * u; o.y = 1620 + 10 * u; lean = (i ? 0.06 : -0.16) * u; o.x += (i ? -10 : -30) * u; }
+  if (t >= T.wait && t < T.squeak) o.x += Math.sin(t * 40 + i) * 1.5;
+  o.hop = hop; o.lean = lean; return { o, pose, mum, spinF }; }
+function b5(t) { const out = {}; corridor(t);
+  // own magnets on the wall board
+  if (t >= T.place) { magnet(WB5[0], WB5[1] - 20, 'OLISE', { w: 110, h: 42, s: t < T.place + 0.12 ? 1.3 - 0.3 * k01(t, T.place, T.place + 0.12) : 1 }); magnet(WB5[0], WB5[1] + 40, 'DÍAZ', { w: 110, h: 42, s: t < T.place + 0.12 ? 1.3 - 0.3 * k01(t, T.place, T.place + 0.12) : 1 }); }
+  const hand = [lerp(-60, 70, eOut(k01(t, T.pull - 0.25, T.pull))) - 40 * eOut(k01(t, T.pull, T.spin)) + Math.sin(t * 3) * 6, 1380];
+  const handOn = t >= T.pull - 0.25 && t < T.spinEnd + 0.3, offer = t >= T.offer - 0.2 && t < T.place;
+  ['olise', 'diaz'].forEach((n, i) => { const F = fit5(t, i); let pose = F.pose || P.stand(t + i), hands = { f: 'relax', b: 'relax' }, aK = 1; const q0 = qOf(n, F.o, t, i * 2);
+    if (t >= T.sweat && t < T.offer) { const w = Math.sin(t * 10 + i) * 8; pose = Object.assign({}, pose, { fArm: [50 + w, 135 + w], bArm: [-50 - w, -135 - w] }); hands = { f: 'open', b: 'open' }; }
+    if (t >= T.gulp + 0.12 && t < T.place + 0.25) { const tg = i ? [WB5[0] + 30, WB5[1] + 40] : [WB5[0] - 30, WB5[1] - 20], u = eOut(k01(t, T.gulp + 0.12, T.place)); const hp0 = handPos(n, q0, 'f', [40, 60]); aK = Math.max(1, needK(n, q0, 'f', tg[0], tg[1])); pose = Object.assign({}, pose, { fArm: armTo(n, q0, 'f', lerp(hp0[0], tg[0], u), lerp(hp0[1], tg[1], u), lerp(1, aK, u)) }); aK = lerp(1, aK, u); hands.f = 'grab'; }
+    if (t >= T.collapse) { pose = Object.assign({}, pose, { bArm: [-60, -20], fArm: [40, 20], bLeg: [30, 0], fLeg: [50, 10] }); }
+    const show = F.mum < 1, lbl = t >= T.sweat ? (i ? 'LUIS DÍAZ' : 'OLISE') : false; let q;
+    if (show) q = CB(n, Object.assign({}, F.o, { pose, hands, armK: aK, label: lbl }), t, i * 2);
+    if (F.mum > 0) { ctx.save(); ctx.globalAlpha = F.mum; q = CB(n, Object.assign({}, F.o, { pose, hands: { f: 'grab', b: 'grab' }, mummy: true, shut: false, sweat: t >= T.freeze }), t, i * 2);
+      const L = lay(n); ctx.strokeStyle = 'rgba(120,110,90,.4)'; ctx.lineWidth = 4; for (let k = 0; k < 6; k++) { const a = W2(q, -60, L.hipY - 10 - k * 32), b = W2(q, 60, L.hipY - 24 - k * 32); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+      for (const sx of [-1, 1]) for (let k = 0; k < 3; k++) { const a = W2(q, sx * 20 - 16, L.hipY + 20 + k * 30), b = W2(q, sx * 20 + 16, L.hipY + 32 + k * 30); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+      // crutches held UPSIDE DOWN (pad on the floor)
+      if (t < T.spin) { const hp = handPos(n, q, 'f', pose.fArm), hb = handPos(n, q, 'b', pose.bArm); crutch(hp[0] + 30, 1625, hp[0] + 10, hp[1] - 60, 10); crutch(hb[0] - 30, 1625, hb[0] - 10, hb[1] - 60, 10); }
+      ctx.restore(); }
+    out[n] = faceAt(n, q);
+    // loose end of toilet paper trailing to the left edge (Kompany's hand pulls it)
+    if (t < T.spinEnd) { const hip = W2(q, -40, lay(n).hipY + 10); ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 26; ctx.lineCap = 'round'; const ex = handOn ? hand[0] + 20 : -100, ey = handOn ? hand[1] + i * 18 : 1600 + i * 20;
+      ctx.beginPath(); ctx.moveTo(hip[0], hip[1]); ctx.quadraticCurveTo((hip[0] + ex) / 2, 1640, ex, ey); ctx.stroke(); ctx.strokeStyle = WHITE; ctx.lineWidth = 20; ctx.stroke(); ctx.restore();
+      if (t >= T.spin) { ctx.save(); ctx.strokeStyle = 'rgba(250,250,240,.95)'; ctx.lineWidth = 16; ctx.beginPath(); const c = W2(q, 0, lay(n).hipY - 60); for (let k = 0; k < 60; k++) { const a = k * 0.45 + t * 30 * (i ? -1 : 1), r = 40 + k * 3.5; ctx.lineTo(c[0] + Math.cos(a) * r * 0.9, c[1] + Math.sin(a) * r * 0.55 - k * 2); } ctx.stroke(); ctx.restore(); } } });
+  // unravelled paper pile + the hand
+  if (t >= T.spin) { const k = k01(t, T.spin, T.spinEnd); ctx.save(); ctx.fillStyle = WHITE; ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 3; for (let j = 0; j < 14; j++) { const x = 60 + j * 55, y = 1650 + Math.sin(j * 2.1) * 18; ctx.beginPath(); ctx.ellipse(x, y, 40 * k + 1, 16 * k + 1, Math.sin(j) * 0.4, 0, 7); ctx.fill(); ctx.stroke(); } ctx.restore(); }
+  if (handOn) noodleArm([-120, 1420], hand, SKIN.kompany, DARK, 'grab', 34);
+  if (offer) { const u = eBack(k01(t, T.offer - 0.2, T.offer + 0.1)), hp = [lerp(-80, 150, u), 1470 + Math.sin(t * 4) * 6]; noodleArm([-140, 1520], hp, SKIN.kompany, DARK, 'open', 34); if (t < T.gulp + 0.12) { magnet(hp[0] - 10, hp[1] - 60, 'OLISE', { rot: -0.15 }); magnet(hp[0] + 20, hp[1] - 14, 'DÍAZ', { rot: 0.1 }); } }
+  // magnets travelling in their hands
+  if (t >= T.gulp + 0.12 && t < T.place) ['olise', 'diaz'].forEach((n, i) => { const u = eOut(k01(t, T.gulp + 0.12, T.place)), from = [i ? 640 : 380, 1470], to = i ? [WB5[0], WB5[1] + 40] : [WB5[0], WB5[1] - 20]; magnet(lerp(from[0], to[0], u), lerp(from[1], to[1], u) - Math.sin(u * Math.PI) * 60, i ? 'DÍAZ' : 'OLISE', { w: 110, h: 42 }); });
+  // BERNI's paw + squeaky toy round the EXIT door (false alarm)
+  if (t >= T.squeak - 0.15 && t < T.E + 4.6) { const k = eOut(k01(t, T.squeak - 0.15, T.squeak)), sq = pulse(t, T.squeak, 0.2); ctx.save(); ctx.translate(lerp(1000, 925, k), 1480); ctx.fillStyle = '#8b5a2b'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(40, 0, 70, 40, 0, 0, 7); ctx.fill(); ctx.stroke(); for (let j = 0; j < 3; j++) { ctx.fillStyle = '#e2b47a'; ctx.beginPath(); ctx.arc(-14, -20 + j * 20, 9, 0, 7); ctx.fill(); } squeakBall(-30, -50, 30, sq); ctx.restore(); }
+  // bottom band: toilet-roll trail + wet-floor sign
+  tpRoll(140, 1760, 1.3); ctx.save(); ctx.strokeStyle = WHITE; ctx.lineWidth = 18; ctx.beginPath(); ctx.moveTo(180, 1760); ctx.quadraticCurveTo(400, 1820, 600, 1740); ctx.stroke(); ctx.restore();
+  ctx.save(); ctx.translate(860, 1760); ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-60, 80); ctx.lineTo(0, -90); ctx.lineTo(60, 80); ctx.closePath(); ctx.fill(); ctx.stroke(); txt('WET', 0, 10, 30, INK, { stroke: false }); ctx.restore();
+  return out; }
+
+// =================================== B6: OTS over Kompany's shoulder. PLAN B: kit man, physio, Berni ===================================
+const BD6 = [420, 700], PB = [['KIT MAN', BS.GK, T.kitMan], ['PHYSIO', BS.D1, T.physio], ['BERNI', BS.D2, T.berni]];
+function physioTable(x, y, t, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); for (const sx of [-1, 1]) { rect(sx * 120 - 8, -10, 16, 150, '#8a929c', INK, 4, 4); ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(sx * 120, 150, 18, 0, 7); ctx.fill(); ctx.stroke(); } rect(-170, -40, 340, 40, '#c0281c', INK, 6, 12); rect(-170, -52, 70, 16, '#e05050', INK, 4, 8); ctx.restore(); }
+function wheelchair(x, y, t) { ctx.save(); ctx.translate(x, y); ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.fillStyle = '#4a5568'; ctx.beginPath(); ctx.arc(0, -70, 70, 0, 7); ctx.stroke(); ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { const a = i * 0.785 - t * 6; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 68, -70 + Math.sin(a) * 68); ctx.lineTo(-Math.cos(a) * 68, -70 - Math.sin(a) * 68); ctx.stroke(); } rect(-60, -160, 120, 20, '#4a5568', INK, 5, 6); rect(40, -260, 20, 120, '#4a5568', INK, 5, 6); ctx.restore(); }
+function lyingChar(n, x, y, t, o = {}) { // lying on its back, head to the left, face to camera
+  return CB(n, Object.assign({ x, y, k: o.k || 1, f: 1, lean: -1.5708 + (o.rock || 0), tilt: 1.25, pose: o.pose || legs({ bArm: [-10, 10], fArm: [70, 130] }, [-4, 0], [6, 0]), expr: o.expr, hands: o.hands, life: 0.3 }, o.x2 || {}), t, o.ph || 0); }
+function b6(t) { const out = {};
+  room(t, { roof: 1.5, door: { x: 190, swing: Math.max(t >= T.stretcher6 - 0.05 && t < T.stretcher6 + 0.4 ? 1.3 * Math.sin(k01(t, T.stretcher6 - 0.05, T.stretcher6 + 0.4) * Math.PI) : 0, t >= T.wheelOut - 0.1 ? 1.4 * Math.exp(-(t - T.wheelOut) * 1.2) * Math.abs(Math.cos((t - T.wheelOut) * 5)) : 0), side: 'L', sign: 'WARD 7' } });
+  const mags = [['OLISE', BS.M1[0], BS.M1[1]], ['DÍAZ', BS.M2[0], BS.M2[1]]];
+  PB.forEach(([nm, s, t0]) => { if (t >= t0) mags.push([nm, s[0], s[1], { s: t < t0 + 0.12 ? 1.3 - 0.3 * k01(t, t0, t0 + 0.12) : 1, rot: nm === 'BERNI' && t >= T.hook ? Math.sin(t * 30) * 0.1 : 0 }]); });
+  board(BD6[0], BD6[1], t, mags, { floor: 1500 });
+  // KIT MAN: stands with his basket -> the bored medics load him and stroll out
+  const crX = t < T.stretcher6 ? -400 : t < 24.65 ? lerp(-150, 640, k01(t, T.stretcher6, 24.65)) : t < 24.85 ? 640 : lerp(640, -500, k01(t, 24.85, T.physio + 0.05)), loaded = t >= 24.75;
+  if (t < 24.75) { const jump = t >= 24.6 ? k01(t, 24.6, 24.75) : 0, o = { x: lerp(720, 640, jump), y: 1560 - Math.sin(jump * Math.PI) * 160, k: 1.0, f: -1, expr: t < T.kitMan ? OX.polite : t < T.stretcher6 ? OX.gulp : OX.nerv, hop: t < T.kitMan ? Math.abs(Math.sin(t * 3)) * 6 : 0, lean: jump * -1.2 };
+    const q = CB('kitman', Object.assign(o, { pose: legs({ bArm: [-60, -100], fArm: [60, 100] }), hands: { f: 'grab', b: 'grab' } }), t, 0.4); kitBasket(q.x, q.y - 150 - (q.hop || 0), 0.8, t); out.face = faceAt('kitman', q); }
+  if (t >= T.stretcher6 && crX > -480 && t < T.physio + 0.1) { const dir = t < 24.75 ? 1 : -1, cargo = loaded ? () => { lyingChar('kitman', 150, -40, t, { k: 0.75, expr: OX.nerv, rock: Math.sin(t * 6) * 0.03 }); kitBasket(10, -150, 0.6, t); } : null;
+    const c = crew(crX, t, { dir, run: 0.35, sp: 9, half: 215, y: 1600, cargo, lean: 0, mh: [{ yawn: t > 24.3 && t < 24.8 }, {}], noDust: true, noStreak: true, roll: crX / 17 }); out.medic = c.R ? faceAt('medic', c.R) : null; }
+  // PHYSIO walks in, then the PATIENTS wheel him out on his own table (back-on, no faces)
+  if (t >= 24.95 && t < T.berni) { const tx = t < T.wheelOut ? 2000 : t < 25.85 ? lerp(-50, 650, eOut(k01(t, T.wheelOut, 25.85))) : lerp(650, -700, eIn(k01(t, 26.0, T.berni))), onT = t >= 25.8;
+    if (!onT) { const o = { x: lerp(1150, 720, eOut(k01(t, 24.95, T.physio))), y: 1560, k: 1.0, f: -1, expr: t < T.physio ? OX.polite : t < T.wheelOut ? OX.gulp : OX.jump, pose: t < T.physio ? P.walk(t, 9) : P.stand(t), hop: t < T.physio ? Math.abs(Math.sin(t * 9)) * 8 : 0 }; const q = CB('physio', o, t, 0.9); out.face = faceAt('physio', q); }
+    if (t >= T.wheelOut) { physioTable(tx, 1440, t); if (onT) { const q = lyingChar('physio', tx + 150, 1405, t, { k: 0.85, expr: t < 26.0 ? OX.jump : OX.nerv, pose: legs({ bArm: [-10, 10], fArm: [120 + Math.sin(t * 9) * 20, 160] }) }); out.face = faceAt('physio', q); }
+      const pp = t < 25.85 ? P.walk(t, 10) : P.walk(t, 13); // crutch / sling / wheelchair: all back-on
+      const qa = CB('pat', { x: tx - 230, y: 1600, k: 0.95, f: 1, back: true, band: true, hair: '#3a2416', pose: legs({ bArm: [-20, -10], fArm: [40, 80] }, pp.bLeg, pp.fLeg), hop: Math.abs(Math.sin(t * 10)) * 8 }, t, 0.2); { const hp = handPos('pat', qa, 'f', [40, 80]); crutch(hp[0] + 20, hp[1] - 40, hp[0] + 60, 1610, 10); }
+      const qb = CB('pat', { x: tx + 220, y: 1600, k: 0.95, f: -1, back: true, hair: '#111', pose: legs({ bArm: [-20, -10], fArm: [70, 90] }, pp.bLeg, pp.fLeg), hop: Math.abs(Math.sin(t * 10 + 1)) * 8 }, t, 0.7); sling(qb, 'pat');
+      wheelchair(tx + 400, 1610, t); CB('pat', { x: tx + 400, y: 1530, k: 0.9, f: -1, back: true, hair: '#5a3a24', pose: legs({ bArm: [-30, -10], fArm: [100, 140] }, [80, 0], [90, 0]), hands: { f: 'thumb' } }, t, 1.1); } }
+  // BERNI bounds in, waves; the helicopter hook (through the roof hole) lifts him by the scarf
+  if (t >= T.siren6c) { const lift = t >= T.lifted ? eIn(k01(t, T.lifted, T.G)) : 0, bx = lerp(1150, 720, eOut(k01(t, T.siren6c, T.berniWave + 0.15))), by = 1560 - lift * 2100, hop = t < T.lifted ? Math.abs(Math.sin(t * 11)) * 30 : 0;
+    const o = { x: bx, y: by, k: 1.0, f: -1, hop, pose: lift > 0 ? Object.assign(P.wave(t), { bLeg: [-30 + Math.sin(t * 12) * 30, 0], fLeg: [30 - Math.sin(t * 12) * 30, 0] }) : P.wave(t), hands: { f: 'wave', b: 'relax' }, bh: { open: Math.abs(Math.sin(t * 6)) }, label: t >= T.berniWave && t < T.wave + 0.4 ? 'BERNI' : false };
+    const q = CB('berni', o, t, 0.3), neck = W2(q, 0, lay('berni').shY + 6); out.face = faceAt('berni', q);
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(neck[0] - 60, neck[1]); ctx.lineTo(neck[0] + 60, neck[1] + 6); ctx.stroke(); for (let j = 0; j < 4; j++) { ctx.strokeStyle = j % 2 ? '#fff' : BRED; ctx.lineWidth = 22; ctx.beginPath(); ctx.moveTo(neck[0] - 60 + j * 30, neck[1] + j * 1.5); ctx.lineTo(neck[0] - 30 + j * 30, neck[1] + j * 1.5 + 1.5); ctx.stroke(); } ctx.restore();
+    RIG2.flow(ctx, tt => { const l2 = tt >= T.lifted ? eIn(k01(tt, T.lifted, T.G)) : 0; return [neck[0] + 30, 1560 - l2 * 2100 + (neck[1] - by)]; }, t, { n: 5, len: 30, col: BRED, w: 20, dir: -1, gravity: 0.6 });
+    squeakBall(handPos('berni', q, 'b', o.pose.bArm)[0], handPos('berni', q, 'b', o.pose.bArm)[1], 26, pulse(t, T.wave, 0.15) + pulse(t, 26.9, 0.15));
+    if (t >= T.hook) { const hk = t < T.lifted ? [neck[0] + 10, lerp(-300, neck[1] - 30, eOut(k01(t, T.hook, T.lifted)))] : [neck[0] + 10, neck[1] - 30]; winch(hk[0], -1200, hk[0] - 18, hk[1], 'hook', t); } }
+  // bottom band: kit basket, physio table edge, squeaky toy
+  kitBasket(880, 1820, 0.8, t); squeakBall(700, 1800, 26, pulse(t, T.wave, 0.15));
+  return out; }
+// Kompany from behind (screen space): shaved head, ears, beard edge, dark training top; his arm reaches to the board
+const KB = { c: [205, 1430], r: 200 };
+function kompBack(t, reachTo) { const bob = Math.sin(t * 2.2) * 6; ctx.save(); ctx.translate(0, bob);
+  ctx.fillStyle = DARK; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(170, 1880, 420, 290, -0.08, 0, 7); ctx.fill(); ctx.stroke(); ctx.strokeStyle = BRED; ctx.lineWidth = 14; ctx.beginPath(); ctx.ellipse(215, 1625, 150, 40, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke(); ctx.strokeStyle = BRED; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(470, 1700); ctx.lineTo(560, 1920); ctx.stroke();
+  if (reachTo) noodleArm([430, 1720], reachTo, SKIN.kompany, DARK, 'grab', 44);
+  const [cx, cy] = KB.c, R = KB.r; ctx.fillStyle = SKIN.kompany; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+  for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(cx + sx * R * 0.98, cy + 20, R * 0.17, R * 0.26, 0, 0, 7); ctx.fill(); ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(cx, cy + 150, R * 0.55, R * 0.5, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(cx, cy, R, R * 1.02, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.ellipse(cx, cy, R - 4, R * 1.02 - 4, 0, 0, 7); ctx.clip(); ctx.fillStyle = 'rgba(25,16,10,.28)'; ctx.fillRect(cx - R, cy - R, R * 2, R * 1.2); ctx.fillStyle = 'rgba(0,0,0,.22)'; for (let i = 0; i < 70; i++) { const a = i * 2.39996, rr = Math.sqrt(i / 70) * R * 0.9; ctx.beginPath(); ctx.arc(cx + Math.cos(a) * rr, cy - R * 0.1 + Math.sin(a) * rr * 0.9, 2.5, 0, 7); ctx.fill(); }
+  ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.ellipse(cx - R * 0.3, cy - R * 0.55, R * 0.32, R * 0.12, -0.4, 0, 7); ctx.fill(); ctx.restore();
+  ctx.fillStyle = '#140d09'; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(cx + sx * R * 0.86, cy + R * 0.55, R * 0.12, R * 0.3, sx * 0.4, 0, 7); ctx.fill(); }
+  ctx.restore(); }
+
+// =================================== B7: SLOWMO. TWIST: his own name. The heap (MEME FRAME) ===================================
+const BD7 = [150, 640], KSLOT = bW(150, 640, 1, BS.S1);
+const p7 = t => t < T.sirenAll ? 0 : t < T.slowEnd ? 0.85 * (t - T.sirenAll) / (T.slowEnd - T.sirenAll) : 0.85 + 0.15 * k01(t, T.slowEnd, T.crash);
+const tS = t => t < T.slowmo ? t : t < T.slowEnd ? T.slowmo + (t - T.slowmo) * 0.25 : t - (T.slowEnd - T.slowmo) * 0.75;
+function sled7(t) { const p = p7(t); return { x: lerp(-260, 600, p), y: lerp(1120, 1380, p) - Math.sin(p * Math.PI) * 480, rot: lerp(-0.25, 0.15, p) }; }
+function heap7(t, ts) { // the crash heap: medics underneath, helicopter on its side, ambulance rear on the right, stretcher on top
+  const wob = Math.exp(-(t - T.crash) * 3) * Math.sin((t - T.crash) * 30);
+  ambulance(780 + wob * 6, 1600, 1.3, ts, { doors: 0.55, tally: 'IIIIII', dent: true, rot: -0.04, beacon: 1 });
+  heli(560, 1420 + wob * 8, 0.9, ts, { rot: 0.5, droop: true });
+  CB('medic', { x: 330, y: 1690, k: 1, f: 1, lean: 1.35 + Math.sin(ts * 3) * 0.04, mh: { dizzy: true }, pose: legs({ bArm: [-140 + Math.sin(ts * 5) * 20, -170], fArm: [150, 170] }, [-20 + Math.sin(ts * 6) * 15, 0], [20, 0]), life: 0.5 }, ts, 0.3);
+  CB('medic', { x: 930, y: 1720, k: 1, f: -1, lean: -1.3 + Math.sin(ts * 3 + 1) * 0.04, mh: { dizzy: true }, pose: legs({ bArm: [-150, -170], fArm: [160 + Math.sin(ts * 5) * 15, 170] }, [-20, 0], [20 + Math.sin(ts * 6) * 15, 0]), life: 0.5 }, ts, 0.9);
+  stretcher(660, 1250 + wob * 10, ts, { rot: -0.05, noLegs: true, len: 440 });
+  // the blue light still spinning on top
+  ctx.save(); ctx.translate(900, 1225 + wob * 10); rect(-26, -30, 52, 32, '#3fa0ff', INK, 5, 10); ctx.globalCompositeOperation = 'lighter'; const a = ts * 8; ctx.fillStyle = 'rgba(80,150,255,.35)'; ctx.beginPath(); ctx.moveTo(0, -16); ctx.arc(0, -16, 260, a - 0.25, a + 0.25); ctx.closePath(); ctx.fill(); ctx.restore(); }
+function b7(t) { const out = {}, ts = tS(t), slow = t >= T.slowmo && t < T.slowEnd, crashed = t >= T.crash;
+  room(ts, { roof: 1.5, door: { x: 10, swing: t >= T.sirenAll && t < T.crash ? 1.4 * k01(t, T.sirenAll, T.sirenAll + 0.3) : crashed ? 1.4 * Math.exp(-(t - T.crash) * 2) * Math.cos((t - T.crash) * 12) : 0, side: 'L', sign: 'WARD 7' }, hole: [900, 1080], holeY: 980 });
+  // board: OLISE, DÍAZ ... and the K magnet flies onto the KANE slot after the crash
+  const mags = [['OLISE', BS.M1[0], BS.M1[1]], ['DÍAZ', BS.D1[0], BS.D1[1]]], kOn = t >= T.crash + 0.15;
+  if (kOn) mags.push(['', BS.S1[0], BS.S1[1], { blank: true, kStroke: 1.6, s: t < T.crash + 0.27 ? 1.3 - 0.3 * k01(t, T.crash + 0.15, T.crash + 0.27) : 1 }]);
+  board(BD7[0], BD7[1], ts, mags, { floor: 1500 });
+  if (t >= T.crash && t < T.crash + 0.15) { const u = k01(t, T.crash, T.crash + 0.15); magnet(lerp(520, KSLOT[0], u), lerp(1320, KSLOT[1], u) - Math.sin(u * Math.PI) * 100, '', { blank: true, kStroke: 1.6, rot: u * 6 }); }
+  // the heap (after the crash)
+  if (crashed) heap7(t, ts);
+  // KOMPANY
+  const lying = t >= T.liesDown + 0.1, climbing = t >= T.liesDown - 0.1 && !lying, walking = t >= T.walk && t < T.liesDown - 0.1;
+  if (lying || climbing) { const u = climbing ? k01(t, T.liesDown - 0.1, T.liesDown + 0.1) : 1, ex = lerp(560, 860, eOut(u)), ey = lerp(1620, 1172, eOut(u)) - Math.sin(u * Math.PI) * 140;
+    const land = lying ? Math.exp(-(t - T.liesDown - 0.1) * 8) * Math.sin((t - T.liesDown - 0.1) * 30) * 0.04 : 0, thumb = t >= T.thumbs;
+    const pose = thumb ? legs({ bArm: [10, 30], fArm: [92, 92 + Math.sin(t * 3) * 4] }, [-4, 0], [6, 0]) : legs({ bArm: [10, 30], fArm: [60, 120] }, [-4, 0], [6, 0]);
+    const q = CB('kompany', { x: ex, y: ey + (lying ? 0 : 0), k: 1.1, f: 1, lean: lerp(0, -1.5708, eOut(u)), tilt: lerp(0, 1.2, eOut(u)), sq: land, pose, hands: { f: thumb ? 'thumb' : 'relax', b: 'relax' }, expr: thumb ? KX.cam : KX.calm, life: 0.4 }, t, 0); out.k = faceAt('kompany', q);
+    if (lying) { const ch = W2(q, 30, lay('kompany').shY + 80); clipboard(ch[0], ch[1] - 30, -1.4, 0.8); }
+    if (thumb && t < T.thumbs + 0.5) { const hp = handPos('kompany', q, 'f', pose.fArm); star(hp[0] + 40, hp[1] - 40, 30 * pulse(t, T.thumbs, 0.5), '#fff', t * 6); } }
+  else { const o = { x: 400, y: 1620, k: 1.3, f: 1, expr: KX.calm }; let fA = [70, 100], bA = [40, 110], hands = { f: 'grab', b: 'grab' }, aK = 1;
+    if (t < T.writeK) { o.expr = KX.calm; if (t >= T.marker && t < T.marker + 0.2) bA = [70, 150]; }
+    else if (t < T.sirenAll) { bA = [75, 115]; o.expr = KX.focus; }
+    else if (t < T.crash) { const u = k01(ts, T.sirenAll, tS(T.crash)); o.f = u < 0.35 ? 1 : -1; o.expr = t >= 29.35 && t < 29.47 ? KX.panic : u < 0.35 ? KX.glance : KX.dead; o.lean = -0.05 * u; o.sq = 0.05 * u; }
+    else if (t < T.look) { o.f = 1; o.expr = KX.dead; o.lean = -0.1 * Math.exp(-(t - T.crash) * 5); fA = [40, 70]; hands.f = 'relax'; }
+    else if (t < T.walk) { o.expr = KX.cam; fA = [40, 60]; hands.f = 'relax'; }
+    else { const u = k01(t, T.walk, T.liesDown - 0.1); o.x = lerp(400, 560, u); o.pose = P.walk(t, 12); o.hop = Math.abs(Math.sin(t * 12)) * 10; o.expr = KX.calm; fA = null; }
+    const q = CB('kompany', Object.assign(o, { pose: fA ? Object.assign({}, o.pose || P.stand(ts), { fArm: fA, bArm: bA }) : o.pose, hands, life: slow ? 0.3 : 1 }), ts, 0); out.kq = q; out.k = faceAt('kompany', q);
+    if (t < T.crash) { const hf = handPos('kompany', q, 'f', fA, aK), mp = [hf[0] + 40 * q.f, hf[1] - 30]; magnet(mp[0], mp[1], '', { blank: true, s: 1.2, kStroke: t < T.writeK ? null : clamp((t - T.writeK) / 0.05) * 1.6 });
+      if (t < T.sirenAll) { const wr = t >= T.writeK - 0.08, mk = wr ? [mp[0] - 10, mp[1] - 20 + 40 * clamp((t - T.writeK) / 0.05)] : [hf[0] - 70, hf[1] + 30]; ctx.save(); ctx.translate(mk[0], mk[1]); ctx.rotate(wr ? 0.5 : -0.4); rect(-9, -70, 18, 76, '#222', INK, 4, 6); if (t < T.marker) rect(-11, -86, 22, 24, '#444', INK, 3, 6); ctx.restore(); } } }
+  // the three crews, all at once, in slow motion (with motion trails)
+  if (t >= T.sirenAll && !crashed) {
+    const sl = tt => { const s = sled7(tt); stretcher(s.x, s.y, ts, { rot: s.rot, roll: tt * 20, noLegs: true, cargo: () => { CB('medic', { x: -90, y: -24, k: 0.85, f: 1, lean: 0.9, pose: P.tuck, mh: {}, life: 0 }, ts, 0); CB('medic', { x: 90, y: -24, k: 0.85, f: 1, lean: 0.9, pose: legs({ bArm: [150, 170], fArm: [160, 175] }, [100, 0], [110, 0]), mh: {}, life: 0 }, ts, 1); } }); };
+    const am = tt => ambulance(lerp(1300, 760, p7(tt)), 1600, 1.3, ts, { doors: 0, tally: 'IIIIII', roll: -tt * 5 });
+    const he = tt => { const y = lerp(-260, 1250, p7(tt)); winch(600, -900, 600, y - 120, 'hook', ts); heli(600, y, 0.72, ts, { rot: Math.sin(ts * 2) * 0.1 }); };
+    for (const fn of [am, he, sl]) { for (let k = 2; k >= 1; k--) { ctx.save(); ctx.globalAlpha = 0.14 * (3 - k); fn(t - k * 0.09); ctx.restore(); } fn(t); }
+    if (slow) for (let i = 0; i < 18; i++) { const R = rng(i + 7), x = R() * 1080, y = 900 + R() * 700 + Math.sin(ts * 2 + i) * 10; ctx.fillStyle = 'rgba(230,220,200,.5)'; ctx.beginPath(); ctx.arc(x, y, 6 + R() * 10, 0, 7); ctx.fill(); } }
+  if (crashed && t < T.crash + 1.4) { puff(640, 1400, k01(t, T.crash, T.crash + 0.55), 1.8, '#e8e2d4'); FX.burst(ctx, 'debris', 640, 1300, t, T.crash, { n: 34 }); if (t < T.crash + 0.7) starsAt(640, 1150, t, 5, 220, 28); }
+  // bottom band: scattered magnets, a bandage roll, the marker cap
+  magnet(160, 1790, '', { blank: true, rot: 0.4 }); bandageRoll(860, 1780, 0.4); if (t >= T.marker) { const u = k01(t, T.marker, T.marker + 0.4); ctx.save(); ctx.translate(lerp(440, 560, u), lerp(1300, 1760, eIn(u)) - Math.sin(u * Math.PI) * 120); ctx.rotate(u * 9); rect(-10, -12, 20, 24, '#444', INK, 3, 6); ctx.restore(); }
+  return out; }
+
+// =================================== B8: WIDE. TRAINING PITCH: the ward turns up ===================================
+function bedSide(x, y, name, t, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(o.s || 1, o.s || 1); for (const sx of [-1, 1]) { rect(sx * 70 - 5, -40, 10, 40, '#8a929c', INK, 3, 2); ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(sx * 70, 4, 10, 0, 7); ctx.fill(); }
+  rect(-86, -60, 14, 50, '#8a929c', INK, 3, 3); rect(-80, -52, 160, 16, '#d9dee5', INK, 4, 4); rect(-72, -72, 34, 20, '#fff', INK, 3, 8);
+  ctx.fillStyle = '#7fb8f0'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-40, -52); ctx.quadraticCurveTo(-20, -90 - Math.sin(t * 2 + x) * 3, 20, -78); ctx.quadraticCurveTo(60, -66, 78, -52); ctx.closePath(); ctx.fill(); ctx.stroke();
+  if (o.cast) { rect(70, -70, 30, 22, '#fff', INK, 3, 6); }
+  if (o.wave) { const a = Math.sin(t * 8 + x) * 0.4; ctx.save(); ctx.translate(-10, -80); ctx.rotate(-0.3 + a); rect(-7, -46, 14, 46, '#fff', INK, 3, 6); RIG2.hand(ctx, 0, -50, 11, SKIN.pat, 'wave', Math.PI, INK); ctx.restore(); }
+  rect(-56, -30, 112, 32, '#fffaf0', INK, 3, 5); let fs = 24; ctx.font = `400 ${fs}px ${FONT}`; const mw = ctx.measureText(name).width; if (mw > 102) fs *= 102 / mw; txt(name, 0, -13, fs, INK, { stroke: false }); ctx.restore(); }
+function pitch8(t) { const sky = ctx.createLinearGradient(0, -200, 0, 900); sky.addColorStop(0, '#5aa8e6'); sky.addColorStop(1, '#e2f2ff'); ctx.fillStyle = sky; ctx.fillRect(-900, -900, W + 1800, 1900);
+  ctx.fillStyle = '#fff'; for (const [x, y] of [[160, 420], [700, 360], [980, 470]]) { const xx = x + Math.sin(t * 0.3 + x) * 20; ctx.beginPath(); ctx.arc(xx, y, 34, 0, 7); ctx.arc(xx + 40, y - 14, 42, 0, 7); ctx.arc(xx + 80, y, 30, 0, 7); ctx.fill(); }
+  rect(-900, 700, W + 1800, 150, '#9aa3ad', INK, 5, 0); for (let i = -2; i < 14; i++) rect(i * 110, 720, 90, 50, '#c9d2dc', null, 0, 6); rect(-900, 820, W + 1800, 40, BRED, INK, 4, 0); txt('FC BAYERN TRAINING', 540, 841, 30, '#fff', { stroke: false });
+  ctx.fillStyle = '#4fa641'; ctx.fillRect(-900, 860, W + 1800, 1400); for (let i = 0; i < 9; i++) { ctx.fillStyle = i % 2 ? '#48993b' : '#56ad48'; ctx.fillRect(-900, 860 + i * 30 + i * i * 9, W + 1800, 30 + i * 18); }
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(330, 980); ctx.lineTo(330, 820 - 40); ctx.lineTo(750, 780); ctx.lineTo(750, 980); ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 2; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(330 + i * 35, 780); ctx.lineTo(345 + i * 35, 960); ctx.stroke(); } }
+function b8(t) { const out = {}; pitch8(t);
+  // the ward rolls in behind, bed by bed
+  WARD.forEach((nm, i) => { const t0 = T.ward + i * 0.15, u = eOut(k01(t, t0, t0 + 0.6)); if (t < t0) return; const x = lerp(-200, 120 + i * 125, u); bedSide(x, 985 + (i % 2) * 12, nm, t, { s: 0.92, cast: nm === 'LAIMER', wave: i % 2 === 0 && t >= T.smileAll - 0.3 }); });
+  // kit man + physio on stretchers (second row, small)
+  for (const [n, x0, t0] of [['kitman', 160, T.ward + 0.4], ['physio', 920, T.ward + 0.7]]) { if (t < t0) continue; const u = eOut(k01(t, t0, t0 + 0.6)), x = n === 'kitman' ? lerp(-250, x0, u) : lerp(1300, x0 - 20, u); stretcher(x, 1050, t, { s: 0.6, cargo: () => { lyingChar(n, 120, -30, t, { k: 0.8, expr: t >= T.smileAll ? OX.happy : OX.polite, ph: x }); } }); }
+  // BERNI lowered on the helicopter rope at the end of the line
+  if (t >= T.berniDown - 0.4) { const u = eOut(k01(t, T.berniDown - 0.4, T.berniDown + 0.3)), y = lerp(-300, 1130, u); winch(840, -900, 840, y - 290, 'hook', t); const q = CB('berni', { x: 840, y, k: 0.72, f: -1, pose: P.wave(t), hands: { f: 'wave' }, hop: u >= 1 ? Math.abs(Math.sin(t * 6)) * 12 : 0 }, t, 0.3); out.berni = faceAt('berni', q); }
+  // the front line: OLISE + DÍAZ wheel KOMPANY on the stretcher
+  const ent = eOut(k01(t, T.H, T.rollOut + 0.8)), cx = lerp(-420, 540, ent), rolling = ent < 1, smile = t >= T.smileAll, sp = rolling ? 12 : 0;
+  const crewC = [{ n: 'olise', dx: -310, f: 1 }, { n: 'diaz', dx: 300, f: -1 }];
+  const bedY = 1430 + (rolling ? Math.abs(Math.sin(t * 12)) * 4 : 0);
+  crewC.forEach(({ n, dx, f }, i) => { const o = { x: cx + dx, y: 1640, k: 1.05, f, hop: rolling ? Math.abs(Math.sin(t * 12 + i)) * 10 : Math.abs(Math.sin(t * 2 + i)) * 4, expr: smile ? OX.smile : (Math.floor(t * 0.8 + i) % 2 ? OX.grin : OX.nerv) };
+    const q0 = qOf(n, o, t, i), hx = cx + (i ? 1 : -1) * 218, aK = Math.max(1, needK(n, q0, 'f', hx, bedY + 14), needK(n, q0, 'b', hx, bedY + 14));
+    const base = rolling ? P.walk(t + i, sp) : P.stand(t + i); const q = CB(n, Object.assign(o, { pose: Object.assign({}, base, { fArm: armTo(n, q0, 'f', hx, bedY + 14, aK), bArm: armTo(n, q0, 'b', hx, bedY + 14, aK) }), hands: { f: 'grab', b: 'grab' }, armK: aK, label: t < T.ward + 1.1 ? (i ? 'LUIS DÍAZ' : 'OLISE') : false }), t, i); out[n] = faceAt(n, q); });
+  stretcher(cx, bedY, t, { s: 1.15, roll: -cx / 20 });
+  const kq = CB('kompany', { x: cx + 10, y: bedY + 118, k: 1.12, f: 1, armK: smile ? 1.5 : 1, pose: smile ? legs({ bArm: [-30, -10], fArm: [165, 178] }, [80, 0], [90, 0]) : legs({ bArm: [-30, -10], fArm: [40, 80] }, [80, 0], [90, 0]), hands: { f: smile ? 'thumb' : 'relax', b: 'relax' }, expr: smile ? KX.cam : KX.calm, label: t < T.ward + 1.1 ? 'KOMPANY' : false }, t, 0); out.k = faceAt('kompany', kq);
+  if (smile && t < T.smileAll + 0.5) { const hp = handPos('kompany', kq, 'f', [165, 178], 1.5); star(hp[0] + 30, hp[1] - 40, 28 * pulse(t, T.smileAll, 0.5), '#fff', t * 6); }
+  // bottom band: the photographer's tripod (our POV)
+  ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 16; ctx.lineCap = 'round'; for (const ex of [330, 540, 750]) { ctx.beginPath(); ctx.moveTo(540, 1760); ctx.lineTo(ex, 1980); ctx.stroke(); } ctx.strokeStyle = '#555'; ctx.lineWidth = 8; for (const ex of [330, 540, 750]) { ctx.beginPath(); ctx.moveTo(540, 1760); ctx.lineTo(ex, 1980); ctx.stroke(); } rect(470, 1700, 140, 70, '#2a2d35', INK, 6, 12); ctx.restore();
+  return out; }
+
+// =================================== camera ===================================
+let CAM = { type: 'wide', x: 540, y: 960, z: 1, rot: 0 }; const ANCH = {};
+function shoot(type, x, y, z, rot, draw) { CAM = { type, x, y, z, rot: rot || 0 }; const sy = type === 'low' ? 1.18 : 1; ctx.save(); ctx.translate(540, 960); ctx.rotate(rot || 0); ctx.scale(z, z * sy); ctx.translate(-x, -y); const r = draw() || {}; ctx.restore();
+  if (type === 'low') { const g = ctx.createLinearGradient(0, H * 0.84, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,14,24,.55)'); ctx.fillStyle = g; ctx.fillRect(0, H * 0.84, W, H * 0.16); } return r; }
+function toS(wx, wy) { const c = CAM, sy = c.type === 'low' ? 1.18 : 1, dx = (wx - c.x) * c.z, dy = (wy - c.y) * c.z * sy, r = c.rot; return [540 + dx * Math.cos(r) - dy * Math.sin(r), 960 + dx * Math.sin(r) + dy * Math.cos(r)]; }
+const setA = (k, p) => { if (p) ANCH[k] = toS(p[0], p[1]); };
+const above = (key, dy = 0, dx = 0) => { const a = ANCH[key] || [540, 900]; return [a[0] + dx, a[1] + dy]; };
+function frame(t) { const dr = Math.sin(t * 1.3) * 8, dy = Math.cos(t * 1.1) * 5;
+  if (t < T.B) { // B1 XCU on smile + slap -> pull back -> slow push
+    const e = eOut(k01(t, T.pullBack, T.pullEnd)), z = lerp(1.8, 1.2, e) + 0.06 * eIO(k01(t, T.smile, T.B));
+    const r = shoot('xcu', lerp(600, 560 + dr * 0.3, e), lerp(1150, 1150 + dy * 0.3, e), z, 0, () => b1(t)); setA('k', r.k); setA('bed', r.bed); }
+  else if (t < T.C) { // B2 WIDE side-on; tiny push on the vacuum; whip-follow the drive-off
+    const zi = eIO(k01(t, T.suck, T.suck + 0.4)) * (1 - eIO(k01(t, T.slam, T.slam + 0.2))), wp = Math.sin(k01(t, T.driveOff, T.dust + 0.15) * Math.PI) * 260;
+    const r = shoot('wide', 560 + dr * 0.3 + zi * 90 + wp, 1160 + dy * 0.3 + zi * 40, 1.2 + 0.08 * zi, 0, () => b2(t)); setA('k', r.k); setA('amb', r.amb); }
+  else if (t < T.D) { // B3 LOW, floor level looking up; slow push; downdraft wobble; still on the deadpan
+    const push = eIO(k01(t, T.slowPlace, T.clack3)) * (1 - eIO(k01(t, T.roofRip - 0.2, T.roofRip + 0.2))), gale = t >= T.downdraft && t < T.deadpan ? 1 : 0;
+    const r = shoot('low', 540 + gale * Math.sin(t * 13) * 8 - push * 120, 1070 - push * 30 - 60 * eIO(k01(t, T.roofRip - 0.1, T.roofRip + 0.3)), 1.0 + 0.1 * push, gale * Math.sin(t * 9) * 0.015, () => b3(t)); setA('k', r.k); setA('heli', r.heli); }
+  else if (t < T.E) { // B4 HIGH top-down; bump on the flip; follow Kompany; snap-zoom on the calendar
+    const rev = 1 - eOut(k01(t, T.D, T.wardReveal + 0.5)), fol = eIO(k01(t, T.rank, T.queueEnd)), cal = eOut(k01(t, T.calendar, T.calendar + 0.12)) * (1 - eIO(k01(t, T.deadpanSmile - 0.1, T.deadpanSmile + 0.2)));
+    const r = shoot('high', lerp(520 + 40 * fol, 790, cal), lerp(1060, 1260, cal), 1.13 + 0.12 * rev + 0.15 * cal + 0.03 * pulse(t, T.signFlip, 0.25), 0, () => b4(t)); setA('k', r.k); setA('nurse', r.nurse); }
+  else if (t < T.F) { // B5 DUTCH corridor
+    const fr = pulse(t, T.freeze, 0.2) * 0.05, spin = t >= T.spin && t < T.spinEnd ? Math.sin(t * 40) * 0.01 : 0, still = t >= T.wait && t < T.squeak;
+    const r = shoot('dutch', 520 + (still ? 0 : dr * 0.3), 1190 + (still ? 0 : dy * 0.3), 1.22 + fr, -0.12 + spin, () => b5(t)); setA('olise', r.olise); setA('diaz', r.diaz); }
+  else if (t < T.G) { // B6 OTS: quick push on each magnet, tilt up to the roof hole for the lift
+    const pu = PB.reduce((m, [, , t0]) => m + pulse(t, t0, 0.5) * 0.06, 0), tilt = eIO(k01(t, T.hook - 0.1, T.hook + 0.5)) * 330 + eIO(k01(t, T.lifted + 0.2, T.G)) * 300;
+    const r = shoot('ots', 600 + dr * 0.2, 1000 - tilt + dy * 0.2, 1.0 + pu, 0, () => b6(t)); setA('face', r.face); setA('medic', r.medic);
+    const pl = PB.find(([, , t0]) => t >= t0 - 0.25 && t < t0 + 0.12); let reach = null; if (pl) { const s = bW(BD6[0], BD6[1], 1, pl[1]), u = eOut(k01(t, pl[2] - 0.25, pl[2])); const tg = toS(s[0] - 10, s[1] + 10); reach = [lerp(520, tg[0], u), lerp(1500, tg[1], u)]; }
+    kompBack(t, reach); if (pl && t < pl[2]) { magnet(reach[0] + 10, reach[1] - 30, pl[0], { s: 1.2 }); } ANCH.k = [210, 1250]; }
+  else if (t < T.H) { // B7 SLOWMO: cu on the K, slow pull-back, hold the meme frame
+    const pb = eIO(k01(t, T.slowmo, T.slowEnd)), hold = t >= T.look;
+    const r = shoot('slowmo', lerp(450, 540, pb) + (hold ? 0 : dr * 0.1), lerp(1230, 1000, pb), lerp(1.2, 1.0, pb), 0, () => b7(t)); setA('k', r.k); }
+  else { // B8 WIDE line-up; slow pull-back
+    const pb = eIO(k01(t, T.rollOut, T.count));
+    const r = shoot('wide', 540 + dr * 0.2, 1180 + dy * 0.2, lerp(1.24, 1.16, pb), 0, () => b8(t)); setA('k', r.k); setA('berni', r.berni); } }
+
+// =================================== screen overlays ===================================
+function overlay(t) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); sirenSweep(t);
+  if (t >= T.silence && t < T.relief) { ctx.fillStyle = 'rgba(10,10,20,.12)'; ctx.fillRect(0, 0, W, H); }
+  if (t >= T.slowmo && t < T.slowEnd) { ctx.fillStyle = 'rgba(40,60,130,.16)'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 10; ctx.strokeRect(24, 24, W - 48, H - 48); txt('SLOW-MO', 160, 1600, 40, '#fff', { lw: 6 }); }
+  if (t >= T.crash && t < T.crash + 0.2) { ctx.fillStyle = `rgba(255,255,255,${0.9 * (1 - (t - T.crash) / 0.2)})`; ctx.fillRect(0, 0, W, H); }
+  if (t >= T.photo && t < T.photo + 0.35) { ctx.fillStyle = `rgba(255,255,255,${1 - (t - T.photo) / 0.35})`; ctx.fillRect(0, 0, W, H); }
+  if (t >= T.CTA) { ctx.fillStyle = `rgba(5,8,20,${0.5 * k01(t, T.CTA, T.CTA + 0.3)})`; ctx.fillRect(0, 0, W, H); }
+  ctx.restore(); }
+// =================================== HUD ===================================
+function popAt2(t, t0, dur, s, xy, col = '#ffd23f', size = 110) { const k = (t - t0) / dur; if (k < 0 || k > 1) return; ctx.save(); ctx.font = `400 ${size + 30}px ${FONT}`; const w = ctx.measureText(s).width / 2 + 20; ctx.restore();
+  const x = clamp(xy[0], Math.min(470, w + 20), Math.max(470, 930 - w)), y = clamp(xy[1], 300 + size * 0.5, 1640); pop(s, x, y, k, col, size); }
+function pops(t) { const P2 = popAt2;
+  // B1
+  P2(t, T.clack1, 0.45, 'CLACK!', [760, 900], '#fff', 100); P2(t, T.siren1, 0.85, 'TATÜ-TATA!', [540, 620], '#5fb0ff', 120); P2(t, T.skid1, 0.5, 'SKRRT!', [560, 1640], '#fff', 100); P2(t, T.doorSwing, 0.7, 'THWACK-THWACK', [760, 980], '#ffd23f', 76);
+  // B2
+  P2(t, T.clack2, 0.45, 'CLACK-CLACK!', [480, 760], '#fff', 90); P2(t, T.beep, 0.35, 'BEEP BEEP', [900, 900], '#ffd23f', 80); P2(t, T.wallCrash, 0.55, 'CRASH!', [900, 1100], '#ff5a3c', 150); P2(t, T.suck, 0.6, 'SHHHLOOP!', [640, 980], '#bfe9ff', 100);
+  // B3
+  if (t >= T.silence && t < T.relief + 0.1) { const a = above('k', -260, 150); bubbleDots(a[0], a[1], t, k01(t, T.silence, T.silence + 0.15)); }
+  P2(t, T.siren3, 0.5, 'TATÜ-TATA!', [700, 760], '#5fb0ff', 100); P2(t, T.roofRip, 0.55, 'RRRIP!', [540, 600], '#fff', 140); P2(t, T.heli + 0.1, 1.0, 'WHUP-WHUP-WHUP', [540, 900], '#ffd23f', 84);
+  // B4
+  if (t >= T.nurse && t < T.rank + 0.3) { const a = ANCH.nurse || [140, 1300]; bubble('Return dates?', 560, 1100, 64, { pop: k01(t, T.nurse, T.nurse + 0.15), tail: [a[0] + 40, a[1] - 60], tailLen: 150 }); }
+  P2(t, T.queueEnd, 0.32, 'TAKE A NUMBER', [420, 1130], '#ffd23f', 64); P2(t, T.monitorBeep, 0.5, 'beep-beep', [540, 600], '#7dff9a', 76);
+  // B5
+  P2(t, T.creak, 0.45, 'CREAK', [560, 1560], '#fff', 80);
+  if (t >= T.call && t < T.pull + 0.1) bubble('Michael? Luis?', 330, 700, 70, { pop: k01(t, T.call, T.call + 0.15), tail: [-40, 960], tailLen: 170 });
+  P2(t, T.spin, 0.6, 'FWIRRRL!', [540, 760], '#fff', 120); P2(t, T.gulp, 0.4, 'GULP', [540, 800], '#bfe9ff', 100); P2(t, T.squeak, 0.45, 'nee?', [900, 1520], '#fff', 60);
+  // B6: the siren gets shorter each time (rule of 3)
+  P2(t, T.siren6a, 0.5, 'TATÜ-TATA!', [640, 620], '#5fb0ff', 96); P2(t, T.siren6b, 0.4, 'TATÜ!', [640, 620], '#5fb0ff', 80); P2(t, T.siren6c, 0.3, 'tat.', [640, 620], '#5fb0ff', 64);
+  P2(t, T.stretcher6 + 0.05, 0.5, 'yawn', above('medic', -230, 0), '#fff', 60); P2(t, T.wheelOut, 0.45, 'HUP!', [380, 1000], '#ffd23f', 90); P2(t, T.lifted, 0.8, 'WHEEEE!', [540, 700], '#ffd23f', 120);
+  // B7
+  P2(t, T.marker, 0.3, 'pop', [700, 1000], '#fff', 56); if (t >= T.sirenAll && t < T.slowEnd) pop('TATÜ-TATA ×3', 540, 600, k01(t, T.sirenAll, T.slowEnd + 0.1), '#5fb0ff', 116);
+  P2(t, T.crash, 0.6, 'KA-RUNCH!', [640, 720], '#ffd23f', 150);
+  if (t >= T.look && t < T.thumbs) { const a = ANCH.k || [500, 1000]; bubble("I'll walk.", 470, 640, 78, { pop: k01(t, T.look, T.look + 0.15), tail: [a[0], a[1] - 100], tailLen: 160 }); }
+  // B8
+  if (t >= T.count && t < T.photo) card('11?', 540, 470, 120, { pop: k01(t, T.count, T.count + 0.25), bg: '#ffd23f', rot: -0.05 });
+  P2(t, T.photo, 0.5, 'CLICK!', [540, 760], '#fff', 110); }
+const CAPS = [[0, T.B, 'Friday: Paderborn. Kompany needs eleven.'], [T.B, T.C, 'Two more names. Bigger ride.'], [T.C, T.laimerSlide, 'Neuer in goal. Slowly. Carefully.'], [T.laimerSlide, T.D, 'Latest addition: Laimer. Ambulance full.'],
+  [T.D, T.E, 'Return dates? No. Just a queue.'], [T.E, T.F, 'Olise and Díaz: fit again. Nervous.'], [T.F, T.G, 'Plan B: kit man, physio, Berni.'], [T.G, T.H, 'Last option: Kompany himself.'], [T.H, T.photo, 'Friday: eleven turn up. Kind of.']];
+function caption(s, k) { ctx.save(); ctx.font = `400 80px ${FONT}`; const fs = Math.min(80, Math.floor(80 * 840 / (ctx.measureText(s).width + 60))); ctx.restore(); card(s, 540, 190, fs, { pop: k, bg: '#fff3b0' }); }
+function question(t) { if (t < T.question) return; const k = k01(t, T.question, T.question + 0.3); card('January: sign someone, or wait?', 540, 1340, 62, { pop: k, bg: '#fff3b0' });
+  [['SIGN IN JANUARY', 285, '#16a34a'], ['WAIT FOR THE WARD', 735, '#e11d2a']].forEach(([s, x, c], i) => { const pk = eBack(k01(t, T.question + 0.15 + i * 0.1, T.question + 0.45 + i * 0.1)), bb = 1 + Math.sin(t * 6 + i * 2) * 0.03; ctx.save(); ctx.translate(x, 1462); ctx.scale(pk * bb, pk * bb); rect(-185, -42, 370, 84, c, INK, 6, 42); txt(s, 0, 4, 42, '#fff', { lw: 6 }); ctx.restore(); }); }
+function hud(t) { for (const c of CAPS) if (t >= c[0] && t < c[1]) caption(c[2], c[0] === 0 ? 1 : (t - c[0]) / 0.3);
+  ctx.save(); ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 4; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.strokeText('Cartoon parody', 40, 1890); ctx.fillText('Cartoon parody', 40, 1890); ctx.restore(); }
+const CUTS = [[T.B, 'whip'], [T.C, 'flash'], [T.D, 'iris'], [T.E, 'whip'], [T.F, 'leak'], [T.G, 'flash'], [T.H, 'whip']];
+const SHAKE = [[T.clack1, 6], [T.skid1, 14], [T.doorSwing, 6], [T.clack2, 6], [T.wallCrash, 26], [T.slam, 8], [T.driveOff, 10], [T.dust, 6], [T.clack3, 3], [T.roofRip, 22], [T.heli + 0.3, 10], [T.signFlip, 6], [T.freeze, 8], [T.collapse, 10], [T.kitMan, 4], [T.physio, 4], [T.berni, 4], [T.wheelOut, 8], [T.crash, 32], [T.liesDown + 0.1, 8], [T.photo, 6]];
+function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.26)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+window.T = T; window.DURATION = T.END; window.render = function (t) { window.T2T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#1b1b22'; ctx.fillRect(0, 0, W, H);
+  for (const k in ANCH) delete ANCH[k]; LBL.length = 0;
+  const hs = SHAKE.reduce((m, [a, amp]) => Math.max(m, t >= a && t < a + 0.3 ? amp * (1 - (t - a) / 0.3) : 0), 0);
+  ctx.save(); ctx.translate(Math.sin(t * 91) * hs, Math.cos(t * 77) * hs); frame(t); ctx.restore(); flushLabels(); overlay(t); grade();
+  ctx.setTransform(1, 0, 0, 1, 0, 0); for (const [tc, kind] of CUTS) MOTION.cut(ctx, t, tc, kind);
+  if (!window.NO_HUD) { pops(t); question(t); hud(t); CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1650, line: 'Follow for Ward 7, part 2' }); } };
+if (!location.search.includes('render')) { const t0 = performance.now(); (window.CAST_READY || Promise.resolve()).then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
+</script></body></html>
