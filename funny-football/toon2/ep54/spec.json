@@ -1,0 +1,48 @@
+{
+ "logline": "Ronaldo finally gets to train with his son, and turns into football's most embarrassing dad. Every stunt pushes the EMBARRASSING DAD meter higher until the coach sends him to the ice bath. Then Junior scores and does the Siuuu himself.",
+ "beats": [
+  {"shot": "xcu", "idea": "car park cold open: Dad (41) sprints in carrying Junior (16) in a giant baby car seat, skids, slaps a MY SON sticker on him, kisses his head; meter level 1", "text": "Junior, 16, trains with Dad's first team."},
+  {"shot": "wide", "idea": "warm-up laps: Dad runs backwards in front of Junior: sunscreen mask, duck sun hat, juice box (rule of 3); Junior sprints away, Dad keeps pace; meter 2", "text": "Warm-up laps. Dad brought supplies."},
+  {"shot": "low", "idea": "cones + mannequins: belly-sliding paparazzi Dad, 3 flashes blind Junior into the mannequins (dominoes), a drone banner THAT'S MY SON wraps him like a burrito; meter 3", "text": "Dribbling drill. Dad brought a camera."},
+  {"shot": "high", "idea": "top-down rondo: Junior's 2-metre pass, Dad's full SIUUU shockwave bowls the circle over (STRIKE!), shoulder parade, whistle freeze, the coach's shadow; meter 4", "text": "A 2-metre pass. Dad: SIUUU!"},
+  {"shot": "dutch", "idea": "Postecoglou snaps: ICE BATH. NOW. Dad cannonballs in, turns blue, raises a THAT'S MY SON foam finger; meter MAX; coach pours more ice (meme frame)", "text": "The coach has seen enough."},
+  {"shot": "wide", "idea": "front-on training game: Junior nutmegs, scores (huge 1-0), his first Siuuu is a squeaky voice-crack, Dad yells AGAIN! from the tub, the second Siuuu is perfect", "text": "Training game. Junior scores."},
+  {"shot": "split", "idea": "split: Junior posing / Dad's tears become a fountain, the ice bath explodes, Dad smashes through the divider, bear-hugs Junior, puts him back in the baby seat; the meter explodes: PROUD DAD ∞", "text": "The Siuuu runs in the family."},
+  {"shot": "ots", "idea": "over Dad's shoulder in the dressing room: he rips the calendar to JUNE 2027 (contract ends, Junior turns 17), gulps; Junior sticks MY DAD on his forehead; both point at the viewer; two-sided question + CTA", "text": "Contract ends June 2027. Junior turns 17."}
+ ],
+ "techniques": ["escalation", "rule-of-3", "misdirection", "anticlimax", "deadpan", "visual pun", "sound gag", "callback", "4th-wall"],
+ "gags": [
+  "embarrassing-dad-meter-levels",
+  "teen-carried-in-giant-baby-car-seat",
+  "dad-runs-backwards-applying-sunscreen",
+  "paparazzi-dad-belly-slide-flashes",
+  "mannequin-dominoes",
+  "drone-banner-wraps-son-like-burrito",
+  "siuuu-shockwave-bowls-the-rondo",
+  "ice-bath-cool-down-foam-finger",
+  "coach-pours-extra-ice-deadpan",
+  "voice-crack-siuuu-then-perfect-one",
+  "tear-fountain-explodes-ice-bath",
+  "dad-smashes-split-screen-divider",
+  "meter-explodes-proud-dad-infinity",
+  "calendar-ripped-to-june-2027",
+  "my-son-sticker-returned-as-my-dad"
+ ],
+ "twist": "Junior scores in the training game and does the Siuuu himself (squeaky first, perfect second); Dad's tears blow up the ice bath and the meter explodes into PROUD DAD",
+ "callback": "the baby car seat from the cold open returns after the goal, and the MY SON sticker comes back reversed as MY DAD",
+ "ending": "calendar ripped to June 2027 + MY DAD sticker + both point at the viewer + two-sided question (YES / NOT YET) + follow card",
+ "hidden_details": [
+  "car plate SIU 7",
+  "Dad's lip print stays on Junior's curls in every beat",
+  "the coach's clipboard tally grows I to IIII",
+  "camera screen reads PHOTOS: 9,999",
+  "the baby car seat is already parked by the post during the goal",
+  "water bottle labelled DAD in the rondo"
+ ],
+ "meme_frame": "blue, shivering Ronaldo in the ice bath with an icicle nose holding up a THAT'S MY SON foam finger, coach facepalming, meter at MAX (19.7-21.9)",
+ "style": "chibi-caricature-training-ground",
+ "prev_style": "owner-painted-strip-animated",
+ "hook_frame0": "XCU: grinning Ronaldo mid-sprint and his mortified 16-year-old son peeking out of a giant baby car seat",
+ "source": "ep54/facts.md (ESPN, Yahoo Sports, The National, World Soccer Talk); idea from the owner's fan-art reference (not copied, no line-up shown)",
+ "team": "made by a 5-role team: fact-checker, writer, animator, sound designer, critic (script: ep54/script_team.md)"
+}
