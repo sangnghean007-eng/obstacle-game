@@ -67,6 +67,11 @@ def check(path):
         kinds = re.findall(r"\(\s*[\d.]+, '([^']+)'", au)
         need('CUES' in au and len(kinds) >= 20 and len(set(kinds)) >= 12, f'audio cue sheet too thin ({len(kinds)} cues / {len(set(kinds))} kinds; need CUES with ≥20 / ≥12)')
         need(bool(re.search(r"'(?:laugh|cry)'", au)) and bool(re.search(r'bonk|thud|smack|thwack', au)), 'cue sheet lacks character laughs/cries or impact sounds')
+    # a real narrator voice with an emotional beat (owner 2 Dec: "Lâu giờ video chúng ta không có một ít voice hay thấm thía gì nhỉ") — from Ep54 on:
+    # audio must call narrate.say() for ≥2 narrator lines (Kokoro, offline, generic voice; never imitate a real person)
+    if ep and int(ep.group(1)) >= 54 and os.path.exists(scene):
+        au2 = open(os.path.join(os.path.dirname(scene), 'audio.py')).read()
+        need('from narrate import say' in au2 and len(re.findall(r'\(\s*[\d.]+,\s*"[^"]{8,}"', au2)) >= 2, 'no narrator voice (need ≥2 narrate.say lines in audio.py: funny early, heartfelt at the end)')
     # no 'invented/fictional' labels (owner 30 Nov: "Không ai mượn ghi là hư cấu đâu, mọi người hiểu mà") — from Ep50 on
     if ep and int(ep.group(1)) >= 50:
         body = md.split('## YouTube Shorts', 1)[-1]; bad = re.findall(r'(?i)\b(invented|fictional|imaginary|made[- ]up)\b', body)

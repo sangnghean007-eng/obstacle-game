@@ -47,3 +47,6 @@ Every item below came from an owner complaint. They are applied by default, neve
 
 ## Working mode
 - [ ] Don't ask about defects or environment/connector changes — do them (Rule 0b, 0c). Ask only about taste.
+
+## Narrator voice (owner 2 Dec 2026: "Lâu giờ video chúng ta không có một ít voice hay thấm thía gì nhỉ")
+- Every episode from Ep54 has a narrator: `from narrate import say` (sfx/narrate.py, Kokoro, offline, free; default voice bm_george). ≥2 lines: one wry line early, one heartfelt line near the end that gives the story its meaning. Short (≤10 words), placed in gaps between big SFX/voice moments, music ducked under it. Generic narrator voice only — never imitate a real person. post_gate enforces it.
