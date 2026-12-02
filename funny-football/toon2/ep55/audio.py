@@ -204,7 +204,7 @@ def vx(who, t, parts, gaps=None, g=.7, pan=0, lpf=None, echo=0.0):
 def S(vw, d, p0, p1, gg=1.0, **kw): return (vw, d, p0, p1, gg, kw)
 def hiss(d, lo=3500, hi=9000, g=.4): n = len(tt(d)); return bp(r.standard_normal(n), lo, min(hi, 20000)) * g * fade(n, .01, .02)
 def kk(g=.35): return hp(r.standard_normal(int(.025 * SR)), 2500) * g * fade(int(.025 * SR), .002, .01)   # a "k"/"t" click
-def phew(who, t, g=.45, pan=0): vx(who, t, [hiss(.1, 1500, 5000, .45), S('u', .45, 1.1, .85, .8, breath=.55)], g=g, pan=pan)
+def phew(who, t, g=.45, pan=0): d = .5; k = tt(d); F(bp(noise(d), 700, 3500) * np.sin(np.pi * k / d) ** 1.5 * .5, t, pan, g * .5, .05)   # breath only (no voice)
 # ---- THE HOOK SOUND: the German siren, tuned to the polka (D5/A4 alternating per quarter)
 def siren_wave(d, step=.44, semis=0, dop=None, start_hi=True):
     k = tt(d); idx = (k // step).astype(int); hi = (idx % 2 == 0) == start_hi
@@ -290,6 +290,7 @@ def clock_ticks(t0, t1, g=.14): [m.tick(t0 + j * .3, j % 2 == 0, g) for j in ran
 def squeaky_toy(t, g=.35, pan=.6, f=None, d=.24):  # rubber toy "nee": nasal squeak pitched on the hook's D (D6)
     f = f or mtof(HI + 12); k = tt(d); fr = f * (1 + .06 * np.sin(np.pi * k / d)); x = bp(saw(fr) + .3 * np.sign(np.sin(2 * np.pi * np.cumsum(fr * 2) / SR)), 900, 5000)
     F((x + .15 * bp(noise(d), 2000, 6000)) * fade(len(k), .01, .05), t, pan, g, .1)
+def gulp_fx(t, g=.3, pan=0): d = .14; k = tt(d); F(np.sin(2 * np.pi * np.cumsum(gl(420, 140, d)) / SR) * np.exp(-k * 18), t, pan, g, .05); m.pop(t + .1, g * .5, 300, pan)   # cartoon GLK (no voice)
 def yawn(t, g=.4, pan=.3): m.put(m.vox, m.v('medic').yawn(1.0), t, g, pan, .06)
 def crutches(t, g=.2): [brick_tok(t + j * .16, g * (1 - .1 * j), (-.2, .3)[j % 2]) for j in range(5)]
 def hup(t, g=.4):
@@ -307,7 +308,7 @@ def karunch(t, g=.8):
     for j in range(3): m.clang(t + j * .07, g * .3, (-.5, .4, 0)[j])
     q_ = np.random.default_rng(30100)
     for j in range(10): brick_tok(t + .05 + q_.uniform(0, .6), g * q_.uniform(.15, .35), q_.uniform(-.8, .8))
-    heli(t + .05, 1.3, g * .35, 0, 0, (6, 1.2), .01, .5)          # rotor "whup... whup... whp"
+    heli(t + .05, .65, g * .35, 0, 0, (6, 2.5), .01, .3)          # rotor "whup... whup... whp"
 def flash_whine(t, g=.12): d = .5; F(sine(gl(2500, 9500, d)) * fade(len(tt(d)), .02, .15) * .3, t + .02, .2, g)
 def camera_click(t, g=.4): F(hp(noise(.012), 3000), t, .2, g); F(bp(noise(.04), 1800, 5000) * ex(.04, 80), t + .045, .2, g * .8)
 DING = 2349.3   # the thumbs-up / smile ding (D7: the hook's note) - same pitch at 3.0, 13.4, 31.5
@@ -331,7 +332,7 @@ CUES = [
  (1.8, 'bandage fwip-fwip-fwip', lambda t: [fwip(t + j * .12, .22, (-.2, .2, 0)[j]) for j in range(3)]),
  (2.2, 'medics sprint out + siren doppler out', lambda t: (run_steps(t, t + .4, .08, .24, 0, .8), wheels(t, t + .4, .08, .12, 0, .9), siren(t + .05, .9, .2, .44, 0, 'out', .4, 1.0))),
  (2.6, 'door THWACK-thwack-thwack', lambda t: door_thwacks(t, .55)),
- (3.0, 'smile ding', lambda t: m.ding(t, DING, .2, -.3)),
+ (3.0, 'smile ding', lambda t: m.ding(t - .05, DING, .1, -.3)),
  (3.6, 'magnet bag rummage clinks', lambda t: [clink(t + j * .1, .1, -.4, 3000 + 400 * j) for j in range(3)]),
  # B2 · WIDE: two at once, the ambulance
  (4.4, 'cut whoosh to wide', lambda t: m.whoosh(t - .1, .3, .14)),
@@ -352,7 +353,7 @@ CUES = [
  (10.0, 'slow-place tension tone', lambda t: tension(t, .5, .035)),
  (10.5, 'tiny magnet click', lambda t: clack(t, .2, -.2, 1.3)),
  (10.6, 'silence gag: distant cuckoo clock', lambda t: cuckoo(t + .04, .09)),
- (10.9, 'kompany relieved phewww', lambda t: phew('kompany', t, .45, -.3)),
+ (10.9, 'relieved exhale (breath)', lambda t: phew('kompany', t, .45, -.3)),
  (11.2, 'magnet slide shhhk + NEW! ting', lambda t: (shhk(t, .3, .22, .2), m.ding(t + .3, 3136, .14, .3))),
  (11.5, 'HOOK siren 3 (louder)', lambda t: siren(t, 1.1, .26, .4, 0, 'in', .8, .3)),
  (11.6, 'AMBULANCE FULL sad honk-honk', lambda t: (m.honk(t + .05, .22), m.honk(t + .38, .2))),
@@ -369,10 +370,10 @@ CUES = [
  (15.0, 'sign flip-clack', lambda t: (fwip(t, .15), clack(t + .08, .35, 0, .9))),
  (15.2, 'seven beds roll in eek-eek on the beat', lambda t: wheels(t, t + 7 * .2, .1, .1, -.7, .7, 2300)),
  (15.6, 'drip stands plink x7 rising', lambda t: [drip_plink(t + j * .06, mtof(67 + (0, 2, 4, 5, 7, 9, 11)[j] + 12), .08, -.7 + .23 * j) for j in range(7)]),
- (16.0, 'nurse: Return dates?', lambda t: vx('nurse', t, [S('i', .07, 1.0, 1.0, .7), S('uh', .17, 1.05, 1.0, 1.0, h=.03), S('e', .26, 1.0, 1.35, 1.0, v2='i', h=.03), hiss(.08, 4000, 9000, .35)], [.0, .07, 0, 0], g=.7, pan=.3)),
- (16.5, 'bed pushes bonk + number stickers pap x7', lambda t: [(m.bonk(t + j * .14, .15, -.6 + .2 * j), pap(t + j * .14 + .05, .12, -.6 + .2 * j)) for j in range(7)]),
- (17.5, 'TAKE A NUMBER ticket machine ding-zzt', lambda t: (m.ding(t, 1760, .14, .4), zzt(t + .2, .1))),
- (17.8, 'calendar scrape skrrt (+ tuba BWAMP in music)', lambda t: (creak(t, .35, .18, .3, 260, 180), shhk(t, .3, .15, .3))),
+ (16.0, 'nurse clipboard tap-tap', lambda t: (brick_tok(t, .12, .3), brick_tok(t + .12, .1, .3))),
+ (16.5, 'bed pushes bonk + number stickers pap x7', lambda t: [(m.bonk(t + j * .14, .05, -.6 + .2 * j), pap(t + j * .14 + .05, .04, -.6 + .2 * j)) for j in range(7)]),
+ (17.5, 'TAKE A NUMBER ticket machine ding-zzt', lambda t: (m.ding(t, 1760, .05, .4), zzt(t + .2, .03))),
+ (17.8, 'calendar scrape skrrt (+ tuba BWAMP in music)', lambda t: (creak(t, .35, .06, .3, 260, 180), shhk(t, .3, .05, .3))),
  (18.3, 'deadpan glint ting', lambda t: m.ding(t, 3136, .08, 0)),
  (18.7, 'HOOK: seven heart monitors beep TA-TUE-TA-TA', lambda t: monitor_beeps(t, .16)),
  # B5 · DUTCH: the fit two disguised as mummies
@@ -380,31 +381,30 @@ CUES = [
  (19.3, 'tiptoe tip-tip-tip', lambda t: tiptoes(t, T['freeze'], .13)),
  (19.7, 'floorboard CREEEAK', lambda t: creak(t, .32, .28, 0, 120, 95)),
  (20.0, 'freeze hit (music stops dead)', lambda t: (m.record_scratch(t - .02, .2), m.thud(t, .2))),
- (20.1, 'kompany: Michael? Luis?', lambda t: vx('kompany', t, [S('i', .11, 1.0, 1.0, .9), kk(.15), S('eh', .1, 1.0, .97, .9), S('e', .2, .98, 1.2, 1.0), S('u', .14, 1.0, 1.0, .9), S('i', .2, 1.0, 1.3, 1.0), hiss(.06, 4000, 9000, .3)], [0, 0, 0, .14, 0, 0, 0], g=.72, pan=-.6)),
- (20.6, 'toilet-paper zzzip', lambda t: zzzip(t, .3)),
- (20.7, 'unravel FWIRRRL + spinning-top hum (accordion gliss)', lambda t: fwirrl(t, .62, .32)),
+ (20.6, 'toilet-paper zzzip', lambda t: zzzip(t, .12)),
+ (20.7, 'unravel FWIRRRL + spinning-top hum (accordion gliss)', lambda t: fwirrl(t, .62, .14)),
  (21.3, 'spin-out landing ta-da pop', lambda t: (m.pop(t, .2, 1200), m.thud(t + .02, .2))),
  (21.5, 'sweat plip-plip', lambda t: sweat_plips(t, .1)),
  (21.9, 'magnets offered clink', lambda t: (clink(t, .1, -.5, 3300), clink(t + .07, .1, -.5, 3900))),
- (22.2, 'double GULP', lambda t: (m.put(m.vox, m.v('olise').gulp(), t, .55, -.3, .05), m.put(m.vox, m.v('diaz').gulp(), t + .16, .55, .3, .05))),
+ (22.2, 'double GULP', lambda t: (gulp_fx(t, .3, -.3), gulp_fx(t + .16, .3, .3))),
  (22.5, 'own magnets clack... clack', lambda t: (clack(t, .4, -.3), clack(t + .07, .38, .3, 1.05))),
  (22.6, 'silence + ticking clock', lambda t: clock_ticks(t + .05, T['squeak'] - .05, .14)),
- (23.2, 'HOOK squeaky toy nee (D) + slide whistle up + yelp', lambda t: (squeaky_toy(t, .38), m.slide_whistle(t + .14, True, .35, .2), vx('olise', t + .12, [S('i', .14, 2.2, 2.7, 1.0)], g=.4, pan=-.3), vx('diaz', t + .14, [S('i', .14, 2.0, 2.5, 1.0)], g=.4, pan=.3))),
+ (23.2, 'HOOK squeaky toy nee (D) + slide whistle up', lambda t: (squeaky_toy(t, .38), m.slide_whistle(t + .14, True, .35, .2))),
  (23.4, 'double phewww + slump flump thud', lambda t: (phew('olise', t, .38, -.3), phew('diaz', t + .1, .38, .3), m.thud(t + .3, .3))),
  # B6 · OTS: plan B kit man / physio / Berni (rule of 3)
  (23.8, 'OTS swish', lambda t: m.whoosh(t - .08, .25, .12)),
  (24.0, 'KIT MAN magnet CLACK', lambda t: clack(t, .55, .2)),
  (24.1, 'HOOK siren short #1', lambda t: siren(t, .82, .2, .2, 0, None, .7, .5)),
- (24.3, 'bored medics: slow steps + yawn + lazy wheels', lambda t: (run_steps(t, t + .85, .28, .16, .6, -.2), yawn(t + .1, .4, .4), wheels(t + .1, t + .85, .28, .08, .6, -.2))),
+ (24.3, 'bored medics: slow steps + lazy wheels', lambda t: (run_steps(t, t + .85, .28, .16, .6, -.2), wheels(t + .1, t + .85, .28, .08, .6, -.2))),
  (25.2, 'PHYSIO magnet CLACK', lambda t: clack(t, .55, .2, 1.04)),
  (25.3, 'HOOK siren short #2', lambda t: siren(t, .42, .2, .1, 0, None, .7, .5)),
- (25.5, 'door bang + crutch tok-tok + wheelchair squeak + HUP!', lambda t: (m.smack(t, .45, .6), crutches(t + .1, .2), wheels(t + .1, t + .7, .12, .1, .6, -.4, 1700), hup(t + .05, .45))),
+ (25.5, 'door bang + crutch tok-tok + wheelchair squeak', lambda t: (m.smack(t, .45, .6), crutches(t + .1, .2), wheels(t + .1, t + .7, .12, .1, .6, -.4, 1700))),
  (25.75, 'cry', lambda t: m.put(m.vox, Voice('generic_m', ep=55, var=25).cry('whimper', .9), t, .3, -.3, .08)),
  (26.4, 'BERNI magnet CLACK', lambda t: clack(t, .55, .2, 1.08)),
  (26.5, 'HOOK siren shortest #3', lambda t: siren(t, .22, .2, .1, 0, None, .7, .5)),
- (26.6, 'berni HOO-HOO! + squeaky toy', lambda t: (hoo_hoo(t, .6), squeaky_toy(t + .4, .25, .3))),
+ (26.6, 'berni squeaky toy squeak-squeak', lambda t: (squeaky_toy(t, .3, .3), squeaky_toy(t + .3, .25, .3))),
  (27.0, 'helicopter hook whup + clink', lambda t: (heli(t - .15, 1.0, .2, -.2, .2, (11, 11), .15, .4), m.clang(t + .05, .15, 0), clink(t + .07, .1, 0, 2600))),
- (27.2, 'berni WHEEEE! rising', lambda t: (wheee(t, .55), m.slide_whistle(t, True, .6, .1))),
+ (27.2, 'berni lift slide-whistle up', lambda t: m.slide_whistle(t, True, .7, .22)),
  (27.6, 'squeaky toy wave fading up', lambda t: [squeaky_toy(t + j * .2, .2 * (1 - .3 * j), .1 * j, mtof(HI + 12) * (1 + .03 * j), .14) for j in range(3)]),
  # B7 · SLOWMO: his own name -> all three crews -> KA-RUNCH
  (28.2, 'close-up swish', lambda t: m.whoosh(t - .08, .2, .1)),
@@ -414,11 +414,11 @@ CUES = [
  (28.7, 'slow-mo whoosh down', lambda t: m.slowdown(t, 1.2, .3)),
  (30.0, 'reverse suck into the crash', lambda t: F(I.riser(.12) * 2, t - .02, 0, .3)),
  (30.1, 'KA-RUNCH pile-up crash (metal, wood, rotor whup-whp)', lambda t: karunch(t, .85)),
- (30.3, 'hubcap wobble-wobble + siren light whirr', lambda t: (hubcap(t, 1.4, .2), light_sweep(t + .2, .03))),
- (30.45, 'groan', lambda t: m.crowd(t, 'groan', .8, .1, .1)),
- (30.6, 'kompany: I\'ll walk.', lambda t: vx('kompany', t, [S('a', .2, 1.0, .95, 1.0, v2='i'), S('aw', .3, 1.0, .86, 1.0), kk(.2)], [.06, 0, 0], g=.75, pan=-.1)),
- (30.8, 'calm walk footsteps', lambda t: [m.footstep(t + j * .1, .2, -.1 + .1 * j) for j in range(2)]),
- (31.0, 'stretcher creak as he lies down', lambda t: (creak(t, .5, .2, .1, 150, 110), m.thud(t + .05, .15))),
+ (30.3, 'hubcap wobble-wobble + siren light whirr', lambda t: (hubcap(t, .5, .2), light_sweep(t + .2, .03))),
+ (30.35, 'groan', lambda t: m.crowd(t, 'groan', .4, .08, .1)),
+ (30.6, 'look to camera: soft tick', lambda t: m.tick(t, True, .08)),
+ (30.8, 'calm walk footsteps', lambda t: [m.footstep(t + j * .1, .08, -.1 + .1 * j) for j in range(2)]),
+ (31.0, 'stretcher creak as he lies down', lambda t: (creak(t, .5, .07, .1, 150, 110), m.thud(t + .05, .07))),
  (31.5, 'thumbs-up ding (+ accordion button chord)', lambda t: m.ding(t, DING, .24, .1)),
  (31.75, 'laugh', lambda t: crowd_laugh(t, 1.0, .14, 3)),
  # B8 · WIDE: training-pitch line-up (NARRATOR 2 window: soft sounds only)
@@ -437,19 +437,28 @@ def room_tone(t0, d, g, hum=True):
     F(x * fade(len(k), .2, .2), t0, 0, g, 0)
 room_tone(0.0, T['H'] + .2, .05); wind(T['H'] - .1, D - T['H'] + .1, .08)
 for a, b in ((10.5, 11.0), (20.0, 20.8), (22.5, 23.3), (29.95, 30.2)): room_tone(a, b - a, .035)
-# NARRATOR: Kokoro bm_george via sfx/narrate.py (returns 44.1 kHz = the desk rate); each line must END before its max end time
+# SPOKEN LINES (owner: "few voice lines, but high quality and CLEAR"): Kokoro via sfx/narrate.py (returns 44.1 kHz = the desk rate).
+# Generic voices only (never an imitation of a real person). Each line must END before the next voice line / big impact (asserted).
 from narrate import say
+VOICE_LINES = [(3.0, "I just need eleven.", 'bm_lewis', 1.0),
+               (16.38, "Return dates?", 'bm_lewis', 1.1),
+               (17.32, "No. Just a queue.", 'bf_emma', 1.0),
+               (20.1, "Michael? Luis?", 'bm_lewis', 1.0),
+               (30.8, "I'll walk.", 'bm_lewis', 1.0)]
+VOICE_END = {3.0: 4.5, 16.38: 17.3, 17.32: 18.65, 20.1: 21.3, 30.8: 31.48}     # next voice line / big impact (4.6 N1, 17.32 nurse, 18.7 monitors, 21.3 spin-out, 31.5 ding)
 NARR = [(T['N1'], 7.4, "Picking eleven at Bayern? Bring a stretcher.", 1.05),
         (T['N2'], 35.9, "Fit or not, they always turn up together.", .95)]
-NX = []
+def fit_line(t0, tmax, line, voice, sp):
+    for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1) if x > sp]:
+        x = say(line, voice, s_); nz = np.nonzero(np.abs(x) > .02)[0]; x = x[max(0, nz[0] - 400): nz[-1] + 1300]; x[-1300:] *= np.linspace(1, 0, 1300)
+        if t0 + len(x) / SR <= tmax - .03: break
+    assert t0 + len(x) / SR <= tmax, (line, round(len(x) / SR, 2), tmax)
+    print(f'{voice} @{t0}: speed {s_}, {len(x) / SR:.2f} s, ends {t0 + len(x) / SR:.2f} (max {tmax})  "{line}"'); return x
+NX = []   # (t0, audio) for every spoken line
 for t0, tmax, line, sp in NARR:
-    for s_ in [sp] + [x for x in (.9, .95, 1.0, 1.05, 1.1) if x > sp]:
-        x = say(line, "bm_george", s_)   # narrate.py already returns the desk rate (44.1 kHz)
-        nz = np.nonzero(np.abs(x) > .01)[0]; x = x[max(0, nz[0] - 300): nz[-1] + 2000]
-        if t0 + len(x) / SR <= tmax - .05: break
-    assert t0 + len(x) / SR <= tmax, (line, len(x) / SR)
-    NX.append((t0, x, s_)); print(f'narrator @{t0}: speed {s_}, {len(x) / SR:.2f} s, ends {t0 + len(x) / SR:.2f} (max {tmax})')
-    CUES.append((t0, 'narrator ' + line.split(' ')[0].lower() + ' ' + line.split(' ')[1].lower(), None))
+    NX.append((t0, fit_line(t0, tmax, line, 'bm_george', sp))); CUES.append((t0, 'narrator ' + ' '.join(line.lower().split()[:2]), None))
+for t0, line, voice, sp in VOICE_LINES:
+    NX.append((t0, fit_line(t0, VOICE_END[t0], line, voice, sp))); CUES.append((t0, 'line: ' + line.lower(), None))
 # coverage check: every T action key has a cue at its time (+-0.15 s)
 keys = [(k, v) for k, v in T.items() if not isinstance(v, list)] + [('magsFly', f) for f in T['magsFly']]
 times = [c[0] for c in CUES]; miss = [k for k, v in keys if k not in ('A', 'END', 'CTA') and min(abs(v - x) for x in times) > .15]
@@ -461,22 +470,30 @@ m.cta(D - 2.4)
 # =====================================================================  DESK: exact length, post-compressor music envelope
 ENV = [(0, 0), (T['crash'] - .02, 0), (T['crash'], -4), (T['thumbs'] - .05, -4), (T['thumbs'], 0), (D - .25, 0), (D, -14)]
 k_ = np.arange(N) / SR; MENV = 10 ** (np.interp(k_, [p[0] for p in ENV], [p[1] for p in ENV]) / 20)
+def voice_env(depth_db, att=.08, rel=.3):
+    g = np.zeros(N)
+    for t0, x in NX:
+        a0, a1, b1 = t0 - att, t0, t0 + len(x) / SR; b2 = b1 + rel
+        g = np.maximum(g, np.interp(k_, [a0, a1, b1, b2], [0, 1, 1, 0], left=0, right=0))
+    return 10 ** (-depth_db * g / 20)
+VENV = {'music': voice_env(13), 'drums': voice_env(14), 'bass': voice_env(13), 'fx': voice_env(10.5), 'vox': voice_env(12)}   # vox = cartoon reactions
 class Desk55(Desk):
     def __init__(self, dur):
         super().__init__(dur); self.n = N; self.b = {k: np.zeros((2, N)) for k in self.BUS}
     def _bus_chain(self, k, x):
         y = super()._bus_chain(k, x)
-        return y * MENV if k in ('music', 'drums', 'bass') else y
+        if k in ('music', 'drums', 'bass'): y = y * MENV
+        return y * VENV[k] if k in VENV else y
 d = Desk55(D)
 d.add_stems(stems); d.b['music'] *= 1.5; d.b['drums'] *= .75; d.b['bass'] *= .9     # trumpets + accordion carry the siren hook on a phone speaker
 d.add('fx', (m.fx + m.music).T, 0, 1.0); d.add('vox', m.vox.T, 0, 1.35)
-VOX = [T['relief'], T['nurse'], T['call'], T['gulp'], T['squeak'], T['collapse'], T['stretcher6'], T['berniWave'], T['lifted'], T['look']]
+VOX = [T['squeak'], T['berniWave'], T['lifted']]
 HITS = [T['clack1'], T['clack2'], T['wallCrash'], T['slam'], T['roofRip'], T['kitMan'], T['physio'], T['berni'], T['crash'], T['photo']]
 d.duck('music', VOX + HITS, .4, .15, .35); d.duck('drums', VOX, .25, .12, .3); d.duck('bass', VOX, .2, .12, .3)
 d.room('fx', 'room', .1); d.room('vox', 'room', .05)
-for t0, x, s_ in NX:    # duck music/drums/bass ~-8 dB (x0.4) and fx lightly (~-3 dB) under each narrator line
-    d.add('vox', x, t0, 1.0, 0)
-    tl = list(np.arange(t0 - .1, t0 + len(x) / SR, .1)); d.duck('music', tl, .6, .12, .4); d.duck('drums', tl, .6, .12, .4); d.duck('bass', tl, .6, .12, .4); d.duck('fx', tl, .3, .12, .3)
+for t0, x in NX: d.add('crowd', x, t0, 1.2, 0)   # spoken lines on their own clean bus (no comp), a little hot; post-chain ducking (VENV) clears the room under every line
+from mix import peak as _peq; d.b['crowd'] = _peq(d.b['crowd'], 2500, 5000, 2.5)  # light presence lift
+d.room('crowd', 'room', .03)
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, 'release', 'ep55-sound.wav')
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
 info = d.master(out, os.path.join(H, 'release', 'stems'))
