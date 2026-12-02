@@ -260,3 +260,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U183 | Dressing room flips into WARD 7; heart monitors beep the siren hook (Ep55) | sound gag | M |
 | U184 | Fit players sneak out disguised as toilet-paper mummies with crutches upside down (Ep55) | misdirection | M |
 | U185 | Coach writes his own name — all three crews crash into one heap; "I'll walk." and lies on top (Ep55) | anticlimax | L |
+| U186 | Street vox-pop sticker board HAPPY / SAD: every sad sticker makes the rain cloud over it bigger, until it bursts and floods the street (Ep53) | escalation | L |
+| U187 | Fergie-time stopwatch runs out to FULL TIME, then the gum bubble pops (Ep53) | sound gag | M |
+| U188 | Collar flips up for the cool look, then wilts with a sad trombone (Ep53) | anticlimax | M |
+| U189 | The HAPPY side gathers dust, a cobweb and a spider: HAPPY: 0 (Ep53) | visual pun | S |
+| U190 | The only happy voter paddles in on a dinghy: the rival who scored twice, sticking his goal minutes on HAPPY; six slow glares (Ep53) | misdirection | L |

@@ -1,0 +1,88 @@
+{
+ "logline": "After a third straight league defeat, a street reporter asks six Manchester United legends one question, happy or sad, and every sad sticker makes the rain cloud bigger until the street floods. Then the one happy voter paddles in: the Newcastle man who scored twice.",
+ "beats": [
+  {
+   "shot": "xcu",
+   "idea": "cold open: NEWCASTLE 2-1 MAN UTD slams onto an LED board; pull back: Liverpool 4-0, Brentford 0-4, three L stamps, 3 IN A ROW",
+   "text": "3 league defeats in a row."
+  },
+  {
+   "shot": "wide",
+   "idea": "street vox pop outside the brick stadium: reporter, sticker board HAPPY | SAD, a tiny rain cloud appears over SAD",
+   "text": "We asked United legends one question."
+  },
+  {
+   "shot": "low",
+   "idea": "Ronaldo sprints in, SIUUU jump, lands in a puddle, cries Sad., first sad sticker; the cloud grows / Bruno appeals to the board with arms out like to a referee, sighs, sad sticker 2",
+   "text": "145 United goals"
+  },
+  {
+   "shot": "dutch",
+   "idea": "Sir Alex taps his watch, a Fergie-time stopwatch runs out to FULL TIME, gum bubble pops, Very sad., sticker 3; rain starts / Cantona flips his collar up, looks at the board, the collar wilts, one tear, sticker 4; a seagull lands on the board",
+   "text": "13 league titles"
+  },
+  {
+   "shot": "wide",
+   "idea": "Beckham bends a free kick around the reporter and the ball slaps sticker 5 on SAD / Rooney overhead kick fires sticker 6, the board cracks, the cloud bursts, the street floods, the reporter floats away on her umbrella",
+   "text": "6 league titles"
+  },
+  {
+   "shot": "high",
+   "idea": "six sad legends standing in the flood; HAPPY panel has a cobweb and a spider; HAPPY: 0",
+   "text": "Six legends. Six sad stickers."
+  },
+  {
+   "shot": "dutch",
+   "idea": "TWIST: a black-and-white dinghy: Harvey Barnes slaps two HAPPY stickers (30', 85'), Happy! Twice.; six slow glares; gulp; paddles away",
+   "text": "Then a Newcastle man arrived..."
+  },
+  {
+   "shot": "wide",
+   "idea": "Sir Alex opens one big red umbrella, the six squeeze under it, Ronaldo's arm round Bruno; narrator heart line; question happy or sad + CTA",
+   "text": "Sad tonight. Still together."
+  }
+ ],
+ "techniques": [
+  "escalation",
+  "rule-of-3",
+  "misdirection",
+  "deadpan",
+  "visual pun",
+  "sound gag",
+  "callback",
+  "anticlimax"
+ ],
+ "gags": [
+  "vox-pop-sticker-board-happy-sad",
+  "rain-cloud-grows-with-every-sad-vote",
+  "siuuu-lands-in-a-puddle",
+  "appeal-to-a-sticker-board-like-a-referee",
+  "fergie-time-stopwatch-runs-out",
+  "gum-bubble-pops-at-full-time",
+  "collar-up-then-wilts",
+  "free-kick-bends-a-sticker-onto-the-board",
+  "overhead-kick-fires-the-last-sticker",
+  "cloud-bursts-street-floods",
+  "reporter-floats-away-on-umbrella",
+  "cobweb-and-spider-on-the-happy-side",
+  "rival-scorer-paddles-in-on-a-dinghy",
+  "two-happy-stickers-with-goal-minutes",
+  "six-legends-under-one-umbrella"
+ ],
+ "twist": "the only happy voter is the Newcastle man who scored both goals",
+ "ending": "two-sided question + heart line",
+ "callback": "the HAPPY panel's cobweb and the 0 on the tally (planted from B2) pay off when Barnes slaps two stickers on it; the SAD chime from the LED board's three L's is the hook of every sticker and turns major for Barnes; the cloud from B2 becomes the flood; the umbrella the reporter floated away on returns as Sir Alex's umbrella",
+ "meme_frame": "B10 28.1-29.4: six United legends standing knee-deep in the flood glaring at a grinning Harvey Barnes in a black-and-white dinghy, two green HAPPY stickers (30', 85') on a board full of blue SAD ones",
+ "hook_frame0": "XCU: NEWCASTLE 2-1 MAN UTD slams onto a dark LED board with a THUD, the 2-1 at 120 px",
+ "hidden_details": [
+  "the seagull that arrives with Cantona stays on the board to the end",
+  "the HAPPY side collects dust and a cobweb before anyone touches it",
+  "the stadium sign reads THE THEATRE OF SAD DREAMS",
+  "the stickers crack the board in the shape of a frown",
+  "the reporter's mic flag says 365"
+ ],
+ "style": "chibi-street-vox-pop",
+ "prev_style": "chibi-hospital-ward-satire",
+ "source": "ep53/facts.md (NBC Sports, TNT Sports, Sky Sports, VAVEL, Brit Brief, ABC News, manutd.com); idea from the owner (2 Dec)",
+ "team": "owner idea; fact-check, script, animation, sound and critic passes done in this session"
+}
