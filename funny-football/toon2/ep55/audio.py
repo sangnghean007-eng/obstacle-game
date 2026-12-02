@@ -127,9 +127,9 @@ te = melody(T['siren3'], HOOK, q / 2, 'trumpet', .7); melody(T['siren3'], HOOK, 
 te = melody(te, ANS_A, q / 2, 'clar', .5); melody(te, ANS_B[:4], q / 2, 'clar', .45)
 cut(T['D'], T['D'] + .01)
 # --- D 14.6-19.2: WARD 7 waltz (3/4); the hook in waltz time on accordion; thins out for the monitor beeps at 18.7
-waltz(T['D'], T['monitorBeep'] - .1, .4, ['G', 'D7', 'D7', 'G'], 1.0)
+waltz(T['D'], T['D'] + 1.2, .4, ['G'], 1.0); waltz(T['D'] + 1.2, T['monitorBeep'] - .1, .4, ['D7', 'D7', 'G'], .45)   # waltz drops to a whisper under the dialogue
 WZ = [(HI, 2), (LO, 1), (HI, 2), (LO, 1), (71, 1), (72, 1), (74, 1), (76, 2), (74, 1)]
-melody(T['D'] + 1.2, WZ, .4, 'accord', .45, 'lead', legato=.92)
+melody(T['D'], WZ[:2], .4, 'accord', .45, 'lead', legato=.92)   # hook in waltz time, done before the dialogue (16.05-18.5 = chords only)
 put('bass', tuba(31, .7), T['calendar'] + .1, 1.1)              # dramatic tuba BWAMP on the calendar
 put('chords', sum(accord(n, .5) for n in (59, 62, 67)), T['monitorBeep'] - .1, .1)
 # --- E 19.2-20.0: pizzicato sneak hook (tiptoe polka) -> STOP DEAD at 20.0
@@ -371,7 +371,7 @@ CUES = [
  (15.2, 'seven beds roll in eek-eek on the beat', lambda t: wheels(t, t + 7 * .2, .1, .1, -.7, .7, 2300)),
  (15.6, 'drip stands plink x7 rising', lambda t: [drip_plink(t + j * .06, mtof(67 + (0, 2, 4, 5, 7, 9, 11)[j] + 12), .08, -.7 + .23 * j) for j in range(7)]),
  (16.0, 'nurse clipboard tap-tap', lambda t: (brick_tok(t, .12, .3), brick_tok(t + .12, .1, .3))),
- (16.5, 'bed pushes bonk + number stickers pap x7', lambda t: [(m.bonk(t + j * .14, .05, -.6 + .2 * j), pap(t + j * .14 + .05, .04, -.6 + .2 * j)) for j in range(7)]),
+ (16.5, 'bed pushes bonk + number stickers pap x7', lambda t: [m.thud(t + j * .14, .06, -.6 + .2 * j) for j in range(6)] + [(m.bonk(t + .84, .06, .6), pap(t + .9, .04, .6))]),
  (17.5, 'TAKE A NUMBER ticket machine ding-zzt', lambda t: (m.ding(t, 1760, .05, .4), zzt(t + .2, .03))),
  (17.8, 'calendar scrape skrrt (+ tuba BWAMP in music)', lambda t: (creak(t, .35, .06, .3, 260, 180), shhk(t, .3, .05, .3))),
  (18.3, 'deadpan glint ting', lambda t: m.ding(t, 3136, .08, 0)),
@@ -419,7 +419,7 @@ CUES = [
  (30.6, 'look to camera: soft tick', lambda t: m.tick(t, True, .08)),
  (30.8, 'calm walk footsteps', lambda t: [m.footstep(t + j * .1, .08, -.1 + .1 * j) for j in range(2)]),
  (31.0, 'stretcher creak as he lies down', lambda t: (creak(t, .5, .07, .1, 150, 110), m.thud(t + .05, .07))),
- (31.5, 'thumbs-up ding (+ accordion button chord)', lambda t: m.ding(t, DING, .24, .1)),
+ (31.5, 'thumbs-up ding (+ accordion button chord)', lambda t: m.ding(t + .06, DING, .24, .1)),
  (31.75, 'laugh', lambda t: crowd_laugh(t, 1.0, .14, 3)),
  # B8 · WIDE: training-pitch line-up (NARRATOR 2 window: soft sounds only)
  (32.6, 'pitch air whoosh (soft)', lambda t: m.whoosh(t - .08, .3, .08, False)),
@@ -441,16 +441,17 @@ for a, b in ((10.5, 11.0), (20.0, 20.8), (22.5, 23.3), (29.95, 30.2)): room_tone
 # Generic voices only (never an imitation of a real person). Each line must END before the next voice line / big impact (asserted).
 from narrate import say
 VOICE_LINES = [(3.0, "I just need eleven.", 'bm_lewis', 1.0),
-               (16.38, "Return dates?", 'bm_lewis', 1.1),
+               (16.05, "Return dates?", 'bm_lewis', .95),
                (17.32, "No. Just a queue.", 'bf_emma', 1.0),
                (20.1, "Michael? Luis?", 'bm_lewis', 1.0),
                (30.8, "I'll walk.", 'bm_lewis', 1.0)]
-VOICE_END = {3.0: 4.5, 16.38: 17.3, 17.32: 18.65, 20.1: 21.3, 30.8: 31.48}     # next voice line / big impact (4.6 N1, 17.32 nurse, 18.7 monitors, 21.3 spin-out, 31.5 ding)
+VOICE_END = {3.0: 4.5, 16.05: 17.3, 17.32: 18.65, 20.1: 21.3, 30.8: 31.55}     # next voice line / big impact (4.6 N1, 17.32 nurse, 18.7 monitors, 21.3 spin-out, 31.56 ding)
 NARR = [(T['N1'], 7.4, "Picking eleven at Bayern? Bring a stretcher.", 1.05),
         (T['N2'], 35.9, "Fit or not, they always turn up together.", .95)]
+SAY_AS = {"Michael? Luis?": "Michael? Lu-ees?"}   # pronunciation hint only: Kokoro reads "Luis" as English "Lewis"
 def fit_line(t0, tmax, line, voice, sp):
     for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1) if x > sp]:
-        x = say(line, voice, s_); nz = np.nonzero(np.abs(x) > .02)[0]; x = x[max(0, nz[0] - 400): nz[-1] + 1300]; x[-1300:] *= np.linspace(1, 0, 1300)
+        x = say(SAY_AS.get(line, line), voice, s_); nz = np.nonzero(np.abs(x) > .02)[0]; nt = np.nonzero(np.abs(x) > .004)[0]; x = x[max(0, nz[0] - 400): nt[-1] + 900].copy(); x[-900:] *= np.linspace(1, 0, 900)   # keep the soft final 's'
         if t0 + len(x) / SR <= tmax - .03: break
     assert t0 + len(x) / SR <= tmax, (line, round(len(x) / SR, 2), tmax)
     print(f'{voice} @{t0}: speed {s_}, {len(x) / SR:.2f} s, ends {t0 + len(x) / SR:.2f} (max {tmax})  "{line}"'); return x
@@ -492,7 +493,7 @@ HITS = [T['clack1'], T['clack2'], T['wallCrash'], T['slam'], T['roofRip'], T['ki
 d.duck('music', VOX + HITS, .4, .15, .35); d.duck('drums', VOX, .25, .12, .3); d.duck('bass', VOX, .2, .12, .3)
 d.room('fx', 'room', .1); d.room('vox', 'room', .05)
 for t0, x in NX: d.add('crowd', x, t0, 1.2, 0)   # spoken lines on their own clean bus (no comp), a little hot; post-chain ducking (VENV) clears the room under every line
-from mix import peak as _peq; d.b['crowd'] = _peq(d.b['crowd'], 2500, 5000, 2.5)  # light presence lift
+from mix import peak as _peq; d.b['crowd'] = _peq(_peq(d.b['crowd'], 2500, 5000, 2.5), 5000, 9000, 4)  # light presence lift
 d.room('crowd', 'room', .03)
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, 'release', 'ep55-sound.wav')
 os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)

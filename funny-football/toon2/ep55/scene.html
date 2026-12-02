@@ -72,7 +72,7 @@ const T = {
 // ---------------- cast: all code-drawn. Kompany, Olise, Díaz, nurse, kit man, physio = chibi code heads; medics = dot faces under caps + masks; Berni = bear head
 const BRED = '#dc052d', BRED2 = '#a8001f', DARK = '#262b38', WHITE = '#fbfbf6';
 window.CAST_READY = Promise.all([window.CAST_READY, document.fonts.load('40px Bangers'), document.fonts.load('40px Anton')]);
-const CODEH = new Set(['kompany', 'olise', 'diaz', 'nurse', 'kitman', 'physio']);
+const CODEH = new Set(['kompany', 'olise', 'diaz', 'nurse', 'kitman', 'physio', 'kane', 'neuer', 'musiala', 'davies', 'gnabry', 'laimer', 'saibari']);
 const kit = (shirt, trim, shorts, sock, num, boot = '#111') => ({ shirt, sleeve: shirt, cuff: trim, collar: trim, shorts, sock, sockShade: sock, sockBand: shirt, boot, num });
 const shadeOf = h => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * 0.8).toString(16).padStart(2, '0')).join('');
 const BAY = () => Object.assign(kit(BRED, '#ffffff', BRED2, BRED, '#fff', '#111'), { sockBand: '#fff', sockShade: BRED2 });
@@ -91,10 +91,17 @@ const BASE = {
   medic: mk(M1, { kit: kit('#e0461e', '#ffd23f', '#2a2f3a', '#2a2f3a', '#fff'), num: '', name: '' }),
   berni: mk(M1, { kit: BAY(), num: '', name: '', shoulderW: 86, waistW: 80, head: { R: 106, hair: 'bald', hairCol: '#7a4a22' } }),
   pat: mk(M1, { kit: BAY(), num: '', name: '' }),
+  kane: mk(M1, { kit: BAY(), num: '', name: '', shoulderW: 76, blinkSeed: 0.3, head: { R: 98, hair: 'short', hairCol: '#8a6a42', beard: 'trim', beardCol: '#7a5a36', iris: '#3a5a7a', browCol: '#6a4a2a', nose: 0.5 } }),
+  neuer: mk(M1, { kit: Object.assign(kit('#2bb673', '#111111', '#111111', '#2bb673', '#fff'), { sockBand: '#111111' }), num: '', name: '', shoulderW: 82, blinkSeed: 1.6, head: { R: 98, hair: 'short', hairCol: '#e6c35a', iris: '#3a6a9a', browCol: '#c9a040', nose: 0.5, jaw: 0.5 } }),
+  musiala: mk(M1, { kit: BAY(), num: '', name: '', shoulderW: 62, waistW: 52, blinkSeed: 2.1, head: { R: 94, hair: 'curls', hairCol: '#1a120c', iris: '#2a1a10', browCol: '#1a120c', nose: 0.35, eyeSize: 1.12 } }),
+  davies: mk(M1, { kit: BAY(), num: '', name: '', blinkSeed: 0.8, head: { R: 96, hair: 'buzz', hairCol: '#120c08', fadeCol: 'rgba(18,12,8,.3)', beard: 'trim', beardCol: '#120c08', iris: '#2a1a10', browCol: '#120c08', nose: 0.45 } }),
+  gnabry: mk(M1, { kit: BAY(), num: '', name: '', blinkSeed: 2.9, head: { R: 96, hair: 'short', hairCol: '#16100b', beard: 'trim', beardCol: '#16100b', iris: '#2a1a10', browCol: '#16100b', nose: 0.45 } }),
+  laimer: mk(M1, { kit: BAY(), num: '', name: '', blinkSeed: 1.2, head: { R: 96, hair: 'sidepart', hairCol: '#6a4426', beard: 'trim', beardCol: '#5a3a20', iris: '#3a5a2a', browCol: '#5a3a20', nose: 0.5 } }),
+  saibari: mk(M1, { kit: BAY(), num: '', name: '', shoulderW: 64, blinkSeed: 0.5, head: { R: 96, hair: 'short', hairCol: '#1a120c', iris: '#2a1a10', browCol: '#1a120c', nose: 0.4 } }),
 };
-const SKIN = { kompany: '#6a4430', olise: '#5e3a26', diaz: '#c48c62', nurse: '#f1c7a5', kitman: '#e6b48e', physio: '#dba47c', medic: '#e3b089', berni: '#8b5a2b', pat: '#c98a5e' };
+const SKIN = { kane: '#eab894', neuer: '#f2c9a6', musiala: '#a8724c', davies: '#4a2e1e', gnabry: '#8d5a3b', laimer: '#e6b48e', saibari: '#b07a52', kompany: '#6a4430', olise: '#5e3a26', diaz: '#c48c62', nurse: '#f1c7a5', kitman: '#e6b48e', physio: '#dba47c', medic: '#e3b089', berni: '#8b5a2b', pat: '#c98a5e' };
 const CC = {}; for (const k in BASE) CC[k] = Object.assign({}, BASE[k], { arm: BASE[k].arm * 0.82, armW: BASE[k].armW * 1.35, skin: SKIN[k], shade: shadeOf(SKIN[k]) });
-const SC = { kompany: 1.0, olise: 0.97, diaz: 0.97, nurse: 0.92, kitman: 0.95, physio: 0.95, medic: 0.92, berni: 1.0, pat: 0.9 };
+const SC = { kane: 0.97, neuer: 0.97, musiala: 0.95, davies: 0.97, gnabry: 0.97, laimer: 0.97, saibari: 0.95, kompany: 1.0, olise: 0.97, diaz: 0.97, nurse: 0.92, kitman: 0.95, physio: 0.95, medic: 0.92, berni: 1.0, pat: 0.9 };
 const lay = n => { const C = CC[n], hipY = -C.leg * 0.95, shY = hipY - C.torsoH; return { hipY, shY, fs: [C.shoulderW * 0.8, shY + 30], bs: [-C.shoulderW * 0.72, shY + 30] }; };
 function W2(o, lx, ly) { const s = o.s, f = o.f || 1, r = o.lean || 0, X = lx * s * f, Y = ly * s; return [o.x + X * Math.cos(r) - Y * Math.sin(r), o.y + X * Math.sin(r) + Y * Math.cos(r)]; }
 function reach(n, o, side, tx, ty, bend = 10) { const L = lay(n), p = side === 'f' ? L.fs : L.bs, S = W2(o, p[0], p[1]), r = o.lean || 0, f = o.f || 1;
@@ -179,7 +186,7 @@ function CB(n, o, t, ph = 0) { if (o.s == null) o = Object.assign({}, o, { s: SC
   else if (o.back || n === 'pat') hf = R => backHead(R, o.hair || '#2a1a10', C.skin, { band: o.band });
   chibi.draw(ctx, C, pose, code && !hf ? ex : 'neutral', q.x, q.y, q.s, { f: q.f, lean: q.lean, sq: q.sq, headTilt: q.tilt, hands: o.hands, headFn: hf, still: o.still });
   if (o.post) inM(headM(n, q, t), () => o.post(C.head.R));
-  if (o.label) { const tp = headTop(n, q); label(o.label, tp[0], tp[1] - 10, o.labCol || '#fff', 38); }
+  if (o.label) { const tp = headTop(n, q); label(o.label, tp[0], tp[1] - 10, o.labCol || '#fff', o.labSize || 38); }
   return q; }
 const headTop = (n, q) => W2(q, 0, lay(n).shY - 72 - 128 * (n === 'berni' ? 1.25 : 1));
 const faceAt = (n, q) => W2(q, 0, lay(n).shY - 72);
@@ -193,6 +200,29 @@ function noodleArm(a, b, skin, sleeve, hand = 'open', w = 30, hang = null) { ctx
 // siren blue light sweep (screen space), k = strength
 const SIRENS = [[T.siren1, 2.3], [T.wallCrash - 0.35, 1.9], [T.siren3, 2.7], [T.siren6a, 0.9], [T.siren6b, 0.7], [T.siren6c, 0.5], [T.sirenAll, 1.6]];
 
+// ---- the injured players (only the seven from facts.md): friendly code chibis with cartoon bandages, big name tag over the head
+const PX = { kane: { sling: 1 }, neuer: { mitt: 1 }, musiala: { band: 1 }, davies: { crutch: 1 }, gnabry: { band: 1, sling: 1 }, laimer: { cast: 1 }, saibari: { crutch: 1, plaster: 1 } };
+function headBand(R) { ctx.save(); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.rect(-R * 0.98, -R * 0.64, R * 1.96, R * 0.3); ctx.fill(); ctx.stroke(); ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 3; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(i * R * 0.25, -R * 0.64); ctx.lineTo(i * R * 0.25 + R * 0.12, -R * 0.34); ctx.stroke(); } ctx.restore(); }
+function plaster(R) { ctx.save(); ctx.translate(-R * 0.45, R * 0.25); ctx.rotate(0.6); rect(-R * 0.22, -R * 0.07, R * 0.44, R * 0.14, '#f2d3a8', INK, 3, 4); ctx.rotate(-1.2); rect(-R * 0.22, -R * 0.07, R * 0.44, R * 0.14, '#f2d3a8', INK, 3, 4); ctx.restore(); }
+function legCast(n, q, pose) { const C = CC[n], L = lay(n), a = pose.fLeg, r = Math.PI / 180, root = [C.waistW * 0.5, L.hipY], kn = [root[0] + Math.sin(a[0] * r) * C.leg * 0.5, root[1] + Math.cos(a[0] * r) * C.leg * 0.5], ft = [kn[0] + Math.sin(a[1] * r) * C.leg * 0.5, kn[1] + Math.cos(a[1] * r) * C.leg * 0.5];
+  const A = W2(q, kn[0], kn[1]), B = W2(q, ft[0] + 8, ft[1] - 8); ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = C.legW * 1.9 * q.s + 10; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); ctx.strokeStyle = '#fbfbf6'; ctx.lineWidth = C.legW * 1.9 * q.s; ctx.stroke();
+  ctx.strokeStyle = 'rgba(0,0,0,.22)'; ctx.lineWidth = 3; for (let i = 1; i < 5; i++) { const u = i / 5, x = lerp(A[0], B[0], u), y = lerp(A[1], B[1], u); ctx.beginPath(); ctx.moveTo(x - 22 * q.s, y - 6 * q.s); ctx.lineTo(x + 22 * q.s, y + 6 * q.s); ctx.stroke(); } ctx.restore(); }
+// player(n, o, t): o = CB opts + mag (holds his name magnet), band (extra head bandage), noProps
+function player(n, o, t, ph = 0) { const px = PX[n] || {}, pose = o.pose || P.stand(t + ph), aK = o.armK || 1, NM = n.toUpperCase();
+  const q = CB(n, Object.assign({}, o, { pose, armK: aK, post: R => { if (px.band || o.band) headBand(R); if (px.plaster) plaster(R); if (o.post) o.post(R); }, label: o.label === false ? false : NM, labSize: 46, labCol: '#ffd23f' }), t, ph);
+  if (px.sling && !o.noSling) sling(q, n); if (px.cast) legCast(n, q, pose);
+  if (px.crutch && !o.noProps) { const hp = handPos(n, q, 'b', pose.bArm, aK); crutch(hp[0] - 6 * (q.f || 1), hp[1] - 50, hp[0] - 26 * (q.f || 1), q.y + 4, 10); }
+  if (px.mitt) { const hp = handPos(n, q, 'f', pose.fArm, aK); ctx.save(); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(hp[0], hp[1], 30 * q.s, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  if (o.mag) { const hp = o.magAt || handPos(n, q, 'f', pose.fArm, aK); magnet(hp[0], hp[1] - 18, NM, { rot: o.magRot ?? -0.12, s: o.magS || 1 }); }
+  return q; }
+// lying on a stretcher (head to the left, face to camera), name magnet clutched on his chest
+function lyingPlayer(n, x, y, t, o = {}) { const pose = legs({ bArm: [-10, 10], fArm: [70, 140] }, [-4, 0], [6, 0]); const q = player(n, Object.assign({ x, y, k: o.k || 0.8, f: 1, lean: -1.5708 + (o.rock || 0), tilt: 1.25, pose, expr: o.expr, life: 0.3, noProps: true, noSling: true, band: o.band }, o.x2 || {}), t, o.ph || 0);
+  if (o.mag !== false) { const ch = W2(q, 34, lay(n).shY + 70); magnet(ch[0], ch[1] - 10, n.toUpperCase(), { rot: -0.08, s: 0.9 }); } return q; }
+function poof(x, y, t, t0, s = 1) { if (t < t0 || t > t0 + 0.6) return; puff(x, y, k01(t, t0, t0 + 0.5), s, '#ffffff'); if (t < t0 + 0.35) for (let i = 0; i < 5; i++) { const a = i * 1.256 + t0, d = 60 + (t - t0) * 500; star(x + Math.cos(a) * d * s, y + Math.sin(a) * d * 0.7 * s, 16 * s, '#ffd23f', t * 8); } }
+// spoken lines (bubbles match the voice lines exactly); talking = mouth moves for the first 1.0 s
+const SPEECH = [[3.0, 'I just need eleven.', 'k'], [16.5, 'Return dates?', 'k'], [17.3, 'No. Just a queue.', 'nurse'], [20.1, 'Michael? Luis?', 'off'], [30.8, "I'll walk.", 'k']];
+const talking = (who, t) => SPEECH.some(([a, , w]) => w === who && t >= a && t < a + 1.0);
+const talkE = (base, t) => Math.floor(t * 9) % 2 ? Object.assign({}, base, { mouth: 'o' }) : Object.assign({}, base, { mouth: 'grin' });
 // =================================== shared props ===================================
 const FLOOR = 1470;
 function jagPath(x0, y0, x1, y1, seed, amp = 30) { const R = rng(seed), pts = [], n = 9;
@@ -345,32 +375,35 @@ function tweezers(hx, hy, tx, ty) { ctx.save(); ctx.lineCap = 'round'; const a =
 function b1(t) { const cx = crew1X(t), dir = t < T.medicsOut ? -1 : 1, skid = t >= T.skid1 && t < T.skid1 + 0.3, atBoard = t >= T.skid1 && t < T.medicsOut, out = {};
   room(t, { door: { x: 920, swing: door1(t), side: 'R', sign: 'DRESSING ROOM' } });
   const mags = COLN.map((n, i) => [n, COLX, COLY[i], { w: 84, h: 34 }]);
-  const bedP = [cx, 1615 - 192 - Math.abs(Math.sin(t * 20)) * 16 * (atBoard ? 0 : 1) * 0.4], K = kane1(t, bedP);
-  if (K.where === 'board') mags.push(['KANE', BS.S1[0], BS.S1[1], { s: t < T.clack1 + 0.12 ? 1.25 - 0.25 * k01(t, T.clack1, T.clack1 + 0.12) : 1 }]);
+  const bedP = [cx, 1615 - 192 - Math.abs(Math.sin(t * 20)) * 16 * (atBoard ? 0 : 1) * 0.4], K = kane1(t, bedP), onBed = t >= T.scoop + 0.12;
+  if (t >= T.clack1 && t < T.scoop) mags.push(['KANE', BS.S1[0], BS.S1[1], { s: t < T.clack1 + 0.12 ? 1.25 - 0.25 * k01(t, T.clack1, T.clack1 + 0.12) : 1 }]);
   board(BD1[0], BD1[1], t, mags);
+  // KANE pops up next to the board the moment his magnet clacks on
+  if (t >= T.clack1 && !onBed) { const ka = eBack(k01(t, T.clack1, T.clack1 + 0.25)), jump = k01(t, T.scoop, T.scoop + 0.12), grab = t >= T.scoop - 0.12 && t < T.scoop;
+    const ko2 = { x: lerp(700, cx, jump), y: 1600, k: 0.6 + 0.4 * ka, f: t < T.siren1 + 0.05 ? -1 : 1, expr: t < T.siren1 + 0.05 ? OX.happy : t < T.skid1 ? OX.jump : OX.gulp, hop: grab ? Math.sin(k01(t, T.scoop - 0.12, T.scoop) * Math.PI) * 110 : jump > 0 ? Math.sin(jump * Math.PI) * 140 : t >= T.siren1 ? Math.abs(Math.sin(t * 14)) * 10 : 0, lean: -1.3 * jump };
+    let pose = P.stand(t), aK = 1; if (t < T.siren1 + 0.05) pose = legs({ bArm: [-20, -10], fArm: [150, 170] }); else if (grab) { const q0 = qOf('kane', ko2, t, 0.5); aK = Math.max(1, needK('kane', q0, 'f', KANE1[0], KANE1[1])); pose = legs({ bArm: [-20, -10], fArm: armTo('kane', q0, 'f', KANE1[0], KANE1[1], aK) }); } else pose = legs({ bArm: [-60 + Math.sin(t * 20) * 10, -120], fArm: [60, 120] });
+    player('kane', Object.assign(ko2, { pose, armK: aK, hands: { f: t < T.siren1 + 0.05 ? 'thumb' : 'open', b: 'open' }, mag: jump > 0 }), t, 0.5); poof(700, 1350, t, T.clack1, 1.2); }
   // KOMPANY: slaps KANE on, steps back to watch, smiles to camera, goes for the next magnets
   const o = { x: 300, y: 1620, k: 1.25, f: 1, expr: KX.calm };
   if (t < 0.45) { o.x = 470; o.lean = 0.12 - 0.12 * k01(t, 0.3, 0.45); o.expr = t < T.clack1 ? KX.calm : KX.cam; }
   else if (t < 1.0) { const u = eIO(k01(t, 0.45, 1.0)); o.x = lerp(470, 290, u); o.pose = P.walk(-t, 11); o.hop = Math.abs(Math.sin(t * 11)) * 8; o.expr = KX.side; }
   else if (t < T.nextMag) { o.x = 290 + Math.sin(t * 2) * 4; o.expr = t < T.smile - 0.1 ? (t > T.doorSwing && t < T.doorSwing + 0.12 ? KX.blink : KX.side) : KX.cam; o.hop = t >= T.smile && t < T.smile + 0.3 ? Math.sin(k01(t, T.smile, T.smile + 0.3) * Math.PI) * 14 : 0; }
   else { const u = eIO(k01(t, T.nextMag, T.B)); o.x = lerp(290, 660, u); o.pose = P.walk(t, 10); o.hop = Math.abs(Math.sin(t * 10)) * 8; o.expr = KX.side; }
-  const q = qOf('kompany', o, t, 0); let pose = o.pose || P.stand(t), aK = 1, hands = { f: 'relax', b: 'grab' };
+  if (talking('k', t)) o.expr = talkE(KX.cam, t); const q = qOf('kompany', o, t, 0); let pose = o.pose || P.stand(t), aK = 1, hands = { f: 'relax', b: 'grab' };
   if (t < 0.4) { const tg = K.where === 'hand' ? [K.x - 10, K.y + 5] : [KANE1[0] - 10, KANE1[1] + 5]; aK = Math.max(1, needK('kompany', q, 'f', tg[0], tg[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tg[0], tg[1], aK), bArm: shortArm(-25, aK) }); hands.f = 'open'; }
   else if (t >= T.smile && t < T.nextMag) { pose = Object.assign({}, pose, { fArm: [110, 135] }); hands.f = 'thumb'; }
   else if (t >= 4.0) { const tg = [bW(BD1[0], BD1[1], 1, [COLX, COLY[0]])[0], 1100], kk = Math.max(1, needK('kompany', q, 'f', tg[0], tg[1])), ex = k01(t, 4.0, 4.3); aK = lerp(1, Math.min(kk, 1.9), ex); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', lerp(q.x + 80, tg[0], ex), lerp(1400, tg[1], ex), aK), bArm: shortArm(-20, aK) }); hands.f = 'open'; }
-  const kq = CB('kompany', Object.assign(o, { pose, hands, armK: aK, label: t >= T.pullEnd && t < 3.5 ? 'KOMPANY' : false }), t, 0); out.k = faceAt('kompany', kq);
+  const kq = CB('kompany', Object.assign(o, { pose, hands, armK: aK, label: false }), t, 0); out.k = faceAt('kompany', kq);
   const bh = handPos('kompany', kq, 'b', pose.bArm, aK); clipboard(bh[0] + 6, bh[1] - 30, 0.15, 0.8);
   if (K.where === 'hand') magnet(K.x, K.y, 'KANE', { rot: K.rot });
   if (t >= T.smile && t < T.smile + 0.5) { const fp = faceAt('kompany', kq); star(fp[0] + 110, fp[1] + 40, 26 * pulse(t, T.smile, 0.5), '#fff', t * 6); }
   // CREW 1: two medics + stretcher, the KANE magnet as the patient
-  if (cx < 1500) { const run = t < T.skid1 ? 1 : t < T.medicsOut ? 0 : clamp((t - T.medicsOut) * 6), cargo = () => { if (t < T.scoop + 0.28) return; const bk = k01(t, T.bandageMag, T.bandageMag + 0.3), bl = k01(t, T.bandageMag + 0.2, T.bandageMag + 0.4); magnet(0, -42, 'KANE', { s: 1.25, pillow: true, band: bk, blanket: bl }); };
+  if (cx < 1500) { const run = t < T.skid1 ? 1 : t < T.medicsOut ? 0 : clamp((t - T.medicsOut) * 6), cargo = () => { if (!onBed) return; lyingPlayer('kane', 150, -30, t, { k: 0.8, expr: t < T.bandageMag ? OX.gulp : t < T.medicsOut ? OX.phew : OX.nerv, band: t >= T.bandageMag + 0.2, rock: Math.sin(t * 9) * 0.03 }); };
     const arms = [null, null];
-    if (atBoard && t >= T.scoop - 0.15 && t < T.scoop + 0.32) arms[1] = (mq) => { const tip = K.where === 'board' || t < T.scoop ? KANE1 : [K.x, K.y], hp = [tip[0] + 60, tip[1] + 120], kk = Math.max(1, needK('medic', mq, 'f', hp[0], hp[1])); return { pose: { fArm: armTo('medic', mq, 'f', hp[0], hp[1], kk), bArm: armTo('medic', mq, 'b', cx + 192, bedP[1] + 12, kk) }, hands: { f: 'grab', b: 'grab' }, aK: kk }; };
-    if (atBoard && t >= T.bandageMag - 0.08 && t < T.medicsOut - 0.05) arms[0] = (mq) => { const hp = [cx - 70 + Math.cos(t * 28) * 26, bedP[1] - 46 + Math.sin(t * 28) * 18], kk = Math.max(1, needK('medic', mq, 'f', hp[0], hp[1]), needK('medic', mq, 'b', hp[0] - 20, hp[1] + 10)); return { pose: { fArm: armTo('medic', mq, 'f', hp[0], hp[1], kk), bArm: armTo('medic', mq, 'b', hp[0] - 30, hp[1] + 14, kk) }, hands: { f: 'open', b: 'open' }, aK: kk }; };
+    if (atBoard && t >= T.bandageMag - 0.08 && t < T.medicsOut - 0.05) arms[0] = (mq) => { const hp = [cx - 95 + Math.cos(t * 28) * 30, bedP[1] - 70 + Math.sin(t * 28) * 22], kk = Math.max(1, needK('medic', mq, 'f', hp[0], hp[1]), needK('medic', mq, 'b', hp[0] - 20, hp[1] + 10)); return { pose: { fArm: armTo('medic', mq, 'f', hp[0], hp[1], kk), bArm: armTo('medic', mq, 'b', hp[0] - 30, hp[1] + 14, kk) }, hands: { f: 'open', b: 'open' }, aK: kk }; };
     const c = crew(cx, t, { dir, run, sp: 22, cargo, arms, f: atBoard && t >= T.bandageMag - 0.1 ? [1, -1] : null, lean: skid ? 0.28 * Math.exp(-(t - T.skid1) * 6) : atBoard ? 0 : dir * 0.12, hop: atBoard ? [Math.abs(Math.sin(t * 9)) * 8, Math.abs(Math.sin(t * 9 + 1)) * 8] : null, roll: -cx / 17 });
     out.bed = c.bed; if (skid) { FX.burst(ctx, 'dust', cx - 200, 1610, t, T.skid1, { n: 20 }); FX.burst(ctx, 'dust', cx + 260, 1610, t, T.skid1, { n: 16 }); }
-    if (t >= T.scoop - 0.15 && t < T.scoop + 0.32) { const tip = K.where === 'board' || t < T.scoop ? KANE1 : [K.x, K.y]; tweezers(tip[0] + 60, tip[1] + 120, tip[0] + 6, tip[1] + 10); if (K.where === 'tweezers') magnet(K.x, K.y, 'KANE', { rot: K.rot }); }
-    if (t >= T.bandageMag && t < T.bandageMag + 0.35) { ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx - 40, bedP[1] - 46, 46, t * 20, t * 20 + 2.2); ctx.stroke(); ctx.restore(); } }
+    if (t >= T.bandageMag && t < T.bandageMag + 0.35) { ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx - 85, bedP[1] - 75, 62, t * 20, t * 20 + 2.2); ctx.stroke(); ctx.restore(); } }
   // bottom band: a bandage roll, a dropped blank magnet, a kit basket
   bandageRoll(150, 1760, 0.2); magnet(520, 1790, '', { blank: true, rot: 0.3 }); kitBasket(860, 1800, 0.9, t);
   out.door = [990, 1100]; return out; }
@@ -399,19 +432,25 @@ function b2(t) { const x0 = ambX2(t), crashed = t >= T.wallCrash, out = {};
   else if (t < T.clack2 + 0.25) { o.x = lerp(430, 385, k01(t, T.clack2 - 0.2, T.clack2)); o.hop = Math.sin(k01(t, T.clack2 - 0.2, T.clack2 + 0.25) * Math.PI) * 60; slap = true; o.expr = KX.calm; }
   else if (t < T.wallCrash) { const u = eIO(k01(t, T.clack2 + 0.25, T.wallCrash - 0.05)); o.x = lerp(385, 265, u); if (u > 0 && u < 1) { o.pose = P.walk(-t, 10); o.hop = Math.abs(Math.sin(t * 10)) * 8; } o.expr = t >= T.beep ? KX.glance : KX.calm; }
   else { o.x = 265 - 25 * eOut(k01(t, T.wallCrash, T.wallCrash + 0.3)); o.lean = -0.18 * Math.exp(-(t - T.wallCrash) * 4) * Math.cos((t - T.wallCrash) * 14); o.expr = t < T.wallCrash + 0.3 ? KX.raised : KX.dead; if (t >= T.dust) o.expr = KX.calm; }
-  const q = qOf('kompany', o, t, 0); let pose = o.pose || P.stand(t), aK = 1, hands = { f: 'relax', b: 'grab' }, hm = null;
+  if (talking('k', t)) o.expr = talkE(KX.cam, t); const q = qOf('kompany', o, t, 0); let pose = o.pose || P.stand(t), aK = 1, hands = { f: 'relax', b: 'grab' }, hm = null;
   if (reachCol) { const tf = [COL2[0][0], COL2[0][1]], tb = [COL2[1][0], COL2[1][1]]; aK = Math.max(1, needK('kompany', q, 'f', tf[0], tf[1]), needK('kompany', q, 'b', tb[0], tb[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tf[0], tf[1], aK), bArm: armTo('kompany', q, 'b', tb[0], tb[1], aK) }); hands = { f: 'grab', b: 'grab' }; if (t >= T.pick2) hm = 'both'; }
   else if (hold) { const fp = faceAt('kompany', q), tf = [q.x + (o.f) * 175, fp[1] - 40], tb = [q.x - (o.f) * 175, fp[1] - 40]; aK = Math.max(1, needK('kompany', q, 'f', tf[0], tf[1]), needK('kompany', q, 'b', tb[0], tb[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tf[0], tf[1], aK), bArm: armTo('kompany', q, 'b', tb[0], tb[1], aK) }); hands = { f: 'grab', b: 'grab' }; hm = 'both'; }
   else if (slap) { const tf = [MUS2[0] - 8, MUS2[1] + 8], tb = [DAV2[0] - 8, DAV2[1] + 8]; aK = Math.max(1, needK('kompany', q, 'f', tf[0], tf[1]), needK('kompany', q, 'b', tb[0], tb[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tf[0], tf[1], aK), bArm: armTo('kompany', q, 'b', tb[0], tb[1], aK) }); hands = { f: 'open', b: 'open' }; if (t < T.clack2) hm = 'both'; }
   else if (t >= T.dust + 0.05) { const fp = faceAt('kompany', q), tg = [fp[0] - 80 + Math.sin(t * 30) * 20, fp[1] + 150]; aK = Math.max(1, needK('kompany', q, 'f', tg[0], tg[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tg[0], tg[1], aK) }); hands.f = 'open'; }
-  const kq = CB('kompany', Object.assign(o, { pose, hands, armK: aK, label: t < T.B + 1.2 ? 'KOMPANY' : false }), t, 0); out.k = faceAt('kompany', kq);
+  const kq = CB('kompany', Object.assign(o, { pose, hands, armK: aK, label: false }), t, 0); out.k = faceAt('kompany', kq);
   if (hm) { const hf = handPos('kompany', kq, 'f', pose.fArm, aK), hb = handPos('kompany', kq, 'b', pose.bArm, aK), big = hold && t >= T.showMags ? 1.25 : 1; magnet(hf[0], hf[1] - 24, 'MUSIALA', { s: big, rot: -0.15 }); magnet(hb[0], hb[1] - 24, 'DAVIES', { s: big, rot: 0.15 }); }
   else if (!hold && !slap && !reachCol) { const bh = handPos('kompany', kq, 'b', pose.bArm, aK); clipboard(bh[0] + 6, bh[1] - 30, 0.15, 0.8, t >= T.suck && t < T.slam ? 1 : 0, t); }
   if (t >= T.suck && t < T.slam) for (let i = 0; i < 3; i++) { const u = ((t - T.suck) * 1.6 + i / 3) % 1, a = AMB_IN(x0); paper(lerp(out.k[0] + 40, a[0], u), lerp(out.k[1] + 200, a[1], u) - Math.sin(u * Math.PI) * 140, u * 9 + i, 0.8 * (1 - u * 0.5)); }
   // the AMBULANCE reverses through the wall, opens, vacuums 4 magnets, slams, drives off
   if (x0 < 1280) { const dk = t < T.doorsOpen ? 0 : t < T.slam ? eOut(k01(t, T.doorsOpen, T.doorsOpen + 0.15)) : 1 - eIn(k01(t, T.slam - 0.06, T.slam)); ambulance(x0, 1600, 1.6, t, { doors: dk, tally: 'I', poster: t < T.dust, roll: -x0 / 50 }); }
   if (t >= T.suck && t < T.slam) { const a = AMB_IN(x0); ctx.save(); ctx.globalAlpha = 0.5; ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; for (let i = 0; i < 7; i++) { const u = ((t * 3 + i / 7) % 1); ctx.beginPath(); ctx.arc(a[0], a[1], 40 + (1 - u) * 260, 2.4 + i * 0.1, 3.6 + i * 0.1); ctx.stroke(); } ctx.restore(); }
-  const A = AMB_IN(x0); flyMag(t, magsFly[0], MUS2, A, 'MUSIALA', 0); flyMag(t, magsFly[1], DAV2, A, 'DAVIES', 1); flyMag(t, magsFly[2], COL2[2], A, 'SAIBARI', 2); flyMag(t, magsFly[3], COL2[3], A, 'GNABRY', 3);
+  [['musiala', 520, magsFly[0]], ['davies', 680, magsFly[1]]].forEach(([n, px, tf], i) => { if (t < T.clack2 + 0.1 || t >= tf + 0.3) return; poof(px, 1350, t, T.clack2 + 0.03, 1.1);
+    const ka = eBack(k01(t, T.clack2 + 0.1, T.clack2 + 0.35)), fly = k01(t, tf, tf + 0.3), A2 = AMB_IN(x0), pull = t >= T.suck && fly === 0;
+    const o = { x: lerp(px, A2[0], eIn(fly)) + (pull ? 14 * Math.sin(t * 40) : 0), y: lerp(1600, A2[1] + 140, eIn(fly)) - Math.sin(fly * Math.PI) * 160, k: (0.6 + 0.4 * ka) * (1 - 0.5 * fly), f: 1, lean: fly > 0 ? fly * 8 * (i ? -1 : 1) : pull ? 0.3 : 0,
+      expr: t < T.beep ? OX.happy : t < T.wallCrash ? OX.ask : t < T.doorsOpen ? OX.jump : OX.gulp, hop: t >= T.wallCrash && t < T.wallCrash + 0.4 ? Math.sin(k01(t, T.wallCrash, T.wallCrash + 0.4) * Math.PI) * 90 : 0 };
+    const pose = fly > 0 ? P.tuck : t < T.beep ? legs({ bArm: [-20, -10], fArm: [150, 170] }) : pull ? legs({ bArm: [-150, -170], fArm: [-120, -150] }, [-40, -10], [-20, 0]) : legs({ bArm: [-60 + Math.sin(t * 20 + i) * 10, -120], fArm: [60, 120] });
+    player(n, Object.assign(o, { pose, hands: { f: t < T.beep ? 'thumb' : 'open', b: 'open' }, mag: fly > 0, label: fly > 0.4 ? false : undefined, noProps: fly > 0 }), t, i); });
+  const A = AMB_IN(x0); flyMag(t, magsFly[2], COL2[2], A, 'SAIBARI', 2); flyMag(t, magsFly[3], COL2[3], A, 'GNABRY', 3);
   if (t >= T.wallCrash && t < T.wallCrash + 1.2) { FX.burst(ctx, 'debris', 820, 1250, t, T.wallCrash, { n: 30, dir: Math.PI, col: ['#b5523a', '#ddd', '#999'] });
     for (let i = 0; i < 4; i++) { const u = (t - T.wallCrash) / 1.2, vx = -300 - i * 140, vy = -700 + i * 120, yy = 1150 + i * 60 + vy * u + 1600 * u * u; brick(820 + vx * u, Math.min(yy, 1660 + i * 20), u * (8 + i), 1); } }
   if (t >= T.dust) { puff(900, 1430, k01(t, T.dust, T.dust + 0.6), 1.0, '#e8e2d4'); const u = k01(t, T.dust - 0.12, T.dust + 0.02); brick(lerp(420, 300, u), lerp(1000, 1650, eIn(u)) - (u >= 1 ? Math.abs(Math.sin((t - T.dust) * 20)) * 20 * Math.exp(-(t - T.dust) * 6) : 0), u * 4, 1); }
@@ -435,13 +474,22 @@ function b3(t) { const out = {}, ripK = t < T.roofRip ? 0 : t < T.roofRip + 0.28
     if (d.kind < 2) paper(x, y, rot, 0.7); else if (d.kind < 4) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rect(-26, -32, 52, 64, d.kind === 2 ? '#ff7a1a' : '#c6f23a', INK, 4, 8); ctx.restore(); } else { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(0, 20); ctx.lineTo(30, 30); ctx.stroke(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 22; ctx.stroke(); ctx.strokeStyle = BRED; ctx.lineWidth = 22; ctx.beginPath(); ctx.moveTo(0, -30); ctx.lineTo(0, -14); ctx.stroke(); ctx.restore(); } }); };
   drawDD(false);
   // board: NEUER placed slowly, LAIMER slides in, both lifted out; the board spins in the downdraft
-  const mags = [], H = heli3(t), bsk = t < T.basket ? 0 : eOut(k01(t, T.basket, T.basket + 0.4)) * (1 - eIO(k01(t, T.liftOff + 0.1, T.liftOff + 0.7)));
-  const hook = H ? [H.x + 40, H.y + 90] : [560, 300], bpos = [lerp(hook[0], 410, bsk), lerp(hook[1] + 40, 1080, bsk)];
+  const mags = [], H = heli3(t), bsk = t < T.basket ? 0 : eOut(k01(t, T.basket, T.basket + 0.4)) * (1 - eIO(k01(t, T.liftOff + 0.05, T.liftOff + 0.4)));
+  const hook = H ? [H.x + 40, H.y + 90] : [560, 300], bpos = [lerp(hook[0], 700, bsk), lerp(hook[1] + 40, 1110, bsk)];
   if (t >= T.clack3 && t < T.liftOff) mags.push(['NEUER', BS.GK[0], BS.GK[1], { rot: gale > 0 ? Math.sin(t * 40) * 0.1 : 0 }]);
   if (t >= T.laimerSlide && t < T.liftOff + 0.08) { const u = eOut(k01(t, T.laimerSlide, T.laimerSlide + 0.28)); mags.push(['LAIMER', lerp(560, BS.D3[0], u), BS.D3[1], { newS: k01(t, T.laimerSlide + 0.2, T.laimerSlide + 0.45), rot: gale > 0 ? Math.sin(t * 37) * 0.12 : 0 }]); }
   const spin = t < T.downdraft ? 1 : t < T.liftOff ? Math.cos(Math.sin(t * 18) * 0.35 * gale) : Math.cos((t - T.liftOff) * 6.5 * (1 - 0.6 * k01(t, T.heliOut, T.C + 4.8)));
   board(BD3[0], BD3[1], t, mags, { floor: 1500, spin });
   if (t >= T.laimerSlide && t < T.laimerSlide + 0.3) { ctx.save(); ctx.globalAlpha = 0.6; speedStreaks(BD3[0] + 300, LAI3[1] + 80, 1, t, 3, 120); ctx.restore(); }
+  // NEUER (keeper kit, blond, bandaged glove) pops up on his clack; LAIMER slides in on his knees (cast on the RIGHT ankle)
+  if (t >= T.clack3 && t < T.liftOff) { const ka = eBack(k01(t, T.clack3, T.clack3 + 0.25)), hopIn = k01(t, T.liftOff - 0.12, T.liftOff), gl = gale;
+    const no = { x: lerp(600, 652, hopIn), y: 1640, k: (0.6 + 0.4 * ka), f: (t < T.silence || (t >= T.relief && t < T.laimerSlide)) ? -1 : 1, hop: hopIn * 200 + (t >= T.siren3 && t < T.roofRip ? Math.abs(Math.sin(t * 14)) * 12 : 0), lean: -0.1 * gl + Math.sin(t * 9) * 0.03 * gl,
+      expr: t < T.silence ? OX.happy : t < T.relief ? OX.nerv : t < T.laimerSlide ? OX.phew : t < T.siren3 ? OX.ask : t < T.roofRip ? OX.jump : Object.assign({}, OX.gulp, { look: [0, -1] }) };
+    player('neuer', Object.assign(no, { pose: t < T.silence || (t >= T.relief && t < T.laimerSlide) ? legs({ bArm: [-20, -10], fArm: [150, 170] }) : legs({ bArm: [-50 + Math.sin(t * 9) * 8, -110], fArm: [50, 110] }), hands: { f: 'thumb', b: 'open' } }), t, 0.2); poof(600, 1380, t, T.clack3, 1.2); }
+  if (t >= T.laimerSlide && t < T.liftOff) { const sl = eOut(k01(t, T.laimerSlide, T.laimerSlide + 0.28)), up = k01(t, T.laimerSlide + 0.4, T.laimerSlide + 0.6), hopIn = k01(t, T.liftOff - 0.12, T.liftOff);
+    const lo = { x: lerp(1180, 820, sl) - 120 * hopIn, y: 1640, k: 1.0, f: -1, lean: 0.18 * (1 - up), hop: hopIn * 200 + (t >= T.siren3 && t < T.roofRip ? Math.abs(Math.sin(t * 14 + 1)) * 12 : 0), expr: t < T.siren3 ? OX.smile : t < T.roofRip ? OX.jump : Object.assign({}, OX.gulp, { look: [0, -1] }) };
+    const pose = up < 1 ? legs({ bArm: [-150, -170], fArm: [150, 170] }, [lerp(80, -8, up), 0], [lerp(90, 8, up), 0]) : legs({ bArm: [-50, -110], fArm: [50 + Math.sin(t * 9) * 8, 110] });
+    player('laimer', Object.assign(lo, { pose, hands: { f: 'open', b: 'open' } }), t, 0.6); if (sl < 1) { ctx.save(); ctx.globalAlpha = 0.6; speedStreaks(lo.x + 160, 1460, 1, t, 4, 200); ctx.restore(); FX.burst(ctx, 'dust', lo.x + 60, 1640, t, Math.floor(t * 12) / 12, { n: 6 }); } }
   // KOMPANY (seen from below)
   const o = { x: 215, y: 1640, k: 1.35, f: 1, expr: KX.calm }; let hold = false, place = false, wipe = false;
   if (t < T.slowPlace) { o.x = lerp(150, 215, k01(t, T.C, T.slowPlace)); o.pose = P.tip(t * 1.2, 9); o.hop = Math.abs(Math.sin(t * 9)) * 10; hold = true; o.expr = KX.focus; }
@@ -451,7 +499,7 @@ function b3(t) { const out = {}, ripK = t < T.roofRip ? 0 : t < T.roofRip + 0.28
   else if (t < T.roofRip) { o.expr = t < T.siren3 ? KX.raised : KX.glance; }
   else if (t < T.deadpan) { o.expr = t < T.downdraft ? KX.up : KX.dead; o.lean = -0.07 * gale + Math.sin(t * 9) * 0.02 * gale; o.tilt = t < T.downdraft ? -0.15 : 0; }
   else { o.expr = KX.cam; o.lean = -0.07 * gale + Math.sin(t * 9) * 0.02 * gale; }
-  const q = qOf('kompany', o, t, 0); let pose = o.pose || P.stand(t), aK = 1, hands = { f: 'relax', b: 'grab' };
+  if (talking('k', t)) o.expr = talkE(KX.cam, t); const q = qOf('kompany', o, t, 0); let pose = o.pose || P.stand(t), aK = 1, hands = { f: 'relax', b: 'grab' };
   const kfp = faceAt('kompany', q);
   if (hold) { pose = Object.assign({}, pose, { fArm: [90, 140] }); hands.f = 'grab'; }
   if (place) { const u = eIO(k01(t, T.slowPlace, T.clack3)), tg = [lerp(q.x + 120, GK3[0] - 6, u) + Math.sin(t * 40) * 3, lerp(kfp[1] + 120, GK3[1] + 8, u)]; aK = Math.max(1, needK('kompany', q, 'f', tg[0], tg[1])); pose = Object.assign({}, pose, { fArm: armTo('kompany', q, 'f', tg[0], tg[1], aK) }); hands.f = 'grab'; }
@@ -459,13 +507,13 @@ function b3(t) { const out = {}, ripK = t < T.roofRip ? 0 : t < T.roofRip + 0.28
   if (aK > 1.02) pose.bArm = shortArm(-20, aK);
   const beardFlap = gale > 0.3 ? (R) => { ctx.save(); ctx.strokeStyle = '#140d09'; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (let i = 0; i < 4; i++) { const x = R * (0.0 + i * 0.22), w = Math.sin(t * 30 + i) * 12; ctx.beginPath(); ctx.moveTo(x, R * 0.95); ctx.quadraticCurveTo(x + 10 + w, R * 1.05, x + 20 + w * 1.4, R * 1.12); ctx.stroke(); } ctx.restore(); } : null;
   const paperFace = t >= T.heliOut + 0.1 ? (R) => { const k = eOut(k01(t, T.heliOut + 0.1, T.heliOut + 0.25)); ctx.save(); ctx.translate(lerp(R * 2.5, R * 0.15, k), lerp(-R * 2.5, -R * 0.1, k)); ctx.rotate(lerp(1.4, -0.1, k) + Math.sin(t * 12) * 0.05 * (1 - k01(t, 14.4, 14.6))); paper(0, 0, 0, R / 75); ctx.restore(); } : null;
-  const kq = CB('kompany', Object.assign(o, { pose, hands, armK: aK, post: (beardFlap || paperFace) ? (R) => { if (beardFlap) beardFlap(R); if (paperFace) paperFace(R); } : null, label: t < T.C + 1.2 ? 'KOMPANY' : false }), t, 0); out.k = faceAt('kompany', kq);
+  const kq = CB('kompany', Object.assign(o, { pose, hands, armK: aK, post: (beardFlap || paperFace) ? (R) => { if (beardFlap) beardFlap(R); if (paperFace) paperFace(R); } : null, label: false }), t, 0); out.k = faceAt('kompany', kq);
   if (hold || (place && t < T.clack3)) { const hp = handPos('kompany', kq, 'f', pose.fArm, aK); magnet(hp[0] + 8, hp[1] - 18, 'NEUER', { rot: hold ? -0.1 : 0 }); }
   else { const bh = handPos('kompany', kq, 'b', pose.bArm, aK); clipboard(bh[0] + 6, bh[1] - 30, 0.15, 0.8, gale, t); }
   if (t >= T.deadpan && t < T.deadpan + 0.4) star(out.k[0] + 120, out.k[1] + 50, 28 * pulse(t, T.deadpan, 0.4), '#fff', t * 6);
   // HELICOPTER + rescue basket (NEUER + LAIMER lift off)
   if (H) { const hk = [H.x + 40, H.y + 90]; if (bsk > 0.01 || (t >= T.basket && t < T.liftOff + 0.7)) { winch(hk[0], hk[1], bpos[0], bpos[1], 'basket', t);
-      if (t >= T.liftOff - 0.05) { const u = eOut(k01(t, T.liftOff - 0.05, T.liftOff + 0.12)); magnet(lerp(GK3[0], bpos[0] - 40, u), lerp(GK3[1], bpos[1] + 30, u), 'NEUER', { rot: -0.3 * u, s: 0.8 }); magnet(lerp(LAI3[0], bpos[0] + 40, u), lerp(LAI3[1], bpos[1] + 30, u), 'LAIMER', { rot: 0.3 * u, s: 0.8, band: u >= 1 ? 1 : 0 }); } }
+      if (t >= T.liftOff && bsk > 0.12) { for (const [n, dx] of [['neuer', -48], ['laimer', 48]]) player(n, { x: bpos[0] + dx, y: bpos[1] + 96, k: 0.62, f: dx < 0 ? 1 : -1, expr: OX.gulp, pose: legs({ bArm: [-150, -170], fArm: [60, 120] }), hands: { b: 'grab', f: 'grab' }, mag: true, noProps: true, label: bsk > 0.5 ? undefined : false }, t, dx); winch(hk[0], hk[1], bpos[0], bpos[1], 'basket', t); } }
     heli(H.x, H.y, 1.0, t, { rot: H.rot }); out.heli = [H.x, H.y]; }
   drawDD(true);
   // bottom band: floor tiles, a stray bandage, a crutch
@@ -473,14 +521,22 @@ function b3(t) { const out = {}, ripK = t < T.roofRip ? 0 : t < T.roofRip + 0.28
   return out; }
 
 // =================================== B4: HIGH (top-down). WARD 7 ===================================
-const WARD = ['NEUER', 'DAVIES', 'LAIMER', 'MUSIALA', 'SAIBARI', 'GNABRY', 'KANE'], BX = i => 150 + i * 125, BYC = 820;
+const WARD = ['NEUER', 'DAVIES', 'LAIMER', 'MUSIALA', 'SAIBARI', 'GNABRY', 'KANE'], BX = i => 150 + i * 125, BYC = 790;
 const BOFF = [[-12, 46, 0.12], [16, -52, -0.1], [-20, 30, 0.09], [12, -36, -0.14], [-14, 58, 0.1], [20, -44, -0.08], [-6, 26, 0.12]];
 const rankT = i => T.rank + i * 0.14;
+function miniHead(n, x, y, r, t) { const C = CC[n]; if (!C) return; const h = C.head; ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 1.5 + x) * 0.06); ctx.strokeStyle = INK; ctx.lineWidth = 4;
+  ctx.fillStyle = C.skin; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = h.hairCol; ctx.beginPath(); ctx.arc(0, 0, r, Math.PI * 1.08, Math.PI * 1.92); ctx.closePath(); ctx.fill(); ctx.stroke();
+  if (h.hair === 'curls') for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(-r * 0.7 + i * r * 0.35, -r * 0.75, r * 0.26, 0, 7); ctx.fill(); ctx.stroke(); }
+  if (h.beard) { ctx.fillStyle = h.beardCol || h.hairCol; ctx.beginPath(); ctx.arc(0, r * 0.1, r * 0.92, Math.PI * 0.12, Math.PI * 0.88); ctx.closePath(); ctx.fill(); ctx.fillStyle = C.skin; ctx.beginPath(); ctx.ellipse(0, r * 0.45, r * 0.32, r * 0.16, 0, 0, 7); ctx.fill(); }
+  ctx.lineWidth = 3.5; ctx.lineCap = 'round'; for (const ex of [-r * 0.36, r * 0.36]) { ctx.beginPath(); ctx.arc(ex, -r * 0.02, r * 0.18, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); } ctx.beginPath(); ctx.arc(0, r * 0.32, r * 0.24, 0.2, Math.PI - 0.2); ctx.stroke();
+  if (n === 'musiala' || n === 'gnabry') { ctx.fillStyle = '#fff'; ctx.lineWidth = 3; ctx.fillRect(-r, -r * 0.45, r * 2, r * 0.26); ctx.strokeRect(-r, -r * 0.45, r * 2, r * 0.26); }
+  ctx.restore(); }
 function bedTop(x, y, name, t, o = {}) { ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0);
   ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.beginPath(); ctx.roundRect(-52, -142, 120, 306, 14); ctx.fill();
   rect(-58, -150, 116, 300, '#d9dee5', INK, 6, 12); rect(-60, -164, 120, 22, '#8a929c', INK, 5, 6); rect(-50, -140, 100, 280, '#fff', null, 0, 10); rect(-40, -134, 80, 44, '#fff', INK, 4, 14);
   const br = Math.sin(t * 2 + x * 0.01) * 3; rect(-52, -96 + br * 0.3, 104, 232, '#7fb8f0', INK, 5, 14); rect(-52, -96 + br * 0.3, 104, 18, '#fff', INK, 4, 8);
   ctx.fillStyle = 'rgba(40,80,140,.25)'; ctx.beginPath(); ctx.ellipse(0, -20, 34 + br, 70, 0, 0, 7); ctx.fill(); for (const fx of [-18, 18]) { ctx.beginPath(); ctx.ellipse(fx, 112, 14, 16, 0, 0, 7); ctx.fill(); }
+  miniHead(name.toLowerCase(), 0, -108, 36, t);
   if (o.arm) { ctx.save(); ctx.translate(38, -40); ctx.rotate(0.25 + Math.sin(t * 3 + x) * 0.15); rect(-12, 0, 24, 80, '#fff', INK, 4, 10); ctx.strokeStyle = 'rgba(0,0,0,.3)'; ctx.lineWidth = 2; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(-12, 12 + i * 14); ctx.lineTo(12, 18 + i * 14); ctx.stroke(); } ctx.fillStyle = SKIN.pat; ctx.beginPath(); ctx.arc(0, 86, 12, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
   if (o.cast) { ctx.save(); ctx.translate(-22, 150); ctx.rotate(Math.sin(t * 2.5) * 0.08); rect(-20, -16, 40, 62, '#fff', INK, 5, 12); ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 2; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-20, -4 + i * 13); ctx.lineTo(20, 2 + i * 13); ctx.stroke(); } ctx.restore(); }
   rect(-58, 166, 116, 42, '#fffaf0', INK, 4, 6); let fs = 30; ctx.font = `400 ${fs}px ${FONT}`; const mw = ctx.measureText(name).width; if (mw > 104) fs *= 104 / mw; txt(name, 0, 189, fs, INK, { stroke: false });
@@ -497,7 +553,7 @@ function b4(t) { const out = {};
   // the roof hole edge (we look down through it)
   ctx.fillStyle = '#3a404c'; for (const sx of [0, 1]) { ctx.beginPath(); const X = sx ? W + 200 : -200; ctx.moveTo(X, 100); ctx.lineTo(sx ? 990 : 90, 100); ctx.lineTo(sx ? 1010 : 70, 260); ctx.lineTo(sx ? 970 : 110, 340); ctx.lineTo(sx ? 1020 : 60, 520); ctx.lineTo(X, 560); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#9aa3ad'; ctx.lineWidth = 8; ctx.stroke(); }
   // the door sign flips DRESSING ROOM -> WARD 7
-  { const fk = k01(t, T.signFlip, T.signFlip + 0.22), sc = Math.abs(Math.cos(fk * Math.PI)), ward = fk >= 0.5; ctx.save(); ctx.translate(540, 545); ctx.scale(1, Math.max(0.05, sc)); rect(-230, -54, 460, 108, ward ? BRED : '#fffaf0', INK, 7, 12); txt(ward ? 'WARD 7' : 'DRESSING ROOM', 0, 4, ward ? 82 : 58, ward ? '#fff' : INK, { stroke: ward ? INK : false, lw: 8 }); if (ward) { ctx.fillStyle = '#fff'; ctx.fillRect(160, -16, 44, 14); ctx.fillRect(175, -31, 14, 44); } ctx.restore(); }
+  { const fk = k01(t, T.signFlip, T.signFlip + 0.22), sc = Math.abs(Math.cos(fk * Math.PI)), ward = fk >= 0.5; ctx.save(); ctx.translate(540, 495); ctx.scale(1, Math.max(0.05, sc)); rect(-230, -54, 460, 108, ward ? BRED : '#fffaf0', INK, 7, 12); txt(ward ? 'WARD 7' : 'DRESSING ROOM', 0, 4, ward ? 82 : 58, ward ? '#fff' : INK, { stroke: ward ? INK : false, lw: 8 }); if (ward) { ctx.fillStyle = '#fff'; ctx.fillRect(160, -16, 44, 14); ctx.fillRect(175, -31, 14, 44); } ctx.restore(); }
   // seven beds roll in, park crooked; the numbers snap them into a queue
   WARD.forEach((nm, i) => { const ti = T.beds + i * 0.07, u = eOut(k01(t, ti, ti + 0.45)); if (t < ti) return; const [dx, dy, dr] = BOFF[i], rk = rankT(i), al = t < rk ? 0 : eBack(k01(t, rk, rk + 0.15));
     const x = lerp(lerp(-260, BX(i) + dx, u), BX(i), al), y = lerp(BYC + dy, BYC, al) + (u < 1 ? Math.sin(t * 40 + i) * 4 : 0), rot = lerp(dr, 0, al) + (u < 1 ? -0.1 : 0);
@@ -511,8 +567,8 @@ function b4(t) { const out = {};
   // calendar on a stand: turned to the wall
   calendar4(900, 1330, k01(t, T.calendar + 0.08, T.calendar + 0.32), t);
   // NURSE (left) + KOMPANY
-  const asking = t >= T.nurse && t < T.rank, pointing = t >= T.calendar - 0.05 && t < T.deadpanSmile;
-  const no = { x: 140, y: 1600, k: 1.05, f: 1, expr: asking ? (Math.floor(t * 8) % 2 ? OX.ask : OX.polite) : pointing ? OX.ask : t >= T.monitorBeep ? OX.happy : OX.puzzled, hop: t >= T.monitorBeep ? Math.abs(Math.sin(t * 9.4)) * 12 : 0 };
+  const asking = talking('nurse', t), pointing = t >= T.calendar - 0.05 && t < T.deadpanSmile;
+  const no = { x: 140, y: 1600, k: 1.05, f: 1, expr: asking ? talkE(OX.polite, t) : pointing ? OX.ask : t >= T.monitorBeep ? OX.happy : OX.puzzled, hop: t >= T.monitorBeep ? Math.abs(Math.sin(t * 9.4)) * 12 : 0 };
   const nq0 = qOf('nurse', no, t, 1.3); let npose = P.stand(t), nh = { f: 'relax', b: 'grab' }, nk = 1;
   if (pointing) { npose = Object.assign({}, npose, { fArm: [110 + Math.sin(t * 8) * 6, 120] }); nh.f = 'point'; } else if (asking) { npose = Object.assign({}, npose, { fArm: [60 + Math.sin(t * 10) * 15, 100] }); nh.f = 'open'; }
   const nq = CB('nurse', Object.assign(no, { pose: npose, hands: nh, armK: nk, post: (R) => { ctx.save(); ctx.translate(0, -R * 0.95); rect(-R * 0.45, -R * 0.2, R * 0.9, R * 0.34, '#fff', INK, 5, 8); ctx.fillStyle = BRED; ctx.fillRect(-R * 0.06, -R * 0.16, R * 0.12, R * 0.26); ctx.fillRect(-R * 0.15, -R * 0.08, R * 0.3, R * 0.1); ctx.restore(); } }), t, 1.3); out.nurse = faceAt('nurse', nq);
@@ -521,7 +577,7 @@ function b4(t) { const out = {};
   if (t < T.beds) { ko.expr = KX.calm; ko.f = 1; ko.x = lerp(480, 420, k01(t, T.D, T.beds)); ko.pose = P.walk(t, 8); }
   else if (t < T.nurse) { ko.expr = KX.up; ko.f = 1; }
   else if (t < T.rank - 0.1) { ko.expr = Math.floor(t * 3) % 3 === 0 ? KX.calm : KX.cam; ko.f = -1; }
-  else if (t < T.queueEnd) { const u = k01(t, T.rank - 0.1, T.queueEnd); ko.x = lerp(420, 700, u); ko.f = 1; ko.pose = P.walk(t, 11); ko.hop = Math.abs(Math.sin(t * 11)) * 8; ko.expr = KX.side; for (let i = 0; i < 7; i++) if (t >= rankT(i) - 0.14 && t < rankT(i)) throwing = i; }
+  else if (t < T.queueEnd) { const u = k01(t, T.rank - 0.1, T.queueEnd); ko.x = lerp(420, 700, u); ko.f = 1; ko.pose = P.walk(t, 11); ko.hop = Math.abs(Math.sin(t * 11)) * 8; ko.expr = talking('k', t) ? talkE(KX.cam, t) : KX.side; for (let i = 0; i < 7; i++) if (t >= rankT(i) - 0.14 && t < rankT(i)) throwing = i; }
   else if (t < T.deadpanSmile) { ko.x = 700; ko.f = 1; ko.expr = KX.calm; flip = t >= T.calendar && t < T.calendar + 0.4; }
   else { ko.x = 700; ko.f = 1; ko.expr = KX.up; ko.tilt = -0.22; if (t >= T.monitorBeep) ko.hop = Math.abs(Math.sin(t * 9.4)) * 10; }
   const kq0 = qOf('kompany', ko, t, 0); let kpose = ko.pose || P.stand(t), kh = { f: 'relax', b: 'relax' }, kk = 1;
@@ -570,7 +626,7 @@ function b5(t) { const out = {}; corridor(t);
     if (t >= T.sweat && t < T.offer) { const w = Math.sin(t * 10 + i) * 8; pose = Object.assign({}, pose, { fArm: [50 + w, 135 + w], bArm: [-50 - w, -135 - w] }); hands = { f: 'open', b: 'open' }; }
     if (t >= T.gulp + 0.12 && t < T.place + 0.25) { const tg = i ? [WB5[0] + 30, WB5[1] + 40] : [WB5[0] - 30, WB5[1] - 20], u = eOut(k01(t, T.gulp + 0.12, T.place)); const hp0 = handPos(n, q0, 'f', [40, 60]); aK = Math.max(1, needK(n, q0, 'f', tg[0], tg[1])); pose = Object.assign({}, pose, { fArm: armTo(n, q0, 'f', lerp(hp0[0], tg[0], u), lerp(hp0[1], tg[1], u), lerp(1, aK, u)) }); aK = lerp(1, aK, u); hands.f = 'grab'; }
     if (t >= T.collapse) { pose = Object.assign({}, pose, { bArm: [-60, -20], fArm: [40, 20], bLeg: [30, 0], fLeg: [50, 10] }); }
-    const show = F.mum < 1, lbl = t >= T.sweat ? (i ? 'LUIS DÍAZ' : 'OLISE') : false; let q;
+    const show = F.mum < 1, lbl = false; let q;
     if (show) q = CB(n, Object.assign({}, F.o, { pose, hands, armK: aK, label: lbl }), t, i * 2);
     if (F.mum > 0) { ctx.save(); ctx.globalAlpha = F.mum; q = CB(n, Object.assign({}, F.o, { pose, hands: { f: 'grab', b: 'grab' }, mummy: true, shut: false, sweat: t >= T.freeze }), t, i * 2);
       const L = lay(n); ctx.strokeStyle = 'rgba(120,110,90,.4)'; ctx.lineWidth = 4; for (let k = 0; k < 6; k++) { const a = W2(q, -60, L.hipY - 10 - k * 32), b = W2(q, 60, L.hipY - 24 - k * 32); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
@@ -598,6 +654,7 @@ function b5(t) { const out = {}; corridor(t);
 
 // =================================== B6: OTS over Kompany's shoulder. PLAN B: kit man, physio, Berni ===================================
 const BD6 = [420, 700], PB = [['KIT MAN', BS.GK, T.kitMan], ['PHYSIO', BS.D1, T.physio], ['BERNI', BS.D2, T.berni]];
+function backName(q, nm) { const c = W2(q, 0, lay('pat').shY + 75); txt(nm, c[0], c[1], 26 * q.s / 0.86, '#fff', { lw: 5 }); }
 function physioTable(x, y, t, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); for (const sx of [-1, 1]) { rect(sx * 120 - 8, -10, 16, 150, '#8a929c', INK, 4, 4); ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(sx * 120, 150, 18, 0, 7); ctx.fill(); ctx.stroke(); } rect(-170, -40, 340, 40, '#c0281c', INK, 6, 12); rect(-170, -52, 70, 16, '#e05050', INK, 4, 8); ctx.restore(); }
 function wheelchair(x, y, t) { ctx.save(); ctx.translate(x, y); ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.fillStyle = '#4a5568'; ctx.beginPath(); ctx.arc(0, -70, 70, 0, 7); ctx.stroke(); ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { const a = i * 0.785 - t * 6; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 68, -70 + Math.sin(a) * 68); ctx.lineTo(-Math.cos(a) * 68, -70 - Math.sin(a) * 68); ctx.stroke(); } rect(-60, -160, 120, 20, '#4a5568', INK, 5, 6); rect(40, -260, 20, 120, '#4a5568', INK, 5, 6); ctx.restore(); }
 function lyingChar(n, x, y, t, o = {}) { // lying on its back, head to the left, face to camera
@@ -618,12 +675,12 @@ function b6(t) { const out = {};
     if (!onT) { const o = { x: lerp(1150, 720, eOut(k01(t, 24.95, T.physio))), y: 1560, k: 1.0, f: -1, expr: t < T.physio ? OX.polite : t < T.wheelOut ? OX.gulp : OX.jump, pose: t < T.physio ? P.walk(t, 9) : P.stand(t), hop: t < T.physio ? Math.abs(Math.sin(t * 9)) * 8 : 0 }; const q = CB('physio', o, t, 0.9); out.face = faceAt('physio', q); }
     if (t >= T.wheelOut) { physioTable(tx, 1440, t); if (onT) { const q = lyingChar('physio', tx + 150, 1405, t, { k: 0.85, expr: t < 26.0 ? OX.jump : OX.nerv, pose: legs({ bArm: [-10, 10], fArm: [120 + Math.sin(t * 9) * 20, 160] }) }); out.face = faceAt('physio', q); }
       const pp = t < 25.85 ? P.walk(t, 10) : P.walk(t, 13); // crutch / sling / wheelchair: all back-on
-      const qa = CB('pat', { x: tx - 230, y: 1600, k: 0.95, f: 1, back: true, band: true, hair: '#3a2416', pose: legs({ bArm: [-20, -10], fArm: [40, 80] }, pp.bLeg, pp.fLeg), hop: Math.abs(Math.sin(t * 10)) * 8 }, t, 0.2); { const hp = handPos('pat', qa, 'f', [40, 80]); crutch(hp[0] + 20, hp[1] - 40, hp[0] + 60, 1610, 10); }
-      const qb = CB('pat', { x: tx + 220, y: 1600, k: 0.95, f: -1, back: true, hair: '#111', pose: legs({ bArm: [-20, -10], fArm: [70, 90] }, pp.bLeg, pp.fLeg), hop: Math.abs(Math.sin(t * 10 + 1)) * 8 }, t, 0.7); sling(qb, 'pat');
-      wheelchair(tx + 400, 1610, t); CB('pat', { x: tx + 400, y: 1530, k: 0.9, f: -1, back: true, hair: '#5a3a24', pose: legs({ bArm: [-30, -10], fArm: [100, 140] }, [80, 0], [90, 0]), hands: { f: 'thumb' } }, t, 1.1); } }
+      const qa = CB('pat', { x: tx - 230, y: 1600, k: 0.95, f: 1, back: true, band: true, hair: '#3a2416', pose: legs({ bArm: [-20, -10], fArm: [40, 80] }, pp.bLeg, pp.fLeg), hop: Math.abs(Math.sin(t * 10)) * 8 }, t, 0.2); backName(qa, 'MUSIALA'); { const hp = handPos('pat', qa, 'f', [40, 80]); crutch(hp[0] + 20, hp[1] - 40, hp[0] + 60, 1610, 10); }
+      const qb = CB('pat', { x: tx + 220, y: 1600, k: 0.95, f: -1, back: true, hair: '#111', pose: legs({ bArm: [-20, -10], fArm: [70, 90] }, pp.bLeg, pp.fLeg), hop: Math.abs(Math.sin(t * 10 + 1)) * 8 }, t, 0.7); backName(qb, 'GNABRY'); sling(qb, 'pat');
+      wheelchair(tx + 400, 1610, t); backName(CB('pat', { x: tx + 400, y: 1530, k: 0.9, f: -1, back: true, hair: '#5a3a24', pose: legs({ bArm: [-30, -10], fArm: [100, 140] }, [80, 0], [90, 0]), hands: { f: 'thumb' } }, t, 1.1)); } }
   // BERNI bounds in, waves; the helicopter hook (through the roof hole) lifts him by the scarf
   if (t >= T.siren6c) { const lift = t >= T.lifted ? eIn(k01(t, T.lifted, T.G)) : 0, bx = lerp(1150, 720, eOut(k01(t, T.siren6c, T.berniWave + 0.15))), by = 1560 - lift * 2100, hop = t < T.lifted ? Math.abs(Math.sin(t * 11)) * 30 : 0;
-    const o = { x: bx, y: by, k: 1.0, f: -1, hop, pose: lift > 0 ? Object.assign(P.wave(t), { bLeg: [-30 + Math.sin(t * 12) * 30, 0], fLeg: [30 - Math.sin(t * 12) * 30, 0] }) : P.wave(t), hands: { f: 'wave', b: 'relax' }, bh: { open: Math.abs(Math.sin(t * 6)) }, label: t >= T.berniWave && t < T.wave + 0.4 ? 'BERNI' : false };
+    const o = { x: bx, y: by, k: 1.0, f: -1, hop, pose: lift > 0 ? Object.assign(P.wave(t), { bLeg: [-30 + Math.sin(t * 12) * 30, 0], fLeg: [30 - Math.sin(t * 12) * 30, 0] }) : P.wave(t), hands: { f: 'wave', b: 'relax' }, bh: { open: Math.abs(Math.sin(t * 6)) }, label: false };
     const q = CB('berni', o, t, 0.3), neck = W2(q, 0, lay('berni').shY + 6); out.face = faceAt('berni', q);
     ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(neck[0] - 60, neck[1]); ctx.lineTo(neck[0] + 60, neck[1] + 6); ctx.stroke(); for (let j = 0; j < 4; j++) { ctx.strokeStyle = j % 2 ? '#fff' : BRED; ctx.lineWidth = 22; ctx.beginPath(); ctx.moveTo(neck[0] - 60 + j * 30, neck[1] + j * 1.5); ctx.lineTo(neck[0] - 30 + j * 30, neck[1] + j * 1.5 + 1.5); ctx.stroke(); } ctx.restore();
     RIG2.flow(ctx, tt => { const l2 = tt >= T.lifted ? eIn(k01(tt, T.lifted, T.G)) : 0; return [neck[0] + 30, 1560 - l2 * 2100 + (neck[1] - by)]; }, t, { n: 5, len: 30, col: BRED, w: 20, dir: -1, gravity: 0.6 });
@@ -673,7 +730,7 @@ function b7(t) { const out = {}, ts = tS(t), slow = t >= T.slowmo && t < T.slowE
   if (lying || climbing) { const u = climbing ? k01(t, T.liesDown - 0.1, T.liesDown + 0.1) : 1, ex = lerp(560, 860, eOut(u)), ey = lerp(1620, 1172, eOut(u)) - Math.sin(u * Math.PI) * 140;
     const land = lying ? Math.exp(-(t - T.liesDown - 0.1) * 8) * Math.sin((t - T.liesDown - 0.1) * 30) * 0.04 : 0, thumb = t >= T.thumbs;
     const pose = thumb ? legs({ bArm: [10, 30], fArm: [92, 92 + Math.sin(t * 3) * 4] }, [-4, 0], [6, 0]) : legs({ bArm: [10, 30], fArm: [60, 120] }, [-4, 0], [6, 0]);
-    const q = CB('kompany', { x: ex, y: ey + (lying ? 0 : 0), k: 1.1, f: 1, lean: lerp(0, -1.5708, eOut(u)), tilt: lerp(0, 1.2, eOut(u)), sq: land, pose, hands: { f: thumb ? 'thumb' : 'relax', b: 'relax' }, expr: thumb ? KX.cam : KX.calm, life: 0.4 }, t, 0); out.k = faceAt('kompany', q);
+    const q = CB('kompany', { x: ex, y: ey + (lying ? 0 : 0), k: 1.1, f: 1, lean: lerp(0, -1.5708, eOut(u)), tilt: lerp(0, 1.2, eOut(u)), sq: land, pose, hands: { f: thumb ? 'thumb' : 'relax', b: 'relax' }, expr: talking('k', t) ? talkE(KX.cam, t) : thumb ? KX.cam : KX.calm, life: 0.4 }, t, 0); out.k = faceAt('kompany', q);
     if (lying) { const ch = W2(q, 30, lay('kompany').shY + 80); clipboard(ch[0], ch[1] - 30, -1.4, 0.8); }
     if (thumb && t < T.thumbs + 0.5) { const hp = handPos('kompany', q, 'f', pose.fArm); star(hp[0] + 40, hp[1] - 40, 30 * pulse(t, T.thumbs, 0.5), '#fff', t * 6); } }
   else { const o = { x: 400, y: 1620, k: 1.3, f: 1, expr: KX.calm }; let fA = [70, 100], bA = [40, 110], hands = { f: 'grab', b: 'grab' }, aK = 1;
@@ -682,7 +739,7 @@ function b7(t) { const out = {}, ts = tS(t), slow = t >= T.slowmo && t < T.slowE
     else if (t < T.crash) { const u = k01(ts, T.sirenAll, tS(T.crash)); o.f = u < 0.35 ? 1 : -1; o.expr = t >= 29.35 && t < 29.47 ? KX.panic : u < 0.35 ? KX.glance : KX.dead; o.lean = -0.05 * u; o.sq = 0.05 * u; }
     else if (t < T.look) { o.f = 1; o.expr = KX.dead; o.lean = -0.1 * Math.exp(-(t - T.crash) * 5); fA = [40, 70]; hands.f = 'relax'; }
     else if (t < T.walk) { o.expr = KX.cam; fA = [40, 60]; hands.f = 'relax'; }
-    else { const u = k01(t, T.walk, T.liesDown - 0.1); o.x = lerp(400, 560, u); o.pose = P.walk(t, 12); o.hop = Math.abs(Math.sin(t * 12)) * 10; o.expr = KX.calm; fA = null; }
+    else { const u = k01(t, T.walk, T.liesDown - 0.1); o.x = lerp(400, 560, u); o.pose = P.walk(t, 12); o.hop = Math.abs(Math.sin(t * 12)) * 10; o.expr = talking('k', t) ? talkE(KX.cam, t) : KX.calm; fA = null; }
     const q = CB('kompany', Object.assign(o, { pose: fA ? Object.assign({}, o.pose || P.stand(ts), { fArm: fA, bArm: bA }) : o.pose, hands, life: slow ? 0.3 : 1 }), ts, 0); out.kq = q; out.k = faceAt('kompany', q);
     if (t < T.crash) { const hf = handPos('kompany', q, 'f', fA, aK), mp = [hf[0] + 40 * q.f, hf[1] - 30]; magnet(mp[0], mp[1], '', { blank: true, s: 1.2, kStroke: t < T.writeK ? null : clamp((t - T.writeK) / 0.05) * 1.6 });
       if (t < T.sirenAll) { const wr = t >= T.writeK - 0.08, mk = wr ? [mp[0] - 10, mp[1] - 20 + 40 * clamp((t - T.writeK) / 0.05)] : [hf[0] - 70, hf[1] + 30]; ctx.save(); ctx.translate(mk[0], mk[1]); ctx.rotate(wr ? 0.5 : -0.4); rect(-9, -70, 18, 76, '#222', INK, 4, 6); if (t < T.marker) rect(-11, -86, 22, 24, '#444', INK, 3, 6); ctx.restore(); } } }
@@ -700,7 +757,7 @@ function b7(t) { const out = {}, ts = tS(t), slow = t >= T.slowmo && t < T.slowE
 
 // =================================== B8: WIDE. TRAINING PITCH: the ward turns up ===================================
 function bedSide(x, y, name, t, o = {}) { ctx.save(); ctx.translate(x, y); ctx.scale(o.s || 1, o.s || 1); for (const sx of [-1, 1]) { rect(sx * 70 - 5, -40, 10, 40, '#8a929c', INK, 3, 2); ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(sx * 70, 4, 10, 0, 7); ctx.fill(); }
-  rect(-86, -60, 14, 50, '#8a929c', INK, 3, 3); rect(-80, -52, 160, 16, '#d9dee5', INK, 4, 4); rect(-72, -72, 34, 20, '#fff', INK, 3, 8);
+  rect(-86, -60, 14, 50, '#8a929c', INK, 3, 3); rect(-80, -52, 160, 16, '#d9dee5', INK, 4, 4); rect(-72, -72, 34, 20, '#fff', INK, 3, 8); miniHead(name.toLowerCase(), -52, -86, 22, t);
   ctx.fillStyle = '#7fb8f0'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-40, -52); ctx.quadraticCurveTo(-20, -90 - Math.sin(t * 2 + x) * 3, 20, -78); ctx.quadraticCurveTo(60, -66, 78, -52); ctx.closePath(); ctx.fill(); ctx.stroke();
   if (o.cast) { rect(70, -70, 30, 22, '#fff', INK, 3, 6); }
   if (o.wave) { const a = Math.sin(t * 8 + x) * 0.4; ctx.save(); ctx.translate(-10, -80); ctx.rotate(-0.3 + a); rect(-7, -46, 14, 46, '#fff', INK, 3, 6); RIG2.hand(ctx, 0, -50, 11, SKIN.pat, 'wave', Math.PI, INK); ctx.restore(); }
@@ -723,9 +780,9 @@ function b8(t) { const out = {}; pitch8(t);
   const bedY = 1430 + (rolling ? Math.abs(Math.sin(t * 12)) * 4 : 0);
   crewC.forEach(({ n, dx, f }, i) => { const o = { x: cx + dx, y: 1640, k: 1.05, f, hop: rolling ? Math.abs(Math.sin(t * 12 + i)) * 10 : Math.abs(Math.sin(t * 2 + i)) * 4, expr: smile ? OX.smile : (Math.floor(t * 0.8 + i) % 2 ? OX.grin : OX.nerv) };
     const q0 = qOf(n, o, t, i), hx = cx + (i ? 1 : -1) * 218, aK = Math.max(1, needK(n, q0, 'f', hx, bedY + 14), needK(n, q0, 'b', hx, bedY + 14));
-    const base = rolling ? P.walk(t + i, sp) : P.stand(t + i); const q = CB(n, Object.assign(o, { pose: Object.assign({}, base, { fArm: armTo(n, q0, 'f', hx, bedY + 14, aK), bArm: armTo(n, q0, 'b', hx, bedY + 14, aK) }), hands: { f: 'grab', b: 'grab' }, armK: aK, label: t < T.ward + 1.1 ? (i ? 'LUIS DÍAZ' : 'OLISE') : false }), t, i); out[n] = faceAt(n, q); });
+    const base = rolling ? P.walk(t + i, sp) : P.stand(t + i); const q = CB(n, Object.assign(o, { pose: Object.assign({}, base, { fArm: armTo(n, q0, 'f', hx, bedY + 14, aK), bArm: armTo(n, q0, 'b', hx, bedY + 14, aK) }), hands: { f: 'grab', b: 'grab' }, armK: aK, label: t < T.ward + 1.1 ? (i ? 'LUIS DÍAZ' : 'OLISE') : false, labSize: 46 }), t, i); out[n] = faceAt(n, q); });
   stretcher(cx, bedY, t, { s: 1.15, roll: -cx / 20 });
-  const kq = CB('kompany', { x: cx + 10, y: bedY + 118, k: 1.12, f: 1, armK: smile ? 1.5 : 1, pose: smile ? legs({ bArm: [-30, -10], fArm: [165, 178] }, [80, 0], [90, 0]) : legs({ bArm: [-30, -10], fArm: [40, 80] }, [80, 0], [90, 0]), hands: { f: smile ? 'thumb' : 'relax', b: 'relax' }, expr: smile ? KX.cam : KX.calm, label: t < T.ward + 1.1 ? 'KOMPANY' : false }, t, 0); out.k = faceAt('kompany', kq);
+  const kq = CB('kompany', { x: cx + 10, y: bedY + 118, k: 1.12, f: 1, armK: smile ? 1.5 : 1, pose: smile ? legs({ bArm: [-30, -10], fArm: [165, 178] }, [80, 0], [90, 0]) : legs({ bArm: [-30, -10], fArm: [40, 80] }, [80, 0], [90, 0]), hands: { f: smile ? 'thumb' : 'relax', b: 'relax' }, expr: smile ? KX.cam : KX.calm, label: t < T.ward + 1.1 ? 'KOMPANY' : false, labSize: 46 }, t, 0); out.k = faceAt('kompany', kq);
   if (smile && t < T.smileAll + 0.5) { const hp = handPos('kompany', kq, 'f', [165, 178], 1.5); star(hp[0] + 30, hp[1] - 40, 28 * pulse(t, T.smileAll, 0.5), '#fff', t * 6); }
   // bottom band: the photographer's tripod (our POV)
   ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 16; ctx.lineCap = 'round'; for (const ex of [330, 540, 750]) { ctx.beginPath(); ctx.moveTo(540, 1760); ctx.lineTo(ex, 1980); ctx.stroke(); } ctx.strokeStyle = '#555'; ctx.lineWidth = 8; for (const ex of [330, 540, 750]) { ctx.beginPath(); ctx.moveTo(540, 1760); ctx.lineTo(ex, 1980); ctx.stroke(); } rect(470, 1700, 140, 70, '#2a2d35', INK, 6, 12); ctx.restore();
@@ -744,10 +801,12 @@ function frame(t) { const dr = Math.sin(t * 1.3) * 8, dy = Math.cos(t * 1.1) * 5
     const r = shoot('xcu', lerp(600, 560 + dr * 0.3, e), lerp(1150, 1150 + dy * 0.3, e), z, 0, () => b1(t)); setA('k', r.k); setA('bed', r.bed); }
   else if (t < T.C) { // B2 WIDE side-on; tiny push on the vacuum; whip-follow the drive-off
     const zi = eIO(k01(t, T.suck, T.suck + 0.4)) * (1 - eIO(k01(t, T.slam, T.slam + 0.2))), wp = Math.sin(k01(t, T.driveOff, T.dust + 0.15) * Math.PI) * 260;
-    const r = shoot('wide', 560 + dr * 0.3 + zi * 90 + wp, 1160 + dy * 0.3 + zi * 40, 1.2 + 0.08 * zi, 0, () => b2(t)); setA('k', r.k); setA('amb', r.amb); }
+    const pn = eIO(k01(t, T.clack2 + 0.05, T.clack2 + 0.35)) * (1 - eIO(k01(t, T.driveOff + 0.1, T.dust + 0.15)));
+    const r = shoot('wide', 560 + pn * 250 + dr * 0.3 + zi * 40 + wp, 1160 + dy * 0.3 + zi * 40, 1.2 + 0.08 * zi, 0, () => b2(t)); setA('k', r.k); setA('amb', r.amb); }
   else if (t < T.D) { // B3 LOW, floor level looking up; slow push; downdraft wobble; still on the deadpan
     const push = eIO(k01(t, T.slowPlace, T.clack3)) * (1 - eIO(k01(t, T.roofRip - 0.2, T.roofRip + 0.2))), gale = t >= T.downdraft && t < T.deadpan ? 1 : 0;
-    const r = shoot('low', 540 + gale * Math.sin(t * 13) * 8 - push * 120, 1070 - push * 30 - 60 * eIO(k01(t, T.roofRip - 0.1, T.roofRip + 0.3)), 1.0 + 0.1 * push, gale * Math.sin(t * 9) * 0.015, () => b3(t)); setA('k', r.k); setA('heli', r.heli); }
+    const away = eIO(k01(t, T.laimerSlide - 0.1, T.laimerSlide + 0.2)) * (1 - eIO(k01(t, T.liftOff + 0.2, T.deadpan - 0.05)));
+    const r = shoot('low', 540 + away * 300 + gale * Math.sin(t * 13) * 8 - push * 120, 1070 - push * 30 - 60 * eIO(k01(t, T.roofRip - 0.1, T.roofRip + 0.3)), 1.0 + 0.1 * push, gale * Math.sin(t * 9) * 0.015, () => b3(t)); setA('k', r.k); setA('heli', r.heli); }
   else if (t < T.E) { // B4 HIGH top-down; bump on the flip; follow Kompany; snap-zoom on the calendar
     const rev = 1 - eOut(k01(t, T.D, T.wardReveal + 0.5)), fol = eIO(k01(t, T.rank, T.queueEnd)), cal = eOut(k01(t, T.calendar, T.calendar + 0.12)) * (1 - eIO(k01(t, T.deadpanSmile - 0.1, T.deadpanSmile + 0.2)));
     const r = shoot('high', lerp(520 + 40 * fol, 790, cal), lerp(1060, 1260, cal), 1.13 + 0.12 * rev + 0.15 * cal + 0.03 * pulse(t, T.signFlip, 0.25), 0, () => b4(t)); setA('k', r.k); setA('nurse', r.nurse); }
@@ -761,7 +820,7 @@ function frame(t) { const dr = Math.sin(t * 1.3) * 8, dy = Math.cos(t * 1.1) * 5
     kompBack(t, reach); if (pl && t < pl[2]) { magnet(reach[0] + 10, reach[1] - 30, pl[0], { s: 1.2 }); } ANCH.k = [210, 1250]; }
   else if (t < T.H) { // B7 SLOWMO: cu on the K, slow pull-back, hold the meme frame
     const pb = eIO(k01(t, T.slowmo, T.slowEnd)), hold = t >= T.look;
-    const r = shoot('slowmo', lerp(450, 540, pb) + (hold ? 0 : dr * 0.1), lerp(1230, 1000, pb), lerp(1.2, 1.0, pb), 0, () => b7(t)); setA('k', r.k); }
+    const r = shoot('slowmo', lerp(450, 540, pb) + (hold ? 0 : dr * 0.1), lerp(1110, 1000, pb), lerp(1.2, 1.0, pb), 0, () => b7(t)); setA('k', r.k); }
   else { // B8 WIDE line-up; slow pull-back
     const pb = eIO(k01(t, T.rollOut, T.count));
     const r = shoot('wide', 540 + dr * 0.2, 1180 + dy * 0.2, lerp(1.24, 1.16, pb), 0, () => b8(t)); setA('k', r.k); setA('berni', r.berni); } }
@@ -777,6 +836,22 @@ function overlay(t) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); sirenSweep
 // =================================== HUD ===================================
 function popAt2(t, t0, dur, s, xy, col = '#ffd23f', size = 110) { const k = (t - t0) / dur; if (k < 0 || k > 1) return; ctx.save(); ctx.font = `400 ${size + 30}px ${FONT}`; const w = ctx.measureText(s).width / 2 + 20; ctx.restore();
   const x = clamp(xy[0], Math.min(470, w + 20), Math.max(470, 930 - w)), y = clamp(xy[1], 300 + size * 0.5, 1640); pop(s, x, y, k, col, size); }
+const FIT = [[T.clack1, 1], [T.scoop, 0], [T.clack2, 2], [T.magsFly[0], 1], [T.magsFly[1], 0], [T.clack3, 1], [T.laimerSlide, 2], [T.liftOff, 0], [T.place, 2], [T.kitMan, 3], [24.75, 2], [T.physio, 3], [25.8, 2], [T.berni, 3], [T.lifted, 2], [T.sirenAll, 0]];
+function fitHud(t) { if (t >= T.H || (t >= T.D && t < T.E)) return; let v = 0, last = -9, up = true; for (const [a, n] of FIT) if (t >= a) { up = n > v; v = n; last = a; } const k = t - last, fl = k < 0.6 ? 1 - k / 0.6 : 0;
+  ctx.save(); ctx.translate(540 + (!up && fl ? Math.sin(t * 80) * 8 * fl : 0), 300); const sc = up && k < 0.3 ? 1 + 0.18 * Math.sin(k / 0.3 * Math.PI) : 1; ctx.scale(sc, sc);
+  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.roundRect(-296, -40, 600, 92, 20); ctx.fill();
+  rect(-300, -46, 600, 92, !up && fl ? `rgb(255,${Math.round(255 - 170 * fl)},${Math.round(255 - 170 * fl)})` : up && fl ? `rgb(${Math.round(255 - 120 * fl)},255,${Math.round(255 - 120 * fl)})` : '#ffffff', INK, 6, 20); rect(-300, -46, 26, 92, BRED, null, 0, [20, 0, 0, 20]);
+  txt('FIT FOR FRIDAY:', -70, 4, 52, INK, { stroke: false }); txt(v + ' / 11', 185, 4, 70, v ? '#16a34a' : BRED, { stroke: '#fff', lw: 7 }); ctx.restore();
+  if (up && last > 0 && k < 0.5) { star(860, 270, 34 * pulse(t, last, 0.5), '#ffd23f', t * 6); txt('ding!', 880, 360, 40, '#ffd23f', { lw: 6 }); }
+  if (!up && k < 0.5) txt('GONE!', 860, 360, 44, '#ff4d4d', { lw: 6 }); }
+const TAGS = [[1.0, 2.6, 'VINCENT KOMPANY · BAYERN COACH', 1470], [15.0, 16.45, 'THE NURSE', 1470], [21.4, 22.9, 'MICHAEL OLISE · FIT AGAIN', 1380, 1], [21.55, 22.9, 'LUIS DÍAZ · FIT AGAIN', 1475, 1], [23.85, 25.0, 'THE KIT MAN', 1470], [25.0, 26.3, 'THE PHYSIO', 1470], [26.6, 27.95, 'BERNI · CLUB MASCOT', 1470]];
+function tags(t) { for (const [a, b, s2, y, right] of TAGS) { if (t < a || t >= b) continue; const k = eOut(k01(t, a, a + 0.25)), al = t > b - 0.2 ? (b - t) / 0.2 : 1; ctx.save(); let fs = 54; ctx.font = `400 ${fs}px ${FONT}`; let w = ctx.measureText(s2).width; if (w > 800) { fs *= 800 / w; w = 800; } w += 74;
+    const x0 = right ? 930 - w + (1 - k) * (w + 200) : 40 - (1 - k) * (w + 80); ctx.globalAlpha = clamp(al); ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.roundRect(x0 + 8, y - 38, w, 88, 12); ctx.fill(); rect(x0, y - 46, w, 88, '#ffffff', INK, 5, 12); rect(x0, y - 46, 24, 88, BRED, null, 0, [12, 0, 0, 12]); txt(s2, x0 + 44, y + 2, fs, INK, { stroke: false, align: 'left' }); ctx.restore(); } }
+function speech(t) { for (const [i, [a, line, who]] of SPEECH.entries()) { const nxt = SPEECH[i + 1] ? SPEECH[i + 1][0] : 1e9; if (t < a || t >= Math.min(a + 1.4, nxt)) continue;   /* one bubble at a time */ const k = k01(t, a, a + 0.15);
+    if (who === 'off') { bubble(line, 330, 700, 72, { pop: k, tail: [-40, 960], tailLen: 170 }); continue; }
+    const an = ANCH[who] || [540, 1100]; let bx, by;
+    if (t < T.B) { bx = clamp(an[0] + 230, 360, 720); by = 760; } else if (t < T.E) { bx = who === 'nurse' ? 280 : clamp(an[0] + 150, 600, 760); by = clamp(an[1] - 250, 1000, 1200); } else { bx = 470; by = 640; }
+    bubble(line, bx, by, who === 'nurse' || t < T.E && t >= T.D ? 54 : 70, { pop: k, tail: [an[0] + 20, an[1] - 110], tailLen: 150 }); } }
 function pops(t) { const P2 = popAt2;
   // B1
   P2(t, T.clack1, 0.45, 'CLACK!', [760, 900], '#fff', 100); P2(t, T.siren1, 0.85, 'TATÜ-TATA!', [540, 620], '#5fb0ff', 120); P2(t, T.skid1, 0.5, 'SKRRT!', [560, 1640], '#fff', 100); P2(t, T.doorSwing, 0.7, 'THWACK-THWACK', [760, 980], '#ffd23f', 76);
@@ -786,11 +861,9 @@ function pops(t) { const P2 = popAt2;
   if (t >= T.silence && t < T.relief + 0.1) { const a = above('k', -260, 150); bubbleDots(a[0], a[1], t, k01(t, T.silence, T.silence + 0.15)); }
   P2(t, T.siren3, 0.5, 'TATÜ-TATA!', [700, 760], '#5fb0ff', 100); P2(t, T.roofRip, 0.55, 'RRRIP!', [540, 600], '#fff', 140); P2(t, T.heli + 0.1, 1.0, 'WHUP-WHUP-WHUP', [540, 900], '#ffd23f', 84);
   // B4
-  if (t >= T.nurse && t < T.rank + 0.3) { const a = ANCH.nurse || [140, 1300]; bubble('Return dates?', 560, 1100, 64, { pop: k01(t, T.nurse, T.nurse + 0.15), tail: [a[0] + 40, a[1] - 60], tailLen: 150 }); }
-  P2(t, T.queueEnd, 0.32, 'TAKE A NUMBER', [420, 1130], '#ffd23f', 64); P2(t, T.monitorBeep, 0.5, 'beep-beep', [540, 600], '#7dff9a', 76);
+  P2(t, T.queueEnd, 0.32, 'TAKE A NUMBER', [330, 1420], '#ffd23f', 64); P2(t, T.monitorBeep, 0.5, 'beep-beep', [540, 600], '#7dff9a', 76);
   // B5
   P2(t, T.creak, 0.45, 'CREAK', [560, 1560], '#fff', 80);
-  if (t >= T.call && t < T.pull + 0.1) bubble('Michael? Luis?', 330, 700, 70, { pop: k01(t, T.call, T.call + 0.15), tail: [-40, 960], tailLen: 170 });
   P2(t, T.spin, 0.6, 'FWIRRRL!', [540, 760], '#fff', 120); P2(t, T.gulp, 0.4, 'GULP', [540, 800], '#bfe9ff', 100); P2(t, T.squeak, 0.45, 'nee?', [900, 1520], '#fff', 60);
   // B6: the siren gets shorter each time (rule of 3)
   P2(t, T.siren6a, 0.5, 'TATÜ-TATA!', [640, 620], '#5fb0ff', 96); P2(t, T.siren6b, 0.4, 'TATÜ!', [640, 620], '#5fb0ff', 80); P2(t, T.siren6c, 0.3, 'tat.', [640, 620], '#5fb0ff', 64);
@@ -798,7 +871,6 @@ function pops(t) { const P2 = popAt2;
   // B7
   P2(t, T.marker, 0.3, 'pop', [700, 1000], '#fff', 56); if (t >= T.sirenAll && t < T.slowEnd) pop('TATÜ-TATA ×3', 540, 600, k01(t, T.sirenAll, T.slowEnd + 0.1), '#5fb0ff', 116);
   P2(t, T.crash, 0.6, 'KA-RUNCH!', [640, 720], '#ffd23f', 150);
-  if (t >= T.look && t < T.thumbs) { const a = ANCH.k || [500, 1000]; bubble("I'll walk.", 470, 640, 78, { pop: k01(t, T.look, T.look + 0.15), tail: [a[0], a[1] - 100], tailLen: 160 }); }
   // B8
   if (t >= T.count && t < T.photo) card('11?', 540, 470, 120, { pop: k01(t, T.count, T.count + 0.25), bg: '#ffd23f', rot: -0.05 });
   P2(t, T.photo, 0.5, 'CLICK!', [540, 760], '#fff', 110); }
@@ -817,6 +889,6 @@ window.T = T; window.DURATION = T.END; window.render = function (t) { window.T2T
   const hs = SHAKE.reduce((m, [a, amp]) => Math.max(m, t >= a && t < a + 0.3 ? amp * (1 - (t - a) / 0.3) : 0), 0);
   ctx.save(); ctx.translate(Math.sin(t * 91) * hs, Math.cos(t * 77) * hs); frame(t); ctx.restore(); flushLabels(); overlay(t); grade();
   ctx.setTransform(1, 0, 0, 1, 0, 0); for (const [tc, kind] of CUTS) MOTION.cut(ctx, t, tc, kind);
-  if (!window.NO_HUD) { pops(t); question(t); hud(t); CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1650, line: 'Follow for Ward 7, part 2' }); } };
+  if (!window.NO_HUD) { pops(t); speech(t); fitHud(t); tags(t); question(t); hud(t); CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1650, line: 'Follow for Ward 7, part 2' }); } };
 if (!location.search.includes('render')) { const t0 = performance.now(); (window.CAST_READY || Promise.resolve()).then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
 </script></body></html>
