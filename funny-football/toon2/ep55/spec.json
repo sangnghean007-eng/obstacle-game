@@ -1,0 +1,53 @@
+{
+ "logline": "Kompany needs eleven fit players for Friday's Paderborn game, but every name magnet he sticks on the board brings a siren and a bigger rescue crew. Out of players and options, he writes his own name. All three crews come at once.",
+ "beats": [
+  {"shot": "xcu", "idea": "cold open: CLACK, the KANE magnet hits the board, TATUE-TATA siren, two medics skid in and carry the MAGNET off on a stretcher (it gets a tiny bandage); Kompany smiles calmly, takes the next one", "text": "Friday: Paderborn. Kompany needs eleven."},
+  {"shot": "wide", "idea": "narrator over a quiet pick; two magnets at once (MUSIALA, DAVIES) -> an ambulance reverses through the dressing-room wall and vacuums them in, plus SAIBARI and GNABRY off the bench column", "text": "Two more names. Bigger ride."},
+  {"shot": "low", "idea": "NEUER placed in goal very slowly: silence, relief (misdirection) -> the LAIMER magnet slides in by itself with a NEW! sticker -> siren, ambulance full, a rescue helicopter rips the roof off; downdraft blows the board bare; Kompany's shaved head cannot be messed up (deadpan)", "text": "Latest addition: Laimer. Ambulance full."},
+  {"shot": "high", "idea": "top-down: the sign flips DRESSING ROOM -> WARD 7, seven beds roll in, a nurse asks Return dates?, Kompany shuffles the beds into a numbered queue and turns the calendar to the wall; the heart monitors beep the siren tune", "text": "Return dates? No. Just a queue."},
+  {"shot": "dutch", "idea": "corridor: two fake mummies tiptoe out with upside-down crutches -> Michael? Luis? -> Kompany pulls a loose end, Olise and Diaz spin out fit and sweating; they stick their own magnets with eyes shut... silence... a tiny squeak (Berni's toy) -> relief", "text": "Olise and Díaz: fit again. Nervous."},
+  {"shot": "ots", "idea": "over Kompany's shoulder, plan B rule of 3: KIT MAN -> bored medics carry him off; PHYSIO -> the bandaged patients wheel HIM out; BERNI -> the helicopter hook lifts the bear through the roof hole, waving", "text": "Plan B: kit man, physio, Berni."},
+  {"shot": "slowmo", "idea": "TWIST: Kompany starts writing his own name; on the first stroke of the K all three crews arrive at once (door, wall, roof) and crash into one heap; he looks at camera, then calmly lies down on the stretcher on top (MEME FRAME)", "text": "Last option: Kompany himself."},
+  {"shot": "wide", "idea": "training pitch line-up: Olise and Diaz wheel Kompany out on the stretcher, the whole ward rolls out behind, Berni lowered on the rope, counter pops 11?; narrator heart line; team-photo flash; two-sided January question + CTA", "text": "Friday: eleven turn up. Kind of."}
+ ],
+ "techniques": ["escalation", "rule-of-3", "misdirection", "deadpan", "visual pun", "sound gag", "callback", "anticlimax", "4th-wall"],
+ "gags": [
+  "name-magnet-carried-off-on-tiny-stretcher",
+  "magnet-gets-a-tiny-bandage",
+  "ambulance-reverses-through-dressing-room-wall",
+  "ambulance-vacuums-magnets-off-the-board",
+  "laimer-magnet-slides-in-by-itself-new-sticker",
+  "helicopter-rips-roof-downdraft-strips-board",
+  "downdraft-cannot-mess-a-shaved-head",
+  "dressing-room-sign-flips-to-ward-7",
+  "beds-shuffled-into-a-numbered-queue-no-dates",
+  "calendar-turned-to-face-the-wall",
+  "heart-monitors-beep-the-siren-polka",
+  "fit-players-disguised-as-mummies-to-dodge-selection",
+  "upside-down-crutches-give-the-disguise-away",
+  "pulled-bandage-spins-players-like-tops",
+  "false-alarm-squeak-from-mascot-toy",
+  "patients-wheel-the-physio-out",
+  "helicopter-hook-lifts-the-mascot-by-the-scarf",
+  "all-three-rescue-crews-collide-on-letter-k",
+  "coach-lies-down-on-the-stretcher-himself",
+  "ward-rolls-out-for-the-team-photo"
+ ],
+ "twist": "Kompany writes his own name: on the first stroke of the K, the medics, the ambulance and the helicopter arrive at once and crash into one heap; he calmly lies down on the stretcher on top of it",
+ "callback": "the three crews from B1-B3 return together in B7; the roof hole from B3 is used again by the helicopter hook in B6; Berni's squeaky toy (B5) squeaks again in the line-up; the siren two-note is the polka hook and the heart-monitor beep",
+ "ending": "the whole ward rolls onto the pitch behind Kompany's stretcher for a team photo, counter 11?, narrator heart line, two-sided question (SIGN IN JANUARY / WAIT) + series promise + follow card",
+ "hidden_details": [
+  "board header FRI 4 DEC - PADERBORN, and the next sheet behind it TUE 8 DEC - SLAVIA PRAGUE with a tiny 'help'",
+  "the ambulance door tally TRIPS: I -> IIII -> IIIIII",
+  "the WARD 7 sign: seven beds for the seven missing starters",
+  "Olise and Diaz hold their crutches upside down",
+  "LAIMER's bed has the cast on the RIGHT ankle",
+  "the roof hole from B3 stays open in every later beat"
+ ],
+ "meme_frame": "B7 30.6-32.4: a smoking heap of medics, a half-reversed ambulance and a helicopter in the middle of the dressing room, Kompany lying calmly on the stretcher on top, clipboard on his chest, thumbs up, half a K on the board behind him",
+ "style": "chibi-hospital-ward-satire",
+ "prev_style": "chibi-caricature-training-ground",
+ "hook_frame0": "XCU: Kompany's calm smile and his hand slapping a KANE magnet on the board, a stretcher already blurring into frame on the siren",
+ "source": "ep55/facts.md (Goal, Yahoo Sports, Yardbarker, Bayern Strikes, Bundesliga.com, fcbayern.com); idea from the owner's fan-art reference (not copied, no fan-art line-up shown)",
+ "team": "made by a 5-role team: fact-checker, writer, animator, sound designer, critic (script: ep55/script_team.md)"
+}
