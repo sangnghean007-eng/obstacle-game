@@ -106,6 +106,8 @@ for j, ch in enumerate(('i', 'VI', 'III', 'VII')):
     root, v = MINOR[ch]; [put('chords', mbox(x, 1.0), T['I'] + j * .8 + q * .05, .1) for q, x in enumerate(v)]; put('bass', tri(root, .75), T['I'] + j * .8, .35)
 for x in (60, 64, 67, 72): put('chords', mbox(x, 2.4), T['rainStop'] + .05, .2)
 put('bass', tri(36, 1.4), T['rainStop'] + .05, .5); chime(T['question'] + .1, HAPN, .35)
+for x in (60, 64, 67): put('chords', mbox(x, 1.8), T['question'] + .05, .14)
+put('bass', tri(36, 1.5), T['question'] + .05, .4)
 # CTA tag: bright 8-bit tag in major
 groove(T['CTA'], D - .4, ['I', 'V'], MAJOR, .7); melody(T['CTA'] + .1, [(72, 2), (76, 2), (79, 2), (84, 6)], S16, .3)
 
@@ -211,10 +213,10 @@ CUES = [
  (42.0, 'leak cut (soft)', lambda t: m.whoosh(t - .05, .3, .08, False)),
  (42.3, 'six hugs: soft cloth, one by one', lambda t: [F(bp(noise(.3), 800, 4000) * np.sin(np.pi * tt(.3) / .3) * .3, t + j * .45, (-.4, .4)[j % 2], .07) for j in range(6)]),
  (45.2, 'the rain stops: last drips + soft sparkle', lambda t: ([m.pop(t + j * .3, .06, 1800 - 200 * j, .2) for j in range(3)], m.sparkle(t + .4, .6, .08))),
- (46.3, 'question: soft whoosh up + HAPPY chime', lambda t: m.whoosh(t, .3, .14, True)),
+ (46.3, 'question: soft whoosh up + HAPPY chime', lambda t: (m.whoosh(t, .3, .14, True), m.sparkle(t + .9, .7, .08))),
 ]
 from narrate import say
-VOICE_LINES = [(6.6, "Happy... or sad?", 'af_sarah', 1.0),
+VOICE_LINES = [(6.6, "Happy... or sad?", 'af_sarah', .9),
                (9.6, "Sad.", 'am_michael', .95),
                (21.4, "Very sad.", 'bm_daniel', .9),
                (39.8, "Happy! Twice.", 'bm_lewis', 1.0)]
