@@ -15,7 +15,7 @@ from mix import Desk
 from fx2 import Mix2
 # ---------- timeline (copy of `const T` in scene.html)
 T = dict(
-    B=0.0, N1=0.15, gAsk=2.6, tvLook=4.9, ronPoint=5.6, ronSad=6.2, ronCry=7.0, cloud1=7.5,
+    B=0.0, N1=0.15, row1=0.1, row2=0.35, row3=0.6, L1=0.9, L2=1.2, L3=1.5, inarow=1.85, pull=2.2, pullEnd=3.0, gAsk=2.6, tvLook=4.9, ronPoint=5.6, ronSad=6.2, ronCry=7.0, cloud1=7.5,
     C=8.9, anaAsk=9.2, appeal=11.3, sigh=12.3, pick2=13.1, brSad=13.4, cloud2=14.2, D=15.4,
     darAsk=15.7, watch=17.6, stopw=17.8, fullTime=18.8, gum=19.1, gumPop=19.6, fgSad=20.0, cloud3=21.3,
     E=22.4, racAsk=22.7, collarUp=24.5, look=25.1, droop=25.7, ecSad=26.0, tear=27.5, cloud4=27.9,
@@ -137,8 +137,18 @@ def tv_hum(t, d=1.0, g=.12): F(bp(noise(d), 3000, 9000) * .25 * fade(len(tt(d)),
 def plip_cloud(t, i): m.pop(t, .2, 1400 - 60 * i, .4); thunder(t + .1, 1.0 + .2 * i, .1 + .03 * i)
 def room_rain(t, d, g): m.rain(t, d, g)
 CUES = [
+ # cold open: XCU on the living-room TV, the three defeats flip in, three L stamps, 3 IN A ROW, pull back
+ (0.1, 'TV row flip blips (Liverpool 4-0)', lambda t: [put('lead', sq(84 + 2 * j, .04, .125), t + j * .035, .18) for j in range(5)]),
+ (0.35, 'TV row flip blips (Brentford 0-4)', lambda t: [put('lead', sq(86 + 2 * j, .04, .125), t + j * .035, .18) for j in range(5)]),
+ (0.6, 'TV row flip blips (Newcastle 2-1)', lambda t: [put('lead', sq(88 + 2 * j, .04, .125), t + j * .035, .2) for j in range(5)]),
+ (0.9, 'L stamp 1 THUD (hook in the bass)', lambda t: (m.thud(t, .3), put('bass', tri(43, .3), t, .8))),
+ (1.2, 'L stamp 2 THUD', lambda t: (m.thud(t, .32), put('bass', tri(39, .3), t, .8))),
+ (1.5, 'L stamp 3 THUD + smack', lambda t: (m.thud(t, .38), m.smack(t, .25), put('bass', tri(36, .4), t, .9))),
+ (1.85, '3 IN A ROW: HOOK chime + sub boom', lambda t: (m.sub_boom(t, .4), sadchime(t + .02, .45))),
+ (2.2, 'pull-back whoosh', lambda t: m.whoosh(t, .8, .2, False)),
+ (3.0, 'pull settles: soft thud', lambda t: m.thud(t, .12)),
  # B · WIDE Ronaldo's home (cold open), Georgina asks
- (0.0, 'TV 2-1 sting + rain on the window + TV hum', lambda t: ([put('lead', sq(n, .3, .25), t + .05 + j * .25, .2) for j, n in enumerate((55, 51, 48))], m.rain(t, T['C'] - t, .03), tv_hum(t, 1.5))),
+ (0.0, 'rain on the window + TV hum', lambda t: (m.rain(t, T['C'] - t, .03), tv_hum(t, 2.5))),
  (4.9, 'he looks at the TV: low chip', lambda t: [put('lead', sq(n, .25, .25), t + j * .22, .2) for j, n in enumerate((55, 51))]),
  (5.6, 'SAD paddle 1: SLAP + HOOK chime', lambda t: (slap(t), sadchime(t + .03))),
  (7.0, 'cry', lambda t: m.put(m.vox, m.v('generic_m').cry('whimper', .8), t, .3, .1, .08)),

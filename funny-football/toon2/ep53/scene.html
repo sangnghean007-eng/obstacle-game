@@ -52,7 +52,7 @@ function confetti(x, y, k, n = 30, spread = 520, seed = 5) { if (k <= 0 || k >= 
 const T = {
   // v3 (owner 3 Dec: "Bỏ khúc đầu đi" — no LED opening; every question and answer is voiced, one voice per person)
   // B WIDE. RONALDO'S HOME (cold open on the TV 2-1). NARRATOR 1, Georgina asks, he looks at the TV, points SAD, "Sad.", tears, cloud 1
-  B: 0.0, N1: 0.15, gAsk: 2.6, tvLook: 4.9, ronPoint: 5.6, ronSad: 6.2, ronCry: 7.0, cloud1: 7.5,
+  B: 0.0, N1: 0.15, row1: 0.1, row2: 0.35, row3: 0.6, L1: 0.9, L2: 1.2, L3: 1.5, inarow: 1.85, pull: 2.2, pullEnd: 3.0, gAsk: 2.6, tvLook: 4.9, ronPoint: 5.6, ronSad: 6.2, ronCry: 7.0, cloud1: 7.5,
   // C CU. BRUNO'S KITCHEN: Ana asks, the appeal to the TV, sigh, SAD, "Sad!", cloud 2
   C: 8.9, anaAsk: 9.2, appeal: 11.3, sigh: 12.3, pick2: 13.1, brSad: 13.4, cloud2: 14.2,
   // D DUTCH. SIR ALEX'S STUDY: son Darren asks, Fergie-time stopwatch -> FULL TIME, gum pops, "Very sad.", cloud 3
@@ -213,9 +213,17 @@ function paddles(x, y, t, ans, happy = false) { if (!happy) PADSAD = [x + 70, y 
   [[-70, 'HAPPY', '#bff0c4', '#18a34a', true], [70, 'SAD', '#bcd9ff', '#1d5fd1', false]].forEach(([dx, s, bg, col, hp]) => { const chosen = hp === happy, up = chosen ? k * 60 : -k * 130, rot = chosen ? 0 : (hp ? 1 : -1) * k * 0.35;
     ctx.save(); ctx.translate(x + dx, y - up); ctx.rotate(rot + Math.sin(t * 2 + dx) * 0.03); rect(-8, 30, 16, 120, '#8a6a42', INK, 4); if (chosen && k > 0.5) { ctx.save(); ctx.globalAlpha = 0.5 * (k - 0.5) * 2; ctx.fillStyle = '#fff6a0'; ctx.beginPath(); ctx.arc(0, -10, 105, 0, 7); ctx.fill(); ctx.restore(); }
     ctx.fillStyle = bg; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, -10, 72, 0, 7); ctx.fill(); ctx.stroke(); smiley(0, -26, 30, hp, hp ? '#ffd23f' : '#9fd0ff'); txt(s, 0, 32, 30, col, { lw: 4, stroke: '#fff' }); ctx.restore(); }); }
-function tvSet(x, y, t, w = 300) { rect(x - w / 2 - 10, y + 100, w + 20, 18, '#2a2a30', INK, 4); rect(x - 10, y + 118, 20, 60, '#2a2a30', INK, 4); rect(x - w / 2, y - 80, w, 180, '#0a0d16', INK, 8, 10);
-  txt('NEWCASTLE', x - w * 0.3, y - 30, 26, '#e8ecf5', { lw: 0 }); txt('MAN UTD', x + w * 0.3, y - 30, 26, '#ff5a4a', { lw: 0 }); txt('2–1', x, y + 30, 70, '#ffe14a', { lw: 0, font: '"Anton",' + FONT }); txt('FT', x, y + 78, 22, '#9aa3b5', { lw: 0 });
-  ctx.fillStyle = `rgba(120,170,255,${0.05 + 0.04 * Math.sin(t * 7)})`; ctx.fillRect(x - w / 2, y - 80, w, 180); }
+// the TV: United's last three league games, all defeats; the newest (2-1) highlighted; red L stamps. seq = rows flip in one by one (cold open)
+const RES3 = [['LIVERPOOL', '4–0', 'MAN UTD'], ['MAN UTD', '0–4', 'BRENTFORD'], ['NEWCASTLE', '2–1', 'MAN UTD']];
+function tvSet(x, y, t, seq = false) { const w = 480, h = 340; rect(x - 14, y + h / 2, 28, 70, '#2a2a30', INK, 4); rect(x - 120, y + h / 2 + 62, 240, 18, '#2a2a30', INK, 4);
+  rect(x - w / 2 - 12, y - h / 2 - 12, w + 24, h + 24, '#1c1c22', INK, 8, 16); rect(x - w / 2, y - h / 2, w, h, '#070a14', '#333a4a', 4, 8);
+  txt('PREMIER LEAGUE · LAST 3', x, y - h / 2 + 30, 26, '#ffb02e', { lw: 0 });
+  RES3.forEach(([hm, sc, aw], i) => { const ti = seq ? [T.row1, T.row2, T.row3][i] : -1; if (t < ti) return; const fl = seq && t < ti + 0.12 ? (Math.sin(t * 90) > 0 ? 0.3 : 1) : 1, ry = y - 70 + i * 92, last = i === 2;
+    ctx.save(); ctx.globalAlpha = fl; if (last) { ctx.fillStyle = 'rgba(255,225,74,.13)'; ctx.fillRect(x - w / 2 + 8, ry - 44, w - 16, 88); }
+    txt(hm, x - 160, ry, 24, hm === 'MAN UTD' ? '#ff5a4a' : '#e8ecf5', { lw: 0 }); txt(sc, x - 10, ry + 2, last ? 74 : 62, '#ffe14a', { lw: 0, font: '"Anton",' + FONT }); txt(aw, x + 130, ry, 24, aw === 'MAN UTD' ? '#ff5a4a' : '#e8ecf5', { lw: 0 });
+    const lt = seq ? [T.L1, T.L2, T.L3][i] : -1; if (t >= lt) { ctx.globalAlpha = 1; stamp('L', x + w / 2 - 34, ry, 46, seq ? k01(t, lt, lt + 0.3) : 1, '#ff3b30', { rot: -0.12 }); } ctx.restore(); });
+  if (seq && t >= T.inarow && t < T.pull + 0.3) stamp('3 IN A ROW', x, y + h / 2 + 10, 64, k01(t, T.inarow, T.inarow + 0.35), '#ff3b30', { rot: -0.05, sub: '19TH · 8 POINTS' });
+  ctx.fillStyle = `rgba(120,170,255,${0.04 + 0.03 * Math.sin(t * 7)})`; ctx.fillRect(x - w / 2, y - h / 2, w, h); }
 function windowRain(x, y, t, sunny) { rect(x - 110, y - 150, 220, 300, sunny ? '#9fd8ff' : '#5a6575', INK, 8, 8); if (sunny) { ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(x + 40, y - 70, 40, 0, 7); ctx.fill(); } else { ctx.save(); ctx.beginPath(); ctx.rect(x - 110, y - 150, 220, 300); ctx.clip(); rain(t, x - 110, x + 110, y - 150, y + 150, 0.3, 7); ctx.restore(); }
   ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x, y - 150); ctx.lineTo(x, y + 150); ctx.moveTo(x - 110, y); ctx.lineTo(x + 110, y); ctx.stroke(); }
 function sofa(x, y, col) { rect(x - 190, y - 170, 380, 110, col, INK, 7, 30); rect(x - 220, y - 110, 440, 110, col, INK, 7, 24); rect(x - 230, y - 150, 60, 150, shadeOf(col), INK, 7, 20); rect(x + 170, y - 150, 60, 150, shadeOf(col), INK, 7, 20); }
@@ -229,7 +237,7 @@ function deco(h, t, x = 0) { const d = h.deco; ctx.save();
   ctx.restore(); }
 function homeSet(h, t, o = {}) { ctx.fillStyle = h.wall; ctx.fillRect(-900, -900, 2900, 2400); ctx.fillStyle = 'rgba(0,0,0,.05)'; for (let x = -900; x < 2000; x += 90) ctx.fillRect(x, -900, 45, 2400);
   rect(-900, 1440, 2900, 30, shadeOf(h.wall), INK, 5); ctx.fillStyle = h.floor; ctx.fillRect(-900, 1470, 2900, 1300); ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 3; for (let x = -900; x < 2000; x += 120) { ctx.beginPath(); ctx.moveTo(x, 1470); ctx.lineTo(x - 300, 2700); ctx.stroke(); }
-  windowRain(900, 720, t, !!o.sunny); deco(h, t); tvSet(560, 760, t, 300); if (!o.noSofa) sofa(880, 1500, h.acc === '#16161a' ? '#5a5f6a' : h.acc); }
+  windowRain(900, 720, t, !!o.sunny); deco(h, t); tvSet(555, 690, t, h === HOUSES[0] && t < T.C); if (!o.noSofa) sofa(880, 1500, h.acc === '#16161a' ? '#5a5f6a' : h.acc); }
 // one house: relative (left) asks, legend (right) answers; returns anchors
 function houseScene(i, t, o = {}) { const h = HOUSES[i], ask = t >= h.ask && t < h.ask + 1.6, d = t - h.t0; homeSet(h, t);
   const relQ = CB(h.rel, { x: 230, y: 1530, k: 1.1, f: 1, pose: { bArm: [-18, -8], fArm: [70, 105], bLeg: [-8, -4], fLeg: [8, 4] }, expr: t >= h.ans ? EX.sad : ask ? (Math.sin(t * 20) > 0 ? EX.talk : EX.smile) : EX.smile, label: h.relTag, labSize: 50,
@@ -258,7 +266,7 @@ function collarFix(q, t, n) { const up = t >= T.collarUp ? (t < T.droop ? eBack(
   for (const sx of [-1, 1]) { const b = W2(q, sx * 34, L.shY + 4), tip = W2(q, sx * lerp(44, 62, up), L.shY - lerp(5, 38, up)); ctx.save(); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(tip[0], tip[1]); ctx.lineTo(b[0] + sx * 30 * q.s, b[1] + 8); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); } }
 function floodScene(t) { houseScene(5, t); water(t); if (t >= T.burst && t < T.burst + 0.6) splash(760, 700, t, T.burst, 1.4); rain(t, -300, 1400, -200, 1700, t >= T.burst ? 1.6 : 0, 31); }
 function barnesHome(t) { // bright, sunny, black-and-white bunting, confetti; HAPPY paddle up twice
-  ctx.fillStyle = '#fff4c2'; ctx.fillRect(-900, -900, 2900, 2400); ctx.fillStyle = '#e9c98a'; ctx.fillRect(-900, 1470, 2900, 1300); rect(-900, 1440, 2900, 30, '#e0c080', INK, 5); windowRain(860, 720, t, true); tvSet(520, 760, t, 300);
+  ctx.fillStyle = '#fff4c2'; ctx.fillRect(-900, -900, 2900, 2400); ctx.fillStyle = '#e9c98a'; ctx.fillRect(-900, 1470, 2900, 1300); rect(-900, 1440, 2900, 30, '#e0c080', INK, 5); windowRain(860, 720, t, true); tvSet(520, 690, t);
   for (let i = 0; i < 12; i++) { const bx = -40 + i * 100; ctx.fillStyle = i % 2 ? '#111' : '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bx, 440 + Math.sin(i) * 6); ctx.lineTo(bx + 100, 440 + Math.sin(i + 1) * 6); ctx.lineTo(bx + 50, 520); ctx.closePath(); ctx.fill(); ctx.stroke(); }
   const jig = t >= T.dance ? Math.abs(Math.sin(t * 9)) * 40 : 0; const q = CB('barnes', { x: 560, y: 1530, k: 1.2, f: 1, hop: jig, pose: t >= T.dance ? P.up : t >= T.hap1 - 0.2 ? P.slap(1) : P.stand(t), expr: EX.grin, label: 'HARVEY BARNES · NEWCASTLE' }, t, 2.2);
   barnesStripes(q); const hp = handPos('barnes', q, 'f', [120, 135]); if (t >= T.hap1 - 0.2 && t < T.dance) { const bf = faceAt('barnes', q); paddles(bf[0] + 260, bf[1] - 40, t, T.hap1, true); } ANCH.barnes = faceAt('barnes', q);
@@ -283,7 +291,7 @@ function shoot(type, x, y, z, rot, draw) { CAM = { type, x, y, z, rot: rot || 0 
 function toS(wx, wy) { const c = CAM, sy = c.type === 'low' ? 1.12 : 1, dx = (wx - c.x) * c.z, dy = (wy - c.y) * c.z * sy, r = c.rot; return [540 + dx * Math.cos(r) - dy * Math.sin(r), 960 + dx * Math.sin(r) + dy * Math.cos(r)]; }
 const above = (key, dy = 0, dx = 0) => { const a = ANCH['S_' + key] || [540, 900]; return [a[0] + dx, a[1] + dy]; };
 function frame(t) { const dr = Math.sin(t * 1.3) * 8, dy = Math.cos(t * 1.1) * 5;
-  if (t < T.C) { const p = eIO(k01(t, T.ronPoint, T.ronCry)); shoot('wide', lerp(500, 600, p) + dr * 0.3, lerp(1150, 1100, p) + dy * 0.3, lerp(0.95, 1.15, p), 0, () => houseScene(0, t)); }
+  if (t < T.C) { const p = eIO(k01(t, T.ronPoint, T.ronCry)), u = eIO(k01(t, T.pull, T.pullEnd)); shoot(u < 1 ? 'xcu' : 'wide', lerp(555, lerp(500, 600, p) + dr * 0.3, u), lerp(700, lerp(1150, 1100, p) + dy * 0.3, u), lerp(2.15, lerp(0.95, 1.15, p), u), 0, () => houseScene(0, t)); }
   else if (t < T.D) { const p = eIO(k01(t, T.appeal, T.sigh)); shoot('cu', lerp(480, 620, p), lerp(1120, 1060, p), lerp(1.05, 1.3, p), 0, () => houseScene(1, t)); }
   else if (t < T.E) shoot('dutch', 520 + dr * 0.3, 1110, 1.0 + 0.1 * pulse(t, T.fullTime, 0.6) + 0.12 * k01(t, T.gum, T.cloud3), -0.06, () => houseScene(2, t));
   else if (t < T.F) { const p = eIO(k01(t, T.collarUp - 0.4, T.collarUp + 0.2)), b = eIO(k01(t, T.tear + 0.4, T.cloud4 + 0.4)); shoot('xcu', lerp(500, 720, p) - b * 180, lerp(1130, 1040, p) + b * 80, lerp(0.98, 1.55, p) - b * 0.5, 0, () => houseScene(3, t)); }
@@ -303,18 +311,18 @@ function overlay(t) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (t >= T.H && t < T.I) { ctx.fillStyle = `rgba(255,220,120,${0.12 * k01(t, T.sun, T.sun + 0.6)})`; ctx.fillRect(0, 0, W, H); }
   if (t >= T.CTA) { ctx.fillStyle = `rgba(5,8,20,${0.5 * k01(t, T.CTA, T.CTA + 0.3)})`; ctx.fillRect(0, 0, W, H); }
   ctx.restore(); }
-const TALLY_IN = T.B + 0.5;
-function tally(t) { if (t < TALLY_IN || t >= T.I) return; const k = eBack(k01(t, TALLY_IN, TALLY_IN + 0.35)), s = sadN(t), h = hapN(t); ctx.save(); ctx.translate(165, 420); ctx.scale(k * 0.8, k * 0.8);
+const TALLY_IN = T.pullEnd;
+function tally(t) { if (t < TALLY_IN || t >= T.I) return; const k = eBack(k01(t, TALLY_IN, TALLY_IN + 0.35)), s = sadN(t), h = hapN(t); ctx.save(); ctx.translate(150, 285); ctx.scale(k * 0.7, k * 0.7);
   rect(-160, -110, 320, 220, 'rgba(10,14,30,.9)', '#fff', 6, 20); txt('THE VOTE', 0, -78, 38, '#ffd23f', { lw: 0 });
   const bs = STICKS.concat(HAPS).reduce((m, x) => m + pulse(t, x, 0.3) * 0.25, 0);
   txt('SAD', -70, -18, 44, '#9fd0ff', { lw: 0 }); txt(String(s), -70, 52, 110 * (1 + (STICKS.some(x => pulse(t, x, 0.3) > 0) ? bs : 0)), '#9fd0ff', { lw: 0, font: '"Anton",' + FONT });
   txt('HAPPY', 75, -18, 44, '#7ee29a', { lw: 0 }); txt(String(h), 75, 52, 110 * (1 + (HAPS.some(x => pulse(t, x, 0.3) > 0) ? bs : 0)), '#7ee29a', { lw: 0, font: '"Anton",' + FONT }); ctx.restore(); }
 function tags2(t) { // one career fact per legend, while his family member waits for the answer
-  HOUSES.forEach(h => { if (t < h.t0 + 0.5 || t >= h.ans) return; const k = eBack(k01(t, h.t0 + 0.5, h.t0 + 0.8)); ctx.save(); ctx.translate(540, 1700); ctx.scale(k, k); rect(-300, -42, 600, 84, '#fffaf0', INK, 6, 16); txt(SUB[h.n], 0, 4, 54, RED, { lw: 0 }); ctx.restore(); });
+  HOUSES.forEach(h => { const s0 = h.t0 + (h.t0 === T.B ? T.pullEnd : 0.5); if (t < s0 || t >= h.ans) return; const k = eBack(k01(t, s0, s0 + 0.3)); ctx.save(); ctx.translate(540, 1700); ctx.scale(k, k); rect(-300, -42, 600, 84, '#fffaf0', INK, 6, 16); txt(SUB[h.n], 0, 4, 54, RED, { lw: 0 }); ctx.restore(); });
   if (t >= T.H + 0.5 && t < T.I) { const k = eBack(k01(t, T.H + 0.5, T.H + 0.8)); ctx.save(); ctx.translate(540, 1700); ctx.scale(k, k); rect(-330, -42, 660, 84, '#fffaf0', INK, 6, 16); txt("2 goals: 30' and 85'", 0, 4, 54, '#111', { lw: 0 }); ctx.restore(); } }
 function pops(t) {
-  HOUSES.forEach((h, i) => { if (t >= h.ask && t < h.ask + 2.0) { const a = above('rel'); bubble([h.q, 'Happy or sad?'], 360, 560, 68, { pop: k01(t, h.ask, h.ask + 0.15), tail: [a[0] + 20, a[1] - 110] }); }
-    if (t >= h.said && t < h.said + 1.3) { const a = above('leg'); bubble(h.say, 790, 580, 84, { pop: k01(t, h.said, h.said + 0.15), tail: [a[0], a[1] - 110] }); }
+  HOUSES.forEach((h, i) => { if (t >= h.ask && t < h.ask + 2.0) { const a = above('rel'); bubble([h.q, 'Happy or sad?'], 560, 290, 62, { pop: k01(t, h.ask, h.ask + 0.15), tail: [a[0] + 20, a[1] - 110] }); }
+    if (t >= h.said && t < h.said + 1.3) { const a = above('leg'); bubble(h.say, 780, 280, 84, { pop: k01(t, h.said, h.said + 0.15), tail: [a[0], a[1] - 110] }); }
     popAt(t, h.ans, 0.45, 'SAD!', [300, 820], '#9fd0ff', 100); });
   if (t >= T.tvLook && t < T.ronPoint) popAt(t, T.tvLook, 0.8, '2–1…', [560, 560], '#ffe14a', 90);
   if (t >= T.appeal && t < T.sigh) { const a = above('leg'); bubble('?!', 820, 580, 110, { pop: k01(t, T.appeal, T.appeal + 0.15), tail: [a[0], a[1] - 110] }); }
@@ -325,15 +333,15 @@ function pops(t) {
   popAt(t, T.kick, 0.5, 'THWACK', [760, 1300], '#fff', 100); popAt(t, T.hit5, 0.6, 'BENT IT!', [560, 560], '#ffd23f', 100);
   popAt(t, T.bkick, 0.5, 'OVERHEAD!', [560, 560], '#ffd23f', 110); popAt(t, T.burst, 0.9, 'KA-SPLOOSH!', [540, 700], '#9fd0ff', 130);
   HAPS.forEach((s, i) => popAt(t, s, 0.4, i ? 'TWO!' : 'ONE!', [820, 1150], '#7ee29a', 90));
-  if (t >= T.barnes && t < T.I) { const a = above('barnes'); bubble(['Happy!', 'Twice.'], 760, 560, 84, { pop: k01(t, T.barnes, T.barnes + 0.15), tail: [a[0] + 30, a[1] - 110] }); } }
-const CAPS = [[0, 2.5, '3 league defeats in a row.'], [2.5, T.tvLook, 'So their families asked one question.'], [T.H, T.hap1, 'Meanwhile, at the Barnes house…'], [T.I + 0.4, T.question, 'Sad tonight. Never alone.']];
+  if (t >= T.barnes && t < T.I) { const a = above('barnes'); bubble(['Happy!', 'Twice.'], 780, 270, 80, { pop: k01(t, T.barnes, T.barnes + 0.15), tail: [a[0] + 30, a[1] - 110] }); } }
+const CAPS = [[0, T.gAsk, '3 league defeats in a row.'], [T.H, T.hap1, 'Meanwhile, at the Barnes house…'], [T.I + 0.4, T.question, 'Sad tonight. Never alone.']];
 function caption(s, k) { ctx.save(); ctx.font = `400 74px ${FONT}`; const fs = Math.min(74, Math.floor(74 * 900 / (ctx.measureText(s).width + 60))); ctx.restore(); card(s, 540, 190, fs, { pop: k, bg: '#fff3b0' }); }
 function question(t) { if (t < T.question) return; const k = k01(t, T.question, T.question + 0.3); card('United fans: happy or sad?', 540, 1360, 66, { pop: k, bg: '#fff3b0' });
   [['HAPPY', 330, '#16a34a'], ['SAD', 750, '#1d5fd1']].forEach(([s, x, c], i) => { const pk = eBack(k01(t, T.question + 0.15 + i * 0.1, T.question + 0.45 + i * 0.1)), bb = 1 + Math.sin(t * 6 + i * 2) * 0.03; ctx.save(); ctx.translate(x, 1480); ctx.scale(pk * bb, pk * bb); rect(-150, -46, 300, 92, c, INK, 6, 46); txt(s, 0, 4, 62, '#fff', { lw: 7 }); ctx.restore(); }); }
 function hud(t) { for (const c of CAPS) if (t >= c[0] && t < c[1]) caption(c[2], c[0] === 0 ? 1 : (t - c[0]) / 0.3);
   ctx.save(); ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 4; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.strokeText('Cartoon parody', 40, 1890); ctx.fillText('Cartoon parody', 40, 1890); ctx.restore(); }
 const CUTS = [[T.C, 'flash'], [T.D, 'whip'], [T.E, 'leak'], [T.F, 'whip'], [T.G, 'flash'], [T.H, 'whip'], [T.I, 'leak']];
-const SHAKE = [[T.ronPoint, 6], [T.fullTime, 12], [T.hit5, 10], [T.hit6, 16], [T.burst, 26], [T.hap2, 10]];
+const SHAKE = [[T.L1, 6], [T.L2, 6], [T.L3, 8], [T.inarow, 14], [T.ronPoint, 6], [T.fullTime, 12], [T.hit5, 10], [T.hit6, 16], [T.burst, 26], [T.hap2, 10]];
 function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.26)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 window.T = T; window.DURATION = T.END; window.render = function (t) { window.T2T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#1b1b22'; ctx.fillRect(0, 0, W, H);
   for (const k in ANCH) delete ANCH[k]; LBL.length = 0;

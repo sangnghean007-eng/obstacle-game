@@ -3,7 +3,7 @@
  "beats": [
   {
    "shot": "wide",
-   "idea": "cold open in Ronaldo's home, the TV shows NEWCASTLE 2-1 MAN UTD; narrator: Three defeats. So the families asked.; Georgina: Cristiano? Happy... or sad?; he looks at the TV, points SAD, Sad., tears; a small rain cloud indoors",
+   "idea": "cold open XCU on the living-room TV: Liverpool 4-0, Brentford 0-4, Newcastle 2-1 flip in, three red L stamps, 3 IN A ROW; pull back into Ronaldo's home; Georgina: Cristiano? Happy... or sad?; he points SAD, Sad., tears; a small rain cloud indoors",
    "text": "3 league defeats in a row."
   },
   {
@@ -64,7 +64,7 @@
  "ending": "two-sided question + heart line",
  "callback": "the SAD chime from the LED board's three L's is the hook of every SAD paddle and turns major for Barnes; the first tiny cloud in Ronaldo's house grows in every home until it floods Rooney's; the 2-1 on the LED board is on every TV, including the Barnes TV; in the finale the clouds from all six homes lift together",
  "meme_frame": "B2 10.4-12.0: Ronaldo bawling fountains of tears at home while Georgina deadpans with the glowing SAD paddle, NEWCASTLE 2-1 MAN UTD on the TV behind them",
- "hook_frame0": "WIDE in Ronaldo's living room: NEWCASTLE 2-1 MAN UTD on the TV, Georgina already holding the HAPPY | SAD paddles, caption 3 league defeats in a row.",
+ "hook_frame0": "XCU on a living-room TV: PREMIER LEAGUE · LAST 3, LIVERPOOL 4-0 MAN UTD flips in at ~140 px, then 0-4 and 2-1 with red L stamps",
  "hidden_details": [
   "every TV, even the one in the Barnes house, shows the same 2-1",
   "the clouds get one size bigger in every house",
