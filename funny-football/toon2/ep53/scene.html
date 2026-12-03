@@ -193,7 +193,7 @@ const HOUSES = [
   { n: 'fergie', rel: 'darren', relTag: 'DARREN · HIS SON', q: 'Dad?', said: T.fgSad, say: 'Very sad.', wall: '#7a4e2e', floor: '#5a3a22', acc: '#c9a26a', t0: T.D, t1: T.E, ask: T.darAsk, ans: T.fgSad, cl: T.cloud3, deco: 'books' },
   { n: 'cantona', rel: 'rachida', relTag: 'RACHIDA · HIS WIFE', q: 'Eric?', said: T.ecSad, say: ['Poetically', 'sad.'], wall: '#e9e2d2', floor: '#a48a6a', acc: '#c0392b', t0: T.E, t1: T.F, ask: T.racAsk, ans: T.droop, cl: T.cloud4, deco: 'easel' },
   { n: 'beckham', rel: 'victoria', relTag: 'VICTORIA · HIS WIFE', q: 'David?', said: T.dbSad, say: 'Really sad.', wall: '#d9dbe0', floor: '#8e939c', acc: '#16161a', t0: T.F, t1: T.G, ask: T.vicAsk, ans: T.hit5, cl: T.cloud5, deco: 'lamp' },
-  { n: 'rooney', rel: 'coleen', relTag: 'COLEEN · HIS WIFE', q: 'Wayne?', said: T.wrSad, say: 'Proper sad.', wall: '#f3e3c6', floor: '#b98d5a', acc: '#e8a0b8', t0: T.G, t1: T.H, ask: T.colAsk, ans: T.hit6, cl: T.cloud6, deco: 'photos' } ];
+  { n: 'rooney', rel: 'coleen', relTag: 'COLEEN · HIS WIFE', q: 'Wayne?', said: T.wrSad, say: 'So sad.', wall: '#f3e3c6', floor: '#b98d5a', acc: '#e8a0b8', t0: T.G, t1: T.H, ask: T.colAsk, ans: T.hit6, cl: T.cloud6, deco: 'photos' } ];
 const SUB = { ronaldo: '145 United goals', bruno: 'The no. 8', fergie: '13 league titles', cantona: '4 league titles', beckham: '6 league titles', rooney: 'Record scorer: 253' };
 const TAG = { ronaldo: 'CRISTIANO RONALDO', bruno: 'BRUNO FERNANDES', fergie: 'SIR ALEX FERGUSON', cantona: 'ERIC CANTONA', beckham: 'DAVID BECKHAM', rooney: 'WAYNE ROONEY' };
 const sadN = t => HOUSES.filter(h => t >= h.ans).length, hapN = t => [T.hap1, T.hap2].filter(s => t >= s).length;

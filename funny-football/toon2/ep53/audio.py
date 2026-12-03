@@ -203,7 +203,7 @@ VOICE_LINES = [(T['gAsk'], "Cristiano? Happy... or sad?", 'af_bella', .95, T['tv
                (T['vicAsk'], "David? Happy... or sad?", 'bf_isabella', .95, T['kick']),
                (T['dbSad'], "Really sad.", 'bm_fable', .95, T['cloud5']),
                (T['colAsk'], "Wayne? Happy... or sad?", 'bf_lily', .95, T['bkick']),
-               (T['wrSad'], "Proper sad.", 'am_fenrir', .95, T['cloud6']),
+               (T['wrSad'], "So sad.", 'am_fenrir', .95, T['cloud6']),
                (T['barnes'], "Happy! Twice.", 'am_liam', 1.0, T['dance'])]
 VOICE_END = {v[0]: v[4] - .05 for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
 NARR = [(T['N1'], 2.55, "Three defeats. So the families asked.", 1.0),
