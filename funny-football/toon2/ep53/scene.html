@@ -48,31 +48,27 @@ function grassBlades(y0, t, x0 = -200, x1 = 1300, h = 70, col = '#2e7d32') { ctx
 function confetti(x, y, k, n = 30, spread = 520, seed = 5) { if (k <= 0 || k >= 1) return; const R = rng(seed), cols = ['#ffd23f', '#ff6b6b', SKY, '#fff', '#4ade80', '#c084fc']; ctx.save(); for (let i = 0; i < n; i++) { const a = R() * 6.283, v = (0.4 + R() * 0.6) * spread, px = x + Math.cos(a) * v * eOut(k), py = y + Math.sin(a) * v * eOut(k) * 0.8 + k * k * 400;
     ctx.save(); ctx.translate(px, py); ctx.rotate(k * 12 * (R() - 0.5) * 3); ctx.globalAlpha = 1 - k * 0.7; ctx.fillStyle = cols[i % cols.length]; ctx.fillRect(-10, -6, 20, 12); ctx.restore(); } ctx.restore(); }
 
-// ======================= timeline =======================
+// ======================= timeline (v2: the families ask, at home; slower: one action at a time, reaction holds) =======================
 const T = {
   // B1 XCU -> pull-back. LED RESULTS BOARD: 2-1 slams in, the two older defeats flip in above, L L L, "3 IN A ROW". NARRATOR 1
-  A: 0.0, slam: 0.12, N1: 0.5, pull: 1.0, pullEnd: 1.9, row1: 1.7, row2: 2.1, L1: 2.6, L2: 2.9, L3: 3.2, inarow: 3.7, flicker: 4.5,
-  // B2 WIDE. STREET VOX POP outside the stadium: reporter, sticker board HAPPY | SAD, tally. "Happy... or sad?"
-  B: 5.0, repIn: 5.05, boardUp: 5.3, ask: 5.5, tallyIn: 6.4, cloud0: 7.1,
-  // B3 LOW. RONALDO: sprint in, SIUUU jump, lands in a puddle, "Sad." sticker 1
-  C: 8.0, ronIn: 8.0, siuJump: 8.65, siuLand: 9.05, ronSad: 9.45, stick1: 10.2, ronOut: 10.55,
-  // B4 CU. BRUNO: walks in, the arms-out appeal at the board, sigh, sticker 2
-  D: 11.0, brIn: 11.0, appeal: 11.55, sigh: 12.25, stick2: 12.7, brOut: 13.05,
-  // B5 DUTCH. SIR ALEX: taps the watch, Fergie-time stopwatch -> FULL TIME buzzer, gum bubble pops, "Very sad." sticker 3
-  E: 13.6, fgIn: 13.6, watch: 14.15, stopw: 14.35, fullTime: 15.0, gum: 15.15, gumPop: 15.6, fgSad: 15.75, stick3: 16.75, fgOut: 17.0,
-  // B6 XCU. CANTONA: collar flips UP, looks at the board, collar wilts, one tear, sticker 4 (a seagull lands on the board)
-  F: 17.6, ecIn: 17.6, collarUp: 17.95, look: 18.35, droop: 18.8, tear: 19.05, stick4: 19.55, ecOut: 19.9,
-  // B7 WIDE. BECKHAM: free kick from far left; the ball bends around the reporter and slaps sticker 5 on
-  G: 20.4, dbIn: 20.4, kick: 21.0, stick5: 21.9, dbOut: 22.2,
-  // B8 LOW. ROONEY: run-up, overhead kick, sticker 6 rockets in, board cracks, the cloud bursts, the street floods, reporter floats away
-  H: 22.8, wrIn: 22.8, flip: 23.3, bkick: 23.45, stick6: 23.85, burst: 24.05, flood: 24.1, floodEnd: 24.8,
-  // B9 HIGH. THE SAD SIX standing in the flood. HAPPY panel: 0, cobweb, spider drops
-  I: 24.9, spider: 25.6, zero: 26.0,
-  // B10 DUTCH. TWIST: a dinghy in black-and-white stripes: HARVEY BARNES slaps TWO stickers on HAPPY. "Happy! Twice." Six slow turns. Gulp. Paddles away
-  J: 26.8, dinghy: 26.85, hap1: 27.6, hap2: 27.9, barnes: 28.05, turn: 29.0, gulp: 29.45, paddle: 29.7,
-  // B11 WIDE. Sir Alex opens one big umbrella, the six squeeze under it, Ronaldo's arm round Bruno. NARRATOR 2. Question
-  K: 30.4, umbrella: 30.6, huddle: 30.9, N2: 30.6, arm: 32.0, question: 34.3,
-  CTA: 35.6, END: 38.0
+  A: 0.0, slam: 0.15, N1: 0.6, pull: 1.4, pullEnd: 2.6, row1: 2.4, row2: 3.0, L1: 3.6, L2: 4.0, L3: 4.4, inarow: 4.9, flicker: 5.8,
+  // B2 WIDE. RONALDO'S HOME: Georgina holds two paddles, HAPPY | SAD. "Happy... or sad?" He looks at the TV (2-1), slowly points SAD. "Sad." Tears. Cloud 1 indoors
+  B: 6.2, gAsk: 6.6, tvLook: 8.0, ronPoint: 8.8, ronSad: 9.6, ronCry: 10.4, cloud1: 10.8,
+  // B3 CU. BRUNO'S KITCHEN: Ana asks (bubble). Bruno appeals to the TV with both arms like to a referee, sighs, flips the SAD paddle. Cloud 2
+  C: 12.4, anaAsk: 12.8, appeal: 13.8, sigh: 15.0, pick2: 15.8, cloud2: 16.4,
+  // B4 DUTCH. SIR ALEX'S STUDY: son Darren asks. Taps the watch, Fergie-time stopwatch -> FULL TIME, gum pops, "Very sad." Cloud 3
+  D: 17.6, darAsk: 18.0, watch: 19.0, stopw: 19.2, fullTime: 20.2, gum: 20.5, gumPop: 21.0, fgSad: 21.4, cloud3: 22.6,
+  // B5 XCU. CANTONA'S LOFT: Rachida asks. Collar UP, looks at the TV, collar wilts, one tear. Cloud 4
+  E: 23.4, racAsk: 23.8, collarUp: 24.8, look: 25.4, droop: 26.0, tear: 26.5, cloud4: 27.4,
+  // B6 WIDE. BECKHAM'S HOME: Victoria asks. He bends a cushion around the lamp onto the SAD paddle. Cloud 5
+  F: 28.4, vicAsk: 28.8, kick: 29.8, hit5: 30.7, sad5: 31.2, cloud5: 31.8,
+  // B7 LOW. ROONEY'S HOME: Coleen asks. Overhead kick with a slipper onto SAD. Cloud 6 BURSTS: the living room floods
+  G: 33.0, colAsk: 33.4, bkick: 34.4, hit6: 34.9, cloud6: 35.3, burst: 35.9, flood: 36.0, floodEnd: 36.8,
+  // B8 DUTCH. TWIST: "Meanwhile, at the Barnes house…": sunshine, confetti, Harvey Barnes holds up HAPPY twice. "Happy! Twice."
+  H: 37.8, sun: 38.0, confetti: 38.4, hap1: 39.0, hap2: 39.4, barnes: 39.8, dance: 41.0,
+  // B9 SPLIT 2x3. All six homes: one by one the family hugs the legend, the rain stops. NARRATOR 2. Question
+  I: 42.0, hug1: 42.3, N2: 42.6, rainStop: 45.2, question: 46.3,
+  CTA: 47.6, END: 50.0
 };
 
 // ======================= cast =======================
@@ -105,10 +101,23 @@ const BASE = {
   // REPORTER (original): yellow raincoat, ponytail, Soccer 365 mic
   rep: mk(M1, { kit: kit('#ffcf1f', '#e0a800', '#2b3550', '#2b3550', '#fff', '#2b3550'), num: '', name: '', shoulderW: 64, waistW: 60, blinkSeed: 2.8,
     head: { R: 96, hair: 'bun', hairCol: '#3a2412', eyeSize: 1.15, iris: '#2a4a2a', browCol: '#3a2412', nose: 0.3, mouthW: 0.9, faceW: 0.95 } }),
+  // FAMILIES (v2). Cartoon parody: everyone is kind; only the question and a hug.
+  georgina: mk(M1, { kit: kit('#f2e6d8', '#c9a27a', '#2b2b33', '#2b2b33', '#fff', '#c9a27a'), num: '', name: '', shoulderW: 60, waistW: 52, blinkSeed: 0.9,
+    head: { R: 96, hair: 'long', hairCol: '#1c130d', eyeSize: 1.15, iris: '#3a2416', browCol: '#1c130d', nose: 0.3, mouthW: 0.9, faceW: 0.94, jaw: 0.3 } }),
+  ana: mk(M1, { kit: kit('#9fc7e8', '#ffffff', '#3a3f55', '#3a3f55', '#fff', '#ffffff'), num: '', name: '', shoulderW: 60, waistW: 52, blinkSeed: 1.7,
+    head: { R: 96, hair: 'long', hairCol: '#6a4626', eyeSize: 1.12, iris: '#4a3018', browCol: '#5a3a20', nose: 0.3, mouthW: 0.9, faceW: 0.94 } }),
+  darren: mk(M1, { kit: kit('#3a4a6a', '#24304a', '#2a2f3a', '#2a2f3a', '#fff', '#111'), num: '', name: '', shoulderW: 78, waistW: 70, blinkSeed: 2.4,
+    head: { R: 100, hair: 'short', hairCol: '#a8a8a8', faceW: 1.04, faceH: 1.05, jaw: 0.7, browCol: '#8a8a8a', iris: '#4a6a8a', nose: 0.7, noseLen: 1.05, mouthW: 1.0 } }),
+  rachida: mk(M1, { kit: kit('#7a2d3a', '#5a1e28', '#2b2b33', '#2b2b33', '#fff', '#111'), num: '', name: '', shoulderW: 60, waistW: 52, blinkSeed: 0.4,
+    head: { R: 96, hair: 'long', hairCol: '#140d08', eyeSize: 1.15, iris: '#2a1a10', browCol: '#140d08', nose: 0.35, mouthW: 0.9, faceW: 0.94, cheekbones: true } }),
+  victoria: mk(M1, { kit: kit('#16161a', '#2a2a30', '#16161a', '#16161a', '#fff', '#16161a'), num: '', name: '', shoulderW: 56, waistW: 46, blinkSeed: 2.0,
+    head: { R: 94, hair: 'long', hairCol: '#3a2414', eyeSize: 1.05, iris: '#3a2416', browCol: '#3a2414', nose: 0.3, mouthW: 0.85, faceW: 0.9, cheekbones: true, jaw: 0.4 } }),
+  coleen: mk(M1, { kit: kit('#e8a0b8', '#ffffff', '#3a3f55', '#3a3f55', '#fff', '#ffffff'), num: '', name: '', shoulderW: 60, waistW: 52, blinkSeed: 1.3,
+    head: { R: 96, hair: 'long', hairCol: '#d8b47a', eyeSize: 1.15, iris: '#3a5a2a', browCol: '#a88450', nose: 0.3, mouthW: 0.95, faceW: 0.95 } }),
 };
-const SKIN = { ronaldo: CAST_SKIN.ronaldo, bruno: CAST_SKIN.bruno, fergie: '#f0b49a', cantona: '#e3ad86', beckham: '#ecba92', rooney: '#f2c2a0', barnes: '#b47c56', rep: '#f1c7a5' };
+const SKIN = { ronaldo: CAST_SKIN.ronaldo, bruno: CAST_SKIN.bruno, fergie: '#f0b49a', cantona: '#e3ad86', beckham: '#ecba92', rooney: '#f2c2a0', barnes: '#b47c56', rep: '#f1c7a5', georgina: '#e8b48e', ana: '#f0c4a0', darren: '#f0bca0', rachida: '#c99068', victoria: '#f2c8a8', coleen: '#f4cdb0' };
 const CC = {}; for (const k in BASE) CC[k] = Object.assign({}, BASE[k], { arm: BASE[k].arm * 0.82, armW: BASE[k].armW * 1.35, skin: SKIN[k], shade: shadeOf(SKIN[k]) });
-const SC = { ronaldo: 1.0, bruno: 1.0, fergie: 1.0, cantona: 1.0, beckham: 0.98, rooney: 0.98, barnes: 0.98, rep: 0.92 };
+const SC = { ronaldo: 1.0, bruno: 1.0, fergie: 1.0, cantona: 1.0, beckham: 0.98, rooney: 0.98, barnes: 0.98, rep: 0.92, georgina: 0.95, ana: 0.95, darren: 0.98, rachida: 0.95, victoria: 0.95, coleen: 0.95 };
 const lay = n => { const C = CC[n], hipY = -C.leg * 0.95, shY = hipY - C.torsoH; return { hipY, shY, fs: [C.shoulderW * 0.8, shY + 30], bs: [-C.shoulderW * 0.72, shY + 30] }; };
 function W2(o, lx, ly) { const s = o.s, f = o.f || 1, r = o.lean || 0, X = lx * s * f, Y = ly * s; return [o.x + X * Math.cos(r) - Y * Math.sin(r), o.y + X * Math.sin(r) + Y * Math.cos(r)]; }
 function handPos(n, o, side, ang, armK = 1) { const L = lay(n), C = CC[n], p = side === 'f' ? L.fs : L.bs, r = Math.PI / 180, a = C.arm * 0.5 * armK; return W2(o, p[0] + (Math.sin(ang[0] * r) + Math.sin(ang[1] * r)) * a, p[1] + (Math.cos(ang[0] * r) + Math.cos(ang[1] * r)) * a); }
@@ -158,47 +167,7 @@ function smiley(x, y, r, happy, col) { ctx.save(); ctx.translate(x, y); ctx.fill
   if (!happy) { ctx.fillStyle = '#7fd3ff'; ctx.strokeStyle = INK; ctx.lineWidth = r * 0.06; ctx.beginPath(); ctx.moveTo(r * 0.35, -r * 0.05); ctx.quadraticCurveTo(r * 0.5, r * 0.25, r * 0.35, r * 0.32); ctx.quadraticCurveTo(r * 0.2, r * 0.25, r * 0.35, -r * 0.05); ctx.fill(); ctx.stroke(); } ctx.restore(); }
 function dot(x, y, r, col, s = '') { ctx.save(); ctx.translate(x, y); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.arc(-r * 0.3, -r * 0.3, r * 0.3, 0, 7); ctx.fill(); if (s) txt(s, 0, 2, r * 0.9, '#fff', { lw: 4 }); ctx.restore(); }
 // the vox-pop board: HAPPY (left) | SAD (right); stickers land on fixed slots
-const BX = 640, BY = 770, BW = 400, BH = 420;
-const SADSLOT = [[935, 930], [995, 1010], [880, 1030], [960, 1100], [900, 1140], [990, 1160]], HAPSLOT = [[700, 980], [775, 1060]];
-const STICKS = [T.stick1, T.stick2, T.stick3, T.stick4, T.stick5, T.stick6], HAPS = [T.hap1, T.hap2];
-const sadN = t => STICKS.filter(s => t >= s).length, hapN = t => HAPS.filter(s => t >= s).length;
-function board(t) { const up = eBack(k01(t, T.boardUp, T.boardUp + 0.35)), crack = t >= T.stick6 + 0.02, wob = decay(t, T.stick6, 7, 4) * 0.05 + STICKS.concat(HAPS).reduce((m, s) => m + decay(t, s, 9, 7) * 0.015, 0);
-  if (up <= 0) return; ctx.save(); ctx.translate(BX + BW / 2, 1500); ctx.rotate(wob); ctx.scale(1, up); ctx.translate(-(BX + BW / 2), -1500);
-  for (const lx of [BX + 60, BX + BW - 60]) rect(lx - 12, BY + BH - 10, 24, 1500 - BY - BH + 10, '#6b4a2a', INK, 5);
-  rect(BX - 14, BY - 14, BW + 28, BH + 28, '#f4efe2', INK, 8, 18); rect(BX, BY, BW / 2, BH, '#bff0c4', null, 0); rect(BX + BW / 2, BY, BW / 2, BH, '#bcd9ff', null, 0);
-  ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(BX + BW / 2, BY); ctx.lineTo(BX + BW / 2, BY + BH); ctx.stroke();
-  txt('HAPPY', BX + BW / 4, BY + 50, 58, '#18a34a', { lw: 7, stroke: '#fff' }); txt('SAD', BX + BW * 0.75, BY + 50, 58, '#1d5fd1', { lw: 7, stroke: '#fff' });
-  smiley(BX + BW / 4, BY + 125, 34, true, '#ffd23f'); smiley(BX + BW * 0.75, BY + 125, 34, false, '#9fd0ff');
-  if (t >= T.spider - 1.2) cobweb(BX + 6, BY + 6, k01(t, T.spider - 1.2, T.spider - 0.6)); // dust + web: nobody has touched HAPPY
-  STICKS.forEach((s, i) => { if (t >= s) { const k = eBack(k01(t, s, s + 0.18)); ctx.save(); ctx.translate(...SADSLOT[i]); ctx.scale(k, k); dot(0, 0, 34, '#3b82f6', ':('); ctx.restore(); } });
-  HAPS.forEach((s, i) => { if (t >= s) { const k = eBack(k01(t, s, s + 0.18)); ctx.save(); ctx.translate(...HAPSLOT[i]); ctx.scale(k, k); dot(0, 0, 38, '#22c55e', i ? '85\'' : '30\''); ctx.restore(); } });
-  if (crack) { ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(995, 1160); ctx.lineTo(960, 1080); ctx.lineTo(985, 1020); ctx.lineTo(940, 950); ctx.moveTo(960, 1080); ctx.lineTo(900, 1060); ctx.stroke(); }
-  if (t >= T.spider) { const sy = BY + 20 + eOut(k01(t, T.spider, T.spider + 0.6)) * 130 + Math.sin(t * 4) * 6; ctx.strokeStyle = 'rgba(40,40,40,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(BX + 60, BY + 8); ctx.lineTo(BX + 60, sy); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(BX + 60, sy + 8, 10, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = INK; for (let i = 0; i < 4; i++) for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(BX + 60, sy + 8); ctx.lineTo(BX + 60 + sx * 18, sy + i * 6 - 4); ctx.stroke(); } }
-  // hidden detail: the seagull that landed with Cantona stays on the board
-  if (t >= T.tear) gull(BX + BW - 60, BY - 18 + (t < T.tear + 0.4 ? -200 * (1 - eOut(k01(t, T.tear, T.tear + 0.4))) : 0), t);
-  ctx.restore(); }
-function cobweb(x, y, k) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = k * 0.85; ctx.strokeStyle = '#6b6b6b'; ctx.lineWidth = 2; for (let i = 0; i < 5; i++) { const a = i / 4 * Math.PI / 2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(a) * 110, y + Math.sin(a) * 110); ctx.stroke(); }
-  for (let r = 25; r <= 100; r += 25) { ctx.beginPath(); for (let i = 0; i <= 4; i++) { const a = i / 4 * Math.PI / 2; const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r; i ? ctx.quadraticCurveTo(x + Math.cos(a - 0.2) * r * 0.85, y + Math.sin(a - 0.2) * r * 0.85, px, py) : ctx.moveTo(px, py); } ctx.stroke(); }
-  ctx.fillStyle = 'rgba(120,110,90,.18)'; ctx.fillRect(x + 100, y + 160, 150, 8); ctx.restore(); }
-function gull(x, y, t) { ctx.save(); ctx.translate(x, y); const fl = Math.sin(t * 3) * 0.1; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(0, 0, 34, 20, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(-30, -18, 14, 0, 7); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#ffb21f'; ctx.beginPath(); ctx.moveTo(-42, -18); ctx.lineTo(-60, -14); ctx.lineTo(-42, -12); ctx.fill(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(-32, -21, 2.6, 0, 7); ctx.fill(); ctx.fillStyle = '#9aa3ad'; ctx.beginPath(); ctx.ellipse(8, -6 + fl * 30, 26, 10, -0.2, 0, 7); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = '#ffb21f'; ctx.lineWidth = 4; for (const sx of [-6, 8]) { ctx.beginPath(); ctx.moveTo(sx, 18); ctx.lineTo(sx, 34); ctx.stroke(); } ctx.restore(); }
-// rain cloud over SAD: grows with every sad sticker; rain gets heavier
-function cloud(t) { if (t < T.cloud0) return; const n = sadN(t), sc = (0.45 + n * 0.18) * eBack(k01(t, T.cloud0, T.cloud0 + 0.4)) * (1 + STICKS.reduce((m, s) => m + pulse(t, s, 0.3) * 0.12, 0)), burst = t >= T.burst;
-  const cx = burst ? 540 : lerp(BX + BW * 0.75, 700, k01(n, 2, 6)), cy = burst ? 520 : 600;
-  ctx.save(); ctx.translate(cx, cy + Math.sin(t * 2) * 8); ctx.scale(burst ? 3.2 : sc, burst ? 1.6 : sc); ctx.fillStyle = n >= 4 || burst ? '#5a6272' : '#8d96a6'; ctx.strokeStyle = INK; ctx.lineWidth = 6 / Math.max(1, sc);
-  ctx.beginPath(); for (const [x, y, r] of [[-110, 20, 70], [-40, -30, 90], [60, -20, 85], [130, 25, 65], [10, 40, 80]]) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7); } ctx.fill(); ctx.stroke(); ctx.fill();
-  if (!burst) { ctx.fillStyle = INK; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(sx * 40, 10, 9, 0, 7); ctx.fill(); } ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 60, 30, 1.2 * Math.PI, 1.8 * Math.PI); ctx.stroke(); }
-  ctx.restore(); }
-function rain(t, x0, x1, y0, y1, dens, seed = 3) { if (dens <= 0) return; const R = rng(seed), n = Math.round(dens * 90); ctx.save(); ctx.strokeStyle = 'rgba(190,215,255,.75)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
-  for (let i = 0; i < n; i++) { const x = x0 + R() * (x1 - x0), sp = 1500 + R() * 700, ph = R(); const y = y0 + (((t * sp / (y1 - y0)) + ph) % 1) * (y1 - y0); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 10, y + 46); ctx.stroke(); } ctx.restore(); }
-function rainAmt(t) { if (t >= T.K) return lerp(1.6, 0.4, k01(t, T.umbrella, T.N2 + 1.5)); if (t >= T.burst) return 2.2; const n = sadN(t); return n >= 3 ? 0.4 + (n - 2) * 0.35 : 0; }
-const floodLv = t => t < T.flood ? 0 : eOut(k01(t, T.flood, T.floodEnd)) * 120 - (t >= T.K ? 20 * k01(t, T.N2, T.question) : 0);
-function water(t, y0 = 1500) { const lv = floodLv(t); if (lv <= 0) return; ctx.save(); ctx.fillStyle = 'rgba(70,120,190,.55)'; ctx.beginPath(); ctx.moveTo(-900, 2600); for (let x = -900; x <= 2000; x += 30) ctx.lineTo(x, y0 - lv + Math.sin(x * 0.02 + t * 4) * 10); ctx.lineTo(2000, 2600); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = 'rgba(230,240,255,.8)'; ctx.lineWidth = 5; ctx.beginPath(); for (let x = -900; x <= 2000; x += 30) ctx.lineTo(x, y0 - lv + Math.sin(x * 0.02 + t * 4) * 10); ctx.stroke(); ctx.restore(); }
 function puddle(x, y, t, k = 1) { ctx.save(); ctx.fillStyle = 'rgba(90,130,190,.6)'; ctx.strokeStyle = 'rgba(30,60,110,.6)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(x, y, 150 * k, 26 * k, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
-function splash(x, y, t, t0, s = 1) { const k = k01(t, t0, t0 + 0.6); if (k <= 0 || k >= 1) return; const R = rng(11); ctx.save(); ctx.fillStyle = 'rgba(150,200,255,.9)'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
-  for (let i = 0; i < 16; i++) { const a = -Math.PI * (0.1 + R() * 0.8), v = (300 + R() * 400) * s, px = x + Math.cos(a) * v * k, py = y + Math.sin(a) * v * k + 900 * k * k; ctx.globalAlpha = 1 - k; ctx.beginPath(); ctx.arc(px, py, 10 + R() * 10, 0, 7); ctx.fill(); ctx.stroke(); } ctx.restore(); }
 function mic(x, y, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rect(-9, 0, 18, 90, '#222', INK, 4, 6); rect(-24, -22, 48, 30, RED, INK, 4, 6); txt('365', 0, -7, 22, '#fff', { lw: 3 }); ctx.fillStyle = '#444'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, -40, 24, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
 function umbrella(x, y, k, open = 1, inside = false, col = RED) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 300); ctx.arc(-24, 300, 24, 0, Math.PI); ctx.stroke();
   const w = lerp(40, 340, open); ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(-w, 30); ctx.quadraticCurveTo(-w * 0.9, -150 * open, 0, -170 * open - 20); ctx.quadraticCurveTo(w * 0.9, -150 * open, w, 30);
@@ -210,72 +179,12 @@ function stopwatch(x, y, k, t) { if (k <= 0) return; ctx.save(); ctx.translate(x
   txt(ft ? 'FULL TIME' : '90+' + Math.floor(k01(t, T.stopw, T.fullTime) * 9), 0, 50, ft ? 40 : 46, ft ? '#c0281c' : INK, { lw: 0 }); ctx.restore(); }
 function ballP(x, y, r, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.283; ctx.lineTo(Math.cos(a) * r * 0.38, Math.sin(a) * r * 0.38); } ctx.fill(); ctx.restore(); }
 // Beckham's bend: around the reporter to the SAD panel
-const BEND = k => { const p0 = [-90, 1440], p1 = [260, 700], p2 = [980, 1500], p3 = SADSLOT[4], u = 1 - k; return [u * u * u * p0[0] + 3 * u * u * k * p1[0] + 3 * u * k * k * p2[0] + k * k * k * p3[0], u * u * u * p0[1] + 3 * u * u * k * p1[1] + 3 * u * k * k * p2[1] + k * k * k * p3[1]]; };
 function barnesStripes(q) { const L = lay('barnes'), C = CC.barnes; ctx.save(); const a = W2(q, -C.shoulderW * 0.75, L.shY + 20), b = W2(q, C.shoulderW * 0.75, L.hipY - 10); ctx.beginPath(); ctx.rect(Math.min(a[0], b[0]), a[1], Math.abs(b[0] - a[0]), b[1] - a[1]); ctx.clip();
   ctx.fillStyle = '#111'; const w = 22 * q.s; for (let x = Math.min(a[0], b[0]); x < Math.max(a[0], b[0]); x += w * 2) ctx.fillRect(x, a[1], w, b[1] - a[1]); ctx.restore(); }
 function dinghy(x, y, t, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.rotate(Math.sin(t * 3) * 0.04); ctx.fillStyle = '#ff7a1a'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(0, 0, 240, 60, 0, 0, 7); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#ffb066'; ctx.beginPath(); ctx.ellipse(0, -10, 190, 30, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#111'; for (let i = -3; i <= 3; i++) ctx.fillRect(i * 52 - 10, -40, 20, 80); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.beginPath(); ctx.ellipse(0, 0, 240, 60, 0, 0, 7); ctx.stroke(); ctx.restore(); }
 function tear(x, y, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y + k * 60); ctx.fillStyle = '#7fd3ff'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, -16); ctx.quadraticCurveTo(12, 4, 0, 10); ctx.quadraticCurveTo(-12, 4, 0, -16); ctx.fill(); ctx.stroke(); ctx.restore(); }
 
-// ======================= world =======================
-function street(t) { // red-brick stadium wall, grey Manchester sky, wet pavement (world coords)
-  const sky = ctx.createLinearGradient(0, -300, 0, 900); sky.addColorStop(0, t >= T.burst && t < T.K ? '#4a5060' : '#7b8494'); sky.addColorStop(1, '#c9cdd6'); ctx.fillStyle = sky; ctx.fillRect(-900, -900, 2900, 1900);
-  ctx.fillStyle = '#9a3a2c'; ctx.fillRect(-900, 300, 2900, 1000); ctx.strokeStyle = 'rgba(60,20,14,.45)'; ctx.lineWidth = 3; for (let y = 320; y < 1300; y += 40) { ctx.beginPath(); ctx.moveTo(-900, y); ctx.lineTo(2000, y); ctx.stroke(); for (let x = -900 + ((y / 40) % 2) * 50; x < 2000; x += 100) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 40); ctx.stroke(); } }
-  for (const ax of [-560, -160, 240, 640, 1040, 1440]) { ctx.fillStyle = '#3a2420'; ctx.beginPath(); ctx.moveTo(ax - 120, 1300); ctx.lineTo(ax - 120, 760); ctx.arc(ax, 760, 120, Math.PI, 0); ctx.lineTo(ax + 120, 1300); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.stroke(); }
-  rect(-900, 240, 2900, 70, '#5a1810', INK, 6); txt('THE THEATRE OF SAD DREAMS', 540, 276, 54, GOLD2, { lw: 6 });
-  ctx.fillStyle = '#6d6f78'; ctx.fillRect(-900, 1300, 2900, 1300); ctx.fillStyle = 'rgba(255,255,255,.08)'; for (let i = 0; i < 12; i++) ctx.fillRect(-900 + i * 260, 1300, 120, 1300);
-  ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-900, 1300); ctx.lineTo(2000, 1300); ctx.stroke(); }
-// guest schedule: enter from the right, answer at the mark, sticker, walk to the sad row at the back left
-const ROW = { ronaldo: 70, bruno: 175, fergie: 280, cantona: 385, beckham: 490, rooney: 590 }, ROWY = 1360, ROWK = 0.62;
-const G = { ronaldo: [T.ronIn, T.ronOut], bruno: [T.brIn, T.brOut], fergie: [T.fgIn, T.fgOut], cantona: [T.ecIn, T.ecOut], beckham: [T.dbIn, T.dbOut], rooney: [T.wrIn, T.H + 1.4] };
-const TAG = { ronaldo: 'CRISTIANO RONALDO', bruno: 'BRUNO FERNANDES', fergie: 'SIR ALEX FERGUSON', cantona: 'ERIC CANTONA', beckham: 'DAVID BECKHAM', rooney: 'WAYNE ROONEY' };
-const SUB = { ronaldo: '145 United goals', bruno: 'The no. 8', fergie: '13 league titles', cantona: '4 league titles', beckham: '6 league titles', rooney: 'Record scorer: 253' };
-function rowPos(n, t, t0) { const k = eIO(k01(t, t0, t0 + 0.7)); return { x: lerp(500, ROW[n], k), y: lerp(1520, ROWY, k), k: lerp(1.2, ROWK, k), f: -1, pose: k < 1 ? P.trudge(t) : (t >= T.K ? null : P.slump), expr: null, walking: k < 1 }; }
-function sadExpr(n, t) { return IMGH.has(n) ? (t >= T.turn && t < T.umbrella ? 'angry' : 'cry') : (t >= T.turn && t < T.umbrella ? EX.glare : EX.sad); }
-function rowDraw(t, except) { // the growing row of sad legends (back left), in the rain
-  for (const n of Object.keys(ROW)) { if (n === except) continue; const out = G[n][1]; if (t < out) continue; if (t >= T.K) continue; const p = rowPos(n, t, out), turnK = t >= T.turn ? 1 : 0;
-    const q = CB(n, { x: p.x, y: p.y + (floodLv(t) > 0 ? 0 : 0), k: p.k, f: t >= T.turn && t < T.umbrella ? 1 : p.f, pose: p.pose || P.slump, expr: sadExpr(n, t), life: 0.5 }, t, ROW[n]);
-    if (n === 'cantona') collarFix(q, t, 'cantona'); } }
-function collarFix(q, t, n) { const up = t >= T.collarUp ? (t < T.droop ? eBack(k01(t, T.collarUp, T.collarUp + 0.2)) : 1 - eOut(k01(t, T.droop, T.droop + 0.4)) * 0.85) : 0; if (up <= 0.02) return; const L = lay(n);
-  for (const sx of [-1, 1]) { const b = W2(q, sx * 34, L.shY + 4), tip = W2(q, sx * lerp(44, 62, up), L.shY - lerp(5, 38, up)); ctx.save(); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(tip[0], tip[1]); ctx.lineTo(b[0] + sx * 30 * q.s, b[1] + 8); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); } }
-function repDraw(t, o = {}) { if (t >= T.flood + 0.1) { // floats away on her upturned umbrella
-    const k = k01(t, T.flood + 0.1, T.floodEnd + 0.4), x = lerp(170, -420, k), y = 1500 - floodLv(t) + Math.sin(t * 5) * 8; if (k >= 1) return; ctx.save(); ctx.translate(x, y); ctx.rotate(Math.PI + Math.sin(t * 4) * 0.1); umbrella(0, 0, 0.55, 1, false, '#ffcf1f'); ctx.restore();
-    CB('rep', { x, y: y - 20, k: 1.0, f: 1, pose: P.up, expr: EX.shock }, t); return; }
-  const inK = eOut(k01(t, T.repIn, T.repIn + 0.5)), x = lerp(-200, 170, inK) + (o.dx || 0); const q = CB('rep', { x, y: 1540, k: 1.12, f: 1, pose: inK < 1 ? P.walk(t) : P.mic, expr: (t >= T.ask && t < T.ask + 1.6) ? (Math.sin(t * 22) > 0 ? EX.talk : EX.smile) : EX.smile, label: t >= T.B && t < T.C ? 'REPORTER' : '' }, t, 0.3);
-  const hp = handPos('rep', q, 'f', [60, 150]); mic(hp[0] + 6, hp[1] - 20, 0.25); ANCH.rep = faceAt('rep', q); return q; }
-
-function guest(n, t) { const [tin, tout] = G[n]; if (t < tin || t >= tout) return null; const ent = eOut(k01(t, tin, tin + 0.55)); let o = { x: lerp(1250, 500, ent), y: 1520, k: 1.2, f: -1, pose: ent < 1 ? (n === 'ronaldo' || n === 'rooney' ? P.run(t) : P.walk(t)) : null, expr: IMGH.has(n) ? 'smug' : EX.neutral, label: TAG[n] };
-  if (n === 'ronaldo') { const j = k01(t, T.siuJump, T.siuLand); if (t >= T.siuJump - 0.15 && t < T.siuLand) { o.pose = P.siu; o.hop = Math.sin(j * Math.PI) * 300; o.expr = 'laugh'; o.f = 1; o.lean = j * -0.2; }
-    else if (t >= T.siuLand) { o.sq = 0.12 * decay(t, T.siuLand, 3, 5); o.pose = t >= T.stick1 - 0.35 ? P.slap(k01(t, T.stick1 - 0.35, T.stick1)) : P.slump; o.expr = 'cry'; o.f = t >= T.stick1 - 0.35 ? 1 : -1; o.x = 500 + (t >= T.stick1 - 0.35 ? eOut(k01(t, T.stick1 - 0.35, T.stick1)) * 150 : 0); }
-    o.label = TAG[n]; }
-  if (n === 'bruno') { if (t >= T.appeal && t < T.sigh) { o.pose = P.appeal(t); o.expr = 'shock'; o.f = 1; } else if (t >= T.sigh) { o.pose = t >= T.stick2 - 0.3 ? P.slap(k01(t, T.stick2 - 0.3, T.stick2)) : P.slump; o.expr = 'cry'; o.f = 1; o.x = 500 + eOut(k01(t, T.stick2 - 0.3, T.stick2)) * 150; } }
-  if (n === 'fergie') { o.expr = EX.chew; if (t >= T.watch && t < T.gum) o.pose = P.watch; if (t >= T.fullTime) o.expr = EX.red; if (t >= T.fgSad - 0.1) o.expr = EX.sad; if (t >= T.stick3 - 0.3) { o.pose = P.slap(k01(t, T.stick3 - 0.3, T.stick3)); o.f = 1; o.x = 500 + eOut(k01(t, T.stick3 - 0.3, T.stick3)) * 150; } }
-  if (n === 'cantona') { o.expr = t >= T.droop ? EX.sad : t >= T.look ? EX.cool : EX.cool; o.f = t >= T.look ? 1 : -1; o.lean = t >= T.collarUp && t < T.droop ? -0.06 : 0; if (t >= T.stick4 - 0.3) { o.pose = P.slap(k01(t, T.stick4 - 0.3, T.stick4)); o.x = 500 + eOut(k01(t, T.stick4 - 0.3, T.stick4)) * 150; } }
-  if (n === 'beckham') { const run = eIO(k01(t, tin, T.kick)); o = Object.assign(o, { x: lerp(-330, -150, run), y: 1500, k: 1.1, f: 1, pose: t < T.kick - 0.35 ? P.walk(t) : P.kick(k01(t, T.kick - 0.35, T.kick + 0.1)), expr: t >= T.stick5 ? EX.sad : EX.focus }); if (t >= T.stick5 + 0.1) o.pose = P.slump; }
-  if (n === 'rooney') { const ent2 = eOut(k01(t, tin, T.flip)); o.x = lerp(1250, 560, ent2); o.pose = t < T.flip ? P.run(t) : P.bike(k01(t, T.flip, T.bkick)); if (t >= T.flip && t < T.stick6 + 0.3) { const k = k01(t, T.flip, T.stick6 + 0.3); o.hop = Math.sin(k * Math.PI) * 260; o.lean = -Math.PI * Math.min(1, k * 1.6) * 0.95 * (1 - k01(t, T.stick6, T.stick6 + 0.3)); o.expr = EX.focus; } else if (t >= T.stick6 + 0.3) { o.pose = P.slump; o.expr = EX.sad; } }
-  const q = CB(n, o, t, 1.1); if (n === 'cantona') collarFix(q, t, 'cantona');
-  if (n === 'cantona' && t >= T.tear) { const a = faceAt('cantona', q); tear(a[0] + 30, a[1] + 10, k01(t, T.tear, T.tear + 0.7)); }
-  if (n === 'fergie' && t >= T.gum && t < T.gumPop + 0.25) { const a = faceAt('fergie', q), g = t < T.gumPop ? eOut(k01(t, T.gum, T.gumPop)) : 0; if (g > 0) { ctx.save(); ctx.fillStyle = 'rgba(255,140,190,.92)'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(a[0] - 50, a[1] + 40, 20 + g * 70, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); } else puff(a[0] - 50, a[1] + 40, k01(t, T.gumPop, T.gumPop + 0.25), 0.5, '#ff9ac6'); }
-  ANCH.g = faceAt(n, q); ANCH.gTop = headTop(n, q); return q; }
-
-function streetWorld(t, o = {}) { street(t); cloud(t); board(t); rowDraw(t);
-  if (t >= T.C && t < T.D && t < T.stick1 + 1) puddle(520, 1525, t, 1.1);
-  repDraw(t); for (const n of Object.keys(G)) guest(n, t);
-  if (t >= T.kick && t < T.stick5) { const k = eIO(k01(t, T.kick, T.stick5)), p = BEND(k); ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 10; ctx.setLineDash([18, 16]); ctx.beginPath(); for (let i = 0; i <= 30; i++) { const pp = BEND(k * i / 30); i ? ctx.lineTo(pp[0], pp[1]) : ctx.moveTo(pp[0], pp[1]); } ctx.stroke(); ctx.restore(); ballP(p[0], p[1], 34, t * 20); dot(p[0] + 30, p[1] - 30, 22, '#3b82f6'); }
-  if (t >= T.bkick && t < T.stick6) { const k = eIn(k01(t, T.bkick, T.stick6)), x = lerp(600, SADSLOT[5][0], k), y = lerp(1200, SADSLOT[5][1], k); speedStreaks(x, y, 1, t, 4, 180); dot(x, y, 34, '#3b82f6', ':('); }
-  // the stickers fly from the hand to the board
-  const SL = [['ronaldo', T.stick1], ['bruno', T.stick2], ['fergie', T.stick3], ['cantona', T.stick4]];
-  if (t >= T.burst && t < T.burst + 0.5) splash(540, 600, t, T.burst, 1.4);
-  if (t >= T.siuLand && t < T.siuLand + 0.6) splash(520, 1520, t, T.siuLand, 1.0);
-  water(t); barnesScene(t); rain(t, -600, 1700, -200, 1900, rainAmt(t)); if (t >= T.cloud0 && t < T.burst) rain(t, lerp(BX + BW * 0.75, 700, k01(sadN(t), 2, 6)) - 140, lerp(BX + BW * 0.75, 700, k01(sadN(t), 2, 6)) + 140, 640, 1500, 0.25 + sadN(t) * 0.2, 9);
-  return {}; }
-
-function barnesScene(t) { if (t < T.dinghy || t >= T.K) return; const inK = eOut(k01(t, T.dinghy, T.dinghy + 0.7)), outK = eIn(k01(t, T.paddle, T.paddle + 0.6)), x = lerp(1400, 700, inK) + outK * 900, y = 1500 - floodLv(t) + 30 + Math.sin(t * 3) * 6;
-  const slap = t >= T.hap1 - 0.3 && t < T.hap2 + 0.2, q = CB('barnes', { x: x - 20, y: y - 20, k: 1.05, f: t >= T.paddle ? 1 : -1, pose: t >= T.paddle ? P.paddle(t) : slap ? P.slap(Math.abs(Math.sin((t - T.hap1 + 0.3) * 7))) : t >= T.barnes && t < T.turn ? P.slap(1) : P.stand(t),
-    expr: t >= T.gulp ? EX.gulp : EX.grin, label: t < T.paddle ? 'HARVEY BARNES · NEWCASTLE' : '' }, t, 2.2);
-  barnesStripes(q); dinghy(x, y + 10, t, 0.9); ANCH.barnes = faceAt('barnes', q); }
-
-// B1: LED results board (world: a dark stand at night)
 const RES = [['22 NOV', 'LIVERPOOL', '4–0', 'MAN UTD', T.row1], ['28 NOV', 'MAN UTD', '0–4', 'BRENTFORD', T.row2], ['2 DEC', 'NEWCASTLE', '2–1', 'MAN UTD', T.slam]];
 function ledWorld(t) { ctx.fillStyle = '#0b0e18'; ctx.fillRect(-900, -900, 2900, 3800); const R = rng(4); for (let i = 0; i < 160; i++) { const x = -400 + R() * 1900, y = 1300 + R() * 700; ctx.fillStyle = `rgba(${150 + R() * 80},${40 + R() * 40},${40 + R() * 30},.8)`; ctx.beginPath(); ctx.arc(x, y + Math.sin(t * 3 + i) * 3, 14 + R() * 8, 0, 7); ctx.fill(); }
   rect(20, 560, 1040, 760, '#05060a', '#2a2f3e', 14, 20); ctx.fillStyle = 'rgba(255,80,60,.06)'; for (let y = 580; y < 1310; y += 8) ctx.fillRect(30, y, 1020, 3);
@@ -286,75 +195,159 @@ function ledWorld(t) { ctx.fillStyle = '#0b0e18'; ctx.fillRect(-900, -900, 2900,
   if (t >= T.inarow) stamp('3 IN A ROW', 540, 1430, 120, k01(t, T.inarow, T.inarow + 0.35), '#ff3b30', { rot: -0.05, sub: '19TH · 8 POINTS' });
   return {}; }
 
+// ======================= world (v2): six homes =======================
+// house: legend, relative (who asks), wall, floor, accent, beat start/end, ask time, answer time, cloud time
+const HOUSES = [
+  { n: 'ronaldo', rel: 'georgina', relTag: 'GEORGINA · HIS WIFE', wall: '#efe9e0', floor: '#cdbfae', acc: '#d4af37', t0: T.B, t1: T.C, ask: T.gAsk, ans: T.ronPoint, cl: T.cloud1, deco: 'trophies' },
+  { n: 'bruno', rel: 'ana', relTag: 'ANA · HIS WIFE', wall: '#e6f0f4', floor: '#b9c6cc', acc: '#5aa0c8', t0: T.C, t1: T.D, ask: T.anaAsk, ans: T.pick2, cl: T.cloud2, deco: 'kitchen' },
+  { n: 'fergie', rel: 'darren', relTag: 'DARREN · HIS SON', wall: '#7a4e2e', floor: '#5a3a22', acc: '#c9a26a', t0: T.D, t1: T.E, ask: T.darAsk, ans: T.fgSad, cl: T.cloud3, deco: 'books' },
+  { n: 'cantona', rel: 'rachida', relTag: 'RACHIDA · HIS WIFE', wall: '#e9e2d2', floor: '#a48a6a', acc: '#c0392b', t0: T.E, t1: T.F, ask: T.racAsk, ans: T.droop, cl: T.cloud4, deco: 'easel' },
+  { n: 'beckham', rel: 'victoria', relTag: 'VICTORIA · HIS WIFE', wall: '#d9dbe0', floor: '#8e939c', acc: '#16161a', t0: T.F, t1: T.G, ask: T.vicAsk, ans: T.hit5, cl: T.cloud5, deco: 'lamp' },
+  { n: 'rooney', rel: 'coleen', relTag: 'COLEEN · HIS WIFE', wall: '#f3e3c6', floor: '#b98d5a', acc: '#e8a0b8', t0: T.G, t1: T.H, ask: T.colAsk, ans: T.hit6, cl: T.cloud6, deco: 'photos' } ];
+const SUB = { ronaldo: '145 United goals', bruno: 'The no. 8', fergie: '13 league titles', cantona: '4 league titles', beckham: '6 league titles', rooney: 'Record scorer: 253' };
+const TAG = { ronaldo: 'CRISTIANO RONALDO', bruno: 'BRUNO FERNANDES', fergie: 'SIR ALEX FERGUSON', cantona: 'ERIC CANTONA', beckham: 'DAVID BECKHAM', rooney: 'WAYNE ROONEY' };
+const sadN = t => HOUSES.filter(h => t >= h.ans).length, hapN = t => [T.hap1, T.hap2].filter(s => t >= s).length;
+const STICKS = HOUSES.map(h => h.ans), HAPS = [T.hap1, T.hap2];
+const floodLv = t => t < T.flood ? 0 : eOut(k01(t, T.flood, T.floodEnd)) * 120;
+function water(t, y0 = 1500) { const lv = floodLv(t); if (lv <= 0) return; ctx.save(); ctx.fillStyle = 'rgba(70,120,190,.55)'; ctx.beginPath(); ctx.moveTo(-900, 2600); for (let x = -900; x <= 2000; x += 30) ctx.lineTo(x, y0 - lv + Math.sin(x * 0.02 + t * 4) * 10); ctx.lineTo(2000, 2600); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(230,240,255,.8)'; ctx.lineWidth = 5; ctx.beginPath(); for (let x = -900; x <= 2000; x += 30) ctx.lineTo(x, y0 - lv + Math.sin(x * 0.02 + t * 4) * 10); ctx.stroke(); ctx.restore(); }
+function rain(t, x0, x1, y0, y1, dens, seed = 3) { if (dens <= 0) return; const R = rng(seed), n = Math.round(dens * 90); ctx.save(); ctx.strokeStyle = 'rgba(150,190,255,.85)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  for (let i = 0; i < n; i++) { const x = x0 + R() * (x1 - x0), sp = 1300 + R() * 600, ph = R(); const y = y0 + (((t * sp / (y1 - y0)) + ph) % 1) * (y1 - y0); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 6, y + 40); ctx.stroke(); } ctx.restore(); }
+// indoor rain cloud over the legend: one size bigger in every house (the escalation through-line)
+function homeCloud(x, y, t, i, k) { if (k <= 0) return; const sc = (0.5 + i * 0.16) * eBack(k), big = i >= 4; ctx.save(); ctx.translate(x, y + Math.sin(t * 2 + i) * 8); ctx.scale(sc, sc); ctx.fillStyle = big ? '#5a6272' : '#8d96a6'; ctx.strokeStyle = INK; ctx.lineWidth = 6 / sc;
+  ctx.beginPath(); for (const [cx, cy, r] of [[-110, 20, 70], [-40, -30, 90], [60, -20, 85], [130, 25, 65], [10, 40, 80]]) { ctx.moveTo(cx + r, cy); ctx.arc(cx, cy, r, 0, 7); } ctx.fill(); ctx.stroke(); ctx.fill();
+  ctx.fillStyle = INK; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(sx * 40, 10, 9, 0, 7); ctx.fill(); } ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 60, 30, 1.2 * Math.PI, 1.8 * Math.PI); ctx.stroke(); ctx.restore(); }
+// the two paddles the family member holds up: HAPPY (green) and SAD (blue); the chosen one lifts and glows, the other droops
+let PADSAD = [400, 1000];
+function paddles(x, y, t, ans, happy = false) { if (!happy) PADSAD = [x + 70, y - 10]; const k = ans == null ? 0 : eBack(k01(t, ans, ans + 0.35));
+  [[-70, 'HAPPY', '#bff0c4', '#18a34a', true], [70, 'SAD', '#bcd9ff', '#1d5fd1', false]].forEach(([dx, s, bg, col, hp]) => { const chosen = hp === happy, up = chosen ? k * 60 : -k * 130, rot = chosen ? 0 : (hp ? 1 : -1) * k * 0.35;
+    ctx.save(); ctx.translate(x + dx, y - up); ctx.rotate(rot + Math.sin(t * 2 + dx) * 0.03); rect(-8, 30, 16, 120, '#8a6a42', INK, 4); if (chosen && k > 0.5) { ctx.save(); ctx.globalAlpha = 0.5 * (k - 0.5) * 2; ctx.fillStyle = '#fff6a0'; ctx.beginPath(); ctx.arc(0, -10, 105, 0, 7); ctx.fill(); ctx.restore(); }
+    ctx.fillStyle = bg; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, -10, 72, 0, 7); ctx.fill(); ctx.stroke(); smiley(0, -26, 30, hp, hp ? '#ffd23f' : '#9fd0ff'); txt(s, 0, 32, 30, col, { lw: 4, stroke: '#fff' }); ctx.restore(); }); }
+function tvSet(x, y, t, w = 300) { rect(x - w / 2 - 10, y + 100, w + 20, 18, '#2a2a30', INK, 4); rect(x - 10, y + 118, 20, 60, '#2a2a30', INK, 4); rect(x - w / 2, y - 80, w, 180, '#0a0d16', INK, 8, 10);
+  txt('NEWCASTLE', x - w * 0.3, y - 30, 26, '#e8ecf5', { lw: 0 }); txt('MAN UTD', x + w * 0.3, y - 30, 26, '#ff5a4a', { lw: 0 }); txt('2–1', x, y + 30, 70, '#ffe14a', { lw: 0, font: '"Anton",' + FONT }); txt('FT', x, y + 78, 22, '#9aa3b5', { lw: 0 });
+  ctx.fillStyle = `rgba(120,170,255,${0.05 + 0.04 * Math.sin(t * 7)})`; ctx.fillRect(x - w / 2, y - 80, w, 180); }
+function windowRain(x, y, t, sunny) { rect(x - 110, y - 150, 220, 300, sunny ? '#9fd8ff' : '#5a6575', INK, 8, 8); if (sunny) { ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(x + 40, y - 70, 40, 0, 7); ctx.fill(); } else { ctx.save(); ctx.beginPath(); ctx.rect(x - 110, y - 150, 220, 300); ctx.clip(); rain(t, x - 110, x + 110, y - 150, y + 150, 0.3, 7); ctx.restore(); }
+  ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x, y - 150); ctx.lineTo(x, y + 150); ctx.moveTo(x - 110, y); ctx.lineTo(x + 110, y); ctx.stroke(); }
+function sofa(x, y, col) { rect(x - 190, y - 170, 380, 110, col, INK, 7, 30); rect(x - 220, y - 110, 440, 110, col, INK, 7, 24); rect(x - 230, y - 150, 60, 150, shadeOf(col), INK, 7, 20); rect(x + 170, y - 150, 60, 150, shadeOf(col), INK, 7, 20); }
+function deco(h, t, x = 0) { const d = h.deco; ctx.save();
+  if (d === 'trophies') { rect(60, 640, 300, 16, '#c9b89a', INK, 4); for (let i = 0; i < 5; i++) { const tx = 95 + i * 58; ctx.fillStyle = '#e8c547'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(tx - 18, 590); ctx.lineTo(tx + 18, 590); ctx.lineTo(tx + 8, 618); ctx.lineTo(tx - 8, 618); ctx.closePath(); ctx.fill(); ctx.stroke(); rect(tx - 10, 618, 20, 22, '#b89a3a', INK, 3); } }
+  if (d === 'kitchen') { for (let y = 520; y < 900; y += 50) for (let x0 = 40; x0 < 420; x0 += 50) rect(x0, y, 48, 48, (x0 + y) % 100 ? '#f6fbfd' : '#d8ecf4', 'rgba(0,0,0,.15)', 2); rect(60, 600, 120, 90, '#fff', INK, 4, 4); ctx.fillStyle = '#ff6b6b'; ctx.fillRect(80, 620, 30, 40); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.arc(150, 640, 18, 0, 7); ctx.fill(); }
+  if (d === 'books') { for (let r = 0; r < 4; r++) { rect(40, 470 + r * 110, 400, 12, '#4a2e18', INK, 3); for (let i = 0; i < 12; i++) rect(48 + i * 32, 470 + r * 110 - 80 + (i % 3) * 8, 26, 80 - (i % 3) * 8, ['#8a2a2a', '#2a4a7a', '#c9a26a', '#3a6a3a'][(i + r) % 4], INK, 2); } }
+  if (d === 'easel') { ctx.strokeStyle = '#6b4a2a'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(160, 1300); ctx.lineTo(240, 700); ctx.lineTo(320, 1300); ctx.stroke(); rect(130, 640, 220, 260, '#fff', INK, 6); ctx.fillStyle = '#c0392b'; ctx.beginPath(); ctx.arc(200, 740, 50, 0, 7); ctx.fill(); ctx.fillStyle = '#2a4a7a'; ctx.fillRect(220, 780, 100, 90); ctx.fillStyle = '#ffd23f'; ctx.beginPath(); ctx.moveTo(150, 880); ctx.lineTo(240, 820); ctx.lineTo(300, 880); ctx.fill(); }
+  if (d === 'lamp') { ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(480, 1500); ctx.lineTo(480, 830); ctx.stroke(); ctx.fillStyle = '#f4efe2'; ctx.beginPath(); ctx.moveTo(420, 830); ctx.lineTo(540, 830); ctx.lineTo(510, 740); ctx.lineTo(450, 740); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  if (d === 'photos') { [[90, 560, '#ffd23f'], [250, 600, '#e8a0b8'], [120, 760, '#9fd0ff'], [300, 780, '#7ee29a']].forEach(([px, py, c], i) => { ctx.save(); ctx.translate(px, py); ctx.rotate((i - 1.5) * 0.06); rect(-60, -50, 120, 100, '#fff', INK, 5, 4); ctx.fillStyle = c; ctx.fillRect(-48, -38, 96, 76); smiley(0, 0, 22, true, '#f2c9a6'); ctx.restore(); }); }
+  ctx.restore(); }
+function homeSet(h, t, o = {}) { ctx.fillStyle = h.wall; ctx.fillRect(-900, -900, 2900, 2400); ctx.fillStyle = 'rgba(0,0,0,.05)'; for (let x = -900; x < 2000; x += 90) ctx.fillRect(x, -900, 45, 2400);
+  rect(-900, 1440, 2900, 30, shadeOf(h.wall), INK, 5); ctx.fillStyle = h.floor; ctx.fillRect(-900, 1470, 2900, 1300); ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = 3; for (let x = -900; x < 2000; x += 120) { ctx.beginPath(); ctx.moveTo(x, 1470); ctx.lineTo(x - 300, 2700); ctx.stroke(); }
+  windowRain(900, 720, t, !!o.sunny); deco(h, t); tvSet(560, 760, t, 300); if (!o.noSofa) sofa(880, 1500, h.acc === '#16161a' ? '#5a5f6a' : h.acc); }
+// one house: relative (left) asks, legend (right) answers; returns anchors
+function houseScene(i, t, o = {}) { const h = HOUSES[i], ask = t >= h.ask && t < h.ask + 1.6, d = t - h.t0; homeSet(h, t);
+  const relQ = CB(h.rel, { x: 230, y: 1530, k: 1.1, f: 1, pose: { bArm: [-18, -8], fArm: [70, 105], bLeg: [-8, -4], fLeg: [8, 4] }, expr: t >= h.ans ? EX.sad : ask ? (Math.sin(t * 20) > 0 ? EX.talk : EX.smile) : EX.smile, label: h.relTag, labSize: 50,
+    post: h.rel === 'victoria' ? R => { ctx.fillStyle = '#111'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(-R * 0.75, -R * 0.12, R * 0.62, R * 0.3, R * 0.12); ctx.roundRect(R * 0.13, -R * 0.12, R * 0.62, R * 0.3, R * 0.12); ctx.fill(); } : null }, t, i);
+  const fa0 = faceAt(h.rel, relQ); paddles(fa0[0] + 200, fa0[1] + 30, t, t >= h.ans ? h.ans : null); ANCH.rel = faceAt(h.rel, relQ);
+  const lq = legend(h, i, t); ANCH.leg = faceAt(h.n, lq); ANCH.legTop = headTop(h.n, lq);
+  homeCloud(ANCH.legTop[0] - 20, ANCH.legTop[1] - 150, t, i, k01(t, h.cl, h.cl + 0.5)); if (t >= h.cl) rain(t, ANCH.legTop[0] - 120 - i * 15, ANCH.legTop[0] + 80 + i * 15, ANCH.legTop[1] - 100, 1500, 0.15 + i * 0.06, 13 + i);
+  return {}; }
+function legend(h, i, t) { const n = h.n; let o = { x: 760, y: 1530, k: 1.15, f: -1, pose: null, expr: IMGH.has(n) ? 'deadpan' : EX.neutral, label: TAG[n] };
+  if (n === 'ronaldo') { if (t >= T.tvLook && t < T.ronPoint) { o.expr = 'shock'; o.f = -1; } if (t >= T.ronPoint) { o.pose = P.slap(eOut(k01(t, T.ronPoint, T.ronPoint + 0.6)) * 0.7); o.expr = 'deadpan'; } if (t >= T.ronSad) o.expr = 'cry'; }
+  if (n === 'bruno') { if (t >= T.appeal && t < T.sigh) { o.pose = P.appeal(t); o.expr = 'shock'; o.f = -1; o.x = 700; } else if (t >= T.sigh) { o.pose = t >= T.pick2 ? P.slap(0.7) : P.slump; o.expr = 'cry'; } }
+  if (n === 'fergie') { o.expr = EX.chew; if (t >= T.watch && t < T.gum) o.pose = P.watch; if (t >= T.fullTime) o.expr = EX.red; if (t >= T.fgSad - 0.1) { o.expr = EX.sad; o.pose = P.slump; } }
+  if (n === 'cantona') { o.expr = t >= T.droop ? EX.sad : EX.cool; o.lean = t >= T.collarUp && t < T.droop ? -0.06 : 0; if (t >= T.droop) o.pose = P.slump; }
+  if (n === 'beckham') { o.pose = t < T.kick - 0.35 ? null : t < T.hit5 + 0.3 ? P.kick(k01(t, T.kick - 0.35, T.kick + 0.1)) : P.slump; o.f = -1; o.expr = t >= T.sad5 ? EX.sad : EX.focus; }
+  if (n === 'rooney') { if (t >= T.bkick - 0.4 && t < T.hit6 + 0.4) { const k = k01(t, T.bkick - 0.4, T.hit6 + 0.4); o.pose = P.bike(k01(t, T.bkick - 0.4, T.bkick)); o.hop = Math.sin(k * Math.PI) * 220; o.lean = Math.PI * Math.min(1, k * 1.6) * 0.9 * (1 - k01(t, T.hit6, T.hit6 + 0.4)); o.expr = EX.focus; } else if (t >= T.hit6 + 0.4) { o.pose = P.slump; o.expr = EX.sad; } }
+  const q = CB(n, o, t, i * 1.3); if (n === 'cantona') collarFix(q, t, 'cantona');
+  if (n === 'cantona' && t >= T.tear) { const a = faceAt('cantona', q); tear(a[0] - 30, a[1] + 10, k01(t, T.tear, T.tear + 0.8)); }
+  if (n === 'ronaldo' && t >= T.ronCry) { const a = faceAt('ronaldo', q); for (const sx of [-1, 1]) { ctx.save(); ctx.strokeStyle = 'rgba(127,211,255,.9)'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); const u = (t * 3) % 1; ctx.moveTo(a[0] + sx * 40, a[1]); ctx.quadraticCurveTo(a[0] + sx * 140, a[1] - 60, a[0] + sx * (160 + u * 40), a[1] + 120 * u); ctx.stroke(); ctx.restore(); } }
+  if (n === 'fergie' && t >= T.gum && t < T.gumPop + 0.25) { const a = faceAt('fergie', q), g = t < T.gumPop ? eOut(k01(t, T.gum, T.gumPop)) : 0; if (g > 0) { ctx.save(); ctx.fillStyle = 'rgba(255,140,190,.92)'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(a[0] + 50, a[1] + 40, 20 + g * 70, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); } else puff(a[0] + 50, a[1] + 40, k01(t, T.gumPop, T.gumPop + 0.25), 0.5, '#ff9ac6'); }
+  // Beckham's cushion bends around the lamp onto the SAD paddle; Rooney's slipper flies up onto it
+  if (n === 'beckham' && t >= T.kick && t < T.hit5) { const k = eIO(k01(t, T.kick, T.hit5)), u = 1 - k, p0 = [700, 1440], p1 = [620, 600], p2 = [420, 640], p3 = PADSAD; const x = u * u * u * p0[0] + 3 * u * u * k * p1[0] + 3 * u * k * k * p2[0] + k * k * k * p3[0], y = u * u * u * p0[1] + 3 * u * u * k * p1[1] + 3 * u * k * k * p2[1] + k * k * k * p3[1];
+    ctx.save(); ctx.translate(x, y); ctx.rotate(t * 9); rect(-40, -30, 80, 60, '#e8c547', INK, 5, 14); ctx.restore(); }
+  if (n === 'rooney' && t >= T.bkick && t < T.hit6) { const k = eIn(k01(t, T.bkick, T.hit6)); ctx.save(); ctx.translate(lerp(760, PADSAD[0], k), lerp(1000, PADSAD[1], k) - Math.sin(k * Math.PI) * 200); ctx.rotate(t * 14); ctx.fillStyle = '#7ab0e8'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(0, 0, 55, 24, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  return q; }
+function collarFix(q, t, n) { const up = t >= T.collarUp ? (t < T.droop ? eBack(k01(t, T.collarUp, T.collarUp + 0.2)) : 1 - eOut(k01(t, T.droop, T.droop + 0.5)) * 0.85) : 0; if (up <= 0.02) return; const L = lay(n);
+  for (const sx of [-1, 1]) { const b = W2(q, sx * 34, L.shY + 4), tip = W2(q, sx * lerp(44, 62, up), L.shY - lerp(5, 38, up)); ctx.save(); ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(tip[0], tip[1]); ctx.lineTo(b[0] + sx * 30 * q.s, b[1] + 8); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); } }
+function floodScene(t) { houseScene(5, t); water(t); if (t >= T.burst && t < T.burst + 0.6) splash(760, 700, t, T.burst, 1.4); rain(t, -300, 1400, -200, 1700, t >= T.burst ? 1.6 : 0, 31); }
+function barnesHome(t) { // bright, sunny, black-and-white bunting, confetti; HAPPY paddle up twice
+  ctx.fillStyle = '#fff4c2'; ctx.fillRect(-900, -900, 2900, 2400); ctx.fillStyle = '#e9c98a'; ctx.fillRect(-900, 1470, 2900, 1300); rect(-900, 1440, 2900, 30, '#e0c080', INK, 5); windowRain(860, 720, t, true); tvSet(520, 760, t, 300);
+  for (let i = 0; i < 12; i++) { const bx = -40 + i * 100; ctx.fillStyle = i % 2 ? '#111' : '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bx, 440 + Math.sin(i) * 6); ctx.lineTo(bx + 100, 440 + Math.sin(i + 1) * 6); ctx.lineTo(bx + 50, 520); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  const jig = t >= T.dance ? Math.abs(Math.sin(t * 9)) * 40 : 0; const q = CB('barnes', { x: 560, y: 1530, k: 1.2, f: 1, hop: jig, pose: t >= T.dance ? P.up : t >= T.hap1 - 0.2 ? P.slap(1) : P.stand(t), expr: EX.grin, label: 'HARVEY BARNES · NEWCASTLE' }, t, 2.2);
+  barnesStripes(q); const hp = handPos('barnes', q, 'f', [120, 135]); if (t >= T.hap1 - 0.2 && t < T.dance) { const bf = faceAt('barnes', q); paddles(bf[0] + 260, bf[1] - 40, t, T.hap1, true); } ANCH.barnes = faceAt('barnes', q);
+  [T.hap1, T.hap2].forEach((s, i) => { if (t >= s && t < T.dance + 2) { const k = eBack(k01(t, s, s + 0.3)); ctx.save(); ctx.translate(300 + i * 110, 1300); ctx.scale(k, k); dot(0, 0, 46, '#22c55e', i ? "85'" : "30'"); ctx.restore(); } });
+  confetti(540, 700, k01(t, T.confetti, T.confetti + 2.2), 50, 700, 9); confetti(540, 600, k01(t, T.dance, T.dance + 1.4), 40, 600, 17); }
+// finale: 2x3 grid of the six homes; in each, the family member hugs the legend (staggered)
+function hugTile(i, t) { const h = HOUSES[i], hk = eIO(k01(t, T.hug1 + i * 0.45, T.hug1 + i * 0.45 + 0.6)); homeSet(h, t, { noSofa: false });
+  const lx = lerp(760, 640, hk), rx = lerp(230, 470, hk), dry = t >= T.rainStop;
+  CB(h.rel, { x: rx, y: 1530, k: 1.1, f: 1, pose: hk > 0.5 ? P.hug : P.stand(t), expr: hk > 0.5 ? EX.smile : EX.sad,
+    post: h.rel === 'victoria' ? R => { ctx.fillStyle = '#111'; ctx.beginPath(); ctx.roundRect(-R * 0.75, -R * 0.12, R * 0.62, R * 0.3, R * 0.12); ctx.roundRect(R * 0.13, -R * 0.12, R * 0.62, R * 0.3, R * 0.12); ctx.fill(); } : null }, t, i);
+  const q = CB(h.n, { x: lx, y: 1530, k: 1.15, f: -1, pose: hk > 0.5 ? P.hug : P.slump, expr: IMGH.has(h.n) ? (t >= T.question ? 'smug' : 'cry') : (t >= T.question ? EX.smile : EX.sad) }, t, i * 1.3); if (h.n === 'cantona') collarFix(q, t + 99, 'cantona');
+  const top = headTop(h.n, q), ck = 1 - eIO(k01(t, T.rainStop + i * 0.15, T.rainStop + i * 0.15 + 0.6)); homeCloud(top[0] - 20, top[1] - 150 - (1 - ck) * 300, t, i, ck); if (!dry) rain(t, top[0] - 150, top[0] + 110, top[1] - 100, 1500, 0.3, 40 + i);
+  if (hk > 0.6) { const a = faceAt(h.n, q); heart(a[0] - 80, a[1] - 160 - Math.sin(t * 3 + i) * 10, 30 * eBack(k01(t, T.hug1 + i * 0.45 + 0.4, T.hug1 + i * 0.45 + 0.8))); }
+  if (t >= T.rainStop + 0.6) { ctx.save(); ctx.globalAlpha = 0.5 * k01(t, T.rainStop + 0.6, T.rainStop + 1.4); ctx.fillStyle = '#fff3a0'; ctx.beginPath(); ctx.arc(900, 600, 220, 0, 7); ctx.fill(); ctx.restore(); } }
+function heart(x, y, r, col = '#ff3b6b') { if (r <= 0) return; ctx.save(); ctx.translate(x, y); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2, r * 0.12); ctx.beginPath(); ctx.moveTo(0, r * 0.35); ctx.bezierCurveTo(-r * 1.2, -r * 0.4, -r * 0.4, -r * 1.2, 0, -r * 0.45); ctx.bezierCurveTo(r * 0.4, -r * 1.2, r * 1.2, -r * 0.4, 0, r * 0.35); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function splash(x, y, t, t0, s = 1) { const k = k01(t, t0, t0 + 0.6); if (k <= 0 || k >= 1) return; const R = rng(11); ctx.save(); ctx.fillStyle = 'rgba(150,200,255,.9)'; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  for (let i = 0; i < 16; i++) { const a = -Math.PI * (0.1 + R() * 0.8), v = (300 + R() * 400) * s, px = x + Math.cos(a) * v * k, py = y + Math.sin(a) * v * k + 900 * k * k; ctx.globalAlpha = 1 - k; ctx.beginPath(); ctx.arc(px, py, 10 + R() * 10, 0, 7); ctx.fill(); ctx.stroke(); } ctx.restore(); }
 // ======================= camera =======================
 let CAM = { type: 'wide', x: 540, y: 960, z: 1, rot: 0 }; const ANCH = {};
 function shoot(type, x, y, z, rot, draw) { CAM = { type, x, y, z, rot: rot || 0 }; const sy = type === 'low' ? 1.12 : 1; ctx.save(); ctx.translate(540, 960); ctx.rotate(rot || 0); ctx.scale(z, z * sy); ctx.translate(-x, -y); const r = draw() || {};
   for (const k in ANCH) if (!k.startsWith('S_')) ANCH['S_' + k] = toS(ANCH[k][0], ANCH[k][1]); ctx.restore(); return r; }
 function toS(wx, wy) { const c = CAM, sy = c.type === 'low' ? 1.12 : 1, dx = (wx - c.x) * c.z, dy = (wy - c.y) * c.z * sy, r = c.rot; return [540 + dx * Math.cos(r) - dy * Math.sin(r), 960 + dx * Math.sin(r) + dy * Math.cos(r)]; }
 const above = (key, dy = 0, dx = 0) => { const a = ANCH['S_' + key] || [540, 900]; return [a[0] + dx, a[1] + dy]; };
-function frame(t) { const dr = Math.sin(t * 1.3) * 10, dy = Math.cos(t * 1.1) * 6;
-  if (t < T.B) { const e = eIO(k01(t, T.pull, T.pullEnd)), z = lerp(2.3, 0.98, e) + 0.05 * k01(t, T.inarow, T.B); shoot('xcu', lerp(540, 540, e), lerp(1160, 1000, e), z, 0, () => ledWorld(t)); }
-  else if (t < T.C) shoot('wide', 560 + dr * 0.3, 1120 + dy * 0.3, 0.98 + 0.05 * k01(t, T.B, T.C), 0, () => streetWorld(t));
-  else if (t < T.D) { const jump = pulse(t, T.siuJump - 0.1, 0.7); shoot('low', 600 + dr * 0.3, 1190 - jump * 120, 1.05 + 0.06 * pulse(t, T.siuLand, 0.4), 0, () => streetWorld(t)); }
-  else if (t < T.E) shoot('cu', lerp(560, 640, eIO(k01(t, T.sigh, T.stick2))), 1020, 1.35, 0, () => streetWorld(t));
-  else if (t < T.F) shoot('dutch', 600 + dr * 0.3, 1060, 1.2 + 0.12 * pulse(t, T.fullTime, 0.5), -0.07, () => streetWorld(t));
-  else if (t < T.G) { const push = eIO(k01(t, T.ecIn + 0.3, T.collarUp)); shoot('xcu', lerp(560, 520, push), lerp(1080, 1110, push), lerp(1.3, 1.6, push) - 0.3 * eIO(k01(t, T.droop + 0.3, T.stick4)), 0, () => streetWorld(t)); }
-  else if (t < T.H) { const k = eIO(k01(t, T.kick, T.stick5)); shoot('wide', lerp(160, 560, k) + dr * 0.2, 1080, lerp(0.85, 0.92, k), 0, () => streetWorld(t)); }
-  else if (t < T.I) shoot('low', 620 + dr * 0.3, 1120 - 60 * pulse(t, T.flip, 0.6), 1.0 + 0.08 * pulse(t, T.burst, 0.5), 0.02, () => streetWorld(t));
-  else if (t < T.J) shoot('high', lerp(500, 420, eIO(k01(t, T.I, T.zero))), lerp(1080, 1020, eIO(k01(t, T.I, T.zero))), lerp(0.95, 1.25, eIO(k01(t, T.I, T.zero))), 0, () => streetWorld(t));
-  else if (t < T.K) shoot('dutch', 560 + dr * 0.3, 1100, 0.92 + 0.06 * pulse(t, T.turn, 0.6), 0.06, () => streetWorld(t));
-  else { const push = eIO(k01(t, T.arm, T.question)); shoot('wide', lerp(420, 380, push), lerp(1120, 1080, push), lerp(1.05, 1.2, push), 0, () => huddleWorld(t)); } }
-
-function huddleWorld(t) { street(t); cloud(t); board(t); water(t);
-  const ord = ['rooney', 'beckham', 'ronaldo', 'bruno', 'cantona', 'fergie'], sq = eIO(k01(t, T.umbrella, T.huddle + 0.4));
-  ord.forEach((n, i) => { const x0 = 100 + i * 120, x1 = 170 + i * 85, x = lerp(x0, x1, sq), y = 1530 + (i % 2) * 20, f = i < 3 ? 1 : -1;
-    let pose = P.slump, ex = IMGH.has(n) ? 'cry' : EX.sad; if (n === 'fergie') pose = P.umb; if (n === 'ronaldo' && t >= T.arm) pose = P.hug; if (t >= T.question) ex = IMGH.has(n) ? 'deadpan' : EX.smile;
-    const q = CB(n, { x, y, k: 0.95, f, pose, expr: ex, label: t < T.huddle + 0.6 ? '' : '' }, t, i); if (n === 'cantona') collarFix(q, t + 99, 'cantona');
-    if (n === 'fergie') { const hp = handPos('fergie', q, 'f', P.umb.fArm); umbrella(lerp(hp[0], 430, sq), lerp(hp[1] - 40, 860, sq), eBack(k01(t, T.umbrella, T.umbrella + 0.4)) * 1.25, eOut(k01(t, T.umbrella, T.umbrella + 0.5))); } });
-  rain(t, -600, 1700, -200, 1900, rainAmt(t), 21); return {}; }
+function frame(t) { const dr = Math.sin(t * 1.3) * 8, dy = Math.cos(t * 1.1) * 5;
+  if (t < T.B) { const e = eIO(k01(t, T.pull, T.pullEnd)), z = lerp(2.3, 0.98, e) + 0.05 * k01(t, T.inarow, T.B); shoot('xcu', 540, lerp(1160, 1000, e), z, 0, () => ledWorld(t)); }
+  else if (t < T.C) { const p = eIO(k01(t, T.ronPoint, T.ronCry)); shoot('wide', lerp(500, 600, p) + dr * 0.3, lerp(1150, 1100, p) + dy * 0.3, lerp(0.95, 1.15, p), 0, () => houseScene(0, t)); }
+  else if (t < T.D) { const p = eIO(k01(t, T.appeal, T.sigh)); shoot('cu', lerp(480, 620, p), lerp(1120, 1060, p), lerp(1.05, 1.3, p), 0, () => houseScene(1, t)); }
+  else if (t < T.E) shoot('dutch', 520 + dr * 0.3, 1110, 1.0 + 0.1 * pulse(t, T.fullTime, 0.6) + 0.12 * k01(t, T.gum, T.cloud3), -0.06, () => houseScene(2, t));
+  else if (t < T.F) { const p = eIO(k01(t, T.collarUp - 0.4, T.collarUp + 0.2)), b = eIO(k01(t, T.tear + 0.4, T.cloud4 + 0.4)); shoot('xcu', lerp(500, 720, p) - b * 180, lerp(1130, 1040, p) + b * 80, lerp(0.98, 1.55, p) - b * 0.5, 0, () => houseScene(3, t)); }
+  else if (t < T.G) { const k = eIO(k01(t, T.kick, T.hit5)); shoot('wide', lerp(560, 440, k) + dr * 0.2, 1120, lerp(0.95, 0.9, k), 0, () => houseScene(4, t)); }
+  else if (t < T.H) shoot('low', 520 + dr * 0.3, 1140 - 60 * pulse(t, T.bkick, 0.6), 0.95 + 0.08 * pulse(t, T.burst, 0.5) - 0.06 * k01(t, T.flood, T.floodEnd), 0.02, () => floodScene(t));
+  else if (t < T.I) shoot('dutch', 560 + dr * 0.3, 1120, 0.98 + 0.08 * k01(t, T.H, T.dance) + 0.05 * pulse(t, T.hap2, 0.5), 0.05, () => barnesHome(t));
+  else splitHugs(t); }
+function splitHugs(t) { const zin = eOut(k01(t, T.I, T.I + 0.5)); ctx.fillStyle = '#fffaf0'; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 6; i++) { const cx = (i % 2) * 540, cy = Math.floor(i / 2) * 640, z = 0.52 * lerp(1.2, 1, zin); ctx.save(); ctx.beginPath(); ctx.rect(cx + 6, cy + 6, 528, 628); ctx.clip();
+    ctx.translate(cx + 270, cy + 330); ctx.scale(z, z); ctx.translate(-500, -1120); hugTile(i, t); ctx.restore(); }
+  ctx.strokeStyle = '#fffaf0'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(540, 0); ctx.lineTo(540, 1920); ctx.moveTo(0, 640); ctx.lineTo(1080, 640); ctx.moveTo(0, 1280); ctx.lineTo(1080, 1280); ctx.stroke(); }
 
 // ======================= overlays & HUD =======================
 function overlay(t) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (t >= T.slam && t < T.slam + 0.12) { ctx.fillStyle = 'rgba(255,240,200,.5)'; ctx.fillRect(0, 0, W, H); }
   if (t >= T.burst && t < T.burst + 0.1) { ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillRect(0, 0, W, H); }
   if (t >= T.fullTime && t < T.fullTime + 0.1) { ctx.fillStyle = 'rgba(255,60,60,.3)'; ctx.fillRect(0, 0, W, H); }
-  if (t >= T.zero && t < T.J) { const k = k01(t, T.zero, T.zero + 0.3); ctx.fillStyle = `rgba(0,0,0,${0.45 * k})`; ctx.fillRect(0, 0, W, H); }
+  if (t >= T.H && t < T.I) { ctx.fillStyle = `rgba(255,220,120,${0.12 * k01(t, T.sun, T.sun + 0.6)})`; ctx.fillRect(0, 0, W, H); }
   if (t >= T.CTA) { ctx.fillStyle = `rgba(5,8,20,${0.5 * k01(t, T.CTA, T.CTA + 0.3)})`; ctx.fillRect(0, 0, W, H); }
   ctx.restore(); }
-function tally(t) { if (t < T.tallyIn || t >= T.CTA) return; const k = eBack(k01(t, T.tallyIn, T.tallyIn + 0.35)), s = sadN(t), h = hapN(t); ctx.save(); ctx.translate(165, 420); ctx.scale(k * 0.8, k * 0.8);
+const TALLY_IN = T.B + 0.5;
+function tally(t) { if (t < TALLY_IN || t >= T.I) return; const k = eBack(k01(t, TALLY_IN, TALLY_IN + 0.35)), s = sadN(t), h = hapN(t); ctx.save(); ctx.translate(165, 420); ctx.scale(k * 0.8, k * 0.8);
   rect(-160, -110, 320, 220, 'rgba(10,14,30,.9)', '#fff', 6, 20); txt('THE VOTE', 0, -78, 38, '#ffd23f', { lw: 0 });
   const bs = STICKS.concat(HAPS).reduce((m, x) => m + pulse(t, x, 0.3) * 0.25, 0);
   txt('SAD', -70, -18, 44, '#9fd0ff', { lw: 0 }); txt(String(s), -70, 52, 110 * (1 + (STICKS.some(x => pulse(t, x, 0.3) > 0) ? bs : 0)), '#9fd0ff', { lw: 0, font: '"Anton",' + FONT });
   txt('HAPPY', 75, -18, 44, '#7ee29a', { lw: 0 }); txt(String(h), 75, 52, 110 * (1 + (HAPS.some(x => pulse(t, x, 0.3) > 0) ? bs : 0)), '#7ee29a', { lw: 0, font: '"Anton",' + FONT }); ctx.restore(); }
-function tags2(t) { // big subtitle tag under the name: one career fact per legend
-  for (const n of Object.keys(G)) { const [tin] = G[n], tEnd = [T.stick1, T.stick2, T.stick3, T.stick4, T.stick5, T.stick6][Object.keys(G).indexOf(n)]; if (t < tin + 0.4 || t >= tEnd) continue; const k = eBack(k01(t, tin + 0.4, tin + 0.7));
-    ctx.save(); ctx.translate(540, 1700); ctx.scale(k, k); rect(-300, -42, 600, 84, '#fffaf0', INK, 6, 16); txt(SUB[n], 0, 4, 54, RED, { lw: 0 }); ctx.restore(); }
-  if (t >= T.dinghy + 0.5 && t < T.paddle) { const k = eBack(k01(t, T.dinghy + 0.5, T.dinghy + 0.8)); ctx.save(); ctx.translate(540, 1700); ctx.scale(k, k); rect(-330, -42, 660, 84, '#fffaf0', INK, 6, 16); txt("2 goals: 30' and 85'", 0, 4, 54, '#111', { lw: 0 }); ctx.restore(); } }
+function tags2(t) { // one career fact per legend, while his family member waits for the answer
+  HOUSES.forEach(h => { if (t < h.t0 + 0.5 || t >= h.ans) return; const k = eBack(k01(t, h.t0 + 0.5, h.t0 + 0.8)); ctx.save(); ctx.translate(540, 1700); ctx.scale(k, k); rect(-300, -42, 600, 84, '#fffaf0', INK, 6, 16); txt(SUB[h.n], 0, 4, 54, RED, { lw: 0 }); ctx.restore(); });
+  if (t >= T.H + 0.5 && t < T.I) { const k = eBack(k01(t, T.H + 0.5, T.H + 0.8)); ctx.save(); ctx.translate(540, 1700); ctx.scale(k, k); rect(-330, -42, 660, 84, '#fffaf0', INK, 6, 16); txt("2 goals: 30' and 85'", 0, 4, 54, '#111', { lw: 0 }); ctx.restore(); } }
 function pops(t) {
   popAt(t, T.slam, 0.5, 'THUD', [540, 760], '#fff', 110);
-  if (t >= T.ask && t < T.ask + 1.9) { const a = above('rep'); bubble(['Happy…', 'or sad?'], 560, 640, 76, { pop: k01(t, T.ask, T.ask + 0.15), tail: [a[0] + 30, a[1] - 60] }); }
-  popAt(t, T.siuLand - 0.35, 0.6, 'SIUUU!', [560, 560], '#ffd23f', 150); popAt(t, T.siuLand, 0.5, 'SPLOSH', [560, 1520], '#9fd0ff', 100);
-  if (t >= T.ronSad && t < T.stick1) { const a = above('g'); bubble('Sad.', 760, 640, 90, { pop: k01(t, T.ronSad, T.ronSad + 0.15), tail: [a[0] + 20, a[1] - 90] }); }
-  if (t >= T.appeal && t < T.sigh) { const a = above('g'); bubble('?!', 820, 600, 110, { pop: k01(t, T.appeal, T.appeal + 0.15), tail: [a[0] + 20, a[1] - 90] }); }
-  popAt(t, T.sigh, 0.6, 'SIIIGH', [560, 620], '#cfe3ff', 80);
-  if (t >= T.watch && t < T.fullTime + 0.6) stopwatch(800, 560, eBack(k01(t, T.stopw, T.stopw + 0.3)), t); if (t >= T.watch && t < T.stopw + 0.6) card('Fergie time?', 300, 560, 64, { pop: k01(t, T.watch, T.watch + 0.2), bg: '#fff3b0', rot: -0.05 });
-  popAt(t, T.fullTime, 0.6, 'BZZZT!', [800, 790], '#ff6b6b', 100); popAt(t, T.gumPop, 0.4, 'POP', [380, 760], '#ff9ac6', 90);
-  if (t >= T.fgSad && t < T.stick3) { const a = above('g'); bubble('Very sad.', 760, 600, 84, { pop: k01(t, T.fgSad, T.fgSad + 0.15), tail: [a[0] + 20, a[1] - 90] }); }
-  popAt(t, T.collarUp, 0.5, 'FLIP', [800, 640], '#fff', 100); popAt(t, T.droop, 0.6, 'flop…', [780, 700], '#cfe3ff', 80);
-  popAt(t, T.kick, 0.5, 'THWACK', [300, 1200], '#fff', 100); popAt(t, T.stick5, 0.5, 'BENT IT!', [800, 640], '#ffd23f', 100);
-  popAt(t, T.bkick, 0.5, 'OVERHEAD!', [520, 600], '#ffd23f', 110); popAt(t, T.stick6, 0.4, 'CRACK', [860, 820], '#fff', 100); popAt(t, T.burst, 0.8, 'KA-SPLOOSH!', [540, 700], '#9fd0ff', 130);
-  if (t >= T.zero && t < T.J) { stamp('HAPPY: 0', 540, 1300, 130, k01(t, T.zero, T.zero + 0.35), '#18a34a', { rot: -0.06 }); }
-  STICKS.forEach(s => popAt(t, s, 0.35, 'SLAP', [880, 860], '#fff', 70)); HAPS.forEach((s, i) => popAt(t, s, 0.35, i ? 'TWO!' : 'ONE!', [600, 860], '#7ee29a', 90));
-  if (t >= T.barnes && t < T.turn + 0.3) { const a = above('barnes'); bubble(['Happy!', 'Twice.'], 700, 600, 84, { pop: k01(t, T.barnes, T.barnes + 0.15), tail: [a[0], a[1] - 90] }); }
-  popAt(t, T.gulp, 0.5, 'GULP', [760, 760], '#fff', 90); }
-const CAPS = [[0, T.B, '3 league defeats in a row.'], [T.B, T.C, 'We asked United legends one question.'], [T.I, T.dinghy, 'Six legends. Six sad stickers.'], [T.dinghy, T.K, 'Then a Newcastle man arrived…'], [T.K, T.question, 'Sad tonight. Still together.']];
+  HOUSES.forEach((h, i) => { if (t >= h.ask && t < h.ask + 1.25) { const a = above('rel'); bubble(['Happy…', 'or sad?'], 330, 560, 72, { pop: k01(t, h.ask, h.ask + 0.15), tail: [a[0] + 20, a[1] - 110] }); }
+    popAt(t, h.ans, 0.45, 'SAD!', [300, 820], '#9fd0ff', 100); });
+  if (t >= T.tvLook && t < T.ronPoint) popAt(t, T.tvLook, 0.8, '2–1…', [560, 560], '#ffe14a', 90);
+  if (t >= T.ronSad && t < T.ronCry + 0.4) { const a = above('leg'); bubble('Sad.', 800, 600, 90, { pop: k01(t, T.ronSad, T.ronSad + 0.15), tail: [a[0], a[1] - 110] }); }
+  if (t >= T.appeal && t < T.sigh) { const a = above('leg'); bubble('?!', 820, 580, 110, { pop: k01(t, T.appeal, T.appeal + 0.15), tail: [a[0], a[1] - 110] }); }
+  popAt(t, T.sigh, 0.8, 'SIIIGH', [620, 620], '#cfe3ff', 80);
+  if (t >= T.watch && t < T.fullTime + 0.6) stopwatch(800, 560, eBack(k01(t, T.stopw, T.stopw + 0.3)), t); if (t >= T.watch && t < T.stopw + 0.8) card('Fergie time?', 300, 560, 64, { pop: k01(t, T.watch, T.watch + 0.2), bg: '#fff3b0', rot: -0.05 });
+  popAt(t, T.fullTime, 0.6, 'BZZZT!', [800, 790], '#ff6b6b', 100); popAt(t, T.gumPop, 0.4, 'POP', [700, 760], '#ff9ac6', 90);
+  if (t >= T.fgSad && t < T.cloud3 - 0.1) { const a = above('leg'); bubble('Very sad.', 760, 600, 84, { pop: k01(t, T.fgSad, T.fgSad + 0.15), tail: [a[0], a[1] - 110] }); }
+  popAt(t, T.collarUp, 0.5, 'FLIP', [820, 560], '#fff', 100); popAt(t, T.droop, 0.8, 'flop…', [800, 620], '#cfe3ff', 80);
+  popAt(t, T.kick, 0.5, 'THWACK', [760, 1300], '#fff', 100); popAt(t, T.hit5, 0.6, 'BENT IT!', [560, 560], '#ffd23f', 100);
+  popAt(t, T.bkick, 0.5, 'OVERHEAD!', [560, 560], '#ffd23f', 110); popAt(t, T.burst, 0.9, 'KA-SPLOOSH!', [540, 700], '#9fd0ff', 130);
+  HAPS.forEach((s, i) => popAt(t, s, 0.4, i ? 'TWO!' : 'ONE!', [820, 1150], '#7ee29a', 90));
+  if (t >= T.barnes && t < T.I) { const a = above('barnes'); bubble(['Happy!', 'Twice.'], 760, 560, 84, { pop: k01(t, T.barnes, T.barnes + 0.15), tail: [a[0] + 30, a[1] - 110] }); } }
+const CAPS = [[0, T.B, '3 league defeats in a row.'], [T.B, T.tvLook, 'So their families asked one question.'], [T.H, T.hap1, 'Meanwhile, at the Barnes house…'], [T.I + 0.4, T.question, 'Sad tonight. Never alone.']];
 function caption(s, k) { ctx.save(); ctx.font = `400 74px ${FONT}`; const fs = Math.min(74, Math.floor(74 * 900 / (ctx.measureText(s).width + 60))); ctx.restore(); card(s, 540, 190, fs, { pop: k, bg: '#fff3b0' }); }
 function question(t) { if (t < T.question) return; const k = k01(t, T.question, T.question + 0.3); card('United fans: happy or sad?', 540, 1360, 66, { pop: k, bg: '#fff3b0' });
   [['HAPPY', 330, '#16a34a'], ['SAD', 750, '#1d5fd1']].forEach(([s, x, c], i) => { const pk = eBack(k01(t, T.question + 0.15 + i * 0.1, T.question + 0.45 + i * 0.1)), bb = 1 + Math.sin(t * 6 + i * 2) * 0.03; ctx.save(); ctx.translate(x, 1480); ctx.scale(pk * bb, pk * bb); rect(-150, -46, 300, 92, c, INK, 6, 46); txt(s, 0, 4, 62, '#fff', { lw: 7 }); ctx.restore(); }); }
 function hud(t) { for (const c of CAPS) if (t >= c[0] && t < c[1]) caption(c[2], c[0] === 0 ? 1 : (t - c[0]) / 0.3);
   ctx.save(); ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 4; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.strokeText('Cartoon parody', 40, 1890); ctx.fillText('Cartoon parody', 40, 1890); ctx.restore(); }
-const CUTS = [[T.B, 'whip'], [T.C, 'flash'], [T.D, 'whip'], [T.E, 'leak'], [T.F, 'whip'], [T.G, 'flash'], [T.H, 'whip'], [T.I, 'flash'], [T.J, 'leak'], [T.K, 'iris']];
-const SHAKE = [[T.slam, 22], [T.L1, 6], [T.L2, 6], [T.L3, 10], [T.inarow, 14], [T.siuLand, 20], [T.fullTime, 12], [T.stick5, 10], [T.bkick, 12], [T.stick6, 16], [T.burst, 26], [T.hap2, 10], [T.turn, 8]];
+const CUTS = [[T.B, 'whip'], [T.C, 'flash'], [T.D, 'whip'], [T.E, 'leak'], [T.F, 'whip'], [T.G, 'flash'], [T.H, 'whip'], [T.I, 'leak']];
+const SHAKE = [[T.slam, 22], [T.L1, 6], [T.L2, 6], [T.L3, 10], [T.inarow, 14], [T.ronPoint, 6], [T.fullTime, 12], [T.hit5, 10], [T.hit6, 16], [T.burst, 26], [T.hap2, 10]];
 function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.26)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 window.T = T; window.DURATION = T.END; window.render = function (t) { window.T2T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#1b1b22'; ctx.fillRect(0, 0, W, H);
   for (const k in ANCH) delete ANCH[k]; LBL.length = 0;

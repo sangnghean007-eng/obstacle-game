@@ -265,3 +265,7 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U188 | Collar flips up for the cool look, then wilts with a sad trombone (Ep53) | anticlimax | M |
 | U189 | The HAPPY side gathers dust, a cobweb and a spider: HAPPY: 0 (Ep53) | visual pun | S |
 | U190 | The only happy voter paddles in on a dinghy: the rival who scored twice, sticking his goal minutes on HAPPY; six slow glares (Ep53) | misdirection | L |
+| U191 | Families ask at home: a family member holds HAPPY / SAD paddles; the legend looks at the 2-1 on the TV, picks SAD, and an indoor rain cloud appears that grows house by house (Ep53 v2) | escalation | L |
+| U192 | Bends a cushion around the floor lamp onto the SAD paddle; overhead kick with a slipper (Ep53 v2) | visual pun | M |
+| U193 | "Meanwhile, at the rival scorer's house": sunshine, bunting, confetti, HAPPY held up twice (Ep53 v2) | misdirection | L |
+| U194 | 2x3 split screen: one by one, six families hug the legends and the six rain clouds lift together (Ep53 v2) | callback | M |
