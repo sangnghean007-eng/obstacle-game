@@ -1,4 +1,4 @@
-# Ep53 v2 "Happy or Sad?" (the families ask at home) — posts (happy-or-sad-9x16.mp4, 54 s) + reusable sound (happy-or-sad-sound.mp3)
+# Ep53 v4 "Happy or Sad?" (the families ask at home) — posts (happy-or-sad-9x16.mp4, 54 s) + reusable sound (happy-or-sad-sound.mp3)
 News: Newcastle 2-1 Man Utd (Wed 2 Dec 2026; Barnes 30' and 85', Shaw 88'). United's third league defeat in a row (Liverpool 4-0, Brentford 0-4, Newcastle 2-1), 19th on 8 points. Facts and family sources: ep53/facts.md.
 Sound: our own slow 8-bit tune built on the "sad chime" (G-Eb-C). Upload happy-or-sad-sound.mp3 as the original sound where a platform allows it.
 
@@ -15,7 +15,7 @@ Georgina: "Cristiano? Happy or sad?" 😭
 Ana asks Bruno, who appeals to the TV 🙌 "Sad!"
 "Dad? Happy or sad?" Sir Alex checks for Fergie time ⏱️
 Rachida asks Cantona: "Poetically sad." 🥲
-Victoria asks Beckham, Coleen asks Rooney… and the living room floods ☔
+Beckham: "Really sad." Rooney: "So sad." … and the living room floods ☔
 Meanwhile, at the Barnes house 🎉
 "Sad tonight. But at home, they're never alone." ❤️
 United fans: happy or sad? 👇
@@ -55,7 +55,7 @@ Cartoon parody
 .
 #manutd #mufc #premierleague #footballfunny #footballcartoon
 Cover: cover-9x16.jpg
-Alt text: Cartoon parody. After Manchester United's third league defeat in a row (Liverpool 4-0, Brentford 0-4, Newcastle 2-1), in six homes a family member holds up two paddles, HAPPY and SAD: Georgina asks Ronaldo, Ana asks Bruno Fernandes, Darren asks his father Sir Alex Ferguson, Rachida asks Eric Cantona, Victoria asks David Beckham and Coleen asks Wayne Rooney. Each legend picks SAD while the 2-1 plays on the TV, and a rain cloud indoors grows bigger in every house until Rooney's living room floods. Meanwhile, in a sunny house with black-and-white bunting, Newcastle's Harvey Barnes holds up HAPPY twice, for his goals in the 30th and 85th minutes. In the end, a split screen shows all six families hugging the legends as the rain stops.
+Alt text: Cartoon parody. A living-room TV shows Manchester United's last three league games, all defeats with red L stamps: Liverpool 4-0, Brentford 0-4 and Newcastle 2-1. Then, in six homes, a family member holds up two paddles, HAPPY and SAD: Georgina asks Ronaldo, Ana asks Bruno Fernandes, Darren asks his father Sir Alex Ferguson, Rachida asks Eric Cantona, Victoria asks David Beckham and Coleen asks Wayne Rooney. Each legend picks SAD while the 2-1 plays on the TV, and a rain cloud indoors grows bigger in every house until Rooney's living room floods. Meanwhile, in a sunny house with black-and-white bunting, Newcastle's Harvey Barnes holds up HAPPY twice, for his goals in the 30th and 85th minutes. In the end, a split screen shows all six families hugging the legends as the rain stops.
 Pinned comment: HAPPY or SAD? 👇
 Settings: Share to Feed on · Audio name "Sad Chime – Soccer 365".
 
