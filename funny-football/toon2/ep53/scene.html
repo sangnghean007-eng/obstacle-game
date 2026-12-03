@@ -50,25 +50,24 @@ function confetti(x, y, k, n = 30, spread = 520, seed = 5) { if (k <= 0 || k >= 
 
 // ======================= timeline (v2: the families ask, at home; slower: one action at a time, reaction holds) =======================
 const T = {
-  // B1 XCU -> pull-back. LED RESULTS BOARD: 2-1 slams in, the two older defeats flip in above, L L L, "3 IN A ROW". NARRATOR 1
-  A: 0.0, slam: 0.15, N1: 0.6, pull: 1.4, pullEnd: 2.6, row1: 2.4, row2: 3.0, L1: 3.6, L2: 4.0, L3: 4.4, inarow: 4.9, flicker: 5.8,
-  // B2 WIDE. RONALDO'S HOME: Georgina holds two paddles, HAPPY | SAD. "Happy... or sad?" He looks at the TV (2-1), slowly points SAD. "Sad." Tears. Cloud 1 indoors
-  B: 6.2, gAsk: 6.6, tvLook: 8.0, ronPoint: 8.8, ronSad: 9.6, ronCry: 10.4, cloud1: 10.8,
-  // B3 CU. BRUNO'S KITCHEN: Ana asks (bubble). Bruno appeals to the TV with both arms like to a referee, sighs, flips the SAD paddle. Cloud 2
-  C: 12.4, anaAsk: 12.8, appeal: 13.8, sigh: 15.0, pick2: 15.8, cloud2: 16.4,
-  // B4 DUTCH. SIR ALEX'S STUDY: son Darren asks. Taps the watch, Fergie-time stopwatch -> FULL TIME, gum pops, "Very sad." Cloud 3
-  D: 17.6, darAsk: 18.0, watch: 19.0, stopw: 19.2, fullTime: 20.2, gum: 20.5, gumPop: 21.0, fgSad: 21.4, cloud3: 22.6,
-  // B5 XCU. CANTONA'S LOFT: Rachida asks. Collar UP, looks at the TV, collar wilts, one tear. Cloud 4
-  E: 23.4, racAsk: 23.8, collarUp: 24.8, look: 25.4, droop: 26.0, tear: 26.5, cloud4: 27.4,
-  // B6 WIDE. BECKHAM'S HOME: Victoria asks. He bends a cushion around the lamp onto the SAD paddle. Cloud 5
-  F: 28.4, vicAsk: 28.8, kick: 29.8, hit5: 30.7, sad5: 31.2, cloud5: 31.8,
-  // B7 LOW. ROONEY'S HOME: Coleen asks. Overhead kick with a slipper onto SAD. Cloud 6 BURSTS: the living room floods
-  G: 33.0, colAsk: 33.4, bkick: 34.4, hit6: 34.9, cloud6: 35.3, burst: 35.9, flood: 36.0, floodEnd: 36.8,
-  // B8 DUTCH. TWIST: "Meanwhile, at the Barnes house…": sunshine, confetti, Harvey Barnes holds up HAPPY twice. "Happy! Twice."
-  H: 37.8, sun: 38.0, confetti: 38.4, hap1: 39.0, hap2: 39.4, barnes: 39.8, dance: 41.0,
-  // B9 SPLIT 2x3. All six homes: one by one the family hugs the legend, the rain stops. NARRATOR 2. Question
-  I: 42.0, hug1: 42.3, N2: 42.6, rainStop: 45.2, question: 46.3,
-  CTA: 47.6, END: 50.0
+  // v3 (owner 3 Dec: "Bỏ khúc đầu đi" — no LED opening; every question and answer is voiced, one voice per person)
+  // B WIDE. RONALDO'S HOME (cold open on the TV 2-1). NARRATOR 1, Georgina asks, he looks at the TV, points SAD, "Sad.", tears, cloud 1
+  B: 0.0, N1: 0.15, gAsk: 2.6, tvLook: 4.9, ronPoint: 5.6, ronSad: 6.2, ronCry: 7.0, cloud1: 7.5,
+  // C CU. BRUNO'S KITCHEN: Ana asks, the appeal to the TV, sigh, SAD, "Sad!", cloud 2
+  C: 8.9, anaAsk: 9.2, appeal: 11.3, sigh: 12.3, pick2: 13.1, brSad: 13.4, cloud2: 14.2,
+  // D DUTCH. SIR ALEX'S STUDY: son Darren asks, Fergie-time stopwatch -> FULL TIME, gum pops, "Very sad.", cloud 3
+  D: 15.4, darAsk: 15.7, watch: 17.6, stopw: 17.8, fullTime: 18.8, gum: 19.1, gumPop: 19.6, fgSad: 20.0, cloud3: 21.3,
+  // E XCU. CANTONA'S LOFT: Rachida asks, collar UP, looks at the TV, collar wilts, "Poetically sad.", one tear, cloud 4
+  E: 22.4, racAsk: 22.7, collarUp: 24.5, look: 25.1, droop: 25.7, ecSad: 26.0, tear: 27.5, cloud4: 27.9,
+  // F WIDE. BECKHAM'S HOME: Victoria asks, he bends a cushion around the lamp onto SAD, "Really sad.", cloud 5
+  F: 29.0, vicAsk: 29.3, kick: 31.2, hit5: 32.1, sad5: 32.4, dbSad: 32.5, cloud5: 33.9,
+  // G LOW. ROONEY'S HOME: Coleen asks, overhead kick with a slipper onto SAD, "Proper sad.", cloud 6 BURSTS, the living room floods
+  G: 35.0, colAsk: 35.3, bkick: 37.3, hit6: 37.8, wrSad: 38.1, cloud6: 39.1, burst: 39.6, flood: 39.7, floodEnd: 40.5,
+  // H DUTCH. TWIST: "Meanwhile, at the Barnes house…": sunshine, confetti, HAPPY twice. "Happy! Twice."
+  H: 41.5, sun: 41.7, confetti: 42.1, hap1: 42.7, hap2: 43.1, barnes: 43.5, dance: 44.9,
+  // I SPLIT 2x3. The six families hug the legends, the rain stops. NARRATOR 2. Question
+  I: 46.0, hug1: 46.3, N2: 46.6, rainStop: 49.6, question: 50.6,
+  CTA: 51.9, END: 54.3
 };
 
 // ======================= cast =======================
@@ -185,25 +184,16 @@ function dinghy(x, y, t, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, 
   ctx.fillStyle = '#ffb066'; ctx.beginPath(); ctx.ellipse(0, -10, 190, 30, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#111'; for (let i = -3; i <= 3; i++) ctx.fillRect(i * 52 - 10, -40, 20, 80); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.beginPath(); ctx.ellipse(0, 0, 240, 60, 0, 0, 7); ctx.stroke(); ctx.restore(); }
 function tear(x, y, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y + k * 60); ctx.fillStyle = '#7fd3ff'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, -16); ctx.quadraticCurveTo(12, 4, 0, 10); ctx.quadraticCurveTo(-12, 4, 0, -16); ctx.fill(); ctx.stroke(); ctx.restore(); }
 
-const RES = [['22 NOV', 'LIVERPOOL', '4–0', 'MAN UTD', T.row1], ['28 NOV', 'MAN UTD', '0–4', 'BRENTFORD', T.row2], ['2 DEC', 'NEWCASTLE', '2–1', 'MAN UTD', T.slam]];
-function ledWorld(t) { ctx.fillStyle = '#0b0e18'; ctx.fillRect(-900, -900, 2900, 3800); const R = rng(4); for (let i = 0; i < 160; i++) { const x = -400 + R() * 1900, y = 1300 + R() * 700; ctx.fillStyle = `rgba(${150 + R() * 80},${40 + R() * 40},${40 + R() * 30},.8)`; ctx.beginPath(); ctx.arc(x, y + Math.sin(t * 3 + i) * 3, 14 + R() * 8, 0, 7); ctx.fill(); }
-  rect(20, 560, 1040, 760, '#05060a', '#2a2f3e', 14, 20); ctx.fillStyle = 'rgba(255,80,60,.06)'; for (let y = 580; y < 1310; y += 8) ctx.fillRect(30, y, 1020, 3);
-  txt('PREMIER LEAGUE · LAST 3', 540, 620, 50, '#ffb02e', { lw: 0 });
-  RES.forEach(([d, h, s, a, t0], i) => { if (t < t0) return; const y = 760 + i * 200, fl = t < t0 + 0.15 ? (Math.sin(t * 90) > 0 ? 0.3 : 1) : 1, flick = t >= T.flicker && Math.sin(t * 40 + i) > 0.7 ? 0.5 : 1; ctx.save(); ctx.globalAlpha = fl * flick;
-    txt(d, 110, y - 60, 34, '#9aa3b5', { lw: 0 }); txt(h, 260, y, 52, h === 'MAN UTD' ? '#ff5a4a' : '#e8ecf5', { lw: 0 }); txt(s, 540, y, 120, '#ffe14a', { lw: 0, font: '"Anton",' + FONT }); txt(a, 820, y, 52, a === 'MAN UTD' ? '#ff5a4a' : '#e8ecf5', { lw: 0 });
-    const lt = [T.L1, T.L2, T.L3][i]; if (t >= lt) { ctx.globalAlpha = 1; stamp('L', 990, y, 90, k01(t, lt, lt + 0.3), '#ff3b30', { rot: -0.12 }); } ctx.restore(); });
-  if (t >= T.inarow) stamp('3 IN A ROW', 540, 1430, 120, k01(t, T.inarow, T.inarow + 0.35), '#ff3b30', { rot: -0.05, sub: '19TH · 8 POINTS' });
-  return {}; }
 
 // ======================= world (v2): six homes =======================
 // house: legend, relative (who asks), wall, floor, accent, beat start/end, ask time, answer time, cloud time
 const HOUSES = [
-  { n: 'ronaldo', rel: 'georgina', relTag: 'GEORGINA · HIS WIFE', wall: '#efe9e0', floor: '#cdbfae', acc: '#d4af37', t0: T.B, t1: T.C, ask: T.gAsk, ans: T.ronPoint, cl: T.cloud1, deco: 'trophies' },
-  { n: 'bruno', rel: 'ana', relTag: 'ANA · HIS WIFE', wall: '#e6f0f4', floor: '#b9c6cc', acc: '#5aa0c8', t0: T.C, t1: T.D, ask: T.anaAsk, ans: T.pick2, cl: T.cloud2, deco: 'kitchen' },
-  { n: 'fergie', rel: 'darren', relTag: 'DARREN · HIS SON', wall: '#7a4e2e', floor: '#5a3a22', acc: '#c9a26a', t0: T.D, t1: T.E, ask: T.darAsk, ans: T.fgSad, cl: T.cloud3, deco: 'books' },
-  { n: 'cantona', rel: 'rachida', relTag: 'RACHIDA · HIS WIFE', wall: '#e9e2d2', floor: '#a48a6a', acc: '#c0392b', t0: T.E, t1: T.F, ask: T.racAsk, ans: T.droop, cl: T.cloud4, deco: 'easel' },
-  { n: 'beckham', rel: 'victoria', relTag: 'VICTORIA · HIS WIFE', wall: '#d9dbe0', floor: '#8e939c', acc: '#16161a', t0: T.F, t1: T.G, ask: T.vicAsk, ans: T.hit5, cl: T.cloud5, deco: 'lamp' },
-  { n: 'rooney', rel: 'coleen', relTag: 'COLEEN · HIS WIFE', wall: '#f3e3c6', floor: '#b98d5a', acc: '#e8a0b8', t0: T.G, t1: T.H, ask: T.colAsk, ans: T.hit6, cl: T.cloud6, deco: 'photos' } ];
+  { n: 'ronaldo', rel: 'georgina', relTag: 'GEORGINA · HIS WIFE', q: 'Cristiano?', said: T.ronSad, say: 'Sad.', wall: '#efe9e0', floor: '#cdbfae', acc: '#d4af37', t0: T.B, t1: T.C, ask: T.gAsk, ans: T.ronPoint, cl: T.cloud1, deco: 'trophies' },
+  { n: 'bruno', rel: 'ana', relTag: 'ANA · HIS WIFE', q: 'Bruno?', said: T.brSad, say: 'Sad!', wall: '#e6f0f4', floor: '#b9c6cc', acc: '#5aa0c8', t0: T.C, t1: T.D, ask: T.anaAsk, ans: T.pick2, cl: T.cloud2, deco: 'kitchen' },
+  { n: 'fergie', rel: 'darren', relTag: 'DARREN · HIS SON', q: 'Dad?', said: T.fgSad, say: 'Very sad.', wall: '#7a4e2e', floor: '#5a3a22', acc: '#c9a26a', t0: T.D, t1: T.E, ask: T.darAsk, ans: T.fgSad, cl: T.cloud3, deco: 'books' },
+  { n: 'cantona', rel: 'rachida', relTag: 'RACHIDA · HIS WIFE', q: 'Eric?', said: T.ecSad, say: ['Poetically', 'sad.'], wall: '#e9e2d2', floor: '#a48a6a', acc: '#c0392b', t0: T.E, t1: T.F, ask: T.racAsk, ans: T.droop, cl: T.cloud4, deco: 'easel' },
+  { n: 'beckham', rel: 'victoria', relTag: 'VICTORIA · HIS WIFE', q: 'David?', said: T.dbSad, say: 'Really sad.', wall: '#d9dbe0', floor: '#8e939c', acc: '#16161a', t0: T.F, t1: T.G, ask: T.vicAsk, ans: T.hit5, cl: T.cloud5, deco: 'lamp' },
+  { n: 'rooney', rel: 'coleen', relTag: 'COLEEN · HIS WIFE', q: 'Wayne?', said: T.wrSad, say: 'Proper sad.', wall: '#f3e3c6', floor: '#b98d5a', acc: '#e8a0b8', t0: T.G, t1: T.H, ask: T.colAsk, ans: T.hit6, cl: T.cloud6, deco: 'photos' } ];
 const SUB = { ronaldo: '145 United goals', bruno: 'The no. 8', fergie: '13 league titles', cantona: '4 league titles', beckham: '6 league titles', rooney: 'Record scorer: 253' };
 const TAG = { ronaldo: 'CRISTIANO RONALDO', bruno: 'BRUNO FERNANDES', fergie: 'SIR ALEX FERGUSON', cantona: 'ERIC CANTONA', beckham: 'DAVID BECKHAM', rooney: 'WAYNE ROONEY' };
 const sadN = t => HOUSES.filter(h => t >= h.ans).length, hapN = t => [T.hap1, T.hap2].filter(s => t >= s).length;
@@ -293,8 +283,7 @@ function shoot(type, x, y, z, rot, draw) { CAM = { type, x, y, z, rot: rot || 0 
 function toS(wx, wy) { const c = CAM, sy = c.type === 'low' ? 1.12 : 1, dx = (wx - c.x) * c.z, dy = (wy - c.y) * c.z * sy, r = c.rot; return [540 + dx * Math.cos(r) - dy * Math.sin(r), 960 + dx * Math.sin(r) + dy * Math.cos(r)]; }
 const above = (key, dy = 0, dx = 0) => { const a = ANCH['S_' + key] || [540, 900]; return [a[0] + dx, a[1] + dy]; };
 function frame(t) { const dr = Math.sin(t * 1.3) * 8, dy = Math.cos(t * 1.1) * 5;
-  if (t < T.B) { const e = eIO(k01(t, T.pull, T.pullEnd)), z = lerp(2.3, 0.98, e) + 0.05 * k01(t, T.inarow, T.B); shoot('xcu', 540, lerp(1160, 1000, e), z, 0, () => ledWorld(t)); }
-  else if (t < T.C) { const p = eIO(k01(t, T.ronPoint, T.ronCry)); shoot('wide', lerp(500, 600, p) + dr * 0.3, lerp(1150, 1100, p) + dy * 0.3, lerp(0.95, 1.15, p), 0, () => houseScene(0, t)); }
+  if (t < T.C) { const p = eIO(k01(t, T.ronPoint, T.ronCry)); shoot('wide', lerp(500, 600, p) + dr * 0.3, lerp(1150, 1100, p) + dy * 0.3, lerp(0.95, 1.15, p), 0, () => houseScene(0, t)); }
   else if (t < T.D) { const p = eIO(k01(t, T.appeal, T.sigh)); shoot('cu', lerp(480, 620, p), lerp(1120, 1060, p), lerp(1.05, 1.3, p), 0, () => houseScene(1, t)); }
   else if (t < T.E) shoot('dutch', 520 + dr * 0.3, 1110, 1.0 + 0.1 * pulse(t, T.fullTime, 0.6) + 0.12 * k01(t, T.gum, T.cloud3), -0.06, () => houseScene(2, t));
   else if (t < T.F) { const p = eIO(k01(t, T.collarUp - 0.4, T.collarUp + 0.2)), b = eIO(k01(t, T.tear + 0.4, T.cloud4 + 0.4)); shoot('xcu', lerp(500, 720, p) - b * 180, lerp(1130, 1040, p) + b * 80, lerp(0.98, 1.55, p) - b * 0.5, 0, () => houseScene(3, t)); }
@@ -309,7 +298,6 @@ function splitHugs(t) { const zin = eOut(k01(t, T.I, T.I + 0.5)); ctx.fillStyle 
 
 // ======================= overlays & HUD =======================
 function overlay(t) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  if (t >= T.slam && t < T.slam + 0.12) { ctx.fillStyle = 'rgba(255,240,200,.5)'; ctx.fillRect(0, 0, W, H); }
   if (t >= T.burst && t < T.burst + 0.1) { ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillRect(0, 0, W, H); }
   if (t >= T.fullTime && t < T.fullTime + 0.1) { ctx.fillStyle = 'rgba(255,60,60,.3)'; ctx.fillRect(0, 0, W, H); }
   if (t >= T.H && t < T.I) { ctx.fillStyle = `rgba(255,220,120,${0.12 * k01(t, T.sun, T.sun + 0.6)})`; ctx.fillRect(0, 0, W, H); }
@@ -325,29 +313,27 @@ function tags2(t) { // one career fact per legend, while his family member waits
   HOUSES.forEach(h => { if (t < h.t0 + 0.5 || t >= h.ans) return; const k = eBack(k01(t, h.t0 + 0.5, h.t0 + 0.8)); ctx.save(); ctx.translate(540, 1700); ctx.scale(k, k); rect(-300, -42, 600, 84, '#fffaf0', INK, 6, 16); txt(SUB[h.n], 0, 4, 54, RED, { lw: 0 }); ctx.restore(); });
   if (t >= T.H + 0.5 && t < T.I) { const k = eBack(k01(t, T.H + 0.5, T.H + 0.8)); ctx.save(); ctx.translate(540, 1700); ctx.scale(k, k); rect(-330, -42, 660, 84, '#fffaf0', INK, 6, 16); txt("2 goals: 30' and 85'", 0, 4, 54, '#111', { lw: 0 }); ctx.restore(); } }
 function pops(t) {
-  popAt(t, T.slam, 0.5, 'THUD', [540, 760], '#fff', 110);
-  HOUSES.forEach((h, i) => { if (t >= h.ask && t < h.ask + 1.25) { const a = above('rel'); bubble(['Happy…', 'or sad?'], 330, 560, 72, { pop: k01(t, h.ask, h.ask + 0.15), tail: [a[0] + 20, a[1] - 110] }); }
+  HOUSES.forEach((h, i) => { if (t >= h.ask && t < h.ask + 2.0) { const a = above('rel'); bubble([h.q, 'Happy or sad?'], 360, 560, 68, { pop: k01(t, h.ask, h.ask + 0.15), tail: [a[0] + 20, a[1] - 110] }); }
+    if (t >= h.said && t < h.said + 1.3) { const a = above('leg'); bubble(h.say, 790, 580, 84, { pop: k01(t, h.said, h.said + 0.15), tail: [a[0], a[1] - 110] }); }
     popAt(t, h.ans, 0.45, 'SAD!', [300, 820], '#9fd0ff', 100); });
   if (t >= T.tvLook && t < T.ronPoint) popAt(t, T.tvLook, 0.8, '2–1…', [560, 560], '#ffe14a', 90);
-  if (t >= T.ronSad && t < T.ronCry + 0.4) { const a = above('leg'); bubble('Sad.', 800, 600, 90, { pop: k01(t, T.ronSad, T.ronSad + 0.15), tail: [a[0], a[1] - 110] }); }
   if (t >= T.appeal && t < T.sigh) { const a = above('leg'); bubble('?!', 820, 580, 110, { pop: k01(t, T.appeal, T.appeal + 0.15), tail: [a[0], a[1] - 110] }); }
   popAt(t, T.sigh, 0.8, 'SIIIGH', [620, 620], '#cfe3ff', 80);
   if (t >= T.watch && t < T.fullTime + 0.6) stopwatch(800, 560, eBack(k01(t, T.stopw, T.stopw + 0.3)), t); if (t >= T.watch && t < T.stopw + 0.8) card('Fergie time?', 300, 560, 64, { pop: k01(t, T.watch, T.watch + 0.2), bg: '#fff3b0', rot: -0.05 });
   popAt(t, T.fullTime, 0.6, 'BZZZT!', [800, 790], '#ff6b6b', 100); popAt(t, T.gumPop, 0.4, 'POP', [700, 760], '#ff9ac6', 90);
-  if (t >= T.fgSad && t < T.cloud3 - 0.1) { const a = above('leg'); bubble('Very sad.', 760, 600, 84, { pop: k01(t, T.fgSad, T.fgSad + 0.15), tail: [a[0], a[1] - 110] }); }
   popAt(t, T.collarUp, 0.5, 'FLIP', [820, 560], '#fff', 100); popAt(t, T.droop, 0.8, 'flop…', [800, 620], '#cfe3ff', 80);
   popAt(t, T.kick, 0.5, 'THWACK', [760, 1300], '#fff', 100); popAt(t, T.hit5, 0.6, 'BENT IT!', [560, 560], '#ffd23f', 100);
   popAt(t, T.bkick, 0.5, 'OVERHEAD!', [560, 560], '#ffd23f', 110); popAt(t, T.burst, 0.9, 'KA-SPLOOSH!', [540, 700], '#9fd0ff', 130);
   HAPS.forEach((s, i) => popAt(t, s, 0.4, i ? 'TWO!' : 'ONE!', [820, 1150], '#7ee29a', 90));
   if (t >= T.barnes && t < T.I) { const a = above('barnes'); bubble(['Happy!', 'Twice.'], 760, 560, 84, { pop: k01(t, T.barnes, T.barnes + 0.15), tail: [a[0] + 30, a[1] - 110] }); } }
-const CAPS = [[0, T.B, '3 league defeats in a row.'], [T.B, T.tvLook, 'So their families asked one question.'], [T.H, T.hap1, 'Meanwhile, at the Barnes house…'], [T.I + 0.4, T.question, 'Sad tonight. Never alone.']];
+const CAPS = [[0, 2.5, '3 league defeats in a row.'], [2.5, T.tvLook, 'So their families asked one question.'], [T.H, T.hap1, 'Meanwhile, at the Barnes house…'], [T.I + 0.4, T.question, 'Sad tonight. Never alone.']];
 function caption(s, k) { ctx.save(); ctx.font = `400 74px ${FONT}`; const fs = Math.min(74, Math.floor(74 * 900 / (ctx.measureText(s).width + 60))); ctx.restore(); card(s, 540, 190, fs, { pop: k, bg: '#fff3b0' }); }
 function question(t) { if (t < T.question) return; const k = k01(t, T.question, T.question + 0.3); card('United fans: happy or sad?', 540, 1360, 66, { pop: k, bg: '#fff3b0' });
   [['HAPPY', 330, '#16a34a'], ['SAD', 750, '#1d5fd1']].forEach(([s, x, c], i) => { const pk = eBack(k01(t, T.question + 0.15 + i * 0.1, T.question + 0.45 + i * 0.1)), bb = 1 + Math.sin(t * 6 + i * 2) * 0.03; ctx.save(); ctx.translate(x, 1480); ctx.scale(pk * bb, pk * bb); rect(-150, -46, 300, 92, c, INK, 6, 46); txt(s, 0, 4, 62, '#fff', { lw: 7 }); ctx.restore(); }); }
 function hud(t) { for (const c of CAPS) if (t >= c[0] && t < c[1]) caption(c[2], c[0] === 0 ? 1 : (t - c[0]) / 0.3);
   ctx.save(); ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 4; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.strokeText('Cartoon parody', 40, 1890); ctx.fillText('Cartoon parody', 40, 1890); ctx.restore(); }
-const CUTS = [[T.B, 'whip'], [T.C, 'flash'], [T.D, 'whip'], [T.E, 'leak'], [T.F, 'whip'], [T.G, 'flash'], [T.H, 'whip'], [T.I, 'leak']];
-const SHAKE = [[T.slam, 22], [T.L1, 6], [T.L2, 6], [T.L3, 10], [T.inarow, 14], [T.ronPoint, 6], [T.fullTime, 12], [T.hit5, 10], [T.hit6, 16], [T.burst, 26], [T.hap2, 10]];
+const CUTS = [[T.C, 'flash'], [T.D, 'whip'], [T.E, 'leak'], [T.F, 'whip'], [T.G, 'flash'], [T.H, 'whip'], [T.I, 'leak']];
+const SHAKE = [[T.ronPoint, 6], [T.fullTime, 12], [T.hit5, 10], [T.hit6, 16], [T.burst, 26], [T.hap2, 10]];
 function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.26)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 window.T = T; window.DURATION = T.END; window.render = function (t) { window.T2T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#1b1b22'; ctx.fillRect(0, 0, W, H);
   for (const k in ANCH) delete ANCH[k]; LBL.length = 0;

@@ -15,16 +15,14 @@ from mix import Desk
 from fx2 import Mix2
 # ---------- timeline (copy of `const T` in scene.html)
 T = dict(
-    A=0.0, slam=0.15, N1=0.6, pull=1.4, pullEnd=2.6, row1=2.4, row2=3.0, L1=3.6, L2=4.0, L3=4.4, inarow=4.9, flicker=5.8,
-    B=6.2, gAsk=6.6, tvLook=8.0, ronPoint=8.8, ronSad=9.6, ronCry=10.4, cloud1=10.8,
-    C=12.4, anaAsk=12.8, appeal=13.8, sigh=15.0, pick2=15.8, cloud2=16.4,
-    D=17.6, darAsk=18.0, watch=19.0, stopw=19.2, fullTime=20.2, gum=20.5, gumPop=21.0, fgSad=21.4, cloud3=22.6,
-    E=23.4, racAsk=23.8, collarUp=24.8, look=25.4, droop=26.0, tear=26.5, cloud4=27.4,
-    F=28.4, vicAsk=28.8, kick=29.8, hit5=30.7, sad5=31.2, cloud5=31.8,
-    G=33.0, colAsk=33.4, bkick=34.4, hit6=34.9, cloud6=35.3, burst=35.9, flood=36.0, floodEnd=36.8,
-    H=37.8, sun=38.0, confetti=38.4, hap1=39.0, hap2=39.4, barnes=39.8, dance=41.0,
-    I=42.0, hug1=42.3, N2=42.6, rainStop=45.2, question=46.3,
-    CTA=47.6, END=50.0)
+    B=0.0, N1=0.15, gAsk=2.6, tvLook=4.9, ronPoint=5.6, ronSad=6.2, ronCry=7.0, cloud1=7.5,
+    C=8.9, anaAsk=9.2, appeal=11.3, sigh=12.3, pick2=13.1, brSad=13.4, cloud2=14.2, D=15.4,
+    darAsk=15.7, watch=17.6, stopw=17.8, fullTime=18.8, gum=19.1, gumPop=19.6, fgSad=20.0, cloud3=21.3,
+    E=22.4, racAsk=22.7, collarUp=24.5, look=25.1, droop=25.7, ecSad=26.0, tear=27.5, cloud4=27.9,
+    F=29.0, vicAsk=29.3, kick=31.2, hit5=32.1, sad5=32.4, dbSad=32.5, cloud5=33.9, G=35.0,
+    colAsk=35.3, bkick=37.3, hit6=37.8, wrSad=38.1, cloud6=39.1, burst=39.6, flood=39.7, floodEnd=40.5,
+    H=41.5, sun=41.7, confetti=42.1, hap1=42.7, hap2=43.1, barnes=43.5, dance=44.9, I=46.0,
+    hug1=46.3, N2=46.6, rainStop=49.6, question=50.6, CTA=51.9, END=54.3)
 D = T['END']; N = int(D * SR)
 m = Mix2(D, ep=53); r = np.random.default_rng(5353); I = Inst(np.random.default_rng(53053))
 STICKS = [T['ronPoint'], T['pick2'], T['fgSad'], T['droop'], T['hit5'], T['hit6']]; HAPS = [T['hap1'], T['hap2']]
@@ -76,16 +74,12 @@ def chime(t, notes, g=.5, k='lead'):  # the HOOK: 3 notes, 0.09 s apart, echo
 # hook phrase (2 bars): sad call + answer
 CALL = [(79, 4), (75, 4), (72, 6), (0, 2), (74, 2), (75, 2), (77, 2), (79, 2), (77, 4), (75, 4), (74, 8)]
 CALL2 = [(79, 4), (75, 4), (72, 6), (0, 2), (70, 2), (72, 2), (74, 2), (75, 2), (72, 12), (0, 4)]
-# --- A 0-6.2: LED board: low drone + flips + the three L's (hook in the bass) + 3 IN A ROW chord
-put('bass', tri(36, 6.0) * .5, 0.15, .6)
-for j, tl in enumerate((T['L1'], T['L2'], T['L3'])): put('bass', tri([55, 51, 48][j] - 12, .4), tl, .9); put('lead', sq([55, 51, 48][j], .35, .25), tl, .35)
-chime(T['inarow'], SADN, .6); [put('chords', sq(n, 1.2, .25), T['inarow'] + .3, .1) for n in (60, 63, 67)]
 # --- B..D: soft living-room groove (C minor, 120 BPM), lead = hook phrase; stops dead at the FULL TIME buzzer
 PR = ['i', 'VI', 'III', 'VII']; PH = 32 * S16
 groove(T['B'], T['fullTime'], PR, MINOR, .85, half=True)
-tm = T['B'] + 2.0
+tm = T['B'] + 2.4
 while tm + PH <= T['fullTime']: tm = melody(tm, CALL if int((tm - T['B']) / PH) % 2 == 0 else CALL2, S16, .3)
-# 20.2-22.4 silence (buzzer, gum, "Very sad."), restart for Cantona/Beckham/Rooney
+# FULL TIME -> cloud 3 silence (buzzer, gum, "Very sad."), restart for Cantona/Beckham/Rooney
 groove(T['cloud3'], T['burst'], PR, MINOR, .9, half=True)
 tm = T['cloud3'] + .1
 while tm + PH <= T['burst']: tm = melody(tm, CALL if int((tm - T['cloud3']) / PH) % 2 == 0 else CALL2, S16, .3)
@@ -143,86 +137,77 @@ def tv_hum(t, d=1.0, g=.12): F(bp(noise(d), 3000, 9000) * .25 * fade(len(tt(d)),
 def plip_cloud(t, i): m.pop(t, .2, 1400 - 60 * i, .4); thunder(t + .1, 1.0 + .2 * i, .1 + .03 * i)
 def room_rain(t, d, g): m.rain(t, d, g)
 CUES = [
- # B1 · XCU LED board
- (0.15, 'THUD: 2-1 slams onto the LED board', lambda t: (m.boom(t, .5), m.smack(t, .6), m.sub_boom(t, .35))),
- (1.4, 'pull-back whoosh', lambda t: m.whoosh(t, .8, .25, False)),
- (2.4, 'LED row flip blips (Liverpool 4-0)', lambda t: [put('lead', sq(84 + 2 * j, .04, .125), t + j * .035, .18) for j in range(5)]),
- (2.6, 'pull settles', lambda t: m.thud(t, .15)),
- (3.0, 'LED row flip blips (Brentford 0-4)', lambda t: [put('lead', sq(86 + 2 * j, .04, .125), t + j * .035, .18) for j in range(5)]),
- (3.6, 'L stamp 1 (bwomp)', lambda t: m.thud(t, .3)),
- (4.0, 'L stamp 2 (bwomp)', lambda t: m.thud(t, .32)),
- (4.4, 'L stamp 3 (BWOMP)', lambda t: (m.thud(t, .4), m.smack(t, .3))),
- (4.9, '3 IN A ROW: HOOK chime + sub boom', lambda t: m.sub_boom(t, .45)),
- (5.8, 'LED flicker buzz', lambda t: F(np.sign(np.sin(2 * np.pi * 60 * tt(.4))) * .2 * (r.random(len(tt(.4))) > .5), t, .3, .1)),
- # B2 · WIDE Ronaldo's home, Georgina asks
- (6.2, 'cut whip + rain on the window + TV hum', lambda t: (m.whip(t - .05, .3), m.rain(t, T['C'] - t, .03), tv_hum(t, 1.5))),
- (6.6, 'paddles up: wood clack', lambda t: (m.thud(t - .25, .15, -.4), m.tick(t - .2, True, .2))),
- (8.0, 'he looks at the TV: 2-1 sting (low chip)', lambda t: [put('lead', sq(n, .25, .25), t + j * .22, .2) for j, n in enumerate((55, 51))]),
- (8.8, 'SAD paddle 1: SLAP + HOOK chime', lambda t: (slap(t), sadchime(t + .03))),
- (10.45, 'cry', lambda t: m.put(m.vox, m.v('generic_m').cry('whimper', .8), t, .3, .1, .08)),
- (10.8, 'indoor raincloud 1: plip + rumble + drizzle', lambda t: (plip_cloud(t, 0), room_rain(t + .2, T['C'] - t - .2, .05))),
- # B3 · CU Bruno's kitchen, Ana asks
- (12.4, 'flash cut + kitchen tick', lambda t: (m.whoosh(t - .05, .25, .15), m.tick(t + .2, False, .1))),
- (12.8, 'Ana asks: bubble pop', lambda t: ask_pop(t)),
- (13.8, 'the appeal to the TV: double boing + kazoo "huh?"', lambda t: (m.boing(t, .25, .45, 300, 700, .2), m.kazoo(t + .1, ['C5', 'F5'], .15, .14, .2))),
- (15.0, 'long sigh (breath) + deflate', lambda t: (F(bp(noise(.8), 500, 3000) * np.sin(np.pi * tt(.8) / .8) ** 1.5 * .5, t, .1, .25, .05), m.slide_whistle(t + .1, False, .5, .12))),
- (15.8, 'SAD paddle 2: SLAP + HOOK chime', lambda t: (slap(t), sadchime(t + .03))),
- (16.4, 'indoor raincloud 2: plip + rumble + drizzle', lambda t: (plip_cloud(t, 1), room_rain(t + .2, T['D'] - t - .2, .06))),
- # B4 · DUTCH Sir Alex's study, Darren asks
- (17.6, 'whip + clock tick', lambda t: (m.whip(t - .05, .25), m.tick(t + .3, True, .1))),
- (18.0, 'Darren asks: bubble pop', lambda t: ask_pop(t)),
- (19.0, 'watch tap-tap', lambda t: (m.tick(t, True, .25), m.tick(t + .14, True, .25))),
- (19.2, 'Fergie-time stopwatch: fast ticking', lambda t: ticks(t, T['fullTime'], .08, .14)),
- (20.2, 'FULL TIME buzzer (music stops dead)', lambda t: (buzzer(t, .65, .45), m.record_scratch(t - .03, .12))),
- (20.5, 'gum bubble stretches', lambda t: bubble_stretch(t, .5, .2)),
- (21.0, 'gum POP', lambda t: (m.pop(t, .45, 700), m.cork(t + .02, .15))),
- (21.4, 'SAD paddle 3: SLAP', lambda t: slap(t - .05, .45)),
- (22.62, 'HOOK chime + indoor raincloud 3', lambda t: (sadchime(t - .05), plip_cloud(t + .1, 2), room_rain(t + .3, T['E'] - t - .3, .07))),
- # B5 · XCU Cantona's loft, Rachida asks
- (23.4, 'leak cut + soft whoosh', lambda t: m.whoosh(t - .05, .3, .12)),
- (23.8, 'Rachida asks: bubble pop', lambda t: ask_pop(t)),
- (24.8, 'COLLAR FLIP: fwip + cool power chord', lambda t: (F(bp(noise(.11), 1500, 7000) * np.sin(np.pi * tt(.11) / .11), t, 0, .35), [put('lead', sq(n, .6, .25), t + .05, .16) for n in (48, 55, 60)])),
- (25.4, 'look at the TV: glint ting', lambda t: m.ding(t, 3136, .12, .3)),
- (26.0, 'SAD paddle 4: SLAP + HOOK, collar wilts: slide whistle + sad trombone', lambda t: (slap(t, .5), sadchime(t + .03), m.slide_whistle(t + .1, False, .55, .2), m.wahwah(t + .4, .16))),
- (26.5, 'one tear plink', lambda t: m.pop(t + .5, .2, 2200)),
- (27.4, 'indoor raincloud 4: plip + rumble + rain', lambda t: (plip_cloud(t, 3), room_rain(t + .2, T['F'] - t - .2, .08))),
- # B6 · WIDE Beckham's home, Victoria asks
- (28.4, 'whip cut', lambda t: m.whip(t - .05, .3)),
- (28.8, 'Victoria asks: bubble pop', lambda t: ask_pop(t)),
- (29.8, 'cushion free kick THWACK + curling whoosh', lambda t: (m.thwack(t, .5, .3), m.whoosh(t + .05, .85, .3, True, -.2))),
- (30.7, 'SAD paddle 5: cushion THUMP + SLAP + HOOK chime', lambda t: (m.thud(t, .35, -.4), slap(t), sadchime(t + .03))),
- (31.2, 'he slumps: soft deflate', lambda t: m.slide_whistle(t, False, .4, .1)),
- (31.8, 'indoor raincloud 5: plip + thunder + rain', lambda t: (plip_cloud(t, 4), room_rain(t + .2, T['G'] - t - .2, .1))),
- # B7 · LOW Rooney's home, Coleen asks -> burst -> flood
- (33.0, 'flash cut', lambda t: m.whoosh(t - .05, .25, .15)),
- (33.4, 'Coleen asks: bubble pop', lambda t: ask_pop(t)),
- (34.4, 'OVERHEAD KICK with a slipper: whoosh + THWACK', lambda t: (m.whoosh(t - .3, .3, .3, True), m.thwack(t, .6), m.smack(t, .4))),
- (34.9, 'SAD paddle 6: SLAP + HOOK chime', lambda t: (slap(t, .65), sadchime(t + .05, .55))),
- (35.3, 'cloud 6 swells: big rumble', lambda t: thunder(t, 1.0, .3)),
- (35.9, 'THE CLOUD BURSTS: thunder + deluge', lambda t: (thunder(t, 2.4, .7), m.boom(t, .4), m.rain(t, T['H'] - t, .22))),
- (36.0, 'the living room floods: water rush', lambda t: water_rush(t, 1.4, .45)),
- (36.8, 'flood settles: bubbles', lambda t: [m.pop(t + j * .13, .1, 500 + 90 * j, (-.4, .3, 0)[j % 3]) for j in range(6)]),
- # B8 · DUTCH the Barnes house
- (37.8, 'whip cut', lambda t: m.whip(t - .05, .3)),
- (38.0, 'sunshine: sparkle + birdsong', lambda t: (m.sparkle(t, .8, .15), [m.ding(t + .3 + j * .14, 2600 + 300 * (j % 2), .06, .2) for j in range(4)])),
- (38.4, 'party popper + confetti', lambda t: (m.cork(t, .3), m.sparkle(t + .05, .6, .12))),
- (39.0, 'HAPPY paddle 1: SLAP + HOOK UPSIDE DOWN (major)', lambda t: (slap(t, .55), hapchime(t + .03))),
- (39.4, 'HAPPY paddle 2: SLAP + HOOK UPSIDE DOWN (major)', lambda t: (slap(t, .6), hapchime(t + .03, .6))),
- (41.1, 'laugh', lambda t: m.crowd(t, 'laugh', 1.0, .14, 0)),
- # B9 · SPLIT the six hugs (NARRATOR 2 window: soft only)
- (42.0, 'leak cut (soft)', lambda t: m.whoosh(t - .05, .3, .08, False)),
- (42.3, 'six hugs: soft cloth, one by one', lambda t: [F(bp(noise(.3), 800, 4000) * np.sin(np.pi * tt(.3) / .3) * .3, t + j * .45, (-.4, .4)[j % 2], .07) for j in range(6)]),
- (45.2, 'the rain stops: last drips + soft sparkle', lambda t: ([m.pop(t + j * .3, .06, 1800 - 200 * j, .2) for j in range(3)], m.sparkle(t + .4, .6, .08))),
- (46.3, 'question: soft whoosh up + HAPPY chime', lambda t: (m.whoosh(t, .3, .14, True), m.sparkle(t + .9, .7, .08))),
+ # B · WIDE Ronaldo's home (cold open), Georgina asks
+ (0.0, 'TV 2-1 sting + rain on the window + TV hum', lambda t: ([put('lead', sq(n, .3, .25), t + .05 + j * .25, .2) for j, n in enumerate((55, 51, 48))], m.rain(t, T['C'] - t, .03), tv_hum(t, 1.5))),
+ (4.9, 'he looks at the TV: low chip', lambda t: [put('lead', sq(n, .25, .25), t + j * .22, .2) for j, n in enumerate((55, 51))]),
+ (5.6, 'SAD paddle 1: SLAP + HOOK chime', lambda t: (slap(t), sadchime(t + .03))),
+ (7.0, 'cry', lambda t: m.put(m.vox, m.v('generic_m').cry('whimper', .8), t, .3, .1, .08)),
+ (7.5, 'indoor raincloud 1: plip + rumble + drizzle', lambda t: (plip_cloud(t, 0), room_rain(t + .2, T['C'] - t - .2, .05))),
+ # C · CU Bruno's kitchen, Ana asks
+ (8.9, 'flash cut + kitchen tick', lambda t: (m.whoosh(t - .05, .25, .15), m.tick(t + .1, False, .1))),
+ (11.3, 'the appeal to the TV: double boing + kazoo "huh?"', lambda t: (m.boing(t, .25, .45, 300, 700, .2), m.kazoo(t + .1, ['C5', 'F5'], .15, .14, .2))),
+ (12.3, 'long sigh (breath) + deflate', lambda t: (F(bp(noise(.8), 500, 3000) * np.sin(np.pi * tt(.8) / .8) ** 1.5 * .5, t, .1, .25, .05), m.slide_whistle(t + .1, False, .5, .12))),
+ (13.1, 'SAD paddle 2: SLAP + HOOK chime', lambda t: (slap(t), sadchime(t + .03))),
+ (14.2, 'indoor raincloud 2: plip + rumble + drizzle', lambda t: (plip_cloud(t, 1), room_rain(t + .2, T['D'] - t - .2, .06))),
+ # D · DUTCH Sir Alex's study, Darren asks
+ (15.4, 'whip + clock tick', lambda t: (m.whip(t - .05, .25), m.tick(t + .1, True, .1))),
+ (17.6, 'watch tap-tap', lambda t: (m.tick(t, True, .25), m.tick(t + .14, True, .25))),
+ (17.8, 'Fergie-time stopwatch: fast ticking', lambda t: ticks(t, T['fullTime'], .08, .14)),
+ (18.8, 'FULL TIME buzzer (music stops dead)', lambda t: (buzzer(t, .65, .45), m.record_scratch(t - .03, .12))),
+ (19.1, 'gum bubble stretches', lambda t: bubble_stretch(t, .5, .2)),
+ (19.6, 'gum POP', lambda t: (m.pop(t, .45, 700), m.cork(t + .02, .15))),
+ (21.3, 'SAD paddle 3 HOOK chime + indoor raincloud 3', lambda t: (sadchime(t - .05), plip_cloud(t + .1, 2), room_rain(t + .3, T['E'] - t - .3, .07))),
+ # E · XCU Cantona's loft, Rachida asks
+ (22.4, 'leak cut + soft whoosh', lambda t: m.whoosh(t - .05, .3, .12)),
+ (24.5, 'COLLAR FLIP: fwip + cool power chord', lambda t: (F(bp(noise(.11), 1500, 7000) * np.sin(np.pi * tt(.11) / .11), t, 0, .35), [put('lead', sq(n, .6, .25), t + .05, .16) for n in (48, 55, 60)])),
+ (25.1, 'look at the TV: glint ting', lambda t: m.ding(t, 3136, .12, .3)),
+ (25.7, 'SAD paddle 4: SLAP, collar wilts: slide whistle down', lambda t: (slap(t, .5), m.slide_whistle(t + .05, False, .3, .15))),
+ (27.5, 'one tear plink + sad trombone + HOOK', lambda t: (m.pop(t, .2, 2200), m.wahwah(t + .05, .14), sadchime(t + .1, .4))),
+ (27.9, 'indoor raincloud 4: plip + rumble + rain', lambda t: (plip_cloud(t, 3), room_rain(t + .2, T['F'] - t - .2, .08))),
+ # F · WIDE Beckham's home, Victoria asks
+ (29.0, 'whip cut', lambda t: m.whip(t - .05, .3)),
+ (31.2, 'cushion free kick THWACK + curling whoosh', lambda t: (m.thwack(t, .5, .3), m.whoosh(t + .05, .85, .3, True, -.2))),
+ (32.1, 'SAD paddle 5: cushion THUMP + SLAP + HOOK chime', lambda t: (m.thud(t, .35, -.4), slap(t), sadchime(t + .03))),
+ (33.9, 'indoor raincloud 5: plip + thunder + rain', lambda t: (plip_cloud(t, 4), room_rain(t + .2, T['G'] - t - .2, .1))),
+ # G · LOW Rooney's home, Coleen asks -> burst -> flood
+ (35.0, 'flash cut', lambda t: m.whoosh(t - .05, .25, .15)),
+ (37.3, 'OVERHEAD KICK with a slipper: whoosh + THWACK', lambda t: (m.whoosh(t - .3, .3, .3, True), m.thwack(t, .6), m.smack(t, .4))),
+ (37.8, 'SAD paddle 6: SLAP + HOOK chime', lambda t: (slap(t, .65), sadchime(t + .05, .55))),
+ (39.1, 'cloud 6 swells: big rumble', lambda t: thunder(t, 1.0, .3)),
+ (39.6, 'THE CLOUD BURSTS: thunder + deluge', lambda t: (thunder(t, 2.4, .7), m.boom(t, .4), m.rain(t, T['H'] - t, .22))),
+ (39.7, 'the living room floods: water rush', lambda t: water_rush(t, 1.4, .45)),
+ (40.5, 'flood settles: bubbles', lambda t: [m.pop(t + j * .13, .1, 500 + 90 * j, (-.4, .3, 0)[j % 3]) for j in range(6)]),
+ # H · DUTCH the Barnes house
+ (41.5, 'whip cut', lambda t: m.whip(t - .05, .3)),
+ (41.7, 'sunshine: sparkle + birdsong', lambda t: (m.sparkle(t, .8, .15), [m.ding(t + .3 + j * .14, 2600 + 300 * (j % 2), .06, .2) for j in range(4)])),
+ (42.1, 'party popper + confetti', lambda t: (m.cork(t, .3), m.sparkle(t + .05, .6, .12))),
+ (42.7, 'HAPPY paddle 1: SLAP + HOOK UPSIDE DOWN (major)', lambda t: (slap(t, .55), hapchime(t + .03))),
+ (43.1, 'HAPPY paddle 2: SLAP + HOOK UPSIDE DOWN (major)', lambda t: (slap(t, .6), hapchime(t + .03, .6))),
+ (44.9, 'laugh', lambda t: m.crowd(t, 'laugh', 1.0, .14, 0)),
+ # I · SPLIT the six hugs (NARRATOR 2 window: soft only)
+ (46.0, 'leak cut (soft)', lambda t: m.whoosh(t - .05, .3, .08, False)),
+ (46.3, 'six hugs: soft cloth, one by one', lambda t: [F(bp(noise(.3), 800, 4000) * np.sin(np.pi * tt(.3) / .3) * .3, t + j * .45, (-.4, .4)[j % 2], .07) for j in range(6)]),
+ (49.6, 'the rain stops: last drips + soft sparkle', lambda t: ([m.pop(t + j * .3, .06, 1800 - 200 * j, .2) for j in range(3)], m.sparkle(t + .4, .6, .08))),
+ (50.6, 'question: soft whoosh up + HAPPY chime', lambda t: (m.whoosh(t, .3, .14, True), m.sparkle(t + .9, .7, .08))),
 ]
 from narrate import say
-VOICE_LINES = [(6.6, "Happy... or sad?", 'af_sarah', .9),
-               (9.6, "Sad.", 'am_michael', .95),
-               (21.4, "Very sad.", 'bm_daniel', .9),
-               (39.8, "Happy! Twice.", 'bm_lewis', 1.0)]
-VOICE_END = {6.6: 7.95, 9.6: 10.4, 21.4: 22.6, 39.8: 41.05}
-NARR = [(T['N1'], 5.8, "Three league defeats in a row. So their families asked one question.", 1.0),
-        (T['N2'], 46.2, "Sad tonight. But at home, they're never alone.", .9)]
+# one generic voice per person (never an imitation of anyone's real voice); every question and every answer is spoken
+VOICE_LINES = [(T['gAsk'], "Cristiano? Happy... or sad?", 'af_bella', .95, T['tvLook']),
+               (T['ronSad'], "Sad.", 'am_michael', .95, T['ronCry']),
+               (T['anaAsk'], "Bruno? Happy... or sad?", 'af_nicole', .95, T['appeal']),
+               (T['brSad'], "Sad!", 'am_adam', .95, T['cloud2']),
+               (T['darAsk'], "Dad? Happy... or sad?", 'bm_lewis', .95, T['watch']),
+               (T['fgSad'], "Very sad.", 'bm_daniel', .9, T['cloud3']),
+               (T['racAsk'], "Eric? Happy... or sad?", 'af_sky', .95, T['collarUp']),
+               (T['ecSad'], "Poetically sad.", 'am_onyx', .9, T['tear']),
+               (T['vicAsk'], "David? Happy... or sad?", 'bf_isabella', .95, T['kick']),
+               (T['dbSad'], "Really sad.", 'bm_fable', .95, T['cloud5']),
+               (T['colAsk'], "Wayne? Happy... or sad?", 'bf_lily', .95, T['bkick']),
+               (T['wrSad'], "Proper sad.", 'am_fenrir', .95, T['cloud6']),
+               (T['barnes'], "Happy! Twice.", 'am_liam', 1.0, T['dance'])]
+VOICE_END = {v[0]: v[4] - .05 for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
+NARR = [(T['N1'], 2.55, "Three defeats. So the families asked.", 1.0),
+        (T['N2'], T['rainStop'] + .3, "Sad tonight. But at home, they're never alone.", .9)]
 def fit_line(t0, tmax, line, voice, sp):
     for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15) if x > sp]:
         x = say(line, voice, s_); nz_ = np.nonzero(np.abs(x) > .02)[0]; nt = np.nonzero(np.abs(x) > .004)[0]; x = x[max(0, nz_[0] - 400): nt[-1] + 900].copy(); x[-900:] *= np.linspace(1, 0, 900)
@@ -260,7 +245,7 @@ class Desk53(Desk):
 d = Desk53(D)
 d.add_stems(stems); d.b['music'] *= 1.3; d.b['drums'] *= .8; d.b['bass'] *= .9
 d.add('fx', (m.fx + m.music).T, 0, 1.0); d.add('vox', m.vox.T, 0, 1.3)
-HITS = [T['slam'], T['fullTime'], T['kick'], T['bkick'], T['burst']] + STICKS + HAPS
+HITS = [T['fullTime'], T['kick'], T['bkick'], T['burst']] + STICKS + HAPS
 d.duck('music', HITS, .35, .12, .3)
 d.room('fx', 'room', .1); d.room('vox', 'room', .05)
 for t0, x in NX: d.add('crowd', x, t0, 1.2, 0)

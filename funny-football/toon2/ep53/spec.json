@@ -2,33 +2,28 @@
  "logline": "After a third straight league defeat, six United legends' families ask them at home: happy or sad? Every SAD makes an indoor rain cloud bigger until Rooney's living room floods. Meanwhile, at the Barnes house, the answer is happy.",
  "beats": [
   {
-   "shot": "xcu",
-   "idea": "cold open: NEWCASTLE 2-1 MAN UTD slams onto an LED board; pull back: Liverpool 4-0, Brentford 0-4, three L stamps, 3 IN A ROW",
+   "shot": "wide",
+   "idea": "cold open in Ronaldo's home, the TV shows NEWCASTLE 2-1 MAN UTD; narrator: Three defeats. So the families asked.; Georgina: Cristiano? Happy... or sad?; he looks at the TV, points SAD, Sad., tears; a small rain cloud indoors",
    "text": "3 league defeats in a row."
   },
   {
-   "shot": "wide",
-   "idea": "Ronaldo's home: Georgina holds two paddles, HAPPY | SAD, Happy... or sad?; he looks at the TV (2-1), slowly points at SAD, Sad., tears; a small rain cloud appears indoors",
-   "text": "So their families asked one question."
-  },
-  {
    "shot": "cu",
-   "idea": "Bruno's kitchen: Ana asks; Bruno appeals to the TV with both arms like to a referee, sighs, picks SAD; cloud 2 is bigger",
+   "idea": "Bruno's kitchen: Ana: Bruno? Happy... or sad?; he appeals to the TV like to a referee, sighs, picks SAD: Sad!; cloud 2 is bigger",
    "text": "The no. 8"
   },
   {
    "shot": "dutch",
-   "idea": "Sir Alex's study: son Darren asks; he taps his watch, the Fergie-time stopwatch runs out, FULL TIME buzzer, gum pops, Very sad.; cloud 3",
+   "idea": "Sir Alex's study: Darren: Dad? Happy... or sad?; the Fergie-time stopwatch runs out, FULL TIME buzzer, gum pops, Very sad.; cloud 3",
    "text": "13 league titles"
   },
   {
    "shot": "xcu",
-   "idea": "Cantona's art loft: Rachida asks; collar flips up, he looks at the TV, the collar wilts, one tear; cloud 4 / Beckham's home: Victoria asks; he bends a cushion around the lamp onto SAD; cloud 5",
+   "idea": "Cantona's art loft: Rachida: Eric? Happy... or sad?; collar up, looks at the TV, collar wilts, Poetically sad., one tear; cloud 4 / Beckham's home: Victoria: David? Happy... or sad?; he bends a cushion around the lamp onto SAD, Really sad.; cloud 5",
    "text": "4 league titles"
   },
   {
    "shot": "low",
-   "idea": "Rooney's home: Coleen asks; overhead kick with a slipper onto SAD; cloud 6 bursts and the living room floods",
+   "idea": "Rooney's home: Coleen: Wayne? Happy... or sad?; overhead kick with a slipper onto SAD, Proper sad.; cloud 6 bursts and the living room floods",
    "text": "Record scorer: 253"
   },
   {
@@ -69,7 +64,7 @@
  "ending": "two-sided question + heart line",
  "callback": "the SAD chime from the LED board's three L's is the hook of every SAD paddle and turns major for Barnes; the first tiny cloud in Ronaldo's house grows in every home until it floods Rooney's; the 2-1 on the LED board is on every TV, including the Barnes TV; in the finale the clouds from all six homes lift together",
  "meme_frame": "B2 10.4-12.0: Ronaldo bawling fountains of tears at home while Georgina deadpans with the glowing SAD paddle, NEWCASTLE 2-1 MAN UTD on the TV behind them",
- "hook_frame0": "XCU: NEWCASTLE 2-1 MAN UTD slams onto a dark LED board with a THUD, the 2-1 at 120 px",
+ "hook_frame0": "WIDE in Ronaldo's living room: NEWCASTLE 2-1 MAN UTD on the TV, Georgina already holding the HAPPY | SAD paddles, caption 3 league defeats in a row.",
  "hidden_details": [
   "every TV, even the one in the Barnes house, shows the same 2-1",
   "the clouds get one size bigger in every house",
@@ -80,5 +75,5 @@
  "style": "chibi-at-home-family-vox",
  "prev_style": "chibi-street-vox-pop",
  "source": "ep53/facts.md (NBC Sports, TNT Sports, Sky Sports, VAVEL, Brit Brief, ABC News, manutd.com); idea from the owner (2 Dec)",
- "team": "owner idea (2-3 Dec: families ask at home, slower); fact-check, script, animation, sound and critic passes done in this session"
+ "team": "owner idea (2-3 Dec: families ask at home, slower; then: drop the opening, every question and answer voiced, one voice per person); fact-check, script, animation, sound and critic passes done in this session"
 }
