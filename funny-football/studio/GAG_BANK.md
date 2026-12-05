@@ -280,3 +280,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U203 | Header lesson: every fail earns a rubber-arm cartoon slap "PAP!" and a corner counter "PAP × n" (Ep56 v3) | escalation | L |
 | U204 | The pupil juggles it instead of heading it; the lesson ball smashes his mate cup and splashes the teacher (Ep56 v3) | misdirection | M |
 | U205 | Teacher swings one more slap, the pupil ducks and sips, the teacher's own swing spins him off the edge (Ep56 v3) | anticlimax | L |
+| U206 | Fan chant as a visible shockwave: the words fly out and blow the manager back to the bus door (Ep57) | visual pun | L |
+| U207 | Team bus gives a sad two-note honk, then reverses with the beeper while a delay clock ticks up per plan (Ep57) | sound gag | M |
+| U208 | Cutaway: the waiting opponents asleep and playing cards, ref checks his watch "Where are they?" (Ep57) | cutaway | M |
+| U209 | Bus squeezes down a walled lane, lettering squashes, then "POP!" out the other end (Ep57) | visual pun | M |
+| U210 | The disaster becomes a lucky charm: holding the bus keys, "Same time next week?" (Ep57) | misdirection | L |

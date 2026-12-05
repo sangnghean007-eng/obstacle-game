@@ -1,0 +1,78 @@
+{
+ "logline": "Man Utd's bus can't get out of Carrington: fans block the road chanting at the owners. Pochettino's plea is blown back, the bus reverses, squeezes down a police lane, arrives 95 minutes late... and finally wins, 3-1.",
+ "beats": [
+  {
+   "shot": "xcu",
+   "idea": "cold open: Bruno's face pressed to the windscreen, 'We're gonna be late!'; delay clock reads 0 MIN",
+   "text": "KICK-OFF DELAY: 0 MIN"
+  },
+  {
+   "shot": "wide",
+   "idea": "pull back: the bus nose to nose with a wall of fans and a GLAZERS OUT banner; narrator wry line: eleven without a win, today they could not even get out",
+   "text": "Carrington. Bus going nowhere."
+  },
+  {
+   "shot": "cu",
+   "idea": "Pochettino steps off: 'Guys, please!'; the 'Glazers out!' chant wave blows him back to the door",
+   "text": "Plan A: ask nicely"
+  },
+  {
+   "shot": "low",
+   "idea": "the bus honks a sad two-note honk and reverses with the beeper; delay clock 30 → 60",
+   "text": "Plan B: reverse"
+  },
+  {
+   "shot": "high",
+   "idea": "cutaway to the Coventry dressing room: one player asleep, two playing cards, ref checks his watch 'Where are they?'",
+   "text": "Meanwhile, Old Trafford"
+  },
+  {
+   "shot": "wide",
+   "idea": "police escort down a narrow walled lane, the bus squeezes through and pops out 'POP!'; clock 95",
+   "text": "Plan C: the back road"
+  },
+  {
+   "shot": "dutch",
+   "idea": "no warm-up, straight onto the pitch: Cunha, Cunha, Bruno, Coventry penalty, full time 3-1 stamp",
+   "text": "No warm-up."
+  },
+  {
+   "shot": "cu",
+   "idea": "TWIST: Pochettino, keys in hand: 'Same time next week?'; Bruno shocked; fans still chanting through the window; narrator heart line; question + CTA",
+   "text": "First win in twelve."
+  }
+ ],
+ "techniques": [
+  "escalation",
+  "rule-of-3",
+  "cutaway",
+  "deadpan",
+  "sound gag",
+  "callback",
+  "misdirection",
+  "anticlimax"
+ ],
+ "gags": [
+  "chant-shockwave-blows-the-manager-back-onto-the-bus",
+  "team-bus-sad-two-note-honk-and-reverse-beeper",
+  "kick-off-delay-clock-ticks-up-each-plan",
+  "opponents-asleep-and-playing-cards-in-the-dressing-room",
+  "bus-squeezes-down-a-walled-lane-and-pops-out",
+  "no-warm-up-sprint-straight-off-the-bus-into-goals",
+  "late-bus-becomes-the-lucky-charm-same-time-next-week"
+ ],
+ "twist": "the 95-minute delay ends the 11-game winless run, so Pochettino holds up the bus keys: 'Same time next week?'",
+ "callback": "the delay clock from frame 0 ends on 95; Bruno's face from the windscreen comes back shocked; the opening chant is still heard outside after the third goal",
+ "ending": "outside Old Trafford at night, fans still chanting, narrator heart line, two-sided question 'Late every week?' YES / NO + follow card",
+ "hidden_details": [
+  "the fans are still visible through the dressing-room window after the win",
+  "the GLAZERS OUT banner bounces in time with the siege drum",
+  "one Coventry player sleeps through the whole wait (zZ)",
+  "the bus says MANCHESTER UNITED and the lettering squashes as it squeezes down the lane"
+ ],
+ "meme_frame": "C1 9.6-10.4: Pochettino with hands up, blown back by the 'GLAZERS OUT!' chant wave",
+ "style": "chibi-caricature-siege",
+ "prev_style": "voxel-iso-slapstick",
+ "hook_frame0": "XCU Bruno pressed to the bus windscreen: 'We're gonna be late!', delay clock 0 MIN",
+ "source": "ep57/facts.md (ABC, Washington Post, ESPN, CBS, Goal, Sky Sports, beIN, Tempo, PM News)"
+}
