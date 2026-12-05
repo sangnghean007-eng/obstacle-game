@@ -14,3 +14,11 @@ Owner tip (5 Dec): "Ronaldo ghi bàn thứ 988 rồi đó".
 Some outlets date the match 5 Dec (time zones); we show no date on screen.
 
 Cartoon (obvious parody, not claims): Ronaldo freezing mid-SIUUU in fear of VAR, the presenter, the trophy room and its avalanche, "No room.", the doorbell at Rakan's flat, the cup stuck on Ronaldo's head, the staircase to 1000. "Stay calm. Enjoy it." is a cartoon line based on what Rakan reported (advice to stay calm and enjoy), not a verbatim quote.
+
+## v2 "Come On Up" (owner, 5 Dec: block style like before, Messi and Ronaldo side by side) — extra facts
+| On screen | Fact | Sources |
+|---|---|---|
+| MESSI 937 · "50 goals apart" | Messi 937 career goals (tracker counts, 811 club + 126 Argentina), as of 28 Nov / 3 Dec 2026; 987 − 937 = 50 | messixronaldo.com (28 Nov 2026); messistat.com (3 Dec 2026); messi.fyi |
+| Plan D: 8 Ballon d'Ors | Messi 8 Ballon d'Or, Ronaldo 5 | Ep39 / Ep37 facts (beIN, Bolavip, Yahoo) |
+| "Still 28 short…" | cartoon arithmetic inside the gag (937 + 22 blocks of steam = 959 vs 987) | — |
+Cartoon (obvious parody): the two staircases, "Come on up!", every climbing attempt, the scorecards, the popcorn, "Goals only!", the mate rocket, "Watch me." / "Easy." / "Easy?", the ghost block 989.

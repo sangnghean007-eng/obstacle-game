@@ -1,36 +1,40 @@
 {
- "logline": "Ronaldo heads goal 988, survives his own VAR fear and wins Man of the Match, but his trophy cabinet has no room left. So he takes it to a 21-year-old with an empty shelf.",
+ "logline": "On block 987, Ronaldo calls down to Messi on 937: come on up! Messi tries a jump, a ladder, a trampoline, his eight Ballon d'Ors and a mate-powered rocket, and fails every time. Ronaldo: watch me. Header, 988. Easy... until he steps on 989.",
  "beats": [
-  {"shot": "xcu", "idea": "cold open on Ronaldo staring up; Félix's corner, he hangs in the air, HEADER past Casteels, the net bulges, scoreboard 1-0 61', career counter rolls 987 -> 988", "text": "Félix corner. 61st minute."},
-  {"shot": "low", "idea": "SIUUU, then he FREEZES mid-pose sweating: thought bubble 'Last 988... VAR ✗' (Ep43 callback); the big screen says GOAL ✓; PHEW; narrator wry line", "text": "Career goal no. 988"},
-  {"shot": "cu", "idea": "the presenter: 'Man of the Match!', the trophy goes up, flashbulbs", "text": "Man of the Match."},
-  {"shot": "wide", "idea": "his trophy room: shelf BENDS, glass CRACKS, SHOVE -> the cabinet bursts and an avalanche of trophies buries him; one arm holds the new one up: 'No room.'; idea bulb", "text": "The trophy needs a shelf."},
-  {"shot": "dutch", "idea": "Rakan Al Ghamdi's flat: one empty shelf. Doorbell. 'For me?' 'Stay calm. Enjoy it.' The trophy lands on the empty shelf and glows; Rakan jumps", "text": "Meanwhile: Rakan Al Ghamdi, 21."},
-  {"shot": "high", "idea": "the stairway to 1000: step 988 lights up, sign 12 TO GO; narrator heart line; two-sided question + CTA", "text": "988 down. 12 to go."}
+  {"shot": "cu", "idea": "cold open: Ronaldo on top of block 987, cups his hands: 'Messi! Come on up!'", "text": "Road to 1000 · Part 4"},
+  {"shot": "wide", "idea": "pull back down the gap: two block staircases side by side, Messi tiny at 937 sipping mate; narrator wry line", "text": "50 goals apart"},
+  {"shot": "split", "idea": "split screen, Ronaldo on top judging with scorecards: Plan A jump (3/10), Plan B a three-rung ladder that tips over (1/10)", "text": "Plan A: jump"},
+  {"shot": "low", "idea": "the ladder from below: he climbs, looks up, the ladder tips, crash", "text": "Plan B: ladder"},
+  {"shot": "split", "idea": "Plan C trampoline: higher each bounce, BONK on a cloud (5/10, Ronaldo with popcorn); Plan D his 8 Ballon d'Or blocks as steps -> 'Goals only!' -> they vanish, he hangs a beat, falls (0/10)", "text": "Plan D: 8 Ballon d'Ors"},
+  {"shot": "high", "idea": "Plan E mate power: steam jet rocket, still 28 short, sputter, crash, calm slurp", "text": "Still 28 short…"},
+  {"shot": "dutch", "idea": "Ronaldo: 'Watch me.' Félix corner, HEADER, block 988 pops in, scoreboard 1-0 61'; XCU 'Easy.' with a wink", "text": "Félix corner. 61st minute."},
+  {"shot": "wide", "idea": "TWIST: he steps onto ghost block 989 and falls through, dangling; Messi below: 'Easy?'; narrator heart line; question + CTA", "text": "988 down. 12 to go."}
  ],
- "techniques": ["escalation", "rule-of-3", "misdirection", "deadpan", "visual pun", "sound gag", "callback", "anticlimax"],
+ "techniques": ["escalation", "rule-of-3", "misdirection", "deadpan", "visual pun", "sound gag", "callback", "anticlimax", "4th-wall"],
  "gags": [
-  "freezes-mid-siuuu-fearing-var-again",
-  "big-screen-goal-tick-phew",
-  "trophy-shelf-bends-then-glass-cracks",
-  "trophy-cabinet-bursts-avalanche-buries-him",
-  "arm-pokes-out-of-trophy-pile-holding-the-new-one",
-  "doorbell-delivery-of-a-man-of-the-match-trophy",
-  "trophy-on-the-only-empty-shelf-glows",
-  "stairway-to-1000-step-988-lights-up"
+  "rival-calls-down-come-on-up-from-the-top-block",
+  "scorecards-judge-each-climbing-attempt",
+  "three-rung-ladder-tips-over",
+  "trampoline-bounce-bonks-a-cloud",
+  "popcorn-while-watching-rival-fail",
+  "ballon-dor-blocks-as-steps-rejected-goals-only",
+  "hangs-in-the-air-a-beat-before-falling",
+  "mate-powered-steam-rocket-sputters",
+  "easy-then-steps-on-unscored-ghost-block",
+  "deadpan-easy-question-from-below"
  ],
- "twist": "the trophy Ronaldo can't fit anywhere ends up on the empty shelf of a 21-year-old: the best assist of the night came after the whistle",
- "callback": "the Ep43 988 that VAR ruled out returns as his freeze-frame fear; the stairway to 1000 continues the series counter; the hijaz hook from the goal plays again in major when the trophy finds its shelf",
- "ending": "step 988 lights up, 12 TO GO, narrator heart line, two-sided question (RONALDO / RAKAN) + follow card",
+ "twist": "right after 'Easy.', Ronaldo steps onto ghost block 989 (not scored yet) and falls through, left dangling, and Messi asks 'Easy?' from below",
+ "callback": "series Road to 1000 (Ep35 / Ep39 / Ep43): same block world, Messi's mate and Ballon d'Or blocks from Ep39; the 'Easy.' line comes back as Messi's 'Easy?'; the climb HOOK goes up for every try and down for every fail",
+ "ending": "wide shot of both staircases (988 and 937), narrator heart line, two-sided question RONALDO / MESSI + follow card",
  "hidden_details": [
-  "a framed photo of Rakan with a yellow-shirted no. 7 already sits on his shelf",
-  "CR7 lettering on the trophy-room wall",
-  "step 1000 glows at the top of the stairs while 989-999 stay unlit",
-  "the big screen reads CHECKING… while he is frozen"
+  "the 1000 flag waits at the very top of Ronaldo's staircase",
+  "Messi's scorecards go 3, 1, 5, 0",
+  "block 989 is labelled on the ghost staircase from the first shot",
+  "Messi is still holding his mate on the crash landings"
  ],
- "meme_frame": "D 20.4-22.0: Ronaldo buried to the chest in his own trophy avalanche, one MOTM trophy held up, 'No room.'",
- "style": "chibi-caricature-matchnight-ceremony",
+ "meme_frame": "C 26.0-27.6: split screen, Ronaldo on block 987 holding up a 0/10 scorecard, Messi below just crashed back onto 937",
+ "style": "voxel-iso-split",
  "prev_style": "chibi-hospital-ward-satire",
- "hook_frame0": "XCU: Ronaldo's grin staring up at the corner, the stadium crowd in yellow behind, caption 'Félix corner. 61st minute.'",
- "source": "ep56/facts.md (ESPN, Gulf News, spl.com.sa / Yahoo Sports, World Soccer Talk, allfootballapp, Bolavip, sportsnewsreport)"
+ "hook_frame0": "CU: Ronaldo on top of the gold 987 block, arms wide, laughing down, ghost blocks above him",
+ "source": "ep56/facts.md (ESPN, Gulf News, spl.com.sa / Yahoo Sports, World Soccer Talk; Messi total: messistat.com, messixronaldo.com, messi.fyi)"
 }
