@@ -23,7 +23,7 @@ st = song.render(); L = min(len(st['drums']), N); stems = {k: np.zeros(N) for k 
 for k in st: stems[k][:L] = st[k][:L]
 # music drops out for the big gags (cartoon stop), then comes back
 gate = np.ones(N)
-for a, b, g in ((T['bonk'], T['bonk'] + .7, .15), (T['goalsOnly'] - .05, T['poof'] + .5, .25), (T['drop'], T['drop'] + .8, .2), (T['watch'], T['ball'] - .2, .35)):
+for a, b, g in ((T['bonk'], T['bonk'] + .7, .15), (T['goalsOnly'] - .05, T['poof'] + .5, .25), (T['drop'], T['drop'] + .8, .2), (T['watch'], T['ball'] - .2, .35), (T['easy'] - .15, T['easy'] + .9, .3), (T['easyQ'] - .15, T['easyQ'] + .9, .3)):
     gate[int(a * SR):int(b * SR)] = g
 gate = np.convolve(gate, np.ones(1200) / 1200, 'same')
 for k in stems: stems[k] *= gate
@@ -82,13 +82,13 @@ CUES = [
  (26.9, 'flash cut', lambda t: m.whoosh(t - .05, .25, .15)),
  (28.3, 'the cross comes in: whoosh', lambda t: m.whoosh(t, .8, .25, True, -.5)),
  (29.1, 'HEADER: THWACK + climb HOOK + brass', lambda t: (m.thwack(t, .55), climb(t + .05, .32), m.brass_hit([330, 415, 494], t + .1, .5, .18))),
- (29.4, 'block 988 pops in: click + cheer', lambda t: (place(t, .7), m.crowd(t + .05, 'cheer', 1.6, .2, 0))),
+ (29.4, 'block 988 pops in: click + cheer', lambda t: (place(t, .7), m.crowd(t + .05, 'cheer', 1.0, .2, 0))),
  (29.8, 'steps up: hop + ding', lambda t: (m.boing(t, .15, .3, 300, 500), m.ding(t + .4, 1975, .15))),
  # E · the ghost block
  (31.9, 'wink: twinkle', lambda t: m.ding(t - .5, 3136, .12, .3)),
  (32.1, 'steps onto ghost 989: tiptoe', lambda t: [m.footstep(t + j * .18, .15, .2) for j in range(2)]),
  (32.6, 'falls through: fail HOOK + scramble', lambda t: (fail(t, .3), m.squeak(t + .3, .2))),
- (33.2, 'leak cut + dangling creak', lambda t: (m.whoosh(t - .05, .3, .08, False), creak(t + 1.0, .5, .15))),
+ (33.2, 'leak cut + dangling creak', lambda t: (m.whoosh(t - .3, .25, .08, False), creak(t + 1.0, .5, .15))),
  (33.4, 'Messi: tiny sip', lambda t: slurp(t + 1.2, .3)),
  (34.7, 'leak cut to the wide: soft whoosh', lambda t: m.whoosh(t - .05, .6, .08, False)),
  (36.2, 'climbs back up: grunt-free scramble + click', lambda t: ([m.footstep(t + j * .2, .15, .2) for j in range(4)], place(t + .9, .3))),
@@ -101,7 +101,7 @@ VOICE_LINES = [(T['call'], "Messi! Come on up!", 'am_michael', .95, T['B'] - .05
                (T['goalsOnly'], "Goals only!", 'am_michael', .95, T['poof']),
                (T['watch'], "Watch me.", 'am_michael', .9, T['ball'] - .1),
                (T['easy'], "Easy.", 'am_michael', .9, T['E'] - .1),
-               (T['easyQ'], "Easy?", 'am_echo', .95, T['G'] - .3)]
+               (T['easyQ'], "Easy, huh?", 'am_echo', .95, T['G'] - .15)]
 VOICE_END = {v[0]: v[4] - .05 for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
 NARR = [(T['N1'], T['C'] - .1, "One is nearly at the top. The other... not quite.", 1.0),
         (T['N2'], T['question'] - .05, "Twelve to go. And every step, one goal at a time.", .95)]

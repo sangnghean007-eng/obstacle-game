@@ -21,4 +21,4 @@ Cartoon (obvious parody, not claims): Ronaldo freezing mid-SIUUU in fear of VAR,
 | MESSI 937 · "50 goals apart" | Messi 937 career goals (tracker counts, 811 club + 126 Argentina), as of 28 Nov / 3 Dec 2026; 987 − 937 = 50 | messixronaldo.com (28 Nov 2026); messistat.com (3 Dec 2026); messi.fyi |
 | Plan C: 8 Ballon d'Ors | Messi 8 Ballon d'Or, Ronaldo 5 | Ep39 / Ep37 facts (beIN, Bolavip, Yahoo) |
 | "Still 28 short…" | cartoon arithmetic inside the gag (937 + 22 blocks of steam = 959 vs 987) | — |
-Cartoon (obvious parody): the two staircases, "Come on up!", every climbing attempt, the scorecards, the popcorn, "Goals only!", the mate rocket, "Watch me." / "Easy." / "Easy?", the ghost block 989.
+Cartoon (obvious parody): the two staircases, "Come on up!", every climbing attempt, the scorecards, the popcorn, "Goals only!", the mate rocket, "Watch me." / "Easy." / "Easy, huh?", the ghost block 989.

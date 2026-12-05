@@ -6,7 +6,7 @@
   {"shot": "split", "idea": "split screen, Ronaldo on top judging with scorecards: Plan A jump (3/10), then Plan B trampoline: higher each bounce, BONK on a cloud (5/10, Ronaldo with popcorn); Plan C his 8 Ballon d'Or blocks as steps -> 'Goals only!' -> they vanish, he hangs a beat, falls (0/10)", "text": "Plan C: 8 Ballon d'Ors"},
   {"shot": "high", "idea": "Plan D mate power: steam jet rocket, still 28 short, sputter, crash, calm slurp", "text": "Still 28 short…"},
   {"shot": "dutch", "idea": "Ronaldo: 'Watch me.' Félix corner, HEADER, block 988 pops in, scoreboard 1-0 61'; XCU 'Easy.' with a wink", "text": "Félix corner. 61st minute."},
-  {"shot": "wide", "idea": "TWIST: he steps onto ghost block 989 and falls through, dangling; Messi below: 'Easy?'; narrator heart line; question + CTA", "text": "988 down. 12 to go."}
+  {"shot": "wide", "idea": "TWIST: he steps onto ghost block 989 and falls through, dangling; Messi below: 'Easy, huh?'; narrator heart line; question + CTA", "text": "988 down. 12 to go."}
  ],
  "techniques": ["escalation", "rule-of-3", "misdirection", "deadpan", "visual pun", "sound gag", "callback", "anticlimax", "4th-wall"],
  "gags": [
@@ -20,8 +20,8 @@
   "easy-then-steps-on-unscored-ghost-block",
   "deadpan-easy-question-from-below"
  ],
- "twist": "right after 'Easy.', Ronaldo steps onto ghost block 989 (not scored yet) and falls through, left dangling, and Messi asks 'Easy?' from below",
- "callback": "series Road to 1000 (Ep35 / Ep39 / Ep43): same block world, Messi's mate and Ballon d'Or blocks from Ep39; the 'Easy.' line comes back as Messi's 'Easy?'; the climb HOOK goes up for every try and down for every fail",
+ "twist": "right after 'Easy.', Ronaldo steps onto ghost block 989 (not scored yet) and falls through, left dangling, and Messi asks 'Easy, huh?' from below",
+ "callback": "series Road to 1000 (Ep35 / Ep39 / Ep43): same block world, Messi's mate and Ballon d'Or blocks from Ep39; the 'Easy.' line comes back as Messi's 'Easy, huh?'; the climb HOOK goes up for every try and down for every fail",
  "ending": "wide shot of both staircases (988 and 937), narrator heart line, two-sided question RONALDO / MESSI + follow card",
  "hidden_details": [
   "the 1000 flag waits at the very top of Ronaldo's staircase",

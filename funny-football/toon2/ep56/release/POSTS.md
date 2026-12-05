@@ -52,7 +52,7 @@ Cartoon parody
 .
 #ronaldo #messi #cr7 #footballfunny #footballcartoon
 Cover: cover-9x16.jpg
-Alt text: Cartoon parody in a world of blocks. Cristiano Ronaldo, in yellow number 7, stands on top of a block staircase at step 987 and calls down to Lionel Messi, in pink number 10, standing on step 937 far below with a cup of mate: "Messi! Come on up!" On a split screen Messi tries to climb up: he jumps, bounces on a trampoline until he hits a cloud, builds steps out of his eight Ballon d'Or blocks until Ronaldo shouts "Goals only!" and they vanish, and flies up on a jet of mate steam that runs out. Each time he lands back on 937 and Ronaldo holds up a scorecard: 3, 5, 0. Then Ronaldo says "Watch me.", heads in a corner from João Félix, block 988 pops into place and the scoreboard shows Al Nassr 1–0 Al Qadsiah, 61st minute. "Easy." He steps onto the next block, 989, which is only a ghost outline, falls through and dangles, while Messi asks from below: "Easy?"
+Alt text: Cartoon parody in a world of blocks. Cristiano Ronaldo, in yellow number 7, stands on top of a block staircase at step 987 and calls down to Lionel Messi, in pink number 10, standing on step 937 far below with a cup of mate: "Messi! Come on up!" On a split screen Messi tries to climb up: he jumps, bounces on a trampoline until he hits a cloud, builds steps out of his eight Ballon d'Or blocks until Ronaldo shouts "Goals only!" and they vanish, and flies up on a jet of mate steam that runs out. Each time he lands back on 937 and Ronaldo holds up a scorecard: 3, 5, 0. Then Ronaldo says "Watch me.", heads in a corner from João Félix, block 988 pops into place and the scoreboard shows Al Nassr 1–0 Al Qadsiah, 61st minute. "Easy." He steps onto the next block, 989, which is only a ghost outline, falls through and dangles, while Messi asks from below: "Easy, huh?"
 Pinned comment: RONALDO or MESSI? 👇
 Settings: Share to Feed on · Audio name "The Climb – Soccer 365".
 
@@ -63,7 +63,7 @@ Jump. Trampoline. 8 Ballon d'Ors. Mate rocket. All fail 😂
 Who reaches 1000 first? 👇
 (cartoon parody) #CR7 #Messi
 Alt text (media): Cartoon parody in a block world: Ronaldo on step 987 invites Messi on 937 to climb up; Messi's four attempts all fail, then Ronaldo heads in goal 988, says "Easy." and slips through the unscored block 989.
-Replies ready: (1) "Easy?" (2) "RONALDO or MESSI? 👇"
+Replies ready: (1) "Easy, huh?" (2) "RONALDO or MESSI? 👇"
 
 ## Facebook (Reels)
 Ronaldo on 987: Messi, come on up! 🧱

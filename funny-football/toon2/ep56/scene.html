@@ -41,7 +41,7 @@ const T = {
   mate: 22.9, launch: 23.4, sputter: 24.8, mateLand: 25.7, sip: 26.0,
   // D CU -> XCU. "Watch me." Félix corner, HEADER, block 988 pops in, he steps up: "Easy." (wink)
   D: 26.9, watch: 27.1, ball: 28.3, header: 29.1, blk: 29.4, up: 29.8, easy: 30.6,
-  // E: he steps onto ghost 989... falls through, hangs. Messi: "Easy?" NARRATOR 2. Question
+  // E: he steps onto ghost 989... falls through, hangs. Messi: "Easy, huh?" NARRATOR 2. Question
   E: 31.9, step989: 32.1, drop: 32.6, F: 33.2, easyQ: 33.4, G: 34.7, N2: 34.9, climbBack: 36.2, question: 38.7,
   CTA: 40.4, END: 42.8
 };
@@ -206,7 +206,7 @@ function hud(t) { counters(t);
   popAt(t, T.header, 0.6, 'HEADER!', 330, 700, '#ffd23f', 120); scoreboard(t);
   if (t >= T.easy && t < T.E) bubble('Easy.', 790, 430, 100, k01(t, T.easy, T.easy + 0.15), [640, 640]);
   popAt(t, T.drop, 0.7, 'WHOOPS', 760, 560, '#ffffff', 110);
-  if (t >= T.easyQ && t < T.G) bubble('Easy?', 780, 1300, 92, k01(t, T.easyQ, T.easyQ + 0.15), [600, 1500], { bg: '#ffe9f3' });
+  if (t >= T.easyQ && t < T.G) bubble('Easy, huh?', 800, 1440, 80, k01(t, T.easyQ, T.easyQ + 0.15), [600, 1500], { bg: '#ffe9f3' });
   if (t >= T.G + 0.4 && t < T.question) card('988 down. 12 to go.', 540, 250, 62, { pop: (t - T.G - 0.4) / 0.3, bg: '#fff3b0' });
   if (t >= T.question) { const k = k01(t, T.question, T.question + 0.3); card('Who reaches 1000 first?', 540, 1290, 66, { pop: k, bg: '#fff3b0' });
     [['RONALDO', 310, '#c99a00'], ['MESSI', 770, '#d1508f']].forEach(([s, x, c], i) => { const pk = eBack(k01(t, T.question + 0.15 + i * 0.1, T.question + 0.45 + i * 0.1)), bb = 1 + Math.sin(t * 6 + i * 2) * 0.03; ctx.save(); ctx.translate(x, 1420); ctx.scale(pk * bb, pk * bb); ctx.fillStyle = c; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-170, -46, 340, 92, 46); ctx.fill(); ctx.stroke(); ctx.font = `400 62px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 7; ctx.strokeText(s, 0, 4); ctx.fillStyle = '#fff'; ctx.fillText(s, 0, 4); ctx.restore(); }); }
