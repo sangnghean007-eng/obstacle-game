@@ -1,20 +1,20 @@
-# Ep56 v2 "Come On Up" (Road to 1000 · Part 4, block world) — posts (come-on-up-9x16.mp4, 43 s) + reusable sound (come-on-up-sound.mp3)
-News: Al Nassr 1-0 Al Qadsiah (Saudi Pro League, Fri 4 Dec 2026). Ronaldo headed in João Félix's corner in the 61st minute: career goal 988, 12 short of 1,000. Messi is on 937 (tracker counts), 50 behind before the goal. Facts and sources: ep56/facts.md.
-Sound: our own surf-rock romp built on the "climb" hook (four xylophone notes up, and down on every fail). Upload come-on-up-sound.mp3 as the original sound where a platform allows it.
+# Ep56 v3 "Like This!" (Road to 1000 · Part 4, block world) — posts (like-this-9x16.mp4, 37 s) + reusable sound (like-this-sound.mp3)
+News: Al Nassr 1-0 Al Qadsiah (Saudi Pro League, Fri 4 Dec 2026). Ronaldo headed in João Félix's corner in the 61st minute: career goal 988, 12 short of 1,000. Messi is on 937 (tracker counts). Facts and sources: ep56/facts.md.
+Sound: our own surf-rock romp built on the "lesson" hook (four xylophone notes up for every corner, down for every fail). Upload like-this-sound.mp3 as the original sound where a platform allows it.
 
 Posting plan: post tonight while the goal is fresh · 19:00–23:00 Vietnam time · upload the original mp4 (1080×1920) · pin the comment · reply to every comment in the first hour.
 
 ## YouTube Shorts
-Title (82 chars; YouTube allows 100):
-Ronaldo: "Messi, Come On Up!" 🧱 Goal 988 Made It Look Easy #shorts #ronaldo #messi
+Title (77 chars; YouTube allows 100):
+Ronaldo Teaches Messi the Header 👋 "Like THIS!" Goal 988 #shorts #ronaldo #messi
 
 Description:
-Ronaldo on block 987. Messi on 937. "Messi! Come on up!" 🧱
-Plan A: jump. Plan B: trampoline 🤸
-Plan C: 8 Ballon d'Ors… "Goals only!" 😤
-Plan D: mate power 🧉🚀
+Ronaldo on 987. Messi right next to him. Header lesson 👋
+Lesson 1: ball in the face. Pap!
+Lesson 2: he juggles it instead. "Head! Not feet!" Pap pap!
+Lesson 3: the ball smashes his mate cup 🧉 Paaap!
 "Watch me." Félix corner. Header. Goal 988 ⚽ "Easy." 😎
-…then he stepped on 989 😅
+…one more slap? Messi ducks 😅
 "Twelve to go. And every step, one goal at a time."
 Who reaches 1000 first? 👇
 Follow for Part 5 🍿
@@ -22,7 +22,7 @@ Cartoon parody
 #ronaldo #messi #cr7
 
 Tags (YouTube Studio → Tags field):
-ronaldo, messi, cristiano ronaldo, lionel messi, ronaldo 988, ronaldo 1000 goals, messi 937, road to 1000, messi vs ronaldo, al nassr, al qadsiah, joao felix, ballon d'or, football cartoon, football funny, soccer 365
+ronaldo, messi, cristiano ronaldo, lionel messi, ronaldo 988, ronaldo header, ronaldo 1000 goals, messi 937, road to 1000, messi vs ronaldo, al nassr, al qadsiah, joao felix, football cartoon, football funny, soccer 365
 
 Pinned comment: Who reaches 1000 first: RONALDO or MESSI? 👇
 
@@ -30,46 +30,46 @@ Upload settings: Category Comedy · Not made for kids · Altered or synthetic co
 
 ## TikTok
 Caption:
-Ronaldo on 987: "Messi! Come on up!" 🧱
-Jump, trampoline, 8 Ballon d'Ors, mate rocket… 😭
-"Watch me." Header. 988. "Easy." 😎 …then 989 😅
+Ronaldo's header school 👋 "Messi! Like this!"
+Face. Juggle. Mate cup. Pap, pap, PAAAP 😭
+"Watch me." Header. 988. "Easy." 😎 …then Messi ducks 😅
 Who reaches 1000 first? 👇 Follow for Part 5 🍿
 Cartoon parody
 #ronaldo #messi #cr7 #goat #footballtiktok
 Pinned comment: RONALDO or MESSI to 1000 first? 👇
-Settings: Sound name "The Climb – Soccer 365" · Comments on · Duet and Stitch on.
+Settings: Sound name "Like This – Soccer 365" · Comments on · Duet and Stitch on.
 
 ## Instagram (Reels)
 Caption:
 Road to 1000 · Part 4 🧱
-Ronaldo on 987, Messi on 937: "Come on up!"
-Four plans. Four fails. Scorecards: 3, 5, 0 😂
+Ronaldo teaches Messi the header 👋
+Three lessons. Three fails. Four slaps 😂
 Then: Félix corner, header, goal 988. "Easy." 😎
-…until block 989 😅
+…until Messi ducks 😅
 Who reaches 1000 first? 👇 Follow for Part 5 🍿
 
 Cartoon parody
 .
 #ronaldo #messi #cr7 #footballfunny #footballcartoon
 Cover: cover-9x16.jpg
-Alt text: Cartoon parody in a world of blocks. Cristiano Ronaldo, in yellow number 7, stands on top of a block staircase at step 987 and calls down to Lionel Messi, in pink number 10, standing on step 937 far below with a cup of mate: "Messi! Come on up!" On a split screen Messi tries to climb up: he jumps, bounces on a trampoline until he hits a cloud, builds steps out of his eight Ballon d'Or blocks until Ronaldo shouts "Goals only!" and they vanish, and flies up on a jet of mate steam that runs out. Each time he lands back on 937 and Ronaldo holds up a scorecard: 3, 5, 0. Then Ronaldo says "Watch me.", heads in a corner from João Félix, block 988 pops into place and the scoreboard shows Al Nassr 1–0 Al Qadsiah, 61st minute. "Easy." He steps onto the next block, 989, which is only a ghost outline, falls through and dangles, while Messi asks from below: "Easy, huh?"
+Alt text: Cartoon parody in a world of blocks. Cristiano Ronaldo, in yellow number 7, stands on gold block 987 at the top of a block staircase; Lionel Messi, in pink number 10, stands right next to him on a pink block marked 937, holding a cup of mate. Ronaldo mimes a header: "Messi! Like this!" Three corners come in. Messi jumps too late and the ball hits his face; Ronaldo's rubber arm gives him a cartoon slap, "PAP!", and he says "Eyes open!" Messi then just juggles the ball with his left foot; "Head! Not feet!", two more slaps. The third corner smashes the mate cup and splashes Ronaldo's face; the biggest slap spins Messi around. Then Ronaldo says "Watch me.", heads in a corner from João Félix, block 988 pops into place and the scoreboard shows Al Nassr 1–0 Al Qadsiah, 61st minute. "Easy." He swings for one more slap, Messi ducks and sips his mate, Ronaldo spins onto the next block, 989, which is only a ghost outline, falls through and dangles. Messi: "Easy, huh?"
 Pinned comment: RONALDO or MESSI? 👇
-Settings: Share to Feed on · Audio name "The Climb – Soccer 365".
+Settings: Share to Feed on · Audio name "Like This – Soccer 365".
 
 ## X (Twitter) — upload the mp4 natively
-Ronaldo on 987 → "Messi! Come on up!" 🧱
-Jump. Trampoline. 8 Ballon d'Ors. Mate rocket. All fail 😂
-"Watch me." Header, goal 988. "Easy." …then 989 😅
+Ronaldo's header school: "Messi! Like this!" 👋
+Face. Juggle. Mate cup. Pap, pap, PAAAP 😂
+"Watch me." Header, goal 988. "Easy." …then Messi ducks 😅
 Who reaches 1000 first? 👇
 (cartoon parody) #CR7 #Messi
-Alt text (media): Cartoon parody in a block world: Ronaldo on step 987 invites Messi on 937 to climb up; Messi's four attempts all fail, then Ronaldo heads in goal 988, says "Easy." and slips through the unscored block 989.
+Alt text (media): Cartoon parody in a block world: Ronaldo on 987 teaches Messi the header with three cartoon slaps, then heads in goal 988 himself, says "Easy.", swings once more, Messi ducks and Ronaldo slips through the unscored block 989.
 Replies ready: (1) "Easy, huh?" (2) "RONALDO or MESSI? 👇"
 
 ## Facebook (Reels)
-Ronaldo on 987: Messi, come on up! 🧱
-Jump, trampoline, Ballon d'Ors, mate rocket 😂
+Ronaldo teaches Messi the header 👋
+Face. Juggle. Mate cup. Pap, pap, pap 😂
 Watch me. Header. Goal 988. Easy 😎
-Then he stepped on 989 😅
+Then Messi ducks 😅
 Who reaches 1000 first? 👇
 Cartoon parody
 #ronaldo #messi #cr7

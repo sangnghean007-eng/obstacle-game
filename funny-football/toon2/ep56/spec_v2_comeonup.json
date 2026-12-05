@@ -1,0 +1,37 @@
+{
+ "logline": "On block 987, Ronaldo calls down to Messi on 937: come on up! Messi tries a jump, a trampoline, his eight Ballon d'Ors and a mate-powered rocket, and fails every time. Ronaldo: watch me. Header, 988. Easy... until he steps on 989.",
+ "beats": [
+  {"shot": "cu", "idea": "cold open: Ronaldo on top of block 987, cups his hands: 'Messi! Come on up!'", "text": "Road to 1000 · Part 4"},
+  {"shot": "wide", "idea": "pull back down the gap: two block staircases side by side, Messi tiny at 937 sipping mate; narrator wry line", "text": "50 goals apart"},
+  {"shot": "split", "idea": "split screen, Ronaldo on top judging with scorecards: Plan A jump (3/10), then Plan B trampoline: higher each bounce, BONK on a cloud (5/10, Ronaldo with popcorn); Plan C his 8 Ballon d'Or blocks as steps -> 'Goals only!' -> they vanish, he hangs a beat, falls (0/10)", "text": "Plan C: 8 Ballon d'Ors"},
+  {"shot": "high", "idea": "Plan D mate power: steam jet rocket, still 28 short, sputter, crash, calm slurp", "text": "Still 28 short…"},
+  {"shot": "dutch", "idea": "Ronaldo: 'Watch me.' Félix corner, HEADER, block 988 pops in, scoreboard 1-0 61'; XCU 'Easy.' with a wink", "text": "Félix corner. 61st minute."},
+  {"shot": "wide", "idea": "TWIST: he steps onto ghost block 989 and falls through, dangling; Messi below: 'Easy, huh?'; narrator heart line; question + CTA", "text": "988 down. 12 to go."}
+ ],
+ "techniques": ["escalation", "rule-of-3", "misdirection", "deadpan", "visual pun", "sound gag", "callback", "anticlimax", "4th-wall"],
+ "gags": [
+  "rival-calls-down-come-on-up-from-the-top-block",
+  "scorecards-judge-each-climbing-attempt",
+  "trampoline-bounce-bonks-a-cloud",
+  "popcorn-while-watching-rival-fail",
+  "ballon-dor-blocks-as-steps-rejected-goals-only",
+  "hangs-in-the-air-a-beat-before-falling",
+  "mate-powered-steam-rocket-sputters",
+  "easy-then-steps-on-unscored-ghost-block",
+  "deadpan-easy-question-from-below"
+ ],
+ "twist": "right after 'Easy.', Ronaldo steps onto ghost block 989 (not scored yet) and falls through, left dangling, and Messi asks 'Easy, huh?' from below",
+ "callback": "series Road to 1000 (Ep35 / Ep39 / Ep43): same block world, Messi's mate and Ballon d'Or blocks from Ep39; the 'Easy.' line comes back as Messi's 'Easy, huh?'; the climb HOOK goes up for every try and down for every fail",
+ "ending": "wide shot of both staircases (988 and 937), narrator heart line, two-sided question RONALDO / MESSI + follow card",
+ "hidden_details": [
+  "the 1000 flag waits at the very top of Ronaldo's staircase",
+  "Messi's scorecards go 3, 5, 0",
+  "block 989 is labelled on the ghost staircase from the first shot",
+  "Messi is still holding his mate on the crash landings"
+ ],
+ "meme_frame": "C 21.6-23.2: split screen, Ronaldo on block 987 holding up a 0/10 scorecard, Messi below just crashed back onto 937",
+ "style": "voxel-iso-split",
+ "prev_style": "chibi-hospital-ward-satire",
+ "hook_frame0": "CU: Ronaldo on top of the gold 987 block, arms wide, laughing down, ghost blocks above him",
+ "source": "ep56/facts.md (ESPN, Gulf News, spl.com.sa / Yahoo Sports, World Soccer Talk; Messi total: messistat.com, messixronaldo.com, messi.fyi)"
+}

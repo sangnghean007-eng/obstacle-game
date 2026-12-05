@@ -22,3 +22,7 @@ Cartoon (obvious parody, not claims): Ronaldo freezing mid-SIUUU in fear of VAR,
 | Plan C: 8 Ballon d'Ors | Messi 8 Ballon d'Or, Ronaldo 5 | Ep39 / Ep37 facts (beIN, Bolavip, Yahoo) |
 | "Still 28 short…" | cartoon arithmetic inside the gag (937 + 22 blocks of steam = 959 vs 987) | — |
 Cartoon (obvious parody): the two staircases, "Come on up!", every climbing attempt, the scorecards, the popcorn, "Goals only!", the mate rocket, "Watch me." / "Easy." / "Easy, huh?", the ghost block 989.
+
+## v3 "Like This!" (owner 5 Dec: both stand together, Ronaldo teaches, Messi can't, cartoon slaps, Ronaldo scores 988 himself)
+Real, unchanged: goal 988 = header from João Félix's corner, 61', Al Nassr 1-0 Al Qadsiah (Fri 4 Dec 2026); Messi 937 (trackers); 13 to go before the goal, 12 after.
+Cartoon (obvious parody): Messi standing on Ronaldo's staircase on a pink 937 block, the header lessons, every slap ("PAP!") and the counter, "Eyes open!", "Head! Not feet!", the mate splash, "Like this!" / "Watch me." / "Easy." / "Easy, huh?", the duck and the ghost block 989.

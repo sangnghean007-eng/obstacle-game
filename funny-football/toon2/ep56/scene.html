@@ -1,9 +1,9 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Come On Up</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<!doctype html><html><head><meta charset="utf-8"><title>Like This</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
 <script src="../styles.js"></script><script src="../shots.js"></script><script src="../castimg.js"></script><script src="../voxel.js"></script><script src="../motion.js"></script><script src="../cta2.js"></script>
 <script>
-// Ep56 v2 "COME ON UP" — Road to 1000 · Part 4 (block world, series of Ep35 / Ep39 / Ep43; facts: ep56/facts.md).
-// Real: Ronaldo 987 -> 988 (header from Félix's corner, 61', Al Nassr 1-0 Al Qadsiah, Fri 4 Dec 2026); Messi 937 (trackers, 3 Dec 2026); Ballon d'Or 8 vs 5.
-// Cartoon: the two staircases side by side, every way Messi tries to climb up, the scorecards, the ghost block 989.
+// Ep56 v3 "LIKE THIS!" — Road to 1000 · Part 4 (block world, series of Ep35 / Ep39 / Ep43; facts: ep56/facts.md).
+// Real: Ronaldo 987 -> 988 (header from Félix's corner, 61', Al Nassr 1-0 Al Qadsiah, Fri 4 Dec 2026); Messi 937 (trackers, 3 Dec 2026).
+// Cartoon: Messi standing on Ronaldo's block, the heading lessons, the cartoon slaps (PAP!), the mate splash, the ghost block 989.
 const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d'); window.ctx = ctx;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIO = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2; };
 const eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; }, eIn = k => clamp(k) ** 2;
@@ -30,20 +30,15 @@ function popAt(t, t0, dur, s, x, y, col = '#ffd23f', size = 110) { const k = (t 
 
 // ======================= time-line =======================
 const T = {
-  // A CU. Ronaldo on block 987 cups his hands: "Messi! Come on up!"
-  A: 0, call: 0.6,
-  // B WIDE pull-back: two staircases side by side, 50 blocks apart. NARRATOR 1
-  B: 3.0, N1: 3.3,
-  // C SPLIT (Ronaldo top, Messi bottom): Messi tries every way up; Ronaldo judges each fail with a scorecard
-  C: 6.6, how: 6.9, jump: 8.3, jumpLand: 9.6, card1: 9.9,
-  tr: 11.4, b1: 11.8, b2: 12.6, b3: 13.6, bonk: 14.2, trLand: 15.0, card3: 15.3,
-  gold: 16.6, goldUp: 17.4, goalsOnly: 19.0, poof: 20.3, goldFall: 20.9, goldLand: 21.4, card4: 21.6,
-  mate: 22.9, launch: 23.4, sputter: 24.8, mateLand: 25.7, sip: 26.0,
-  // D CU -> XCU. "Watch me." Félix corner, HEADER, block 988 pops in, he steps up: "Easy." (wink)
-  D: 26.9, watch: 27.1, ball: 28.3, header: 29.1, blk: 29.4, up: 29.8, easy: 30.6,
-  // E: he steps onto ghost 989... falls through, hangs. Messi: "Easy, huh?" NARRATOR 2. Question
-  E: 31.9, step989: 32.1, drop: 32.6, F: 33.2, easyQ: 33.4, G: 34.7, N2: 34.9, climbBack: 36.2, question: 38.7,
-  CTA: 40.4, END: 42.8
+  // A CU two-shot: Ronaldo mimes a header at Messi: "Messi! Like this!"   B: pull-back to the 1000 flag. NARRATOR 1
+  A: 0, like: 0.4, N1: 2.6,
+  // C three lessons; every fail ends in a cartoon slap (PAP!)
+  c1: 6.2, hit1: 7.4, slap1: 8.8, c2: 10.4, ctl2: 11.4, slap2: 13.2, slap2b: 13.55, c3: 15.2, hit3: 16.4, slap3: 18.0,
+  // D "Watch me." Félix corner, HEADER, block 988, "Easy."
+  D: 19.8, watch: 20.0, ball: 21.2, header: 22.0, blk: 22.3, up: 22.7, easy: 23.5,
+  // E one more slap: Messi ducks, Ronaldo whiffs, spins onto ghost 989, falls through. Messi: "Easy, huh?" NARRATOR 2. Question
+  E: 24.8, duck: 25.1, whiff: 25.4, step989: 26.0, drop: 26.4, easyQ: 27.2, G: 28.6, N2: 28.8, climbBack: 30.2, question: 32.7,
+  CTA: 34.4, END: 36.8
 };
 
 // ======================= world =======================
@@ -73,7 +68,7 @@ function tag(s, x, y, col) { const m = ctx.getTransform(), sc = Math.hypot(m.a, 
   ctx.fillStyle = 'rgba(10,12,28,.85)'; ctx.beginPath(); ctx.roundRect(-w, -62, w * 2, 62, 12); ctx.fill(); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(s, 0, -4); ctx.restore(); }
 function person(who, x, y, o = {}) { const c = C * (o.k || 1);
   VOX.figure(ctx, Object.assign({ x, y, c, kit: who === 'messi' ? MK : RK, headFn: (g, hx, hy) => { const h = c * (o.head || 1.55); CASTIMG.face(g, who, o.expr || 'smug', hx, hy - h * 0.4, h, o.tilt || 0); } }, o));
-  if (o.label !== false) tag(who === 'messi' ? 'LIONEL MESSI' : 'CRISTIANO RONALDO', x, y - c * 3.25 + (o.bob || 0), who === 'messi' ? '#ffd1e6' : '#ffe14a'); }
+  if (o.label !== false) tag(who === 'messi' ? 'MESSI' : 'RONALDO', x, y - c * 3.25 + (o.bob || 0), who === 'messi' ? '#ffd1e6' : '#ffe14a'); }
 // props held / drawn in world px
 function mateHeld(sip, shake = 0) { return (g, hx, hy) => { const c = C; g.save(); g.translate(hx + c * 0.75 + shake, hy + c * (sip ? -0.55 : 0.35)); g.rotate(sip ? -0.5 : 0.1 + shake * 0.02); g.scale(0.7, 0.7);
   g.strokeStyle = '#c9c9d1'; g.lineWidth = 6; g.beginPath(); g.moveTo(6, -36); g.lineTo(22, -80); g.stroke(); g.fillStyle = '#7a4a22'; g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.ellipse(0, 0, 30, 36, 0, 0, 7); g.fill(); g.stroke();
@@ -89,98 +84,99 @@ function stars(x, y, t, r = 60) { for (let i = 0; i < 4; i++) { const a = t * 7 
 function ball(x, y, r, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.fillRect(-r, -r, r * 2, r * 2); ctx.strokeRect(-r, -r, r * 2, r * 2); ctx.fillStyle = INK; ctx.fillRect(-r * 0.35, -r * 0.35, r * 0.7, r * 0.7); ctx.restore(); }
 function steam(x, y, t, k) { if (k <= 0) return; ctx.save(); for (let i = 0; i < 9; i++) { const ph = (t * 3 + i / 9) % 1; ctx.globalAlpha = (1 - ph) * 0.8 * k; ctx.fillStyle = i % 2 ? '#ffffff' : '#ffe0a0'; ctx.beginPath(); ctx.arc(x + Math.sin(i * 2.1 + t * 9) * 18 * ph, y + ph * 260, 14 + ph * 34, 0, 7); ctx.fill(); } ctx.restore(); }
 
-// ---------------- Messi: every way up ----------------
-const GOLD = [938, 939, 940, 941, 942, 943, 944, 945];
-function messi(t) { const M = stand(MTOP); let x = M[0], y = M[1], o = { expr: 'deadpan', armR: 0.6, armL: 0.3, hold: mateHeld(false) };
-  const sipping = (t > 1.2 && t < 2.2) || (t > T.sip && t < T.sip + 1.0) || (t > T.easyQ + 1.2 && t < T.easyQ + 2.2);
-  if (sipping) o.hold = mateHeld(true), o.armR = 2.0;
-  if (t >= T.how && t < T.jump) Object.assign(o, { tilt: -0.25, expr: t < T.how + 1.2 ? 'shock' : 'deadpan' });
-  // Plan A: jump
-  if (t >= T.jump && t < T.tr) { const sq = pulse(t, T.jump, 0.4) * 0.18 + pulse(t, T.jumpLand, 0.3) * 0.2, air = k01(t, T.jump + 0.4, T.jumpLand); y -= Math.sin(air * Math.PI) * C * 1.3; Object.assign(o, { sq, armL: air > 0 && air < 1 ? 2.8 : 0.3, armR: air > 0 && air < 1 ? 2.8 : 0.6, expr: air > 0 && air < 1 ? 'angry' : 'deadpan', legL: air > 0 && air < 1 ? -0.3 : 0, legR: air > 0 && air < 1 ? 0.3 : 0 }); }
-  // Plan B: trampoline: higher each bounce, third one hits a cloud
-  let tr = null, cloud = null;
-  if (t >= T.tr && t < T.gold) { const hs = [[T.b1, T.b2, 2.2], [T.b2, T.b3, 6], [T.b3, T.bonk, 16]]; let h = 0, sag = 0;
-    for (const [a, b, hh] of hs) if (t >= a && t < b) { const k = k01(t, a, b); h = (hh === 16 ? Math.sin(k * Math.PI / 2) : Math.sin(k * Math.PI)) * hh * C; }
-    for (const [a] of hs) sag = Math.max(sag, pulse(t, a - 0.12, 0.24));
-    if (t >= T.bonk) { const k = k01(t, T.bonk, T.trLand); h = (1 - eIn(k)) * 16 * C; sag = Math.max(sag, pulse(t, T.trLand - 0.12, 0.3)); }
-    if (t < T.tr + 0.2) sag = 0; tr = [M[0], M[1], sag * eBack(k01(t, T.tr, T.tr + 0.3))];
-    const up = t >= T.b1 && t < T.trLand; y = M[1] - C * 0.45 * k01(t, T.tr, T.tr + 0.3) - h + sag * C * 0.25;
-    if (t >= T.trLand + 0.2) y = M[1] - C * 0.45;
-    Object.assign(o, { armL: up ? 2.7 : 0.3, armR: up ? 2.7 : 0.6, hold: up ? null : mateHeld(false), expr: t >= T.bonk ? 'cry' : up ? 'laugh' : 'deadpan', tilt: t >= T.bonk && t < T.trLand ? 0.3 : 0, sq: pulse(t, T.trLand, 0.3) * 0.2 });
-    cloud = [M[0], M[1] - 20.6 * C]; o.stars = t >= T.trLand && t < T.trLand + 1.2; }
-  // Plan C: his 8 Ballon d'Ors as steps. "Goals only!" -> they vanish, he hangs in the air a beat, falls
-  let gold = 0, gpos = null;
-  if (t >= T.gold && t < T.mate) { gold = t < T.poof ? 8 * k01(t, T.gold, T.gold + 0.9) : 0; const cl = k01(t, T.goldUp, T.goldUp + 1.5), n = Math.min(4, Math.floor(cl * 4.999));
-    const a = n ? stand(GOLD[n - 1]) : M, b = stand(GOLD[Math.min(3, n)]), sub = (cl * 4.999) % 1;
-    if (t < T.poof + 0.0001) { const p = cl >= 1 ? stand(GOLD[3]) : [lerp(a[0], b[0], sub), lerp(a[1], b[1], sub) - Math.sin(sub * Math.PI) * 30]; x = cl > 0 ? p[0] : M[0]; y = cl > 0 ? p[1] : M[1]; gpos = stand(GOLD[3]);
-      Object.assign(o, { expr: t > T.goalsOnly + 0.3 ? 'shock' : cl > 0 ? 'smug' : 'deadpan', legL: cl > 0 && cl < 1 ? Math.sin(t * 12) * 0.5 : 0, legR: cl > 0 && cl < 1 ? -Math.sin(t * 12) * 0.5 : 0 }); }
-    else { const top = stand(GOLD[3]), f = k01(t, T.goldFall, T.goldLand); x = lerp(top[0], M[0], f); y = lerp(top[1], M[1], eIn(f)); gpos = top;
-      Object.assign(o, { expr: t < T.goldFall ? 'deadpan' : 'shock', armL: t < T.goldFall ? 0.3 : 2.9, armR: t < T.goldFall ? 0.6 : 2.9, legL: t < T.goldFall ? Math.sin(t * 30) * 0.6 : 0, legR: t < T.goldFall ? -Math.sin(t * 30) * 0.6 : 0, hold: t < T.goldFall ? mateHeld(false) : null, sq: pulse(t, T.goldLand, 0.3) * 0.22 }); } }
-  // Plan D: mate power: shake the cup, jet up on a cloud of steam... sputter, fall
-  let jet = 0;
-  if (t >= T.mate && t < T.D + 0.5) { const sh = t < T.launch ? Math.sin(t * 60) * 10 * k01(t, T.mate, T.mate + 0.2) : 0, up = eIO(k01(t, T.launch, T.sputter)) * 22 * C, fall = k01(t, T.sputter + 0.2, T.mateLand), h = t < T.sputter + 0.2 ? up : (1 - eIn(fall)) * 22 * C;
-    y = M[1] - h + (t >= T.sputter && t < T.sputter + 0.2 ? Math.sin(t * 50) * 6 : 0); jet = t >= T.launch && t < T.sputter ? 1 : t >= T.sputter && t < T.sputter + 0.2 ? 0.3 : 0;
-    Object.assign(o, { hold: mateHeld(t >= T.sip && t < T.sip + 1.0, sh), armR: t >= T.sip && t < T.sip + 1.0 ? 2.0 : t < T.launch ? 1.2 : 0.6, armL: t >= T.launch && t < T.mateLand ? 2.4 : 0.3, expr: t < T.launch ? 'smug' : t < T.sputter ? 'laugh' : t < T.mateLand ? 'shock' : 'deadpan', sq: pulse(t, T.mateLand, 0.3) * 0.22, legL: jet ? -0.25 : 0, legR: jet ? 0.25 : 0 }); }
-  if (t >= T.easyQ && t < T.easyQ + 1.2) Object.assign(o, { expr: 'smug', tilt: -0.2 + Math.sin(t * 5) * 0.06, armL: 0.3 + pulse(t, T.easyQ, 0.8) * 1.6, bob: -pulse(t, T.easyQ + 0.1, 0.5) * 12 });
-  return { x, y, o, tr, cloud, gold, jet, M };
-}
-// ---------------- Ronaldo: calls, judges, scores, steps on a ghost block ----------------
-const CARDS = [[T.card1, '3'], [T.card3, '5'], [T.card4, '0']];
-function ronaldo(t) { const R0 = stand(987, 'r'), R1 = stand(988, 'r'), R2 = stand(989, 'r'); let x = R0[0], y = R0[1], o = { expr: 'smug', armL: 0.3, armR: 0.4 };
-  if (t < T.B + 0.5) Object.assign(o, { expr: 'laugh', armL: 2.3 + Math.sin(t * 8) * 0.1, armR: 2.3 - Math.sin(t * 8) * 0.1, lean: 0.08 });
-  if (t >= T.C && t < T.D) { o.expr = 'smug';
-    if ([T.jumpLand, T.trLand, T.goldLand].some(a => t >= a && t < a + 1.3)) Object.assign(o, { expr: 'laugh', bob: Math.sin(t * 30) * 4 });
-    if (t >= T.b1 && t < T.trLand) Object.assign(o, { hold: popcornHeld(), armR: 1.2 });
-    if (t >= T.launch && t < T.sputter + 0.3) Object.assign(o, { expr: 'shock', lean: 0.12 });
-    if (t >= T.goalsOnly && t < T.poof + 0.3) Object.assign(o, { expr: 'angry', armR: 1.8 + Math.sin(t * 20) * 0.15, lean: 0.1 });
-    for (const [a, s] of CARDS) if (t >= a && t < a + 1.6) Object.assign(o, { armR: 2.6, expr: 'deadpan' }); }
+// ---------------- the lesson: Messi beside Ronaldo on block 987 (cartoon) ----------------
+const MB = [12, -13], R0 = stand(987, 'r'), R1 = stand(988, 'r'), R2 = stand(989, 'r'), M = P(MB[0] + 0.5, MB[1] + 0.5, 89);
+const RH = [R0[0] - 4, R0[1] - C * 2.5], MH = [M[0] + 12, M[1] - C * 2.3], CUP = [M[0] + C * 0.7, M[1] - C * 2.6];
+const SLAPS = [[T.slap1, 1], [T.slap2, 1], [T.slap2b, 1], [T.slap3, 2]];
+// Ronaldo's rubber left arm: wind up, stretch to Messi's head, snap back
+function slapArm(t, a, tgt) { if (t < a - 0.45 || t > a + 0.55) return null; const L = VOX.reachArm(C, R0[0], R0[1], -1, tgt[0], tgt[1]);
+  if (t < a) { const k = eOut(k01(t, a - 0.45, a - 0.08)); return { armL: lerp(0.3, 2.9, k), stretchL: 1, lean: -0.08 * k }; }
+  if (t < a + 0.12) return { armL: L.a, stretchL: L.k, lean: 0.1 };
+  const k = eIO(k01(t, a + 0.12, a + 0.55)); return { armL: lerp(L.a, 0.3, k), stretchL: lerp(L.k, 1, k), lean: lerp(0.1, 0, k) }; }
+function hitK(t, a, d = 0.6) { return t >= a && t < a + d ? 1 - (t - a) / d : 0; }
+function arc(a, b, k, h) { return [lerp(a[0], b[0], k), lerp(a[1], b[1], k) - Math.sin(k * Math.PI) * h]; }
+function ballPos(t) { const IN = [MH[0] - 900, MH[1] + 250];
+  if (t >= T.c1 && t < T.hit1) return arc(IN, MH, k01(t, T.c1, T.hit1), 380);
+  if (t >= T.hit1 && t < T.hit1 + 0.9) { const k = k01(t, T.hit1, T.hit1 + 0.9); return [MH[0] - k * 420, MH[1] - Math.sin(k * Math.PI) * 260 + k * 700]; }
+  const FT = [M[0] + 18, M[1] - C * 0.35];
+  if (t >= T.c2 && t < T.ctl2) return arc(IN, FT, k01(t, T.c2, T.ctl2), 420);
+  if (t >= T.ctl2 && t < T.slap2) return [FT[0] + Math.sin((t - T.ctl2) * 5) * 12, FT[1] - Math.abs(Math.sin((t - T.ctl2) * 7)) * C * 1.5];
+  if (t >= T.slap2 && t < T.slap2 + 1.2) { const k = k01(t, T.slap2, T.slap2 + 1.2); return [FT[0] + k * 520, FT[1] - Math.abs(Math.sin(k * 9)) * 90 * (1 - k) + k * 320]; }
+  if (t >= T.c3 && t < T.hit3) return arc([CUP[0] - 900, CUP[1] + 250], CUP, k01(t, T.c3, T.hit3), 380);
+  if (t >= T.hit3 && t < T.hit3 + 0.8) { const k = k01(t, T.hit3, T.hit3 + 0.8); return [CUP[0] + k * 600, CUP[1] - k * 700]; }
+  if (t >= T.ball && t < T.header) return arc([RH[0] - 1000, RH[1] + 250], RH, k01(t, T.ball, T.header), 440);
+  if (t >= T.header && t < T.header + 0.6) { const k = k01(t, T.header, T.header + 0.6); return [RH[0] + k * 700, RH[1] + k * 420]; }
+  return null; }
+function messi(t) { let x = M[0], y = M[1], o = { expr: 'deadpan', armR: 0.6, armL: 0.3, hold: mateHeld(false) }, spin = 0, st = 0;
+  const sipping = (t > 0.9 && t < 2.0) || (t > T.N1 + 0.6 && t < T.N1 + 1.8) || (t > T.easy && t < T.easy + 1.1);
+  if (sipping) Object.assign(o, { hold: mateHeld(true), armR: 2.0 });
+  // lesson 1: jumps far too late, the ball hits his face, he sits down
+  if (t >= T.c1 && t < T.slap1 + 0.7) { const j = k01(t, T.hit1 - 0.05, T.hit1 + 0.55); y -= Math.sin(j * Math.PI) * C * 0.7;
+    Object.assign(o, { expr: t < T.hit1 ? 'deadpan' : 'shock', armL: t > T.hit1 ? 2.6 : 0.3, sq: pulse(t, T.hit1 + 0.55, 0.3) * 0.25, tilt: t >= T.hit1 && t < T.hit1 + 0.4 ? 0.4 : 0 }); if (t >= T.hit1 && t < T.slap1) st = 1; }
+  // lesson 2: no header, he just juggles it, left foot, show-off
+  if (t >= T.ctl2 && t < T.slap2) Object.assign(o, { expr: 'smug', legL: -Math.abs(Math.sin((t - T.ctl2) * 7)) * 0.9, bob: -Math.abs(Math.sin((t - T.ctl2) * 7)) * 6, armL: 0.6 + Math.sin(t * 7) * 0.2 });
+  // lesson 3: he jumps WITH the mate cup up; the ball smashes the cup
+  if (t >= T.c3 && t < T.slap3) { const j = k01(t, T.hit3 - 0.45, T.hit3 + 0.35); y -= Math.sin(j * Math.PI) * C * 0.6;
+    Object.assign(o, { expr: t < T.hit3 ? 'angry' : 'shock', armR: t < T.hit3 + 0.2 ? 2.7 : 0.6, hold: t < T.hit3 ? mateHeld(true) : null, legL: j > 0 && j < 1 ? -0.3 : 0, legR: j > 0 && j < 1 ? 0.3 : 0 }); if (t >= T.hit3) o.hold = null; }
+  if (t >= T.slap3 && t < T.D) o.hold = mateHeld(false);
+  for (const [a, big] of SLAPS) { const h = hitK(t, a + 0.05, big > 1 ? 1.4 : 0.6); if (h > 0) { Object.assign(o, { expr: 'shock', tilt: 0.55 * h * Math.cos((t - a) * 18), lean: -0.18 * h, sq: 0.12 * h }); st = 1; }
+    if (big > 1 && t >= a + 0.05 && t < a + 1.15) spin = k01(t, a + 0.05, a + 1.15); }
+  if (t >= T.slap1 + 0.6 && t < T.c2) Object.assign(o, { expr: 'deadpan', tilt: Math.sin(t * 2) * 0.05 });
+  // E: Ronaldo's "one more" slap... he ducks, sips
+  if (t >= T.duck && t < T.drop + 0.4) Object.assign(o, { bob: C * 0.7 * Math.min(1, k01(t, T.duck, T.duck + 0.12) * (1 - k01(t, T.drop - 0.1, T.drop + 0.3))), sq: 0.25 * k01(t, T.duck, T.duck + 0.12) * (1 - k01(t, T.drop - 0.1, T.drop + 0.3)), hold: mateHeld(true), armR: 2.0, expr: 'deadpan' });
+  if (t >= T.easyQ && t < T.easyQ + 1.3) Object.assign(o, { expr: 'smug', tilt: -0.2 + Math.sin(t * 5) * 0.06, armL: 0.3 + pulse(t, T.easyQ, 0.8) * 1.6 });
+  return { x, y, o, spin, st }; }
+function ronaldo(t) { let x = R0[0], y = R0[1], o = { expr: 'smug', armL: 0.3, armR: 0.4 }, spin = 0;
+  if (t < T.N1) { const nod = pulse(t % 0.8, 0.1, 0.5); Object.assign(o, { expr: 'laugh', lean: -0.18 * nod, bob: -nod * 10, armL: 1.4 + nod * 0.4, armR: 1.4 + nod * 0.4 }); }
+  if (t >= T.c1 && t < T.D) { if (t >= T.hit1 && t < T.slap1 - 0.5) o.expr = 'angry'; if (t >= T.ctl2 && t < T.slap2 - 0.5) Object.assign(o, { expr: 'angry', armR: 1.6 + Math.sin(t * 12) * 0.2 });
+    if (t >= T.hit3) o.expr = 'angry';
+    for (const [a] of SLAPS) { const s = slapArm(t, a, MH); if (s) Object.assign(o, s, { expr: 'angry' }); }
+    if (t >= T.slap1 + 0.6 && t < T.c2 - 0.2) Object.assign(o, { armR: 2.2 + Math.sin(t * 10) * 0.3, expr: 'angry' }); }
   if (t >= T.D) { const up = k01(t, T.up, T.up + 0.5); x = lerp(R0[0], R1[0], up); y = lerp(R0[1], R1[1], up) - Math.sin(up * Math.PI) * 50;
     o = { expr: t < T.ball ? 'smug' : t < T.blk ? 'laugh' : 'smug', armL: 0.3, armR: 0.4, tilt: t >= T.watch && t < T.ball ? 0.1 : 0 };
     if (t >= T.header - 0.25 && t < T.header + 0.2) Object.assign(o, { lean: -0.25, bob: -C * 0.6 });
     if (t >= T.easy && t < T.E) Object.assign(o, { armR: 2.4, expr: 'smug', tilt: -0.12 }); }
-  if (t >= T.step989) { const s = k01(t, T.step989, T.drop), d = k01(t, T.drop, T.drop + 0.3), back = eIO(k01(t, T.climbBack, T.climbBack + 0.9));
-    const hx = lerp(R1[0], R2[0], 0.55), hy = R1[1] + C * 2.3; x = lerp(R1[0], R2[0], s); y = lerp(R1[1], R2[1], s);
-    if (t >= T.drop) { x = lerp(lerp(R2[0], hx, d), R1[0], back); y = lerp(lerp(R2[1], hy, eIn(d)), R1[1], back) - Math.sin(back * Math.PI) * 40; }
-    o = { expr: t < T.drop ? 'smug' : back > 0.6 ? 'deadpan' : 'shock', armL: t >= T.drop && back < 0.8 ? 3.0 : 0.3, armR: t >= T.drop && back < 0.8 ? 3.0 : 0.4, legL: t >= T.drop && back < 1 ? Math.sin(t * 18) * 0.5 : 0, legR: t >= T.drop && back < 1 ? -Math.sin(t * 18) * 0.5 : 0 }; }
-  return { x, y, o, R0, R1 };
-}
-function world(t) { sky(t); cloudFloor(t);
-  stairs(t, 'r'); const r = ronaldo(t), m = messi(t);
-  // the ball (Félix's corner from off-screen left) -> HEADER -> away
-  if (t >= T.ball && t < T.header + 0.6) { const hd = [r.R0[0] - 6, r.R0[1] - C * 3.1]; let bx, by; if (t < T.header) { const k = k01(t, T.ball, T.header); bx = lerp(hd[0] - 900, hd[0], k); by = lerp(hd[1] + 300, hd[1], k) - Math.sin(k * Math.PI) * 420; } else { const k = k01(t, T.header, T.header + 0.6); bx = hd[0] + k * 700; by = hd[1] + k * 500; } ball(bx, by, 14, t * 12); }
-  const ronFront = t >= T.step989 && t < T.climbBack + 0.9;
-  if (!ronFront) person('ronaldo', r.x, r.y, Object.assign({ k: 1 }, r.o));
-  if (t >= T.header && t < T.header + 0.5) stars(r.R0[0], r.R0[1] - C * 3.4, t, 50);
-  if (t >= T.blk && t < T.blk + 0.8) puff(r.R1[0], r.R1[1] - 10, k01(t, T.blk, T.blk + 0.8), 1.2);
-  // Messi's stairs and gold steps
-  stairs(t, 'm');
-  if (m.gold > 0 || (t >= T.poof && t < T.poof + 0.8)) GOLD.forEach((n, i) => { const s = step(n); if (t >= T.poof) { const p = stand(n); puff(p[0], p[1] - 20, k01(t, T.poof + i * 0.03, T.poof + 0.6 + i * 0.03), 1.1); return; }
-    const ki = clamp(m.gold - i); if (ki <= 0) return; VOX.cube(ctx, s.x, s.y, s.z - (1 - eBack(ki)) * 0.8, '#e8b93a', { glow: '#ffe680', label: '⚽', labelSize: 26 }); });
-  if (m.tr) trampoline(m.tr[0], m.tr[1], m.tr[2]);
-  if (m.cloud) { ctx.save(); ctx.translate(m.cloud[0], m.cloud[1]); const bk = pulse(t, T.bonk, 0.4); ctx.scale(1 + bk * 0.15, 1 - bk * 0.15); ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 4; for (let k = 0; k < 5; k++) { ctx.fillRect(-170 + k * 66, -36 - (k % 3) * 22, 120, 70 + (k % 3) * 22); } ctx.restore(); }
-  if (m.jet) steam(m.x, m.y + 10, t, m.jet);
-  person('messi', m.x, m.y, Object.assign({ k: 1 }, m.o));
-  if (m.o.stars) stars(m.x, m.y - C * 3.3, t, 55);
-  if (ronFront) person('ronaldo', r.x, r.y, Object.assign({ k: 1 }, r.o));
-  return { r, m };
-}
+  // E: "one more" slap at Messi... he ducks, Ronaldo whiffs, spins, steps onto ghost 989 and falls through
+  if (t >= T.E) { const tg = [MH[0], MH[1]]; const s = slapArm(t, T.whiff, tg); o = { expr: t < T.whiff ? 'smug' : 'shock', armL: 0.3, armR: 0.4 }; if (s && t < T.whiff + 0.12) Object.assign(o, s);
+    spin = k01(t, T.whiff + 0.05, T.step989 + 0.3); const s9 = eIO(k01(t, T.whiff + 0.2, T.drop)); x = lerp(R1[0], R2[0], s9); y = lerp(R1[1], R2[1], s9);
+    if (t >= T.drop) { const d = k01(t, T.drop, T.drop + 0.3), back = eIO(k01(t, T.climbBack, T.climbBack + 0.9)), hx = lerp(R1[0], R2[0], 0.55), hy = R1[1] + C * 2.3;
+      x = lerp(lerp(R2[0], hx, d), R1[0], back); y = lerp(lerp(R2[1], hy, eIn(d)), R1[1], back) - Math.sin(back * Math.PI) * 40;
+      o = { expr: back > 0.6 ? 'deadpan' : 'shock', armL: back < 0.8 ? 3.0 : 0.3, armR: back < 0.8 ? 3.0 : 0.4, legL: back < 1 ? Math.sin(t * 18) * 0.5 : 0, legR: back < 1 ? -Math.sin(t * 18) * 0.5 : 0 }; } }
+  return { x, y, o, spin }; }
+function spun(who, x, y, o, spin) { if (!spin || spin >= 1) { person(who, x, y, o); return; } const sx = Math.cos(spin * Math.PI * 4);
+  ctx.save(); ctx.translate(x, 0); ctx.scale(Math.abs(sx) < 0.12 ? 0.12 * Math.sign(sx || 1) : sx, 1); ctx.translate(-x, 0); person(who, x, y, Object.assign({}, o, { label: false })); ctx.restore();
+  tag(who === 'messi' ? 'MESSI' : 'RONALDO', x, y - C * 3.25 + (o.bob || 0), who === 'messi' ? '#ffd1e6' : '#ffe14a'); }
+function splash(t) { if (t < T.hit3 || t > T.hit3 + 0.6) return; const k = k01(t, T.hit3, T.hit3 + 0.6); ctx.save(); ctx.fillStyle = '#6b4a1a';
+  for (let i = 0; i < 14; i++) { const p = arc(CUP, [RH[0] + (VOX.hash(i, 1, 2) - 0.5) * 70, RH[1] + (VOX.hash(i, 3, 4) - 0.3) * 60], clamp(k * 1.3 - i * 0.02), 120); ctx.beginPath(); ctx.arc(p[0], p[1], 7 + (i % 3) * 3, 0, 7); ctx.fill(); } ctx.restore(); }
+function drips(t, r) { if (t < T.hit3 + 0.45 || t >= T.D) return; ctx.save(); ctx.fillStyle = 'rgba(107,74,26,.9)'; for (let i = 0; i < 7; i++) { const ph = ((t - T.hit3) * 0.6 + i / 7) % 1, dx = (i - 3) * 13, dy = -C * 3.3 + ph * 70;
+  ctx.beginPath(); ctx.ellipse(r.x + dx, r.y + dy, 6, 10, 0, 0, 7); ctx.fill(); } ctx.fillRect(r.x - 50, r.y - C * 3.75, 100, 14); ctx.restore(); }
+function world(t) { sky(t); cloudFloor(t); stairs(t, 'r');
+  VOX.cube(ctx, MB[0], MB[1], 88, '#f5a3c7', { label: '937', labelSize: 30 });
+  const r = ronaldo(t), m = messi(t);
+  spun('ronaldo', r.x, r.y, Object.assign({ k: 1 }, r.o), r.spin);
+  drips(t, r);
+  if (t >= T.blk && t < T.blk + 0.8) puff(R1[0], R1[1] - 10, k01(t, T.blk, T.blk + 0.8), 1.2);
+  spun('messi', m.x, m.y, Object.assign({ k: 1 }, m.o), m.spin);
+  if (m.st) stars(m.x, m.y - C * 3.2 + (m.o.bob || 0), t, 55);
+  if (t >= T.header && t < T.header + 0.5) stars(RH[0], RH[1] - C * 0.4, t, 50);
+  const b = ballPos(t); if (b) ball(b[0], b[1], 14, t * 12);
+  splash(t);
+  for (const [a, big] of SLAPS) if (t >= a && t < a + 0.25) { const k = k01(t, a, a + 0.25); ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.globalAlpha = 1 - k; for (let i = 0; i < 8; i++) { const an = i / 8 * 6.283, r0 = 30 + k * 40 * big, r1 = r0 + 40 * big; ctx.beginPath(); ctx.moveTo(MH[0] + Math.cos(an) * r0, MH[1] + Math.sin(an) * r0); ctx.lineTo(MH[0] + Math.cos(an) * r1, MH[1] + Math.sin(an) * r1); ctx.stroke(); } ctx.restore(); }
+  return { r, m }; }
 // ======================= camera =======================
-const M0 = stand(MTOP), R0w = stand(987, 'r'), R1w = stand(988, 'r');
-const MID = [(M0[0] + R0w[0]) / 2, (M0[1] + R0w[1]) / 2 - 150], MIDE = [MID[0], MID[1] - 260];
-function messiCam(t) { const m = messi(t); return [lerp(M0[0], m.x, 0.5), Math.min(M0[1] - 110, m.y - 110)]; }
-function split(t, top, bot) { SHOT.split(ctx, [{ shot: 'cu', draw: () => world(t), opts: top }, { shot: 'cu', draw: () => world(t), opts: bot }], { border: '#fffaf0' }); }
-function frame(t) { const dr = Math.sin(t * 1.3) * 6;
-  if (t < T.B) SHOT.cu(ctx, () => world(t), { x: R0w[0] - 10, y: R0w[1] - 110, zoom: lerp(2.9, 2.6, t / T.B) });
-  else if (t < T.C) { const k = eIO(k01(t, T.B, T.B + 2.4)); SHOT.wide(ctx, () => world(t), { x: lerp(R0w[0], MID[0], k), y: lerp(R0w[1] - 110, MID[1], k), zoom: lerp(2.6, 0.5, k) }); }
-  else if (t < T.tr) split(t, { x: R0w[0] + dr, y: R0w[1] - 110, zoom: 1.9 }, { x: M0[0] + dr, y: M0[1] - 140, zoom: 1.7 });
-  else if (t < T.gold) { const c = messiCam(t); split(t, { x: R0w[0] + dr, y: R0w[1] - 110, zoom: 1.9 }, { x: c[0], y: c[1], zoom: lerp(1.6, 1.1, pulse(t, T.b3 - 0.2, 1.6)) }); }
-  else if (t < T.mate) { const c = messiCam(t); split(t, { x: R0w[0], y: R0w[1] - 110, zoom: t >= T.goalsOnly && t < T.poof ? 2.3 : 1.9 }, { x: c[0] + 60, y: c[1] - 40, zoom: 1.35 }); }
-  else if (t < T.D) { const m = messi(t); const kz = eIO(k01(t, T.sip - 0.3, T.D)); SHOT.high(ctx, () => world(t), { x: M0[0] + 120 - kz * 90, y: Math.min(M0[1] - 200, m.y - 200) + kz * 60, zoom: 1.0 + kz * 0.45, rot: -0.04 + kz * 0.05 }); }
-  else if (t < T.easy - 0.2) SHOT.dutch(ctx, () => world(t), { x: lerp(R0w[0], R1w[0], k01(t, T.up, T.up + 0.5)) - 80, y: R0w[1] - 170, zoom: 1.7, rot: -0.1 });
-  else if (t < T.E) SHOT.xcu(ctx, () => world(t), { x: R1w[0] + 10, y: R1w[1] - C * 2.4, zoom: lerp(3.2, 3.5, k01(t, T.easy, T.E)) });
-  else if (t < T.F) SHOT.cu(ctx, () => world(t), { x: R1w[0] + 40, y: R1w[1] - 40, zoom: 1.9 });
-  else if (t < T.G) { const k = eIO(k01(t, T.F, T.G)); split(t, { x: R1w[0] + 40 + k * 30, y: R1w[1] - 20 + k * 40, zoom: lerp(1.8, 2.15, k) }, { x: M0[0] - k * 30, y: M0[1] - 140 - k * 20, zoom: lerp(1.9, 2.4, k) }); }
-  else { const k = eIO(k01(t, T.G, T.G + 1.6)); SHOT.wide(ctx, () => world(t), { x: lerp(R1w[0], MID[0], k), y: lerp(R1w[1] - 60, MIDE[1], k), zoom: lerp(1.9, 0.5, k) }); } }
+const MID2 = [(M[0] + R0[0]) / 2, (M[1] + R0[1]) / 2 - 130], TOP = stand(995, 'r'), PULL = [(R0[0] + TOP[0]) / 2, (R0[1] + TOP[1]) / 2 - 100];
+function frame(t) { const dr = Math.sin(t * 1.3) * 8;
+  if (t < T.N1) SHOT.cu(ctx, () => world(t), { x: MID2[0] + dr, y: MID2[1], zoom: lerp(2.6, 2.3, t / T.N1) });
+  else if (t < T.c1) { const k = eIO(k01(t, T.N1, T.N1 + 1.6)), back = eIO(k01(t, T.c1 - 1.2, T.c1)); SHOT.wide(ctx, () => world(t), { x: lerp(lerp(MID2[0], PULL[0], k), MID2[0], back), y: lerp(lerp(MID2[1], PULL[1], k), MID2[1], back), zoom: lerp(lerp(2.3, 0.9, k), 1.9, back) }); }
+  else if (t < T.slap1 - 0.6) SHOT.low(ctx, () => world(t), { x: MID2[0] - 60 + dr, y: MID2[1] + 60, zoom: 1.6, lift: 150 });
+  else if (t < T.c2) SHOT.xcu(ctx, () => world(t), { x: MH[0] + 70, y: MH[1] + 40, zoom: lerp(2.6, 2.9, k01(t, T.slap1 - 0.6, T.c2)) });
+  else if (t < T.c3) SHOT.cu(ctx, () => world(t), { x: MID2[0] - 40 + dr, y: MID2[1] + 80 - pulse(t, T.slap2 - 0.3, 1.2) * 40, zoom: lerp(1.9, 2.3, k01(t, T.c2, T.c3)) });
+  else if (t < T.slap3 - 0.5) SHOT.high(ctx, () => world(t), { x: MID2[0] - 40 + dr, y: MID2[1] + 20, zoom: 1.8, rot: 0.05 });
+  else if (t < T.D) SHOT.dutch(ctx, () => world(t), { x: MID2[0] + dr, y: MID2[1] + 30, zoom: lerp(2.0, 2.4, k01(t, T.slap3 - 0.5, T.D)), rot: -0.18 + Math.sin(t * 2) * 0.03 });
+  else if (t < T.easy - 0.2) SHOT.dutch(ctx, () => world(t), { x: lerp(R0[0], R1[0], k01(t, T.up, T.up + 0.5)) - 80, y: R0[1] - 170, zoom: 1.7, rot: 0.1 });
+  else if (t < T.E) SHOT.xcu(ctx, () => world(t), { x: R1[0] + 10, y: R1[1] - C * 2.4, zoom: lerp(3.2, 3.5, k01(t, T.easy, T.E)) });
+  else if (t < T.G) SHOT.cu(ctx, () => world(t), { x: (M[0] + R2[0]) / 2 + dr, y: R1[1] - 60, zoom: lerp(1.8, 1.95, k01(t, T.E, T.G)) });
+  else { const k = eIO(k01(t, T.G, T.G + 2.0)); SHOT.wide(ctx, () => world(t), { x: lerp((M[0] + R2[0]) / 2, PULL[0], k), y: lerp(R1[1] - 60, PULL[1] + 100, k), zoom: lerp(1.95, 0.8, k) }); } }
 // ======================= HUD =======================
 function counters(t) { const r = t >= T.blk ? 988 : 987; [[r, 'CR7', 300, '#f7d117', '#1f3c88', T.blk], [937, 'MESSI', 780, '#f5a3c7', '#7a2a52', -9]].forEach(([n, who, x, bg, fg, hit]) => { const b = 1 + pulse(t, hit, 0.4) * 0.25;
   ctx.save(); ctx.translate(x, 110); ctx.scale(b, b); ctx.fillStyle = bg; ctx.fillRect(-200, -46, 400, 92); ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.strokeRect(-200, -46, 400, 92); ctx.font = `400 30px ${PIX}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = fg; ctx.fillText(`${who} ${n}`, 0, 4); ctx.restore(); }); }
@@ -188,31 +184,31 @@ function scoreboard(t) { if (t < T.blk || t >= T.E) return; const k = eBack(k01(
   ctx.fillStyle = 'rgba(10,14,40,.94)'; ctx.fillRect(-480, -95, 960, 190); ctx.strokeStyle = '#f7d117'; ctx.lineWidth = 7; ctx.strokeRect(-480, -95, 960, 190); ctx.fillStyle = '#f7d117'; ctx.fillRect(-480, -95, 300, 190);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 54px ${FONT}`; ctx.fillStyle = '#1f3c88'; ctx.fillText('AL NASSR', -330, -10); ctx.font = `400 128px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText('1–0', 0, 6);
   ctx.font = `400 50px ${FONT}`; ctx.fillText('AL QADSIAH', 330, -10); ctx.fillStyle = '#f7d117'; ctx.font = `400 46px ${FONT}`; ctx.fillText("61'", 330, 48); ctx.font = `400 30px ${FONT}`; ctx.fillStyle = '#1f3c88'; ctx.fillText('HEADER', -330, 46); ctx.restore(); }
-const PLANS = [[T.jump - 0.3, T.card1 + 0.6, 'Plan A: jump'], [T.tr - 0.2, T.card3 + 0.4, 'Plan B: trampoline'], [T.gold - 0.4, T.goalsOnly, "Plan C: 8 Ballon d'Ors"], [T.mate - 0.2, T.sputter, 'Plan D: mate power']];
+const LESSONS = [[T.c1 - 0.3, T.hit1 + 0.5, 'Lesson 1: the header'], [T.c2 - 0.3, T.ctl2 + 1.0, 'Lesson 2: the header'], [T.c3 - 0.3, T.hit3 + 0.3, 'Lesson 3: THE HEADER']];
 function hud(t) { counters(t);
-  if (t < 2.9) card('Road to 1000 · Part 4 🧱', 540, 250, 56, { pop: t / 0.3, bg: '#fff3b0' });
-  if (t >= T.call && t < T.B + 0.2) bubble(['Messi!', 'Come on up!'], 700, 560, 80, k01(t, T.call, T.call + 0.15), [600, 840]);
-  if (t >= T.B + 1.6 && t < T.C) { card('50 goals apart', 540, 1500, 70, { pop: (t - T.B - 1.6) / 0.3, bg: '#fff3b0', rot: -0.03 }); }
-  if (t >= T.how && t < T.jump - 0.3) bubble('But how?', 760, 1250, 84, k01(t, T.how, T.how + 0.15), [620, 1500]);
-  for (const [a, b, s] of PLANS) if (t >= a && t < b) card(s, 540, 960, 60, { pop: (t - a) / 0.3, bg: '#e8f0ff' });
-  for (const a of [T.jumpLand, T.trLand, T.goldLand, T.mateLand]) stamp('✗', 880, 1300, 120, k01(t, a, a + 0.5) * (t < a + 1.2 ? 1 : 0));
-  for (const [a, sc] of CARDS) if (t >= a && t < a + 1.6) { const k = eBack(k01(t, a, a + 0.3)); ctx.save(); ctx.translate(850, 470); ctx.rotate(0.08 + Math.sin(t * 3) * 0.02); ctx.scale(k, k);
-    ctx.fillStyle = '#8a6a42'; ctx.fillRect(-8, 90, 16, 120); ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.fillRect(-110, -130, 220, 230); ctx.strokeRect(-110, -130, 220, 230);
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 170px ${FONT}`; ctx.fillStyle = '#c0281c'; ctx.fillText(sc, 0, -20); ctx.font = `400 44px ${FONT}`; ctx.fillStyle = INK; ctx.fillText('/ 10', 0, 70); ctx.restore(); }
-  if (t >= T.goalsOnly && t < T.poof + 0.2) bubble('Goals only!', 600, 300, 86, k01(t, T.goalsOnly, T.goalsOnly + 0.15), [540, 520], { bg: '#ffe0e0' });
-  if (t >= T.sputter - 0.6 && t < T.mateLand) card('Still 28 short…', 540, 250, 58, { pop: (t - T.sputter + 0.6) / 0.3 });
-  if (t >= T.watch && t < T.ball) bubble('Watch me.', 760, 520, 84, k01(t, T.watch, T.watch + 0.15), [600, 760]);
+  if (t < T.N1 - 0.2) card('Road to 1000 · Part 4 🧱', 540, 250, 56, { pop: t / 0.3, bg: '#fff3b0' });
+  if (t >= T.like && t < T.N1) bubble(['Messi!', 'Like this!'], 800, 520, 80, k01(t, T.like, T.like + 0.15), [680, 760]);
+  if (t >= T.N1 + 1.4 && t < T.c1 - 0.3) card('987. 13 to go.', 540, 1500, 72, { pop: (t - T.N1 - 1.4) / 0.3, bg: '#fff3b0', rot: -0.03 });
+  for (const [a, b, s] of LESSONS) if (t >= a && t < b) card(s, 540, 1520, 62, { pop: (t - a) / 0.3, bg: '#e8f0ff' });
+  const n = SLAPS.filter(([a]) => t >= a).length; if (n && t < T.D) card(`PAP × ${n}`, 850, 260, 54, { pop: SLAPS.some(([a]) => t >= a && t < a + 0.3) ? (t - SLAPS.filter(([a]) => t >= a).pop()[0]) / 0.3 : 1, bg: '#ffd9d0', rot: 0.05 });
+  for (const [a, big] of SLAPS) popAt(t, a, 0.7, big > 1 ? 'PAAAP!' : 'PAP!', 280, 500, '#ffd23f', big > 1 ? 150 : 120);
+  if (t >= T.slap1 + 0.25 && t < T.c2 - 0.2) bubble('Eyes open!', 740, 520, 84, k01(t, T.slap1 + 0.25, T.slap1 + 0.4), [700, 760]);
+  if (t >= T.slap2b + 0.2 && t < T.c3 - 0.2) bubble(['Head!', 'Not feet!'], 790, 500, 80, k01(t, T.slap2b + 0.2, T.slap2b + 0.35), [700, 760]);
+  if (t >= T.hit3 + 0.3 && t < T.slap3 - 0.3) popAt(t, T.hit3 + 0.3, 1.0, 'SPLASH', 760, 520, '#c98f48', 110);
+  if (t >= T.slap3 + 0.7 && t < T.D) bubble('LIKE. THIS.', 760, 520, 84, k01(t, T.slap3 + 0.7, T.slap3 + 0.85), [700, 760]);
+  if (t >= T.watch && t < T.ball - 0.2) bubble('Watch me.', 760, 520, 90, k01(t, T.watch, T.watch + 0.15), [640, 700]);
   if (t >= T.ball - 0.2 && t < T.header + 0.6) card("Félix corner. 61st minute.", 540, 250, 58, { pop: (t - T.ball + 0.2) / 0.3, bg: '#fff3b0' });
   popAt(t, T.header, 0.6, 'HEADER!', 330, 700, '#ffd23f', 120); scoreboard(t);
   if (t >= T.easy && t < T.E) bubble('Easy.', 790, 430, 100, k01(t, T.easy, T.easy + 0.15), [640, 640]);
+  popAt(t, T.duck + 0.1, 0.6, 'DUCK', 300, 1300, '#ffffff', 100);
   popAt(t, T.drop, 0.7, 'WHOOPS', 760, 560, '#ffffff', 110);
-  if (t >= T.easyQ && t < T.G) bubble('Easy, huh?', 800, 1440, 80, k01(t, T.easyQ, T.easyQ + 0.15), [600, 1500], { bg: '#ffe9f3' });
+  if (t >= T.easyQ && t < T.G) bubble('Easy, huh?', 300, 540, 84, k01(t, T.easyQ, T.easyQ + 0.15), [420, 860], { bg: '#ffe9f3' });
   if (t >= T.G + 0.4 && t < T.question) card('988 down. 12 to go.', 540, 250, 62, { pop: (t - T.G - 0.4) / 0.3, bg: '#fff3b0' });
   if (t >= T.question) { const k = k01(t, T.question, T.question + 0.3); card('Who reaches 1000 first?', 540, 1290, 66, { pop: k, bg: '#fff3b0' });
     [['RONALDO', 310, '#c99a00'], ['MESSI', 770, '#d1508f']].forEach(([s, x, c], i) => { const pk = eBack(k01(t, T.question + 0.15 + i * 0.1, T.question + 0.45 + i * 0.1)), bb = 1 + Math.sin(t * 6 + i * 2) * 0.03; ctx.save(); ctx.translate(x, 1420); ctx.scale(pk * bb, pk * bb); ctx.fillStyle = c; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-170, -46, 340, 92, 46); ctx.fill(); ctx.stroke(); ctx.font = `400 62px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 7; ctx.strokeText(s, 0, 4); ctx.fillStyle = '#fff'; ctx.fillText(s, 0, 4); ctx.restore(); }); }
   ctx.save(); ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 4; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.strokeText('Cartoon parody', 40, 1890); ctx.fillText('Cartoon parody', 40, 1890); ctx.restore(); }
-const CUTS = [[T.C, 'flash'], [T.tr, 'whip'], [T.mate, 'whip'], [T.D, 'flash'], [T.F, 'leak'], [T.G, 'leak']];
-const SHAKE = [[T.jumpLand, 8], [T.bonk, 10], [T.trLand, 12], [T.goldLand, 14], [T.mateLand, 18], [T.header, 10], [T.blk, 8], [T.drop, 12]];
+const CUTS = [[T.c1, 'whip'], [T.slap1 - 0.6, 'flash'], [T.c2, 'whip'], [T.c3, 'whip'], [T.slap3 - 0.5, 'flash'], [T.D, 'flash'], [T.E, 'leak'], [T.G, 'leak']];
+const SHAKE = [[T.hit1, 8], [T.slap1, 12], [T.slap2, 10], [T.slap2b, 10], [T.hit3, 10], [T.slap3, 20], [T.header, 10], [T.blk, 8], [T.drop, 12]];
 function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.32)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 window.T = T; window.DURATION = T.END; window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#1b2a6b'; ctx.fillRect(0, 0, W, H);
   const hs = SHAKE.reduce((m, [a, amp]) => Math.max(m, t >= a && t < a + 0.3 ? amp * (1 - (t - a) / 0.3) : 0), 0);

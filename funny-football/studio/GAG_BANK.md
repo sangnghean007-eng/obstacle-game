@@ -277,3 +277,6 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U200 | Trophy blocks used as steps get rejected: "Goals only!" — they vanish and he hangs in the air a beat before falling (Ep56 v2) | anticlimax | L |
 | U201 | Mate-powered steam rocket: up, up… sputter, crash, calm slurp (Ep56 v2) | escalation | M |
 | U202 | "Easy." — then he steps onto the next, not-yet-scored ghost block and falls through; the rival below: "Easy?" (Ep56 v2) | misdirection | L |
+| U203 | Header lesson: every fail earns a rubber-arm cartoon slap "PAP!" and a corner counter "PAP × n" (Ep56 v3) | escalation | L |
+| U204 | The pupil juggles it instead of heading it; the lesson ball smashes his mate cup and splashes the teacher (Ep56 v3) | misdirection | M |
+| U205 | Teacher swings one more slap, the pupil ducks and sips, the teacher's own swing spins him off the edge (Ep56 v3) | anticlimax | L |
