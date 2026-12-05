@@ -56,12 +56,14 @@ const T = {
   C1: 7.4, door: 7.6, talk: 8.3, wave: 9.6, clk1: 10.6,
   C2: 11.6, honk: 12.0, rev: 12.8, clk2: 14.4,
   C3: 15.2, where: 16.0, clk3: 17.4,
-  C4: 18.2, squeeze: 18.8, popout: 20.6, clk4: 21.0,
-  // D Old Trafford: straight off the bus into the game. Cunha x2 inside 10 min, Bruno 30', Rudoni pen 53', 3-1. First win in 12
-  D: 21.8, ko: 23.0, g1: 23.8, g2: 25.0, g3: 26.8, pen: 28.4, ft: 29.8, win: 30.3,
+  C4: 18.2, squeeze: 18.8, scrape: 19.3, mirror: 19.9, popout: 21.0, clk4: 21.4,
+  // S trailer slam cards (build to the climax): 95 MINUTES LATE. / NO WARM-UP. / 11 GAMES. NO WIN.
+  S: 22.2, s2: 22.85, s3: 23.5,
+  // D Old Trafford: the bus bursts onto the pitch, players launch out. Cunha x2 inside 10 min, Bruno 30' (SLOW-MO), Rudoni pen 53', 3-1
+  D: 24.2, doors: 25.0, ko: 25.6, g1: 26.4, g2: 27.8, g3: 29.3, g3hit: 30.5, pen: 32.2, ft: 33.8, shatter: 34.2, win: 35.0, toss: 35.4,
   // E dressing room: "Same time next week?"  G exterior: fans still chanting. NARRATOR 2. Question
-  E: 31.4, idea: 31.8, G: 33.8, N2: 34.0, question: 38.2,
-  CTA: 40.0, END: 42.4
+  E: 37.0, idea: 37.4, G: 39.4, N2: 39.6, question: 43.6,
+  CTA: 45.4, END: 47.8
 };
 
 // ---------------- cast: Bruno + Pochettino = caricature heads (CASTIMG); Cunha, the ref, Coventry, fans, police = code
@@ -236,8 +238,10 @@ function lane(t) { ctx.fillStyle = '#6d7480'; ctx.fillRect(-600, -600, 2400, 260
   ctx.save(); ctx.translate(540 + Math.sin(t * 30) * sq * 4, lerp(1150, 1500, adv)); ctx.scale(s, s);
   rect(-w / 2, -h, w, h, MRED, INK, 8, 30); ctx.fillStyle = '#a9d2ea'; ctx.beginPath(); ctx.roundRect(-w / 2 + 30, -h + 40, w - 60, h * 0.42, 14); ctx.fill(); ctx.stroke();
   CASTIMG.face(ctx, 'bruno', 'shock', -w * 0.2, -h + 40 + h * 0.24, 130 * (1 - sq * 0.25), 0.1); CASTIMG.face(ctx, 'pochettino', 'shock', w * 0.2, -h + 40 + h * 0.24, 130 * (1 - sq * 0.25), -0.1);
-  rect(-w / 2, -150, w, 60, BLK, null, 0); for (const sx of [-1, 1]) { rect(sx * w / 2 - (sx > 0 ? 50 : 0), -90, 50, 34, '#fff6b0', INK, 4); rect(sx * (w / 2 + 10) - (sx > 0 ? 0 : 60), -h * 0.75, 60, 90 * (1 - sq), '#222', INK, 4); }
+  rect(-w / 2, -150, w, 60, BLK, null, 0); for (const sx of [-1, 1]) { rect(sx * w / 2 - (sx > 0 ? 50 : 0), -90, 50, 34, '#fff6b0', INK, 4); const fl = k01(t, T.mirror, T.mirror + 0.9); if (fl <= 0) rect(sx * (w / 2 + 10) - (sx > 0 ? 0 : 60), -h * 0.75, 60, 90, '#222', INK, 4); else if (fl < 1) { ctx.save(); ctx.translate(sx * (w / 2 + 40 + fl * 700), -h * 0.75 - fl * 700 + fl * fl * 500); ctx.rotate(sx * fl * 12); rect(-30, -45, 60, 90, '#222', INK, 4); ctx.restore(); } }
   txt('MANCHESTER UNITED', 0, -180, 42 * (1 - sq * 0.4), '#fff', { stroke: INK }); ctx.restore();
+  if (sq > 0.3 && t < T.popout) { const Rs = rng(Math.floor(t * 30)), by = lerp(1150, 1500, adv); ctx.save(); ctx.lineCap = 'round'; for (let i = 0; i < 26; i++) { const sd = i % 2 ? 1 : -1, x0 = 540 + sd * (w * s / 2 + 6), y0 = by - Rs() * h * s, a = -Math.PI / 2 + sd * (0.4 + Rs() * 1.2), L = 40 + Rs() * 120; ctx.strokeStyle = Rs() < 0.5 ? '#ffd23f' : '#ff8a1c'; ctx.lineWidth = 5 + Rs() * 5; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + Math.cos(a) * L, y0 + Math.sin(a) * L); ctx.stroke(); } ctx.restore(); }
+  if (t >= T.scrape && t < T.scrape + 1.0) popAt(t, T.scrape, 1.0, 'SCREEEECH!', [540, 1080], '#ff8a1c', 130);
   if (sq > 0.5 && t < T.popout) for (let i = 0; i < 3; i++) { const yy = 1250 + i * 60; motionLines(540 - w * s / 2 - 20, yy, 30, t, 2); motionLines(540 + w * s / 2 + 20, yy, 30, t, 2); }
   // police walking ahead, waving the bus on
   police(250, 1880, 1.1, t, 0, { walk: 1, wave: beat(t) }); police(830, 1880, 1.1, t, 1, { walk: 1, wave: beat(t + 0.25), f: -1 });
@@ -258,18 +262,26 @@ function goalShot(t, t0, who, o = {}) { const run = k01(t, t0 - 0.8, t0), fly = 
   if (t >= t0 - 0.8 && t < t0) ball(x + 70, GY - 26, 26, t * 10);
   if (fly > 0 && t < t0 + 1.4) { const bx = lerp(x + 70, GX + 120, fly), by = lerp(GY - 30, GY - (o.high ? 330 : 160), fly) - Math.sin(fly * Math.PI) * 120; ball(bx, by, 26, t * 14); if (fly >= 1) { ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(GX + 150, by, 60 * pulse(t, t0 + 0.45, 0.5), 0, 7); ctx.stroke(); ctx.restore(); } }
   return q; }
+function slow3(t) { const a = T.g3 - 0.1, f = (T.g3 + 0.45 - a) / (T.g3hit - a); return t < a ? t : t < T.g3hit ? a + (t - a) * f : t - (T.g3hit - T.g3 - 0.45); }
 function oldTrafford(t) { pitch(t);
   if (t < T.ko) { // straight off the bus: sprinting in their kit, the bus behind, "NO WARM-UP"
-    bus(t, -220, { bob: 0 }); const k = k01(t, T.D, T.ko); CB('cunha', { x: lerp(-200, 600, k), y: GY, k: 0.95, pose: P.run(t, 18), expr: JX.yell, label: 'CUNHA', labCol: '#ffd0d0' }, t);
-    CB('bruno', { x: lerp(-400, 380, k), y: GY, k: 1, pose: P.run(t + 0.2, 18), expr: 'angry', label: 'BRUNO', labCol: '#ffd0d0' }, t, 1); return; }
+    const dk = eOut(k01(t, T.D, T.D + 0.75)), bx = lerp(-1700, 380, dk), sk = pulse(t, T.D + 0.75, 0.5); bus(t, bx, { bob: -sk * 30, rot: -sk * 0.05, roll: t < T.D + 0.75 ? -t : 0 });
+    if (t < T.D + 0.8) for (let i = 0; i < 4; i++) motionLines(bx - 1000 - i * 60, GY - 120 - i * 90, 40, t, 3, '#fff');
+    if (t >= T.D + 0.7 && t < T.D + 1.6) { const dd = k01(t, T.D + 0.7, T.D + 1.6); ctx.save(); ctx.globalAlpha = 1 - dd; ctx.fillStyle = '#c9b48a'; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(bx - 200 - i * 120, GY - 40 - dd * 60, 50 + dd * 90, 0, 7); ctx.fill(); } ctx.restore(); }
+    if (t >= T.doors) { [['cunha', 0, JX.yell, 'CUNHA'], ['bruno', 1, 'angry', 'BRUNO']].forEach(([n, i, ex, lb]) => { const lk = k01(t, T.doors + i * 0.15, T.ko + i * 0.15), x = lerp(300 - i * 160, 1000 - i * 330, lk), y = GY - Math.sin(Math.PI * clamp(lk * 1.4)) * 320 * (1 - i * 0.3); CB(n, { x, y, k: 0.95 + i * 0.05, pose: lk < 0.7 ? P.up : P.run(t + i * 0.2, 18), expr: ex, label: lb, labCol: '#ffd0d0' }, t, i); });
+      const dr2 = k01(t, T.doors, T.doors + 0.8); if (dr2 < 1) { ctx.save(); ctx.translate(bx - 60 - dr2 * 700, GY - 300 - dr2 * 900 + dr2 * dr2 * 700); ctx.rotate(dr2 * 9); rect(-50, -110, 100, 220, MRED, INK, 6, 10); ctx.restore(); }
+      popAt(t, T.doors, 0.7, 'BANG!', [300, 640], '#ffd23f', 130); }
+    return; }
   if (t < T.g2 - 0.8) return goalShot(t, T.g1, 'cunha', { label: 'CUNHA' });
   if (t < T.g3 - 0.8) return goalShot(t, T.g2, 'cunha', { label: 'CUNHA', high: 1, keepDir: -1 });
-  if (t < T.pen - 0.8) return goalShot(t, T.g3, 'bruno', { label: 'BRUNO', k: 1 });
+  if (t < T.pen - 0.8) return goalShot(slow3(t), T.g3, 'bruno', { label: 'BRUNO', k: 1 });
   if (t < T.ft) { // Coventry penalty at the other end, mirrored
     ctx.save(); ctx.translate(2 * 540 + 700, 0); ctx.scale(-1, 1); const q = goalShot(t, T.pen, 'cov', { label: 'RUDONI', labCol: '#bfe8ff', keeper: 'trB', keepDir: 1 }); ctx.restore(); return q; }
   // full time: the team jumps, the fans bounce
-  ['bruno', 'cunha'].forEach((n, i) => CB(n, { x: 560 + i * 380, y: GY, k: 1, pose: P.up, hop: Math.abs(Math.sin(t * 7 + i)) * 60, expr: CODEH.has(n) ? JX.proud : 'laugh', label: n === 'bruno' ? 'BRUNO' : 'CUNHA', labCol: '#ffd0d0' }, t, i));
-  confetti(900, 600, k01(t, T.ft, T.ft + 1.6), 50, 900, 7); }
+  const tz = t >= T.toss ? Math.abs(Math.sin((t - T.toss) * 4.2)) : 0;
+  ['bruno', 'cunha'].forEach((n, i) => CB(n, { x: 470 + i * 640, y: GY, k: 1, pose: P.up, hop: t < T.toss ? Math.abs(Math.sin(t * 7 + i)) * 60 : (1 - tz) * 20, expr: CODEH.has(n) ? JX.proud : 'laugh', label: n === 'bruno' ? 'BRUNO' : 'CUNHA', labCol: '#ffd0d0' }, t, i));
+  if (t >= T.toss) CB('pochettino', { x: 790, y: GY - 60 - tz * 420, k: 0.95, pose: P.up, lean: Math.sin(t * 3) * 0.15, expr: 'laugh', label: 'POCHETTINO', labCol: '#cfe8ff' }, t, 2);
+  confetti(900, 600, k01(t, T.ft, T.ft + 1.6), 50, 900, 7); confetti(760, 500, k01(t, T.shatter, T.shatter + 2.0), 80, 1100, 11); }
 // ======================= world: United dressing room after =======================
 function unitedRoom(t) { ctx.fillStyle = '#5a0f0f'; ctx.fillRect(-600, -600, 2400, 2600); for (let i = 0; i < 6; i++) rect(-80 + i * 220, 620, 190, 560, '#7a1414', '#3a0808', 6, 8);
   rect(-400, GY - 240, 1900, 70, '#a9764a', INK, 6);
@@ -292,9 +304,9 @@ function frame(t) { const dr = Math.sin(t * 1.3) * 10; let q = null;
   else if (t < T.C3) SHOT.low(ctx, () => carrington(t), { x: busX(t) + 420 + dr, y: GY - 330, zoom: 0.72, lift: 160 });
   else if (t < T.C4) SHOT.cu(ctx, () => { q = covRoom(t); }, { x: 520 + dr, y: 1080, zoom: lerp(1.0, 1.08, k01(t, T.C3, T.C4)) });
   else if (t < T.D) SHOT.high(ctx, () => lane(t), { x: 540, y: 1100 + dr, zoom: 1.0, rot: Math.sin(t * 3) * 0.02 });
-  else if (t < T.ko) SHOT.wide(ctx, () => oldTrafford(t), { x: lerp(200, 600, k01(t, T.D, T.ko)), y: GY - 380, zoom: 0.95 });
-  else if (t < T.ft) { const sh = [[T.g1, 'dutch'], [T.g2, 'low'], [T.g3, 'cu'], [T.pen, 'dutch']].find(([a]) => t < a + 0.8) || [0, 'cu'];
-    const cx = t < T.pen - 0.8 ? GX - 380 : 560; SHOT[sh[1]](ctx, () => oldTrafford(t), { x: cx + dr, y: GY - 330, zoom: sh[1] === 'low' ? 1.0 : 1.05, rot: sh[1] === 'dutch' ? -0.12 : 0, lift: 140 }); }
+  else if (t < T.ko) SHOT.wide(ctx, () => oldTrafford(t), { x: lerp(60, 640, eIO(k01(t, T.D, T.ko))), y: GY - 420, zoom: lerp(0.78, 0.86, k01(t, T.D, T.ko)) });
+  else if (t < T.ft) { const sh = [[T.g1, 'dutch'], [T.g2, 'low'], [T.g3hit - 0.4, 'cu'], [T.pen, 'dutch']].find(([a]) => t < a + 0.8) || [0, 'cu'];
+    const cx = t < T.pen - 0.8 ? GX - 380 : 560, sz = t >= T.g3 - 0.8 && t < T.pen - 0.8 ? lerp(1.0, 1.3, eIO(k01(t, T.g3 - 0.1, T.g3hit))) - pulse(t, T.g3hit, 0.5) * 0.15 : 1; SHOT[sh[1]](ctx, () => oldTrafford(t), { x: cx + dr + (sz - 1) * 300, y: GY - 330, zoom: (sh[1] === 'low' ? 1.0 : 1.05) * sz, rot: sh[1] === 'dutch' ? -0.12 : 0, lift: 140 }); }
   else if (t < T.E) SHOT.wide(ctx, () => oldTrafford(t), { x: 760 + dr, y: GY - 400, zoom: lerp(1.0, 0.9, k01(t, T.ft, T.E)) });
   else if (t < T.G) SHOT.cu(ctx, () => { q = unitedRoom(t); }, { x: 560 + dr, y: 1030, zoom: lerp(1.0, 1.12, k01(t, T.E, T.G)) });
   else { const k = eIO(k01(t, T.G, T.G + 2.4)); SHOT.wide(ctx, () => outside(t), { x: lerp(-100, 450, k) + dr, y: lerp(GY - 380, GY - 520, k), zoom: lerp(1.2, 0.62, k) }); }
@@ -303,10 +315,10 @@ function frame(t) { const dr = Math.sin(t * 1.3) * 10; let q = null;
 function lateClock(t) { const marks = [[T.clk1, '+30'], [T.clk2, '+60'], [T.clk3, '+75'], [T.clk4, '+95']]; if (t < T.B + 1.4 || t >= T.D) return; let lab = 'KICK-OFF DELAY: 0 MIN', hit = -9; for (const [a, s] of marks) if (t >= a) { lab = `KICK-OFF DELAY: ${s.slice(1)} MIN`; hit = a; }
   const pk = 1 + pulse(t, hit, 0.4) * 0.3; ctx.save(); ctx.translate(540, 250); ctx.scale(pk, pk); rect(-370, -62, 740, 124, hit > 0 ? '#c0281c' : '#fff3b0', INK, 7, 14); txt(lab, 40, 4, 56, hit > 0 ? '#fff' : INK, hit > 0 ? {} : { stroke: false });
   ctx.translate(-300, 0); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 44, 0, 7); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.sin(t * 8) * 34, -Math.cos(t * 8) * 34); ctx.stroke(); ctx.restore(); }
-function scoreBug(t) { if (t < T.ko || t >= T.E) return; const m = t >= T.pen + 0.45 ? 1 : 0, u = (t >= T.g1 + 0.45) + (t >= T.g2 + 0.45) + (t >= T.g3 + 0.45), hit = [T.g1, T.g2, T.g3, T.pen].find(a => t >= a + 0.45 && t < a + 0.9);
+function scoreBug(t) { if (t < T.ko || t >= T.E) return; const m = t >= T.pen + 0.45 ? 1 : 0, u = (t >= T.g1 + 0.45) + (t >= T.g2 + 0.45) + (t >= T.g3hit), hit = [T.g1, T.g2, T.g3hit - 0.45, T.pen].find(a => t >= a + 0.45 && t < a + 0.9);
   const pk = 1 + (hit ? pulse(t, hit + 0.45, 0.45) * 0.25 : 0); ctx.save(); ctx.translate(540, 250); ctx.scale(pk, pk); rect(-380, -70, 760, 140, '#0f1530', '#f2c230', 7, 16); txt('MAN UTD', -235, 18, 54, '#fff'); txt(`${u} – ${m}`, 0, 26, 120, '#ffd23f'); txt('COVENTRY', 240, 18, 50, '#bfe8ff'); ctx.restore(); }
-const CAPS = [[T.B + 1.4, T.C1 - 0.2, 'Carrington. 80–100 fans.'], [T.C3, T.C4 - 0.2, 'MEANWHILE, OLD TRAFFORD'], [T.C4 + 0.2, T.D - 0.2, 'Police escort. Narrow lane.'], [T.D + 0.2, T.ko, 'No warm-up.'],
-  [T.g1 + 0.5, T.g2 - 0.8, 'Cunha!'], [T.g2 + 0.5, T.g3 - 0.8, 'Cunha again. Inside 10 minutes.'], [T.g3 + 0.5, T.pen - 0.8, "Bruno, 30'"], [T.pen + 0.5, T.ft, "Rudoni pen, 53'"], [T.win, T.E, 'First win in 12 games.']];
+const CAPS = [[T.B + 1.4, T.C1 - 0.2, 'Carrington. 80–100 fans.'], [T.C3, T.C4 - 0.2, 'MEANWHILE, OLD TRAFFORD'], [T.C4 + 0.2, T.S - 0.1, 'Police escort. Narrow lane.'], [T.D + 0.2, T.ko, 'No warm-up.'],
+  [T.g1 + 0.5, T.g2 - 0.8, 'Cunha!'], [T.g2 + 0.5, T.g3 - 0.8, 'Cunha again. Inside 10 min.'], [T.g3hit + 0.05, T.pen - 0.8, "Bruno, 30'"], [T.pen + 0.5, T.ft, "Rudoni pen, 53'"], [T.win, T.E, 'First win in 12 games.']];
 function cap(s, k) { card(s, 540, 1560, Math.min(70, 1500 / s.length + 20), { pop: k, bg: '#fff3b0' }); }
 function hud(t) { lateClock(t); scoreBug(t);
   if (t < T.B) card('MAN UTD vs COVENTRY · TODAY', 540, 250, 52, { pop: t / 0.3, bg: '#fff3b0' });
@@ -315,21 +327,42 @@ function hud(t) { lateClock(t); scoreBug(t);
   if (t >= T.talk && t < T.wave) bubble('Guys, please!', 560, 560, 84);
   if (t >= T.where && t < T.C4) bubble('Where are they?', 560, 600, 84);
   if (t >= T.idea && t < T.G) bubble(['Same time', 'next week?'], 420, 560, 84);
-  for (const a of [T.g1, T.g2, T.g3]) popAt(t, a + 0.45, 0.9, 'GOAL!', [540, 760], '#ffd23f', 170);
+  for (const a of [T.g1, T.g2, T.g3hit - 0.45]) popAt(t, a + 0.45, 0.9, 'GOAL!', [540, 760], '#ffd23f', a > T.g2 ? 230 : 170);
+  winless(t);
   popAt(t, T.pen + 0.45, 0.8, 'pen.', [540, 760], '#bfe8ff', 120);
   if (t >= T.ft && t < T.E) stamp('FULL TIME 3–1', 540, 1300, 110, k01(t, T.ft, T.ft + 0.5));
   if (t >= T.G + 0.6 && t < T.question) card('Still chanting outside.', 540, 250, 60, { pop: (t - T.G - 0.6) / 0.3, bg: '#fff3b0' });
   if (t >= T.question) { const k = k01(t, T.question, T.question + 0.3); card('Late every week?', 540, 1290, 74, { pop: k, bg: '#fff3b0' });
     [['YES', 310, '#2e9e4a'], ['NO', 770, '#c0281c']].forEach(([s, x, c], i) => { const pk = eBack(k01(t, T.question + 0.15 + i * 0.1, T.question + 0.45 + i * 0.1)), bb = 1 + Math.sin(t * 6 + i * 2) * 0.03; ctx.save(); ctx.translate(x, 1420); ctx.scale(pk * bb, pk * bb); rect(-170, -46, 340, 92, c, INK, 7, 46); txt(s, 0, 22, 64, '#fff', { stroke: INK }); ctx.restore(); }); }
   ctx.save(); ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 4; ctx.textAlign = 'left'; ctx.strokeText('Cartoon parody', 40, 1890); ctx.fillText('Cartoon parody', 40, 1890); ctx.restore(); }
-const CUTS = [[T.C1, 'whip'], [T.C2, 'whip'], [T.C3, 'iris'], [T.C4, 'whip'], [T.D, 'flash'], [T.ko, 'whip'], [T.E, 'leak'], [T.G, 'leak']];
-const SHAKE = [[T.wave, 18], [T.honk, 6], [T.squeeze, 10], [T.popout, 14], [T.g1 + 0.45, 12], [T.g2 + 0.45, 12], [T.g3 + 0.45, 14], [T.ft, 10]];
+// the 11-game winless badge: planted early, cracks with every goal, flies to the middle at full time and SHATTERS
+const SHARDS = (() => { const Rs = rng(571); return Array.from({ length: 18 }, (_, i) => ({ x: -300 + (i % 6) * 120 + Rs() * 30, y: -50 + Math.floor(i / 6) * 50, a: Rs() * 7, v: 900 + Rs() * 900, r: (Rs() - 0.5) * 16 })); })();
+function winless(t) { if (t < T.B + 1.4 || t >= T.shatter + 1.4 || (t >= T.S && t < T.D)) return; const cracks = (t >= T.g1 + 0.45) + (t >= T.g2 + 0.45) + (t >= T.g3hit);
+  const fk = eIO(k01(t, T.ft, T.shatter)), x = 540, y = lerp(420, 600, fk), sc = lerp(0.8, 1.6, fk) * (1 + pulse(t, T.g1 + 0.45, 0.3) * 0.2 + pulse(t, T.g2 + 0.45, 0.3) * 0.2 + pulse(t, T.g3hit, 0.3) * 0.3) + (t >= T.ft ? Math.sin(t * 50) * 0.02 * fk : 0);
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  if (t < T.shatter) { rect(-330, -62, 660, 124, '#1a1a1a', '#c0281c', 7, 14); txt('WITHOUT A WIN:', -70, 20, 56, '#fff'); txt('11', 240, 30, 110, '#ff4a3d', { stroke: INK });
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; const C = [[[-120, -62], [-90, -10], [-130, 30], [-100, 62]], [[60, -62], [30, 0], [80, 20], [40, 62]], [[200, -62], [170, -20], [220, 10], [180, 62], [-330, 10]]];
+    for (let i = 0; i < cracks; i++) { ctx.beginPath(); C[i].forEach(([a, b], j) => j ? ctx.lineTo(a, b) : ctx.moveTo(a, b)); ctx.stroke(); } }
+  else { const k = t - T.shatter; for (const S of SHARDS) { ctx.save(); ctx.globalAlpha = clamp(1 - k / 1.3); ctx.translate(S.x + Math.cos(S.a) * S.v * k * 0.5, S.y + Math.sin(S.a) * S.v * k * 0.5 + 700 * k * k); ctx.rotate(S.r * k); ctx.fillStyle = S.y > 0 ? '#1a1a1a' : '#c0281c'; ctx.beginPath(); ctx.moveTo(-60, -30); ctx.lineTo(55, -20); ctx.lineTo(20, 35); ctx.lineTo(-40, 25); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore(); }
+    const wk = eBack(k01(t, T.shatter, T.shatter + 0.35)); ctx.save(); ctx.scale(wk, wk); ctx.rotate(-0.06); txt('WIN!', 0, 60, 220, '#ffd23f', { stroke: INK }); ctx.restore(); flare(0, 0, 420, 1 - k01(t, T.shatter, T.shatter + 0.6)); }
+  ctx.restore(); }
+// trailer slam cards between the lane and the stadium
+const SLAMS = [[T.S, ['95 MINUTES', 'LATE.'], '#fff'], [T.s2, ['NO', 'WARM-UP.'], '#fff'], [T.s3, ['11 GAMES.', 'NO WIN.'], '#ff4a3d']];
+function slams(t) { if (t < T.S || t >= T.D) return; let cur = SLAMS[0]; for (const S of SLAMS) if (t >= S[0]) cur = S; const k = t - cur[0];
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, W, H);
+  ctx.globalAlpha = 0.25 + 0.2 * Math.sin(t * 40); ctx.fillStyle = '#c0281c'; for (let i = 0; i < 5; i++) ctx.fillRect(0, ((i * 430 + t * 900) % 2200) - 200, W, 26); ctx.globalAlpha = 1;
+  const sc = lerp(1.7, 1, eOut(clamp(k / 0.18))) * (1 + k * 0.08), hs = (1 - clamp(k / 0.25)) * 18; ctx.translate(540 + Math.sin(t * 91) * hs, 930 + Math.cos(t * 77) * hs); ctx.scale(sc, sc);
+  cur[1].forEach((s, i) => txt(s, 0, -40 + i * 190, 170, cur[2], { stroke: INK, font: 'Anton' })); ctx.restore();
+  ctx.save(); ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 40, 1890); ctx.restore(); }
+function slowBars(t) { const a = T.g3 - 0.1; if (t < a || t >= T.g3hit + 0.3) return; const k = Math.min(eOut(k01(t, a, a + 0.3)), 1 - k01(t, T.g3hit, T.g3hit + 0.3)); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(20,40,90,' + (0.18 * k) + ')'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 150 * k); ctx.fillRect(0, H - 150 * k, W, 150 * k); ctx.restore(); }
+const CUTS = [[T.C1, 'whip'], [T.C2, 'whip'], [T.C3, 'iris'], [T.C4, 'whip'], [T.S, 'flash'], [T.D, 'flash'], [T.ko, 'whip'], [T.E, 'leak'], [T.G, 'leak']];
+const SHAKE = [[T.wave, 18], [T.honk, 6], [T.squeeze, 10], [T.popout, 14], [T.scrape, 8], [T.mirror, 10], [T.S, 22], [T.s2, 22], [T.s3, 28], [T.D + 0.75, 16], [T.doors, 12], [T.g1 + 0.45, 12], [T.g2 + 0.45, 12], [T.g3hit, 26], [T.ft, 10], [T.shatter, 24]];
 function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.32)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 window.T = T; window.DURATION = T.END; window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#111'; ctx.fillRect(0, 0, W, H);
   const hs = SHAKE.reduce((m, [a, amp]) => Math.max(m, t >= a && t < a + 0.3 ? amp * (1 - (t - a) / 0.3) : 0), 0);
   ctx.save(); ctx.translate(Math.sin(t * 91) * hs, Math.cos(t * 77) * hs); frame(t); ctx.restore(); grade();
   ctx.setTransform(1, 0, 0, 1, 0, 0); for (const [tc, kind] of CUTS) MOTION.cut(ctx, t, tc, kind);
   if (t >= T.CTA) { ctx.fillStyle = `rgba(5,8,20,${0.45 * k01(t, T.CTA, T.CTA + 0.3)})`; ctx.fillRect(0, 0, W, H); }
-  if (!window.NO_HUD) { hud(t); CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1650, line: 'Follow for the next one' }); } };
+  slowBars(t); if (!window.NO_HUD) { hud(t); CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1650, line: 'Follow for the next one' }); } slams(t); };
 if (!location.search.includes('render')) { const t0 = performance.now(); (window.CAST_READY || Promise.resolve()).then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
 </script></body></html>
