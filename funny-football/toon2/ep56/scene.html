@@ -167,7 +167,7 @@ function world(t) { sky(t); cloudFloor(t); stairs(t, 'r');
 const MID2 = [(M[0] + R0[0]) / 2, (M[1] + R0[1]) / 2 - 130], TOP = stand(995, 'r'), PULL = [(R0[0] + TOP[0]) / 2, (R0[1] + TOP[1]) / 2 - 100];
 function frame(t) { const dr = Math.sin(t * 1.3) * 8;
   if (t < T.N1) SHOT.cu(ctx, () => world(t), { x: MID2[0] + dr, y: MID2[1], zoom: lerp(2.6, 2.3, t / T.N1) });
-  else if (t < T.c1) { const k = eIO(k01(t, T.N1, T.N1 + 1.6)), back = eIO(k01(t, T.c1 - 1.2, T.c1)); SHOT.wide(ctx, () => world(t), { x: lerp(lerp(MID2[0], PULL[0], k), MID2[0], back), y: lerp(lerp(MID2[1], PULL[1], k), MID2[1], back), zoom: lerp(lerp(2.3, 0.9, k), 1.9, back) }); }
+  else if (t < T.c1) { const k = eIO(k01(t, T.N1, T.N1 + 1.6)), back = eIO(k01(t, T.c1 - 1.2, T.c1)); const hold = k01(t, T.N1 + 1.2, T.c1 - 1.2); SHOT.wide(ctx, () => world(t), { x: lerp(lerp(MID2[0], PULL[0], k), MID2[0], back) + dr * 4 - hold * 60, y: lerp(lerp(MID2[1], PULL[1], k), MID2[1], back) - hold * 120, zoom: lerp(lerp(2.3, 0.9, k) * (1 + hold * 0.12), 1.9, back) }); }
   else if (t < T.slap1 - 0.6) SHOT.low(ctx, () => world(t), { x: MID2[0] - 60 + dr, y: MID2[1] + 60, zoom: 1.6, lift: 150 });
   else if (t < T.c2) SHOT.xcu(ctx, () => world(t), { x: MH[0] + 70, y: MH[1] + 40, zoom: lerp(2.6, 2.9, k01(t, T.slap1 - 0.6, T.c2)) });
   else if (t < T.c3) SHOT.cu(ctx, () => world(t), { x: MID2[0] - 40 + dr, y: MID2[1] + 80 - pulse(t, T.slap2 - 0.3, 1.2) * 40, zoom: lerp(1.9, 2.3, k01(t, T.c2, T.c3)) });
