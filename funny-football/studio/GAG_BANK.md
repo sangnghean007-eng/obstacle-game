@@ -285,3 +285,7 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U208 | Cutaway: the waiting opponents asleep and playing cards, ref checks his watch "Where are they?" (Ep57) | cutaway | M |
 | U209 | Bus squeezes down a walled lane, lettering squashes, then "POP!" out the other end (Ep57) | visual pun | M |
 | U210 | The disaster becomes a lucky charm: holding the bus keys, "Same time next week?" (Ep57) | misdirection | L |
+| U211 | Bus squeezes a walled lane: sparks off both walls, SCREEECH, wing mirrors snap off and spin away (Ep57 v2) | escalation | M |
+| U212 | Trailer slam cards on black before kick-off: "95 MINUTES LATE." / "NO WARM-UP." / "11 GAMES. NO WIN." (Ep57 v2) | sound gag | M |
+| U213 | Team bus bursts straight onto the pitch, skids, doors BANG and the players launch out into the game (Ep57 v2) | visual pun | L |
+| U214 | Winless counter badge planted early cracks once per goal, flies centre at full time and SHATTERS into "WIN!" (Ep57 v2) | callback | L |
