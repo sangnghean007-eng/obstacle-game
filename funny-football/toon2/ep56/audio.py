@@ -111,7 +111,7 @@ CUES = [
 from narrate import say
 # one generic voice per person (never an imitation of anyone's real voice)
 VOICE_LINES = [(T['call'], "Messi! Come on up!", 'am_michael', .95, T['B'] - .05),
-               (T['how'], "How?", 'am_echo', .95, T['jump'] - .2),
+               (T['how'], "But how?", 'am_echo', .9, T['jump'] - .2),
                (T['goalsOnly'], "Goals only!", 'am_michael', .95, T['poof']),
                (T['watch'], "Watch me.", 'am_michael', .9, T['ball'] - .1),
                (T['easy'], "Easy.", 'am_michael', .9, T['E'] - .1),
