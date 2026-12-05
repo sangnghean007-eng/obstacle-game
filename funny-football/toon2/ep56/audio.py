@@ -85,10 +85,10 @@ CUES = [
  (29.4, 'block 988 pops in: click + cheer', lambda t: (place(t, .7), m.crowd(t + .05, 'cheer', 1.6, .2, 0))),
  (29.8, 'steps up: hop + ding', lambda t: (m.boing(t, .15, .3, 300, 500), m.ding(t + .4, 1975, .15))),
  # E · the ghost block
- (31.9, 'wink: twinkle', lambda t: m.ding(t - .9, 3136, .12, .3)),
+ (31.9, 'wink: twinkle', lambda t: m.ding(t - .5, 3136, .12, .3)),
  (32.1, 'steps onto ghost 989: tiptoe', lambda t: [m.footstep(t + j * .18, .15, .2) for j in range(2)]),
  (32.6, 'falls through: fail HOOK + scramble', lambda t: (fail(t, .3), m.squeak(t + .3, .2))),
- (33.2, 'leak cut + dangling creak', lambda t: (m.whoosh(t - .05, .3, .08, False), creak(t + .1, .5, .15))),
+ (33.2, 'leak cut + dangling creak', lambda t: (m.whoosh(t - .05, .3, .08, False), creak(t + 1.0, .5, .15))),
  (33.4, 'Messi: tiny sip', lambda t: slurp(t + 1.2, .3)),
  (34.7, 'leak cut to the wide: soft whoosh', lambda t: m.whoosh(t - .05, .6, .08, False)),
  (36.2, 'climbs back up: grunt-free scramble + click', lambda t: ([m.footstep(t + j * .2, .15, .2) for j in range(4)], place(t + .9, .3))),
