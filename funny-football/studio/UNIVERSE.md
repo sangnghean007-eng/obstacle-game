@@ -3,7 +3,7 @@ Rule 0 applies: personalities are *exaggerations of real, public, verified trait
 
 | Character | Status (checked 21 Nov 2026) | Exaggerated personality | Signature traits for likeness | Props / running gags | Relationships |
 |---|---|---|---|---|---|
-| **Cristiano Ronaldo** | Al Nassr #7; retired from Portugal 5 Nov 2026 (234 caps, 146 goals); 986 career goals | Over-confident, counts everything, poses for invisible cameras | Sharp jaw, styled dark quiff with faded sides, perfect teeth grin, eyebrows arched, abs | Goal counter "986/1000", the laughing goalpost, the SIUUU jump | Rival-friend of Messi; feud with Jorge Jesus |
+| **Cristiano Ronaldo** | Al Nassr #7; retired from Portugal 5 Nov 2026 (234 caps, 146 goals); 988 career goals (988th: header v Al Qadsiah, 4 Dec 2026) | Over-confident, counts everything, poses for invisible cameras | Sharp jaw, styled dark quiff with faded sides, perfect teeth grin, eyebrows arched, abs | Goal counter "988/1000" + the stairway to 1000 (Ep56), the laughing goalpost, the SIUUU jump | Rival-friend of Messi; feud with Jorge Jesus |
 | **Lionel Messi** | Inter Miami #10; retired from Argentina 6 Oct 2026 (208 caps, 126 goals) | Says nothing, wins anyway; deadpan | Full reddish-brown beard, swept-back hair, short, calm eyes, sleeve tattoo right arm | The mate cup that never spills | Deadpan foil to Ronaldo |
 | **Jorge Jesus** | Portugal head coach (since 10 Jul 2026) | Stubborn boss, "my word is law" energy (visual only) | Long silver hair swept back to the collar, tanned lined face, dark brows | Clipboard, the "Apologise for what?" press-conference mic (real quote) | Ronaldo (feud), Bruno (employee) |
 | **Bruno Fernandes** | Portugal / Man United | Hard-working employee nobody passes to | Narrow face, dark beard, intense eyes, arms always pointing | Assist counter nobody notices | Loyal to the team |
@@ -17,7 +17,7 @@ Rule 0 applies: personalities are *exaggerations of real, public, verified trait
 | **The Goat** | (mascot) | Steals trophies and flags | White goat | Chewing | Everyone |
 
 ## Running gags (use ≥1 per episode, never the same execution twice — log the execution in GAG_BANK.md)
-- Ronaldo's counter "986/1000" (update only with verified totals).
+- Ronaldo's counter "988/1000" (update only with verified totals; Ep56: 988, 12 to go).
 - Messi's mate cup survives every explosion.
 - The goalpost's laugh / wink after a miss.
 - The goat appears somewhere in the background (rewatch easter egg).

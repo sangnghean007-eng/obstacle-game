@@ -1,0 +1,36 @@
+{
+ "logline": "Ronaldo heads goal 988, survives his own VAR fear and wins Man of the Match, but his trophy cabinet has no room left. So he takes it to a 21-year-old with an empty shelf.",
+ "beats": [
+  {"shot": "xcu", "idea": "cold open on Ronaldo staring up; Félix's corner, he hangs in the air, HEADER past Casteels, the net bulges, scoreboard 1-0 61', career counter rolls 987 -> 988", "text": "Félix corner. 61st minute."},
+  {"shot": "low", "idea": "SIUUU, then he FREEZES mid-pose sweating: thought bubble 'Last 988... VAR ✗' (Ep43 callback); the big screen says GOAL ✓; PHEW; narrator wry line", "text": "Career goal no. 988"},
+  {"shot": "cu", "idea": "the presenter: 'Man of the Match!', the trophy goes up, flashbulbs", "text": "Man of the Match."},
+  {"shot": "wide", "idea": "his trophy room: shelf BENDS, glass CRACKS, SHOVE -> the cabinet bursts and an avalanche of trophies buries him; one arm holds the new one up: 'No room.'; idea bulb", "text": "The trophy needs a shelf."},
+  {"shot": "dutch", "idea": "Rakan Al Ghamdi's flat: one empty shelf. Doorbell. 'For me?' 'Stay calm. Enjoy it.' The trophy lands on the empty shelf and glows; Rakan jumps", "text": "Meanwhile: Rakan Al Ghamdi, 21."},
+  {"shot": "high", "idea": "the stairway to 1000: step 988 lights up, sign 12 TO GO; narrator heart line; two-sided question + CTA", "text": "988 down. 12 to go."}
+ ],
+ "techniques": ["escalation", "rule-of-3", "misdirection", "deadpan", "visual pun", "sound gag", "callback", "anticlimax"],
+ "gags": [
+  "freezes-mid-siuuu-fearing-var-again",
+  "big-screen-goal-tick-phew",
+  "trophy-shelf-bends-then-glass-cracks",
+  "trophy-cabinet-bursts-avalanche-buries-him",
+  "arm-pokes-out-of-trophy-pile-holding-the-new-one",
+  "doorbell-delivery-of-a-man-of-the-match-trophy",
+  "trophy-on-the-only-empty-shelf-glows",
+  "stairway-to-1000-step-988-lights-up"
+ ],
+ "twist": "the trophy Ronaldo can't fit anywhere ends up on the empty shelf of a 21-year-old: the best assist of the night came after the whistle",
+ "callback": "the Ep43 988 that VAR ruled out returns as his freeze-frame fear; the stairway to 1000 continues the series counter; the hijaz hook from the goal plays again in major when the trophy finds its shelf",
+ "ending": "step 988 lights up, 12 TO GO, narrator heart line, two-sided question (RONALDO / RAKAN) + follow card",
+ "hidden_details": [
+  "a framed photo of Rakan with a yellow-shirted no. 7 already sits on his shelf",
+  "CR7 lettering on the trophy-room wall",
+  "step 1000 glows at the top of the stairs while 989-999 stay unlit",
+  "the big screen reads CHECKING… while he is frozen"
+ ],
+ "meme_frame": "D 20.4-22.0: Ronaldo buried to the chest in his own trophy avalanche, one MOTM trophy held up, 'No room.'",
+ "style": "chibi-caricature-matchnight-ceremony",
+ "prev_style": "chibi-hospital-ward-satire",
+ "hook_frame0": "XCU: Ronaldo's grin staring up at the corner, the stadium crowd in yellow behind, caption 'Félix corner. 61st minute.'",
+ "source": "ep56/facts.md (ESPN, Gulf News, spl.com.sa / Yahoo Sports, World Soccer Talk, allfootballapp, Bolavip, sportsnewsreport)"
+}

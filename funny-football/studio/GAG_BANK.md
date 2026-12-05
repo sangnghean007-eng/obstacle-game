@@ -269,3 +269,7 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U192 | Bends a cushion around the floor lamp onto the SAD paddle; overhead kick with a slipper (Ep53 v2) | visual pun | M |
 | U193 | "Meanwhile, at the rival scorer's house": sunshine, bunting, confetti, HAPPY held up twice (Ep53 v2) | misdirection | L |
 | U194 | 2x3 split screen: one by one, six families hug the legends and the six rain clouds lift together (Ep53 v2) | callback | M |
+| U195 | Freezes mid-SIUUU, sweating, thought bubble "Last 988… VAR ✗" until the big screen says GOAL ✓ (Ep56) | callback | M |
+| U196 | Trophy cabinet so full: shelf bends → glass cracks → shove → avalanche buries him, one arm holds the new trophy up: "No room." (Ep56) | escalation | L |
+| U197 | Doorbell delivery: the trophy with no room goes to the young player's only empty shelf, which glows (Ep56) | misdirection | L |
+| U198 | Stairway to 1000: each career goal lights one step; "12 TO GO" sign (Ep56) | visual pun | M |
