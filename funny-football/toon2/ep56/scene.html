@@ -33,18 +33,17 @@ const T = {
   // A CU. Ronaldo on block 987 cups his hands: "Messi! Come on up!"
   A: 0, call: 0.6,
   // B WIDE pull-back: two staircases side by side, 50 blocks apart. NARRATOR 1
-  B: 3.0, N1: 3.4,
+  B: 3.0, N1: 3.3,
   // C SPLIT (Ronaldo top, Messi bottom): Messi tries every way up; Ronaldo judges each fail with a scorecard
-  C: 7.2, how: 7.6, jump: 9.2, jumpLand: 10.5, card1: 10.8,
-  lad: 11.6, ladTop: 13.2, tip: 13.8, ladLand: 14.8, card2: 15.0,
-  tr: 15.8, b1: 16.2, b2: 17.0, b3: 18.0, bonk: 18.6, trLand: 19.4, card3: 19.7,
-  gold: 20.6, goldUp: 21.6, goalsOnly: 23.2, poof: 24.6, goldFall: 25.3, goldLand: 25.8, card4: 26.0,
-  mate: 26.8, launch: 27.4, sputter: 28.8, mateLand: 29.8, sip: 30.2,
+  C: 6.6, how: 6.9, jump: 8.3, jumpLand: 9.6, card1: 9.9,
+  tr: 11.4, b1: 11.8, b2: 12.6, b3: 13.6, bonk: 14.2, trLand: 15.0, card3: 15.3,
+  gold: 16.6, goldUp: 17.4, goalsOnly: 19.0, poof: 20.3, goldFall: 20.9, goldLand: 21.4, card4: 21.6,
+  mate: 22.9, launch: 23.4, sputter: 24.8, mateLand: 25.7, sip: 26.0,
   // D CU -> XCU. "Watch me." Félix corner, HEADER, block 988 pops in, he steps up: "Easy." (wink)
-  D: 31.0, watch: 31.2, ball: 32.6, header: 33.4, blk: 33.7, up: 34.1, easy: 35.0,
+  D: 26.9, watch: 27.1, ball: 28.3, header: 29.1, blk: 29.4, up: 29.8, easy: 30.6,
   // E: he steps onto ghost 989... falls through, hangs. Messi: "Easy?" NARRATOR 2. Question
-  E: 36.4, step989: 36.6, drop: 37.1, F: 37.8, easyQ: 38.0, G: 39.4, N2: 39.6, climbBack: 41.0, question: 43.4,
-  CTA: 45.2, END: 47.6
+  E: 31.9, step989: 32.1, drop: 32.6, F: 33.2, easyQ: 33.4, G: 34.7, N2: 34.9, climbBack: 36.2, question: 38.7,
+  CTA: 40.4, END: 42.8
 };
 
 // ======================= world =======================
@@ -83,8 +82,6 @@ function scoreHeld(s) { return (g, hx, hy) => { const c = C; g.save(); g.transla
   g.fillStyle = '#8a6a42'; g.fillRect(-4, c * 0.3, 8, c * 0.9); g.font = `400 ${c * 0.62}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#c0281c'; g.fillText(s, 0, -c * 0.18); g.restore(); }; }
 function popcornHeld() { return (g, hx, hy) => { const c = C; g.save(); g.translate(hx + c * 0.8, hy + c * 0.1); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.moveTo(-c * 0.32, -c * 0.4); g.lineTo(c * 0.32, -c * 0.4); g.lineTo(c * 0.24, c * 0.3); g.lineTo(-c * 0.24, c * 0.3); g.closePath(); g.fill(); g.stroke();
   g.fillStyle = '#e03030'; for (const x of [-0.18, 0.05]) g.fillRect(x * c, -c * 0.4, c * 0.1, c * 0.7); g.fillStyle = '#fff6c8'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc((i - 2.5) * c * 0.1, -c * 0.46 - (i % 2) * c * 0.08, c * 0.09, 0, 7); g.fill(); g.stroke(); } g.restore(); }; }
-function ladder(x, y, h, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.strokeStyle = INK; ctx.lineWidth = 4; for (const sx of [-C * 0.35, C * 0.35]) { ctx.fillStyle = '#b07a3a'; ctx.fillRect(sx - 7, -h, 14, h); ctx.strokeRect(sx - 7, -h, 14, h); }
-  for (let i = 1; i <= 3; i++) { ctx.fillStyle = '#c98f48'; ctx.fillRect(-C * 0.35, -h * i / 3.3, C * 0.7, 10); ctx.strokeRect(-C * 0.35, -h * i / 3.3, C * 0.7, 10); } ctx.restore(); }
 function trampoline(x, y, sag) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = '#333'; for (const sx of [-1, 1]) ctx.fillRect(sx * C * 0.75 - 5, -C * 0.4, 10, C * 0.4); ctx.fillStyle = '#2b6fd6'; ctx.strokeStyle = INK; ctx.lineWidth = 4;
   ctx.beginPath(); ctx.moveTo(-C * 0.85, -C * 0.4); ctx.quadraticCurveTo(0, -C * 0.4 + sag * C * 0.5, C * 0.85, -C * 0.4); ctx.lineTo(C * 0.85, -C * 0.48); ctx.lineTo(-C * 0.85, -C * 0.48); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
 function puff(x, y, k, s = 1) { if (k <= 0 || k >= 1) return; ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.lineWidth = 3; for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283; ctx.beginPath(); ctx.arc(x + Math.cos(a) * 50 * k * s, y + Math.sin(a) * 34 * k * s, (16 + 14 * k) * s, 0, 7); ctx.fill(); ctx.stroke(); } ctx.restore(); }
@@ -99,14 +96,8 @@ function messi(t) { const M = stand(MTOP); let x = M[0], y = M[1], o = { expr: '
   if (sipping) o.hold = mateHeld(true), o.armR = 2.0;
   if (t >= T.how && t < T.jump) Object.assign(o, { tilt: -0.25, expr: t < T.how + 1.2 ? 'shock' : 'deadpan' });
   // Plan A: jump
-  if (t >= T.jump && t < T.lad) { const sq = pulse(t, T.jump, 0.4) * 0.18 + pulse(t, T.jumpLand, 0.3) * 0.2, air = k01(t, T.jump + 0.4, T.jumpLand); y -= Math.sin(air * Math.PI) * C * 1.3; Object.assign(o, { sq, armL: air > 0 && air < 1 ? 2.8 : 0.3, armR: air > 0 && air < 1 ? 2.8 : 0.6, expr: air > 0 && air < 1 ? 'angry' : 'deadpan', legL: air > 0 && air < 1 ? -0.3 : 0, legR: air > 0 && air < 1 ? 0.3 : 0 }); }
-  // Plan B: a ladder (three rungs). Climb, look up, it tips over
-  let lad = null;
-  if (t >= T.lad && t < T.tr) { const lx = M[0] + C * 0.9, lh = C * 3.2, pull = eBack(k01(t, T.lad, T.lad + 0.4)), cl = eIO(k01(t, T.lad + 0.5, T.ladTop)), tip = eIn(k01(t, T.tip, T.tip + 0.6)) * 1.35, fall = k01(t, T.tip + 0.6, T.ladLand);
-    lad = [lx, M[1], lh * pull, tip];
-    if (t < T.tip + 0.6) { const ax = lx, ay = M[1] - cl * lh; const px = ax + Math.sin(tip) * (M[1] - ay), py = M[1] - Math.cos(tip) * (M[1] - ay); x = lerp(M[0], px, Math.min(1, cl * 3)); y = py; Object.assign(o, { armL: cl > 0 && cl < 1 ? 2.6 + Math.sin(t * 14) * 0.3 : 0.3, armR: cl > 0 && cl < 1 ? 2.6 - Math.sin(t * 14) * 0.3 : 0.6, legL: cl > 0 && cl < 1 ? Math.sin(t * 14) * 0.4 : 0, tilt: t > T.ladTop && t < T.tip ? -0.3 : 0, lean: tip * 0.6, expr: t > T.ladTop && t < T.tip ? 'shock' : t >= T.tip ? 'shock' : 'deadpan', hold: null }); }
-    else { const sx = lx + Math.sin(1.35) * lh, sy = M[1] - Math.cos(1.35) * lh; x = lerp(sx, M[0], fall); y = lerp(sy, M[1], eIn(fall)) - Math.sin(fall * Math.PI) * C * 0.8; Object.assign(o, { lean: lerp(0.8, 0, fall), armL: 2.9, armR: 2.9, expr: fall < 1 ? 'shock' : 'deadpan', sq: pulse(t, T.ladLand, 0.3) * 0.25, hold: fall >= 1 ? mateHeld(false) : null }); } }
-  // Plan C: trampoline: higher each bounce, third one hits a cloud
+  if (t >= T.jump && t < T.tr) { const sq = pulse(t, T.jump, 0.4) * 0.18 + pulse(t, T.jumpLand, 0.3) * 0.2, air = k01(t, T.jump + 0.4, T.jumpLand); y -= Math.sin(air * Math.PI) * C * 1.3; Object.assign(o, { sq, armL: air > 0 && air < 1 ? 2.8 : 0.3, armR: air > 0 && air < 1 ? 2.8 : 0.6, expr: air > 0 && air < 1 ? 'angry' : 'deadpan', legL: air > 0 && air < 1 ? -0.3 : 0, legR: air > 0 && air < 1 ? 0.3 : 0 }); }
+  // Plan B: trampoline: higher each bounce, third one hits a cloud
   let tr = null, cloud = null;
   if (t >= T.tr && t < T.gold) { const hs = [[T.b1, T.b2, 2.2], [T.b2, T.b3, 6], [T.b3, T.bonk, 16]]; let h = 0, sag = 0;
     for (const [a, b, hh] of hs) if (t >= a && t < b) { const k = k01(t, a, b); h = (hh === 16 ? Math.sin(k * Math.PI / 2) : Math.sin(k * Math.PI)) * hh * C; }
@@ -117,7 +108,7 @@ function messi(t) { const M = stand(MTOP); let x = M[0], y = M[1], o = { expr: '
     if (t >= T.trLand + 0.2) y = M[1] - C * 0.45;
     Object.assign(o, { armL: up ? 2.7 : 0.3, armR: up ? 2.7 : 0.6, hold: up ? null : mateHeld(false), expr: t >= T.bonk ? 'cry' : up ? 'laugh' : 'deadpan', tilt: t >= T.bonk && t < T.trLand ? 0.3 : 0, sq: pulse(t, T.trLand, 0.3) * 0.2 });
     cloud = [M[0], M[1] - 20.6 * C]; o.stars = t >= T.trLand && t < T.trLand + 1.2; }
-  // Plan D: his 8 Ballon d'Ors as steps. "Goals only!" -> they vanish, he hangs in the air a beat, falls
+  // Plan C: his 8 Ballon d'Ors as steps. "Goals only!" -> they vanish, he hangs in the air a beat, falls
   let gold = 0, gpos = null;
   if (t >= T.gold && t < T.mate) { gold = t < T.poof ? 8 * k01(t, T.gold, T.gold + 0.9) : 0; const cl = k01(t, T.goldUp, T.goldUp + 1.5), n = Math.min(4, Math.floor(cl * 4.999));
     const a = n ? stand(GOLD[n - 1]) : M, b = stand(GOLD[Math.min(3, n)]), sub = (cl * 4.999) % 1;
@@ -125,20 +116,20 @@ function messi(t) { const M = stand(MTOP); let x = M[0], y = M[1], o = { expr: '
       Object.assign(o, { expr: t > T.goalsOnly + 0.3 ? 'shock' : cl > 0 ? 'smug' : 'deadpan', legL: cl > 0 && cl < 1 ? Math.sin(t * 12) * 0.5 : 0, legR: cl > 0 && cl < 1 ? -Math.sin(t * 12) * 0.5 : 0 }); }
     else { const top = stand(GOLD[3]), f = k01(t, T.goldFall, T.goldLand); x = lerp(top[0], M[0], f); y = lerp(top[1], M[1], eIn(f)); gpos = top;
       Object.assign(o, { expr: t < T.goldFall ? 'deadpan' : 'shock', armL: t < T.goldFall ? 0.3 : 2.9, armR: t < T.goldFall ? 0.6 : 2.9, legL: t < T.goldFall ? Math.sin(t * 30) * 0.6 : 0, legR: t < T.goldFall ? -Math.sin(t * 30) * 0.6 : 0, hold: t < T.goldFall ? mateHeld(false) : null, sq: pulse(t, T.goldLand, 0.3) * 0.22 }); } }
-  // Plan E: mate power: shake the cup, jet up on a cloud of steam... sputter, fall
+  // Plan D: mate power: shake the cup, jet up on a cloud of steam... sputter, fall
   let jet = 0;
   if (t >= T.mate && t < T.D + 0.5) { const sh = t < T.launch ? Math.sin(t * 60) * 10 * k01(t, T.mate, T.mate + 0.2) : 0, up = eIO(k01(t, T.launch, T.sputter)) * 22 * C, fall = k01(t, T.sputter + 0.2, T.mateLand), h = t < T.sputter + 0.2 ? up : (1 - eIn(fall)) * 22 * C;
     y = M[1] - h + (t >= T.sputter && t < T.sputter + 0.2 ? Math.sin(t * 50) * 6 : 0); jet = t >= T.launch && t < T.sputter ? 1 : t >= T.sputter && t < T.sputter + 0.2 ? 0.3 : 0;
     Object.assign(o, { hold: mateHeld(t >= T.sip && t < T.sip + 1.0, sh), armR: t >= T.sip && t < T.sip + 1.0 ? 2.0 : t < T.launch ? 1.2 : 0.6, armL: t >= T.launch && t < T.mateLand ? 2.4 : 0.3, expr: t < T.launch ? 'smug' : t < T.sputter ? 'laugh' : t < T.mateLand ? 'shock' : 'deadpan', sq: pulse(t, T.mateLand, 0.3) * 0.22, legL: jet ? -0.25 : 0, legR: jet ? 0.25 : 0 }); }
   if (t >= T.easyQ && t < T.easyQ + 1.2) Object.assign(o, { expr: 'smug', tilt: -0.2 + Math.sin(t * 5) * 0.06, armL: 0.3 + pulse(t, T.easyQ, 0.8) * 1.6, bob: -pulse(t, T.easyQ + 0.1, 0.5) * 12 });
-  return { x, y, o, lad, tr, cloud, gold, jet, M };
+  return { x, y, o, tr, cloud, gold, jet, M };
 }
 // ---------------- Ronaldo: calls, judges, scores, steps on a ghost block ----------------
-const CARDS = [[T.card1, '3'], [T.card2, '1'], [T.card3, '5'], [T.card4, '0']];
+const CARDS = [[T.card1, '3'], [T.card3, '5'], [T.card4, '0']];
 function ronaldo(t) { const R0 = stand(987, 'r'), R1 = stand(988, 'r'), R2 = stand(989, 'r'); let x = R0[0], y = R0[1], o = { expr: 'smug', armL: 0.3, armR: 0.4 };
   if (t < T.B + 0.5) Object.assign(o, { expr: 'laugh', armL: 2.3 + Math.sin(t * 8) * 0.1, armR: 2.3 - Math.sin(t * 8) * 0.1, lean: 0.08 });
   if (t >= T.C && t < T.D) { o.expr = 'smug';
-    if ([T.jumpLand, T.ladLand, T.trLand, T.goldLand].some(a => t >= a && t < a + 1.3)) Object.assign(o, { expr: 'laugh', bob: Math.sin(t * 30) * 4 });
+    if ([T.jumpLand, T.trLand, T.goldLand].some(a => t >= a && t < a + 1.3)) Object.assign(o, { expr: 'laugh', bob: Math.sin(t * 30) * 4 });
     if (t >= T.b1 && t < T.trLand) Object.assign(o, { hold: popcornHeld(), armR: 1.2 });
     if (t >= T.launch && t < T.sputter + 0.3) Object.assign(o, { expr: 'shock', lean: 0.12 });
     if (t >= T.goalsOnly && t < T.poof + 0.3) Object.assign(o, { expr: 'angry', armR: 1.8 + Math.sin(t * 20) * 0.15, lean: 0.1 });
@@ -167,7 +158,6 @@ function world(t) { sky(t); cloudFloor(t);
     const ki = clamp(m.gold - i); if (ki <= 0) return; VOX.cube(ctx, s.x, s.y, s.z - (1 - eBack(ki)) * 0.8, '#e8b93a', { glow: '#ffe680', label: '⚽', labelSize: 26 }); });
   if (m.tr) trampoline(m.tr[0], m.tr[1], m.tr[2]);
   if (m.cloud) { ctx.save(); ctx.translate(m.cloud[0], m.cloud[1]); const bk = pulse(t, T.bonk, 0.4); ctx.scale(1 + bk * 0.15, 1 - bk * 0.15); ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 4; for (let k = 0; k < 5; k++) { ctx.fillRect(-170 + k * 66, -36 - (k % 3) * 22, 120, 70 + (k % 3) * 22); } ctx.restore(); }
-  if (m.lad) ladder(m.lad[0], m.lad[1], m.lad[2], m.lad[3]);
   if (m.jet) steam(m.x, m.y + 10, t, m.jet);
   person('messi', m.x, m.y, Object.assign({ k: 1 }, m.o));
   if (m.o.stars) stars(m.x, m.y - C * 3.3, t, 55);
@@ -182,8 +172,7 @@ function split(t, top, bot) { SHOT.split(ctx, [{ shot: 'cu', draw: () => world(t
 function frame(t) { const dr = Math.sin(t * 1.3) * 6;
   if (t < T.B) SHOT.cu(ctx, () => world(t), { x: R0w[0] - 10, y: R0w[1] - 110, zoom: lerp(2.9, 2.6, t / T.B) });
   else if (t < T.C) { const k = eIO(k01(t, T.B, T.B + 2.4)); SHOT.wide(ctx, () => world(t), { x: lerp(R0w[0], MID[0], k), y: lerp(R0w[1] - 110, MID[1], k), zoom: lerp(2.6, 0.5, k) }); }
-  else if (t < T.lad) split(t, { x: R0w[0] + dr, y: R0w[1] - 110, zoom: 1.9 }, { x: M0[0] + dr, y: M0[1] - 140, zoom: 1.7 });
-  else if (t < T.ladLand + 0.15) { const k = k01(t, T.lad + 0.4, T.ladTop); SHOT.low(ctx, () => world(t), { x: M0[0] + 60 + dr, y: M0[1] - 140 - k * 120, zoom: 1.5, lift: 160 }); }
+  else if (t < T.tr) split(t, { x: R0w[0] + dr, y: R0w[1] - 110, zoom: 1.9 }, { x: M0[0] + dr, y: M0[1] - 140, zoom: 1.7 });
   else if (t < T.gold) { const c = messiCam(t); split(t, { x: R0w[0] + dr, y: R0w[1] - 110, zoom: 1.9 }, { x: c[0], y: c[1], zoom: lerp(1.6, 1.1, pulse(t, T.b3 - 0.2, 1.6)) }); }
   else if (t < T.mate) { const c = messiCam(t); split(t, { x: R0w[0], y: R0w[1] - 110, zoom: t >= T.goalsOnly && t < T.poof ? 2.3 : 1.9 }, { x: c[0] + 60, y: c[1] - 40, zoom: 1.35 }); }
   else if (t < T.D) { const m = messi(t); SHOT.high(ctx, () => world(t), { x: M0[0] + 120, y: Math.min(M0[1] - 200, m.y - 200), zoom: 1.0, rot: -0.04 }); }
@@ -199,14 +188,14 @@ function scoreboard(t) { if (t < T.blk || t >= T.E) return; const k = eBack(k01(
   ctx.fillStyle = 'rgba(10,14,40,.94)'; ctx.fillRect(-480, -95, 960, 190); ctx.strokeStyle = '#f7d117'; ctx.lineWidth = 7; ctx.strokeRect(-480, -95, 960, 190); ctx.fillStyle = '#f7d117'; ctx.fillRect(-480, -95, 300, 190);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 54px ${FONT}`; ctx.fillStyle = '#1f3c88'; ctx.fillText('AL NASSR', -330, -10); ctx.font = `400 128px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText('1–0', 0, 6);
   ctx.font = `400 50px ${FONT}`; ctx.fillText('AL QADSIAH', 330, -10); ctx.fillStyle = '#f7d117'; ctx.font = `400 46px ${FONT}`; ctx.fillText("61'", 330, 48); ctx.font = `400 30px ${FONT}`; ctx.fillStyle = '#1f3c88'; ctx.fillText('HEADER', -330, 46); ctx.restore(); }
-const PLANS = [[T.jump - 0.3, T.card1 + 0.6, 'Plan A: jump'], [T.lad - 0.2, T.card2 + 0.6, 'Plan B: ladder'], [T.tr - 0.2, T.card3 + 0.4, 'Plan C: trampoline'], [T.gold - 0.4, T.goalsOnly, "Plan D: 8 Ballon d'Ors"], [T.mate - 0.2, T.sputter, 'Plan E: mate power']];
+const PLANS = [[T.jump - 0.3, T.card1 + 0.6, 'Plan A: jump'], [T.tr - 0.2, T.card3 + 0.4, 'Plan B: trampoline'], [T.gold - 0.4, T.goalsOnly, "Plan C: 8 Ballon d'Ors"], [T.mate - 0.2, T.sputter, 'Plan D: mate power']];
 function hud(t) { counters(t);
   if (t < 2.9) card('Road to 1000 · Part 4 🧱', 540, 250, 56, { pop: t / 0.3, bg: '#fff3b0' });
   if (t >= T.call && t < T.B + 0.2) bubble(['Messi!', 'Come on up!'], 700, 560, 80, k01(t, T.call, T.call + 0.15), [600, 840]);
   if (t >= T.B + 1.6 && t < T.C) { card('50 goals apart', 540, 1500, 70, { pop: (t - T.B - 1.6) / 0.3, bg: '#fff3b0', rot: -0.03 }); }
   if (t >= T.how && t < T.jump - 0.3) bubble('But how?', 760, 1250, 84, k01(t, T.how, T.how + 0.15), [620, 1500]);
-  for (const [a, b, s] of PLANS) if (t >= a && t < b) card(s, 540, t >= T.lad && t < T.ladLand + 0.15 ? 250 : 960, 60, { pop: (t - a) / 0.3, bg: '#e8f0ff' });
-  for (const a of [T.jumpLand, T.ladLand, T.trLand, T.goldLand, T.mateLand]) stamp('✗', 880, 1300, 120, k01(t, a, a + 0.5) * (t < a + 1.2 ? 1 : 0));
+  for (const [a, b, s] of PLANS) if (t >= a && t < b) card(s, 540, 960, 60, { pop: (t - a) / 0.3, bg: '#e8f0ff' });
+  for (const a of [T.jumpLand, T.trLand, T.goldLand, T.mateLand]) stamp('✗', 880, 1300, 120, k01(t, a, a + 0.5) * (t < a + 1.2 ? 1 : 0));
   for (const [a, sc] of CARDS) if (t >= a && t < a + 1.6) { const k = eBack(k01(t, a, a + 0.3)); ctx.save(); ctx.translate(850, 470); ctx.rotate(0.08 + Math.sin(t * 3) * 0.02); ctx.scale(k, k);
     ctx.fillStyle = '#8a6a42'; ctx.fillRect(-8, 90, 16, 120); ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.fillRect(-110, -130, 220, 230); ctx.strokeRect(-110, -130, 220, 230);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 170px ${FONT}`; ctx.fillStyle = '#c0281c'; ctx.fillText(sc, 0, -20); ctx.font = `400 44px ${FONT}`; ctx.fillStyle = INK; ctx.fillText('/ 10', 0, 70); ctx.restore(); }
@@ -222,8 +211,8 @@ function hud(t) { counters(t);
   if (t >= T.question) { const k = k01(t, T.question, T.question + 0.3); card('Who reaches 1000 first?', 540, 1290, 66, { pop: k, bg: '#fff3b0' });
     [['RONALDO', 310, '#c99a00'], ['MESSI', 770, '#d1508f']].forEach(([s, x, c], i) => { const pk = eBack(k01(t, T.question + 0.15 + i * 0.1, T.question + 0.45 + i * 0.1)), bb = 1 + Math.sin(t * 6 + i * 2) * 0.03; ctx.save(); ctx.translate(x, 1420); ctx.scale(pk * bb, pk * bb); ctx.fillStyle = c; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-170, -46, 340, 92, 46); ctx.fill(); ctx.stroke(); ctx.font = `400 62px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 7; ctx.strokeText(s, 0, 4); ctx.fillStyle = '#fff'; ctx.fillText(s, 0, 4); ctx.restore(); }); }
   ctx.save(); ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 4; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; ctx.strokeText('Cartoon parody', 40, 1890); ctx.fillText('Cartoon parody', 40, 1890); ctx.restore(); }
-const CUTS = [[T.C, 'flash'], [T.lad, 'whip'], [T.tr, 'whip'], [T.mate, 'whip'], [T.D, 'flash'], [T.F, 'leak'], [T.G, 'leak']];
-const SHAKE = [[T.jumpLand, 8], [T.ladLand, 14], [T.bonk, 10], [T.trLand, 12], [T.goldLand, 14], [T.mateLand, 18], [T.header, 10], [T.blk, 8], [T.drop, 12]];
+const CUTS = [[T.C, 'flash'], [T.tr, 'whip'], [T.mate, 'whip'], [T.D, 'flash'], [T.F, 'leak'], [T.G, 'leak']];
+const SHAKE = [[T.jumpLand, 8], [T.bonk, 10], [T.trLand, 12], [T.goldLand, 14], [T.mateLand, 18], [T.header, 10], [T.blk, 8], [T.drop, 12]];
 function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.32)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 window.T = T; window.DURATION = T.END; window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#1b2a6b'; ctx.fillRect(0, 0, W, H);
   const hs = SHAKE.reduce((m, [a, amp]) => Math.max(m, t >= a && t < a + 0.3 ? amp * (1 - (t - a) / 0.3) : 0), 0);

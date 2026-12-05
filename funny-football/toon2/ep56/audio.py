@@ -10,15 +10,7 @@ from music import SR, Song, lp, hp, bp
 from mix import Desk
 from fx2 import Mix2
 # ---------- timeline (copy of `const T` in scene.html)
-T = dict(A=0, call=0.6, B=3.0, N1=3.4,
-    C=7.2, how=7.6, jump=9.2, jumpLand=10.5, card1=10.8,
-    lad=11.6, ladTop=13.2, tip=13.8, ladLand=14.8, card2=15.0,
-    tr=15.8, b1=16.2, b2=17.0, b3=18.0, bonk=18.6, trLand=19.4, card3=19.7,
-    gold=20.6, goldUp=21.6, goalsOnly=23.2, poof=24.6, goldFall=25.3, goldLand=25.8, card4=26.0,
-    mate=26.8, launch=27.4, sputter=28.8, mateLand=29.8, sip=30.2,
-    D=31.0, watch=31.2, ball=32.6, header=33.4, blk=33.7, up=34.1, easy=35.0,
-    E=36.4, step989=36.6, drop=37.1, F=37.8, easyQ=38.0, G=39.4, N2=39.6, climbBack=41.0, question=43.4,
-    CTA=45.2, END=47.6)
+T = dict(A=0, call=0.6, B=3.0, N1=3.3, C=6.6, how=6.9, jump=8.3, jumpLand=9.6, card1=9.9, tr=11.4, b1=11.8, b2=12.6, b3=13.6, bonk=14.2, trLand=15.0, card3=15.3, gold=16.6, goldUp=17.4, goalsOnly=19.0, poof=20.3, goldFall=20.9, goldLand=21.4, card4=21.6, mate=22.9, launch=23.4, sputter=24.8, mateLand=25.7, sip=26.0, D=26.9, watch=27.1, ball=28.3, header=29.1, blk=29.4, up=29.8, easy=30.6, E=31.9, step989=32.1, drop=32.6, F=33.2, easyQ=33.4, G=34.7, N2=34.9, climbBack=36.2, question=38.7, CTA=40.4, END=42.8)
 D = T['END']; N = int(D * SR); k_ = np.arange(N) / SR
 m = Mix2(D, ep=56); r = np.random.default_rng(56256)
 def snd(name, a=0, b=None):
@@ -26,7 +18,7 @@ def snd(name, a=0, b=None):
     x = x.mean(axis=1) if x.ndim > 1 else x; x = x[int(a * SR): int(b * SR) if b else None]; f = np.ones(len(x)); k = min(220, len(f) // 2); f[:k] = np.linspace(0, 1, k); f[-k:] = np.linspace(1, 0, k); return x * f
 
 # =====================================================================  MUSIC: surf romp, E minor, 160 BPM (bar = 1.5 s)
-song = Song('surf', key='E', minor=True, seed=5656).form([('intro', 2), ('verse', 3), ('drop', 6), ('break', 2), ('drop', 5), ('build', 2), ('drop', 4), ('break', 3), ('outro', 5)])
+song = Song('surf', key='E', minor=True, seed=5656).form([('intro', 2), ('verse', 3), ('drop', 5), ('break', 2), ('drop', 4), ('build', 2), ('drop', 4), ('break', 3), ('outro', 4)])
 st = song.render(); L = min(len(st['drums']), N); stems = {k: np.zeros(N) for k in st}
 for k in st: stems[k][:L] = st[k][:L]
 # music drops out for the big gags (cartoon stop), then comes back
@@ -60,53 +52,47 @@ CUES = [
  (1.2, 'Messi slurps (far below)', lambda t: slurp(t, .25)),
  # B · WIDE pull-back down the gap
  (3.0, 'pull-back: long falling whoosh', lambda t: m.whoosh(t, 2.2, .22, False)),
- (5.0, 'the gap: bonk-y comedy timpani', lambda t: m.timpani(t, 70, .3)),
+ (4.69, 'the gap: bonk-y comedy timpani', lambda t: m.timpani(t, 70, .3)),
  # C · SPLIT: every way up
- (7.2, 'flash cut + click', lambda t: (m.whoosh(t - .05, .25, .15), place(t + .05, .3))),
- (7.6, 'Messi looks up: gulp', lambda t: m.pop(t + .9, .25, 300)),
- (9.2, 'Plan A JUMP: climb HOOK + boing', lambda t: (climb(t - .1), m.boing(t + .4, .35, .5, 160, 480))),
- (10.5, 'jump lands: thud + fail HOOK', lambda t: (m.thud(t, .45), fail(t + .05))),
- (10.8, 'scorecard 3: tick + pop + laugh', lambda t: (board(t), m.crowd(t - .3, 'laugh', 1.2, .14, .3))),
- (11.6, 'Plan B LADDER: pocket pop + climb HOOK', lambda t: (m.pop(t, .35, 900), climb(t + .3))),
- (12.0, 'ladder rungs: wooden knocks', lambda t: [m.tick(t + j * .3, j % 2 == 0, .2) for j in range(4)]),
- (13.2, 'top rung: tiny hopeful ding', lambda t: m.ding(t, 2349, .12, .2)),
- (13.8, 'ladder tips: creak', lambda t: creak(t, .7, .3)),
- (14.8, 'ladder fall: SMACK + clatter + fail HOOK', lambda t: (m.smack(t, .5), [m.tick(t + .05 + j * .06, True, .15) for j in range(6)], fail(t + .1))),
- (15.0, 'scorecard 1: tick + pop', lambda t: board(t)),
- (15.8, 'Plan C TRAMPOLINE: spring + climb HOOK', lambda t: (m.spring(t, .25, .4), climb(t + .1))),
- (16.2, 'bounce 1: boing', lambda t: m.boing(t, .3, .4, 200, 420)),
- (17.0, 'bounce 2: bigger boing', lambda t: m.boing(t, .35, .5, 180, 520)),
- (18.0, 'bounce 3: huge boing + whoosh up', lambda t: (m.boing(t, .4, .6, 150, 700), m.whoosh(t + .1, .5, .25, True))),
- (18.6, 'head hits the cloud: BONK', lambda t: (m.bonk(t, .6), m.record_scratch(t - .02, .2))),
- (19.4, 'falls back: THUD + fail HOOK + stars', lambda t: (m.thud(t, .55), fail(t + .05), m.sparkle(t + .3, .6, .08))),
- (19.7, 'scorecard 5: tick + pop + laugh', lambda t: (board(t), m.crowd(t - .2, 'laugh', 1.2, .15, .3))),
- (20.6, "Plan D 8 BALLON D'ORS: eight golden clicks", lambda t: [(place(t + j * .11, .4, (j % 2) * .4 - .2), m.ding(t + j * .11, 1568 + 90 * j, .05)) for j in range(8)]),
- (21.6, 'climbing the gold: climb HOOK + steps', lambda t: (climb(t), [m.footstep(t + j * .38, .25, .1) for j in range(4)])),
- (23.2, 'GOALS ONLY: whistle blast', lambda t: (m.tick(t, True, .2), F(np.sin(2 * np.pi * 2800 * tt(.5)) * (1 + .5 * np.sign(np.sin(2 * np.pi * 30 * tt(.5)))) * .25 * ex(.5, 2), t + .9, .4, .2, .05))),
- (24.6, 'gold blocks vanish: poof x8', lambda t: [poof(t + j * .03, .12) for j in range(8)]),
- (25.3, 'hangs in the air... then falls: slide whistle down', lambda t: m.slide_whistle(t - .1, False, .5, .25)),
- (25.8, 'lands: THUD + fail HOOK', lambda t: (m.thud(t, .6), fail(t + .05))),
- (26.0, 'scorecard 0: tick + pop + laugh', lambda t: (board(t), m.crowd(t - .1, 'laugh', 1.3, .17, .3))),
- (26.8, 'Plan E MATE POWER: shake-shake', lambda t: [F(bp(noise(.08), 2000, 7000) * ex(.08, 30), t + j * .1, -.2, .2) for j in range(6)]),
- (27.4, 'liftoff: steam jet + climb HOOK', lambda t: (hiss(t, 1.4, .35), climb(t + .05, .3), m.whoosh(t, .9, .2, True))),
- (28.8, 'out of mate: sputter', lambda t: sputter(t, .35)),
- (29.8, 'crash landing: SMACK + thud + fail HOOK', lambda t: (m.smack(t, .55), m.thud(t, .4), fail(t + .05))),
- (30.2, 'calm slurp (deadpan)', lambda t: slurp(t, .55)),
+ (6.6, 'flash cut + click', lambda t: (m.whoosh(t - .05, .25, .15), place(t + .05, .3))),
+ (6.9, 'Messi looks up: gulp', lambda t: m.pop(t + .9, .25, 300)),
+ (8.3, 'Plan A JUMP: climb HOOK + boing', lambda t: (climb(t - .1), m.boing(t + .4, .35, .5, 160, 480))),
+ (9.6, 'jump lands: thud + fail HOOK', lambda t: (m.thud(t, .45), fail(t + .05))),
+ (9.9, 'scorecard 3: tick + pop + laugh', lambda t: (board(t), m.crowd(t - .3, 'laugh', 1.2, .14, .3))),
+ (11.4, 'Plan B TRAMPOLINE: spring + climb HOOK', lambda t: (m.spring(t, .25, .4), climb(t + .1))),
+ (11.8, 'bounce 1: boing', lambda t: m.boing(t, .3, .4, 200, 420)),
+ (12.6, 'bounce 2: bigger boing', lambda t: m.boing(t, .35, .5, 180, 520)),
+ (13.6, 'bounce 3: huge boing + whoosh up', lambda t: (m.boing(t, .4, .6, 150, 700), m.whoosh(t + .1, .5, .25, True))),
+ (14.2, 'head hits the cloud: BONK', lambda t: (m.bonk(t, .6), m.record_scratch(t - .02, .2))),
+ (15.0, 'falls back: THUD + fail HOOK + stars', lambda t: (m.thud(t, .55), fail(t + .05), m.sparkle(t + .3, .6, .08))),
+ (15.3, 'scorecard 5: tick + pop + laugh', lambda t: (board(t), m.crowd(t - .2, 'laugh', 1.2, .15, .3))),
+ (16.6, "Plan C 8 BALLON D'ORS: eight golden clicks", lambda t: [(place(t + j * .11, .4, (j % 2) * .4 - .2), m.ding(t + j * .11, 1568 + 90 * j, .05)) for j in range(8)]),
+ (17.4, 'climbing the gold: climb HOOK + steps', lambda t: (climb(t), [m.footstep(t + j * .38, .25, .1) for j in range(4)])),
+ (19.0, 'GOALS ONLY: whistle blast', lambda t: (m.tick(t, True, .2), F(np.sin(2 * np.pi * 2800 * tt(.5)) * (1 + .5 * np.sign(np.sin(2 * np.pi * 30 * tt(.5)))) * .25 * ex(.5, 2), t + .9, .4, .2, .05))),
+ (20.3, 'gold blocks vanish: poof x8', lambda t: [poof(t + j * .03, .12) for j in range(8)]),
+ (20.9, 'hangs in the air... then falls: slide whistle down', lambda t: m.slide_whistle(t - .1, False, .5, .25)),
+ (21.4, 'lands: THUD + fail HOOK', lambda t: (m.thud(t, .6), fail(t + .05))),
+ (21.6, 'scorecard 0: tick + pop + laugh', lambda t: (board(t), m.crowd(t - .1, 'laugh', 1.3, .17, .3))),
+ (22.9, 'Plan D MATE POWER: shake-shake', lambda t: [F(bp(noise(.08), 2000, 7000) * ex(.08, 30), t + j * .1, -.2, .2) for j in range(6)]),
+ (23.4, 'liftoff: steam jet + climb HOOK', lambda t: (hiss(t, 1.4, .35), climb(t + .05, .3), m.whoosh(t, .9, .2, True))),
+ (24.8, 'out of mate: sputter', lambda t: sputter(t, .35)),
+ (25.7, 'crash landing: SMACK + thud + fail HOOK', lambda t: (m.smack(t, .55), m.thud(t, .4), fail(t + .05))),
+ (26.0, 'calm slurp (deadpan)', lambda t: slurp(t, .55)),
  # D · Ronaldo: "Watch me." -> header -> 988
- (31.0, 'flash cut', lambda t: m.whoosh(t - .05, .25, .15)),
- (32.6, 'the cross comes in: whoosh', lambda t: m.whoosh(t, .8, .25, True, -.5)),
- (33.4, 'HEADER: THWACK + climb HOOK + brass', lambda t: (m.thwack(t, .55), climb(t + .05, .32), m.brass_hit([330, 415, 494], t + .1, .5, .18))),
- (33.7, 'block 988 pops in: click + cheer', lambda t: (place(t, .7), m.crowd(t + .05, 'cheer', 1.6, .2, 0))),
- (34.1, 'steps up: hop + ding', lambda t: (m.boing(t, .15, .3, 300, 500), m.ding(t + .4, 1975, .15))),
+ (26.9, 'flash cut', lambda t: m.whoosh(t - .05, .25, .15)),
+ (28.3, 'the cross comes in: whoosh', lambda t: m.whoosh(t, .8, .25, True, -.5)),
+ (29.1, 'HEADER: THWACK + climb HOOK + brass', lambda t: (m.thwack(t, .55), climb(t + .05, .32), m.brass_hit([330, 415, 494], t + .1, .5, .18))),
+ (29.4, 'block 988 pops in: click + cheer', lambda t: (place(t, .7), m.crowd(t + .05, 'cheer', 1.6, .2, 0))),
+ (29.8, 'steps up: hop + ding', lambda t: (m.boing(t, .15, .3, 300, 500), m.ding(t + .4, 1975, .15))),
  # E · the ghost block
- (36.4, 'wink: twinkle', lambda t: m.ding(t - .9, 3136, .12, .3)),
- (36.6, 'steps onto ghost 989: tiptoe', lambda t: [m.footstep(t + j * .18, .15, .2) for j in range(2)]),
- (37.1, 'falls through: fail HOOK + scramble', lambda t: (fail(t, .3), m.squeak(t + .3, .2))),
- (37.8, 'leak cut + dangling creak', lambda t: (m.whoosh(t - .05, .3, .08, False), creak(t + .1, .5, .15))),
- (38.0, 'Messi: tiny sip', lambda t: slurp(t + 1.2, .3)),
- (39.4, 'leak cut to the wide: soft whoosh', lambda t: m.whoosh(t - .05, .6, .08, False)),
- (41.0, 'climbs back up: grunt-free scramble + click', lambda t: ([m.footstep(t + j * .2, .15, .2) for j in range(4)], place(t + .9, .3))),
- (43.4, 'question: whoosh up + sparkle', lambda t: (m.whoosh(t, .3, .14, True), m.sparkle(t + .2, .6, .08))),
+ (31.9, 'wink: twinkle', lambda t: m.ding(t - .9, 3136, .12, .3)),
+ (32.1, 'steps onto ghost 989: tiptoe', lambda t: [m.footstep(t + j * .18, .15, .2) for j in range(2)]),
+ (32.6, 'falls through: fail HOOK + scramble', lambda t: (fail(t, .3), m.squeak(t + .3, .2))),
+ (33.2, 'leak cut + dangling creak', lambda t: (m.whoosh(t - .05, .3, .08, False), creak(t + .1, .5, .15))),
+ (33.4, 'Messi: tiny sip', lambda t: slurp(t + 1.2, .3)),
+ (34.7, 'leak cut to the wide: soft whoosh', lambda t: m.whoosh(t - .05, .6, .08, False)),
+ (36.2, 'climbs back up: grunt-free scramble + click', lambda t: ([m.footstep(t + j * .2, .15, .2) for j in range(4)], place(t + .9, .3))),
+ (38.7, 'question: whoosh up + sparkle', lambda t: (m.whoosh(t, .3, .14, True), m.sparkle(t + .2, .6, .08))),
 ]
 from narrate import say
 # one generic voice per person (never an imitation of anyone's real voice)
@@ -155,7 +141,7 @@ class Desk56(Desk):
 d = Desk56(D)
 d.add_stems({k: v for k, v in stems.items() if k != 'fx'}); d.b['music'] *= 1.0; d.b['drums'] *= .75; d.b['bass'] *= .85
 d.add('fx', (m.fx + m.music).T, 0, 1.0); d.add('vox', m.vox.T, 0, 1.3)
-HITS = [T['jumpLand'], T['ladLand'], T['bonk'], T['trLand'], T['goldLand'], T['mateLand'], T['header'], T['drop']]
+HITS = [T['jumpLand'], T['bonk'], T['trLand'], T['goldLand'], T['mateLand'], T['header'], T['drop']]
 d.duck('music', HITS, .35, .12, .3)
 d.room('fx', 'room', .1); d.room('vox', 'room', .05)
 for t0, x in NX: d.add('crowd', x, t0, 1.2, 0)

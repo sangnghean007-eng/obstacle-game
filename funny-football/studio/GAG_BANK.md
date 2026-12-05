@@ -273,7 +273,7 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U196 | Trophy cabinet so full: shelf bends → glass cracks → shove → avalanche buries him, one arm holds the new trophy up: "No room." (Ep56) | escalation | L |
 | U197 | Doorbell delivery: the trophy with no room goes to the young player's only empty shelf, which glows (Ep56) | misdirection | L |
 | U198 | Stairway to 1000: each career goal lights one step; "12 TO GO" sign (Ep56) | visual pun | M |
-| U199 | From the top block the rival calls down "Come on up!"; split screen: every climbing try fails and he judges each with a scorecard 3 · 1 · 5 · 0 (Ep56 v2) | rule-of-3 | L |
+| U199 | From the top block the rival calls down "Come on up!"; split screen: every climbing try fails and he judges each with a scorecard 3 · 5 · 0 (Ep56 v2, 4 tries) | rule-of-3 | L |
 | U200 | Trophy blocks used as steps get rejected: "Goals only!" — they vanish and he hangs in the air a beat before falling (Ep56 v2) | anticlimax | L |
 | U201 | Mate-powered steam rocket: up, up… sputter, crash, calm slurp (Ep56 v2) | escalation | M |
 | U202 | "Easy." — then he steps onto the next, not-yet-scored ghost block and falls through; the rival below: "Easy?" (Ep56 v2) | misdirection | L |
