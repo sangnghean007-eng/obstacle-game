@@ -10,6 +10,12 @@
 | 5 | Ante Budimir | Osasuna | 9 | LaLiga official; Goalazo; Statz |
 Yamal and Zabiri are level on 12 (Yamal listed 3rd). Yamal is currently injured (Particle news; Flick on managing minutes "with Lamine Yamal injured").
 
+## Shirt numbers (for the kits)
+- Budimir #17 at Osasuna: LaLiga player page; Footballtransfers.
+- Zabiri #21 at Racing Santander (on loan from Rennes): WhoScored; FotMob; StatsHub.
+- Yamal #10 and Raphinha #11 (captain) at Barça, Mbappé #10 at Real Madrid: club squad pages (as in earlier episodes).
+- Crests on screen are stylised shapes in club colours, not the real badges.
+
 ## Barcelona 4-1 Celta Vigo, Sat 5 Dec 2026, Camp Nou
 - Raphinha started on the bench; Flick rotated (Pedri also benched). Raphinha came on 56', scored 68' and 81'. Sources: modernghana ("comes off bench to score twice"), particle.news ("Barcelona rotate…"), TNT Sports live commentary, beIN all goals.
 - 2nd goal = his 100th for Barcelona (196 apps), 20th player in club history to 100. Sources: ESPN (Flick salutes Raphinha), Goal / Yahoo ("super-sub brace brings up 100-goal milestone"), Soccermag.

@@ -67,3 +67,12 @@ Every item below came from an owner complaint. They are applied by default, neve
 - [ ] When the owner is discussing or asking ("…nhỉ", "làm sao…", options), answer and WAIT. Act only after an explicit go ("làm đi", "ghi đi", "được"). (6 Dec: started a paid generation mid-discussion.)
 - [ ] Exception (owner 6 Dec, Ep59): **ladder** format, a ranking chain where each character struts and then shrinks before the next. Many characters are allowed if they share ONE set and ONE repeated gag, each has a drawn strut+shrink frame set, ≤8 scenes, ≤40 s. spec: `"format": "ladder"`, `set`, `gag`, `cast.ladder`.
 - [ ] Coaches and legends are real people, so they get likeness art too, never a generic hand or face (owner: "Hlv cũng phải vẽ giống chứ").
+
+## 6 Dec 2026 — finished kits, no white gaps (owner on Ep59 art: "vẽ áo đấu chưa đầy đủ" + "sau phải làm cho chỉn chu" + "có một số hình có các khe hở trắng")
+- **Kit checklist before any sheet is generated** (put every line in the prompt, then check every frame):
+  current-season colours for shirt, shorts and socks; trim/stripes; the real shirt number (2 sources, in facts.md) on the back AND small on the front;
+  a club crest on the chest (stylised shape in club colours, never a copy of the real badge); captain armband on the LEFT arm in every frame;
+  injury tape/boots only if true. Generated art that misses a line is fixed (code overlay `cast/kit_details.py`, or an edit) before it goes in a scene.
+- **No white gaps:** after cutting any sheet run `python3 cast/art_check.py <frames dir>` and LOOK at the sheet; clear every real gap
+  (between legs, arm and body, fingers) to transparent. Check on a coloured background, never on white.
+- Prompt every new sheet on a flat mid-grey or green background, not white, so the cut-out leaves no white islands.
