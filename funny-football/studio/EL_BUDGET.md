@@ -36,3 +36,4 @@ Check `account_get_usage` before each episode. Lower the cap to (remaining − 1
 |---|---|---|
 | 6 Dec 2026 | 12 library sound effects (see `toon2/sfx/el/INDEX.md`) | 192 |
 | 6 Dec 2026 | Caricature head sheets: Cunha (smug, shock, angry, laugh, puff, shush), Dalot (6 standard) → `toon2/cast/<name>/caric/` | 368 |
+| 6 Dec 2026 | Re-made Cunha + Dalot heads in EXTREME caricature style (owner: "phóng đại hơn"); mild v1 kept in cast/<name>/v1_mild | 368 |

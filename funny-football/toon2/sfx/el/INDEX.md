@@ -36,3 +36,4 @@ These voices are generic characters; they do not sound like or claim to be the r
 ## Caricature heads already made (reuse; never regenerate)
 Bruno, Pochettino, Ronaldo, Messi, Yamal, Mbappé, Bellingham, Raphinha, Simeone, Dybala, Aspas, Gerard Moreno, Suazo, **Cunha** (incl. `puff`, `shush`), **Dalot** — files in `toon2/cast/<name>/caric/`.
 New player: one `gpt-image-2.5-sunburst` sheet (184 credits, 1 take) with the Bruno prompt pattern, then `python3 cast/cut_heads.py cast/<name>/caric_sheet.png <6 names>`.
+**Style rule (owner 6 Dec: "Không làm hài hước châm biếm phóng đại hơn được à"):** new head sheets use the EXTREME prompt pattern (see the Cunha/Dalot prompts in git log / EL flow): push each real feature to the limit, rubber-face cartoon physics, over-the-top expressions. If heads touch, cut by grid (3x2 cells) instead of cut_heads.py blobs.
