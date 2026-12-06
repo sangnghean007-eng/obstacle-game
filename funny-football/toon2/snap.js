@@ -3,7 +3,7 @@ const { chromium } = require('playwright'); const path = require('path');
 (async () => { const [scene, out, ts, cols = 5] = process.argv.slice(2); const T = ts.split(',').map(Number);
   const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  await p.goto('file://' + path.resolve(scene) + '?render'); await p.evaluate(() => window.CAST_READY || null);
+  await p.goto('file://' + path.resolve(scene) + '?render' + (process.env.V ? '&v=' + encodeURIComponent(process.env.V) : '')); await p.evaluate(() => window.CAST_READY || null);
   const shots = []; for (const t of T) shots.push(await p.evaluate(t => { render(t); return document.getElementById('c').toDataURL('image/jpeg', 0.85); }, t));
   await p.setContent('<body style="margin:0;background:#222"><canvas id="s"></canvas></body>');
   await p.evaluate(async ({ shots, T, cols }) => { const w = 270, h = 480, rows = Math.ceil(shots.length / cols), s = document.getElementById('s'); s.width = w * cols; s.height = h * rows; const g = s.getContext('2d');

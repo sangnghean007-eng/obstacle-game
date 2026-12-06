@@ -35,9 +35,24 @@ def check(s):
     if s.get('style') and s.get('style') == s.get('prev_style'): f.append('style repeats the previous episode')
     for i, x in enumerate(b):
         if len(x.get('text', '').split()) > 7: f.append(f'beat {i + 1}: on-screen text over 7 words')
+    # Propose–Probe–Compose (owner 6 Dec, method from Harness²; studio/HARNESS.md) — from Ep59 on:
+    # ≥3 probed beats (hook, peak gag, ending at least), each ≥3 variants scored on the rubric, the adopted one is the best scorer, plus a lesson in LESSONS.md
+    if EP is not None and EP >= 59:
+        pr = s.get('probes', []); beats = {p.get('beat') for p in pr}
+        if len(pr) < 3 or not {'hook', 'peak', 'ending'} <= beats: f.append('probes: need ≥3 probed beats incl. hook, peak, ending (python3 toon2/probe.py epNN)')
+        for p in pr:
+            vs = p.get('variants', []); tot = {v.get('id'): sum((v.get('scores') or {}).get(k, 0) for k in ('funny', 'surprise', 'clear', 'share')) for v in vs}
+            if len(vs) < 3: f.append(f"probe {p.get('beat')}: {len(vs)} variants (need ≥3)")
+            if any(len(v.get('scores') or {}) < 4 for v in vs): f.append(f"probe {p.get('beat')}: a variant is not scored on all 4 rubric items")
+            if p.get('adopted') not in tot or tot[p['adopted']] < max(tot.values() or [0]): f.append(f"probe {p.get('beat')}: adopted variant missing or not the best scorer")
+            if not p.get('why'): f.append(f"probe {p.get('beat')}: no 'why' (what the probe sheet showed)")
+        les = open(os.path.join(HERE, '..', 'studio', 'LESSONS.md')).read()
+        if not re.search(rf'^## Ep{EP}\b', les, re.M): f.append(f'studio/LESSONS.md has no "## Ep{EP}" entry (cue / lesson / evidence / confidence)')
     return f
 
+EP = None
 if __name__ == '__main__':
+    m = re.search(r'ep(\d+)', sys.argv[1]); EP = int(m.group(1)) if m else None
     s = json.load(open(sys.argv[1])); f = check(s)
     for x in f: print('  FAIL', x)
     print('SCRIPT GATE PASS' if not f else f'SCRIPT GATE FAIL ({len(f)})'); sys.exit(1 if f else 0)

@@ -19,6 +19,7 @@ Talk to the owner in **Vietnamese**; everything on screen and in posts is **Engl
 - Cold open = the strangest moment in the first second. Characters big in the first 8 s.
 - Max 2 faces per shot (3 only in the final line-up); one caption at a time, ≤7 words.
 - Ending: two-sided question + series promise. Plant 2+ hidden details.
+- **Propose → Probe → Compose** (owner 6 Dec, from Harness²; `studio/HARNESS.md`): read `studio/LESSONS.md` first; ≥3 variants each for hook, peak gag and ending in `spec.json` → `probes`, built behind `?v=beat:ID`; `python3 toon2/probe.py epNN`, look at the sheets, score funny/surprise/clear/share, adopt the best; after shipping add `## EpNN` lessons (cue/lesson/evidence/confidence). script_gate enforces it from Ep59.
 - Gates: `python3 toon2/script_gate.py toon2/epNN/spec.json` and `novelty.py` (run against the registry **without** the candidate row).
 
 ## 3. Scene (`toon2/epNN/scene.html`, canvas)
