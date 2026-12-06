@@ -1,0 +1,298 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Puff!</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../styles.js"></script><script src="../pro.js"></script><script src="../fx.js"></script><script src="../shots.js"></script><script src="../chibi.js"></script><script src="../chibi_cast.js"></script><script src="../rig2.js"></script><script src="../castimg.js"></script><script src="../motion.js"></script><script src="../cta2.js"></script><script src="../cast/skins.js"></script>
+<script>
+// Ep58 "PUFF!" (facts: ep58/facts.md). Man Utd 3-1 Coventry, Sat 5 Dec 2026: Cunha 8' + 10' (both assisted by Bruno), Bruno 30' (assist Dalot), Rudoni pen 53' (Cunha conceded it).
+// One gag that escalates: Cunha's puffed-cheek celebration blows harder every time... until he holds his breath for a goal that Bruno scores instead.
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d'); window.ctx = ctx;
+// safety: a negative radius throws and truncates the render, so clamp every arc/ellipse/roundRect radius
+(function () { const P = CanvasRenderingContext2D.prototype, A = P.arc, E = P.ellipse, RR = P.roundRect; P.arc = function (x, y, r, a0, a1, ccw) { return A.call(this, x, y, Math.max(0.1, r || 0), a0, a1, ccw); }; P.ellipse = function (x, y, rx, ry, rot, a0, a1, ccw) { return E.call(this, x, y, Math.max(0.1, rx || 0), Math.max(0.1, ry || 0), rot, a0, a1, ccw); };
+  if (RR) P.roundRect = function (x, y, w, h, r) { const m = Math.min(Math.abs(w), Math.abs(h)) / 2; const f = v => Math.max(0, Math.min(m, v || 0)); return RR.call(this, x, y, w, h, Array.isArray(r) ? r.map(f) : f(r)); }; })();
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIO = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2; };
+const eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; }, eIn = k => clamp(k) ** 2;
+const k01 = (t, a, b) => clamp((t - a) / (b - a)), hz = (t, f) => Math.sin(t * f * 6.2832), pulse = (t, a, d) => t >= a && t < a + d ? Math.sin((t - a) / d * Math.PI) : 0;
+const decay = (t, a, f = 9, d = 6) => t >= a ? Math.exp(-(t - a) * d) * Math.sin((t - a) * f * 6.2832) : 0;
+const FONT = '"Bangers","Impact",Inter,sans-serif', INK = '#1a1410', GOLD = '#f2c230', SKY = '#6cabdd', NAVY = '#1c2c5b', RED = '#db0007', GREEN = '#1fa34a';
+const rng = seed => { let s = seed % 2147483647 || 7; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+function card(s, x, y, size, o = {}) { ctx.save(); ctx.font = `400 ${size}px ${o.font || FONT}`; const tw = ctx.measureText(s).width, pw = tw + size * 0.9, ph = size * 1.35;
+  ctx.translate(x, y); ctx.rotate(o.rot || 0); const sc = o.pop != null ? eBack(o.pop) : 1; ctx.scale(sc, sc); if (o.alpha != null) ctx.globalAlpha = o.alpha;
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.roundRect(-pw / 2 + 8, -ph / 2 + 10, pw, ph, 18); ctx.fill();
+  ctx.fillStyle = o.bg || '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = o.col || INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 4); ctx.restore(); }
+function stamp(s, x, y, size, k, col = '#c0281c', o = {}) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot ?? -0.07); const sc = 1.6 - 0.6 * eOut(k * 2.5); ctx.scale(sc, sc); ctx.globalAlpha = clamp(k * 4) * (o.alpha ?? 1);
+  ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(6, size * 0.14); ctx.strokeStyle = '#fffaf0'; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0);
+  const tw = ctx.measureText(s).width; ctx.lineWidth = Math.max(4, size * 0.06); ctx.strokeStyle = col; ctx.strokeRect(-tw / 2 - size * 0.25, -size * 0.65, tw + size * 0.5, size * 1.3);
+  if (o.sub) { ctx.font = `400 ${Math.round(size * 0.24)}px ${FONT}`; ctx.lineWidth = 6; ctx.strokeStyle = '#fffaf0'; ctx.strokeText(o.sub, 0, size * 0.92); ctx.fillStyle = col; ctx.fillText(o.sub, 0, size * 0.92); } ctx.restore(); }
+// multi-line speech bubble, tail to a point
+function bubble(lines, x, y, size, o = {}) { if (typeof lines === 'string') lines = [lines]; ctx.save(); ctx.font = `400 ${size}px ${FONT}`; const tw = Math.max(...lines.map(l => ctx.measureText(l).width)), pw = (o.w || tw) + size * 1.0, lh = size * 1.1, ph = lines.length * lh + size * 0.5;
+  const sc = o.pop != null ? eBack(o.pop) : 1; ctx.translate(x, y); ctx.scale(sc, sc); ctx.rotate(o.rot || 0);
+  ctx.fillStyle = o.bg || '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineJoin = 'round'; let bx = 0, by = 0, tx = 0, ty = 0;
+  if (o.tail) { tx = (o.tail[0] - x) / sc; ty = (o.tail[1] - y) / sc; const d = Math.hypot(tx, ty), mx = Math.min(d, 150) / Math.max(1, d); tx *= mx * 1.0; ty *= mx; tx = tx; bx = clamp(tx * 0.6, -pw / 2 + 50, pw / 2 - 50); by = ty > 0 ? ph / 2 - 6 : -ph / 2 + 6; tx = (o.tail[0] - x) / sc; ty = (o.tail[1] - y) / sc; const dd = Math.hypot(tx - bx, ty - by), L = Math.min(dd, o.tailLen || 110); tx = bx + (tx - bx) / dd * L; ty = by + (ty - by) / dd * L;
+    ctx.beginPath(); ctx.moveTo(bx - 24, by); ctx.lineTo(tx, ty); ctx.lineTo(bx + 24, by); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, size * 0.45); ctx.fill(); ctx.stroke();
+  if (o.tail) { ctx.beginPath(); ctx.moveTo(bx - 19, by - Math.sign(ty - by) * 8); ctx.lineTo(bx + (tx - bx) * 0.25, by + (ty - by) * 0.25); ctx.lineTo(bx + 19, by - Math.sign(ty - by) * 8); ctx.fill(); }
+  ctx.fillStyle = o.col || INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; lines.forEach((l, i) => ctx.fillText(l, 0, (i - (lines.length - 1) / 2) * lh + 3));
+  if (o.tag) { ctx.font = `400 ${Math.round(size * 0.5)}px ${FONT}`; ctx.fillStyle = '#c0281c'; ctx.fillText(o.tag, 0, -ph / 2 - size * 0.35); } ctx.restore(); }
+function sign(x, y, txt, rot, col = '#fffaf0', size = 40, post = true, ink = INK) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); if (post) { ctx.fillStyle = '#6b4a2a'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.fillRect(-7, 20, 14, 130); ctx.strokeRect(-7, 20, 14, 130); } ctx.font = `400 ${size}px ${FONT}`; const L = txt.split('\n'), w = Math.max(...L.map(l => ctx.measureText(l).width)) + 36, h = L.length * size * 1.05 + 26; ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.strokeRect(-w / 2, -h / 2, w, h); ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; L.forEach((l, i) => ctx.fillText(l, 0, 3 + (i - (L.length - 1) / 2) * size * 1.05)); ctx.restore(); }
+function pop(txt, x, y, k, col = '#ffd23f', size = 110) { if (k < 0 || k > 1) return; ctx.save(); const sc = k < 0.15 ? eBack(k / 0.15) : 1; ctx.globalAlpha = 1 - k * k; ctx.translate(x, y - k * 60); ctx.scale(sc, sc); ctx.font = `400 ${size + k * 30}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = Math.max(6, size * 0.11); ctx.strokeStyle = INK; ctx.fillStyle = col; ctx.strokeText(txt, 0, 0); ctx.fillText(txt, 0, 0); ctx.restore(); }
+function popAt(t, t0, dur, txt, xy, col = '#ffd23f', size = 110) { const k = (t - t0) / dur; if (k < 0 || k > 1) return; ctx.save(); ctx.font = `400 ${size + 30}px ${FONT}`; const w = ctx.measureText(txt).width / 2 + 20; ctx.restore();
+  const x = clamp(xy[0], Math.min(540, w), Math.max(540, W - w)), y = clamp(xy[1], 540 + size * 0.5, 1640); pop(txt, x, y, k, col, size); }
+function ball(x, y, r = 28, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, Math.max(0.1, r), 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK; ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = i * 1.2566; ctx.lineTo(Math.cos(a) * r * 0.38, Math.sin(a) * r * 0.38); } ctx.fill(); ctx.restore(); }
+function puff(x, y, k, s = 1, col = '#e8e2d4') { if (k <= 0 || k >= 1) return; ctx.save(); ctx.globalAlpha = 1 - k; ctx.fillStyle = col; ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 4; for (let i = 0; i < 7; i++) { const a = i * 0.9, r = (40 + k * 90) * s; ctx.beginPath(); ctx.arc(x + Math.cos(a) * r * 0.8, y + Math.sin(a) * r * 0.5, Math.max(0.1, (30 + k * 30) * s), 0, 7); ctx.fill(); ctx.stroke(); } ctx.restore(); }
+function motionLines(x, y, r, t, n = 6, col = INK) { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.lineCap = 'round'; for (let i = 0; i < n; i++) { const a = i / n * 6.283 + Math.sin(t * 20) * 0.1; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); ctx.lineTo(x + Math.cos(a) * (r + 50), y + Math.sin(a) * (r + 50)); ctx.stroke(); } ctx.restore(); }
+function speedStreaks(x, y, dir, t, n = 5, len = 160, col = 'rgba(255,255,255,.8)') { ctx.save(); ctx.strokeStyle = col; ctx.lineCap = 'round'; for (let i = 0; i < n; i++) { ctx.lineWidth = 8 - i; const yy = y - 80 + i * 40 + Math.sin(t * 30 + i) * 6, xx = x + dir * (40 + (i % 2) * 30); ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx + dir * len * (0.6 + (i % 3) * 0.2), yy); ctx.stroke(); } ctx.restore(); }
+function star(x, y, r, col = '#ffd23f', rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = Math.max(2, r * 0.12); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function starsAt(x, y, t, n = 4, r = 70, sz = 22) { for (let i = 0; i < n; i++) { const a = t * 7 + i * 6.283 / n; star(x + Math.cos(a) * r, y + Math.sin(a) * r * 0.35, sz, '#ffd23f', t * 5 + i); } }
+function flare(x, y, r, k) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k); ctx.translate(x, y); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.3, 'rgba(255,250,210,.6)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+  ctx.fillStyle = '#fff'; for (let i = 0; i < 4; i++) { ctx.save(); ctx.rotate(i * Math.PI / 2 + 0.3); ctx.beginPath(); ctx.moveTo(0, -r * 1.3); ctx.lineTo(r * 0.09, 0); ctx.lineTo(0, r * 1.3); ctx.lineTo(-r * 0.09, 0); ctx.fill(); ctx.restore(); } ctx.restore(); }
+function grassBlades(y0, t, x0 = -200, x1 = 1300, h = 70, col = '#2e7d32') { ctx.save(); ctx.fillStyle = col; ctx.strokeStyle = '#1b4d1e'; ctx.lineWidth = 2; for (let x = x0; x < x1; x += 26) { const hh = h * (0.6 + ((x * 7) % 10) / 20), sw = Math.sin(t * 3 + x * 0.05) * 10; ctx.beginPath(); ctx.moveTo(x - 9, y0); ctx.quadraticCurveTo(x + sw * 0.5, y0 - hh * 0.6, x + sw, y0 - hh); ctx.quadraticCurveTo(x + 4, y0 - hh * 0.5, x + 9, y0); ctx.fill(); ctx.stroke(); } ctx.restore(); }
+function confetti(x, y, k, n = 30, spread = 520, seed = 5) { if (k <= 0 || k >= 1) return; const R = rng(seed), cols = ['#ffd23f', '#ff6b6b', SKY, '#fff', '#4ade80', '#c084fc']; ctx.save(); for (let i = 0; i < n; i++) { const a = R() * 6.283, v = (0.4 + R() * 0.6) * spread, px = x + Math.cos(a) * v * eOut(k), py = y + Math.sin(a) * v * eOut(k) * 0.8 + k * k * 400;
+    ctx.save(); ctx.translate(px, py); ctx.rotate(k * 12 * (R() - 0.5) * 3); ctx.globalAlpha = 1 - k * 0.7; ctx.fillStyle = cols[i % cols.length]; ctx.fillRect(-10, -6, 20, 12); ctx.restore(); } ctx.restore(); }
+
+// ---------------- cast: Bruno + Pochettino = caricature heads (CASTIMG); Cunha, the ref, Coventry, fans, police = code
+const MRED = '#da291c', BLK = '#111111';
+CASTIMG.preload(['bruno']);
+window.CAST_READY = Promise.all([window.CAST_READY, document.fonts.load('40px Bangers'), document.fonts.load('40px Anton')]);
+const CODEH = new Set(['cunha', 'dalot', 'ref', 'tr', 'trB', 'cov']);
+const kit = (shirt, trim, shorts, sock, num, boot = '#111') => ({ shirt, sleeve: shirt, cuff: trim, collar: trim, shorts, sock, sockShade: sock, sockBand: shirt, boot, num });
+const shadeOf = h => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * 0.8).toString(16).padStart(2, '0')).join('');
+const MUN = () => Object.assign(kit(MRED, '#ffffff', '#ffffff', BLK, '#ffffff'), { sockBand: MRED, sockShade: '#000' });
+const SUIT = () => Object.assign(kit('#1b1d26', '#3a3f52', '#1b1d26', '#1b1d26', '#fff', '#111'), { collar: '#ffffff' });
+const COV = () => Object.assign(kit('#6cc4f0', '#ffffff', '#1c2c5b', '#6cc4f0', '#ffffff'), { sockBand: '#1c2c5b' });
+const M4 = CH.mate4, M1 = CH.mate1, mk = (b, o) => Object.assign({}, b, o);
+const BASE = {
+  bruno: mk(M4, { kit: MUN(), num: '8', numSize: 56, name: '' }),
+  pochettino: mk(M4, { kit: SUIT(), num: '', name: '' }),
+  // CUNHA: dark close fade, short beard, United no. 10
+  cunha: mk(M1, { kit: MUN(), num: '10', numSize: 52, name: '', blinkSeed: 1.7, head: { R: 100, hair: 'fade', hairCol: '#16100b', fadeCol: 'rgba(30,20,12,.55)', beard: true, beardCol: '#1a120c', iris: '#3a2416', jaw: 0.6, chin: 0.3, nose: 0.45, browW: 0.15, browCol: '#16100b' } }),
+  ref: mk(M1, { kit: Object.assign(kit('#151515', '#f2c230', '#151515', '#151515', ''), { collar: '#f2c230' }), num: '', name: '', blinkSeed: 0.4, head: { R: 100, hair: 'buzz', hairCol: '#6b5a48', iris: '#4a5a6a', jaw: 0.7, nose: 0.5 } }),
+  // DALOT: short brown hair, beard, United no. 2
+  dalot: mk(M1, { kit: MUN(), num: '2', numSize: 52, name: '', blinkSeed: 2.3, head: { R: 100, hair: 'buzz', hairCol: '#4a3020', beard: true, beardCol: '#4a3020', iris: '#4a3020', jaw: 0.6, nose: 0.5 } }),
+  cov: mk(M1, { kit: COV(), num: '', name: '' }),
+  tr: mk(M1, { kit: COV(), num: '', name: '' }),
+  trB: mk(M1, { kit: Object.assign(kit('#2b2b2b', '#76ff03', '#2b2b2b', '#2b2b2b', ''), { gloves: '#76ff03' }), num: '1', name: '' }),
+};
+const SKIN = { bruno: CAST_SKIN.bruno, pochettino: CAST_SKIN.pochettino, cunha: '#a8714a', dalot: '#e0b08a', ref: '#e8b48f', cov: '#8a5a3c', tr: '#e0a87e', trB: '#c98a5e' };
+const CC = {}; for (const k in BASE) CC[k] = Object.assign({}, BASE[k], { arm: BASE[k].arm * 0.82, armW: BASE[k].armW * 1.35, skin: SKIN[k], shade: shadeOf(SKIN[k]) });
+const SC = { bruno: 1.0, pochettino: 1.0, cunha: 0.97, dalot: 0.97, ref: 0.97, cov: 0.95, tr: 0.95, trB: 0.97 };
+const lay = n => { const C = CC[n], hipY = -C.leg * 0.95, shY = hipY - C.torsoH; return { hipY, shY, fs: [C.shoulderW * 0.8, shY + 30], bs: [-C.shoulderW * 0.72, shY + 30] }; };
+function W2(o, lx, ly) { const s = o.s, f = o.f || 1, r = o.lean || 0, X = lx * s * f, Y = ly * s; return [o.x + X * Math.cos(r) - Y * Math.sin(r), o.y + X * Math.sin(r) + Y * Math.cos(r)]; }
+function reach(n, o, side, tx, ty, bend = 10) { const L = lay(n), p = side === 'f' ? L.fs : L.bs, S = W2(o, p[0], p[1]), r = o.lean || 0, f = o.f || 1;
+  const dx = tx - S[0], dy = ty - S[1], lx = (dx * Math.cos(-r) - dy * Math.sin(-r)) / f, ly = dx * Math.sin(-r) + dy * Math.cos(-r);
+  const a = Math.atan2(lx, ly) * 180 / Math.PI; return [a - bend, a + bend]; }
+function handPos(n, o, side, ang, armK = 1) { const L = lay(n), C = CC[n], p = side === 'f' ? L.fs : L.bs, r = Math.PI / 180, a = C.arm * 0.5 * armK; return W2(o, p[0] + (Math.sin(ang[0] * r) + Math.sin(ang[1] * r)) * a, p[1] + (Math.cos(ang[0] * r) + Math.cos(ang[1] * r)) * a); }
+const shoulderAt = (n, q, side) => { const L = lay(n), p = side === 'f' ? L.fs : L.bs; return W2(q, p[0], p[1]); };
+// arm length needed to touch a point (as a multiple of the normal arm)
+const needK = (n, q, side, tx, ty) => { const S = shoulderAt(n, q, side); return Math.hypot(tx - S[0], ty - S[1]) / (CC[n].arm * q.s * 0.98); };
+// angles that put the hand exactly on (tx,ty) for a given armK (the elbow bends to absorb the slack)
+function armTo(n, q, side, tx, ty, armK) { const S = shoulderAt(n, q, side), d = Math.hypot(tx - S[0], ty - S[1]), len = CC[n].arm * q.s * armK; return reach(n, q, side, tx, ty, Math.acos(clamp(d / len, 0, 1)) * 180 / Math.PI); }
+// a free arm that keeps its normal reach while the other arm is stretched by armK (the elbow folds)
+const shortArm = (a, k) => { const b = Math.acos(clamp(1 / k, 0, 1)) * 57.2958; return [a - b, a + b]; };
+function noodleArm(a, b, skin, sleeve, hand = 'open', w = 30, hang = null) { ctx.save(); ctx.lineCap = 'round'; const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - 40; ctx.strokeStyle = INK; ctx.lineWidth = w + 14; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(mx, my, b[0], b[1]); ctx.stroke(); ctx.strokeStyle = skin; ctx.lineWidth = w; ctx.stroke(); ctx.strokeStyle = sleeve; ctx.lineWidth = w * 1.3; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(lerp(a[0], b[0], 0.12), lerp(a[1], b[1], 0.12)); ctx.stroke(); RIG2.hand(ctx, b[0], b[1], w * 0.85, skin, hand, hang ?? Math.atan2(b[0] - mx, b[1] - my), INK); ctx.restore(); }
+const mapPt = (m, x, y) => { const p = m.transformPoint(new DOMPoint(x, y)); return [p.x, p.y]; };
+function inM(m, fn) { ctx.save(); ctx.transform(m.a, m.b, m.c, m.d, m.e, m.f); fn(); ctx.restore(); }
+function CBq(n, o, t, ph = 0) { const k = o.life ?? 1; return Object.assign({ s: SC[n], f: 1 }, o, { x: o.x + Math.sin(t * 0.9 + ph) * 4 * k, y: o.y - (o.hop || 0), lean: (o.lean || 0) + Math.sin(t * 1.3 + ph) * 0.015 * k, sq: (o.sq || 0) + Math.sin(t * 3.1 + ph) * 0.012 * k, tilt: (o.tilt || 0) + Math.sin(t * 1.7 + ph) * 0.05 * k }); }
+const qOf = (n, o, t, ph = 0) => CBq(n, o.s == null ? Object.assign({}, o, { s: SC[n] * (o.k || 1) }) : o, t, ph);
+function charOf(n, o) { let C = CC[n]; if (o.armK || o.kitX || o.headX || o.blue) { C = Object.assign({}, C); if (o.armK) C.arm = C.arm * o.armK; if (o.kitX) C.kit = Object.assign({}, C.kit, o.kitX); if (o.headX) C.head = Object.assign({}, C.head, o.headX); if (o.blue) { C.skin = '#9ccaf0'; C.shade = '#79a6d0'; } } return C; }
+function headM(n, q, t) { const C = charOf(n, q), R = C.head.R, hipY = -C.leg * 0.95, shY = hipY - C.torsoH, headY = shY - R * 0.72, br = Math.sin(t * 3.2 + (C.blinkSeed || 0)), f = q.f || 1, sq = q.sq || 0;
+  return new DOMMatrix().translate(q.x, q.y).rotate(q.lean * 57.2958).scale(q.s * f * (1 + sq), q.s * (1 - sq)).translate(0, headY + br * 2).rotate(q.tilt * 57.2958).scale(C.head.faceW || 1, C.head.faceH || 1); }
+const LBL = [];
+function label(txt, x, y, col = '#fff', size = 40) { if (!txt) return; LBL.push([txt, x, y, col, size, ctx.getTransform()]); }
+function flushLabels() { for (const [s, x, y, col, size, m] of LBL) { const p = m.transformPoint(new DOMPoint(x, y)); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; const w = ctx.measureText(s).width / 2 + 14;
+    const px = clamp(p.x, w + 10, 920 - w), py = clamp(p.y, 300, 1640); ctx.fillStyle = 'rgba(10,12,28,.78)'; ctx.beginPath(); ctx.roundRect(px - w, py - size - 2, w * 2, size + 8, 10); ctx.fill(); ctx.fillStyle = col; ctx.fillText(s, px, py + 3); ctx.restore(); } LBL.length = 0; }
+const P = { run: (t, sp = 16) => ({ bArm: [-50 * Math.sin(t * sp), -30], fArm: [50 * Math.sin(t * sp), 30], bLeg: [-40 * Math.sin(t * sp), -20], fLeg: [40 * Math.sin(t * sp), 20] }),
+  stand: (t, a = 1) => ({ bArm: [-18 + hz(t, 0.5) * 6 * a, -8], fArm: [18 - hz(t, 0.5) * 6 * a, 8], bLeg: [-8, -4], fLeg: [8, 4] }),
+  up: { bArm: [-160, -170], fArm: [160, 170], bLeg: [-8, -4], fLeg: [8, 4] }, fold: { bArm: [40, 120], fArm: [-40, -120], bLeg: [-8, -4], fLeg: [8, 4] },
+  shrug: { bArm: [-40, -130], fArm: [40, 130], bLeg: [-8, -4], fLeg: [8, 4] }, siu: { bArm: [-105, -115], fArm: [105, 115], bLeg: [-38, -30], fLeg: [38, 30] },
+  sit: { bArm: [-30, -10], fArm: [30, 10], bLeg: [80, 0], fLeg: [90, 0] }, tuck: { bArm: [60, 150], fArm: [70, 160], bLeg: [110, -20], fLeg: [120, -10] } };
+const legs = (o, b = [-8, -4], f = [8, 4]) => Object.assign({ bLeg: b, fLeg: f }, o);
+// code-head expressions
+const JX = { mort: { mouth: 'flat', look: [-0.9, 0.15], lid: 0.32, brow: -0.1 }, cringe: { mouth: 'wavy', look: [0.85, 0.5], lid: 0.45, browTilt: -0.5, sweat: true },
+  blush: { mouth: 'wavy', look: [0.7, 0.4], lid: 0.35, browTilt: -0.5, red: true }, sip: { lid: 0.35, mouth: 'sip', look: [0.5, 0.3] }, proud: { eyes: 'happy', mouth: 'grin', brow: 0.3 },
+  roll: { look: [0.3, -1], mouth: 'smirk', lid: 0.05, brow: 0.4 }, siu: { mouth: 'shock', brow: 0.9, noBlink: true, look: [0, -0.3] }, focus: { lidTilt: 0.25, browTilt: 0.4, mouth: 'flat', look: [0.6, 0.3] },
+  sigh: { lid: 0.6, mouth: 'wavy', look: [0, 0.6] }, smile: { mouth: 'smile', brow: 0.2, look: [0.3, 0] }, yell: { mouth: 'shock', browTilt: -0.4, brow: 0.6, sweat: true } };
+const CX = { stern: { lidTilt: 0.3, browTilt: 0.7, mouth: 'flat', lid: 0.22 }, fume: { lidTilt: 0.45, browTilt: 0.9, mouth: 'grit', red: true, lid: 0.2, noBlink: true }, shout: { browTilt: 0.9, lidTilt: 0.4, mouth: 'shock', red: true, noBlink: true },
+  palm: { lid: 1, mouth: 'wavy', browTilt: -0.4, noBlink: true }, dead: { lid: 0.55, mouth: 'flat', look: [0.6, 0.2], browTilt: 0.3 } };
+function backHead(R, hair, skin) { ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.fillStyle = skin; for (const sx of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sx * R * 0.95, R * 0.1, R * 0.18, R * 0.25, 0, 0, 7); ctx.fill(); ctx.stroke(); } ctx.fillStyle = skin; ctx.beginPath(); ctx.ellipse(0, R * 0.55, R * 0.5, R * 0.45, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = hair; ctx.beginPath(); ctx.ellipse(0, -R * 0.15, R * 0.98, R * 0.95, 0, 0, 7); ctx.fill(); ctx.stroke(); for (let i = 0; i < 16; i++) { const a = i * 2.4, r = R * (0.25 + (i % 4) * 0.18); ctx.beginPath(); ctx.arc(Math.cos(a) * r, -R * 0.2 + Math.sin(a) * r, R * 0.22, 0, 7); ctx.fill(); ctx.lineWidth = 3; ctx.stroke(); } ctx.restore(); }
+function dotHead(R, hair = '#2a1a10', skin = '#b77b52') { ctx.save(); ctx.fillStyle = skin; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(0, -6, R * 0.92, R * 0.98, 0, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = hair; ctx.beginPath(); ctx.ellipse(0, -R * 0.32, R * 0.95, R * 0.7, 0, Math.PI * 1.0, Math.PI * 2.0); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = INK; for (const x of [-R * 0.05, R * 0.42]) { ctx.beginPath(); ctx.arc(x, R * 0.05, R * 0.1, 0, 7); ctx.fill(); } ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(R * 0.08, R * 0.45); ctx.lineTo(R * 0.32, R * 0.45); ctx.stroke(); ctx.restore(); }
+const BLUEF = 'hue-rotate(178deg) saturate(0.85) brightness(1.12)';
+// CB: draw one character. o: x,y (feet), s | k (x SC), f, lean, sq, tilt, hop, pose, expr, hands, armK, blue, post(R), label, hair
+function CB(n, o, t, ph = 0) { if (o.s == null) o = Object.assign({}, o, { s: SC[n] * (o.k || 1) }); const life = o.life ?? 1, pose = o.pose || P.stand(t + ph, life);
+  const q = CBq(n, o, t, ph), C = charOf(n, q), code = CODEH.has(n), ex = o.expr || (code ? JX.mort : 'smug'); let hf;
+  if (o.noHead) hf = () => {};
+  else if (n === 'tr' || n === 'trB') hf = R => dotHead(R, o.hair || '#2a1a10', C.skin);
+  else if (o.back) hf = R => backHead(R, o.hair || '#16100b', C.skin);
+  else if (!code) hf = R => { ctx.save(); if (q.f < 0) ctx.scale(-1, 1); if (o.blue) ctx.filter = BLUEF; CASTIMG.head(ctx, n, ex, { collar: C.kit.collar })(R); ctx.filter = 'none'; if (o.post) o.post(R); ctx.restore(); };
+  chibi.draw(ctx, C, pose, code && !hf ? ex : 'neutral', q.x, q.y, q.s, { f: q.f, lean: q.lean, sq: q.sq, headTilt: q.tilt, hands: o.hands, headFn: hf, still: o.still });
+  if (code && !hf && !o.noHead && o.post) inM(headM(n, q, t), () => o.post(C.head.R));
+  if (o.label) { const tp = headTop(n, q); label(o.label, tp[0], tp[1] - 10, o.labCol || '#fff', 52); }
+  return q; }
+const headTop = (n, q) => W2(q, 0, lay(n).shY - 72 - (CODEH.has(n) ? 128 : 165));
+const faceAt = (n, q) => W2(q, 0, lay(n).shY - 72 - (CODEH.has(n) ? 0 : 50));
+function rect(x, y, w, h, fill, stroke = INK, lw = 6, r = 0) { ctx.save(); ctx.fillStyle = fill; ctx.beginPath(); if (r) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } ctx.restore(); }
+function txt(s, x, y, size, col = '#fff', o = {}) { ctx.save(); ctx.globalAlpha = clamp(o.alpha ?? 1); ctx.font = `400 ${size}px ${o.font || FONT}`; ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'middle'; if (o.stroke !== false) { ctx.lineJoin = 'round'; ctx.lineWidth = o.lw || Math.max(4, size * 0.14); ctx.strokeStyle = o.stroke || INK; ctx.strokeText(s, x, y); } ctx.fillStyle = col; ctx.fillText(s, x, y); ctx.restore(); }
+// ======================= time-line =======================
+const T = {
+  // A cold open: Cunha blown up like a balloon, floating over Old Trafford; Bruno below with a corner flag. Rewind
+  A: 0, rew: 1.7, B: 2.4, N1: 2.6,
+  // g1 8': Bruno -> Cunha, goal; PUFF 1 blows the keeper's gloves off
+  C1: 6.4, pass1: 6.6, shot1: 7.4, puff1: 8.6, gloves: 9.0,
+  // g2 10': Bruno cut-back -> Cunha, goal; PUFF 2 blows the Coventry players over
+  C2: 10.4, pass2: 10.9, shot2: 11.4, puff2: 12.4,
+  // g3 30': Cunha inhales for the big one... Dalot -> Bruno scores. Cunha holds his breath, inflates, floats; Bruno pops him
+  C3: 14.4, watch: 14.8, dal: 15.6, shot3: 16.2, sorry: 17.3, inflate: 17.0, float: 18.4, poke: 20.0, land: 21.9,
+  // pen 53': Cunha, out of breath, trips Rudoni; Rudoni scores; the puff is just "pff"
+  C4: 22.4, trip: 23.0, pen: 24.0, nopuff: 24.3, air: 24.9,
+  // H full time 3-1: Bruno + Cunha puff together, the grey cloud over Old Trafford blows away. NARRATOR 2. Question
+  H: 26.0, team: 26.6, clear: 26.8, N2: 27.0, question: 31.0,
+  CTA: 32.8, END: 35.2
+};
+// ======================= world =======================
+const BEAT = 60 / 104; const beat = t => Math.max(0, Math.sin(t / BEAT * Math.PI)) ** 2;
+const GY = 1400, GX = 1750;
+function pitch(t) { const g = ctx.createLinearGradient(0, -300, 0, GY); g.addColorStop(0, '#0d1426'); g.addColorStop(1, '#263a66'); ctx.fillStyle = g; ctx.fillRect(-1500, -1500, 5000, GY + 1500);
+  // the stand
+  ctx.fillStyle = '#7a0d0d'; ctx.fillRect(-1500, 500, 5000, 560); for (let r = 0; r < 7; r++) for (let i = 0; i < 70; i++) { const x = -1500 + i * 72 + (r % 2) * 36, y = 540 + r * 70, b = beat(t + i * 0.03) * (t >= T.g1 ? 1 : 0.3); ctx.fillStyle = ['#e8b48f', '#c98a5e', '#8a5a3c'][(i + r) % 3]; ctx.beginPath(); ctx.arc(x, y - b * 12, 18, 0, 7); ctx.fill(); ctx.fillStyle = (i + r) % 4 ? MRED : '#fff'; ctx.fillRect(x - 18, y + 14 - b * 12, 36, 30); }
+  txt('OLD TRAFFORD', 600, 470, 90, '#fff', { stroke: INK }); ctx.fillStyle = '#ffffff'; ctx.globalAlpha = 0.12; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(-800 + i * 800, -300); ctx.lineTo(-1000 + i * 800, 1100); ctx.lineTo(-600 + i * 800, 1100); ctx.closePath(); ctx.fill(); } ctx.globalAlpha = 1;
+  ctx.fillStyle = '#2f8f3a'; ctx.fillRect(-1500, 1060, 5000, 900); ctx.fillStyle = '#2a8034'; for (let i = 0; i < 30; i++) ctx.fillRect(-1500 + i * 220, 1060, 110, 900); ctx.fillStyle = '#fff'; ctx.fillRect(-1500, GY + 30, 5000, 8);
+  // goal (side view, right)
+  ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(GX, GY + 30); ctx.lineTo(GX, GY - 420); ctx.lineTo(GX + 200, GY - 420); ctx.stroke(); ctx.lineWidth = 3; ctx.globalAlpha = 0.6; for (let i = 0; i < 10; i++) { ctx.beginPath(); ctx.moveTo(GX + i * 20, GY - 420); ctx.lineTo(GX + 200, GY + 30 - i * 40); ctx.stroke(); } ctx.restore(); }
+// one goal: shooter runs in from the left, shoots, keeper dives the wrong way, ball bulges the net
+const skyClear = t => eIO(k01(t, T.clear, T.clear + 1.6));
+function cloud(t) { const k = skyClear(t); if (k >= 1) return; ctx.save(); ctx.globalAlpha = 1 - k; const dx = k * 2600;
+  ctx.fillStyle = '#3d4352'; for (let i = 0; i < 9; i++) { const x = -800 + i * 400 + dx + Math.sin(t + i) * 20, y = 160 + (i % 3) * 50; ctx.beginPath(); ctx.ellipse(x, y, 300, 120, 0, 0, 7); ctx.ellipse(x + 180, y - 60, 200, 110, 0, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(180,200,230,.45)'; ctx.lineWidth = 4; for (let i = 0; i < 80; i++) { const x = ((i * 97) % 3600) - 1200 + dx, y = 300 + ((i * 53 + t * 1400) % 800); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 18, y + 50); ctx.stroke(); }
+  ctx.restore(); }
+function sunUp(t) { const k = skyClear(t); if (k <= 0) return; ctx.save(); ctx.globalAlpha = k * 0.55; const g = ctx.createRadialGradient(1100, 150, 50, 1100, 150, 1400); g.addColorStop(0, '#ffe08a'); g.addColorStop(1, 'rgba(255,170,80,0)'); ctx.fillStyle = g; ctx.fillRect(-1500, -1500, 5000, 2600);
+  ctx.globalAlpha = k * 0.25; ctx.fillStyle = '#fff3c0'; for (let i = 0; i < 7; i++) { const a = -2.6 + i * 0.32 + Math.sin(t * 0.5) * 0.03; ctx.beginPath(); ctx.moveTo(1100, 150); ctx.lineTo(1100 + Math.cos(a) * 2600, 150 + Math.sin(a + 3.14) * -2600); ctx.lineTo(1100 + Math.cos(a + 0.12) * 2600, 150 + Math.sin(a + 3.26) * -2600); ctx.closePath(); ctx.fill(); }
+  ctx.restore(); }
+function field(t) { pitch(t); cloud(t); sunUp(t); }
+// puffed cheeks on a code head (head coords, R = head radius). k 0..1 how full
+function cheeks(k, t) { return R => { if (k <= 0) return; const r = R * (0.2 + 0.32 * k), wob = 1 + Math.sin(t * 30) * 0.03 * k; ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 6;
+  for (const sx of [-1, 1]) { ctx.fillStyle = '#b97e55'; ctx.beginPath(); ctx.ellipse(sx * R * 0.55 + R * 0.12, R * 0.38, r * wob, r * 0.9 * wob, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(255,120,100,.35)'; ctx.beginPath(); ctx.arc(sx * R * 0.55 + R * 0.12, R * 0.38, r * 0.5, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#7a2a20'; ctx.beginPath(); ctx.ellipse(R * 0.14, R * 0.56, R * 0.09, R * 0.11, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }; }
+// the wind out of a mouth: streaks + rings travelling along dir (radians), k 0..1
+function gust(x, y, a, k, len = 700, w = 1) { if (k <= 0 || k >= 1) return; ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < 9; i++) { const kk = clamp(k * 1.5 - i * 0.05); if (kk <= 0 || kk >= 1) continue; const d = kk * len, off = (i - 4) * 26 * w * (0.4 + kk), cx = x + Math.cos(a) * d - Math.sin(a) * off, cy = y + Math.sin(a) * d + Math.cos(a) * off;
+    ctx.globalAlpha = (1 - kk) * 0.95; ctx.strokeStyle = '#fff'; ctx.lineWidth = 10 * w; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * 120, cy - Math.sin(a) * 120); ctx.quadraticCurveTo(cx - Math.cos(a) * 40 + Math.sin(a) * 20, cy - Math.sin(a) * 40 - Math.cos(a) * 20, cx, cy); ctx.stroke(); }
+  for (let i = 0; i < 3; i++) { const kk = clamp(k * 1.3 - i * 0.18); if (kk <= 0 || kk >= 1) continue; ctx.globalAlpha = 1 - kk; ctx.strokeStyle = '#dff3ff'; ctx.lineWidth = 8 * w; ctx.beginPath(); ctx.arc(x + Math.cos(a) * kk * len * 0.8, y + Math.sin(a) * kk * len * 0.8, 40 + kk * 160 * w, a - 0.7, a + 0.7); ctx.stroke(); }
+  ctx.restore(); }
+function flag(x, y, ang = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.strokeStyle = INK; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -330); ctx.stroke(); ctx.strokeStyle = '#f2f2f2'; ctx.lineWidth = 8; ctx.stroke(); ctx.fillStyle = MRED; ctx.beginPath(); ctx.moveTo(0, -330); ctx.lineTo(110, -300 + Math.sin(window.__T * 9) * 8); ctx.lineTo(0, -250); ctx.closePath(); ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); }
+// ball along a short arc from (x0,y0) at a to (x1,y1) at b
+function ballArc(t, a, b, x0, y0, x1, y1, hgt = 120) { if (t < a || t > b + 0.6) return null; const k = k01(t, a, b), x = lerp(x0, x1, k), y = lerp(y0, y1, k) - Math.sin(k * Math.PI) * hgt; ball(x, y, 26, t * 14); return [x, y]; }
+function net(t, t0) { const p = pulse(t, t0, 0.5); if (p <= 0) return; ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(GX + 150, GY - 160, 70 * p + 10, 0, 7); ctx.stroke(); ctx.restore(); }
+const SQUAT = { bArm: [-95, -60], fArm: [95, 60], bLeg: [-70, 40], fLeg: [80, 50] };
+const KEEP = { bArm: [-150, -160], fArm: [150, 160], bLeg: [-12, -4], fLeg: [12, 4] };
+function keeper(t, o = {}) { const q = CB('trB', Object.assign({ x: GX - 70, y: GY, k: 0.95, f: -1, pose: KEEP, expr: JX.yell }, o), t, 3); return q; }
+// ---- the balloon Cunha (inflated): bigger, squashed wide, cheeks full
+function balloon(t, x, y, inf, o = {}) { const sq = 0.06 + inf * 0.16; const q = CB('cunha', Object.assign({ x, y, k: 0.97 + inf * 0.55, sq, pose: { bArm: [-125, -105], fArm: [125, 105], bLeg: [-45, -30], fLeg: [45, 30] }, expr: { mouth: 'flat', brow: 0.9, noBlink: true, look: [0, -0.4] }, post: cheeks(1, t), label: 'CUNHA', labCol: '#ffd0d0' }, o), t);
+  if (inf > 0.4) { ctx.save(); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.ellipse(x - 70, y - 260 * (0.97 + inf * 0.55), 26, 50, -0.4, 0, 7); ctx.fill(); ctx.restore(); } return q; }
+// ======================= scenes =======================
+function sceneA(t) { field(t); const bob = Math.sin(t * 2.2) * 18;
+  flag(980, GY, -0.25 + Math.sin(t * 2) * 0.05); CB('bruno', { x: 880, y: GY, k: 1, pose: { bArm: [-30, -10], fArm: [-150, -170], bLeg: [-8, -4], fLeg: [8, 4] }, expr: 'shock', label: 'BRUNO', labCol: '#ffd0d0' }, t, 1);
+  return balloon(t, 1230 + Math.sin(t * 1.3) * 30, GY - 470 + bob, 1); }
+function sceneB(t) { field(t); keeper(t, { pose: P.stand(t) });
+  const k = k01(t, T.B, T.C1); CB('cunha', { x: lerp(1050, 1250, k), y: GY, k: 0.97, pose: P.run(t, 12), expr: JX.focus, label: 'CUNHA', labCol: '#ffd0d0' }, t);
+  const bx = lerp(620, 900, k); const q = CB('bruno', { x: bx, y: GY, k: 1, pose: P.run(t + 0.3, 12), expr: 'smug', label: 'BRUNO', labCol: '#ffd0d0' }, t, 1); ball(bx + 80, GY - 26, 26, t * 8); return q; }
+function sceneG1(t) { field(t); const gl = k01(t, T.gloves, T.gloves + 1.2), blow = pulse(t, T.gloves, 1.0);
+  keeper(t, { lean: -blow * 0.35, expr: t >= T.gloves ? JX.yell : JX.focus, pose: t >= T.gloves ? { bArm: [-60, -40], fArm: [60, 40], bLeg: [-12, -4], fLeg: [12, 4] } : KEEP, x: GX - 70 + blow * 40 });
+  if (gl > 0 && gl < 1) for (const s of [0, 1]) { ctx.save(); ctx.translate(GX - 60 + gl * 900 + s * 80, GY - 330 - gl * 700 + gl * gl * 500 - s * 40); ctx.rotate(gl * 14 + s); ctx.fillStyle = '#76ff03'; ctx.beginPath(); ctx.ellipse(0, 0, 34, 44, 0, 0, 7); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke(); ctx.restore(); }
+  const cx = 1250; const puffing = t >= T.puff1; const cq = CB('cunha', { x: cx + (t < T.shot1 ? lerp(-60, 0, k01(t, T.pass1, T.shot1)) : 0), y: GY, k: 0.97, pose: puffing ? SQUAT : t < T.shot1 ? P.run(t, 14) : t < T.shot1 + 0.5 ? { bArm: [-60, -30], fArm: [60, 40], bLeg: [-30, -10], fLeg: [-70 + pulse(t, T.shot1 - 0.08, 0.3) * 80, -40] } : P.up,
+    expr: puffing ? { lid: 0.2, brow: 0.6, noBlink: true } : t >= T.shot1 + 0.45 ? JX.siu : JX.focus, post: puffing ? cheeks(k01(t, T.puff1, T.puff1 + 0.35), t) : null, label: 'CUNHA', labCol: '#ffd0d0', hop: t >= T.shot1 + 0.5 && t < T.puff1 ? Math.abs(Math.sin(t * 9)) * 40 : 0 }, t);
+  const bq = CB('bruno', { x: 820, y: GY, k: 1, pose: t < T.pass1 + 0.3 ? { bArm: [-40, -20], fArm: [40, 20], bLeg: [-30, -10], fLeg: [-60 + pulse(t, T.pass1 - 0.05, 0.3) * 70, -30] } : t >= T.shot1 + 0.5 ? P.up : P.stand(t), expr: t >= T.shot1 + 0.5 ? 'laugh' : 'smug', label: 'BRUNO', labCol: '#ffd0d0' }, t, 1);
+  if (t < T.pass1) ball(900, GY - 26, 26, 0); ballArc(t, T.pass1, T.shot1 - 0.05, 900, GY - 26, cx + 70, GY - 26, 30); if (t >= T.shot1 - 0.05 && t < T.shot1 + 0.9) ballArc(t, T.shot1, T.shot1 + 0.45, cx + 70, GY - 26, GX + 120, GY - 180, 90); net(t, T.shot1 + 0.45);
+  const fp = faceAt('cunha', cq); if (puffing) gust(fp[0] + 60, fp[1] + 20, 0, k01(t, T.gloves - 0.25, T.gloves + 1.1), 650, 1); return cq; }
+const BLOWN = [['tr', 1330, 0], ['cov', 1450, 1], ['tr', 1570, 2]];
+function sceneG2(t) { field(t); const bl = k01(t, T.puff2 + 0.3, T.puff2 + 1.6);
+  BLOWN.forEach(([n, x0, i]) => { const k = clamp(bl * 1.2 - i * 0.08), x = x0 + eOut(k) * (900 + i * 200), y = GY - Math.sin(k * Math.PI) * (300 + i * 80); CB(n, { x, y, k: 0.9, f: -1, lean: k * (8 + i * 2), pose: k > 0 ? { bArm: [-150, -120], fArm: [150, 120], bLeg: [-40, -20], fLeg: [40, 20] } : P.stand(t), expr: k > 0 ? JX.yell : JX.mort, hair: '#2a1a10' }, t, i + 4); });
+  keeper(t, { x: GX - 70 + eOut(clamp(bl * 1.2 - 0.3)) * 900, lean: eOut(clamp(bl * 1.2 - 0.3)) * 6 });
+  const cx = 1100, puffing = t >= T.puff2; const cq = CB('cunha', { x: cx, y: GY, k: 0.97, pose: puffing ? SQUAT : t < T.shot2 ? P.stand(t) : t < T.shot2 + 0.5 ? { bArm: [-60, -30], fArm: [60, 40], bLeg: [-30, -10], fLeg: [-70 + pulse(t, T.shot2 - 0.08, 0.3) * 80, -40] } : P.up,
+    expr: puffing ? { lid: 0.2, brow: 0.9, noBlink: true } : t >= T.shot2 + 0.45 ? JX.siu : JX.focus, post: puffing ? cheeks(k01(t, T.puff2, T.puff2 + 0.3) * 1.2, t) : null, label: 'CUNHA', labCol: '#ffd0d0' }, t);
+  const bq = CB('bruno', { x: t < T.shot2 ? 1690 : lerp(1690, 880, k01(t, T.shot2, T.puff2)), y: GY, k: 1, f: t < T.shot2 ? -1 : 1, pose: t < T.pass2 + 0.3 ? { bArm: [-40, -20], fArm: [40, 20], bLeg: [-30, -10], fLeg: [-60 + pulse(t, T.pass2 - 0.05, 0.3) * 70, -30] } : P.up, expr: t >= T.shot2 + 0.5 ? 'laugh' : 'smug', label: 'BRUNO', labCol: '#ffd0d0' }, t, 1);
+  if (t < T.pass2) ball(1610, GY - 26, 26, 0); ballArc(t, T.pass2, T.shot2 - 0.05, 1610, GY - 26, cx + 70, GY - 26, 20); if (t >= T.shot2 - 0.05 && t < T.shot2 + 0.9) ballArc(t, T.shot2, T.shot2 + 0.45, cx + 70, GY - 26, GX + 120, GY - 260, 120); net(t, T.shot2 + 0.45);
+  const fp = faceAt('cunha', cq); if (puffing) gust(fp[0] + 60, fp[1] + 20, -0.05, k01(t, T.puff2 + 0.1, T.puff2 + 1.6), 1200, 1.6);
+  if (bl > 0 && bl < 1) for (let i = 0; i < 2; i++) { ctx.save(); ctx.translate(1350 + bl * 1200 + i * 90, GY - 400 - bl * 300 + i * 60); ctx.rotate(bl * 12 + i * 2); rect(-26, -36, 52, 72, i ? '#e23b2e' : '#ffd23f', INK, 4, 6); ctx.restore(); }
+  return cq; }
+// g3: Cunha squats in the foreground breathing in; Dalot underlaps, Bruno scores from a tight angle; Cunha inflates, floats; Bruno pops him
+function cunhaG3(t) { const cx = 1060;
+  if (t < T.float) { const inf = k01(t, T.inflate, T.float), ink = k01(t, T.watch, T.inflate); return CB('cunha', { x: cx, y: GY, k: 0.97 + inf * 0.5, sq: inf * 0.2, pose: inf > 0.3 ? { bArm: [-110, -90], fArm: [110, 90], bLeg: [-30, -20], fLeg: [30, 20] } : SQUAT, expr: { lid: inf > 0 ? 0 : 0.2, brow: 0.6 + inf * 0.4, noBlink: true, look: [0.8, 0] }, post: cheeks(Math.min(1, ink * 0.8 + inf * 0.4), t), label: 'CUNHA', labCol: '#ffd0d0' }, t); }
+  if (t < T.poke) { const k = eIO(k01(t, T.float, T.poke)); return balloon(t, cx + k * 180, GY - k * 640 + Math.sin(t * 2.4) * 14, 1); }
+  // deflating whizz: a loopy path, getting smaller
+  const k = k01(t, T.poke + 0.1, T.land); if (t < T.land) { const a = k * 13, x = 1250 + Math.sin(a) * 520 * (1 - k * 0.3), y = GY - 700 + Math.cos(a * 0.7) * 300 + k * 520, inf = 1 - k; speedStreaks(x - Math.cos(a) * 60, y, a + 3.14, t, 4, 140);
+    return balloon(t, x, y, inf, { lean: a * 0.9 }); }
+  return CB('cunha', { x: 1420, y: GY + 10, k: 0.97, lean: 1.45, pose: { bArm: [-170, -170], fArm: [170, 170], bLeg: [-10, -4], fLeg: [10, 4] }, expr: { lid: 0.7, mouth: 'wavy', noBlink: true }, label: 'CUNHA', labCol: '#ffd0d0' }, t); }
+function sceneG3(t) { field(t); keeper(t, { lean: t >= T.shot3 + 0.1 && t < T.shot3 + 1.2 ? eOut(k01(t, T.shot3 + 0.1, T.shot3 + 0.5)) * -1.0 : 0, y: GY - eOut(k01(t, T.shot3 + 0.1, T.shot3 + 0.5)) * (t < T.shot3 + 1.2 ? 120 : 0) });
+  const dk = k01(t, T.C3, T.dal); CB('dalot', { x: lerp(300, 680, dk), y: GY, k: 0.97, pose: t < T.dal ? P.run(t, 14) : P.stand(t), expr: JX.focus, label: t < T.sorry ? 'DALOT' : '', labCol: '#ffd0d0' }, t, 2);
+  const bxx = t < T.shot3 ? 1430 : lerp(1430, 1250, k01(t, T.shot3 + 0.6, T.poke)); const poking = t >= T.poke - 0.6 && t < T.poke + 0.6;
+  const bq = CB('bruno', { x: bxx, y: GY, k: 1, pose: t < T.shot3 + 0.3 ? { bArm: [-40, -20], fArm: [40, 20], bLeg: [-30, -10], fLeg: [-60 + pulse(t, T.shot3 - 0.05, 0.3) * 80, -30] } : poking ? { bArm: [-30, -10], fArm: [-150, -175], bLeg: [-8, -4], fLeg: [8, 4] } : t < T.sorry + 1 ? P.up : P.shrug, expr: t >= T.sorry && t < T.float ? 'deadpan' : t >= T.shot3 + 0.45 ? 'laugh' : 'smug', label: 'BRUNO', labCol: '#ffd0d0' }, t, 1);
+  if (t >= T.float + 0.6 && t < T.land) flag(bxx + 60, GY, t < T.poke - 0.6 ? -0.2 : -0.05 - pulse(t, T.poke - 0.2, 0.5) * 0.25);
+  if (t < T.dal) ball(lerp(300, 680, dk) + 70, GY - 26, 26, t * 8); ballArc(t, T.dal, T.shot3 - 0.05, 750, GY - 26, 1500, GY - 26, 40); if (t >= T.shot3 - 0.05 && t < T.shot3 + 0.9) ballArc(t, T.shot3, T.shot3 + 0.45, 1500, GY - 26, GX + 120, GY - 140, 60); net(t, T.shot3 + 0.45);
+  const cq = cunhaG3(t); if (t >= T.poke && t < T.poke + 0.5) popAt(t, T.poke, 0.5, 'POP!', [540, 640], '#ffd23f', 160); return cq; }
+// pen (mirrored world): Cunha, out of breath, trips Rudoni; the pen goes in; Cunha's puff is just "pff"
+function sceneP(t) { ctx.save(); ctx.translate(2 * 1150, 0); ctx.scale(-1, 1); field(t);
+  const rk = k01(t, T.C4, T.trip), fall = eOut(k01(t, T.trip, T.trip + 0.5)), penRun = k01(t, T.pen - 0.7, T.pen);
+  keeper(t, { lean: eOut(k01(t, T.pen + 0.1, T.pen + 0.5)) * 1.1, y: GY - eOut(k01(t, T.pen + 0.1, T.pen + 0.5)) * 120 });
+  let rq; if (t < T.trip + 0.9) rq = CB('cov', { x: lerp(900, 1300, rk), y: GY - (fall > 0 ? Math.sin(fall * Math.PI) * 80 : 0), k: 0.95, lean: fall * 1.4, pose: fall > 0 ? P.up : P.run(t, 14), expr: fall > 0 ? JX.yell : JX.focus, label: 'RUDONI', labCol: '#bfe8ff' }, t, 2);
+  else rq = CB('cov', { x: lerp(1150, 1420, penRun), y: GY, k: 0.95, pose: t < T.pen ? P.run(t, 14) : t < T.pen + 0.5 ? { bArm: [-60, -30], fArm: [60, 40], bLeg: [-30, -10], fLeg: [-70 + pulse(t, T.pen - 0.08, 0.3) * 80, -40] } : P.up, expr: t >= T.pen + 0.45 ? JX.siu : JX.focus, label: 'RUDONI', labCol: '#bfe8ff' }, t, 2);
+  if (t < T.trip) ball(lerp(900, 1300, rk) + 70, GY - 26, 26, t * 8); if (t >= T.trip + 0.9 && t < T.pen) ball(1490, GY - 26, 26, 0); if (t >= T.pen - 0.05 && t < T.pen + 0.9) ballArc(t, T.pen, T.pen + 0.45, 1490, GY - 26, GX + 120, GY - 200, 70); net(t, T.pen + 0.45);
+  const sl = eOut(k01(t, T.trip - 0.4, T.trip)), tired = t >= T.trip + 0.9; const cq = CB('cunha', { x: tired ? 1020 : lerp(1500, 1360, sl), y: GY + (tired ? 0 : sl * 10), k: 0.97, f: tired ? 1 : -1, lean: tired ? 0.2 : -sl * 1.2, pose: tired ? SQUAT : P.run(t, 10), expr: tired ? { lid: 0.6, mouth: 'wavy', sweat: true, noBlink: true } : { mouth: 'wavy', sweat: true, lid: 0.4 }, post: t >= T.nopuff && t < T.nopuff + 0.8 ? cheeks(0.25, t) : null, label: 'CUNHA', labCol: '#ffd0d0' }, t);
+  if (t >= T.trip && t < T.trip + 0.6) starsAt(lerp(900, 1300, rk), GY - 330, t, 4, 70, 22);
+  if (t >= T.nopuff) { const fp = faceAt('cunha', cq); gust(fp[0] + 40, fp[1] + 20, 0, k01(t, T.nopuff, T.nopuff + 0.8), 120, 0.35); }
+  ctx.restore(); return cq; }
+function sceneH(t) { field(t); const pf = t >= T.team && t < T.team + 1.6, up = t >= T.team + 1.6;
+  const q1 = CB('bruno', { x: 760, y: GY, k: 1, pose: pf ? SQUAT : up ? P.up : P.stand(t), hop: up ? Math.abs(Math.sin(t * 7)) * 50 : 0, tilt: pf ? -0.3 : 0, expr: up ? 'laugh' : 'smug', label: 'BRUNO', labCol: '#ffd0d0' }, t, 1);
+  const q2 = CB('cunha', { x: 1100, y: GY, k: 0.97, pose: pf ? SQUAT : up ? P.up : P.stand(t), hop: up ? Math.abs(Math.sin(t * 7 + 1)) * 50 : 0, tilt: pf ? 0.3 : 0, expr: up ? JX.proud : { lid: 0.2, brow: 0.6, noBlink: true }, post: pf ? cheeks(k01(t, T.team, T.team + 0.3), t) : null, label: 'CUNHA', labCol: '#ffd0d0' }, t);
+  if (pf) { const k = k01(t, T.team + 0.15, T.team + 1.6); for (const [q, n, dx] of [[q1, 'bruno', 0], [q2, 'cunha', 0]]) { const fp = faceAt(n, q); gust(fp[0], fp[1] - 60, -1.45, k, 1300, 1.4); } }
+  confetti(930, 700, k01(t, T.clear + 0.8, T.clear + 3.0), 60, 900, 9); return q2; }
+// ======================= camera =======================
+function frame(t) { const dr = Math.sin(t * 1.3) * 10; let q = null;
+  if (t < T.B) SHOT.low(ctx, () => { q = sceneA(t); }, { x: 1080 + dr, y: GY - 600, zoom: lerp(0.95, 1.02, t / T.B), lift: 160 });
+  else if (t < T.C1) SHOT.wide(ctx, () => { q = sceneB(t); }, { x: lerp(850, 1150, k01(t, T.B, T.C1)) + dr, y: GY - 420, zoom: lerp(0.95, 0.82, k01(t, T.B, T.B + 1.2)) });
+  else if (t < T.puff1) SHOT.dutch(ctx, () => { q = sceneG1(t); }, { x: lerp(1050, 1420, k01(t, T.C1, T.shot1 + 0.4)) + dr, y: GY - 360, zoom: 0.92, rot: -0.1, lift: 120 });
+  else if (t < T.C2) SHOT.cu(ctx, () => { q = sceneG1(t); }, { x: 1480 + dr, y: GY - 360, zoom: lerp(1.0, 0.92, k01(t, T.puff1, T.C2)) - pulse(t, T.gloves, 0.4) * 0.05 });
+  else if (t < T.puff2) SHOT.low(ctx, () => { q = sceneG2(t); }, { x: lerp(1450, 1300, k01(t, T.C2, T.puff2)) + dr, y: GY - 340, zoom: 0.95, lift: 140 });
+  else if (t < T.C3) SHOT.wide(ctx, () => { q = sceneG2(t); }, { x: lerp(1350, 1750, eIO(k01(t, T.puff2, T.C3))) + dr, y: GY - 420, zoom: lerp(0.9, 0.72, eIO(k01(t, T.puff2, T.puff2 + 1.2))) });
+  else if (t < T.float) SHOT.cu(ctx, () => { q = sceneG3(t); }, { x: lerp(1150, 1250, k01(t, T.C3, T.float)) + dr, y: GY - 380, zoom: lerp(0.86, 0.95, k01(t, T.C3, T.float)) });
+  else if (t < T.land) SHOT.high(ctx, () => { q = sceneG3(t); }, { x: 1230 + dr, y: lerp(GY - 420, GY - 640, eIO(k01(t, T.float, T.poke))), zoom: 0.72, rot: Math.sin(t * 2) * 0.02 });
+  else if (t < T.C4) SHOT.cu(ctx, () => { q = sceneG3(t); }, { x: 1300 + dr, y: GY - 300, zoom: 1.0 });
+  else if (t < T.H) SHOT.dutch(ctx, () => { q = sceneP(t); }, { x: 2 * 1150 - lerp(1250, 1350, k01(t, T.C4, T.H)) + dr, y: GY - 340, zoom: 0.92, rot: 0.1, lift: 120 });
+  else SHOT.wide(ctx, () => { q = sceneH(t); }, { x: 930 + dr, y: lerp(GY - 420, GY - 640, eIO(k01(t, T.team, T.clear + 1.4))), zoom: lerp(0.95, 0.8, eIO(k01(t, T.team, T.clear + 1.4))) });
+  flushLabels(); return q; }
+// ======================= HUD =======================
+const GOALS = [[T.shot1 + 0.45, 'u'], [T.shot2 + 0.45, 'u'], [T.shot3 + 0.45, 'u'], [T.pen + 0.45, 'm']];
+const MIN = [[T.B, "0'"], [T.C1, "8'"], [T.C2, "10'"], [T.C3, "30'"], [T.C4, "53'"], [T.H, 'FT']];
+function scoreBug(t) { if (t < T.B || t >= T.question) return; const u = GOALS.filter(([a, w]) => w === 'u' && t >= a).length, m = GOALS.filter(([a, w]) => w === 'm' && t >= a).length, hit = GOALS.find(([a]) => t >= a && t < a + 0.45);
+  const pk = 1 + (hit ? pulse(t, hit[0], 0.45) * 0.25 : 0); ctx.save(); ctx.translate(540, 250); ctx.scale(pk, pk); rect(-380, -70, 760, 140, '#0f1530', '#f2c230', 7, 16); txt('MAN UTD', -235, 18, 54, '#fff'); txt(`${u} – ${m}`, 0, 26, 120, '#ffd23f'); txt('COVENTRY', 240, 18, 50, '#bfe8ff'); ctx.restore();
+  let lab = "0'", a0 = T.B; for (const [a, s] of MIN) if (t >= a) { lab = s; a0 = a; } const mk = 1 + pulse(t, a0, 0.4) * 0.35; ctx.save(); ctx.translate(540, 362); ctx.scale(mk, mk); rect(-80, -36, 160, 72, '#c0281c', INK, 5, 36); txt(lab, 0, 20, 58, '#fff'); ctx.restore(); }
+const CAPS = [[T.B + 0.3, T.C1 - 0.1, 'Man Utd v Coventry. 11 games without a win.'], [T.shot1 + 0.5, T.puff1, 'Cunha! (assist: Bruno)'], [T.gloves + 0.2, T.C2 - 0.1, 'Celebration: PUFF.'], [T.C2 + 0.05, T.shot2 + 0.4, 'Two minutes later…'], [T.shot2 + 0.5, T.puff2, 'Cunha again! (assist: Bruno)'],
+  [T.puff2 + 0.5, T.C3 - 0.1, 'Bigger PUFF.'], [T.C3 + 0.1, T.dal, "30'. Cunha gets ready."], [T.shot3 + 0.5, T.inflate + 0.9, 'Bruno scores. (assist: Dalot)'], [T.float, T.poke, 'Still holding it…'], [T.C4 + 0.1, T.pen - 0.3, "53'. Out of breath. Penalty."], [T.pen + 0.5, T.H, "Rudoni pen. 3–1"], [T.clear + 1.0, T.question, 'First win in 12.']];
+function cap(s, k) { card(s, 540, 1560, Math.min(68, 1400 / s.length + 22), { pop: k, bg: '#fff3b0' }); }
+function hud(t) { scoreBug(t);
+  if (t < T.B) { card('Old Trafford. How did we get here?', 540, 250, 50, { pop: t / 0.3, bg: '#fff3b0' }); if (t >= T.rew) { const k = k01(t, T.rew, T.B); ctx.save(); ctx.fillStyle = `rgba(20,20,30,${0.35 * k})`; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,255,255,.25)'; for (let i = 0; i < 6; i++) ctx.fillRect(0, ((i * 340 + t * 2400) % 2000) - 40, W, 10); ctx.restore(); card('◀◀ REWIND TO KICK-OFF', 540, 960, 70, { pop: k / 0.2, bg: '#ffd23f' }); } }
+  for (const [a, b, s] of CAPS) if (t >= a && t < b) cap(s, (t - a) / 0.3);
+  if (t >= T.pass1 - 0.5 && t < T.shot1) bubble('Cunha!', 360, 640, 84);
+  if (t >= T.watch && t < T.dal + 0.2) bubble('Watch this!', 600, 600, 84);
+  if (t >= T.sorry && t < T.float) bubble('Sorry!', 640, 600, 84);
+  if (t >= T.air && t < T.H) bubble(["I'm out", 'of air!'], 420, 600, 80);
+  for (const [a] of GOALS.slice(0, 3)) popAt(t, a, 0.9, 'GOAL!', [540, 760], '#ffd23f', 170);
+  popAt(t, T.pen + 0.45, 0.8, '3–1', [540, 560], '#bfe8ff', 120); popAt(t, T.trip + 0.2, 0.7, 'PEN!', [540, 700], '#ff4a3d', 150);
+  popAt(t, T.puff1 + 0.2, 0.8, 'PFFFF!', [700, 600], '#ffffff', 130); popAt(t, T.puff2 + 0.2, 1.0, 'PFFFFFFF!', [600, 560], '#ffffff', 150); popAt(t, T.nopuff + 0.1, 0.7, 'pff…', [700, 660], '#ffffff', 80);
+  if (t >= T.poke + 0.15 && t < T.land) { ctx.save(); ctx.translate(540, 520); ctx.rotate(Math.sin(t * 20) * 0.1); txt('PBBBBBBBT!', 0, 0, 120, '#fff', { stroke: INK }); ctx.restore(); }
+  if (t >= T.team + 0.2 && t < T.team + 1.6) popAt(t, T.team + 0.2, 1.4, 'PFFFFFFFFF!!', [540, 560], '#ffffff', 140);
+  if (t >= T.clear + 0.6 && t < T.question) stamp('FULL TIME 3–1', 540, 1300, 110, k01(t, T.clear + 0.6, T.clear + 1.1));
+  if (t >= T.question) { const k = k01(t, T.question, T.question + 0.3); card('Man of the match?', 540, 1290, 74, { pop: k, bg: '#fff3b0' });
+    [['CUNHA', 300, '#c0281c'], ['BRUNO', 780, '#1d4ed8']].forEach(([s, x, c], i) => { const pk = eBack(k01(t, T.question + 0.15 + i * 0.1, T.question + 0.45 + i * 0.1)), bb = 1 + Math.sin(t * 6 + i * 2) * 0.03; ctx.save(); ctx.translate(x, 1420); ctx.scale(pk * bb, pk * bb); rect(-190, -46, 380, 92, c, INK, 7, 46); txt(s, 0, 22, 64, '#fff', { stroke: INK }); ctx.restore(); }); }
+  ctx.save(); ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 4; ctx.textAlign = 'left'; ctx.strokeText('Cartoon parody', 40, 1890); ctx.fillText('Cartoon parody', 40, 1890); ctx.restore(); }
+const CUTS = [[T.B, 'flash'], [T.C1, 'whip'], [T.puff1, 'whip'], [T.C2, 'whip'], [T.puff2, 'whip'], [T.C3, 'iris'], [T.float, 'whip'], [T.land, 'whip'], [T.C4, 'whip'], [T.H, 'leak']];
+const SHAKE = [[T.shot1 + 0.45, 12], [T.gloves, 14], [T.shot2 + 0.45, 12], [T.puff2 + 0.3, 24], [T.shot3 + 0.45, 12], [T.poke, 18], [T.land, 16], [T.trip, 12], [T.team + 0.2, 16]];
+function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.32)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+window.T = T; window.DURATION = T.END; window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#111'; ctx.fillRect(0, 0, W, H);
+  const hs = SHAKE.reduce((m, [a, amp]) => Math.max(m, t >= a && t < a + 0.3 ? amp * (1 - (t - a) / 0.3) : 0), 0);
+  ctx.save(); ctx.translate(Math.sin(t * 91) * hs, Math.cos(t * 77) * hs); frame(t); ctx.restore(); grade();
+  ctx.setTransform(1, 0, 0, 1, 0, 0); for (const [tc, kind] of CUTS) MOTION.cut(ctx, t, tc, kind);
+  if (t >= T.CTA) { ctx.fillStyle = `rgba(5,8,20,${0.45 * k01(t, T.CTA, T.CTA + 0.3)})`; ctx.fillRect(0, 0, W, H); }
+  if (!window.NO_HUD) { hud(t); CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1650, line: 'Follow for the next one' }); } };
+if (!location.search.includes('render')) { const t0 = performance.now(); (window.CAST_READY || Promise.resolve()).then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
+</script></body></html>
