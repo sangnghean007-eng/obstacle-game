@@ -25,3 +25,12 @@
   **lesson**: no name label on it
   **evidence**: "RUSHWORTH" tag on a generic keeper face, caught on the frame sheet and removed
   **confidence**: high
+
+## Ep59
+- cue: ladder format (owner idea), 5 scorers in one tunnel, probes on hook / peak / ending
+- lesson: a hook that teases the twist (hook C, BENCH? card) scores high on surprise but kills the payoff; tease the QUESTION, not the answer.
+- lesson: in a cu, world-space numbers grow with the zoom: put captions at the bottom (y≈1700) in zoomed shots so they never sit on the numbers or faces.
+- lesson: a 2-reference ElevenLabs image costs ~653 credits, not 419; use single references. Wikimedia 429s (us and ElevenLabs): push 500 px thumbs to the repo and pass raw GitHub URLs.
+- lesson: generated sheets on white leave white islands (between legs, arm and body) after the cut: run cast/art_check.py, and generate on grey/green.
+- lesson: generated kits miss numbers and crests: kit checklist in the prompt + cast/kit_details.py overlay.
+- evidence: ep59/qa/probe_*.jpg, ep59/qa/kits_fixed.jpg · confidence: medium

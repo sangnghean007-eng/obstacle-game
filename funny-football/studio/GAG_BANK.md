@@ -303,3 +303,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U226 | A SHHH shockwave freezes the whole stadium (colour drains, mouths stuck open) and a pigeon drops out of the sky: PLOP (Ep58 v2) | anticlimax | L |
 | U227 | The biggest boo-storm blows the whole team, both keepers' worth of kit and the goal frame into the tunnel (Ep58 v2) | escalation | XL |
 | U228 | The protest sign blown away in act 2 floats down onto the empty owner's seat at the end (Ep58 v2) | callback | M |
+| U229 | Scorers strut down a tunnel with their goal count floating over them and deflate like balloons when a bigger number walks in (Ep59) | rule-of-3 | L |
+| U230 | Two equal numbers (12 = 12) puff up and chest-bump instead of shrinking (Ep59) | misdirection | M |
+| U231 | Every step of the biggest number shakes the tunnel (Ep59) | escalation | M |
+| U232 | The coach holds up a BENCH card and the top scorer sits down meekly on a bench that slides in (Ep59) | visual pun | L |
+| U233 | The legends' banners (474, 311) unroll and shrink the top scorer to half size: (21 felt big a minute ago) (Ep59) | anticlimax | L |

@@ -1,0 +1,216 @@
+{
+ "logline": "In one tunnel, La Liga's top scorers strut with their goal count and shrink when a bigger number walks in: 9, 12, 12, 14, 21. Raphinha's 21 beats them all, until Flick holds up BENCH and the legends' banners (474, 311) unroll.",
+ "format": "ladder",
+ "set": "one side-view stadium tunnel with a red-carpet catwalk that scrolls under the strut",
+ "gag": "strut with your number, shrink (deflate) when a bigger number walks in",
+ "cast": {
+  "lead": "raphinha",
+  "support": [
+   "flick"
+  ],
+  "ladder": [
+   "budimir",
+   "zabiri",
+   "yamal",
+   "mbappe",
+   "raphinha"
+  ]
+ },
+ "moment": "Raphinha (21, the biggest) is shrunk by the coach's BENCH sign: he really started on the bench v Celta, came on and scored 2 (his 100th Barça goal)",
+ "duration": 36,
+ "beats": [
+  {
+   "shot": "wide",
+   "idea": "cold open: Budimir struts down the tunnel, a giant 9 floating over him; slam card WHO'S BIGGER?",
+   "text": "WHO'S BIGGER?"
+  },
+  {
+   "shot": "dutch",
+   "idea": "Zabiri (12) overtakes from behind; Budimir flinches and deflates into a cower, sweating, drifting back",
+   "text": "12 · AND HUNGRY"
+  },
+  {
+   "shot": "cu",
+   "idea": "Yamal (12) catches up: 12 = 12, nobody shrinks, both puff up and chest-bump, sparks",
+   "text": "12 = 12. NOBODY BLINKS."
+  },
+  {
+   "shot": "wide",
+   "idea": "Mbappé (14) walks in; Zabiri and Yamal deflate together (pfff) and cower",
+   "text": "14 · REAL MADRID"
+  },
+  {
+   "shot": "low",
+   "idea": "Raphinha (21, captain) stomps in, every step shakes the tunnel; Mbappé deflates",
+   "text": "21. NOBODY BIGGER…"
+  },
+  {
+   "shot": "cu",
+   "idea": "TWIST: Flick walks in and holds up BENCH; Raphinha flinches, a subs bench slides in, he sits",
+   "text": "…EXCEPT THE COACH"
+  },
+  {
+   "shot": "high",
+   "idea": "lights flicker, banners unroll: Messi 474, Ronaldo 311, LA LIGA ALL-TIME; Raphinha shrinks to half size, Flick startled; question",
+   "text": "BENCH HIM AGAIN?"
+  }
+ ],
+ "techniques": [
+  "rule-of-3",
+  "escalation",
+  "misdirection",
+  "visual pun",
+  "sound gag",
+  "callback",
+  "anticlimax"
+ ],
+ "gags": [
+  "scorers-strut-with-floating-goal-numbers-and-deflate-when-a-bigger-number-walks-in",
+  "two-equal-numbers-puff-up-and-chest-bump-instead-of-shrinking",
+  "coach-holds-up-a-bench-card-and-the-top-scorer-sits-down-meekly",
+  "legends-banners-474-and-311-unroll-and-shrink-the-top-scorer-to-half-size",
+  "every-step-of-the-biggest-number-shakes-the-tunnel"
+ ],
+ "twist": "the biggest number (21) is shrunk not by a player but by the coach's BENCH sign (true: benched v Celta, came on, scored 2)",
+ "callback": "the BENCH → wall sign planted at 11 s comes true at 24 s; the swagger cowbell from the cold open returns on the question",
+ "ending": "two-sided question BENCH HIM AGAIN? over the legends' banners + follow card",
+ "hidden_details": [
+  "a green BENCH → sign on the tunnel wall long before Flick appears",
+  "a MIND THE EGO and a NO STRUTTING sign on the wall",
+  "Yamal's thigh bandage (he was injured)",
+  "the goal numbers grow in font size with the count (9 < 12 < 14 < 21)"
+ ],
+ "meme_frame": "24.0-25.2: Flick's BENCH card and Raphinha's face",
+ "hook_frame0": "Budimir mid-strut with a giant gold 9 and the slam card WHO'S BIGGER?",
+ "style": "fullbody-caricature-frame-animation-tunnel-catwalk",
+ "prev_style": "fullbody-caricature-sprites-tv-pitch",
+ "probes": [
+  {
+   "beat": "hook",
+   "times": [
+    0.4,
+    1.0,
+    1.6
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "plain caption LA LIGA TOP 5 SCORERS",
+     "scores": {
+      "funny": 4,
+      "surprise": 3,
+      "clear": 8,
+      "share": 4
+     }
+    },
+    {
+     "id": "B",
+     "idea": "slam card WHO'S BIGGER? over the strut",
+     "scores": {
+      "funny": 6,
+      "surprise": 6,
+      "clear": 9,
+      "share": 7
+     }
+    },
+    {
+     "id": "C",
+     "idea": "the coach's hand teases a BENCH? card from the corner",
+     "scores": {
+      "funny": 6,
+      "surprise": 7,
+      "clear": 5,
+      "share": 6
+     }
+    }
+   ],
+   "adopted": "B",
+   "why": "A reads as a stats list (no tension); C's BENCH? card gives away the twist at 1 s; B poses the question the whole ladder answers and stays clear over the strut."
+  },
+  {
+   "beat": "peak",
+   "times": [
+    10.6,
+    11.7,
+    12.2
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "both puff up, no contact",
+     "scores": {
+      "funny": 5,
+      "surprise": 4,
+      "clear": 8,
+      "share": 5
+     }
+    },
+    {
+     "id": "B",
+     "idea": "puff up + chest bump with sparks",
+     "scores": {
+      "funny": 7,
+      "surprise": 6,
+      "clear": 8,
+      "share": 7
+     }
+    },
+    {
+     "id": "C",
+     "idea": "puff up + lockstep mirroring",
+     "scores": {
+      "funny": 6,
+      "surprise": 5,
+      "clear": 7,
+      "share": 5
+     }
+    }
+   ],
+   "adopted": "B",
+   "why": "A is static, the two 12s just stand there; C's mirroring is invisible in stills; B's chest bump with sparks is the only frame that shows 'nobody blinks' as an action."
+  },
+  {
+   "beat": "ending",
+   "times": [
+    28.6,
+    30.5,
+    32.8
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "banners, Flick arms crossed",
+     "scores": {
+      "funny": 5,
+      "surprise": 5,
+      "clear": 7,
+      "share": 5
+     }
+    },
+    {
+     "id": "B",
+     "idea": "banners, Flick startled, Raphinha shrinks a bit",
+     "scores": {
+      "funny": 6,
+      "surprise": 6,
+      "clear": 8,
+      "share": 6
+     }
+    },
+    {
+     "id": "C",
+     "idea": "banners, Flick startled, Raphinha shrinks to half size + (21 felt big a minute ago)",
+     "scores": {
+      "funny": 8,
+      "surprise": 7,
+      "clear": 8,
+      "share": 8
+     }
+    }
+   ],
+   "adopted": "C",
+   "why": "A ends on a frown, no payoff; B shrinks Raphinha too little to read on a phone; C's half-size Raphinha under the giant banners reads instantly and the aside lands the joke. Moved the question card off the banner faces."
+  }
+ ],
+ "source": "ep59/facts.md (LaLiga official, ESPN, Goalazo, Statz, WhoScored, FotMob, StatsHub, match reports)"
+}
