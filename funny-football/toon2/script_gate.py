@@ -17,10 +17,22 @@ def used_gags():
 def check(s):
     f = []; b = s.get('beats', [])
     if not s.get('logline') or len(s['logline'].split()) > 45: f.append('logline missing or longer than 45 words')
-    if not 4 <= len(b) <= 8: f.append(f'{len(b)} beats (need 4–8)')
+    if not 4 <= len(b) <= 8 and not (EP is not None and EP >= 59): f.append(f'{len(b)} beats (need 4–8)')
+    # FOCUS (owner 6 Dec: "sắp tới sẽ không nên làm video kiểu dàn trải như này nữa") — from Ep59 on:
+    # 1 lead (+ at most 1 support), ONE big moment, 3–4 scenes, 20–35 s, and the lead has drawn motion frames (≥2 actions × ≥6 frames)
+    if EP is not None and EP >= 59:
+        c = s.get('cast') or {}; lead = c.get('lead'); sup = c.get('support', [])
+        if not lead: f.append('focus: spec needs "cast": {"lead": name, "support": [≤1 name]}')
+        if len(sup) > 1: f.append(f'focus: {len(sup)} support characters (max 1; extras are background only, no name tag)')
+        if not s.get('moment'): f.append('focus: spec needs "moment": the ONE big moment the video is about')
+        if not 3 <= len(b) <= 4: f.append(f'focus: {len(b)} scenes (need 3–4)')
+        if not 20 <= s.get('duration', 0) <= 35: f.append(f"focus: duration {s.get('duration')} s (need 20–35)")
+        if lead:
+            fd = os.path.join(HERE, 'cast', lead, 'frames'); acts = [a for a in (os.listdir(fd) if os.path.isdir(fd) else []) if len([x for x in os.listdir(os.path.join(fd, a)) if x.endswith('.png')]) >= 6]
+            if len(acts) < 2: f.append(f'focus: lead "{lead}" has {len(acts)} drawn motion sets in cast/{lead}/frames/<action>/ (need ≥2 actions × ≥6 frames)')
     shots = [x.get('shot') for x in b]; bad = [x for x in shots if x not in SHOTS]
     if bad: f.append(f'unknown shot types {bad}')
-    if len(set(shots) - {'screen'}) < 5: f.append(f'only {len(set(shots) - {"screen"})} camera shot types (need ≥5, "screen" not counted)')
+    if len(set(shots) - {'screen'}) < (3 if EP is not None and EP >= 59 else 5): f.append(f'only {len(set(shots) - {"screen"})} camera shot types (need ≥5, from Ep59 ≥3; "screen" not counted)')
     for i in range(1, len(shots)):
         if shots[i] == shots[i - 1]: f.append(f'beats {i} and {i + 1} use the same shot ({shots[i]})')
     tech = set(t.lower() for t in s.get('techniques', [])); unk = tech - TECH

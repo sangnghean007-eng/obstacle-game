@@ -14,6 +14,7 @@ Talk to the owner in **Vietnamese**; everything on screen and in posts is **Engl
 - Never show an invented quote as real. Weekdays and dates: compute, don't guess.
 
 ## 2. Idea: must be engaging, not a recap
+- **FOCUS, not spread** (owner 6 Dec, after Ep58's 7 characters / 15 scenes): from Ep59 one **lead** (+ at most 1 support; anyone else is background with no name tag), **ONE big moment** made great (run-up → action → reaction → fallout), **3–4 scenes, 20–35 s**. Put the credits into the lead's motion: drawn in-between frames (6-frame sheets via ElevenLabs edit_image from the lead's body sheet, cut into `cast/<lead>/frames/<action>/01..06.png`, ≥2 actions). Frames accumulate per character across episodes, so reuse before redrawing. spec.json needs `cast`, `moment`, `duration`; script_gate enforces it.
 - One-line logline: who wants what → what blocks them → surprising end.
 - **One central visual gag that escalates** each beat (Ep40 v4: every missed ball flies out of the TV: crack → popcorn → ceiling → rolls out → player climbs out).
 - Cold open = the strangest moment in the first second. Characters big in the first 8 s.
@@ -36,7 +37,7 @@ Talk to the owner in **Vietnamese**; everything on screen and in posts is **Engl
 
 - **Narrator** (owner 2 Dec: "voice hay thấm thía"): ≥2 narrator lines via `sfx/narrate.py` `say()` (Kokoro, offline): a wry one early, a heartfelt one near the end; duck the music under them. post_gate enforces it from Ep54.
 - **Clear voices** (owner 2 Dec: "Voice ít mà chất rõ ràng"): ≈5–7 real English lines (VOICE_LINES + NARR via `say()`), on the crowd bus with hard ducking; run `python3 voicecheck.py <mp4> epNN/audio.py` until VOICE CHECK PASS (post_gate enforces from Ep55). Characters get big name tags; real people appear as characters.
-- **Length** (owner 30 Nov: "Ai giới hạn"): no 30 s cap. Let the story set the length (15–60 s); never shorten one beat to make room for another.
+- **Length**: 20–35 s from Ep59 (owner 6 Dec, focus rule); one moment told fully beats many moments told thinly.
 
 ## 5. Render + QA
 ```

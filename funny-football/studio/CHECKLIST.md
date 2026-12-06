@@ -59,3 +59,9 @@ Every item below came from an owner complaint. They are applied by default, neve
 - (6 Dec, Ep58 v2: "Video xem chán quá / Các pha sút bóng còn chưa đúng thực tế / … sao toàn hình mỗi đầu không") Characters are FULL BODIES (cast/<name>/body sprites), not floating heads. Goals are drawn the way they really happened (who passed, from where, how it was finished; sourced in facts.md) with the TV perspective camera (ep58 `pj()`/`actor()`). The comedy needs ONE physical gag that escalates to a big climax (Ep58: boos → wind → manager blown away → goals blow it back → SHHH freeze → storm blows the whole team away).
 - Never use `ctx.filter` on a whole scene: one frame took ~30 s and stalled the render. Tint with a full-frame `globalCompositeOperation` 'saturation' / 'multiply' fill instead.
 - A generic (not-the-real-face) caricature is never labelled with a real person's name.
+
+## 6 Dec 2026 — focus + motion (owner: "sắp tới sẽ không nên làm video kiểu dàn trải như này nữa")
+- [ ] One lead (+ ≤1 support), ONE big moment, 3–4 scenes, 20–35 s. Ep58 had 7 characters and ~15 scenes, so every one was thin and stiff.
+- [ ] The lead moves through drawn in-between frames (≥2 actions × 6 frames in `toon2/cast/<lead>/frames/<action>/`), not one still pose sliding across the screen.
+- [ ] Frame sets build up per character; reuse them before buying new ones.
+- [ ] When the owner is discussing or asking ("…nhỉ", "làm sao…", options), answer and WAIT. Act only after an explicit go ("làm đi", "ghi đi", "được"). (6 Dec: started a paid generation mid-discussion.)
