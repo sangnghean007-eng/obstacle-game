@@ -1,21 +1,22 @@
-# Ep58 "SHHH." — posts (shhh-9x16.mp4, 53 s) + reusable sound (shhh-sound.mp3)
+# Ep58 "SHHH." v2 — posts (shhh-9x16.mp4, 55 s) + reusable sound (shhh-sound.mp3)
 News: Man Utd 3-1 Coventry at Old Trafford (Sat 5 Dec 2026). Kick-off was delayed by fan protests against the Glazers. After 11 games without a win and "favouritism" claims after Newcastle, Cunha scored twice in 10 minutes (both assisted by Bruno; Dalot's quick throw-in started the second), Bruno added the third (Player of the Match), Rudoni scored a 53' penalty. Pochettino's first win, in his 5th game. United are still 18th, in the relegation zone. Facts and sources: ep58/facts.md.
-Sound: orchestral comedy bed that stops dead at every "shhh", stadium boos, crickets. Upload shhh-sound.mp3 as the original sound where a platform allows it.
+Sound: orchestral comedy bed that stops dead at every "shhh", a howling BOO-WIND, stadium boos, crickets. Upload shhh-sound.mp3 as the original sound where a platform allows it.
 
 Posting plan: post today while the match is fresh · 19:00–23:00 Vietnam time · upload the original mp4 (1080×1920) · pin the comment · reply to every comment in the first hour.
 
 ## YouTube Shorts
-Title (66 chars; YouTube allows 100):
-Old Trafford BOOED… Then Man Utd Said SHHH 🤫 #shorts #manutd #football
+Title (73 chars; YouTube allows 100):
+Old Trafford’s Boos Blew Them Away… Then SHHH 🤫 #shorts #manutd #football
 
 Description:
-Old Trafford, booing its own team 📢
+Old Trafford booed so hard it became a WIND 🌪️
 11 without a win. "Favouritism!" 😤
-Then the answers:
+Then every goal blew it back:
 Dalot: 1 assist (the quick throw-in) 🎯
 Cunha: 2 goals in 10 minutes 😮‍💨
 Bruno: 1 goal, 2 assists, Player of the Match 🤫
 3-1. Pochettino's first win 🕺
+Bruno's SHHH froze the whole stadium 🥶
 …but Dave has a new sign: 1 win. Still 18th 😬
 Fair boos… or SHHH? 👇
 Follow for the next one 🍿
@@ -31,9 +32,9 @@ Upload settings: Category Comedy · Not made for kids · Altered or synthetic co
 
 ## TikTok
 Caption:
-Old Trafford booed its own team 📢
-Dalot: assist. Cunha: 2 goals in 10 min. Bruno: Player of the Match 🤫
-SHHH… then Dave found a new sign: 1 win, still 18th 😬
+Old Trafford booed so hard it blew Poch into the tunnel 🌪️
+Dalot: quick throw. Cunha: 2 goals in 10 min. Bruno: SHHH 🤫
+Then Dave found a new sign: 1 win, still 18th 😬
 Fair boos or SHHH? 👇 Follow for more 🍿
 Cartoon parody
 #manutd #brunofernandes #premierleague #footballtiktok #pochettino
@@ -43,32 +44,32 @@ Settings: Sound name "SHHH. – Soccer 365" · Comments on · Duet and Stitch on
 ## Instagram (Reels)
 Caption:
 How do you silence Old Trafford? 🤫
-One answer at a time:
-an assist, two goals in ten minutes, Player of the Match.
+The boos became a wind. Every goal blew it back:
+a quick throw, two goals in ten minutes, Player of the Match.
 3-1, Pochettino's first win 🕺
-…and then Dave pulls out a new sign 😬
+…and then Dave pulls out a new sign. Hold on to something 🌪️😬
 Fair boos or SHHH? 👇 Follow for more 🍿
 
 Cartoon parody
 .
 #manutd #premierleague #footballfunny #footballcartoon #brunofernandes
 Cover: cover-9x16.jpg
-Alt text: Cartoon parody. A 3D camera flies over a silent Old Trafford at night, then Bruno Fernandes puts a finger to his lips: shhh. Rewind to earlier that day: the stand boos, a GLAZERS OUT banner hangs, and a BOO-METER climbs to max. A red-faced fan called Dave holds a sign "Stop the favouritism!" and yells "Favouritism!". In the tunnel Pochettino says "Let's give them something." Three fireball goals: Cunha at 8 minutes, Cunha at 10 after Dalot's quick throw-in, Bruno at 30. Dalot shows a card "1 assist", a plastic bottle bounces off his head and he stares, deadpan. Cunha, "2 goals in 10 minutes", puffs out his cheeks and blows Dave's sign away. Bruno, "1 goal + 2 assists, Player of the Match", says shhh and Dave whistles innocently. At 53 minutes a high boot gives Coventry a penalty and Rudoni scores: 3-1. Bruno, Cunha and Pochettino shush the crowd while Dalot just stares; the meter falls to crickets. Through Dave's phone Pochettino does an awkward first-win dance. Then Dave pulls out a new sign: "1 win. Still 18th." The boos explode, the meter breaks and the players sprint into the tunnel. The camera rises to three empty VIP seats marked GLAZER. Bruno says shhh once more and asks: fair boos or shhh?
+Alt text: Cartoon parody. A 3D camera flies over a silent Old Trafford at night, then Bruno Fernandes, full body, puts a finger to his lips: shhh. Rewind to earlier that day: the stand boos so hard the boos become a wind that skids Pochettino along the touchline. A red-faced fan called Dave raises a sign "Stop the favouritism!" and yells "Favouritism!", and the gust blows Pochettino into the tunnel. He gets up: "Let's give them something." Three goals as they happened, seen from a TV camera: Bruno chips the ball over the Coventry line and Cunha finishes; the goal roar knocks Dave over. Dalot's quick throw-in, Bruno's cut-back, Cunha again, and his puffed cheeks blow Dave's sign away. Bruno scores from a tight angle and his shhh freezes the whole stadium; a pigeon drops. At 53 minutes Cunha's high boot gives away a penalty and Rudoni scores: 3-1. Cunha, Bruno, Pochettino and a deadpan Dalot line up to shush the crowd. Through Dave's phone Pochettino does an awkward first-win dance. Then Dave raises a new sign: "1 win. Still 18th." The boos return as a storm that blows the players, the keeper and the goal frame into the tunnel. The old sign floats down onto an empty VIP seat marked GLAZER. Bruno says shhh once more and asks: fair boos or shhh?
 Pinned comment: FAIR BOOS or SHHH? 👇
 Settings: Share to Feed on · Audio name "SHHH. – Soccer 365".
 
 ## X (Twitter) — upload the mp4 natively
-Old Trafford booed its own team 📢
-Dalot: assist. Cunha: 2 in 10 min. Bruno: Player of the Match 🤫
-SHHH… then the fan with the sign: "1 win. Still 18th." 😬
+Old Trafford booed so hard it became a wind 🌪️
+Dalot: quick throw. Cunha: 2 in 10 min. Bruno: SHHH 🤫
+Then the fan with the sign: "1 win. Still 18th." 😬
 Fair boos or SHHH? 👇
 (cartoon parody) #MUFC #MUNCOV
-Alt text (media): Cartoon parody: booing fans at Old Trafford are silenced one player at a time by Dalot, Cunha and Bruno in a 3-1 win over Coventry, until a fan holds up a new sign: 1 win, still 18th.
-Replies ready: (1) "The BOO-METER broke 💥" (2) "FAIR BOOS or SHHH? 👇"
+Alt text (media): Cartoon parody: Old Trafford's boos become a wind, blown back by every goal of a 3-1 win over Coventry and frozen by Bruno's shhh, until a fan's new sign, 1 win, still 18th, blows the whole team into the tunnel.
+Replies ready: (1) "The BOO-WIND broke the gauge 💥" (2) "FAIR BOOS or SHHH? 👇"
 
 ## Facebook (Reels)
-Old Trafford booed its own team 📢
-Dalot: an assist. Cunha: two goals in ten minutes 😮‍💨
+Old Trafford booed so hard it became a wind 🌪️
+Cunha: two goals in ten minutes 😮‍💨
 Bruno: Player of the Match. Shhh 🤫
 Then the fan found a new sign: one win, still 18th 😬
 Fair boos or shhh? 👇

@@ -298,3 +298,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U221 | Empty VIP seats with GLAZER name plaques, a cobweb and a spider (Ep58) | visual pun | S |
 | U222 | LED board NEXT HOME WIN: TBC, after full time LEAGUE WINS THIS SEASON: 2 (Ep58) | callback | S |
 | U223 | Shushed fan whistles innocently, music notes floating (Ep58) | sound gag | S |
+| U224 | Stadium boos turn into a literal wind (streaks, flying BOO letters, cups) that skids the manager along the touchline and blows him into the tunnel (Ep58 v2) | visual pun | L |
+| U225 | A goal roar blows back up the stand and knocks the booing fan over, hat flying (Ep58 v2) | escalation | M |
+| U226 | A SHHH shockwave freezes the whole stadium (colour drains, mouths stuck open) and a pigeon drops out of the sky: PLOP (Ep58 v2) | anticlimax | L |
+| U227 | The biggest boo-storm blows the whole team, both keepers' worth of kit and the goal frame into the tunnel (Ep58 v2) | escalation | XL |
+| U228 | The protest sign blown away in act 2 floats down onto the empty owner's seat at the end (Ep58 v2) | callback | M |

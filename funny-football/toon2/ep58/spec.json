@@ -1,44 +1,44 @@
 {
- "logline": "Old Trafford boos its own team (11 without a win, 'favouritism'). The players answer one by one, the BOO-METER falls to crickets with a SHHH... until Dave the fan finds a new sign: 1 WIN. STILL 18th.",
+ "logline": "Old Trafford's boos become a real wind that blows Pochettino into the tunnel. Each real goal blows it back and Bruno's SHHH freezes the stadium, until Dave's new sign, 1 WIN. STILL 18th., blows the whole team away.",
  "beats": [
   {
    "shot": "wide",
-   "idea": "3D cold open: fly-in over a silent Old Trafford at night, crickets [wide] / Bruno, finger on lips: SHHH (the hook), then REWIND [xcu]",
+   "idea": "3D cold open over a silent Old Trafford [wide] / full-body Bruno SHHH with a shockwave, then REWIND [xcu]",
    "text": "How do you silence Old Trafford?"
   },
   {
    "shot": "high",
-   "idea": "the stand boos, GLAZERS OUT banner, BOO-METER climbs; narrator wry line: eleven without a win, the fans had notes [high] / Dave the fan, sign STOP THE FAVOURITISM, meter at MAX: 'FAVOURITISM!' [cu]",
-   "text": "FAVOURITISM!"
+   "idea": "the stand boos; the BOOs turn into a visible WIND (streaks, flying BOO letters, cups); Pochettino skids backwards along the touchline [high] / Dave the fan, full body, sign STOP THE FAVOURITISM: 'Favouritism!' [cu] / the gust blows Pochettino off his feet into the tunnel: THUD [wide]",
+   "text": "The boos had wind."
   },
   {
    "shot": "low",
-   "idea": "tunnel doors BANG open; Pochettino: 'Let's give them something.' [low]",
+   "idea": "inside the tunnel Pochettino picks himself up; doors BANG; the team runs out: 'Let's give them something.' [low]",
    "text": "Let's give them something."
   },
   {
    "shot": "wide",
-   "idea": "three fireball goals (8', 10' from Dalot's quick throw-in, 30'); meter drops each time [wide]",
-   "text": "Cunha! Cunha again! Bruno! 3-0"
+   "idea": "8' as it really happened, TV camera behind the play: Bruno's chipped ball over the Coventry line, Cunha runs in behind, finishes past Rushworth [tv] / the goal roar blows back up the stand: Dave knocked backwards, hat flying [cu]",
+   "text": "Cunha! 1-0"
   },
   {
-   "shot": "ots",
-   "idea": "over Dalot's shoulder: 1 ASSIST card, a plastic bottle bonks off his head, he turns: deadpan [ots] / Cunha: 2 GOALS in 10 minutes; his puffed-cheek celebration blows Dave's sign away; boos fade to a mutter [low] / Bruno: 1 GOAL + 2 ASSISTS, Player of the Match; SHHH; Dave whistles innocently [cu]",
-   "text": "1 assist · 2 goals · POTM"
+   "shot": "low",
+   "idea": "10': Dalot's QUICK throw-in, Bruno's low cut-back, Cunha rifles home [tv] / Cunha's puffed-cheek celebration blows Dave's sign away; 2 GOALS in 10 minutes [low]",
+   "text": "Cunha again! 2-0"
+  },
+  {
+   "shot": "wide",
+   "idea": "30': Bruno from no angle by the byline, near post [tv] / Bruno's SHHH shockwave FREEZES the stadium (colour drains, mouths stuck open, a pigeon drops: PLOP); Dave whistles innocently [wide]",
+   "text": "Bruno! 3-0 · FROZEN"
   },
   {
    "shot": "dutch",
-   "idea": "53': Cunha's high boot, pen, Rudoni scores 3-1; the crowd inhales to boo [dutch] / 2x2 grid: Bruno, Cunha, Pochettino SHHH, Dalot just deadpan; meter to CRICKETS [split]",
-   "text": "SHHH!"
-  },
-  {
-   "shot": "screen",
-   "idea": "through Dave's phone (REC): Pochettino's awkward first-win dance; a single cough [screen]",
-   "text": "FIRST WIN · in game 5"
+   "idea": "53': Cunha's high boot on Rudoni [dutch] / Rudoni's penalty, 3-1 [tv] / full-body line-up: Cunha puffs, Bruno and Pochettino SHHH, Dalot deadpan [wide] / Dave's phone: Pochettino's two-pose dad dance, FIRST WIN [screen]",
+   "text": "SHHH! · FIRST WIN"
   },
   {
    "shot": "cu",
-   "idea": "TWIST: Dave pulls a new sign: 1 WIN. STILL 18th. 'One win. Still eighteenth.' BOO EXPLOSION, the meter breaks [cu] / the four sprint into the tunnel [wide] / pan up to the empty VIP seats marked GLAZER; narrator heart line: one good night, a long way still to climb [high] / loop: Bruno SHHH again + two-button vote FAIR BOOS / SHHH! + follow card [xcu]",
+   "idea": "TWIST: Dave's new sign 1 WIN. STILL 18th. ('One win. Still eighteenth.') [cu] / the biggest BOO-STORM blows Bruno, Cunha, Pochettino, Dalot, the keeper, Rudoni and the goal frame into the tunnel [wide] / VIP seats marked GLAZER: the first sign floats down onto the middle seat; narrator heart line [high] / loop: Bruno SHHH + vote [xcu]",
    "text": "1 WIN. STILL 18th."
   }
  ],
@@ -53,28 +53,29 @@
   "anticlimax"
  ],
  "gags": [
-  "boo-meter-falls-with-every-answer-then-breaks",
+  "boos-become-a-literal-wind-that-blows-the-manager-into-the-tunnel",
+  "goal-roar-blows-back-and-knocks-the-booing-fan-over",
+  "shhh-shockwave-freezes-the-whole-stadium-and-a-pigeon-drops",
+  "boo-storm-blows-the-team-keeper-and-goal-frame-into-the-tunnel",
+  "first-protest-sign-floats-down-onto-the-empty-owner-seat",
   "fan-sign-stop-the-favouritism-blown-away-by-a-puffed-cheek-celebration",
-  "plastic-bottle-bonks-off-a-deadpan-defender",
-  "four-face-shhh-grid-one-player-just-deadpan",
   "manager-awkward-first-win-dance-filmed-on-a-fan-phone",
   "fan-pulls-a-second-sign-1-win-still-18th",
-  "empty-vip-seats-with-owner-name-plaques-and-a-cobweb",
-  "led-board-next-home-win-tbc-changes-to-league-wins-2",
-  "fan-whistles-innocently-after-being-shushed"
+  "led-board-next-home-win-tbc-changes-to-league-wins-2"
  ],
- "twist": "after silencing the stadium, the players are booed louder than ever by Dave's new sign: 1 WIN. STILL 18th. (true: still in the relegation zone)",
- "callback": "Bruno's SHHH from the cold open comes back three times (answer, the four-grid, the loop) and the crickets from frame 0 return when the meter hits zero",
+ "twist": "after the wind has been beaten back goal by goal and frozen by Bruno's SHHH, Dave's new sign 1 WIN. STILL 18th. (true: still in the relegation zone) unleashes the biggest boo-storm yet",
+ "callback": "Bruno's SHHH from the cold open returns as the freeze and the loop; the STOP THE FAVOURITISM sign blown away in act 2 lands on the empty GLAZER seat at the end; Pochettino blown into the tunnel at the start, the whole team blown in at the end",
  "ending": "loop back to Bruno's SHHH with a two-button vote FAIR BOOS / SHHH! + follow card",
  "hidden_details": [
-  "the VIP box with three empty seats marked GLAZER is visible all match (cobweb, spider)",
+  "the VIP box with three empty seats marked GLAZER is visible all match (cobweb)",
   "the LED board reads NEXT HOME WIN: TBC, after full time LEAGUE WINS THIS SEASON: 2",
-  "the BOO-METER shows a cricket when it hits zero",
-  "Dalot is the only one in the SHHH grid not shushing"
+  "the BOO-WIND gauge shows a cricket when it hits zero",
+  "Dalot is the only one in the line-up not shushing",
+  "the pigeon that drops during the freeze"
  ],
- "meme_frame": "32.6-33.4: the 2x2 SHHH grid (Bruno, Cunha, Pochettino; Dalot deadpan) with a giant SHHH!",
- "style": "chibi-caricature-3d-open",
- "prev_style": "chibi-caricature-siege",
+ "meme_frame": "43.9-44.2: the BOO-STORM blowing Bruno, Cunha and Pochettino off their feet into the tunnel",
+ "style": "fullbody-caricature-sprites-tv-pitch",
+ "prev_style": "chibi-caricature-3d-open",
  "hook_frame0": "3D fly-in over a silent Old Trafford at night, card 'How do you silence Old Trafford?'",
  "source": "ep58/facts.md (ESPN, Sky Sports, TNT Sports, NBC Sports, allfootballapp, 101greatgoals, theopenpress, GiveMeSport, Yardbarker, tempo.co)"
 }

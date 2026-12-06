@@ -136,35 +136,47 @@ function CB(n, o, t, ph = 0) { if (o.s == null) o = Object.assign({}, o, { s: SC
 const headTop = (n, q) => W2(q, 0, lay(n).shY - 72 - (CODEH.has(n) ? 128 : 165));
 const faceAt = (n, q) => W2(q, 0, lay(n).shY - 72 - (CODEH.has(n) ? 0 : 50));
 function rect(x, y, w, h, fill, stroke = INK, lw = 6, r = 0) { ctx.save(); ctx.fillStyle = fill; ctx.beginPath(); if (r) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } ctx.restore(); }
-function txt(s, x, y, size, col = '#fff', o = {}) { ctx.save(); ctx.globalAlpha = clamp(o.alpha ?? 1); ctx.font = `400 ${size}px ${o.font || FONT}`; ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'middle'; if (o.stroke !== false) { ctx.lineJoin = 'round'; ctx.lineWidth = o.lw || Math.max(4, size * 0.14); ctx.strokeStyle = o.stroke || INK; ctx.strokeText(s, x, y); } ctx.fillStyle = col; ctx.fillText(s, x, y); ctx.restore(); }// ======================= time-line =======================
+function txt(s, x, y, size, col = '#fff', o = {}) { ctx.save(); ctx.globalAlpha = clamp(o.alpha ?? 1); ctx.font = `400 ${size}px ${o.font || FONT}`; ctx.textAlign = o.align || 'center'; ctx.textBaseline = 'middle'; if (o.stroke !== false) { ctx.lineJoin = 'round'; ctx.lineWidth = o.lw || Math.max(4, size * 0.14); ctx.strokeStyle = o.stroke || INK; ctx.strokeText(s, x, y); } ctx.fillStyle = col; ctx.fillText(s, x, y); ctx.restore(); }
+
+// ======================= time-line (v2: full-body sprites, real goals, BOO-WIND) =======================
 const T = {
-  // A cold open: 3D fly-in over a silent Old Trafford at night; SH Bruno's "shhh" (xcu). Rewind
+  // A cold open (3D fly-in); SH Bruno's shhh; rewind
   A: 0, SH: 2.5, rew: 3.6,
-  // B the booing stadium + BOO-METER; DV Dave and his sign; N1 narrator
-  B: 4.2, N1: 4.5, DV: 7.5, fav: 10.0,
-  // TUN tunnel doors; Pochettino's line
-  TUN: 11.6, doors: 11.75, poch: 12.4,
-  // G three goals in 22 minutes of game time
-  G: 14.8, g1p: 15.0, g1s: 15.6, g2t: 16.55, g2p: 16.95, g2s: 17.35, g3s: 18.85,
-  // the answers: Dalot (bottle), Cunha (puff blows the sign away), Bruno (SHHH)
-  D: 20.0, dstat: 20.3, bottle: 21.2, bonk: 21.6, dturn: 22.2,
-  C: 23.2, cstat: 23.5, cpuff: 24.3, sign: 24.55,
-  BR: 26.4, bstat: 26.6, bsh: 27.6, whistle: 28.4,
-  // 53' pen, the crowd inhales, the four SHHH
-  PEN: 30.0, boot: 30.35, pen: 31.15, SH4: 32.2,
-  // Pochettino's first win, filmed on Dave's phone
-  PO: 33.8, rec: 33.9, pstat: 34.2, cough: 35.8,
-  // twist: Dave's new sign
-  TW: 37.4, sign2: 37.6, d18: 37.8, boom: 42.3, RUN: 42.6,
-  // VIP: empty GLAZERS seats; N2; LOOP Bruno shhh + question; CTA
-  VIP: 44.2, N2: 44.4, LOOP: 48.8, question: 48.9, CTA: 50.6, END: 53.0
+  // B booing stadium: the boos become a WIND that pushes Pochettino along the touchline
+  B: 4.2, N1: 4.5, wind: 5.4, DV: 7.5, fav: 10.0, PB: 10.3, TUN: 11.6, doors: 11.75, poch: 12.4,
+  // G1 8': Bruno's chip over the line, Cunha in behind, finish past the keeper
+  G: 14.8, g1p: 15.3, g1r: 16.2, g1s: 16.6, R1: 17.9,
+  // G2 10': Dalot quick throw-in, Bruno cut-back, Cunha rifles home
+  G2: 18.9, g2t: 19.0, g2c: 19.75, g2p: 20.05, g2s: 20.6, C: 21.9, cstat: 22.1, cpuff: 22.5, sign: 22.75,
+  // G3 30': Bruno blasts in from a tight angle
+  G3: 24.1, g3s: 25.1, BR: 26.4, bstat: 26.5, bsh: 26.9, pigeon: 27.4, whistle: 28.2,
+  // 53': high boot, Rudoni's penalty
+  PEN: 29.4, boot: 29.8, PK: 30.6, pen: 31.4, SH4: 32.5,
+  // Pochettino's first win on Dave's phone
+  PO: 34.1, rec: 34.2, pstat: 34.5, cough: 36.1,
+  // twist: the new sign; the storm blows everyone into the tunnel
+  TW: 37.7, sign2: 37.9, d18: 38.1, boom: 42.6, RUN: 42.9,
+  // VIP seats + N2; loop
+  VIP: 45.9, N2: 46.0, land: 47.6, LOOP: 50.5, question: 50.6, CTA: 52.3, END: 54.7
 };
-const GOALT = [T.g1s + 0.45, T.g2s + 0.45, T.g3s + 0.45];
+const GOALT = [T.g1s + 0.45, T.g2s + 0.45, T.g3s + 0.45], PENG = T.pen + 0.45;
 // ======================= Blender cold open frames =======================
 const BLN = 75, BL = []; const blReady = Promise.all(Array.from({ length: BLN }, (_, i) => new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = `blender/frames/f_${String(i + 1).padStart(4, '0')}.jpg`; BL.push(im); })));
-window.CAST_READY = Promise.all([window.CAST_READY, blReady]);
-// ======================= BOO-METER =======================
-const MK = [[0, 0.3], [4.2, 0.35], [6.5, 0.9], [10.0, 1.0], [16.05, 1.0], [16.35, 0.72], [17.8, 0.72], [18.1, 0.52], [19.3, 0.52], [19.6, 0.36], [20.4, 0.45], [23.2, 0.45], [24.8, 0.22], [27.6, 0.22], [28.0, 0.05], [31.6, 0.05], [32.05, 0.6], [32.4, 0], [42.3, 0], [42.5, 1.35], [44.2, 1.35], [45.6, 0.12]];
+// ======================= full-body sprite library (cast/<name>/body/<pose>.png) =======================
+const BODY = { cunha: ['run', 'shoot', 'puff', 'highboot', 'blown', 'slide'], bruno: ['chip', 'run', 'shoot', 'shush', 'blown', 'complain'], dalot: ['throw', 'throwrel', 'deadpan', 'blown', 'run', 'fist'],
+  pochettino: ['plead', 'dance1', 'dance2', 'blown', 'shush', 'clap'], dave: ['boo', 'sign', 'shout', 'whistle', 'phone', 'blown'], keeper: ['diveL', 'diveR', 'ready', 'down', 'blown', 'cry'], rudoni: ['pen', 'fall', 'celeb', 'run', 'blown', 'smug'] };
+const SPR = {}; const sprReady = Promise.all(Object.entries(BODY).flatMap(([n, ps]) => ps.map(p => new Promise(res => { const im = new Image(); im.onload = im.onerror = res; im.src = `../cast/${n}/body/${p}.png`; SPR[n + '.' + p] = im; }))));
+window.CAST_READY = Promise.all([window.CAST_READY, blReady, sprReady]);
+const NAMECOL = { bruno: '#ffd0d0', cunha: '#ffd0d0', dalot: '#ffd0d0', pochettino: '#ffe08a', dave: '#ffe08a', keeper: '#bfe8ff', rudoni: '#bfe8ff' };
+// draw a sprite: (x,y) = feet (bottom-centre) or centre if o.mid; h = height of a standing figure (sheet figures are ~350 px tall)
+function spr(n, p, x, y, h, o = {}) { const im = SPR[n + '.' + p]; if (!im || !im.naturalWidth) return null; const s = h / 350, w = im.naturalWidth * s, hh = im.naturalHeight * s, sq = o.sq || 0;
+  if (o.shadow !== false && !o.mid) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(x, y, w * 0.36, w * 0.07 + 4, 0, 0, 7); ctx.fill(); ctx.restore(); }
+  ctx.save(); ctx.translate(x, y - (o.hop || 0)); if (o.rot) ctx.rotate(o.rot); ctx.scale((o.flip ? -1 : 1) * (1 + sq), 1 - sq); ctx.globalAlpha = clamp(o.alpha ?? 1); if (o.filter) ctx.filter = o.filter;
+  const y0 = o.mid ? -hh / 2 : -hh; ctx.drawImage(im, -w / 2, y0, w, hh); if (o.after) o.after(w, hh, y0, s); ctx.restore();
+  if (o.label) label(o.label, x, y - (o.hop || 0) + (o.mid ? -hh * 0.55 : -hh - 8), o.labCol || NAMECOL[n] || '#fff', o.labSize || 52);
+  return { w, hh, top: y - hh }; }
+// ======================= BOO-METER (now a BOO-WIND gauge) =======================
+const MK = [[0, 0.3], [4.2, 0.35], [6.5, 0.9], [10.0, 1.0], [17.0, 1.0], [17.35, 0.72], [21.0, 0.72], [21.3, 0.5], [22.6, 0.5], [23.0, 0.28], [25.5, 0.28], [25.8, 0.15], [26.95, 0.15], [27.15, 0], [31.85, 0], [32.15, 0.6], [32.7, 0], [42.6, 0], [42.8, 1.35], [45.9, 1.35], [46.9, 0.12]];
 function meterV(t) { for (let i = 1; i < MK.length; i++) if (t < MK[i][0]) { const [a, va] = MK[i - 1], [b, vb] = MK[i]; return lerp(va, vb, eIO((t - a) / (b - a))); } return MK[MK.length - 1][1]; }
 const cheerK = t => Math.max(0, ...GOALT.map(g => pulse(t, g, 1.3)));
 function meter(t) { const v = meterV(t), x = 990, y0 = 1250, y1 = 560, hh = y0 - y1, broken = t >= T.boom + 0.15; ctx.save();
@@ -172,201 +184,300 @@ function meter(t) { const v = meterV(t), x = 990, y0 = 1250, y1 = 560, hh = y0 -
   rect(x - 44, y1 - 20, 88, hh + 40, '#141826', INK, 6, 40); const fill = clamp(v) * hh, g = ctx.createLinearGradient(0, y0, 0, y1); g.addColorStop(0, '#4ade80'); g.addColorStop(0.55, '#ffd23f'); g.addColorStop(1, '#ff3b2f');
   ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(x - 30, y0 - fill, 60, fill, 26); ctx.fill();
   for (let i = 1; i < 5; i++) { ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(x - 30, y0 - hh * i / 5, 18, 4); }
-  if (v > 0.98 && !broken) txt('MAX!', x - 10, y1 - 50, 54, '#ff3b2f'); else if (!broken) txt('BOO-METER', x - 50, y1 - 50, 38, '#fff');
+  if (v > 0.98 && !broken) txt('MAX!', x - 10, y1 - 50, 54, '#ff3b2f'); else if (!broken) txt('BOO-WIND', x - 46, y1 - 50, 40, '#fff');
   if (v < 0.04) { txt('CRICKETS', x - 40, y0 + 62, 40, '#a7f3a0'); cricket(x + 4, y0 - 20, t); }
   if (broken) { const k = k01(t, T.boom + 0.15, T.boom + 1.2); txt('BROKEN', x - 30, y1 - 50, 50, '#ff3b2f'); for (let i = 0; i < 9; i++) { const a = -1.6 + (i - 4) * 0.3; ctx.fillStyle = i % 2 ? '#ffd23f' : '#fff'; ctx.beginPath(); ctx.arc(x + Math.cos(a) * 260 * eOut(k), y1 + Math.sin(a) * 260 * eOut(k) + k * k * 200, 10 * (1 - k) + 2, 0, 7); ctx.fill(); } }
   ctx.restore(); }
 function cricket(x, y, t) { ctx.save(); ctx.translate(x, y + Math.abs(Math.sin(t * 8)) * -6); ctx.fillStyle = '#3f8f2f'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 0, 22, 11, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(22, -4, 8, 0, 7); ctx.fill(); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(26, -10); ctx.quadraticCurveTo(40, -40, 54, -36 + Math.sin(t * 20) * 4); ctx.moveTo(-4, 4); ctx.lineTo(-18, 20); ctx.moveTo(8, 6); ctx.lineTo(14, 20); ctx.stroke(); ctx.restore(); }
-// ======================= world: Old Trafford at night =======================
+// ======================= the BOO-WIND (visible) =======================
+// streaks + flying BOO letters + litter blowing in direction dir (-1 = to the left); s = strength 0..1.4
+function windFX(t, s, dir = -1, x0 = -300, x1 = 1500, y0 = 300, y1 = 1500, boo = true) { if (s <= 0.02) return; const R = rng(77), n = Math.round(10 + s * 26), span = x1 - x0; ctx.save(); ctx.lineCap = 'round';
+  for (let i = 0; i < n; i++) { const sp = (900 + R() * 900) * (0.5 + s), y = y0 + R() * (y1 - y0), ph = R() * span, x = x0 + ((ph - dir * t * sp) % span + span) % span, len = (90 + R() * 220) * (0.6 + s);
+    ctx.globalAlpha = Math.min(0.55, 0.2 + s * 0.35); ctx.strokeStyle = i % 3 ? '#ffffff' : '#d7ecff'; ctx.lineWidth = 3 + R() * 6 * s; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x - dir * len * 0.5, y - 14 * Math.sin(t * 6 + i), x - dir * len, y); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  if (boo) { const nb = Math.round(s * 7); for (let i = 0; i < nb; i++) { const sp = (500 + R() * 500) * (0.4 + s), y = y0 + 80 + R() * (y1 - y0 - 160), ph = R() * span, x = x0 + ((ph - dir * t * sp) % span + span) % span; ctx.save(); ctx.translate(x, y + Math.sin(t * 5 + i) * 30); ctx.rotate(dir * -0.2 + Math.sin(t * 7 + i) * 0.3); txt(s > 1.05 ? 'BOOOO!' : 'BOO', 0, 0, (s > 1.05 ? 90 : 56) + (i % 3) * 10, '#fff', { stroke: '#7a0d0d' }); ctx.restore(); } }
+  const nl = Math.round(s * 6); for (let i = 0; i < nl; i++) { const sp = (700 + R() * 600) * (0.5 + s), y = y0 + R() * (y1 - y0), ph = R() * span, x = x0 + ((ph - dir * t * sp) % span + span) % span; ctx.save(); ctx.translate(x, y + Math.sin(t * 9 + i) * 40); ctx.rotate(t * 8 + i);
+    if (i % 3 === 0) { rect(-16, -22, 32, 44, '#f6f1e4', INK, 3, 4); } else if (i % 3 === 1) { ctx.fillStyle = '#e8e2d4'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-14, -20); ctx.lineTo(14, -20); ctx.lineTo(10, 20); ctx.lineTo(-10, 20); ctx.closePath(); ctx.fill(); ctx.stroke(); } else { ctx.fillStyle = MRED; ctx.beginPath(); ctx.ellipse(0, 0, 18, 9, 0, 0, 7); ctx.fill(); } ctx.restore(); }
+  ctx.restore(); }
+function windK(t) { // strength of the boo-wind over time (follows the gauge; spikes at the explosion)
+  return clamp(meterV(t), 0, 1.4) * (t >= T.boom ? 1.15 : 1); }
+// ======================= world: Old Trafford at night (side view) =======================
 const GY = 1400, GX = 1750, DX = 560, DY = 1046;
 function sky() { const g = ctx.createLinearGradient(0, -900, 0, 520); g.addColorStop(0, '#03050c'); g.addColorStop(1, '#1b2747'); ctx.fillStyle = g; ctx.fillRect(-2500, -2500, 7000, 3100);
   ctx.fillStyle = '#fff'; for (let i = 0; i < 60; i++) { ctx.globalAlpha = 0.3 + (i % 5) * 0.12; ctx.fillRect(((i * 397) % 4000) - 1500, ((i * 211) % 900) - 650, 4, 4); } ctx.globalAlpha = 1;
   for (const lx of [-260, 1400]) { ctx.fillStyle = '#2a2e3a'; ctx.fillRect(lx - 8, 120, 16, 360); rect(lx - 90, 40, 180, 90, '#3a3f52', INK, 5, 8); for (let i = 0; i < 8; i++) { ctx.fillStyle = '#fffbe0'; ctx.beginPath(); ctx.arc(lx - 70 + (i % 4) * 46, 64 + Math.floor(i / 4) * 42, 14, 0, 7); ctx.fill(); }
     ctx.save(); ctx.globalAlpha = 0.09; ctx.fillStyle = '#fffbe0'; ctx.beginPath(); ctx.moveTo(lx - 80, 120); ctx.lineTo(lx + (lx < 500 ? 1500 : -1500), 1500); ctx.lineTo(lx + (lx < 500 ? 600 : -600), 1600); ctx.closePath(); ctx.fill(); ctx.restore(); }
-  // roof + red fascia
   ctx.fillStyle = '#14161f'; ctx.fillRect(-2500, 380, 7000, 90); ctx.fillStyle = MRED; ctx.fillRect(-2500, 458, 7000, 22); txt('OLD TRAFFORD', 540, 420, 70, '#fff', { lw: 8 }); }
-function boos(t, L) { const n = Math.round(clamp(L, 0, 1.4) * 9); for (let i = 0; i < n; i++) { const per = 1.6 + (i % 3) * 0.3, k = ((t + i * 0.37) % per) / per, x = ((i * 263) % 1500) - 150, y = 860 - k * 420; ctx.save(); ctx.globalAlpha = Math.sin(k * Math.PI); ctx.translate(x, y); ctx.rotate(Math.sin(i * 2.1) * 0.25);
-  txt(L > 1.05 ? 'BOOOOO!' : 'BOO', 0, 0, (L > 1.05 ? 70 : 46) + (i % 3) * 8, '#fff', { stroke: '#7a0d0d' }); ctx.restore(); } }
-function crowd(t) { const L = clamp(meterV(t), 0, 1.4), ch = cheerK(t), R = rng(11), sk = ['#f0c8a8', '#e0a07a', '#c98a5e', '#8a5a3c', '#f3b48f'];
+function crowd(t, tf = t) { const L = clamp(meterV(tf), 0, 1.4), ch = cheerK(tf), R = rng(11), sk = ['#f0c8a8', '#e0a07a', '#c98a5e', '#8a5a3c', '#f3b48f'], frozen = tf < t;
   ctx.fillStyle = '#2c0808'; ctx.fillRect(-2500, 480, 7000, 560);
   for (let r = 0; r < 8; r++) { const y = 540 + r * 62; ctx.fillStyle = r % 2 ? '#5a0f0f' : '#470c0c'; ctx.fillRect(-2500, y + 20, 7000, 44);
-    for (let i = 0; i < 80; i++) { const x = -1800 + i * 72 + (r % 2) * 36, s = R(), s2 = R(); if (x > 20 && x < 420 && y < 760) continue; if (Math.abs(x - DX) < 70 && r === 7) continue;
-      const ph = s * 6.28, bob = L * Math.abs(Math.sin(t * 7 + ph)) * 12 + ch * Math.abs(Math.sin(t * 10 + ph)) * 26, yy = y - bob, skin = sk[Math.floor(s * 5)], shirt = [MRED, MRED, '#fff', '#16161e'][Math.floor(s2 * 4)];
+    for (let i = 0; i < 80; i++) { const x = -1800 + i * 72 + (r % 2) * 36, s = R(), s2 = R(); if (x > 20 && x < 420 && y < 760) continue; if (Math.abs(x - DX) < 90 && r >= 6) continue;
+      const ph = s * 6.28, bob = L * Math.abs(Math.sin(tf * 7 + ph)) * 12 + ch * Math.abs(Math.sin(tf * 10 + ph)) * 26, yy = y - bob, skin = sk[Math.floor(s * 5)], shirt = [MRED, MRED, '#fff', '#16161e'][Math.floor(s2 * 4)];
       ctx.strokeStyle = skin; ctx.lineWidth = 9; ctx.lineCap = 'round';
       if (ch > 0.15) { for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(x + sx * 14, yy + 22); ctx.lineTo(x + sx * 22, yy - 26 - ch * 10); ctx.stroke(); } }
-      else if (L > 0.3 && s2 > 0.3) { const w = Math.sin(t * 12 + ph) * 8 * L; ctx.beginPath(); ctx.moveTo(x + 14, yy + 22); ctx.lineTo(x + 26 + w, yy - 4); ctx.stroke(); ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(x + 26 + w, yy + 2, 7, 0, 7); ctx.fill(); ctx.fillStyle = INK; ctx.fillRect(x + 23 + w, yy + 6, 6, 10); }
+      else if (L > 0.3 && s2 > 0.3) { const w = Math.sin(tf * 12 + ph) * 8 * L; ctx.beginPath(); ctx.moveTo(x + 14, yy + 22); ctx.lineTo(x + 26 + w, yy - 4); ctx.stroke(); ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(x + 26 + w, yy + 2, 7, 0, 7); ctx.fill(); ctx.fillStyle = INK; ctx.fillRect(x + 23 + w, yy + 6, 6, 10); }
       ctx.fillStyle = shirt; ctx.fillRect(x - 17, yy + 14, 34, 34); ctx.fillStyle = skin; ctx.beginPath(); ctx.arc(x, yy, 17, 0, 7); ctx.fill();
-      ctx.fillStyle = '#2a0505'; if (ch > 0.15 || L > 0.25) { ctx.beginPath(); ctx.ellipse(x, yy + 6, 5, 3 + (ch > 0.15 ? 6 : L * 5), 0, 0, 7); ctx.fill(); } else ctx.fillRect(x - 5, yy + 6, 10, 3);
+      ctx.fillStyle = '#2a0505'; if (frozen) { ctx.beginPath(); ctx.ellipse(x, yy + 7, 6, 8, 0, 0, 7); ctx.fill(); } else if (ch > 0.15 || L > 0.25) { ctx.beginPath(); ctx.ellipse(x, yy + 6, 5, 3 + (ch > 0.15 ? 6 : L * 5), 0, 0, 7); ctx.fill(); } else ctx.fillRect(x - 5, yy + 6, 10, 3);
       ctx.fillStyle = INK; ctx.fillRect(x - 7, yy - 4, 4, 4); ctx.fillRect(x + 3, yy - 4, 4, 4); } }
   if (L < 0.06 && ch < 0.1) { ctx.fillStyle = 'rgba(0,0,10,.35)'; ctx.fillRect(-2500, 480, 7000, 560); } }
 function vip(t) { rect(30, 512, 380, 240, '#151a28', '#c9a227', 7, 12); ctx.fillStyle = 'rgba(160,200,255,.10)'; ctx.fillRect(36, 518, 368, 228); txt('VIP', 220, 540, 32, '#c9a227', { stroke: false });
   for (let i = 0; i < 3; i++) { const x = 95 + i * 125, y = 640; rect(x - 46, y - 62, 92, 86, '#8b1414', INK, 4, 14); rect(x - 52, y + 18, 104, 30, '#6e0f0f', INK, 4, 8); rect(x - 38, y - 40, 76, 24, '#e9d9a6', INK, 2, 4); txt('GLAZER', x, y - 27, 17, '#3a2a10', { stroke: false }); }
   ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 2; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.moveTo(404, 520); ctx.lineTo(404 - Math.cos(i * 0.3) * 70, 520 + Math.sin(i * 0.3) * 70); ctx.stroke(); } for (let r = 20; r < 70; r += 16) { ctx.beginPath(); ctx.arc(404, 520, r, Math.PI / 2, Math.PI); ctx.stroke(); } ctx.restore();
-  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(372, 560 + Math.sin(t * 2) * 6, 6, 0, 7); ctx.fill(); }
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(372, 560 + Math.sin(t * 2) * 6, 6, 0, 7); ctx.fill();
+  // callback: the first sign (blown away by Cunha's puff) floats down onto the middle GLAZER seat
+  if (t >= T.VIP) { const k = eOut(k01(t, T.VIP + 0.4, T.land)); sign(lerp(560, 220, k) + Math.sin(t * 3) * 30 * (1 - k), lerp(-200, 618, k), SIGN1, lerp(0.8, -0.12, k) + Math.sin(t * 4) * 0.2 * (1 - k), '#fffaf0', 40, false); } }
 function banner(t) { ctx.save(); ctx.translate(1000, 860); ctx.fillStyle = '#f6f1e4'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-300, -50); for (let x = -300; x <= 300; x += 30) ctx.lineTo(x, -50 + Math.sin(t * 3 + x * 0.02) * 6); for (let x = 300; x >= -300; x -= 30) ctx.lineTo(x, 50 + Math.sin(t * 3 + x * 0.02 + 1) * 6); ctx.closePath(); ctx.fill(); ctx.stroke();
   txt('GLAZERS OUT', 0, 6, 76, '#111', { stroke: false }); ctx.restore(); }
 function boards(t) { rect(-2500, 1000, 7000, 70, '#0b0e18', INK, 6); const win = t >= T.PO, s = win ? 'LEAGUE WINS THIS SEASON: 2      ' : 'NEXT HOME WIN: TBC      ';
   ctx.save(); ctx.beginPath(); ctx.rect(-2500, 1004, 7000, 62); ctx.clip(); ctx.font = `400 46px ${FONT}`; ctx.fillStyle = win ? '#7CFC8A' : '#ffd23f'; ctx.textBaseline = 'middle'; const w = ctx.measureText(s).width; for (let x = -2500 - ((t * 160) % w); x < 4500; x += w) ctx.fillText(s, x, 1038); ctx.restore(); }
-function pitchN() { ctx.fillStyle = '#1f6b2c'; ctx.fillRect(-2500, 1070, 7000, 1400); ctx.fillStyle = '#1b6027'; for (let i = 0; i < 40; i++) ctx.fillRect(-2500 + i * 240, 1070, 120, 1400); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(-2500, GY + 30, 7000, 8); ctx.fillRect(-2500, 1110, 7000, 6);
-  ctx.save(); ctx.fillStyle = '#05060a'; ctx.beginPath(); ctx.moveTo(-160, 1070); ctx.lineTo(-160, 1010); ctx.arc(-40, 1010, 120, Math.PI, 0); ctx.lineTo(80, 1070); ctx.fill(); ctx.restore();
-  ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(GX, GY + 30); ctx.lineTo(GX, GY - 420); ctx.lineTo(GX + 200, GY - 420); ctx.stroke(); ctx.lineWidth = 3; ctx.globalAlpha = 0.6; for (let i = 0; i < 10; i++) { ctx.beginPath(); ctx.moveTo(GX + i * 20, GY - 420); ctx.lineTo(GX + 200, GY + 30 - i * 40); ctx.stroke(); } ctx.restore(); }
-function stadium(t, o = {}) { sky(); crowd(t); vip(t); banner(t); if (o.dave) o.dave(); boards(t); pitchN(); boos(t, meterV(t)); }
-// ---- Dave, the fan with the sign
+function tunnelMouth() { ctx.save(); rect(-250, 900, 380, 170, '#2a2e3a', INK, 6, 10); ctx.fillStyle = '#05060a'; ctx.beginPath(); ctx.moveTo(-200, 1072); ctx.lineTo(-200, 1000); ctx.arc(-60, 1000, 140, Math.PI, 0); ctx.lineTo(80, 1072); ctx.fill(); txt('TUNNEL', -60, 930, 34, '#ffd23f', { stroke: false }); ctx.restore(); }
+function goalSide(x = GX, rot = 0, y = GY) { ctx.save(); ctx.translate(x, y + 30); ctx.rotate(rot); ctx.strokeStyle = '#fff'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -450); ctx.lineTo(200, -450); ctx.stroke(); ctx.lineWidth = 3; ctx.globalAlpha = 0.6; for (let i = 0; i < 10; i++) { ctx.beginPath(); ctx.moveTo(i * 20, -450); ctx.lineTo(200, -i * 40); ctx.stroke(); } ctx.restore(); }
+function pitchN(o = {}) { ctx.fillStyle = '#1f6b2c'; ctx.fillRect(-2500, 1070, 7000, 1400); ctx.fillStyle = '#1b6027'; for (let i = 0; i < 40; i++) ctx.fillRect(-2500 + i * 240, 1070, 120, 1400); ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(-2500, GY + 30, 7000, 8); ctx.fillRect(-2500, 1110, 7000, 6);
+  tunnelMouth(); if (!o.noGoal) goalSide(); }
+function stadium(t, o = {}) { const tf = o.tf ?? t; sky(); crowd(t, tf); vip(t); banner(tf); if (o.dave) o.dave(); boards(t); pitchN(o); }
+// ======================= Dave (full-body sprite in the stand) =======================
 const SIGN1 = 'STOP THE\nFAVOURITISM!', SIGN2 = '1 WIN.\nSTILL 18th.';
-function daveExpr(t) { if (t >= T.boom) return 'boo'; if (t >= T.sign2) return 'smug'; if (t >= T.SH4) return 'whistle'; if (t >= 31.8) return 'boo'; if (t >= T.whistle) return 'whistle'; if (t >= T.bsh) return 'embarrassed'; if (t >= T.sign) return 'shock'; if (t >= T.fav && t < T.TUN) return 'angry'; return 'boo'; }
-function dave(t, o = {}) { const ex = o.expr || daveExpr(t), hold = (t < T.sign || t >= T.sign2), shake = ex === 'angry' || ex === 'boo' ? Math.sin(t * 22) * 0.05 : 0;
-  const pose = hold ? P.up : ex === 'whistle' ? { bArm: [-20, 20], fArm: [20, -20], bLeg: [-8, -4], fLeg: [8, 4] } : P.shrug;
-  const q = CB('dave', { x: DX, y: DY, k: 1.0, pose, expr: ex, lean: shake, label: '' }, t, 2); if (o.label !== false) { const fp = faceAt('dave', q); label('DAVE (FAN)', fp[0], fp[1] + 250, '#ffe08a', 52); }
-  if (hold) { const tp = headTop('dave', q), up = t >= T.sign2 ? eBack(k01(t, T.sign2, T.sign2 + 0.4)) : 1; sign(tp[0] + Math.sin(t * 9) * (ex === 'angry' ? 8 : 2), tp[1] - 40 + (1 - up) * 300, t >= T.sign2 ? SIGN2 : SIGN1, shake * 0.6 - 0.04, t >= T.sign2 ? '#ffd23f' : '#fffaf0', 56, false); }
-  if (ex === 'whistle') { for (let i = 0; i < 3; i++) { const k = ((t * 0.8 + i * 0.33) % 1), fp = faceAt('dave', q); ctx.save(); ctx.globalAlpha = Math.sin(k * Math.PI); txt('♪', fp[0] + 90 + k * 80 + i * 10, fp[1] - k * 160, 54, '#fff'); ctx.restore(); } }
-  return q; }
-function flyingSign(t) { const k = k01(t, T.sign, T.sign + 1.4); if (k <= 0 || k >= 1) return; sign(DX - 60 - eOut(k) * 900, 700 - eOut(k) * 900 + k * k * 300, SIGN1, k * 14, '#fffaf0', 56, false); }
-function fireBall(t, t0, t1, x0, y0, x1, y1, hgt) { if (t < t0 || t > t1 + 0.05) return; const k = k01(t, t0, t1); for (let i = 6; i >= 1; i--) { const kk = Math.max(0, k - i * 0.035), x = lerp(x0, x1, kk), y = lerp(y0, y1, kk) - Math.sin(kk * Math.PI) * hgt; ctx.fillStyle = i < 3 ? '#ffd23f' : i < 5 ? '#ff8a00' : 'rgba(255,60,0,.6)'; ctx.beginPath(); ctx.arc(x, y, 30 - i * 3.5, 0, 7); ctx.fill(); } ballArc(t, t0, t1, x0, y0, x1, y1, hgt); }
+function signText(w, hh, y0, s, text, col) { // write on the blank sign of dave/sign.png (sign at x 24..244, y 8..74 of the 269x347 image)
+  ctx.save(); const sx = -w / 2 + 24 * s, sy = y0 + 8 * s, sw = 220 * s, sh = 64 * s; ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 6 * s); ctx.fill();
+  const L = text.split('\n'), fs = sh / (L.length * 1.05 + 0.15); ctx.font = `400 ${fs}px ${FONT}`; ctx.fillStyle = col === '#ffd23f' ? '#7a0d0d' : INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  L.forEach((l, i) => { const mw = ctx.measureText(l).width, sc = Math.min(1, sw * 0.94 / mw); ctx.save(); ctx.translate(sx + sw / 2, sy + sh / 2 + (i - (L.length - 1) / 2) * fs * 1.02); ctx.scale(sc, 1); ctx.fillText(l, 0, 2); ctx.restore(); }); ctx.restore(); }
+function davePose(t) { if (t >= T.boom) return 'boo'; if (t >= T.TW) return 'sign'; if (t >= T.PO) return 'phone'; if (t >= T.SH4) return 'whistle'; if (t >= T.PEN) return 'boo'; if (t >= T.whistle) return 'whistle';
+  if (t >= T.bsh) return 'boo'; if (t >= T.G3) return 'boo'; if (t >= T.sign) return 'boo'; if (t >= T.C) return 'sign'; if (t >= T.R1) return 'blown'; if (t >= T.DV + 1.0) return 'sign'; if (t >= T.DV) return 'shout'; return 'boo'; }
+function daveSpr(t, o = {}) { const p = o.pose || davePose(t), sh = (p === 'shout' || p === 'boo') ? Math.sin(t * 22) * 0.04 : 0, txtS = p === 'sign' ? (t >= T.TW ? SIGN2 : SIGN1) : null, up = t >= T.sign2 && t < T.boom ? eBack(k01(t, T.sign2, T.sign2 + 0.4)) : 1;
+  const r = spr('dave', p, DX + (o.dx || 0), DY + (p === 'sign' ? (1 - up) * 200 : 0), o.h || 430, { rot: sh + (p === 'blown' ? -0.1 : 0), shadow: false, hop: p === 'shout' ? Math.abs(Math.sin(t * 9)) * 10 : 0, label: o.label === false ? '' : 'DAVE (FAN)', labSize: 52,
+    after: txtS ? (w, hh, y0, s) => signText(w, hh, y0, s, txtS, t >= T.TW ? '#ffd23f' : '#fffaf0') : null });
+  if (p === 'whistle' && r) for (let i = 0; i < 3; i++) { const k = ((t * 0.8 + i * 0.33) % 1); ctx.save(); ctx.globalAlpha = Math.sin(k * Math.PI); txt('♪', DX + 110 + k * 80 + i * 10, DY - 330 - k * 160, 54, '#fff'); ctx.restore(); }
+  return r; }
+function flyingSign(t) { const k = k01(t, T.sign, T.sign + 1.4); if (k <= 0 || k >= 1) return; sign(DX - 60 - eOut(k) * 900, 680 - eOut(k) * 900 + k * k * 300, SIGN1, k * 14, '#fffaf0', 52, false); }
+// ======================= TV camera: 3/4 perspective pitch =======================
+// world: x lateral metres (0 = centre of the goal), z metres towards the goal (goal line z = 40), h height in metres
+const PJ = { F: 1300, H: 3.3, HOR: 600, cx: 0, cz: 0 }, ZG = 40, PH = 2.5; // PH: drawn player height (caricature)
+function pj(x, z, h = 0) { const d = Math.max(0.6, z - PJ.cz); return [540 + (x - PJ.cx) * PJ.F / d, PJ.HOR + (PJ.H - h) * PJ.F / d, PJ.F / d]; }
+function camAt(t, keys) { let a = keys[0]; for (const k of keys) if (t >= k[0]) a = k; const i = keys.indexOf(a), b = keys[Math.min(i + 1, keys.length - 1)], kk = b === a ? 0 : eIO((t - a[0]) / (b[0] - a[0])); PJ.cx = lerp(a[1], b[1], kk); PJ.cz = lerp(a[2], b[2], kk); }
+function quad(p, col) { ctx.fillStyle = col; ctx.beginPath(); p.forEach((q, i) => i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])); ctx.closePath(); ctx.fill(); }
+function lineW(a, b, w = 4) { const p = pj(...a), q = pj(...b); ctx.lineWidth = Math.max(1.5, w * Math.min(p[2], q[2]) / 60); ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); }
+function standTV(t, tf, yb) { // the stand behind the goal, filling the top of the frame
+  const L = clamp(meterV(tf), 0, 1.4), ch = cheerK(tf), R = rng(31), frozen = tf < t, px = -PJ.cx * 6; ctx.fillStyle = '#2c0808'; ctx.fillRect(0, 0, W, yb);
+  ctx.fillStyle = '#14161f'; ctx.fillRect(0, 0, W, 70); ctx.fillStyle = MRED; ctx.fillRect(0, 62, W, 14);
+  for (let r = 0; r < 14; r++) { const y = 110 + r * 46; if (y > yb - 20) break; ctx.fillStyle = r % 2 ? '#5a0f0f' : '#470c0c'; ctx.fillRect(0, y + 14, W, 30);
+    for (let i = -2; i < 26; i++) { const x = ((i * 48 + (r % 2) * 24 + px) % 1248 + 1248) % 1248 - 84, s = R(), ph = s * 6.28, bob = L * Math.abs(Math.sin(tf * 7 + ph)) * 9 + ch * Math.abs(Math.sin(tf * 10 + ph)) * 18, yy = y - bob;
+      ctx.fillStyle = [MRED, MRED, '#fff', '#16161e'][Math.floor(R() * 4)]; ctx.fillRect(x - 12, yy + 10, 24, 24); ctx.fillStyle = ['#f0c8a8', '#e0a07a', '#c98a5e', '#8a5a3c'][Math.floor(s * 4)]; ctx.beginPath(); ctx.arc(x, yy, 12, 0, 7); ctx.fill();
+      if (ch > 0.15) { ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x - 10, yy + 14); ctx.lineTo(x - 16, yy - 18); ctx.moveTo(x + 10, yy + 14); ctx.lineTo(x + 16, yy - 18); ctx.stroke(); }
+      ctx.fillStyle = '#2a0505'; ctx.beginPath(); ctx.ellipse(x, yy + 5, 4, frozen ? 6 : 2 + (ch > 0.15 ? 5 : L * 4), 0, 0, 7); ctx.fill(); } }
+  // GLAZERS OUT banner across the stand
+  const by = Math.min(yb - 120, 380); ctx.save(); ctx.translate(540 + px * 0.5, by); ctx.rotate(-0.02); ctx.fillStyle = '#f6f1e4'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-230, -34); for (let x = -230; x <= 230; x += 23) ctx.lineTo(x, -34 + Math.sin(tf * 3 + x * 0.02) * 5); for (let x = 230; x >= -230; x -= 23) ctx.lineTo(x, 34 + Math.sin(tf * 3 + x * 0.02 + 1) * 5); ctx.closePath(); ctx.fill(); ctx.stroke(); txt('GLAZERS OUT', 0, 4, 54, '#111', { stroke: false }); ctx.restore(); }
+function pitchTV(t, tf, o = {}) { // grass with stripes + markings, advertising boards, the stand behind the goal
+  const yb = pj(0, ZG + 4, 1.0)[1]; standTV(t, tf, yb);
+  const g0 = pj(0, ZG + 4, 0)[1]; ctx.fillStyle = '#1f6b2c'; ctx.fillRect(0, g0, W, H - g0);
+  for (let z = Math.floor(PJ.cz) - Math.floor(PJ.cz) % 6; z < ZG + 4; z += 6) { if (z + 3 <= PJ.cz + 0.6) continue; const a = pj(-60, Math.max(z, PJ.cz + 0.6)), b = pj(60, Math.max(z, PJ.cz + 0.6)), c = pj(60, z + 3), d = pj(-60, z + 3); quad([a, b, c, d], '#1b6027'); }
+  // boards behind the goal
+  const b0 = pj(-40, ZG + 4, 0), b1 = pj(40, ZG + 4, 1.0); rect(0, b1[1], W, b0[1] - b1[1], '#0b0e18', INK, 3); ctx.save(); ctx.beginPath(); ctx.rect(0, b1[1], W, b0[1] - b1[1]); ctx.clip(); const fs = (b0[1] - b1[1]) * 0.7, s = t >= T.PO ? 'LEAGUE WINS THIS SEASON: 2      ' : 'NEXT HOME WIN: TBC      ';
+  ctx.font = `400 ${fs}px ${FONT}`; ctx.fillStyle = '#ffd23f'; ctx.textBaseline = 'middle'; const w = ctx.measureText(s).width; for (let x = -((t * 120 + PJ.cx * 30) % w + w) % w; x < W; x += w) ctx.fillText(s, x, (b0[1] + b1[1]) / 2); ctx.restore();
+  ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineCap = 'round';
+  const L = (a, b) => { if (Math.min(a[1], b[1]) <= PJ.cz + 0.7) return; lineW(a, b, 5); };
+  L([-34, ZG], [34, ZG]); L([-20.16, ZG], [-20.16, ZG - 16.5]); L([20.16, ZG], [20.16, ZG - 16.5]); L([-20.16, ZG - 16.5], [20.16, ZG - 16.5]); L([-9.16, ZG], [-9.16, ZG - 5.5]); L([9.16, ZG], [9.16, ZG - 5.5]); L([-9.16, ZG - 5.5], [9.16, ZG - 5.5]);
+  L([-34, ZG], [-34, PJ.cz + 1]); L([34, ZG], [34, PJ.cz + 1]);
+  ctx.beginPath(); for (let i = 0; i <= 16; i++) { const a = 0.93 + i / 16 * 1.28, p = pj(Math.cos(a) * 9.15, ZG - 11 - Math.sin(a) * 9.15); if (ZG - 11 - Math.sin(a) * 9.15 <= PJ.cz + 0.7) continue; i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.lineWidth = 3; ctx.stroke();
+  const sp = pj(0, ZG - 11); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(sp[0], sp[1], 0.2 * sp[2], 0.08 * sp[2], 0, 0, 7); ctx.fill(); }
+function goalTV(t, gt, o = {}) { // goal at z = ZG; net bulges at goal time gt where the ball went in (o.bx)
+  const bulge = gt != null ? pulse(t, gt, 0.7) : 0, bx = o.bx ?? 0, back = x => 1.6 + bulge * 1.4 * Math.exp(-((x - bx) ** 2) / 3);
+  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.5;
+  for (let x = -3.66; x <= 3.67; x += 0.5) { const a = pj(x, ZG, 2.44), b = pj(x, ZG + back(x), 2.0), c = pj(x, ZG + back(x), 0); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.stroke(); }
+  for (let h = 0; h <= 2.0; h += 0.4) { ctx.beginPath(); for (let x = -3.66; x <= 3.67; x += 0.3) { const p = pj(x, ZG + back(x), h); x > -3.6 ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke(); }
+  ctx.restore(); }
+function goalFrontTV() { ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineCap = 'round'; const a = pj(-3.66, ZG, 0), b = pj(-3.66, ZG, 2.44), c = pj(3.66, ZG, 2.44), d = pj(3.66, ZG, 0); ctx.lineWidth = Math.max(5, 0.14 * a[2]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.stroke(); ctx.restore(); }
+// world-space actors, drawn far → near
+let QQ = []; const qAdd = (z, fn) => QQ.push([z, fn]); function qFlush() { QQ.sort((a, b) => b[0] - a[0]); for (const [, fn] of QQ) fn(); QQ = []; }
+function actor(n, p, x, z, o = {}) { qAdd(z, () => { const [sx, sy, sc] = pj(x, z, o.h || 0), g = pj(x, z, 0); if (o.h) { ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(g[0], g[1], sc * 0.6, sc * 0.15, 0, 0, 7); ctx.fill(); ctx.restore(); }
+  spr(n, p, sx, sy, PH * sc * (o.k || 1), Object.assign({ shadow: !o.h }, o, { label: o.label ? o.label : '' })); }); }
+function defender(x, z, t, o = {}) { if (z - PJ.cz < 7) return; qAdd(z, () => { const [sx, sy, sc] = pj(x, z), h = 1.95 * sc, run = o.run ? Math.sin(t * 14 + x) : 0, f = o.f || 1; ctx.save(); ctx.translate(sx, sy); ctx.scale(f, 1); ctx.lineCap = 'round';
+  ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.ellipse(0, 0, h * 0.2, h * 0.04, 0, 0, 7); ctx.fill(); ctx.strokeStyle = INK;
+  for (const sd of [-1, 1]) { ctx.lineWidth = h * 0.1; ctx.strokeStyle = '#6cc4f0'; ctx.beginPath(); ctx.moveTo(sd * h * 0.06, -h * 0.42); ctx.lineTo(sd * h * 0.08 + run * sd * h * 0.12, -h * 0.02); ctx.stroke(); ctx.fillStyle = '#111'; ctx.fillRect(sd * h * 0.08 + run * sd * h * 0.12 - h * 0.05, -h * 0.04, h * 0.1, h * 0.04); }
+  rect(-h * 0.13, -h * 0.5, h * 0.26, h * 0.12, '#1c2c5b', INK, 2, 3); rect(-h * 0.15, -h * 0.78, h * 0.3, h * 0.3, '#6cc4f0', INK, 2, h * 0.06);
+  ctx.strokeStyle = '#d9a37a'; ctx.lineWidth = h * 0.06; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sd * h * 0.14, -h * 0.74); ctx.lineTo(sd * h * 0.24 - run * sd * h * 0.08, -h * 0.5); ctx.stroke(); }
+  ctx.fillStyle = '#d9a37a'; ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -h * 0.88, h * 0.11, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#3a2416'; ctx.beginPath(); ctx.arc(0, -h * 0.92, h * 0.1, Math.PI, 0); ctx.fill(); ctx.restore(); }); }
+function ukeeper(x, z, t, dive) { qAdd(z, () => { const [sx, sy, sc] = pj(x, z), h = 2.0 * sc; ctx.save(); ctx.translate(sx, sy - dive * h * 0.35); ctx.rotate(dive * 1.3); ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  rect(-h * 0.15, -h * 0.8, h * 0.3, h * 0.36, '#ffd23f', INK, 2, h * 0.06); rect(-h * 0.13, -h * 0.46, h * 0.26, h * 0.12, '#222', INK, 2, 3); ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = h * 0.08; ctx.beginPath(); ctx.moveTo(-h * 0.14, -h * 0.74); ctx.lineTo(-h * 0.34, -h * 1.0); ctx.moveTo(h * 0.14, -h * 0.74); ctx.lineTo(h * 0.34, -h * 1.0); ctx.moveTo(-h * 0.07, -h * 0.36); ctx.lineTo(-h * 0.12, 0); ctx.moveTo(h * 0.07, -h * 0.36); ctx.lineTo(h * 0.12, 0); ctx.stroke();
+  ctx.fillStyle = '#e0b08a'; ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -h * 0.9, h * 0.11, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }); }
+// ball: segments [t0, t1, x0, z0, h0, x1, z1, h1, arc]; returns [x, z, h] or null
+function ballPos(t, segs) { for (const s of segs) if (t >= s[0] && t <= s[1]) { const k = (t - s[0]) / (s[1] - s[0]); return [lerp(s[2], s[5], k), lerp(s[3], s[6], k), lerp(s[4], s[7], k) + Math.sin(k * Math.PI) * (s[8] || 0)]; } return null; }
+function ballTV(t, segs, fire = null) { const p = ballPos(t, segs); if (!p) return; const [x, z, h] = p; qAdd(z - 0.01, () => { const g = pj(x, z, 0), b = pj(x, z, h), r = Math.max(13, 0.26 * b[2]);
+  ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.beginPath(); ctx.ellipse(g[0], g[1], r, r * 0.35, 0, 0, 7); ctx.fill(); ctx.restore();
+  if (fire && t >= fire[0] && t <= fire[1]) for (let i = 6; i >= 1; i--) { const q = ballPos(Math.max(fire[0], t - i * 0.03), segs); if (!q) continue; const c = pj(...q); ctx.fillStyle = i < 3 ? '#ffd23f' : i < 5 ? '#ff8a00' : 'rgba(255,60,0,.6)'; ctx.beginPath(); ctx.arc(c[0], c[1], r * (1.25 - i * 0.12), 0, 7); ctx.fill(); }
+  ball(b[0], b[1], r, t * 18); }); }
+function travel(t, path) { // path [[t, x, z], ...] → [x, z, moving?]
+  if (t <= path[0][0]) return [path[0][1], path[0][2], false]; for (let i = 1; i < path.length; i++) if (t < path[i][0]) { const a = path[i - 1], b = path[i], k = (t - a[0]) / (b[0] - a[0]); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k), Math.hypot(b[1] - a[1], b[2] - a[2]) > 0.3]; }
+  const l = path[path.length - 1]; return [l[1], l[2], false]; }
+const runBob = (t, ph = 0) => Math.abs(Math.sin(t * 13 + ph)) * 6;
 function statCard(big, small, x, y, k, col = '#c0281c') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const sc = eBack(clamp(k / 0.25)); ctx.scale(sc, sc); ctx.rotate(-0.04);
   ctx.font = `400 96px ${FONT}`; const w = Math.max(ctx.measureText(big).width, 320) + 70; rect(-w / 2 + 10, -88, w, 190, 'rgba(0,0,0,.35)', null); rect(-w / 2, -98, w, 190, col, INK, 7, 20);
   txt(big, 0, -34, 96, '#fff'); txt(small, 0, 50, 48, '#ffe08a'); ctx.restore(); }
-function shhh(x, y, t, t0, size = 150) { const k = k01(t, t0, t0 + 1.2); if (k <= 0 || k >= 1) return; ctx.save(); ctx.globalAlpha = k < 0.8 ? 1 : (1 - k) * 5; ctx.translate(x, y); ctx.scale(eBack(clamp(k * 4)), eBack(clamp(k * 4))); txt('SHHH!', 0, 0, size, '#fff', { stroke: NAVY, lw: 16 }); ctx.restore();
-  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 3; i++) { const kk = clamp(k * 1.4 - i * 0.2); if (kk <= 0 || kk >= 1) continue; ctx.globalAlpha = 1 - kk; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(x, y, 80 + kk * 520, 0, 7); ctx.stroke(); } ctx.restore(); }
-// helpers kept from the v1 draft
 function gust(x, y, a, k, len = 700, w = 1) { if (k <= 0 || k >= 1) return; ctx.save(); ctx.lineCap = 'round';
   for (let i = 0; i < 9; i++) { const kk = clamp(k * 1.5 - i * 0.05); if (kk <= 0 || kk >= 1) continue; const d = kk * len, off = (i - 4) * 26 * w * (0.4 + kk), cx = x + Math.cos(a) * d - Math.sin(a) * off, cy = y + Math.sin(a) * d + Math.cos(a) * off;
     ctx.globalAlpha = (1 - kk) * 0.95; ctx.strokeStyle = '#fff'; ctx.lineWidth = 10 * w; ctx.beginPath(); ctx.moveTo(cx - Math.cos(a) * 120, cy - Math.sin(a) * 120); ctx.quadraticCurveTo(cx - Math.cos(a) * 40 + Math.sin(a) * 20, cy - Math.sin(a) * 40 - Math.cos(a) * 20, cx, cy); ctx.stroke(); }
   for (let i = 0; i < 3; i++) { const kk = clamp(k * 1.3 - i * 0.18); if (kk <= 0 || kk >= 1) continue; ctx.globalAlpha = 1 - kk; ctx.strokeStyle = '#dff3ff'; ctx.lineWidth = 8 * w; ctx.beginPath(); ctx.arc(x + Math.cos(a) * kk * len * 0.8, y + Math.sin(a) * kk * len * 0.8, 40 + kk * 160 * w, a - 0.7, a + 0.7); ctx.stroke(); }
   ctx.restore(); }
-function ballArc(t, a, b, x0, y0, x1, y1, hgt = 120) { if (t < a || t > b + 0.6) return null; const k = k01(t, a, b), x = lerp(x0, x1, k), y = lerp(y0, y1, k) - Math.sin(k * Math.PI) * hgt; ball(x, y, 26, t * 14); return [x, y]; }
-function net(t, t0) { const p = pulse(t, t0, 0.5); if (p <= 0) return; ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(GX + 150, GY - 160, 70 * p + 10, 0, 7); ctx.stroke(); ctx.restore(); }
-const SQUAT = { bArm: [-95, -60], fArm: [95, 60], bLeg: [-70, 40], fLeg: [80, 50] };
-const KEEP = { bArm: [-150, -160], fArm: [150, 160], bLeg: [-12, -4], fLeg: [12, 4] };
-function keeper(t, o = {}) { const q = CB('trB', Object.assign({ x: GX - 70, y: GY, k: 0.95, f: -1, pose: KEEP, expr: JX.yell }, o), t, 3); return q; }
 // ======================= scenes =======================
 function sceneA(t) { const im = BL[clamp(Math.floor(t * 30), 0, BLN - 1)]; if (im && im.naturalWidth) ctx.drawImage(im, 0, 0, W, H); else { ctx.fillStyle = '#0a0e1a'; ctx.fillRect(0, 0, W, H); } }
-// xcu Bruno "shhh" in front of the dark stadium
-function sceneSH(t, t0) { SHOT.wide(ctx, () => stadium(t), { x: 540, y: 820, zoom: 0.9 }); ctx.fillStyle = 'rgba(4,6,16,.62)'; ctx.fillRect(0, 0, W, H);
-  const k = eBack(k01(t, t0, t0 + 0.35)), push = 1 + (t - t0) * 0.03; CASTIMG.face(ctx, 'bruno', 'shush', 540, 1000, 1150 * k * push, Math.sin(t * 1.5) * 0.02);
-  label('BRUNO', 540, 380, '#ffd0d0', 60); shhh(540, 1500, t, t0 + 0.25, 170); }
-function sceneB(t) { stadium(t, { dave: () => dave(t, { label: false }) }); }
-function sceneDV(t) { stadium(t, { dave: () => dave(t) }); }
+// full-body Bruno "shhh" in the silent, dark stadium
+function shockwave(x, y, t, t0, maxR = 1400) { for (let i = 0; i < 3; i++) { const k = k01(t, t0 + i * 0.12, t0 + i * 0.12 + 0.9); if (k <= 0 || k >= 1) continue; ctx.save(); ctx.globalAlpha = 1 - k; ctx.strokeStyle = i ? '#bfe8ff' : '#fff'; ctx.lineWidth = 26 * (1 - k) + 4; ctx.beginPath(); ctx.arc(x, y, 60 + eOut(k) * maxR, 0, 7); ctx.stroke(); ctx.restore(); } }
+function shhh(x, y, t, t0, size = 150) { const k = k01(t, t0, t0 + 1.2); if (k <= 0 || k >= 1) return; ctx.save(); ctx.globalAlpha = k < 0.8 ? 1 : (1 - k) * 5; ctx.translate(x, y); ctx.scale(eBack(clamp(k * 4)), eBack(clamp(k * 4))); txt('SHHH!', 0, 0, size, '#fff', { stroke: NAVY, lw: 16 }); ctx.restore(); }
+function sceneSH(t, t0) { SHOT.wide(ctx, () => stadium(t, { tf: t0 }), { x: 540, y: 820, zoom: 0.9 }); ctx.fillStyle = 'rgba(4,6,16,.62)'; ctx.fillRect(0, 0, W, H);
+  const k = eBack(k01(t, t0, t0 + 0.35)), push = 1 + (t - t0) * 0.03; shockwave(540, 820, t, t0 + 0.2); spr('bruno', 'shush', 540, 1780, 1250 * k * push, { label: 'BRUNO', labSize: 60, sq: Math.sin(t * 3) * 0.01 }); flushLabels(); shhh(540, 1580, t, t0 + 0.25, 170); }
+// B: the boos become a wind; Pochettino is pushed along the touchline
+function pochB(t) { const k = eIn(k01(t, T.wind, T.PB)), x = lerp(860, 420, k), skid = t >= T.wind; spr('pochettino', 'plead', x, GY, 470, { rot: skid ? -0.16 - Math.sin(t * 9) * 0.03 : 0, label: 'POCHETTINO' }); if (skid) { puff(x + 90, GY - 10, (t * 3) % 1, 0.45); puff(x + 30, GY - 10, (t * 3 + 0.5) % 1, 0.35); } }
+function sceneB(t) { stadium(t, { dave: () => daveSpr(t, { label: false }) }); pochB(t); windFX(t, windK(t) * 0.9, -1, -600, 1700, 350, 1500); }
+function sceneDV(t) { stadium(t, { dave: () => daveSpr(t) }); windFX(t, windK(t), -1, -300, 1400, 450, 1150); if (t >= T.fav) gust(DX - 80, 720, Math.PI * 0.92, k01(t, T.fav + 0.05, T.fav + 1.0), 900, 1.6); }
+// PB: Pochettino blown off his feet, into the tunnel
+function scenePB(t) { stadium(t, { dave: () => daveSpr(t, { label: false }) }); const k = k01(t, T.PB, T.PB + 1.0), x = lerp(560, -60, eIn(k)), y = GY - 260 - Math.sin(k * Math.PI) * 280 + k * -60, s = lerp(470, 200, eIn(k));
+  if (k < 1) spr('pochettino', 'blown', x, y, s, { mid: true, rot: -k * 4.5, label: k < 0.6 ? 'POCHETTINO' : '' }); windFX(t, 1.2, -1, -600, 1600, 400, 1500);
+  if (t >= T.PB + 1.0) popAt(t, T.PB + 1.0, 0.5, 'THUD!', [-60, 860], '#ffd23f', 110); }
 function sceneTUN(t) { ctx.fillStyle = '#07080c'; ctx.fillRect(-500, -500, 2100, 2900); const vx = 540, vy = 900;
   const lk = 0.5 + 0.5 * eOut(k01(t, T.doors, T.doors + 0.4)); const g = ctx.createRadialGradient(vx, vy, 20, vx, vy, 700); g.addColorStop(0, `rgba(255,250,220,${lk})`); g.addColorStop(1, 'rgba(255,250,220,0)'); ctx.fillStyle = g; ctx.fillRect(-500, -500, 2100, 2900);
   ctx.fillStyle = '#1a1c26'; ctx.beginPath(); ctx.moveTo(-500, -300); ctx.lineTo(vx - 150, vy - 230); ctx.lineTo(vx - 150, vy + 230); ctx.lineTo(-500, 2400); ctx.fill(); ctx.beginPath(); ctx.moveTo(1580, -300); ctx.lineTo(vx + 150, vy - 230); ctx.lineTo(vx + 150, vy + 230); ctx.lineTo(1580, 2400); ctx.fill();
   ctx.fillStyle = '#22252f'; ctx.beginPath(); ctx.moveTo(-500, 2400); ctx.lineTo(vx - 150, vy + 230); ctx.lineTo(vx + 150, vy + 230); ctx.lineTo(1580, 2400); ctx.fill();
-  for (let i = 0; i < 6; i++) { const k = i / 6, y = lerp(-300, vy - 230, k); ctx.fillStyle = 'rgba(255,240,200,.5)'; ctx.fillRect(lerp(-500, vx - 150, k) + 40, lerp(-300, vy - 230, k) + 10, lerp(80, 20, k), 8); }
+  for (let i = 0; i < 6; i++) { const k = i / 6; ctx.fillStyle = 'rgba(255,240,200,.5)'; ctx.fillRect(lerp(-500, vx - 150, k) + 40, lerp(-300, vy - 230, k) + 10, lerp(80, 20, k), 8); }
   txt('THIS IS OLD TRAFFORD', 540, 520, 40, 'rgba(255,255,255,.25)', { stroke: false });
   const dk = eOut(k01(t, T.doors, T.doors + 0.35)); for (const sd of [-1, 1]) { ctx.save(); ctx.translate(vx + sd * 150, vy); ctx.scale(1 - dk * 0.85, 1); rect(sd < 0 ? 0 : -150, -230, 150, 460, '#5a1010', INK, 6); ctx.restore(); }
   if (t >= T.doors && t < T.doors + 0.5) popAt(t, T.doors, 0.5, 'BANG!', [540, 700], '#ffd23f', 150);
-  const wk = k01(t, T.doors + 0.1, T.G), walk = (n, dx, ph, k0) => { const kk = clamp(wk * 1.2 - k0), s = 0.55 + kk * 0.95; return CB(n, { x: vx + dx * (0.5 + kk), y: vy + 230 + kk * 900, k: s, pose: P.run(t + ph, 6), expr: n === 'pochettino' ? (t >= T.poch ? 'smug' : 'angry') : 'smug', label: s > 1.05 ? n.toUpperCase() : '', labCol: '#ffd0d0' }, t, ph); };
-  walk('dalot', -260, 0.4, 0.12); walk('cunha', 270, 0.9, 0.08); walk('bruno', -120, 1.3, 0.04); walk('pochettino', 60, 0, 0); }
-// three goals
-function keeperG(t, gs) { const d = eOut(k01(t, gs + 0.1, gs + 0.45)); return keeper(t, { lean: d * -1.0, y: GY - d * 110, expr: d > 0 ? 'shock' : 'smug' }); }
-function sceneG(t) { stadium(t);
-  if (t < T.g2t - 0.15) { keeperG(t, T.g1s); const ck = k01(t, T.G, T.g1s); CB('cunha', { x: lerp(1050, 1300, ck), y: GY, k: 0.97, pose: t < T.g1s + 0.4 ? P.run(t, 14) : P.up, expr: t >= T.g1s + 0.45 ? 'laugh' : 'smug', label: 'CUNHA', labCol: '#ffd0d0' }, t);
-    CB('bruno', { x: 800, y: GY, k: 1, pose: t < T.g1p + 0.3 ? { bArm: [-40, -20], fArm: [40, 20], bLeg: [-30, -10], fLeg: [-60 + pulse(t, T.g1p - 0.05, 0.3) * 70, -30] } : P.up, expr: t >= T.g1s + 0.45 ? 'laugh' : 'smug', label: 'BRUNO', labCol: '#ffd0d0' }, t, 1);
-    if (t < T.g1p) ball(880, GY - 26, 26, 0); ballArc(t, T.g1p, T.g1s - 0.05, 880, GY - 26, 1370, GY - 26, 40); fireBall(t, T.g1s, T.g1s + 0.45, 1370, GY - 26, GX + 120, GY - 220, 90); net(t, T.g1s + 0.45); }
-  else if (t < T.g3s - 0.55) { keeperG(t, T.g2s); const th = k01(t, T.g2t - 0.15, T.g2t);
-    CB('dalot', { x: 760, y: GY, k: 0.97, pose: t < T.g2t + 0.1 ? { bArm: [-175 + th * 30, -170], fArm: [175 - th * 30, 170], bLeg: [-8, -4], fLeg: [8, 4] } : { bArm: [-40, -90], fArm: [60, 110], bLeg: [-8, -4], fLeg: [8, 4] }, expr: 'smug', label: 'DALOT', labCol: '#ffd0d0' }, t, 2);
-    if (t < T.g2t) ball(760, GY - 400, 26, 0); ballArc(t, T.g2t, T.g2p - 0.05, 760, GY - 400, 1060, GY - 26, 60);
-    CB('bruno', { x: 1060, y: GY, k: 1, f: -1, pose: t < T.g2p + 0.3 ? { bArm: [-40, -20], fArm: [40, 20], bLeg: [-30, -10], fLeg: [-60 + pulse(t, T.g2p - 0.05, 0.3) * 70, -30] } : P.up, expr: t >= T.g2s + 0.45 ? 'laugh' : 'smug', label: 'BRUNO', labCol: '#ffd0d0' }, t, 1);
-    ballArc(t, T.g2p, T.g2s - 0.05, 1060, GY - 26, 1390, GY - 26, 30); CB('cunha', { x: 1320, y: GY, k: 0.97, pose: t < T.g2s + 0.4 ? P.run(t, 14) : P.siu, expr: t >= T.g2s + 0.45 ? 'puff' : 'smug', label: 'CUNHA', labCol: '#ffd0d0' }, t);
-    fireBall(t, T.g2s, T.g2s + 0.45, 1390, GY - 26, GX + 120, GY - 300, 120); net(t, T.g2s + 0.45); if (t >= T.g2t - 0.4 && t < T.g2t + 0.3) bubble('QUICK!', 760, GY - 640, 70); }
-  else { keeperG(t, T.g3s); const bk = k01(t, T.g3s - 0.6, T.g3s);
-    CB('bruno', { x: lerp(1050, 1350, bk), y: GY, k: 1, pose: t < T.g3s + 0.4 ? P.run(t, 15) : P.up, hop: t >= T.g3s + 0.5 ? Math.abs(Math.sin(t * 8)) * 50 : 0, expr: t >= T.g3s + 0.45 ? 'laugh' : 'smug', label: 'BRUNO', labCol: '#ffd0d0' }, t, 1);
-    if (t < T.g3s) ball(lerp(1050, 1350, bk) + 80, GY - 26, 26, t * 9); fireBall(t, T.g3s, T.g3s + 0.45, 1430, GY - 26, GX + 120, GY - 160, 70); net(t, T.g3s + 0.45); } }
-// Dalot answers (over his shoulder, looking at Dave): 1 assist; a plastic bottle bounces off his head; deadpan
-function sceneD(t) { const cam = { x: 600, y: 820, z: 1.15 }; SHOT.wide(ctx, () => stadium(t, { dave: () => dave(t) }), { x: cam.x, y: cam.y, zoom: cam.z }); flushLabels();
-  const turned = t >= T.dturn, q = CB('dalot', { x: 250, y: 2160, k: 2.6, f: turned ? 1 : -1, back: !turned, hair: '#4a3020', pose: turned ? P.fold : { bArm: [-20, -10], fArm: [-150, -175], bLeg: [-8, -4], fLeg: [8, 4] }, expr: 'deadpan', tilt: turned ? 0 : pulse(t, T.bonk, 0.25) * 0.2, label: 'DALOT', labCol: '#ffd0d0' }, t, 2);
-  statCard('1 ASSIST', 'the quick throw-in', 640, 1520, k01(t, T.dstat, T.dstat + 0.6));
-  const hp = headTop('dalot', q), sx = 540 + (DX + 40 - cam.x) * cam.z, sy = 960 + (700 - cam.y) * cam.z;
-  if (t >= T.bottle && t < T.bonk) { const k = k01(t, T.bottle, T.bonk); bottle(lerp(sx, hp[0] + 20, k), lerp(sy, hp[1] + 60, k) - Math.sin(k * Math.PI) * 200, k * 12); }
-  if (t >= T.bonk && t < T.bonk + 1.0) { const k = k01(t, T.bonk, T.bonk + 1.0); bottle(hp[0] + 20 + k * 700, hp[1] + 60 - Math.sin(k * Math.PI) * 300 + k * 200, 3 + k * 16); if (k < 0.4) starsAt(hp[0], hp[1] + 40, t, 3, 90, 26); popAt(t, T.bonk, 0.6, 'BONK!', [hp[0] + 160, hp[1] - 40], '#ffd23f', 110); }
-  if (turned) bubble('…', 760, 1220, 90, { pop: k01(t, T.dturn, T.dturn + 0.3) }); }
-function bottle(x, y, rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rect(-16, -40, 32, 70, 'rgba(170,220,255,.85)', INK, 4, 8); rect(-9, -56, 18, 18, '#3b82f6', INK, 3, 3); rect(-16, -14, 32, 20, '#fff', null); ctx.restore(); }
-// Cunha answers (low): 2 goals in 10 minutes; his puff blows Dave's sign away
-function sceneC(t) { stadium(t, { dave: () => { dave(t); flyingSign(t); } }); const puffing = t >= T.cpuff && t < T.cpuff + 1.4;
-  const q = CB('cunha', { x: 820, y: GY, k: 1.05, pose: puffing ? SQUAT : { bArm: [-30, -10], fArm: [-150, -175], bLeg: [-8, -4], fLeg: [8, 4] }, expr: puffing ? 'puff' : t >= T.cpuff + 1.4 ? 'laugh' : 'smug', sq: puffing ? 0.06 : 0, label: 'CUNHA', labCol: '#ffd0d0' }, t);
-  const fp = faceAt('cunha', q); if (t >= T.cpuff) gust(fp[0] - 40, fp[1] - 20, Math.atan2(700 - fp[1], DX - fp[0]), k01(t, T.cpuff + 0.05, T.cpuff + 1.2), 900, 1.5); }
-// Bruno answers (cu): 1 goal + 2 assists, Player of the Match; SHHH; Dave whistles
-function sceneBR(t) { stadium(t, { dave: () => dave(t) }); const sh = t >= T.bsh;
-  const q = CB('bruno', { x: 900, y: GY, k: 1.1, pose: sh ? { bArm: [-20, -10], fArm: [-120, -170], bLeg: [-8, -4], fLeg: [8, 4] } : P.siu, expr: sh ? 'shush' : 'smug', label: 'BRUNO', labCol: '#ffd0d0' }, t, 1);
-  const fp = faceAt('bruno', q); if (sh) shhh(fp[0] - 260, fp[1] - 320, t, T.bsh + 0.1, 130); }
-// 53': Cunha's high boot on Rudoni; pen; 3-1
-function scenePEN(t) { stadium(t); const bk = pulse(t, T.boot - 0.1, 0.5), fall = eOut(k01(t, T.boot + 0.1, T.boot + 0.5)), pr = k01(t, T.pen - 0.6, T.pen), done = t >= T.boot + 0.8;
-  keeper(t, { kitX: { shirt: '#ffd23f', sleeve: '#ffd23f', shorts: '#ffd23f' }, lean: eOut(k01(t, T.pen + 0.1, T.pen + 0.45)) * 1.0, y: GY - eOut(k01(t, T.pen + 0.1, T.pen + 0.45)) * 110, expr: t >= T.pen + 0.45 ? 'cry' : 'smug' });
-  if (!done) { CB('cov', { x: 1180, y: GY - Math.sin(fall * Math.PI) * 60, k: 0.97, lean: fall * 1.3, pose: fall > 0 ? P.up : P.run(t, 12), expr: fall > 0 ? 'shock' : 'smug', label: 'RUDONI', labCol: '#bfe8ff' }, t, 2);
-    CB('cunha', { x: 960, y: GY, k: 0.97, pose: { bArm: [-60, -30], fArm: [60, 40], bLeg: [-30, -10], fLeg: [-40 - bk * 130, -20] }, expr: bk > 0.2 ? 'shock' : 'smug', label: 'CUNHA', labCol: '#ffd0d0' }, t); if (t >= T.boot && t < T.boot + 0.6) starsAt(1180, GY - 330, t, 4, 70, 22); }
-  else { CB('ref', { x: 900, y: GY, k: 0.95, pose: { bArm: [-20, -10], fArm: [100, 95], bLeg: [-8, -4], fLeg: [8, 4] }, expr: 'point', label: '' }, t, 3);
-    CB('cov', { x: lerp(1250, 1440, pr), y: GY, k: 0.97, pose: t < T.pen ? P.run(t, 13) : t < T.pen + 0.5 ? { bArm: [-60, -30], fArm: [60, 40], bLeg: [-30, -10], fLeg: [-70 + pulse(t, T.pen - 0.08, 0.3) * 80, -40] } : P.up, expr: t >= T.pen + 0.45 ? 'tongue' : 'smug', label: 'RUDONI', labCol: '#bfe8ff' }, t, 2);
-    if (t < T.pen) ball(1510, GY - 26, 26, 0); ballArc(t, T.pen, T.pen + 0.45, 1510, GY - 26, GX + 120, GY - 200, 70); net(t, T.pen + 0.45); } }
-// the four SHHH (2x2 split of faces)
-function sceneSH4(t) { const P4 = [['bruno', 'shush', 'BRUNO'], ['cunha', 'shush', 'CUNHA'], ['pochettino', 'shush', 'POCHETTINO'], ['dalot', 'deadpan', 'DALOT']];
-  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H);
-  P4.forEach(([n, e, lab], i) => { const x = (i % 2) * 540, y = 200 + Math.floor(i / 2) * 760, k = eBack(k01(t, T.SH4 + i * 0.12, T.SH4 + i * 0.12 + 0.3)); ctx.save(); ctx.beginPath(); ctx.rect(x + 8, y + 8, 524, 744); ctx.clip();
-    const g = ctx.createRadialGradient(x + 270, y + 380, 40, x + 270, y + 380, 500); g.addColorStop(0, i % 2 ? '#2a3c7a' : '#8b1414'); g.addColorStop(1, '#0b0e18'); ctx.fillStyle = g; ctx.fillRect(x, y, 540, 760);
-    if (k > 0) { CASTIMG.face(ctx, n, e, x + 270, y + 400 + (1 - k) * 200, 640 * Math.max(0.01, k), Math.sin(t * 3 + i) * 0.03); if (n === 'dalot' && t >= T.SH4 + 0.7) bubble('…', x + 400, y + 170, 70); }
-    ctx.restore(); label(lab, x + 270, y + 740, '#ffd0d0', 52); });
-  flushLabels(); shhh(540, 960, t, T.SH4 + 0.4, 210); }
-// Pochettino's first win, through Dave's phone
-function scenePO(t, cam) { SHOT.wide(ctx, () => { stadium(t); CB('pochettino', { x: 900, y: GY, k: 1.05, pose: { bArm: [-120 + Math.sin(t * 9) * 50, -90], fArm: [120 + Math.sin(t * 9 + 2) * 50, 90], bLeg: [-20 + Math.sin(t * 9) * 25, -4], fLeg: [20 - Math.sin(t * 9) * 25, 4] }, hop: Math.abs(Math.sin(t * 4.5)) * 40, lean: Math.sin(t * 4.5) * 0.12, expr: 'cringe', label: 'POCHETTINO', labCol: '#ffe08a' }, t);
-    if (t >= T.cough && t < T.cough + 1.0) bubble('*cough*', 1130, 900, 60, { pop: k01(t, T.cough, T.cough + 0.25) }); }, cam); flushLabels();
+  const wk = k01(t, T.doors + 0.1, T.G), walk = (n, dx, ph, k0) => { const kk = clamp(wk * 1.2 - k0), s = 160 + kk * 560; spr(n, 'run', vx + dx * (0.4 + kk * 1.1), vy + 230 + kk * 700, s, { flip: n === 'bruno', hop: runBob(t, ph) * kk * 2, label: s > 520 ? n.toUpperCase() : '' }); };
+  walk('dalot', -300, 0.4, 0.15); walk('cunha', 300, 0.9, 0.1); walk('bruno', -160, 1.3, 0.05);
+  // Pochettino, blown in, picks himself up in front of the camera
+  const pk = k01(t, T.TUN, T.TUN + 0.5); if (t < T.poch - 0.2) spr('pochettino', 'blown', 540, 1500 - 120 * eOut(pk), 760, { mid: true, rot: 1.4 - pk * 1.2, label: '' });
+  else spr('pochettino', 'clap', 560, 1880, 1000, { sq: pulse(t, T.poch - 0.2, 0.3) * 0.06, label: 'POCHETTINO' }); }
+// ======== G1 8': Bruno's chipped ball over the line; Cunha in behind; finish past Rushworth
+const B1S = [[T.G, T.g1p, -6.0, 18.6, 0.15, -6.2, 21.0, 0.15, 0], [T.g1p, T.g1r, -6.2, 21.0, 0.15, 0.9, 33.8, 0.3, 6.5], [T.g1r, T.g1s, 0.9, 33.8, 0.3, 1.1, 34.6, 0.15, 0], [T.g1s, GOALT[0], 1.1, 34.6, 0.15, -2.6, 40.4, 0.55, 0], [GOALT[0], T.R1, -2.6, 40.4, 0.55, -2.7, 41.3, 0.2, 0]];
+function sceneG1(t) { camAt(t, [[T.G, -4.5, 11.5], [T.g1p + 0.1, -4, 13.5], [T.g1r - 0.1, 0, 26.5], [T.g1s + 0.4, -0.8, 28.0], [T.R1, -1, 28.5]]); pitchTV(t, t); goalTV(t, GOALT[0], { bx: -2.6 });
+  const bp = travel(t, [[T.G, -6.6, 18.2], [T.g1p - 0.1, -6.6, 20.6], [T.g1p + 0.5, -6.4, 21.2], [T.R1, -5, 24]]); actor('bruno', t >= T.g1p - 0.15 && t < T.g1p + 0.45 ? 'chip' : 'run', bp[0], bp[1], { hop: t < T.g1p ? runBob(t) : 0, label: t < T.g1r ? 'BRUNO' : '' });
+  const cp = travel(t, [[T.G, 4.6, 27.6], [T.g1r, 1.3, 34.0], [T.g1s, 1.0, 34.5], [T.R1, -1.5, 36.5]]), cpose = t >= T.g1s - 0.1 && t < T.g1s + 0.4 ? 'shoot' : t >= GOALT[0] + 0.1 ? 'slide' : 'run';
+  actor('cunha', cpose, cp[0], cp[1], { hop: cpose === 'run' ? runBob(t, 1) : 0, label: 'CUNHA' });
+  const dz = lerp(30.2, 29.0, k01(t, T.G, T.g1p + 0.4)); [[-6, 0], [-2.4, 1], [1.8, 2], [5.4, 3]].forEach(([x, i]) => defender(x + Math.sin(t * 2 + i) * 0.2 - (t > T.g1p ? (t - T.g1p) * 0.6 : 0), dz + (t > T.g1p ? (t - T.g1p) * 2.2 : 0), t, { run: t > T.g1p, f: -1 }));
+  const dv = k01(t, T.g1s + 0.12, T.g1s + 0.45); actor('keeper', dv > 0 ? (t > GOALT[0] + 0.6 ? 'down' : 'diveR') : 'ready', 0.3 + dv * 1.6, 38.8, { h: dv > 0 && t <= GOALT[0] + 0.6 ? 0.6 * Math.sin(dv * Math.PI) + 0.3 : 0, mid: dv > 0 && t <= GOALT[0] + 0.6, k: dv > 0 ? 0.7 : 1 });
+  ballTV(t, B1S, [T.g1s, GOALT[0]]); qFlush(); goalFrontTV(); }
+// ======== G2 10': Dalot's quick throw-in, Bruno's low cut-back, Cunha rifles home
+const B2S = [[T.G2, T.g2t + 0.1, -34.4, 29.6, 2.6, -34.4, 29.6, 2.6, 0], [T.g2t + 0.1, T.g2c, -34.4, 29.6, 2.6, -17.6, 36.6, 0.15, 1.5], [T.g2c, T.g2p, -17.6, 36.6, 0.15, -17.2, 37.0, 0.15, 0], [T.g2p, T.g2s, -17.2, 37.0, 0.15, -2.2, 31.4, 0.15, 0], [T.g2s, GOALT[1], -2.2, 31.4, 0.15, 2.9, 40.4, 1.5, 0.3], [GOALT[1], T.C, 2.9, 40.4, 1.5, 3.0, 41.4, 0.2, 0]];
+function sceneG2(t) { camAt(t, [[T.G2, -33, 21], [T.g2t + 0.3, -31, 21.5], [T.g2c, -17, 27], [T.g2p + 0.25, -5, 24.5], [T.g2s + 0.3, -1.0, 25.5], [T.C, -0.5, 27]]); pitchTV(t, t); goalTV(t, GOALT[1], { bx: 2.9 });
+  actor('dalot', t < T.g2t + 0.1 ? 'throw' : t < T.g2t + 0.9 ? 'throwrel' : 'fist', -35.0, 29.6, { label: 'DALOT', sq: pulse(t, T.g2t, 0.25) * 0.08 });
+  const bp = travel(t, [[T.G2, -21.5, 33.0], [T.g2c, -17.8, 36.4], [T.g2p, -17.5, 36.8], [T.C, -15.5, 36.0]]); actor('bruno', t >= T.g2p - 0.12 && t < T.g2p + 0.4 ? 'shoot' : 'run', bp[0], bp[1], { flip: t >= T.g2p - 0.12, hop: t < T.g2c ? runBob(t) : 0, label: 'BRUNO' });
+  const cp = travel(t, [[T.G2, 3.2, 27.4], [T.g2s - 0.05, -2.0, 31.0], [T.C, -0.5, 33.5]]), cpose = t >= T.g2s - 0.1 && t < T.g2s + 0.4 ? 'shoot' : t >= GOALT[1] + 0.1 ? 'puff' : 'run';
+  actor('cunha', cpose, cp[0], cp[1], { hop: cpose === 'run' ? runBob(t, 1) : 0, label: 'CUNHA' });
+  [[-9.5, 34.5], [-4.5, 33.0], [4.0, 34.0], [-13.5, 37.2]].forEach(([x, z], i) => defender(x - k01(t, T.g2c, T.g2s) * 2 * (i % 2 ? 1 : -0.5), z, t, { run: t > T.g2c, f: i % 2 ? 1 : -1 }));
+  const dv = k01(t, T.g2s + 0.15, T.g2s + 0.45); actor('keeper', dv > 0 ? (t > GOALT[1] + 0.6 ? 'down' : 'diveR') : 'ready', -1.2 + dv * 2.6, 39.0, { h: dv > 0 && t <= GOALT[1] + 0.6 ? 0.8 * Math.sin(dv * Math.PI) + 0.3 : 0, mid: dv > 0 && t <= GOALT[1] + 0.6, k: dv > 0 ? 0.7 : 1 });
+  ballTV(t, B2S, [T.g2s, GOALT[1]]); qFlush(); goalFrontTV();
+  if (t >= T.g2t - 0.1 && t < T.g2c) { const p = pj(-35, 29.6, 3.6); bubble('QUICK!', Math.max(220, p[0]), p[1] - 40, 70, { pop: k01(t, T.g2t - 0.1, T.g2t + 0.15) }); } }
+// ======== G3 30': Bruno, from a tight angle by the byline
+const B3S = [[T.G3, T.g3s, 13.0, 31.0, 0.15, 9.6, 37.7, 0.15, 0], [T.g3s, GOALT[2], 9.6, 37.7, 0.15, 3.2, 40.3, 2.15, 0.3], [GOALT[2], T.BR, 3.2, 40.3, 2.15, 3.1, 41.4, 0.2, 0]];
+function sceneG3(t) { camAt(t, [[T.G3, 12, 21.5], [T.g3s, 7, 26], [GOALT[2] + 0.3, 6, 27], [T.BR, 5.5, 27.5]]); pitchTV(t, t); goalTV(t, GOALT[2], { bx: 3.2 });
+  const bp = travel(t, [[T.G3, 13.6, 30.6], [T.g3s - 0.05, 10.1, 37.4], [T.BR, 9.3, 37.9]]), bpose = t >= T.g3s - 0.12 && t < T.g3s + 0.4 ? 'shoot' : t >= GOALT[2] + 0.1 ? 'shush' : 'run';
+  actor('bruno', bpose, bp[0], bp[1], { flip: true, hop: bpose === 'run' ? runBob(t) : 0, label: 'BRUNO' });
+  defender(lerp(12.5, 9.0, k01(t, T.G3, T.g3s)), lerp(33.5, 38.6, k01(t, T.G3, T.g3s)), t, { run: t < T.g3s, f: -1 }); defender(-1.0, 35.5, t, {}); defender(5.0, 37.0, t, { run: true });
+  const dv = k01(t, T.g3s + 0.1, GOALT[2]); actor('keeper', t > GOALT[2] + 0.1 ? 'down' : dv > 0 ? 'diveR' : 'ready', 2.0 + dv * 0.8, 39.4, { h: dv > 0 && t <= GOALT[2] + 0.1 ? 0.7 * dv : 0, mid: dv > 0 && t <= GOALT[2] + 0.1, k: dv > 0 && t <= GOALT[2] + 0.1 ? 0.7 : 1 });
+  ballTV(t, B3S, [T.g3s, GOALT[2]]); qFlush(); goalFrontTV(); }
+// R1: the goal roar blows back up into the stand: Dave is knocked backwards, hat flies
+function sceneR1(t) { stadium(t, { dave: () => daveSpr(t) }); gust(560, 1500, -Math.PI / 2, k01(t, T.R1, T.R1 + 0.9), 900, 1.8); windFX(t, 0.6, 1, -300, 1400, 400, 1200, false); }
+// C: Cunha (2 goals in 10 minutes) puffs; the sign flies
+function sceneC(t) { stadium(t, { dave: () => { daveSpr(t); flyingSign(t); } }); const puffing = t >= T.cpuff - 0.2;
+  spr('cunha', puffing ? 'puff' : 'slide', 860, GY, 560, { sq: puffing && t < T.cpuff + 1.3 ? 0.04 + Math.sin(t * 30) * 0.02 : 0, label: 'CUNHA' });
+  if (t >= T.cpuff) gust(760, 1000, Math.atan2(720 - 1000, DX - 760), k01(t, T.cpuff + 0.05, T.cpuff + 1.2), 900, 1.5); }
+// BR: Bruno's SHHH is a shockwave that FREEZES the stadium; a pigeon drops out of the sky; Dave whistles
+function pigeon(x, y, rot, flap) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = '#9aa3b5'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(0, 0, 46, 28, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(40, -20, 18, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffb020'; ctx.beginPath(); ctx.moveTo(56, -22); ctx.lineTo(72, -16); ctx.lineTo(56, -12); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(44, -24, 6, 0, 7); ctx.fill(); ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(45, -24, 2.5, 0, 7); ctx.fill();
+  ctx.fillStyle = '#7d8698'; ctx.beginPath(); ctx.ellipse(-6, -14, 34, 14, -0.4 - flap, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function sceneBR(t) { const fr = t >= T.bsh + 0.15, tf = fr ? T.bsh + 0.15 : t; stadium(t, { tf, dave: () => daveSpr(t) });
+  if (fr) { const k = clamp(k01(t, T.bsh + 0.15, T.bsh + 0.45)); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 0.85 * k; ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#9cc2ff'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  const sh = t >= T.bsh; spr('bruno', sh ? 'shush' : 'complain', 830, GY, 620, { sq: pulse(t, T.bsh, 0.25) * 0.06, label: 'BRUNO' });
+  if (sh) shockwave(800, 1000, t, T.bsh, 1600);
+  if (t >= T.pigeon) { const k = k01(t, T.pigeon, T.pigeon + 0.6), land = t >= T.pigeon + 0.6; pigeon(DX + 250, lerp(250, 980, eIn(k)), land ? 0.1 : k * 3, 0); if (land) popAt(t, T.pigeon + 0.6, 0.5, 'PLOP.', [DX + 250, 900], '#fff', 80); } else if (!sh || !fr) pigeon(DX + 250 + (t - T.BR) * 80, 250, 0, Math.sin(t * 30) * 0.6);
+  if (fr) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); txt('FROZEN', 540, 300, 70, '#bfe8ff', { stroke: NAVY, lw: 10, alpha: k01(t, T.bsh + 0.15, T.bsh + 0.4) }); ctx.restore(); } }
+// PEN: Cunha's high boot on Rudoni (side view), then the penalty (TV camera)
+function scenePEN(t) { stadium(t); const hit = t >= T.boot, fall = k01(t, T.boot + 0.05, T.boot + 0.6);
+  spr('cunha', hit ? 'highboot' : 'run', 560, GY, 560, { label: 'CUNHA', sq: pulse(t, T.boot, 0.2) * 0.05 });
+  const rx = hit ? 840 + fall * 120 : lerp(1100, 860, k01(t, T.PEN, T.boot)); spr('rudoni', hit ? 'fall' : 'run', rx, GY - (hit ? Math.sin(fall * Math.PI) * 120 : 0), 560, { flip: !hit, label: 'RUDONI' });
+  if (hit && t < T.boot + 0.6) starsAt(rx, GY - 420, t, 4, 70, 22); }
+const BPS = [[T.PK, T.pen, 0, 29, 0.15, 0, 29, 0.15, 0], [T.pen, PENG, 0, 29, 0.15, -2.8, 40.3, 0.9, 0.2], [PENG, T.SH4, -2.8, 40.3, 0.9, -2.9, 41.3, 0.2, 0]];
+function scenePK(t) { camAt(t, [[T.PK, 1.4, 21.0], [T.pen, 0.5, 23.0], [T.SH4, 0, 24.5]]); pitchTV(t, t); goalTV(t, PENG, { bx: -2.8 });
+  const rp = travel(t, [[T.PK, 2.4, 26.4], [T.pen - 0.05, 0.6, 28.6], [T.SH4, 0.3, 29.6]]); actor('rudoni', t >= T.pen - 0.1 && t < T.pen + 0.45 ? 'pen' : t >= PENG ? 'celeb' : 'run', rp[0], rp[1], { label: 'RUDONI', hop: t < T.pen - 0.1 ? runBob(t) : 0 });
+  const dv = k01(t, T.pen + 0.08, T.pen + 0.4); ukeeper(0.2 + dv * 1.6, 39.6, t, dv); ballTV(t, BPS); qFlush(); goalFrontTV(); }
+// SH4: the four answers in a row, full bodies
+function sceneSH4(t) { const tf = T.SH4 + 0.4; stadium(t, { tf, dave: () => daveSpr(t, { label: false }) }); const L4 = [['cunha', 'puff', 301, 'CUNHA'], ['bruno', 'shush', 646, 'BRUNO'], ['pochettino', 'shush', 883, 'POCH'], ['dalot', 'deadpan', 1049, 'DALOT']];
+  L4.forEach(([n, p, x, lab, fl], i) => { const k = eBack(k01(t, T.SH4 + i * 0.12, T.SH4 + i * 0.12 + 0.3)); if (k <= 0) return; spr(n, p, x, GY + 60, 520 * Math.max(0.05, k), { flip: fl, label: lab }); if (n === 'dalot' && t >= T.SH4 + 0.8) bubble('…', x - 40, GY - 640, 70); });
+  if (t >= T.SH4 + 0.4) gust(301, GY - 380, -Math.PI * 0.75, k01(t, T.SH4 + 0.4, T.SH4 + 1.4), 700, 1.2); }
+// PO: Pochettino's first win, filmed on Dave's phone: an awkward two-pose dad dance
+function scenePO(t, cam) { SHOT.wide(ctx, () => { stadium(t, { dave: () => daveSpr(t, { label: false }) }); const ph = Math.floor((t - T.PO) * 3) % 2;
+  spr('pochettino', ph ? 'dance2' : 'dance1', 900, GY, 520, { hop: Math.abs(Math.sin(t * 9.4)) * 40, rot: Math.sin(t * 4.7) * 0.08, label: 'POCHETTINO' });
+  if (t >= T.cough && t < T.cough + 1.0) bubble('*cough*', 1130, 900, 60, { pop: k01(t, T.cough, T.cough + 0.25) }); }, cam); flushLabels();
   statCard('FIRST WIN', 'in game 5', 540, 1480, k01(t, T.pstat, T.pstat + 0.6), NAVY);
-  // phone UI
   ctx.save(); ctx.strokeStyle = '#0c0c10'; ctx.lineWidth = 90; ctx.beginPath(); ctx.roundRect(20, 20, W - 40, H - 40, 110); ctx.stroke(); ctx.restore();
   if (Math.floor(t * 2) % 2 === 0) { ctx.fillStyle = '#ff2d2d'; ctx.beginPath(); ctx.arc(130, 140, 18, 0, 7); ctx.fill(); }
-  const sec = Math.floor(t - T.rec); txt(`REC 00:0${clamp(sec, 0, 9)}`, 250, 142, 42, '#fff', { lw: 5 }); txt('2x', 960, 142, 42, '#fff', { lw: 5 });
-  ctx.save(); ctx.strokeStyle = '#ffd23f'; ctx.lineWidth = 6; const bx = 540 + (900 - cam.x) * cam.zoom, by = 960 + (GY - 300 - cam.y) * cam.zoom, bw = 210; for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { ctx.beginPath(); ctx.moveTo(bx + sx * bw, by + sy * (bw + 120) - sy * 50); ctx.lineTo(bx + sx * bw, by + sy * (bw + 120)); ctx.lineTo(bx + sx * bw - sx * 50, by + sy * (bw + 120)); ctx.stroke(); } ctx.restore(); }
-// twist: Dave's new sign
-function sceneTW(t) { stadium(t, { dave: () => dave(t) }); }
-function sceneRUN(t) { stadium(t); const k = k01(t, T.RUN, T.VIP); [['pochettino', 0], ['bruno', 1], ['cunha', 2], ['dalot', 3]].forEach(([n, i]) => { const x = 1250 + i * 170 - eOut(k) * 1700; if (x < -300) return; CB(n, { x, y: GY, k: 0.9, f: -1, pose: P.run(t + i, 22), lean: -0.2, expr: 'shock', label: i < 2 ? n.toUpperCase() : '' }, t, i); speedStreaks(x + 80, GY - 200, 1, t, 4, 160); puff(x + 60, GY - 10, ((t * 3 + i * 0.3) % 1), 0.4); }); }
-function sceneVIP(t) { stadium(t); }
+  const sec = Math.floor(t - T.rec); txt(`REC 00:0${clamp(sec, 0, 9)}`, 250, 142, 42, '#fff', { lw: 5 }); txt('2x', 960, 142, 42, '#fff', { lw: 5 }); }
+// TW: Dave's new sign
+function sceneTW(t) { stadium(t, { dave: () => daveSpr(t) }); if (t >= T.boom) windFX(t, 1.3, -1, -300, 1400, 450, 1150); }
+// RUN → the STORM: the boo-wind blows the whole team, the manager, the keeper and the goal into the tunnel
+const FLY = [['bruno', 0.0, 560], ['cunha', 0.3, 540], ['pochettino', 0.6, 560], ['dalot', 0.9, 540], ['keeper', 1.2, 480], ['rudoni', 1.45, 480]];
+function sceneRUN(t) { stadium(t, { noGoal: true, dave: () => daveSpr(t, { label: false }) }); const t0 = T.RUN;
+  const gk = k01(t, t0 + 1.1, t0 + 2.6); if (gk < 1) goalSide(lerp(GX - 300, -100, eIn(gk)), -gk * 5, GY + 200 - Math.sin(gk * Math.PI) * 300);
+  FLY.forEach(([n, d, s], i) => { const k = k01(t, t0 + d, t0 + d + 1.5); if (k <= 0 || k >= 1) return; const x = lerp(1500, -60, eIn(k)), y = lerp(GY + 250 - (i % 2) * 90, 990, k * k) - Math.sin(k * Math.PI) * (120 + (i % 3) * 60), sc = k > 0.8 ? lerp(1, 0.4, (k - 0.8) / 0.2) : 1;
+    spr(n, 'blown', x, y, s * sc, { mid: true, rot: -0.35 - Math.sin(k * 9 + i) * 0.45 - (k > 0.75 ? (k - 0.75) * 8 : 0), label: k < 0.7 && i < 4 ? n.toUpperCase() : '' }); });
+  windFX(t, 1.1, -1, -600, 1700, 350, 1500); }
+function sceneVIP(t) { stadium(t, { noGoal: true }); if (t < T.VIP + 1.2) windFX(t, 0.6 * (1 - k01(t, T.VIP, T.VIP + 1.2)), -1, -300, 1400, 400, 1300, false); }
 // ======================= camera =======================
 function frame(t) { const dr = Math.sin(t * 1.3) * 8;
   if (t < T.SH) sceneA(t);
   else if (t < T.B) { if (t < T.rew) sceneSH(t, T.SH); else { SHOT.wide(ctx, () => sceneB(t), { x: 600, y: 860, zoom: 0.75 }); } }
-  else if (t < T.DV) SHOT.high(ctx, () => sceneB(t), { x: lerp(500, 640, k01(t, T.B, T.DV)) + dr, y: lerp(980, 860, k01(t, T.B, T.DV)), zoom: lerp(0.62, 0.78, eIO(k01(t, T.B, T.DV))), rot: -0.03 });
-  else if (t < T.TUN) SHOT.cu(ctx, () => sceneDV(t), { x: DX + 50 + dr, y: 760 + pulse(t, T.fav, 0.3) * 10, zoom: lerp(1.9, 2.2, eIO(k01(t, T.DV, T.TUN))) + pulse(t, T.fav, 0.4) * 0.15 });
+  else if (t < T.DV) SHOT.high(ctx, () => sceneB(t), { x: lerp(560, 640, k01(t, T.B, T.DV)) + dr, y: lerp(1000, 960, k01(t, T.B, T.DV)), zoom: lerp(0.66, 0.8, eIO(k01(t, T.B, T.DV))), rot: -0.03 });
+  else if (t < T.PB) SHOT.cu(ctx, () => sceneDV(t), { x: DX + 40 + dr, y: 820 + pulse(t, T.fav, 0.3) * 10, zoom: lerp(1.55, 1.8, eIO(k01(t, T.DV, T.PB))) + pulse(t, T.fav, 0.4) * 0.15 });
+  else if (t < T.TUN) SHOT.wide(ctx, () => scenePB(t), { x: lerp(560, 300, k01(t, T.PB, T.TUN)), y: 1080, zoom: 0.85 });
   else if (t < T.G) SHOT.low(ctx, () => sceneTUN(t), { x: 540, y: 1250, zoom: 0.88, lift: 0 });
-  else if (t < T.D) SHOT.wide(ctx, () => sceneG(t), { x: (t < T.g2t - 0.15 ? lerp(1000, 1350, k01(t, T.G, T.g1s + 0.4)) : t < T.g3s - 0.55 ? lerp(1000, 1350, k01(t, T.g2t - 0.3, T.g2s + 0.4)) : lerp(1250, 1450, k01(t, T.g3s - 0.6, T.g3s + 0.4))) + dr, y: GY - 420, zoom: 0.78 });
-  else if (t < T.C) sceneD(t);
-  else if (t < T.BR) SHOT.low(ctx, () => sceneC(t), { x: 720 + dr, y: 1150, zoom: 1.1, lift: 120 });
-  else if (t < T.PEN) SHOT.cu(ctx, () => sceneBR(t), { x: 780 + dr, y: 1050, zoom: lerp(1.3, 1.45, k01(t, T.BR, T.PEN)) });
-  else if (t < T.SH4) SHOT.dutch(ctx, () => scenePEN(t), { x: (t < T.boot + 0.8 ? 1080 : 1450) + dr, y: GY - 400, zoom: 0.92, rot: 0.1 });
-  else if (t < T.PO) sceneSH4(t);
-  else if (t < T.TW) scenePO(t, { x: 920 + Math.sin(t * 2.3) * 14, y: GY - 330 + Math.cos(t * 1.9) * 10, zoom: 1.5 });
-  else if (t < T.RUN) SHOT.cu(ctx, () => sceneTW(t), { x: DX + 40 + dr, y: 740 + pulse(t, T.boom, 0.4) * 20, zoom: lerp(1.8, 2.3, eIO(k01(t, T.sign2, T.boom))) - pulse(t, T.boom, 0.5) * 0.5 });
-  else if (t < T.VIP) SHOT.wide(ctx, () => sceneRUN(t), { x: lerp(1100, 500, k01(t, T.RUN, T.VIP)) + dr, y: 1150, zoom: 1.0 });
+  else if (t < T.R1) sceneG1(t);
+  else if (t < T.G2) SHOT.cu(ctx, () => sceneR1(t), { x: DX + 30, y: 820, zoom: 1.6 + pulse(t, T.R1, 0.5) * 0.1, });
+  else if (t < T.C) sceneG2(t);
+  else if (t < T.G3) SHOT.low(ctx, () => sceneC(t), { x: 700 + dr, y: 1150, zoom: 1.0, lift: 120 });
+  else if (t < T.BR) sceneG3(t);
+  else if (t < T.PEN) SHOT.wide(ctx, () => sceneBR(t), { x: 700 + dr, y: 1050, zoom: 0.95 });
+  else if (t < T.PK) SHOT.dutch(ctx, () => scenePEN(t), { x: 740 + dr, y: GY - 330, zoom: 1.05, rot: 0.1 });
+  else if (t < T.SH4) scenePK(t);
+  else if (t < T.PO) SHOT.wide(ctx, () => sceneSH4(t), { x: 600, y: 1180, zoom: 1.0 });
+  else if (t < T.TW) scenePO(t, { x: 920 + Math.sin(t * 2.3) * 14, y: GY - 330 + Math.cos(t * 1.9) * 10, zoom: 1.45 });
+  else if (t < T.RUN) SHOT.cu(ctx, () => sceneTW(t), { x: DX + 40 + dr, y: 800 + pulse(t, T.boom, 0.4) * 20, zoom: lerp(1.6, 2.0, eIO(k01(t, T.sign2, T.boom))) - pulse(t, T.boom, 0.5) * 0.4 });
+  else if (t < T.VIP) SHOT.wide(ctx, () => sceneRUN(t), { x: lerp(820, 380, k01(t, T.RUN, T.VIP)) + dr, y: 1250, zoom: 0.95 });
   else if (t < T.LOOP) { const k = eIO(k01(t, T.VIP, T.VIP + 2.6)); SHOT.high(ctx, () => sceneVIP(t), { x: lerp(700, 220, k), y: lerp(1150, 640, k), zoom: lerp(0.62, 2.7, k), rot: lerp(0.05, 0, k) }); }
   else sceneSH(t, T.LOOP);
   flushLabels(); }
 // ======================= HUD =======================
-const MIN = [[T.G, "8'"], [T.g2t - 0.15, "10'"], [T.g3s - 0.55, "30'"], [T.D, 'HT'], [T.PEN, "53'"], [T.PO, 'FT']];
-function scoreBug(t) { if (t < T.G || t >= T.TW || (t >= T.SH4 && t < T.PO)) return; const u = GOALT.filter(a => t >= a).length, m = t >= T.pen + 0.45 ? 1 : 0, hit = [...GOALT, T.pen + 0.45].find(a => t >= a && t < a + 0.45);
-  const pk = 1 + (hit ? pulse(t, hit, 0.45) * 0.25 : 0), yy = t >= T.PO ? 330 : 250; ctx.save(); ctx.translate(540, yy); ctx.scale(pk, pk); rect(-380, -70, 760, 140, '#0f1530', '#f2c230', 7, 16); txt('MAN UTD', -235, 18, 54, '#fff'); txt(`${u} – ${m}`, 0, 26, 120, '#ffd23f'); txt('COVENTRY', 240, 18, 50, '#bfe8ff'); ctx.restore();
-  let lab = "8'", a0 = T.G; for (const [a, s] of MIN) if (t >= a) { lab = s; a0 = a; } const mk = 1 + pulse(t, a0, 0.4) * 0.35; ctx.save(); ctx.translate(540, yy + 112); ctx.scale(mk, mk); rect(-80, -36, 160, 72, '#c0281c', INK, 5, 36); txt(lab, 0, 20, 58, '#fff'); ctx.restore(); }
-const CAPS = [[T.B + 0.2, T.DV - 0.1, 'Kick-off delayed by fan protests.'], [GOALT[0] + 0.05, T.g2t - 0.2, "Cunha! (assist: Bruno)"], [GOALT[1] + 0.05, T.g3s - 0.6, 'Cunha again! (assist: Bruno)'], [GOALT[2] + 0.05, T.D - 0.05, 'Bruno! 3–0'],
-  [T.PEN + 0.1, T.pen - 0.2, "53'. High boot. Penalty."], [T.pen + 0.5, T.SH4, 'Rudoni scores. 3–1'], [T.boom - 1.0, T.RUN, 'Fact: still in the relegation zone.'], [T.VIP + 2.0, T.LOOP, 'Only their 2nd league win.']];
-function cap(s, k) { card(s, 540, 1560, Math.min(68, 1400 / s.length + 22), { pop: k, bg: '#fff3b0' }); }
+const MIN = [[T.G, "8'"], [T.G2, "10'"], [T.G3, "30'"], [T.BR, 'HT'], [T.PEN, "53'"], [T.PO, 'FT']];
+const SCOREON = t => t >= T.G && t < T.TW && !(t >= T.SH4 && t < T.PO) && !(t >= T.C && t < T.G3) && !(t >= T.R1 && t < T.G2) && !(t >= T.BR && t < T.PEN);
+function scoreBug(t) { if (!SCOREON(t)) return; const u = GOALT.filter(a => t >= a).length, m = t >= PENG ? 1 : 0, hit = [...GOALT, PENG].find(a => t >= a && t < a + 0.45);
+  const pk = 1 + (hit ? pulse(t, hit, 0.45) * 0.25 : 0), yy = t >= T.PO ? 330 : 1700; ctx.save(); ctx.translate(540, yy); ctx.scale(pk, pk); rect(-380, -70, 760, 140, '#0f1530', '#f2c230', 7, 16); txt('MAN UTD', -235, 18, 54, '#fff'); txt(`${u} – ${m}`, 0, 26, 120, '#ffd23f'); txt('COVENTRY', 240, 18, 50, '#bfe8ff'); ctx.restore();
+  let lab = "8'", a0 = T.G; for (const [a, s] of MIN) if (t >= a) { lab = s; a0 = a; } const mk = 1 + pulse(t, a0, 0.4) * 0.35; ctx.save(); ctx.translate(540, yy - 112); ctx.scale(mk, mk); rect(-80, -36, 160, 72, '#c0281c', INK, 5, 36); txt(lab, 0, 20, 58, '#fff'); ctx.restore(); }
+const CAPS = [[T.B + 0.2, T.wind, 'Kick-off delayed by fan protests.'], [T.wind, T.DV - 0.1, 'The boos had wind.'], [T.G + 0.1, T.g1s - 0.1, "Bruno's chip over the top…"], [GOALT[0] + 0.05, T.R1, 'Cunha! 1–0'],
+  [T.G2 + 0.15, T.g2s - 0.1, 'Dalot: quick throw-in. Bruno: cut-back.'], [GOALT[1] + 0.05, T.C, 'Cunha again! 2–0'], [T.G3 + 0.1, T.g3s - 0.1, 'Bruno. No angle.'], [GOALT[2] + 0.05, T.BR, 'Bruno! 3–0'],
+  [T.PEN + 0.1, T.PK, "53'. High boot. Penalty."], [PENG + 0.05, T.SH4, 'Rudoni scores. 3–1'], [T.boom - 1.0, T.VIP, 'Fact: still in the relegation zone.'], [T.land, T.LOOP, 'Only their 2nd league win.']];
+function cap(s, k) { card(s, 540, 1520, Math.min(68, 1400 / s.length + 22), { pop: k, bg: '#fff3b0' }); }
 function hud(t) { scoreBug(t);
-  if (t >= T.B && t < T.VIP && !(t >= T.SH4 && t < T.PO)) meter(t);
+  if (t >= T.B && t < T.VIP && !(t >= T.SH4 && t < T.PO) && !(t >= T.G && t < T.BR && !(t >= T.R1 && t < T.G2) && !(t >= T.C && t < T.G3)) && !(t >= T.PK && t < T.SH4)) meter(t);
   if (t < T.SH) card('How do you silence Old Trafford?', 540, 300, 58, { pop: (t - 0.3) / 0.3, bg: '#fff3b0' });
   if (t >= T.rew && t < T.B) { const k = k01(t, T.rew, T.B); ctx.save(); ctx.fillStyle = `rgba(20,20,30,${0.4 * k})`; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(255,255,255,.25)'; for (let i = 0; i < 6; i++) ctx.fillRect(0, ((i * 340 + t * 2400) % 2000) - 40, W, 10); ctx.restore(); card('◀◀ EARLIER THAT DAY', 540, 960, 76, { pop: k / 0.25, bg: '#ffd23f' }); }
   for (const [a, b, s] of CAPS) if (t >= a && t < b) cap(s, (t - a) / 0.3);
-  if (t >= 5.0 && t < T.DV) bubble('GLAZERS OUT!', 330, 640, 64, { pop: k01(t, 5.0, 5.3), tail: [330, 820] });
-  if (t >= 6.0 && t < T.DV) bubble('11 without a win!', 690, 1240, 64, { pop: k01(t, 6.0, 6.3), tail: [760, 1060], bg: '#ffe4e4' });
-  if (t >= T.fav && t < T.TUN) bubble('FAVOURITISM!', 540, 1440, 110, { pop: k01(t, T.fav, T.fav + 0.25), bg: '#fff', col: '#c0281c', tail: [560, 1200] });
+  if (t >= T.B + 0.6 && t < T.wind) bubble('GLAZERS OUT!', 330, 640, 64, { pop: k01(t, T.B + 0.6, T.B + 0.9), tail: [330, 820] });
+  if (t >= T.DV + 0.2 && t < T.DV + 1.0) bubble('BOOOOO!', 540, 1440, 100, { pop: k01(t, T.DV + 0.3, T.DV + 0.55), bg: '#fff', col: '#7a0d0d', tail: [520, 1200] });
+  if (t >= T.fav && t < T.PB) bubble('FAVOURITISM!', 540, 1440, 110, { pop: k01(t, T.fav, T.fav + 0.25), bg: '#fff', col: '#c0281c', tail: [560, 1200] });
   if (t >= T.poch && t < T.G) bubble(['Let’s give them', 'something.'], 540, 420, 74, { pop: k01(t, T.poch, T.poch + 0.25), tail: [600, 760] });
-  for (const a of GOALT) popAt(t, a, 0.9, 'GOAL!', [540, 760], '#ffd23f', 170);
-  if (t >= T.bsh && t < T.PEN) statCard('1 GOAL + 2 ASSISTS', 'PLAYER OF THE MATCH', 540, 1540, 1); else if (t >= T.bstat && t < T.PEN) statCard('1 GOAL + 2 ASSISTS', 'PLAYER OF THE MATCH', 540, 1540, k01(t, T.bstat, T.bstat + 0.6));
-  if (t >= T.cstat && t < T.BR) statCard('2 GOALS', 'in 10 minutes', 540, 1540, k01(t, T.cstat, T.cstat + 0.6));
-  popAt(t, T.cpuff + 0.1, 0.9, 'PFFFFF!', [700, 560], '#ffffff', 130); popAt(t, T.boot + 0.1, 0.7, 'PEN!', [540, 700], '#ff4a3d', 150); popAt(t, T.pen + 0.45, 0.8, '3–1', [540, 620], '#bfe8ff', 130);
-  if (t >= T.d18 && t < T.RUN) { const ln = t < 40.1 ? ['One win.'] : t < 41.3 ? ['One win.', 'Still…'] : ['One win.', 'Still… 18th.']; bubble(ln, 540, 1290, 84, { pop: k01(t, T.d18, T.d18 + 0.25), tail: [560, 1100], col: '#c0281c' }); }
-  if (t >= T.boom && t < T.RUN + 0.6) { ctx.save(); ctx.translate(540, 520); ctx.rotate(Math.sin(t * 30) * 0.06); txt('BOOOOOOO!', 0, 0, 150, '#fff', { stroke: '#7a0d0d', lw: 18 }); ctx.restore(); }
+  for (const a of [...GOALT]) popAt(t, a, 0.9, 'GOAL!', [540, 700], '#ffd23f', 170);
+  if (t >= T.R1 && t < T.G2) popAt(t, T.R1 + 0.1, 0.8, 'WHOOOSH!', [540, 1400], '#ffffff', 130);
+  if (t >= T.cstat && t < T.G3) statCard('2 GOALS', 'in 10 minutes', 540, 1620, k01(t, T.cstat, T.cstat + 0.6));
+  if (t >= T.bstat && t < T.PEN) statCard('1 GOAL + 2 ASSISTS', 'PLAYER OF THE MATCH', 540, 1620, k01(t, T.bstat, T.bstat + 0.6));
+  popAt(t, T.cpuff + 0.1, 0.9, 'PFFFFF!', [700, 560], '#ffffff', 130); popAt(t, T.boot + 0.05, 0.7, 'PEN!', [540, 600], '#ff4a3d', 150); popAt(t, PENG, 0.8, '3–1', [540, 620], '#bfe8ff', 130);
+  if (t >= T.SH4 + 0.4 && t < T.SH4 + 1.6) { const k = k01(t, T.SH4 + 0.4, T.SH4 + 1.6); ctx.save(); ctx.globalAlpha = k < 0.8 ? 1 : (1 - k) * 5; txt('SHHH!', 540, 560, 210 * eBack(clamp(k * 4)), '#fff', { stroke: NAVY, lw: 16 }); ctx.restore(); }
+  if (t >= T.d18 && t < T.RUN) { const ln = t < T.d18 + 2.3 ? ['One win.'] : t < T.d18 + 3.5 ? ['One win.', 'Still…'] : ['One win.', 'Still… 18th.']; bubble(ln, 540, 1460, 84, { pop: k01(t, T.d18, T.d18 + 0.25), tail: [560, 1260], col: '#c0281c' }); }
+  if (t >= T.boom && t < T.RUN + 0.8) { ctx.save(); ctx.translate(540, 420); ctx.rotate(Math.sin(t * 30) * 0.06); txt('BOOOOOOO!', 0, 0, 150, '#fff', { stroke: '#7a0d0d', lw: 18 }); ctx.restore(); }
   if (t >= T.question) { const k = k01(t, T.question, T.question + 0.3); card('Fair boos… or SHHH?', 540, 230, 72, { pop: k, bg: '#fff3b0' });
     [['FAIR BOOS', 300, '#c0281c'], ['SHHH!', 780, '#1d4ed8']].forEach(([s, x, c], i) => { const pk = eBack(k01(t, T.question + 0.15 + i * 0.1, T.question + 0.45 + i * 0.1)), bb = 1 + Math.sin(t * 6 + i * 2) * 0.03; ctx.save(); ctx.translate(x, 1700); ctx.scale(pk * bb, pk * bb); rect(-200, -50, 400, 100, c, INK, 7, 50); txt(s, 0, 22, 66, '#fff', { stroke: INK }); ctx.restore(); }); }
   ctx.save(); ctx.font = '600 24px Inter'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 4; ctx.textAlign = 'left'; ctx.strokeText('Cartoon parody', 40, 1890); ctx.fillText('Cartoon parody', 40, 1890); ctx.restore(); }
-const CUTS = [[T.SH, 'flash'], [T.B, 'whip'], [T.DV, 'whip'], [T.TUN, 'iris'], [T.G, 'flash'], [T.g2t - 0.15, 'whip'], [T.g3s - 0.55, 'whip'], [T.D, 'leak'], [T.C, 'whip'], [T.BR, 'whip'], [T.PEN, 'flash'], [T.SH4, 'flash'], [T.PO, 'whip'], [T.TW, 'whip'], [T.RUN, 'flash'], [T.VIP, 'leak'], [T.LOOP, 'flash']];
-const SHAKE = [[T.doors, 16], ...GOALT.map(a => [a, 14]), [T.bonk, 12], [T.cpuff + 0.2, 14], [T.bsh + 0.1, 10], [T.boot, 12], [T.pen + 0.45, 12], [T.SH4 + 0.4, 10], [T.boom, 28]];
+const CUTS = [[T.SH, 'flash'], [T.B, 'whip'], [T.DV, 'whip'], [T.PB, 'whip'], [T.TUN, 'iris'], [T.G, 'flash'], [T.R1, 'whip'], [T.G2, 'flash'], [T.C, 'whip'], [T.G3, 'flash'], [T.BR, 'whip'], [T.PEN, 'flash'], [T.PK, 'whip'], [T.SH4, 'flash'], [T.PO, 'whip'], [T.TW, 'whip'], [T.RUN, 'flash'], [T.VIP, 'leak'], [T.LOOP, 'flash']];
+const SHAKE = [[T.doors, 16], [T.PB + 1.0, 14], ...GOALT.map(a => [a, 14]), [T.R1, 14], [T.cpuff + 0.2, 14], [T.bsh + 0.05, 16], [T.pigeon + 0.6, 6], [T.boot, 12], [PENG, 12], [T.SH4 + 0.4, 10], [T.boom, 28], [T.RUN + 1.2, 16]];
 function grade() { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const v = ctx.createRadialGradient(540, 960, 560, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.32)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore(); }
-window.T = T; window.DURATION = T.END; window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#111'; ctx.fillRect(0, 0, W, H);
+window.T = T; window.DURATION = T.END; window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#111'; ctx.fillRect(0, 0, W, H);
   const hs = SHAKE.reduce((m, [a, amp]) => Math.max(m, t >= a && t < a + 0.3 ? amp * (1 - (t - a) / 0.3) : 0), 0);
   ctx.save(); ctx.translate(Math.sin(t * 91) * hs, Math.cos(t * 77) * hs); frame(t); ctx.restore(); grade();
   ctx.setTransform(1, 0, 0, 1, 0, 0); for (const [tc, kind] of CUTS) MOTION.cut(ctx, t, tc, kind);

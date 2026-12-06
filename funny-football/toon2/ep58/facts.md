@@ -23,3 +23,13 @@
 - The SHHH gestures, bottle, hat flying off, phone filming, awkward dance, BOO-METER.
 - Keeper and referee are generic cartoon figures (not drawn as the real people).
 - Empty "GLAZERS" VIP seats (symbol of the protests, hidden detail).
+
+## v2 goal choreography (how each goal really happened; drawn from these reports)
+| Fact | Sources |
+|---|---|
+| 8': Bruno Fernandes' clipped ball over the top put Cunha in behind; Cunha finished coolly past keeper Carl Rushworth | ESPN; TNT Sports; NBC Sports |
+| 10': Dalot's quick throw-in; Bruno picked it up and played a low ball across / cut-back; Cunha rifled it home | ESPN; beIN Sports; allfootballapp |
+| 30': Bruno scored from a very tight angle (one report credits a through ball from Dalot) | ESPN; TNT Sports; allfootballapp |
+| 53': penalty after Cunha's high challenge on Rudoni (reports differ: high boot / attempted clearance); Rudoni scored | ESPN; Sky Sports; TNT Sports |
+| Drawn, not real: the boos as a wind, the freeze, the pigeon, the storm, the signs' wording beyond the reported protests; the goalkeeper is a generic caricature (not drawn as Rushworth's real face, so not named on screen) | cartoon parody |
+

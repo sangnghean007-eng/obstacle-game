@@ -9,11 +9,14 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(
 from music import SR, lp, hp, bp
 from mix import Desk
 from fx2 import Mix2
-# ---------- timeline (copy of `const T` in scene.html)
-T = dict(A=0, SH=2.5, rew=3.6, B=4.2, N1=4.5, DV=7.5, fav=10.0, TUN=11.6, doors=11.75, poch=12.4, G=14.8, g1p=15.0, g1s=15.6, g2t=16.55, g2p=16.95, g2s=17.35, g3s=18.85,
-         D=20.0, dstat=20.3, bottle=21.2, bonk=21.6, dturn=22.2, C=23.2, cstat=23.5, cpuff=24.3, sign=24.55, BR=26.4, bstat=26.6, bsh=27.6, whistle=28.4,
-         PEN=30.0, boot=30.35, pen=31.15, SH4=32.2, PO=33.8, rec=33.9, pstat=34.2, cough=35.8, TW=37.4, sign2=37.6, d18=37.8, boom=42.3, RUN=42.6,
-         VIP=44.2, N2=44.4, LOOP=48.8, question=48.9, CTA=50.6, END=53.0)
+# ---------- timeline (copy of `const T` in scene.html, v2)
+T = dict(A=0, SH=2.5, rew=3.6, B=4.2, N1=4.5, wind=5.4, DV=7.5, fav=10.0, PB=10.3, TUN=11.6, doors=11.75, poch=12.4,
+         G=14.8, g1p=15.3, g1r=16.2, g1s=16.6, R1=17.9, G2=18.9, g2t=19.0, g2c=19.75, g2p=20.05, g2s=20.6, C=21.9, cstat=22.1, cpuff=22.5, sign=22.75,
+         G3=24.1, g3s=25.1, BR=26.4, bstat=26.5, bsh=26.9, pigeon=27.4, whistle=28.2, PEN=29.4, boot=29.8, PK=30.6, pen=31.4, SH4=32.5,
+         PO=34.1, rec=34.2, pstat=34.5, cough=36.1, TW=37.7, sign2=37.9, d18=38.1, boom=42.6, RUN=42.9, VIP=45.9, N2=46.0, land=47.6,
+         LOOP=50.5, question=50.6, CTA=52.3, END=54.7)
+GOALT = [T['g1s'] + .45, T['g2s'] + .45, T['g3s'] + .45]; PENG = T['pen'] + .45
+MK = [[0, 0.3], [4.2, 0.35], [6.5, 0.9], [10.0, 1.0], [17.0, 1.0], [17.35, 0.72], [21.0, 0.72], [21.3, 0.5], [22.6, 0.5], [23.0, 0.28], [25.5, 0.28], [25.8, 0.15], [26.95, 0.15], [27.15, 0], [31.85, 0], [32.15, 0.6], [32.7, 0], [42.6, 0], [42.8, 1.35], [45.9, 1.35], [46.9, 0.12]]
 D = T['END']; N = int(D * SR); k_ = np.arange(N) / SR
 m = Mix2(D, ep=58); r = np.random.default_rng(58358)
 EL = os.path.join(H, '..', 'sfx', 'el'); ELE = os.path.join(H, 'el')
@@ -32,75 +35,86 @@ def tune(t, notes, step=.26, g=.13):  # Dave's innocent whistling (pure tone, sl
         f = 440 * 2 ** ((n - 69) / 12); x = tt(step * .9); F(np.sin(2 * np.pi * f * x + .4 * np.sin(2 * np.pi * 6 * x)) * np.clip(x / .03, 0, 1) * np.clip((step * .9 - x) / .05, 0, 1), t + i * step, .35, g, .15)
 def rewind(t, d=.6, g=.2): k = tt(d); f = 2400 - 1800 * k / d; F(np.sin(2 * np.pi * np.cumsum(f) / SR) * .3 * (1 + np.sign(np.sin(2 * np.pi * 40 * k))) * .5, t, 0, g, .05)
 def goal(t, g=1.0): el('fire_ball_whoosh', t - .45, .45 * g, .3, d=.6, fade=.1); m.thwack(t, .5 * g); el('goal_roar', t + .05, .55 * g, 0, .1, d=1.6, fade=.6); m.brass_hit([262, 330, 392], t + .1, .6, .2 * g)
+def wind_gust(t, d=1.2, g=.3, pan=0, up=True):  # filtered-noise gust (the BOO-WIND); sweeps up or down
+    n = int(d * SR); x = r.standard_normal(n); k = np.arange(n) / n; env = np.sin(np.pi * k) ** 1.5
+    x = bp(x, 300, 2400) * env; x = x + .6 * bp(r.standard_normal(n), 900 + (1200 if up else -400) * k.mean(), 4000) * env; F(x / (np.abs(x).max() + 1e-9), t, pan, g, .15)
 CUES = [
- # A cold open: 3D fly-in over a silent Old Trafford
+ # A cold open
  (0.0, 'crickets in an empty stadium + opening hit', lambda t: (el('crickets_silence', t, .7, 0, .2, d=2.6, fade=.4), m.sub_boom(t, .35), m.whoosh(t, .5, .2, True))),
  (0.2, 'fly-in wind whoosh', lambda t: m.whoosh(t, 2.0, .12, False)),
  (2.5, 'HOOK: SHHH echo (Bruno) + flash cut', lambda t: (m.whoosh(t - .05, .2, .12), el('shhh_echo', t + .15, .9, 0, .2))),
  (3.6, 'REWIND: record scratch + tape spin', lambda t: (m.record_scratch(t, .3), rewind(t + .1, .5, .2))),
- # B the booing stadium
- (4.2, 'stadium boos (BOO-METER rising)', lambda t: el('boo_stadium_8s', t, .55, 0, .1, d=7.3, fade=1.0)),
- (5.0, 'comment pop', lambda t: m.pop(t, .15, 800)),
- (6.0, 'comment pop 2', lambda t: m.pop(t, .15, 1000)),
+ # B the boos become a wind
+ (4.2, 'stadium boos (BOO-WIND rising)', lambda t: el('boo_stadium_8s', t, .55, 0, .1, d=7.3, fade=1.0)),
+ (4.8, 'comment pop', lambda t: m.pop(t, .15, 800)),
+ (5.4, 'wind picks up (soft, under the narrator)', lambda t: wind_gust(t, 2.0, .04, -.3)),
+ (9.95, 'skidding shoes as the gust grows', lambda t: [m.squeak(t + j * .1, .07) for j in range(3)]),
  (7.5, 'whip cut to Dave', lambda t: m.whoosh(t - .05, .25, .15)),
+ (8.5, 'sign up: cardboard flap', lambda t: el('paper_flutter_wind', t, .3, .2, .1, d=.6, fade=.2)),
  (10.0, 'FAVOURITISM: brass stab + meter MAX alarm', lambda t: (m.brass_hit([196, 233, 277], t, .5, .22), m.cowbell(t + .05, .14))),
- (11.6, 'iris cut + tunnel doors BOOM', lambda t: (m.whoosh(t - .05, .3, .12, True), el('tunnel_doors_boom', t + .1, .7, 0, .2))),
- (12.0, 'studs on concrete', lambda t: [m.footstep(t + j * .3, .12, .2) for j in range(7)]),
- # G three goals
+ (10.3, 'Pochettino blown off his feet: big gust + slide whistle down', lambda t: (wind_gust(t - .05, 1.3, .4, -.5, True), m.slide_whistle(t + .1, False, .8, .16))),
+ (11.3, 'THUD into the tunnel', lambda t: (m.thump(t, .4), m.boom(t + .02, .15))),
+ (11.6, 'iris cut + tunnel doors BOOM', lambda t: (m.whoosh(t - .05, .3, .12, True), el('tunnel_doors_boom', T['doors'] + .1, .7, 0, .2))),
+ (12.2, 'studs on concrete', lambda t: [m.footstep(t + j * .3, .12, .2) for j in range(7)]),
+ # G1 8'
  (14.8, 'flash cut + kick-off whistle', lambda t: (m.whoosh(t - .05, .2, .14), whistle(t + .05, .45, .22))),
- (15.0, 'Bruno pass: tick', lambda t: m.tick(t, True, .25)),
- (15.6, "GOAL 1 (8') fireball + roar", lambda t: goal(t + .45)),
- (16.55, 'QUICK throw-in: slide whistle up', lambda t: m.slide_whistle(t - .15, True, .35, .18)),
- (16.95, 'Bruno pass 2: tick', lambda t: m.tick(t, True, .25)),
- (17.35, "GOAL 2 (10') fireball + roar", lambda t: goal(t + .45, 1.05)),
- (18.85, "GOAL 3 (30') fireball + roar + timpani", lambda t: (goal(t + .45, 1.1), m.timpani(t + .5, 55, .3))),
- # D Dalot
- (20.0, 'leak cut, the boos come back (smaller)', lambda t: (m.whoosh(t - .05, .3, .1, False), el('boo_stadium_8s', t + .1, .32, 0, .1, d=3.0, fade=.8))),
- (20.3, 'stat card ding', lambda t: m.ding(t + .1, 1320, .12)),
- (21.2, 'bottle thrown: whoosh', lambda t: m.whoosh(t, .35, .12, True)),
- (21.6, 'BONK: bottle bounces off Dalot', lambda t: (el('bottle_bounce', t - .05, .7, .2), m.bonk(t, .3))),
- (22.2, 'deadpan: one cricket', lambda t: el('crickets_silence', t, .25, .3, .1, d=.9, fade=.3)),
- # C Cunha
- (23.2, 'whip cut', lambda t: m.whoosh(t - .05, .25, .15)),
- (23.5, 'stat card ding 2', lambda t: m.ding(t + .1, 1480, .12)),
- (24.3, 'PUFF: big breath out', lambda t: m.whoosh(t, 1.0, .25, False)),
- (24.55, 'sign blown away: paper flutter + slide whistle up', lambda t: (el('paper_flutter_wind', t, .5, -.3, .1, d=1.6), m.slide_whistle(t + .1, True, .7, .14))),
- (24.9, 'boos fade to a mutter', lambda t: el('boo_fade_mutter', t, .4, 0, .1, d=1.5, fade=.5)),
- # BR Bruno
+ (T['g1p'], "Bruno's chip: soft scoop + rising whistle", lambda t: (m.tick(t, True, .25), m.slide_whistle(t + .05, True, .8, .12))),
+ (16.2, 'Cunha first touch: tick', lambda t: m.tick(t, False, .22)),
+ (T['g1s'], "GOAL 1 (8') strike + roar", lambda t: goal(t + .45)),
+ (17.9, 'the roar blows back: gust + Dave yelps', lambda t: (wind_gust(t, 1.0, .35, .2, False), m.honk(t + .25, .14))),
+ # G2 10'
+ (18.9, 'flash cut', lambda t: m.whoosh(t - .05, .2, .14)),
+ (19.0, 'QUICK throw-in: slide whistle up', lambda t: m.slide_whistle(t, True, .35, .18)),
+ (20.05, 'Bruno cut-back: tick', lambda t: m.tick(t, True, .25)),
+ (T['g2s'], "GOAL 2 (10') fireball + roar", lambda t: goal(t + .45, 1.05)),
+ (21.9, 'whip cut', lambda t: m.whoosh(t - .05, .25, .15)),
+ (22.1, 'stat card ding', lambda t: m.ding(t + .1, 1480, .12)),
+ (22.5, 'PUFF: big breath out', lambda t: (m.whoosh(t, 1.0, .25, False), wind_gust(t + .1, 1.0, .25, -.2))),
+ (22.75, 'sign blown away: paper flutter + slide whistle up', lambda t: (el('paper_flutter_wind', t, .5, -.3, .1, d=1.6), m.slide_whistle(t + .1, True, .7, .14))),
+ (23.15, 'boos fade to a mutter', lambda t: el('boo_fade_mutter', t, .4, 0, .1, d=1.3, fade=.5)),
+ # G3 30'
+ (24.1, 'flash cut + dribble ticks', lambda t: (m.whoosh(t - .05, .2, .14), [m.tick(t + .25 + j * .22, j % 2 == 0, .12) for j in range(4)])),
+ (T['g3s'], "GOAL 3 (30') blast from no angle + timpani", lambda t: (goal(t + .45, 1.1), m.timpani(t + .5, 55, .3))),
+ # BR the SHHH shockwave freezes the stadium
  (26.4, 'whip cut 3', lambda t: m.whoosh(t - .05, .25, .15)),
- (26.6, 'stat card sparkle (Player of the Match)', lambda t: (m.ding(t + .1, 1760, .12), m.sparkle(t + .2, .6, .08))),
- (27.6, 'SHHH 2 (Bruno) + sub boom', lambda t: (el('shhh_echo', t + .05, .85, 0, .2), m.sub_boom(t, .25))),
- (28.4, "Dave whistles innocently", lambda t: tune(t, [76, 79, 81, 79, 76, 72])),
+ (26.5, 'stat card sparkle (Player of the Match)', lambda t: (m.ding(t + .1, 1760, .12), m.sparkle(t + .2, .6, .08))),
+ (26.9, 'SHHH shockwave + sub boom + freeze clang', lambda t: (el('shhh_echo', t + .05, .85, 0, .2), m.sub_boom(t, .3), m.clang(t + .15, .1))),
+ (27.4, 'pigeon drops: falling whistle + plop', lambda t: (m.slide_whistle(t, False, .6, .12), m.squeak(t + .6, .1), m.thump(t + .6, .2))),
+ (28.2, 'Dave whistles innocently', lambda t: tune(t, [76, 79, 81, 79, 76, 72])),
  # PEN 53'
- (30.0, 'flash cut + studs', lambda t: m.whoosh(t - .05, .2, .14)),
- (30.35, "high boot: SMACK + ref whistle", lambda t: (m.smack(t, .35), whistle(t + .3, .6, .24))),
- (31.15, 'Rudoni pen: thwack', lambda t: m.thwack(t, .35)),
- (31.6, 'pen goes in: fail horn + keeper cry', lambda t: (m.fail_horn(t, .2), m.crowd(t + .1, 'groan', .9, .14, .3))),
- (31.8, 'crowd inhales for a boo', lambda t: m.crowd(t, 'gasp', .5, .2, 0)),
- (32.2, 'SHHH x4: pops + the hook', lambda t: ([m.pop(t + i * .12, .14, 700 + 120 * i) for i in range(4)], el('shhh_echo', t + .4, 1.0, 0, .25))),
- (32.7, 'crickets', lambda t: el('crickets_silence', t + .5, .5, 0, .2, d=4.6, fade=.6)),
- # PO Pochettino, filmed
- (33.9, 'phone REC beep', lambda t: el('phone_rec_beep', t, .5, .2, .05)),
- (34.2, 'FIRST WIN card + awkward kazoo dance', lambda t: (m.ding(t, 1320, .1), m.kazoo(t + .3, ['C4', 'E4', 'G4', 'E4', 'C4', 'E4', 'G4', 'C5', 'B4', 'G4', 'A4'], .25, .12))),
- (35.8, 'single cough in the silence', lambda t: el('cough_single', t, .55, -.4, .2)),
+ (29.4, 'flash cut + studs', lambda t: m.whoosh(t - .05, .2, .14)),
+ (29.8, 'high boot: SMACK + ref whistle', lambda t: (m.smack(t, .35), whistle(t + .3, .6, .24))),
+ (30.6, 'whip cut to the spot', lambda t: m.whoosh(t - .05, .25, .14)),
+ (31.4, 'Rudoni pen: thwack', lambda t: m.thwack(t, .35)),
+ (31.85, 'pen goes in: fail horn + groan', lambda t: (m.fail_horn(t, .2), m.crowd(t + .1, 'groan', .9, .14, .3))),
+ (32.15, 'crowd inhales for a boo', lambda t: m.crowd(t, 'gasp', .5, .2, 0)),
+ (32.5, 'SHHH x4: pops + the hook', lambda t: ([m.pop(t + i * .12, .14, 700 + 120 * i) for i in range(4)], el('shhh_echo', t + .4, 1.0, 0, .25))),
+ (33.0, 'crickets', lambda t: el('crickets_silence', t + .5, .5, 0, .2, d=1.6, fade=.6)),
+ # PO
+ (34.2, 'phone REC beep', lambda t: el('phone_rec_beep', t, .5, .2, .05)),
+ (34.5, 'FIRST WIN card + awkward kazoo dance', lambda t: (m.ding(t, 1320, .1), m.kazoo(t + .3, ['C4', 'E4', 'G4', 'E4', 'C4', 'E4', 'G4', 'C5', 'B4', 'G4', 'A4'], .25, .12))),
+ (36.1, 'single cough in the silence', lambda t: el('cough_single', t, .55, -.4, .2)),
  # TW the twist
- (37.4, 'whip cut 4', lambda t: m.whoosh(t - .05, .25, .15)),
- (37.6, 'new sign: cork pop + spring', lambda t: (m.cork(t, .2), m.spring(t + .1, .15, .5))),
- (39.3, 'tension: reverse beeper (in the pause)', lambda t: m.reverse_beeper(t, t + .7, .08)),
- (42.3, 'BOO EXPLOSION + meter breaks (clang + sub boom)', lambda t: (el('boo_explosion', t, .7, 0, .15, d=2.2, fade=.9), m.sub_boom(t, .4), m.clang(t + .15, .2))),
- (42.6, 'run to the tunnel: footsteps + whoosh', lambda t: ([m.footstep(t + j * .14, .14, .25) for j in range(10)], m.whoosh(t, .8, .15, False))),
- (43.2, 'crowd laughs at the sprint', lambda t: m.crowd(t, 'laugh', 1.0, .2, .2)),
+ (37.7, 'whip cut 4', lambda t: m.whoosh(t - .05, .25, .15)),
+ (37.9, 'new sign: cork pop + spring', lambda t: (m.cork(t, .2), m.spring(t + .1, .15, .5))),
+ (39.7, 'tension: reverse beeper (in the pause)', lambda t: m.reverse_beeper(t, t + .7, .08)),
+ (42.6, 'BOO EXPLOSION + meter breaks (clang + sub boom)', lambda t: (el('boo_explosion', t, .7, 0, .15, d=2.2, fade=.9), m.sub_boom(t, .4), m.clang(t + .15, .2))),
+ (42.9, 'THE STORM: huge wind + flapping', lambda t: (wind_gust(t, 3.0, .5, -.4), wind_gust(t + .8, 2.2, .35, .4, False))),
+ (43.1, 'players blown away: yelps', lambda t: [m.honk(t + j * .3, .1) for j in range(5)]),
+ (44.1, 'the goal frame flies: clang + cable twang', lambda t: (m.clang(t, .2), m.cable_twang(t + .1, .12))),
+ (44.8, 'crowd laughs at the storm', lambda t: m.crowd(t, 'laugh', 1.0, .2, .2)),
  # VIP + loop
- (44.2, 'leak cut', lambda t: m.whoosh(t - .05, .4, .1, False)),
- (47.3, 'empty VIP seats: crickets (after the narrator)', lambda t: el('crickets_silence', t, .18, 0, .2, d=1.6, fade=.6)),
- (48.8, 'LOOP: SHHH (Bruno) once more', lambda t: (m.whoosh(t - .05, .2, .12), el('shhh_echo', t + .15, .9, 0, .2))),
- (48.9, 'question: ding', lambda t: m.ding(t + .3, 1760, .1)),
+ (45.9, 'leak cut', lambda t: m.whoosh(t - .05, .4, .1, False)),
+ (47.6, 'old sign lands on the GLAZER seat: paper flop', lambda t: (el('paper_flutter_wind', t - .4, .25, .1, .1, d=.5, fade=.2), m.squeak(t, .06))),
+ (49.6, 'empty VIP seats: crickets (after the narrator)', lambda t: el('crickets_silence', t + .6, .18, 0, .2, d=1.4, fade=.6)),
+ (50.5, 'LOOP: SHHH (Bruno) once more', lambda t: (m.whoosh(t - .05, .2, .12), el('shhh_echo', t + .15, .9, 0, .2))),
+ (50.6, 'question: ding', lambda t: m.ding(t + .3, 1760, .1)),
 ]
 # ElevenLabs lines (generic library voices; files in ep58/el/)
 VOICE_LINES = [(T['fav'], "That's favouritism!", 'dave_fav2', 1.15),
                (T['poch'], "Let's give them something.", 'poch', 1.0),
                (T['d18'], "One win. Still eighteenth.", 'dave_18', 1.15)]
-NARR = [(T['N1'], T['fav'], "Eleven games without a win. The fans had notes.", 'n1', 1.05),
+NARR = [(T['N1'], T['fav'], "Eleven games without a win. The fans had notes.", 'n1', 1.4),
         (T['N2'], T['LOOP'], "One good night. A long way still to climb.", 'n2', 1.05)]
 NX = []
 for t0, line, f, g in VOICE_LINES: x = load(os.path.join(ELE, f + '.mp3')) * g; NX.append((t0, x)); CUES.append((t0, 'line: ' + line.lower(), None))
@@ -111,6 +125,13 @@ for t0, tmax, line, f, g in NARR:
 for t0, kind, fn in sorted(CUES, key=lambda c: c[0]):
     if fn: fn(t0)
 m.cta(D - 2.4)
+# ---------- the BOO-WIND bed: band-passed noise whose level follows the BOO-WIND gauge (MK), with slow gusting
+wv = np.interp(k_, [p[0] for p in MK], [p[1] for p in MK]); wv[k_ < T['wind']] *= np.clip((k_[k_ < T['wind']] - T['B']) / (T['wind'] - T['B']), 0, 1) * .5
+wv[(k_ >= T['bsh'] + .1) & (k_ < T['SH4'] + 2.0)] = 0  # the freeze: dead air
+wv[k_ < T['fav']] = 0  # keep the narrator's first line clear (the wind is seen, then heard from the FAVOURITISM gust on)
+wb = bp(r.standard_normal(N), 250, 1800) * (0.7 + 0.3 * np.sin(2 * np.pi * .7 * k_) * np.sin(2 * np.pi * .23 * k_))
+wb = wb / np.abs(wb).max() * np.clip(wv, 0, 1.4) * .16
+m.put(m.fx, wb, 0, 1.0, -.2, .1); CUES.append((T['wind'], 'BOO-WIND bed (follows the gauge)', None))
 # ---------- music bed: EL track from T.B, cut at every SHHH
 mus = np.zeros(N); x = load(os.path.join(ELE, 'music.mp3')); a = int(T['B'] * SR); L = min(len(x), N - a); mus[a:a + L] = x[:L]
 G = [(0, 0), (T['B'], 0), (T['B'] + .3, .8), (T['bsh'] - .05, .8), (T['bsh'] + .05, .05), (T['PEN'] - .2, .05), (T['PEN'], .75), (T['SH4'] + .3, .75), (T['SH4'] + .4, 0),
@@ -132,7 +153,7 @@ class Desk58(Desk):
         return y * VENV[k] if k in VENV else y
 d = Desk58(D)
 d.add('music', mus, 0, .9); d.add('fx', (m.fx + m.music).T, 0, 1.0); d.add('vox', m.vox.T, 0, 1.3)
-d.duck('music', [g + 0 for g in [T['g1s'] + .45, T['g2s'] + .45, T['g3s'] + .45, T['bonk'], T['boom']]], .35, .12, .3)
+d.duck('music', GOALT + [T['bsh'], T['boom']], .35, .12, .3)
 d.room('fx', 'room', .1)
 for t0, x in NX: d.add('crowd', x, t0, 1.25, 0)
 from mix import peak as _peq; d.b['crowd'] = _peq(_peq(d.b['crowd'], 2500, 5000, 2.0), 5000, 9000, 2)

@@ -41,3 +41,4 @@ Check `account_get_usage` before each episode. Lower the cap to (remaining − 1
 | 6 Dec 2026 | Ep58 music bed (eleven_music_v2_5, 48 s) → `toon2/ep58/el/music.mp3` | 871 |
 | 6 Dec 2026 | Ep58 voice lines: 2 narrator + 3 character (eleven_v4, library voices) → `toon2/ep58/el/` | ~287 |
 | 6 Dec 2026 | Ep58 re-take: Dave "That's favouritism!" (first take read as "Faberism") → `toon2/ep58/el/dave_fav2.mp3` | 44 |
+| 6 Dec 2026 | Full-body pose sheets (6 poses each, edit_image from the head sheets): Cunha, Bruno, Dalot, Pochettino, Dave, generic keeper, Rudoni → `toon2/cast/<name>/body/` (cut with `cast/cut_body.py`) | 2,931 (7 × 419) |
