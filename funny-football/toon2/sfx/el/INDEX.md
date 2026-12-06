@@ -32,3 +32,7 @@ These voices are generic characters; they do not sound like or claim to be the r
 ## Rules
 - Before generating a sound, grep this file. Reuse if anything is close.
 - New sound: `generations_count: 1`, save here as `snake_case.mp3`, add a row.
+
+## Caricature heads already made (reuse; never regenerate)
+Bruno, Pochettino, Ronaldo, Messi, Yamal, Mbappé, Bellingham, Raphinha, Simeone, Dybala, Aspas, Gerard Moreno, Suazo, **Cunha** (incl. `puff`, `shush`), **Dalot** — files in `toon2/cast/<name>/caric/`.
+New player: one `gpt-image-2.5-sunburst` sheet (184 credits, 1 take) with the Bruno prompt pattern, then `python3 cast/cut_heads.py cast/<name>/caric_sheet.png <6 names>`.

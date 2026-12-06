@@ -50,9 +50,9 @@ function confetti(x, y, k, n = 30, spread = 520, seed = 5) { if (k <= 0 || k >= 
 
 // ---------------- cast: Bruno + Pochettino = caricature heads (CASTIMG); Cunha, the ref, Coventry, fans, police = code
 const MRED = '#da291c', BLK = '#111111';
-CASTIMG.preload(['bruno']);
+CASTIMG.preload(['bruno', 'cunha', 'dalot', 'pochettino']);
 window.CAST_READY = Promise.all([window.CAST_READY, document.fonts.load('40px Bangers'), document.fonts.load('40px Anton')]);
-const CODEH = new Set(['cunha', 'dalot', 'ref', 'tr', 'trB', 'cov']);
+const CODEH = new Set(['ref', 'tr', 'trB', 'cov']);
 const kit = (shirt, trim, shorts, sock, num, boot = '#111') => ({ shirt, sleeve: shirt, cuff: trim, collar: trim, shorts, sock, sockShade: sock, sockBand: shirt, boot, num });
 const shadeOf = h => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * 0.8).toString(16).padStart(2, '0')).join('');
 const MUN = () => Object.assign(kit(MRED, '#ffffff', '#ffffff', BLK, '#ffffff'), { sockBand: MRED, sockShade: '#000' });
