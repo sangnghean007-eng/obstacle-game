@@ -65,3 +65,5 @@ Every item below came from an owner complaint. They are applied by default, neve
 - [ ] The lead moves through drawn in-between frames (≥2 actions × 6 frames in `toon2/cast/<lead>/frames/<action>/`), not one still pose sliding across the screen.
 - [ ] Frame sets build up per character; reuse them before buying new ones.
 - [ ] When the owner is discussing or asking ("…nhỉ", "làm sao…", options), answer and WAIT. Act only after an explicit go ("làm đi", "ghi đi", "được"). (6 Dec: started a paid generation mid-discussion.)
+- [ ] Exception (owner 6 Dec, Ep59): **ladder** format, a ranking chain where each character struts and then shrinks before the next. Many characters are allowed if they share ONE set and ONE repeated gag, each has a drawn strut+shrink frame set, ≤8 scenes, ≤40 s. spec: `"format": "ladder"`, `set`, `gag`, `cast.ladder`.
+- [ ] Coaches and legends are real people, so they get likeness art too, never a generic hand or face (owner: "Hlv cũng phải vẽ giống chứ").
