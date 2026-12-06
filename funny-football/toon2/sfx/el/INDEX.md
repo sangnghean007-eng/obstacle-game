@@ -1,0 +1,34 @@
+# ElevenLabs sound library (reuse before generating anything new)
+
+All made with `eleven_text_to_sound_v3`, 1 take, **16 credits each** (6 Dec 2026). Load in `audio.py` with the existing mp3 loader (ffmpeg → 48 kHz mono) and place on the fx or crowd bus.
+
+| File | Length | What it is | Good for |
+|---|---|---|---|
+| crickets_silence.mp3 | 5.0 s | Crickets in a silent stadium | Awkward silence, "fans speechless" |
+| boo_stadium_8s.mp3 | 8.0 s | Sustained angry boos and whistles | Fans furious, loop under a scene |
+| boo_explosion.mp3 | 4.0 s | Whole crowd bursts into boos at once | Twist, the boos come back louder |
+| boo_fade_mutter.mp3 | 5.0 s | Boos fade into embarrassed muttering | Crowd shut up by a stat or goal |
+| goal_roar.mp3 | 4.0 s | Big goal celebration roar | Any goal |
+| shhh_echo.mp3 | 2.0 s | One loud "shhh" echoing round a stadium | Shush celebration |
+| cough_single.mp3 | 2.0 s | One awkward cough in silence | Punchline after a silence |
+| tunnel_doors_boom.mp3 | 2.0 s | Metal doors burst open with a drum hit | Team walks out, big entrance |
+| bottle_bounce.mp3 | 1.5 s | Plastic bottle hits concrete and bounces | Something thrown from the stands |
+| paper_flutter_wind.mp3 | 3.0 s | Wind gust, one sheet of paper flutters | Tumbleweed beat, sign blown away |
+| fire_ball_whoosh.mp3 | 2.0 s | Fiery ball whooshing past the camera | Rocket shot, player "on fire" |
+| phone_rec_beep.mp3 | 1.0 s | Phone camera starts recording | Fan films the moment |
+
+## Fixed voice per role (library/premade voices only; never a cloned or imitated real voice)
+| Role | Voice (ElevenLabs library) | voice_id |
+|---|---|---|
+| Narrator | Nick – Deep, Warm, Confident | i7oCeRHIZbW2A6cmVWY9 |
+| Angry fan "Dave" | Connery – Grumpy, Angry | BIDecpCwOWfm9O9hqJ2Q |
+| Manager / coach character | Jacob L. – Commander | qQ6yw8h6WDUGtFoZPHRq |
+| Captain / star player character | Harry – Fierce Warrior | SOYHLrjzK2X1ezoPC6cr |
+| Spare hero voice | Jerry B. – Hero | NPVegEkwslClHaSZqnyS |
+| Commentator | British Football Announcer | gU0LNdkMOQCOrPrwtbee |
+
+These voices are generic characters; they do not sound like or claim to be the real people drawn on screen.
+
+## Rules
+- Before generating a sound, grep this file. Reuse if anything is close.
+- New sound: `generations_count: 1`, save here as `snake_case.mp3`, add a row.

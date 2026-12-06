@@ -31,7 +31,7 @@ Talk to the owner in **Vietnamese**; everything on screen and in posts is **Engl
 
 ## 4. Sound (`toon2/epNN/audio.py`)
 - `music.py` genre not used in the last 6 episodes (registry column `music`); new seed/key.
-- `fx2.py`: a signature sound per gag (`record_scratch`, `sub_boom`, `fail_horn`, `clang`, `boom`, ...). Voices `vo()`; running laugh/catchphrase grows each time. ElevenLabs only if free credits remain.
+- `fx2.py`: a signature sound per gag (`record_scratch`, `sub_boom`, `fail_horn`, `clang`, `boom`, ...). Voices `vo()`; running laugh/catchphrase grows each time. ElevenLabs (paid Creator plan, owner 6 Dec): follow `funny-football/studio/EL_BUDGET.md` — check `account_get_usage`, ≤3,000 credits per video, reuse `toon2/sfx/el/` (INDEX.md) before generating, 1 take, fixed voice per role, log spend.
 
 - **Narrator** (owner 2 Dec: "voice hay thấm thía"): ≥2 narrator lines via `sfx/narrate.py` `say()` (Kokoro, offline): a wry one early, a heartfelt one near the end; duck the music under them. post_gate enforces it from Ep54.
 - **Clear voices** (owner 2 Dec: "Voice ít mà chất rõ ràng"): ≈5–7 real English lines (VOICE_LINES + NARR via `say()`), on the crowd bus with hard ducking; run `python3 voicecheck.py <mp4> epNN/audio.py` until VOICE CHECK PASS (post_gate enforces from Ep55). Characters get big name tags; real people appear as characters.

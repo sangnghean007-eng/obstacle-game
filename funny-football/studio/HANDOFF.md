@@ -121,3 +121,6 @@ Old versions kept: ep32/scene_v2_chibi.html. QA length rule is now 15–30 s (da
 
 
 ## NO ARABIC (owner, 21 Nov 2026) — captions are English only; the old 'one Arabic line on Facebook' rule is cancelled.
+
+## ElevenLabs (paid, 6 Dec 2026)
+Budget and rules: `studio/EL_BUDGET.md` (≤3,000 credits per daily video). Sound library + voice-per-role: `toon2/sfx/el/INDEX.md`.

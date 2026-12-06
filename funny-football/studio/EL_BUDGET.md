@@ -1,0 +1,37 @@
+# ElevenLabs budget (owner, 6 Dec 2026: "Có trả phí rồi thì hãy tối ưu hóa nhất đi / căn chỉnh sao mỗi ngày làm 1 video vẫn dư cho cả tháng")
+
+Plan: Creator, 121,006 credits per month, resets on the 6th (next: 6 Jan 2027, 04:55 UTC).
+On 6 Dec 2026: 107,458 left, 31 days to reset.
+
+## Daily cap: 3,000 credits per video
+31 videos × 3,000 = 93,000 credits. That leaves about 14,000 (13%) for retakes and one-off assets.
+Check `account_get_usage` before each episode. Lower the cap to (remaining − 10,000) ÷ days left whenever that comes out below 3,000.
+
+## Measured prices (estimate_only, 6 Dec 2026)
+| Item | Model | Credits |
+|---|---|---|
+| Spoken line, 1 take (~50 chars) | eleven_v4 | ~57 |
+| Sound effect, 1 take (charged, any length up to 8 s) | eleven_text_to_sound_v3 | **16** (estimate said ~53) |
+| Music track, ~30 s | eleven_music_v2_5 | ~1,600 |
+| Image, 1 | gpt-image-2.5-sunburst | ~184 |
+| Video clip, 8 s | seedance-v2.5 / flash / ltx-v2-fast | 13,500 / 8,900 / 1,400 (NOT USED: too expensive, owner 6 Dec) |
+
+## Per-episode split (target ≤ 3,000)
+| Use | Credits |
+|---|---|
+| Music track made for the episode's beats (biggest audible upgrade) | ~1,600 |
+| Voices: narrator 2 lines + 3–5 character lines, 1 take each | ~350 |
+| New sound effects (only ones not already in the library; 16 each) | ≤ 200 |
+| Buffer: one retake | ~500 |
+
+## Ways to save credits
+1. **Sound library:** every effect is saved to `toon2/sfx/el/<name>.mp3` and listed in `toon2/sfx/el/INDEX.md`. Boos, crickets, goal roars and whistles are made once and reused. After the first week, effects should cost close to 0 per day.
+2. **One take per generation** (`generations_count: 1`), never the default 2–4. Retake only if voicecheck fails.
+3. **Fixed voices per role** so performances stay consistent. All are library or premade voices, never a cloned or imitated real voice; see `toon2/sfx/el/INDEX.md`.
+4. **Code fallback:** if the month runs short, the free `music.py` / `fx2.py` / Kokoro stack still produces a full episode.
+5. **No ElevenLabs video or images** unless the owner asks for them.
+
+## Log
+| Date | Use | Credits |
+|---|---|---|
+| 6 Dec 2026 | 12 library sound effects (see `toon2/sfx/el/INDEX.md`) | 192 |
