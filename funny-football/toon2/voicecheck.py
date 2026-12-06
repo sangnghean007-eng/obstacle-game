@@ -26,10 +26,15 @@ def lines(audio_py):
             else: t0 = float(t.group(2))
             out.append((t0, txt))
     return out
-NUM = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve', '18th': 'eighteenth'}
+NUM = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve', '13': 'thirteen', '14': 'fourteen', '15': 'fifteen', '16': 'sixteen', '17': 'seventeen', '18': 'eighteen', '19': 'nineteen', '20': 'twenty', '18th': 'eighteenth'}
+TENS = {'2': 'twenty', '3': 'thirty', '4': 'forty', '5': 'fifty', '6': 'sixty', '7': 'seventy', '8': 'eighty', '9': 'ninety'}
+def _num(w):  # the recogniser writes numbers as digits: 21 -> twenty one (two words, like the hyphenated script line)
+    if w in NUM: return [NUM[w]]
+    if re.fullmatch(r'[2-9][0-9]', w): return [TENS[w[0]]] + ([NUM[w[1]]] if w[1] != '0' else [])
+    return [w]
 # proper names English-only Whisper can't spell: a correctly pronounced name comes back as an English look-alike. Also exact homophones (cue/queue). Never near-misses of ordinary words.
 ALIAS = {'messy': 'messi', 'louise': 'luis', 'lewis': 'luis', 'luiz': 'luis', 'bayon': 'bayern', 'byron': 'bayern', 'cue': 'queue', 'favoritism': 'favouritism'}
-words = lambda x: [ALIAS.get(w, NUM.get(w, w)) for w in re.findall(r"[a-z0-9']+", x.lower().replace('’', "'"))]
+words = lambda x: [ALIAS.get(v, v) for w in re.findall(r"[a-z0-9']+", x.lower().replace('’', "'")) for v in _num(w)]
 def main(mp4, audio_py, cover=.1):
     rec = model(); ok = True
     L = sorted(lines(audio_py))

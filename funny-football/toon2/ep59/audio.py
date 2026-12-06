@@ -87,7 +87,7 @@ VOICE_LINES = [(T['ZABC'], "Twelve.", 'am_eric', .95, T['ZABC'] + 1.6),
                (T['TIE'] + .05, "Also twelve.", 'am_puck', .95, T['PUFF'] + 1.3),
                (T['MBAC'] + .05, "Fourteen.", 'am_liam', .95, T['MBAC'] + 1.8),
                (T['RAPC'] + .15, "Twenty-one.", 'am_fenrir', .9, T['RAPC'] + 2.2),
-               (T['SIGN'] + .1, "Bench.", 'bm_daniel', .9, T['RAPF'] + .6)]
+               (T['SIGN'] + .1, "To the bench.", 'bm_lewis', .9, T['RAPF'] + 1.0)]
 VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
 NARR = [(T['N1'], T['BUDF'] - .05, "In La Liga, everyone struts. Until someone bigger shows up.", 1.0),
         (T['N2'], T['Q'] - .05, "Twenty-one goals. And the giants are still watching.", 1.0)]
