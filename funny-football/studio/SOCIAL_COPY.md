@@ -153,3 +153,5 @@ Facebook's "Tips for better performance" scores the caption: **10–400 characte
 - Facebook caption: **≤350 characters**, sentence case only (no all-caps words), 3 hashtags, no links. Count the characters before sending.
 - Same tips also check resolution ≥720p and 9:16: our masters are 1080x1920 9:16 — if Facebook flags them, the uploaded copy was compressed in transfer; upload the original mp4.
 - Facebook's "AI label" toggle is the owner's choice; our videos are clearly-animated cartoons (code-drawn; some caricature heads were image-generated).
+
+- **Copy boxes** (owner 6 Dec: "Sao bỏ nút copy rồi"): every copyable text in POSTS.md (title, description, tags, captions, pinned comments, alt texts, X post, Facebook post) sits in its own ``` block so it has a one-tap copy button. Labels stay outside the box. post_gate enforces it from Ep58. Also paste the posts in ``` blocks in the chat reply.

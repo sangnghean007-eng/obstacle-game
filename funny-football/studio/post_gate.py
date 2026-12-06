@@ -20,6 +20,12 @@ def check(path):
     md = open(path).read(); E = []
     def need(c, msg):
         if not c: E.append(msg)
+    # copy boxes (owner 6 Dec: "Sao bỏ nút copy rồi") — from Ep58 on every copyable text sits in its own ``` block; parsers read it with fences stripped
+    ep0 = re.search(r'ep(\d+)', path)
+    if ep0 and int(ep0.group(1)) >= 58:
+        for sec in ('YouTube Shorts', 'TikTok', 'Instagram', 'X (Twitter)', 'Facebook (Reels)'):
+            b = section(md, sec) or ''; need(b.count('```') >= 2, f'{sec}: post text not in a ``` copy box (owner wants one-tap copy buttons)')
+    md = re.sub(r'^```[a-z]*[ \t]*\n', '', md, flags=re.M)
     body = '\n'.join(l for l in md.splitlines() if not l.startswith(('Upload settings', '# ', 'Invented', 'Real:', 'Facts', 'Story by')))
     need(not re.search(r'\bAI\b|artificial intelligence|AI-', body), 'mentions AI (owner 22 Nov: never say AI in posts)')
     need(not re.search(r'[؀-ۿ]', md), 'Arabic text (owner 21 Nov: English only)')
