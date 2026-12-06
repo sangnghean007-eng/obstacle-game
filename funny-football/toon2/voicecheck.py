@@ -26,17 +26,22 @@ def lines(audio_py):
             else: t0 = float(t.group(2))
             out.append((t0, txt))
     return out
-NUM = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve'}
+NUM = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve', '18th': 'eighteenth'}
 # proper names English-only Whisper can't spell: a correctly pronounced name comes back as an English look-alike. Also exact homophones (cue/queue). Never near-misses of ordinary words.
-ALIAS = {'messy': 'messi', 'louise': 'luis', 'lewis': 'luis', 'luiz': 'luis', 'bayon': 'bayern', 'byron': 'bayern', 'cue': 'queue'}
+ALIAS = {'messy': 'messi', 'louise': 'luis', 'lewis': 'luis', 'luiz': 'luis', 'bayon': 'bayern', 'byron': 'bayern', 'cue': 'queue', 'favoritism': 'favouritism'}
 words = lambda x: [ALIAS.get(w, NUM.get(w, w)) for w in re.findall(r"[a-z0-9']+", x.lower().replace('’', "'"))]
 def main(mp4, audio_py, cover=.1):
     rec = model(); ok = True
-    for t0, txt in lines(audio_py):
-        dur = max(1.2, len(words(txt)) * .45 + .8)
+    L = sorted(lines(audio_py))
+    for i, (t0, txt) in enumerate(L):  # window: word-count estimate, stretched up to 5 s (dramatic pauses) but never into the next line
+        nxt = L[i + 1][0] if i + 1 < len(L) else t0 + 9
+        dur = max(1.2, len(words(txt)) * .45 + .8, min(5.0, nxt - t0 - .2))
         raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(t0 + cover - .15), '-t', str(dur), '-i', mp4, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
         x = np.frombuffer(raw, np.float32); st = rec.create_stream(); st.accept_waveform(16000, x); rec.decode_stream(st); heard = st.result.text.strip()
-        want = words(txt); got = set(words(heard)); score = sum(w in got for w in want) / max(1, len(want))
+        want = words(txt); got = set(words(heard))
+        # tiny Whisper sometimes glues two spoken words into one ('long way' -> 'longway'): count both as heard
+        glued = {i for i in range(len(want) - 1) if want[i] + want[i + 1] in got}; ok_w = [w in got or i in glued or i - 1 in glued for i, w in enumerate(want)]
+        score = sum(ok_w) / max(1, len(want))
         ok &= score >= .7; print(f"{'PASS' if score >= .7 else 'FAIL'} {score:4.0%} @{t0:5.2f}  want: {txt!r}  heard: {heard!r}")
     print('VOICE CHECK', 'PASS' if ok else 'FAIL')
     q = os.path.join(os.path.dirname(os.path.abspath(mp4)), 'qa'); os.makedirs(q, exist_ok=True); open(os.path.join(q, 'voicecheck.txt'), 'w').write(('PASS' if ok else 'FAIL') + '\n'); return ok

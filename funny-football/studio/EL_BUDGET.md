@@ -38,3 +38,6 @@ Check `account_get_usage` before each episode. Lower the cap to (remaining − 1
 | 6 Dec 2026 | Caricature head sheets: Cunha (smug, shock, angry, laugh, puff, shush), Dalot (6 standard) → `toon2/cast/<name>/caric/` | 368 |
 | 6 Dec 2026 | Re-made Cunha + Dalot heads in EXTREME caricature style (owner: "phóng đại hơn"); mild v1 kept in cast/<name>/v1_mild | 368 |
 | 6 Dec 2026 | Extreme head sheets: Bruno + Pochettino (re-made; v1 kept in v1_mild), Rudoni, Dave (fan), generic keeper, generic referee | 1,104 |
+| 6 Dec 2026 | Ep58 music bed (eleven_music_v2_5, 48 s) → `toon2/ep58/el/music.mp3` | 871 |
+| 6 Dec 2026 | Ep58 voice lines: 2 narrator + 3 character (eleven_v4, library voices) → `toon2/ep58/el/` | ~287 |
+| 6 Dec 2026 | Ep58 re-take: Dave "That's favouritism!" (first take read as "Faberism") → `toon2/ep58/el/dave_fav2.mp3` | 44 |

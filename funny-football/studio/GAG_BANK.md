@@ -289,3 +289,12 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U212 | Trailer slam cards on black before kick-off: "95 MINUTES LATE." / "NO WARM-UP." / "11 GAMES. NO WIN." (Ep57 v2) | sound gag | M |
 | U213 | Team bus bursts straight onto the pitch, skids, doors BANG and the players launch out into the game (Ep57 v2) | visual pun | L |
 | U214 | Winless counter badge planted early cracks once per goal, flies centre at full time and SHATTERS into "WIN!" (Ep57 v2) | callback | L |
+| U215 | BOO-METER on screen climbs with the boos, drops with every answer, hits CRICKETS, then breaks (Ep58) | escalation | L |
+| U216 | Fan sign STOP THE FAVOURITISM blown out of his hands by a puffed-cheek goal celebration (Ep58) | visual pun | M |
+| U217 | Plastic bottle bonks off the defender's head; he turns round completely deadpan: ... (Ep58) | deadpan | M |
+| U218 | 2x2 SHHH grid: three players shush, the fourth just stares deadpan (Ep58) | rule-of-3 | M |
+| U219 | Manager's awkward first-win dance seen through a fan's phone (REC, 2x, focus brackets) (Ep58) | cutaway | M |
+| U220 | Silenced fan pulls out a second sign: 1 WIN. STILL 18th. Boo explosion (Ep58) | misdirection | L |
+| U221 | Empty VIP seats with GLAZER name plaques, a cobweb and a spider (Ep58) | visual pun | S |
+| U222 | LED board NEXT HOME WIN: TBC, after full time LEAGUE WINS THIS SEASON: 2 (Ep58) | callback | S |
+| U223 | Shushed fan whistles innocently, music notes floating (Ep58) | sound gag | S |
