@@ -62,7 +62,7 @@ function player(n, t, x, st, o = {}) { const rh = refH(n); let f = 1, y = GY, sx
   const sc = o.scale || 1; sprite(n + f, x, y, CH * sc, { refH: rh, sx: sx, sy, rot }); }
 function nameTag(n, x, y, a = 1) { const [nm, , club, col] = INFO[n]; ctx.save(); ctx.globalAlpha = a; ctx.font = `400 58px ${FONT}`; const tw = ctx.measureText(nm).width + 40;
   ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(x - tw / 2, y - 40, tw, 76, 14); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(nm, x, y + 2);
-  ctx.font = `400 34px ${FONT}`; ctx.fillStyle = '#f2f2f2'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.strokeText(club, x, y + 62); ctx.fillText(club, x, y + 62); ctx.restore(); }
+  ctx.restore(); }
 // the floating goal number (≥110 px; bigger number = bigger font)
 function bigNum(v, x, y, k, o = {}) { if (k <= 0) return; const size = o.size || (120 + v * 9); ctx.save(); ctx.translate(x, y); const s = eBack(k) * (o.scale || 1); ctx.scale(s, s); ctx.rotate(o.rot || -.06);
   ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.globalAlpha = o.alpha ?? 1;
@@ -82,21 +82,21 @@ function ladder(t) {
   // BUDIMIR
   if (t < T.BUDC + 4) { const st = t < T.BUDF ? 'walk' : t < T.BUDC ? 'flinch' : 'cower'; const x = st === 'cower' ? XC - back(T.BUDC) - 60 * eOut(k01(t, T.BUDC, T.BUDC + .3)) : XC;
     player('budimir', t, x, st, { since: t - T.BUDF }); if (st === 'cower') sweat(x, GY - 560, t);
-    if (t < T.BUDF) { bigNum(9, XC + 10, 560, k01(t, .15, .5)); nameTag('budimir', XC, 1660); } }
+    if (t < T.BUDF) { bigNum(9, XC + 10, 560, k01(t, .15, .5)); nameTag('budimir', XC + 10, 745); } }
   // ZABIRI enters from the left, overtakes
   if (t > T.ZAB && t < T.DUOC + 4) { let x, st = 'walk'; if (t < T.ZABC) x = lerp(-320, XC, eOut(k01(t, T.ZAB, T.ZABC))); else x = XC;
     const tie = t > T.TIE && t < T.DEF; if (tie) x = XC + 140 + (V.peak === 'B' && t > T.BUMP ? -decay(t, T.BUMP, 3, 1.5) * 50 : 0);
     if (t >= T.DEF) st = t < T.DUOC ? 'flinch' : 'cower'; if (st === 'cower') x = XC + 140 - back(T.DUOC) - 40;
     const puff = tie ? 1 + .22 * eIO(k01(t, T.PUFF, T.BUMP)) + (V.peak === 'B' ? .03 * Math.sin(t * 20) * k01(t, T.BUMP, T.BUMP + .3) : 0) : t >= T.DEF && t < T.DUOC ? lerp(1.22, .95, eOut(k01(t, T.DEF, T.DEF + .3))) : 1;
     player('zabiri', t, x, st, { since: t - T.DEF, scale: puff, ph: V.peak === 'C' && tie ? 0 : .7 }); if (st === 'cower') sweat(x, GY - 560, t);
-    if (t > T.ZAB + .4 && t < T.DEF) { const nx = tie ? XC + 230 : XC; bigNum(12, nx, tie ? 520 : 560, k01(t, T.ZAB + .4, T.ZAB + .8), { scale: tie ? .8 + .2 * puff : 1 }); if (t > T.ZABC - .3) nameTag('zabiri', x, 1660, k01(t, T.ZABC - .3, T.ZABC)); } }
+    if (t > T.ZAB + .4 && t < T.DEF) { const nx = tie ? XC + 230 : XC; bigNum(12, nx, tie ? 520 : 560, k01(t, T.ZAB + .4, T.ZAB + .8), { scale: tie ? .8 + .2 * puff : 1 }); if (t > T.ZABC - .3) nameTag('zabiri', nx, tie ? 715 : 755, k01(t, T.ZABC - .3, T.ZABC)); } }
   // YAMAL enters, 12 = 12 standoff
   if (t > T.YAM && t < T.DUOC + 4) { let x, st = 'walk'; const tgt = XC - 170; x = t < T.TIE ? lerp(-320, tgt, eOut(k01(t, T.YAM, T.TIE))) : tgt;
     if (V.peak === 'B' && t > T.BUMP && t < T.DEF) x += decay(t, T.BUMP, 3, 1.5) * 50;
     if (t >= T.DEF) st = t < T.DUOC ? 'flinch' : 'cower'; if (st === 'cower') x = tgt - back(T.DUOC) - 40;
     const puff = t > T.TIE && t < T.DEF ? 1 + .22 * eIO(k01(t, T.PUFF, T.BUMP)) : t >= T.DEF && t < T.DUOC ? lerp(1.22, .95, eOut(k01(t, T.DEF, T.DEF + .3))) : 1;
     player('yamal', t, x, st, { since: t - T.DEF, scale: puff }); if (st === 'cower') sweat(x, GY - 540, t);
-    if (t > T.YAM + .4 && t < T.DEF) { bigNum(12, tgt - 120, 520, k01(t, T.YAM + .4, T.YAM + .8), { scale: .8 + .2 * puff, rot: .06 }); nameTag('yamal', x, 1660, k01(t, T.TIE - .2, T.TIE + .1)); }
+    if (t > T.YAM + .4 && t < T.DEF) { bigNum(12, tgt - 120, 520, k01(t, T.YAM + .4, T.YAM + .8), { scale: .8 + .2 * puff, rot: .06 }); nameTag('yamal', tgt - 120, 715, k01(t, T.TIE - .2, T.TIE + .1)); }
     if (t > T.TIE && t < T.DEF) { // the clash between the two 12s
       const k = k01(t, T.TIE, T.TIE + .3); ctx.save(); ctx.font = `400 ${Math.round(130 * eBack(k))}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.strokeText('=', XC + 50, 520); ctx.fillStyle = '#fff'; ctx.fillText('=', XC + 50, 520); ctx.restore();
       if (V.peak === 'B' && t > T.BUMP) for (let i = 0; i < 10; i++) { const a = i * .63 + t * 3, r0 = 40 + ((t - T.BUMP) * 400) % 160; ctx.strokeStyle = '#ffe14a'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(XC + 50 + Math.cos(a) * r0, 1000 + Math.sin(a) * r0); ctx.lineTo(XC + 50 + Math.cos(a) * (r0 + 40), 1000 + Math.sin(a) * (r0 + 40)); ctx.stroke(); } } }
@@ -104,7 +104,7 @@ function ladder(t) {
   if (t > T.MBA && t < T.MBAC2 + 4) { let x = t < T.MBAC ? lerp(-320, XC, eOut(k01(t, T.MBA, T.MBAC))) : XC, st = 'walk';
     if (t >= T.MBAF) st = t < T.MBAC2 ? 'flinch' : 'cower'; if (st === 'cower') x = XC - back(T.MBAC2) - 50;
     player('mbappe', t, x, st, { since: t - T.MBAF, ph: .3 }); if (st === 'cower') sweat(x, GY - 560, t);
-    if (t > T.MBA + .3 && t < T.MBAF) { bigNum(14, XC, 560, k01(t, T.MBA + .3, T.MBA + .7)); if (t > T.MBAC - .4) nameTag('mbappe', x, 1660, k01(t, T.MBAC - .4, T.MBAC)); } }
+    if (t > T.MBA + .3 && t < T.MBAF) { bigNum(14, XC, 560, k01(t, T.MBA + .3, T.MBA + .7)); if (t > T.MBAC - .4) nameTag('mbappe', XC, 770, k01(t, T.MBAC - .4, T.MBAC)); } }
   // RAPHINHA: every step shakes the tunnel
   if (t > T.RAP) { let x = t < T.RAPC ? lerp(-340, XC, eOut(k01(t, T.RAP, T.RAPC))) : XC, st = 'walk', sc = 1.08;
     if (t > T.STOP - .1) st = 'hold'; if (t >= T.FL && t < T.SIGN) x = XC - 90 * eIO(k01(t, T.FL, T.FL + .6));  // steps back to face the coach
@@ -113,20 +113,20 @@ function ladder(t) {
     if (t >= T.GLARE) sc = lerp(1.08, V.ending === 'C' ? .55 : .8, eOut(k01(t, T.GLARE, T.GLARE + .5)));
     const y0 = st === 'sit' ? 0 : 0; player('raphinha', t, x, st, { since: t - T.RAPF, scale: sc, ph: .5 });
     if (st === 'sit') sweat(x + 20, GY - 520 * sc, t, t > T.GLARE ? 5 : 1);
-    if (t > T.RAP + .3 && t < T.RAPF) { bigNum(21, XC, 520, k01(t, T.RAP + .3, T.RAP + .75), { scale: 1 + .03 * Math.sin(t * 9) }); if (t > T.RAPC - .4) nameTag('raphinha', x, 1660, k01(t, T.RAPC - .4, T.RAPC)); } }
+    if (t > T.RAP + .3 && t < T.RAPF) { bigNum(21, XC, 465, k01(t, T.RAP + .3, T.RAP + .75), { scale: 1 + .03 * Math.sin(t * 9) }); if (t > T.RAPC - .4) nameTag('raphinha', XC, 712, k01(t, T.RAPC - .4, T.RAPC)); } }
 }
 function bench(t) { if (t < T.BENCH) return; const x = lerp(1400, XC - 90, eOut(k01(t, T.BENCH, T.BENCH + .35))); ctx.save(); ctx.translate(x, GY - 200);
   ctx.fillStyle = '#6b4423'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-230, 0, 460, 46, 10); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#4a2f18'; ctx.fillRect(-200, 46, 26, 154); ctx.fillRect(174, 46, 26, 154); ctx.strokeRect(-200, 46, 26, 154); ctx.strokeRect(174, 46, 26, 154);
   ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#f2c230'; ctx.textAlign = 'center'; ctx.fillText('SUBS', 0, 34); ctx.restore(); }
-function flick(t) { if (t < T.FL) return; const x = t < T.SIGN ? lerp(1300, 870, eOut(k01(t, T.FL, T.SIGN - .2))) : 870;
+function flick(t) { if (t < T.FL) return; const x = t < T.SIGN ? lerp(1300, 830, eOut(k01(t, T.FL, T.SIGN - .2))) : 830;
   let p = t < T.SIGN ? 'walk' : t < T.NOD ? 'sign' : t < T.GLARE ? 'nod' : (V.ending === 'A' ? 'cross' : 'surprise'); const y = GY + (p === 'walk' ? bob(t) * .5 : 0);
   sprite('flick_' + p, x, y, CH * 1.02, { refH: IM.flick_nod ? IM.flick_nod.height : 344 });
   if (p === 'sign') { // write BENCH on the blank card (card is at the sprite's top-left: x 5–72, y 3–58 of 230×346)
     const im = IM.flick_sign, s = CH * 1.02 / (IM.flick_nod ? IM.flick_nod.height : 344), cx = x - im.width * s / 2 + 38 * s, cy = y - im.height * s + 30 * s;
     ctx.save(); ctx.translate(cx, cy); ctx.rotate(-.12); ctx.font = `400 ${Math.round(30 * s)}px ${FONT}`; ctx.fillStyle = '#c0281c'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('BENCH', 0, 2); ctx.restore();
     const k = k01(t, T.SIGN, T.SIGN + .3); if (k > 0) { ctx.save(); ctx.translate(cx, cy - 170); ctx.scale(eBack(k), eBack(k)); ctx.rotate(-.08); ctx.font = `400 150px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 14; ctx.strokeStyle = '#fff'; ctx.strokeText('BENCH', 0, 0); ctx.fillStyle = '#c0281c'; ctx.fillText('BENCH', 0, 0); ctx.restore(); } }
-  if (t > T.FL + .3 && t < T.LEG) { ctx.save(); ctx.globalAlpha = k01(t, T.FL + .3, T.FL + .6); ctx.font = `400 58px ${FONT}`; const s0 = 'FLICK'; const tw = ctx.measureText(s0).width + 40; ctx.fillStyle = '#111'; ctx.strokeStyle = '#f2c230'; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(x - tw / 2, 1622, tw, 76, 14); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f2c230'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s0, x, 1662); ctx.font = `400 34px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText('THE COACH', x, 1724); ctx.restore(); } }
+  if (t > T.FL + .3 && t < T.SIGN + .15) { ctx.save(); ctx.globalAlpha = k01(t, T.FL + .3, T.FL + .6) * (1 - k01(t, T.SIGN - .05, T.SIGN + .15)); ctx.font = `400 58px ${FONT}`; const s0 = 'FLICK'; const tw = ctx.measureText(s0).width + 40; ctx.fillStyle = '#111'; ctx.strokeStyle = '#f2c230'; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(x - tw / 2, 662, tw, 76, 14); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f2c230'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s0, x, 702); ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.strokeText('THE COACH', x, 625); ctx.fillText('THE COACH', x, 625); ctx.restore(); } }
 function legends(t) { if (t < T.LEG) return; const dark = k01(t, T.LEG, T.LEG + .4) * .55; ctx.fillStyle = `rgba(0,0,0,${dark})`; ctx.fillRect(0, 0, W, H);
   const k = eOut(k01(t, T.BAN, T.BAN + .7)); const glare = t > T.GLARE;
   for (const [i, who, num, col, stripe] of [[0, 'messi', 474, '#a50044', '#004d98'], [1, 'ronaldo', 311, '#ffffff', '#e7c35a']]) {
@@ -150,12 +150,12 @@ function hook(t) { // first 1.6 s
     ctx.font = `400 90px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#c0281c'; ctx.fillText('BENCH?', 0, 4); ctx.restore(); } }
 function hud(t) {
   ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1890); ctx.restore();
-  caption('9 GOALS · OSASUNA', 1.8, 4.3, t, 300, { size: 64 });
-  caption('12 · AND HUNGRY', T.ZABC, T.YAM, t, 300, { size: 64 });
-  caption('12 = 12. NOBODY BLINKS.', T.TIE + .2, T.DEF, t, 1760, { size: 70 });
-  caption('pfffff…', T.DEF + .05, T.MBAC, t, 300, { size: 70 });
-  caption('14 · REAL MADRID', T.MBAC, T.RAP, t, 300, { size: 64 });
-  caption('21. NOBODY BIGGER…', T.RAPC, T.FL + .4, t, 1700, { size: 74, sub: '100 goals for Barça on Saturday' });
+  caption('9 GOALS · OSASUNA', 1.8, 4.3, t, 200, { size: 64 });
+  caption('12 · RACING', T.ZABC, T.YAM, t, 200, { size: 64 });
+  caption('12 = 12. NOBODY BLINKS.', T.TIE + .2, T.DEF, t, 430, { size: 70 });
+  caption('pfffff…', T.DEF + .05, T.MBAC, t, 200, { size: 70 });
+  caption('14 · REAL MADRID', T.MBAC, T.RAP, t, 200, { size: 64 });
+  caption('21. NOBODY BIGGER…', T.RAPC, T.FL + .4, t, 1390, { size: 74, sub: '100 goals for Barça on Saturday' });
   caption('…EXCEPT THE COACH', T.SIT - .1, T.LEG, t, 300, { size: 74, sub: 'Benched v Celta · came on · scored 2' });
   if (t > T.Q) { const k = k01(t, T.Q, T.Q + .3); caption('BENCH HIM AGAIN?', T.Q, T.END, t, 1060, { size: 84, bg: '#f2c230' }); } }
 // ---------------------------------------------------------------- camera: one shot per beat (wide, dutch, cu, wide, low, cu, high), 0.35 s eased moves
