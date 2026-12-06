@@ -1,0 +1,24 @@
+"""cut_grid.py — cut a 3x2 caricature head sheet by grid cells (robust when heads/tears/steam nearly touch).
+    python3 cast/cut_grid.py cast/<name>/caric_sheet.png n1,n2,n3,n4,n5,n6   (reading order) → cast/<name>/caric/<n>.png"""
+import sys, os, numpy as np
+from PIL import Image
+from scipy import ndimage
+
+def cut(src, names):
+    im = np.array(Image.open(src).convert('RGB')); H, W = im.shape[:2]
+    white = im.min(axis=2) > 232; lab, _ = ndimage.label(white)
+    border = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    fg = ndimage.binary_erosion(~np.isin(lab, list(border)), iterations=1)
+    out = os.path.join(os.path.dirname(src), 'caric'); os.makedirs(out, exist_ok=True)
+    rows = fg.sum(1); ry = int(H * 0.42) + int(np.argmin(rows[int(H * 0.42):int(H * 0.58)]))
+    cols = fg.sum(0); cx = [int(W * a) + int(np.argmin(cols[int(W * a):int(W * b)])) for a, b in ((0.28, 0.39), (0.61, 0.72))]
+    xs_ = [0, cx[0], cx[1], W]
+    for k, n in enumerate(names):
+        r, c = divmod(k, 3); y0, y1 = (0, ry) if r == 0 else (ry, H); x0, x1 = xs_[c], xs_[c + 1]
+        cell = fg[y0:y1, x0:x1]; b, nb = ndimage.label(ndimage.binary_dilation(cell, iterations=2))
+        sz = ndimage.sum(np.ones_like(b), b, range(1, nb + 1)); m = cell & np.isin(b, [i + 1 for i, s in enumerate(sz) if s > 150])
+        ys, xs = np.where(m); a, bb, c0, c1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
+        Image.fromarray(np.dstack([im[y0:y1, x0:x1], (m * 255).astype(np.uint8)])[a:bb, c0:c1]).save(f'{out}/{n}.png')
+        print(n, c1 - c0, 'x', bb - a)
+
+if __name__ == '__main__': cut(sys.argv[1], sys.argv[2].split(','))

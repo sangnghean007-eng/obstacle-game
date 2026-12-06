@@ -34,6 +34,7 @@ These voices are generic characters; they do not sound like or claim to be the r
 - New sound: `generations_count: 1`, save here as `snake_case.mp3`, add a row.
 
 ## Caricature heads already made (reuse; never regenerate)
-Bruno, Pochettino, Ronaldo, Messi, Yamal, Mbappé, Bellingham, Raphinha, Simeone, Dybala, Aspas, Gerard Moreno, Suazo, **Cunha** (incl. `puff`, `shush`), **Dalot** — files in `toon2/cast/<name>/caric/`.
-New player: one `gpt-image-2.5-sunburst` sheet (184 credits, 1 take) with the Bruno prompt pattern, then `python3 cast/cut_heads.py cast/<name>/caric_sheet.png <6 names>`.
+**Extreme style (6 Dec):** Bruno, Pochettino, Cunha, Dalot, Rudoni, Dave (invented fan), keeper (generic), referee (generic). **Older mild style:** Ronaldo, Messi, Yamal, Mbappé, Bellingham, Raphinha, Simeone, Dybala, Aspas, Gerard Moreno, Suazo — files in `toon2/cast/<name>/caric/`.
+New player: one `gpt-image-2.5-sunburst` sheet (184 credits, 1 take) with the Bruno prompt pattern, then `python3 cast/cut_grid.py cast/<name>/caric_sheet.png <6 names>` (grid cut; safer than cut_heads.py).
+Owner rule (6 Dec: "Video có bao nhiêu nhân vật thì làm bấy nhiêu"): every character in an episode gets an image head; unverifiable real people (unnamed keeper/referee) use the generic sheets, never a guessed real face.
 **Style rule (owner 6 Dec: "Không làm hài hước châm biếm phóng đại hơn được à"):** new head sheets use the EXTREME prompt pattern (see the Cunha/Dalot prompts in git log / EL flow): push each real feature to the limit, rubber-face cartoon physics, over-the-top expressions. If heads touch, cut by grid (3x2 cells) instead of cut_heads.py blobs.
