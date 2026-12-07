@@ -26,6 +26,14 @@
   **evidence**: "RUSHWORTH" tag on a generic keeper face, caught on the frame sheet and removed
   **confidence**: high
 
+## Ep61
+- cue: owner idea "global Siuuu", then Messi "sips mate deadpan, lazy siu, pulls out the gold World Cup"; "the more debate the better"; ending "1000 goals vs WC"; approved ("Duyệt")
+- lesson: a chain format (one action travels from stop to stop) escalates for free: each stop only has to be bigger than the last, and the audience learns the pattern by the second stop.
+- lesson: the anticlimax lands hardest after silence: cut the music to zero when the wave reaches the rival, so the lazy "siu." is the only sound.
+- lesson: a debate prop must stay true: the cup carries no year, so it is true (Messi won the 2022 World Cup) and leaves room to argue about the 2026 final.
+- lesson: code-drawn extras (fighter, grandma, penguins, astronaut) keep real people out of the chain; only the two leads get likeness art.
+- evidence: ep61/qa/probe_*.jpg · confidence: medium
+
 ## Ep60
 - cue: owner rejected the roller coaster (too slow) and, after THE TOWER, sent a reference watch-along video: "Làm kiểu này này", then "don't copy 100%", "keep it simple", "the characters must DO things"; approved the watch party (one room, only the TV score changes, two rivals filming through the window)
 - lesson: the simplest set can carry 11 goals: one fixed shot, one changing number (the TV), and a distinct physical action per goal; no captions needed when the score is on screen.

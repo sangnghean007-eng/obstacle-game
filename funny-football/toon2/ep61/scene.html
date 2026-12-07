@@ -88,7 +88,7 @@ function sceneRonaldo(t) { stadium(t);
   else if (t < T.JUMP) f = 2; else if (t < T.SPIN) { f = 3; y -= 260 * eOut(k01(t, T.JUMP, T.SPIN)); } else if (t < T.BACK) { f = 4; y -= 300; } else if (t < T.LAND) { f = 5; y -= 220; } else f = 6;
   if (t >= T.LAND) { ring(540, 1690, t, T.LAND); ring(540, 1690, t, T.LAND + .18, '255,255,255', 700); }
   const sq = 1 + decay(t, T.LAND, 3, 7) * .12; sprite('r' + f, x, y, sc, { sx: 2 - sq, sy: sq });
-  word('SIUUU!', 540, 440, eBack(k01(t, T.LAND, T.LAND + .25)) * (V.hook === 'A' ? 0 : 1), GOLD, 210); counter(t, 540, 230, .9);
+  word('SIUUU!', 540, 440, eBack(k01(t, T.LAND, T.LAND + .25)) * (V.hook === 'A' ? 0 : 1), GOLD, 210); if (V.hook !== 'C') counter(t, 540, 230, .9);
   tag('RONALDO', 540, 1840, k01(t, .05, .3) * (1 - k01(t, T.LAND - .1, T.LAND)), '#1f4aa8'); }
 function sceneGlobe(t) { space(t); const q = k01(t, T.GLOBE, T.UFC); globe(540, 960, 380, t, t * .05);
   // the wave: a golden ring flying along an arc around the globe
@@ -112,17 +112,17 @@ function vignetteBg(kind, t) {
 function sceneVignette(t) {
   const list = [['ufc', T.UFC, 'RIYADH'], ['sha', T.SHA, 'SHANGHAI'], ['gran', T.GRAN, "GRANDMA'S KITCHEN"], ['peng', T.PENG, 'ANTARCTICA'], ['space', T.SPACE, 'SPACE']];
   let cur = list[0]; for (const l of list) if (t >= l[1]) cur = l; const [kind, t0, label] = cur; vignetteBg(kind, t); const p = siuuuPhase(t, t0 + .2);
-  if (kind === 'ufc') { jumper('fighter', 540, 1560, p, 1.6, t); if (p >= .85) word('SIUUU!', 540, 420, k01(t, t0 + .95, t0 + 1.15), GOLD, 150); }
+  if (kind === 'ufc') { jumper('fighter', 540, 1640, p, 2.1, t); if (p >= .85) word('SIUUU!', 540, 420, k01(t, t0 + .95, t0 + 1.15), GOLD, 150); }
   if (kind === 'sha') { // the statue: Ronaldo's own frames in bronze, on the plinth; it hops off and lands, the plinth cracks, pigeons fly
     const f = p < .15 ? 6 : p < .3 ? 2 : p < .55 ? 3 : p < .7 ? 4 : p < .85 ? 5 : 6, h = p > .15 && p < .85 ? Math.sin((p - .15) / .7 * Math.PI) * 280 : 0;
     const img = bronze('r' + f); sprite(null, 540, 1360 - h, 2.9, { img });
     if (p >= .85) { ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(540, 1350); ctx.lineTo(500, 1400); ctx.lineTo(560, 1440); ctx.moveTo(540, 1350); ctx.lineTo(620, 1420); ctx.stroke(); word('SIUUU!', 540, 360, k01(t, t0 + .95, t0 + 1.15), GOLD, 150); }
     for (let i = 0; i < 6; i++) { const q = clamp((t - t0 - .3) / 1.2); const x = 300 + i * 90 + q * (i - 2.5) * 200, y = 1340 - q * 900 - Math.sin(i) * 40; ctx.fillStyle = '#9aa0ad'; ctx.beginPath(); ctx.ellipse(x, y, 26, 16, 0, 0, 7); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x - 20, y); ctx.lineTo(x - 50, y - 26 * Math.sin(t * 30 + i)); ctx.moveTo(x + 20, y); ctx.lineTo(x + 50, y - 26 * Math.sin(t * 30 + i)); ctx.stroke(); } }
-  if (kind === 'gran') { jumper('gran', 380, 1560, p, 1.4, t); // the pan: pancake flies to the ceiling and sticks
+  if (kind === 'gran') { jumper('gran', 360, 1640, p, 1.9, t); // the pan: pancake flies to the ceiling and sticks
     const q = k01(t, t0 + .6, t0 + 1.0); const px = lerp(720, 760, q), py = p >= .5 ? lerp(860, 30, eOut(q)) : 860; ctx.fillStyle = '#e8b45a'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(px, py, 90, py < 60 ? 40 : 26, 0, 0, 7); ctx.fill(); ctx.stroke();
     if (p >= .85) word('SIUUU!', 540, 420, k01(t, t0 + .95, t0 + 1.15), '#ff6a3d', 150); }
-  if (kind === 'peng') { for (let i = 0; i < 5; i++) { const pp = siuuuPhase(t, t0 + .1 + i * .12); jumper('peng', 160 + i * 190, 1500 + (i % 2) * 70, pp, 1.0, t); } if (t > t0 + 1.05) word('SIUUU!', 540, 420, k01(t, t0 + 1.05, t0 + 1.25), '#1f4aa8', 150); }
+  if (kind === 'peng') { for (let i = 0; i < 5; i++) { const pp = siuuuPhase(t, t0 + .1 + i * .12); jumper('peng', 130 + i * 205, 1520 + (i % 2) * 110, pp, 1.45, t); } if (t > t0 + 1.05) word('SIUUU!', 540, 420, k01(t, t0 + 1.05, t0 + 1.25), '#1f4aa8', 150); }
   if (kind === 'space') { ctx.save(); ctx.translate(540, 900); ctx.rotate((t - t0) * 6); ctx.translate(-540, -900); jumper('astro', 540, 1120, .5, 1.2, t); ctx.restore(); word('SIUUU?', 540, 360, k01(t, t0 + .5, t0 + .7), '#9fd8ff', 130); }
   tag(label, 540, 1820, eBack(k01(t, t0, t0 + .25)), '#e0412f', 60);
 }
@@ -140,25 +140,26 @@ function patio(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorSt
   ctx.fillStyle = '#3f7a3a'; for (const [x, s] of [[110, 1], [980, 1.2]]) { ctx.beginPath(); ctx.ellipse(x, 1060, 90 * s, 200 * s, 0, 0, 7); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke(); ctx.fillStyle = '#b5603a'; ctx.fillRect(x - 70 * s, 1190, 140 * s, 120); ctx.strokeRect(x - 70 * s, 1190, 140 * s, 120); ctx.fillStyle = '#3f7a3a'; } }
 function sceneMessi(t) { patio(t);
   let f = 1; if (t >= T.LOWER) f = 2; if (t >= T.DOWN) f = 3; if (t >= T.HOP) f = 4; if (t >= T.TURN) f = 5; if (t >= T.SIU) f = 6; if (t >= T.REACH) f = 7; if (t >= T.CUP) f = 8; if (t >= T.SHOW) f = 9; if (t >= T.KISS) f = 10; if (t >= T.WHISTLE) f = 11; if (t >= T.SIP) f = 12;
-  let y = 1700, sc = 3.2, x = 540; if (f === 4) y -= 18; if (f === 5) y -= 22;     // the lazy hop: barely off the ground
+  let y = 1790, sc = 4.2, x = 540; if (f === 4) y -= 24; if (f === 5) y -= 28;     // the lazy hop: barely off the ground
   if (f >= 8 && f <= 10) { rays(540, 900, t, k01(t, T.CUP, T.CUP + .3) * (1 - k01(t, T.WHISTLE - .1, T.WHISTLE))); }
-  if (f === 9) { sc = lerp(3.2, 4.1, eOut(k01(t, T.SHOW, T.SHOW + .3))); y = lerp(1700, 1900, eOut(k01(t, T.SHOW, T.SHOW + .3))); }
+  if (V.peak === 'C' && f >= 11) f = 10;
+  if (f === 9 && V.peak !== 'A') { sc = lerp(4.2, 5.2, eOut(k01(t, T.SHOW, T.SHOW + .3))); y = lerp(1790, 1960, eOut(k01(t, T.SHOW, T.SHOW + .3))); }
   // the wave arrives and fizzles: a ring that hits him and only lifts one strand of hair
   if (t < T.HIT + .5) { const q = k01(t, T.MESSI, T.HIT); ctx.strokeStyle = `rgba(255,214,90,${1 - k01(t, T.HIT, T.HIT + .4)})`; ctx.lineWidth = 26; ctx.beginPath(); ctx.ellipse(lerp(-300, 540, q), 1100, 160, 420, 0, 0, 7); ctx.stroke(); }
   const sq = f === 6 ? 1 + decay(t, T.SIU, 2, 9) * .04 : 1; sprite('m' + f, x, y, sc, { sy: sq, sx: 2 - sq });
-  if (t > T.HIT && t < T.LOWER) for (let i = 0; i < 3; i++) { const q = (t * .9 + i * .33) % 1; ctx.fillStyle = `rgba(255,255,255,${.7 * (1 - q)})`; ctx.font = `400 50px ${FONT}`; ctx.fillText('...', 760 + i * 10, 700 - q * 80); }   // nothing happens
-  if (t >= T.SIU && t < T.REACH) { ctx.save(); ctx.font = `400 60px ${FONT}`; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.textAlign = 'center'; const k = eBack(k01(t, T.SIU, T.SIU + .2)); ctx.translate(800, 820); ctx.scale(k, k); ctx.strokeText('siu.', 0, 0); ctx.fillText('siu.', 0, 0); ctx.restore(); }
+  if (t > T.HIT && t < T.LOWER) for (let i = 0; i < 3; i++) { const q = (t * .9 + i * .33) % 1; ctx.fillStyle = `rgba(255,255,255,${.7 * (1 - q)})`; ctx.font = `400 110px ${FONT}`; ctx.fillText('...', 780 + i * 10, 760 - q * 90); }   // nothing happens
+  if (t >= T.SIU && t < T.REACH) { ctx.save(); ctx.font = `400 120px ${FONT}`; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 10; ctx.textAlign = 'center'; const k = eBack(k01(t, T.SIU, T.SIU + .2)); ctx.translate(820, 760); ctx.scale(k, k); ctx.strokeText('siu.', 0, 0); ctx.fillText('siu.', 0, 0); ctx.restore(); }
   tag('MESSI', 540, 1840, k01(t, T.MESSI + .1, T.MESSI + .35) * (1 - k01(t, T.LOWER - .2, T.LOWER)), '#4aa3df'); }
 function sceneFinal(t) { const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#1f4aa8'); g.addColorStop(.5, '#1f4aa8'); g.addColorStop(.5, '#74b9e8'); g.addColorStop(1, '#74b9e8'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   const k = eOut(k01(t, T.FINAL, T.FINAL + .35)); ctx.fillStyle = '#fff'; ctx.fillRect(536, 0, 8, H);
   // Ronaldo: 988 counter, the 1000 line flashing above; first sulking, then pointing up at the 1000
-  const rf = t < T.POINT ? 10 : 11; sprite('r' + rf, lerp(-200, 270, k), 1560, 2.5);
-  const bl = Math.floor(t * 4) % 2 ? 1 : .45; ctx.save(); ctx.setLineDash([26, 18]); ctx.strokeStyle = `rgba(255,214,90,${bl})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(40, 760); ctx.lineTo(500, 760); ctx.stroke(); ctx.restore();
-  word('1000', 270, 700, k, GOLD, 120, 0); counter(t, 270, 900, .85);
+  const rf = t < T.POINT ? 10 : 11; sprite('r' + rf, lerp(-200, 270, k), 1740, 3.3);
+  const bl = Math.floor(t * 4) % 2 ? 1 : .45; ctx.save(); ctx.setLineDash([26, 18]); ctx.strokeStyle = `rgba(255,214,90,${bl})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(40, 680); ctx.lineTo(500, 680); ctx.stroke(); ctx.restore();
+  word('1000', 270, 600, k, GOLD, 130, 0); counter(t, 270, 820, .85);
   // Messi: the cup, held out
-  sprite('m9', lerp(1300, 820, k), 1580, 2.6);
+  sprite('m9', lerp(1300, 790, k), 1660, 3.3);
   const qk = k01(t, T.Q, T.Q + .3); if (qk > 0 && V.ending !== 'A') { ctx.save(); ctx.translate(540, 330); const e = eBack(qk); ctx.scale(e, e); ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 9; ctx.beginPath(); ctx.roundRect(-480, -110, 960, 220, 34); ctx.fill(); ctx.stroke();
-    ctx.font = `400 92px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText(V.ending === 'C' ? 'SIUUU OR SIU? 👇' : '1000 GOALS or WORLD CUP? 👇', 0, 8); ctx.restore(); } }
+    ctx.font = `400 76px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText(V.ending === 'C' ? 'SIUUU OR SIU? 👇' : '1000 GOALS or WORLD CUP? 👇', 0, 8); ctx.restore(); } }
 // ---------------------------------------------------------------- render
 window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
   const [sx, sy] = shakeAt(t); ctx.translate(sx, sy); ctx.fillStyle = '#000'; ctx.fillRect(-60, -60, W + 120, H + 120);

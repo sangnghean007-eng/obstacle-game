@@ -321,3 +321,10 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U244 | The remote thrown at a 90th-minute winner cracks the screen right on the final score (Ep60) | anticlimax | L |
 | U245 | The rivals open the window and throw confetti onto the coach lying face down (Ep60) | escalation | M |
 | U246 | The TV snaps back to 0-0 and the coach pops back onto the sofa, so the video loops (Ep60) | callback | M |
+| U247 | A goal celebration turns into a shockwave that travels round the globe and every stop copies it (Ep61) | escalation | L |
+| U248 | The bronze celebration statue hops off its plinth and does the celebration itself (Ep61) | visual pun | M |
+| U249 | Grandma does the celebration mid-cook and the pancake sticks to the ceiling (Ep61) | escalation | M |
+| U250 | An astronaut does the celebration in zero gravity and cannot stop spinning (Ep61) | visual pun | M |
+| U251 | The whole planet jumps and lands the celebration, shaking the moon (Ep61) | escalation | L |
+| U252 | The rival answers the worldwide shout with a lazy deadpan 'siu' and pulls out a trophy (Ep61) | deadpan | L |
+| U253 | At a whistle the rival stuffs the trophy back into a sports bag (Ep61) | anticlimax | M |
