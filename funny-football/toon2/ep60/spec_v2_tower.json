@@ -1,0 +1,59 @@
+{
+ "logline": "Simeone's 15-year Jenga tower stands on the centre circle: every Atlético goal slams a block on, every Betis goal pulls one out. A saved, retaken penalty makes it 5-4, then one pinky at 90+9' brings it down on him.",
+ "format": "jenga",
+ "set": "a giant Jenga tower on the Metropolitano centre circle at night, SINCE 2011 plaque at the base",
+ "gag": "the score is a Jenga tower: Atlético goals add blocks, Betis goals pull them out, every pull a different way",
+ "cast": {"lead": "simeone", "support": []},
+ "moment": "Atlético 5-6 Betis (Sun 6 Dec 2026): 11 goals, Grimaldo's retaken penalty for 5-4, Abde's 90+9' winner; the first time Atlético conceded 6 under Simeone (coach since Dec 2011)",
+ "duration": 27,
+ "beats": [
+  {"shot": "wide", "idea": "cold open: the tower collapsing, frozen, REWIND; 2-0: red-white sleeves slam blocks on, Simeone jumps and high-fives them", "text": "15 YEARS. NEVER FELL."},
+  {"shot": "xcu", "idea": "four Betis pulls, each different: pinch, flick, yank, a boot kick that cracks the lens; Simeone panics, sweat, ?!, face cutaways", "text": "2-0. ROCK SOLID."},
+  {"shot": "low", "idea": "4-4 with a knee slide and the players tossing him; 81' penalty SAVED by a glove, VAR, RETAKE, 5-4, airborne spin", "text": "SAVED! VAR… RETAKE. 5-4!"},
+  {"shot": "high", "idea": "5-5, then one pinky (assist Antony) pulls the bottom block; silence; TIMBER; buried, a last block bonks him, lights out, rain, kneeling in the rubble", "text": "6 CONCEDED."}
+ ],
+ "techniques": ["visual pun", "escalation", "rule-of-3", "cutaway", "misdirection", "anticlimax", "sound gag", "callback"],
+ "gags": [
+  "the-score-is-a-jenga-tower-home-goals-slam-blocks-on-away-goals-pull-them-out",
+  "every-away-goal-pulls-a-block-a-different-way-pinch-flick-yank-kick-shot-pinky",
+  "the-kicked-block-flies-into-the-camera-and-cracks-the-lens",
+  "a-goalkeeper-glove-punches-the-penalty-block-away-until-var-orders-a-retake",
+  "one-pinky-with-an-assist-tag-pulls-the-bottom-block-and-the-tower-waits-before-falling",
+  "players-sleeves-toss-the-coach-in-the-air-and-he-spins-airborne",
+  "buried-coach-pops-out-dazed-and-one-last-block-bonks-his-head"
+ ],
+ "twist": "after the retaken penalty makes it 5-4 the tower looks saved; then it is not a big hit but one pinky on the bottom block at 90+9' that brings 15 years down",
+ "callback": "the cold-open collapse (frozen, rewound) is the ending; the tok-TOK hook from the first block returns under the question",
+ "ending": "total collapse: lights out, rain, Simeone kneeling in the rubble, the SINCE 2011 plaque broken in two; question BUILT TO LAST? + follow card",
+ "hidden_details": [
+  "the plaque SINCE 2011 at the base, later broken into SINCE and 2011",
+  "a green-white away corner in the red-white crowd",
+  "the ASSIST: ANTONY sleeve nudging the pinky (true: Antony assisted Abde)",
+  "the rewind timecode counts the minutes back from 99'"
+ ],
+ "meme_frame": "18.3-19.4: the pinky pulling the bottom block, then Simeone's deadpan close-up",
+ "hook_frame0": "the Jenga tower mid-collapse on the centre circle, Simeone diving away, caption 15 YEARS. NEVER FELL.",
+ "style": "fullbody-caricature-jenga-pitch-cutaway-heads",
+ "prev_style": "fullbody-caricature-frame-animation-tunnel-catwalk",
+ "probes": [
+  {"beat": "hook", "times": [0.4, 1.2, 2.2],
+   "variants": [
+    {"id": "A", "idea": "no cold open, caption SIMEONE'S TOWER on the standing tower", "scores": {"funny": 4, "surprise": 3, "clear": 8, "share": 4}},
+    {"id": "B", "idea": "collapse frozen + 15 YEARS. NEVER FELL. + rewind", "scores": {"funny": 7, "surprise": 8, "clear": 8, "share": 8}},
+    {"id": "C", "idea": "collapse frozen + rewind, no caption", "scores": {"funny": 6, "surprise": 8, "clear": 5, "share": 6}}],
+   "adopted": "B", "why": "A starts on a still tower, nothing to stop the thumb; C is striking but nobody knows why it matters; B shows the most dramatic frame and the caption gives the stakes in four words."},
+  {"beat": "peak", "times": [18.3, 19.1, 19.9],
+   "variants": [
+    {"id": "A", "idea": "the bottom block out, the tower falls at once", "scores": {"funny": 5, "surprise": 5, "clear": 8, "share": 5}},
+    {"id": "B", "idea": "bottom block out, silence, Simeone's deadpan close-up, then TIMBER", "scores": {"funny": 8, "surprise": 7, "clear": 8, "share": 8}},
+    {"id": "C", "idea": "the pause without the close-up", "scores": {"funny": 6, "surprise": 6, "clear": 7, "share": 6}}],
+   "adopted": "B", "why": "A gives the fall away with no tension; C holds a wide shot where nothing moves; B's deadpan face in silence is the meme frame and makes the fall land."},
+  {"beat": "ending", "times": [23.7, 24.5, 25.5],
+   "variants": [
+    {"id": "A", "idea": "collapse ending + THRILLER OR DISASTER?", "scores": {"funny": 6, "surprise": 5, "clear": 8, "share": 7}},
+    {"id": "B", "idea": "collapse ending (bonk, lights out, rain, kneeling, broken plaque) + BUILT TO LAST?", "scores": {"funny": 7, "surprise": 7, "clear": 9, "share": 8}},
+    {"id": "C", "idea": "Simeone stands on the rubble arms crossed with the plaque + BUILT TO LAST?", "scores": {"funny": 6, "surprise": 5, "clear": 7, "share": 6}}],
+   "adopted": "B", "why": "C's smug rebuild undercuts the collapse the owner asked for; A's question is generic; B ends on total collapse and the question ties back to 15 YEARS. NEVER FELL., splitting fans who trust him from those who don't."}
+ ],
+ "source": "ep60/facts.md (Infobae, Mediotiempo, Goal, La Nación, balls.ie, RTÉ, Eurosport, Sofascore)"
+}
