@@ -1,0 +1,37 @@
+[
+ [
+  "length",
+  "PASS",
+  "25.8 s"
+ ],
+ [
+  "loudness",
+  "PASS",
+  "-14.1 LUFS, true peak -4.2 dBTP"
+ ],
+ [
+  "silence",
+  "FAIL",
+  "16.4-16.8s"
+ ],
+ [
+  "still",
+  "FAIL",
+  "14.2s for 0.6s, 15.0s for 0.7s, 22.5s for 0.8s"
+ ],
+ [
+  "blank",
+  "PASS",
+  "none"
+ ],
+ [
+  "variation",
+  "PASS",
+  "0 near-identical 3-s stretches"
+ ],
+ [
+  "safe zones",
+  "LOOK",
+  "ep61/release/qa/safezones.png"
+ ]
+]

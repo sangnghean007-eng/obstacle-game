@@ -80,6 +80,10 @@ CUES = [
  (13.6, 'wave approaches: whoosh', lambda t: m.whoosh(t, .5, .22, True, -.6)),
  (14.15, 'wave fizzles: deflate', lambda t: m.wahwah(t, .12)),
  (14.3, 'patio birds (silence)', lambda t: birds(t, 4, .05)),
+ (14.2, 'patio breeze bed', lambda t: F(lp(noise(7.4), 700) * np.clip(tt(7.4) / .4, 0, 1) * np.clip((7.4 - tt(7.4)) / .4, 0, 1), t, 0, .05, .3)),
+ (16.1, 'lazy hop: tiny squeak', lambda t: m.squeak(t, .1, .2)),
+ (16.35, 'yawn half-turn: cloth rustle', lambda t: F(bp(noise(.3), 1500, 6000) * np.sin(np.pi * tt(.3) / .3), t, .2, .06, .05)),
+ (15.9, 'more birds', lambda t: birds(t, 3, .05)),
  (15.6, 'gourd set down: clink', lambda t: F(np.sin(2 * np.pi * 2400 * tt(.15)) * ex(.15, 30), t, .2, .08, .1)),
  (16.7, 'lazy siu: tiny kazoo', lambda t: m.kazoo(t, ['G5', 'E5'], .18, .1, .3)),
  (16.9, 'crowd laugh at the lazy siu', lambda t: m.crowd(t, 'laugh', 1.0, .14)),
@@ -104,7 +108,7 @@ CUES += [  # the HOOK on every landing, growing; the astronaut's is pitched up a
  (10.6, 'HOOK siuuu swoop (space, thin)', lambda t: hook(t, .9, 1.5, .14, 0, False)),
  (12.9, 'HOOK siuuu swoop (whole Earth)', lambda t: (hook(t, 2.0, .75, .26), m.crowd(t + .05, 'cheer', 1.4, .16))),
 ]
-VOICE_LINES = [(7.62, "My pancake!", "af_bella", 1.05, 8.34),
+VOICE_LINES = [(7.62, "Pancake!", "af_bella", 1.0, 8.34),
                (10.3, "Houston, we have a spin.", "am_puck", 1.05, 11.68),
                (14.85, "Not bad.", 'am_liam', 1.0, 15.6)]
 VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]

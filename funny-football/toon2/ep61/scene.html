@@ -146,18 +146,18 @@ function sceneMessi(t) { patio(t);
   if (f === 9 && V.peak !== 'A') { sc = lerp(4.2, 5.2, eOut(k01(t, T.SHOW, T.SHOW + .3))); y = lerp(1790, 1960, eOut(k01(t, T.SHOW, T.SHOW + .3))); }
   // the wave arrives and fizzles: a ring that hits him and only lifts one strand of hair
   if (t < T.HIT + .5) { const q = k01(t, T.MESSI, T.HIT); ctx.strokeStyle = `rgba(255,214,90,${1 - k01(t, T.HIT, T.HIT + .4)})`; ctx.lineWidth = 26; ctx.beginPath(); ctx.ellipse(lerp(-300, 540, q), 1100, 160, 420, 0, 0, 7); ctx.stroke(); }
-  const sq = f === 6 ? 1 + decay(t, T.SIU, 2, 9) * .04 : 1; sprite('m' + f, x, y, sc, { sy: sq, sx: 2 - sq });
+  const br = 1 + Math.sin(t * 5.2) * .018, sq = (f === 6 ? 1 + decay(t, T.SIU, 2, 9) * .04 : 1) * br; x += Math.sin(t * 2.3) * 8; sprite('m' + f, x, y, sc, { sy: sq, sx: 2 - sq, rot: Math.sin(t * 1.7) * .02 });
   if (t > T.HIT && t < T.LOWER) for (let i = 0; i < 3; i++) { const q = (t * .9 + i * .33) % 1; ctx.fillStyle = `rgba(255,255,255,${.7 * (1 - q)})`; ctx.font = `400 110px ${FONT}`; ctx.fillText('...', 780 + i * 10, 760 - q * 90); }   // nothing happens
   if (t >= T.SIU && t < T.REACH) { ctx.save(); ctx.font = `400 120px ${FONT}`; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 10; ctx.textAlign = 'center'; const k = eBack(k01(t, T.SIU, T.SIU + .2)); ctx.translate(820, 760); ctx.scale(k, k); ctx.strokeText('siu.', 0, 0); ctx.fillText('siu.', 0, 0); ctx.restore(); }
   tag('MESSI', 540, 1840, k01(t, T.MESSI + .1, T.MESSI + .35) * (1 - k01(t, T.LOWER - .2, T.LOWER)), '#4aa3df'); }
 function sceneFinal(t) { const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#1f4aa8'); g.addColorStop(.5, '#1f4aa8'); g.addColorStop(.5, '#74b9e8'); g.addColorStop(1, '#74b9e8'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   const k = eOut(k01(t, T.FINAL, T.FINAL + .35)); ctx.fillStyle = '#fff'; ctx.fillRect(536, 0, 8, H);
   // Ronaldo: 988 counter, the 1000 line flashing above; first sulking, then pointing up at the 1000
-  const rf = t < T.POINT ? 10 : 11; sprite('r' + rf, lerp(-200, 270, k), 1740, 3.3);
+  const rf = t < T.POINT ? 10 : 11; sprite('r' + rf, lerp(-200, 270, k) + Math.sin(t * 3.1) * 7, 1740, 3.3, { sy: 1 + Math.sin(t * 5.5) * .02, rot: Math.sin(t * 2.2) * .02 });
   const bl = Math.floor(t * 4) % 2 ? 1 : .45; ctx.save(); ctx.setLineDash([26, 18]); ctx.strokeStyle = `rgba(255,214,90,${bl})`; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(40, 680); ctx.lineTo(500, 680); ctx.stroke(); ctx.restore();
   word('1000', 270, 600, k, GOLD, 130, 0); counter(t, 270, 820, .85);
   // Messi: the cup, held out
-  sprite('m9', lerp(1300, 790, k), 1660, 3.3);
+  sprite('m9', lerp(1300, 790, k) + Math.sin(t * 2.6 + 1) * 7, 1660 + Math.sin(t * 4.4) * 6, 3.3, { rot: Math.sin(t * 1.9 + 2) * .025 });
   const qk = k01(t, T.Q, T.Q + .3); if (qk > 0 && V.ending !== 'A') { ctx.save(); ctx.translate(540, 330); const e = eBack(qk); ctx.scale(e, e); ctx.fillStyle = '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 9; ctx.beginPath(); ctx.roundRect(-480, -110, 960, 220, 34); ctx.fill(); ctx.stroke();
     ctx.font = `400 76px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText(V.ending === 'C' ? 'SIUUU OR SIU? 👇' : '1000 GOALS or WORLD CUP? 👇', 0, 8); ctx.restore(); } }
 // ---------------------------------------------------------------- render
