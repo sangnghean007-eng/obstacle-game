@@ -1,0 +1,193 @@
+{
+ "logline": "Simeone rides a roller coaster built from the score of Atlético 5-6 Betis: Atlético goals climb, Betis goals drop. A saved, retaken penalty lifts him to 5-4 at the top, then the 90+9' drop crashes through the ground.",
+ "format": "ride",
+ "set": "a night roller coaster beside a cartoon Metropolitano, the track drawn from the live score",
+ "gag": "the score is a roller coaster: Atlético goals climb, Betis goals drop, each drop bigger",
+ "cast": {
+  "lead": "simeone",
+  "support": []
+ },
+ "moment": "Atlético 5-6 Betis (Sun 6 Dec 2026): 11 goals, three comebacks, Abde's 90+9' winner; the first time Atlético conceded 6 under Simeone",
+ "duration": 34,
+ "beats": [
+  {
+   "shot": "wide",
+   "idea": "cold open: Simeone arms crossed in car 1 as the chain lift climbs, 1-0, 2-0; caption 2-0 UP. WHAT COULD GO WRONG?; attendant: keep your arms inside",
+   "text": "2-0 UP. WHAT COULD GO WRONG?"
+  },
+  {
+   "shot": "dutch",
+   "idea": "four Betis goals in 16 minutes = four drops, each steeper: wind-blown hair, flapping cheeks, hands on head",
+   "text": "ISCO. ABDE. CUCHO. DEOSSA."
+  },
+  {
+   "shot": "cu",
+   "idea": "climb back to 4-4, then the 81' penalty: SAVED!, the car slips back, VAR CHECKING, RETAKE, 5-4, fists up",
+   "text": "SAVED! VAR… RETAKE. 5-4!"
+  },
+  {
+   "shot": "high",
+   "idea": "Parrott 5-5, the car hangs at the top (please remain seated), the 90+9' drop goes through the ground: crash, spiral eyes, stat card, question",
+   "text": "6 CONCEDED. FIRST TIME."
+  }
+ ],
+ "techniques": [
+  "visual pun",
+  "escalation",
+  "misdirection",
+  "sound gag",
+  "callback",
+  "anticlimax",
+  "deadpan"
+ ],
+ "gags": [
+  "the-score-is-a-roller-coaster-track-home-goals-climb-away-goals-drop",
+  "each-away-goal-drop-is-steeper-and-the-coach-gets-more-wind-blown",
+  "saved-penalty-makes-the-car-slip-back-down-the-lift-until-var-orders-a-retake",
+  "the-last-minute-drop-goes-straight-through-the-ground-and-the-car-crashes",
+  "ride-attendant-calmly-says-please-remain-seated-at-the-top-of-the-final-drop"
+ ],
+ "twist": "after the SAVED / VAR / RETAKE climb to 5-4 the ride looks won, but the track keeps going: 5-5, then the 90+9' drop never stops and crashes through the ground",
+ "callback": "the chain-lift ratchet that opens the video returns under the final question; the cold-open 2-0 UP. WHAT COULD GO WRONG? is answered by the crash",
+ "ending": "two-sided question THRILLER OR DISASTER? over the crashed car + follow card",
+ "hidden_details": [
+  "the car is painted CAR 1 · SINCE 2011 (Simeone's start date)",
+  "a KEEP CALM. 4-4 sign beside the track right where it reaches 4-4",
+  "a NO REFUNDS sign at the first climb",
+  "the scoreboard minute ticks with every goal (6', 31', ... 90+9')"
+ ],
+ "meme_frame": "21.4-22.3: VAR RETAKE box and Simeone praying, then fists up on 5-4",
+ "hook_frame0": "Simeone arms crossed in a red-white roller coaster car at night, scoreboard ATLÉTICO 0-0 BETIS",
+ "style": "fullbody-caricature-frame-animation-night-coaster",
+ "prev_style": "fullbody-caricature-frame-animation-tunnel-catwalk",
+ "probes": [
+  {
+   "beat": "hook",
+   "times": [
+    0.4,
+    1.0,
+    4.6
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "plain caption ATLÉTICO v BETIS",
+     "scores": {
+      "funny": 4,
+      "surprise": 3,
+      "clear": 8,
+      "share": 4
+     }
+    },
+    {
+     "id": "B",
+     "idea": "caption 2-0 UP. WHAT COULD GO WRONG? at the crest",
+     "scores": {
+      "funny": 7,
+      "surprise": 6,
+      "clear": 9,
+      "share": 7
+     }
+    },
+    {
+     "id": "C",
+     "idea": "flash 90+9' then REWIND to the start",
+     "scores": {
+      "funny": 5,
+      "surprise": 7,
+      "clear": 5,
+      "share": 6
+     }
+    }
+   ],
+   "adopted": "B",
+   "why": "A is a fixture card with no tension; C spoils the end and the white flash reads as a glitch on a phone; B sets up the dramatic irony right at the crest before the four drops."
+  },
+  {
+   "beat": "peak",
+   "times": [
+    19.6,
+    20.5,
+    21.4,
+    22.3
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "straight to the 5-4 goal",
+     "scores": {
+      "funny": 4,
+      "surprise": 4,
+      "clear": 8,
+      "share": 4
+     }
+    },
+    {
+     "id": "B",
+     "idea": "SAVED! (car slips back) → VAR CHECKING → RETAKE → 5-4",
+     "scores": {
+      "funny": 8,
+      "surprise": 8,
+      "clear": 8,
+      "share": 8
+     }
+    },
+    {
+     "id": "C",
+     "idea": "B plus an up arrow on RETAKE",
+     "scores": {
+      "funny": 7,
+      "surprise": 8,
+      "clear": 7,
+      "share": 7
+     }
+    }
+   ],
+   "adopted": "B",
+   "why": "A skips the true and funniest part of the match; C's arrow crowds the VAR box and adds nothing; B gives the saved, checked and retaken penalty a beat each, and Simeone's poses carry them."
+  },
+  {
+   "beat": "ending",
+   "times": [
+    28.6,
+    30.5,
+    32.5
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "question BEST GAME OF THE SEASON?",
+     "scores": {
+      "funny": 5,
+      "surprise": 4,
+      "clear": 8,
+      "share": 6
+     }
+    },
+    {
+     "id": "B",
+     "idea": "question THRILLER OR DISASTER?",
+     "scores": {
+      "funny": 7,
+      "surprise": 6,
+      "clear": 9,
+      "share": 8
+     }
+    },
+    {
+     "id": "C",
+     "idea": "A plus a tiny Betis flag planted on the track",
+     "scores": {
+      "funny": 6,
+      "surprise": 6,
+      "clear": 6,
+      "share": 6
+     }
+    }
+   ],
+   "adopted": "B",
+   "why": "A has one obvious answer; C's flag is unreadable at phone size; B splits neutral fans (thriller) and Atlético fans (disaster), so both camps answer."
+  }
+ ],
+ "source": "ep60/facts.md (Infobae, Mediotiempo, Goal, La Nación, balls.ie, RTÉ, Eurosport, Sofascore)"
+}

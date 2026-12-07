@@ -26,6 +26,14 @@
   **evidence**: "RUSHWORTH" tag on a generic keeper face, caught on the frame sheet and removed
   **confidence**: high
 
+## Ep60
+- cue: "ride" format, the live score drawn as a roller-coaster track (lead × height), one caricature in one car; probes on hook / peak / ending
+- lesson: a camera that follows the car must clamp the car's tilt and keep the rider nearly upright (rot = -ang·0.75), or steep slopes tip the face out of frame.
+- lesson: in the close-up, put stamps and info boxes ABOVE the head (y≈530), not mid-frame; the follow camera's oy decides where the body lands, so solve it from the target screen y.
+- lesson: a real twist from the match (saved penalty → VAR retake → goal) is funnier than any invented one: give each step its own beat and sound.
+- lesson: green-screen sheets + cut_grid_green.py gave 0 white gaps on the first cut.
+- evidence: ep60/qa/probe_*.jpg · confidence: medium
+
 ## Ep59
 - cue: ladder format (owner idea), 5 scorers in one tunnel, probes on hook / peak / ending
 - lesson: a hook that teases the twist (hook C, BENCH? card) scores high on surprise but kills the payoff; tease the QUESTION, not the answer.

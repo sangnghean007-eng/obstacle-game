@@ -1,0 +1,186 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE RIDE</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../styles.js"></script><script src="../cta2.js"></script>
+<script>
+// Ep60 "THE RIDE" (facts: ep60/facts.md). Atlético 5-6 Betis, Sun 6 Dec 2026, Metropolitano: 11 goals, three comebacks, a retaken penalty, a 90+9' winner.
+// ONE gag: the Metropolitano is a roller coaster whose track IS the score. Atlético goal = the chain lifts the car up; Betis goal = a drop.
+// Simeone rides the front car (lead, drawn frames cast/simeone/frames/ride + drop). The track ahead is hidden in fog: nobody sees the drop coming.
+// Variants for probe.py (?v=hook:A,peak:C,ending:A); the defaults are the adopted ones.
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d'); window.ctx = ctx;
+(function () { const P = CanvasRenderingContext2D.prototype, A = P.arc, E = P.ellipse; P.arc = function (x, y, r, a0, a1, c) { return A.call(this, x, y, Math.max(.1, r || 0), a0, a1, c); };
+  P.ellipse = function (x, y, rx, ry, ro, a0, a1, c) { return E.call(this, x, y, Math.max(.1, rx || 0), Math.max(.1, ry || 0), ro, a0, a1, c); }; })();
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIn = k => clamp(k) ** 2;
+const eIO = k => { k = clamp(k); return k < .5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2; }, eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+const k01 = (t, a, b) => clamp((t - a) / (b - a)), decay = (t, a, f = 9, d = 6) => t >= a ? Math.exp(-(t - a) * d) * Math.sin((t - a) * f * 6.2832) : 0;
+const FONT = '"Bangers","Impact",sans-serif', INK = '#15110d', ATM = '#cb3524', BET = '#0bb363';
+const VQ = new URLSearchParams(location.search).get('v') || ''; const V = Object.assign({ hook: 'B', peak: 'B', ending: 'B' }, Object.fromEntries(VQ.split(',').filter(Boolean).map(s => s.split(':'))));
+window.VARIANT = V;
+// ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
+const T = { N1: 0.35, G1: 1.4, G2: 3.3, HOLD: 4.6, CREST: 6.9, B1: 7.7, B2: 9.0, B3: 10.3, B4: 11.6, BOT: 12.6, A3: 15.0, A4: 16.6, PEN: 18.2, SAVE: 19.4, VAR: 20.2,
+  RETAKE: 21.2, G5: 21.9, PAR: 23.7, TOP: 24.9, LAST: 26.2, CRASH: 27.9, STAT: 28.6, N2: 29.4, Q: 31.7, END: 34.0 };
+window.T = T; window.DURATION = T.END;
+// score events: [video time, team, scorer, minute, ATM goals, BET goals]
+const GOALS = [[T.G1, 'ATM', 'PUBILL', "6'", 1, 0], [T.G2, 'ATM', 'GIULIANO', "31'", 2, 0], [T.B1, 'BET', 'ISCO', "39'", 2, 1], [T.B2, 'BET', 'ABDE', "46'", 2, 2],
+  [T.B3, 'BET', 'CUCHO', "51'", 2, 3], [T.B4, 'BET', 'DEOSSA', "55'", 2, 4], [T.A3, 'ATM', 'BAENA', "64'", 3, 4], [T.A4, 'ATM', 'DAVID', "67'", 4, 4],
+  [T.G5, 'ATM', 'GRIMALDO (PEN)', "81'", 5, 4], [T.PAR, 'BET', 'PARROTT', "86'", 5, 5], [T.LAST + .5, 'BET', 'ABDE', "90+9'", 5, 6]];
+function score(t) { let a = 0, b = 0, g = null; for (const e of GOALS) if (t >= e[0]) { a = e[4]; b = e[5]; g = e; } return [a, b, g]; }
+// ---------------------------------------------------------------- sprites
+const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
+const jobs = []; for (const a of ['ride', 'drop']) for (let f = 1; f <= 6; f++) jobs.push(load(`${a}${f}`, `../cast/simeone/frames/${a}/0${f}.png`));
+window.CAST_READY = Promise.all([...jobs, document.fonts.load('40px Bangers')]);
+// ---------------------------------------------------------------- the track: its height follows the score
+const UNIT = 200, Y0 = 1250, CARX = 430;
+function lift(t) { // target lead (ATM - BET) with eased transitions: climbs are slow (chain lift), drops are fast
+  let L = 0; for (const e of GOALS) { const d = e[4] - e[5], prev = L; const up = e[1] === 'ATM'; const a = up ? e[0] - 1.6 : e[0] - .3, b = up ? e[0] : e[0] + .25;
+    L = t <= a ? prev : t >= b ? d : lerp(prev, d, up ? eIO(k01(t, a, b)) : eIn(k01(t, a, b))); if (t <= a) return L; }
+  return L; }
+function speed(t) { // px/s of the car along the track
+  let v = 330; for (const e of GOALS) { if (e[1] === 'BET' && t > e[0] - .35 && t < e[0] + .5) v = 560; if (e[1] === 'ATM' && t > e[0] - 1.6 && t < e[0]) v = 260; }
+  if (t > T.SAVE && t < T.SAVE + .5) v = -260;  // the save: the car slips back
+  if (t > T.VAR && t < T.RETAKE) v = 40; if (t > T.TOP && t < T.LAST) v = 60;   // VAR check, the hang at the top
+  if (t > T.LAST && t < T.CRASH) v = 900; if (t >= T.CRASH) v = 0; return v; }
+const DT = 1 / 240, NS = Math.ceil((T.END + 1) / DT), XS = new Float32Array(NS), YS = new Float32Array(NS);
+(function () { let x = 0; for (let i = 0; i < NS; i++) { const t = i * DT; XS[i] = x; let y = Y0 - UNIT * lift(t);
+  if (t > T.LAST) y += 2600 * eIn(k01(t, T.LAST, T.CRASH));  // the last drop goes into the ground
+  YS[i] = y; x += speed(t) * DT; } })();
+function carState(t) { const i = clamp(Math.floor(t / DT), 0, NS - 2); const x = XS[i], y = YS[i];
+  // slope from the track itself (world x → y) around the car
+  const a = trackY(x - 40), b = trackY(x + 40); return { x, y, ang: Math.atan2(b - a, 80) }; }
+let TX = null; // monotone track: max x per sample → y (the track is where the car has been / will be)
+function trackY(x) { if (!TX) { TX = []; let mx = -1e9; for (let i = 0; i < NS; i++) if (XS[i] > mx + .5) { mx = XS[i]; TX.push([XS[i], YS[i]]); } }
+  let lo = 0, hi = TX.length - 1; if (x <= TX[0][0]) return TX[0][1]; if (x >= TX[hi][0]) return TX[hi][1];
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (TX[m][0] < x) lo = m; else hi = m; } const k = (x - TX[lo][0]) / (TX[hi][0] - TX[lo][0] || 1); return lerp(TX[lo][1], TX[hi][1], k); }
+// ---------------------------------------------------------------- camera: one shot per beat
+// beats: A wide (cocky climb) · B dutch (the four drops) · C low→cu (climb back + penalty) · D high (last drop + crash)
+const CAM = [[0, .82, 0, -60, 0], [6.6, .9, 0, -40, 0], [7.4, 1.0, 0, 40, -.07], [12.8, 1.0, 0, 40, -.07], [13.3, 1.18, 0, 140, 0], [18.0, 1.18, 0, 140, 0],
+  [18.4, 1.3, -120, 10, 0], [23.4, 1.36, -120, 10, 0], [23.8, 1.1, 0, 0, 0], [26.1, 1.1, 0, 0, 0], [26.4, .9, 0, -120, 0], [27.8, .9, 0, -120, 0], [28.1, 1.0, -60, 200, 0], [99, 1.08, -60, 200, 0]];
+function camAt(t) { let i = 0; while (i < CAM.length - 2 && CAM[i + 1][0] <= t) i++; const a = CAM[i], b = CAM[i + 1]; const k = b[0] - a[0] < .6 ? eIO(k01(t, a[0], b[0])) : k01(t, a[0], b[0]);
+  return a.map((v, j) => lerp(v, b[j], k)); }
+let CAMY = null;
+function camera(t) { const [, sc, ox, oy, ro] = camAt(t); const c = carState(Math.min(t, T.CRASH + .01)); const fy = c.y - 380 + oy; // keep the car a bit low in frame, Simeone above it
+  return { sc, ro, fx: c.x + 120 + ox, fy, car: c }; }
+// ---------------------------------------------------------------- drawing helpers
+function sprite(key, x, y, h, o = {}) { const im = IM[key]; if (!im) return; const s = h / (o.refH || im.height); const w = im.width * s, hh = im.height * s;
+  ctx.save(); ctx.translate(x, y); if (o.rot) ctx.rotate(o.rot); ctx.scale(o.sx || 1, o.sy || 1); ctx.drawImage(im, -w / 2, -hh, w, hh); ctx.restore(); }
+function caption(s, t0, t1, t, y = 300, o = {}) { if (t < t0 || t > t1) return; const k = eBack(k01(t, t0, t0 + .25)), out = 1 - k01(t, t1 - .2, t1); ctx.save(); ctx.globalAlpha = out; ctx.translate(W / 2, y); ctx.scale(k, k); ctx.rotate(o.rot || 0);
+  ctx.font = `400 ${o.size || 80}px ${FONT}`; const tw = ctx.measureText(s).width + 60, ph = (o.size || 80) * 1.35; ctx.fillStyle = o.bg || '#fffaf0'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-tw / 2, -ph / 2, tw, ph, 20); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = o.col || INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 6); if (o.sub) { ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.strokeText(o.sub, 0, ph / 2 + 40); ctx.fillText(o.sub, 0, ph / 2 + 40); } ctx.restore(); }
+function stamp(s, x, y, k, col, size = 150, rot = -.1) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = size / 8; ctx.strokeStyle = '#fff'; ctx.strokeText(s, 0, 0); ctx.lineWidth = size / 20; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); }
+// ---------------------------------------------------------------- world
+function sky(t, cam) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b1030'); g.addColorStop(.6, '#2a1f4a'); g.addColorStop(1, '#4a2238'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 70; i++) { const x = (i * 137.5 - cam.fx * .05) % W, y = (i * 91.3) % 1100; ctx.fillStyle = `rgba(255,255,255,${.3 + .3 * Math.sin(t * 2 + i)})`; ctx.fillRect((x + W) % W, y, 3, 3); }
+  // the Metropolitano, far behind (parallax): bowl + red-and-white stripes + floodlights
+  const px = 540 - (cam.fx * .12) % 1400, py = 1500 - (cam.fy - 900) * .1; ctx.save(); ctx.translate(px, py);
+  ctx.fillStyle = '#1b1430'; ctx.beginPath(); ctx.ellipse(0, 120, 760, 240, 0, Math.PI, 0); ctx.fill();
+  for (let s = -700; s < 700; s += 70) { ctx.fillStyle = (s / 70) % 2 === 0 ? 'rgba(203,53,36,.55)' : 'rgba(255,255,255,.35)'; ctx.fillRect(s, -40, 35, 120); }
+  for (const lx of [-600, -200, 200, 600]) { ctx.fillStyle = '#2b2140'; ctx.fillRect(lx - 6, -260, 12, 260); const lg = ctx.createRadialGradient(lx, -270, 5, lx, -270, 120); lg.addColorStop(0, 'rgba(255,250,220,.9)'); lg.addColorStop(1, 'rgba(255,250,220,0)'); ctx.fillStyle = lg; ctx.fillRect(lx - 120, -390, 240, 240); }
+  ctx.font = `400 64px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.textAlign = 'center'; ctx.fillText('METROPOLITANO', 0, 170); ctx.restore(); }
+function track(t, car) { // rails + sleepers + support legs; fog hides what is ahead of the car
+  const x0 = car.x - 1400, x1 = car.x + 1700;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (let x = Math.floor(x0 / 120) * 120; x < x1; x += 120) { const y = trackY(x); ctx.strokeStyle = '#3a2f55'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(x, y + 20); ctx.lineTo(x - 30, y + 2200); ctx.moveTo(x, y + 20); ctx.lineTo(x + 30, y + 2200); ctx.stroke(); }
+  ctx.strokeStyle = '#0d0a18'; ctx.lineWidth = 34; ctx.beginPath(); for (let x = x0; x < x1; x += 10) { const y = trackY(x); x === x0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.stroke();
+  ctx.strokeStyle = ATM; ctx.lineWidth = 16; ctx.stroke(); ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 4; ctx.stroke();
+  for (let x = Math.floor(x0 / 40) * 40; x < x1; x += 40) { const y = trackY(x); ctx.fillStyle = '#d9d2c0'; ctx.fillRect(x - 4, y - 18, 8, 36); }
+  // chain-lift teeth on climbs
+  ctx.restore; }
+function ground(t) { // the floor the last drop crashes into (only reached at 90+9')
+  const i = Math.floor(T.CRASH / DT), gy = YS[i] + 70, gx = XS[i]; ctx.fillStyle = '#2b1d14'; ctx.fillRect(gx - 3000, gy, 6000, 1400); ctx.fillStyle = '#4a3322'; ctx.fillRect(gx - 3000, gy, 6000, 26);
+  ctx.fillStyle = '#140d09'; ctx.beginPath(); ctx.ellipse(gx, gy + 10, 320, 70, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#140d09'; ctx.lineWidth = 8; for (let k = -1; k <= 1; k += 2) { ctx.beginPath(); ctx.moveTo(gx + k * 300, gy + 10); ctx.lineTo(gx + k * 420, gy + 60); ctx.lineTo(gx + k * 480, gy + 40); ctx.stroke(); } }
+function fog(t, cam) { // in screen space: a dark curtain right of the car hides the next drop
+  const g = ctx.createLinearGradient(640, 0, 1080, 0); g.addColorStop(0, 'rgba(14,10,30,0)'); g.addColorStop(.55, 'rgba(14,10,30,.88)'); g.addColorStop(1, 'rgba(14,10,30,.98)');
+  ctx.fillStyle = g; ctx.fillRect(640, 0, 440, H); }
+function signs(t) { // hidden details along the track, in world space
+  const S = [[-260, 'RIDE AT YOUR OWN RISK', '#f2c230', INK], [1500, 'NO REFUNDS', '#ffffff', ATM], [4300, 'SINCE 2011', '#ffffff', INK], [6200, 'KEEP CALM. 4-4', '#f2c230', INK]];
+  for (const [x, s, bg, fg] of S) { const y = trackY(x) - 330; ctx.save(); ctx.translate(x, y); ctx.font = `400 44px ${FONT}`; const tw = ctx.measureText(s).width + 40;
+    ctx.strokeStyle = '#3a2f55'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, 30); ctx.lineTo(0, 300); ctx.stroke();
+    ctx.fillStyle = bg; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(-tw / 2, -32, tw, 64, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 3); ctx.restore(); } }
+function pose(t) { // which drawn frame Simeone is in
+  const fl = (a, b, fps = 6) => (Math.floor(t * fps) % 2 ? a : b);
+  if (t >= T.CRASH + .2) return t < T.STAT + .6 ? 'drop5' : 'drop6';
+  if (t >= T.LAST) return fl('drop2', 'drop3', 8);
+  if (t >= T.TOP) return 'drop1';
+  if (t >= T.PAR - .2) return t < T.PAR + .9 ? 'drop4' : 'drop1';
+  if (t >= T.G5 - .05) return 'ride4';
+  if (t >= T.RETAKE) return 'ride6';
+  if (t >= T.VAR) return 'ride2';
+  if (t >= T.SAVE) return t < T.SAVE + .6 ? 'drop1' : 'drop4';
+  if (t >= T.PEN) return 'ride5';
+  if (t >= T.A4) return 'ride4';
+  if (t >= T.A3) return t < T.A3 + .9 ? 'ride3' : 'ride5';
+  if (t >= T.BOT) return t < T.BOT + 1.3 ? 'drop4' : 'drop6';
+  if (t >= T.B1 - .3) return fl('drop2', 'drop3', 7);
+  if (t >= T.CREST) return 'drop1';
+  if (t >= T.G2) return t < T.G2 + 1.0 ? 'ride4' : (t < T.HOLD + 1.2 ? 'ride6' : fl('ride1', 'ride2', 1.2));
+  if (t >= T.G1) return t < T.G1 + .8 ? 'ride3' : 'ride1';
+  return 'ride1'; }
+let lastPose = null, poseT = 0;
+function car(t, c) { const p = pose(t); if (p !== lastPose) { lastPose = p; poseT = t; } const pop = 1 + .08 * decay(t, poseT, 3, 7);
+  ctx.save(); ctx.translate(c.x, c.y - 26); ctx.rotate(c.ang * .9);
+  // Simeone sits in the front car: his legs are hidden by the car body
+  const hgt = 600; sprite(p, 20, 70, hgt * pop, { refH: IM.ride1 ? IM.ride1.height : 232, rot: -c.ang * .75 });  // he stays nearly upright while the car tilts
+  // car body: red and white stripes, lap bar, wheels
+  ctx.fillStyle = '#ffffff'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-230, -60, 460, 120, 26); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.roundRect(-230, -60, 460, 120, 26); ctx.clip(); ctx.fillStyle = ATM; for (let s = -230; s < 230; s += 70) ctx.fillRect(s, -60, 35, 120); ctx.restore();
+  ctx.beginPath(); ctx.roundRect(-230, -60, 460, 120, 26); ctx.stroke();
+  ctx.fillStyle = '#15110d'; ctx.beginPath(); ctx.moveTo(230, -60); ctx.quadraticCurveTo(300, -40, 290, 40); ctx.lineTo(230, 60); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#c5a043'; ctx.fillRect(-200, -78, 400, 18); ctx.strokeRect(-200, -78, 400, 18);   // lap bar
+  ctx.font = `400 34px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText('CAR 1 · SINCE 2011', 0, 14);
+  for (const wx of [-150, 150]) { ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(wx, 66, 26, 0, 7); ctx.fill(); ctx.fillStyle = '#888'; ctx.beginPath(); ctx.arc(wx, 66, 9, 0, 7); ctx.fill(); }
+  ctx.restore(); }
+function speedLines(t, c) { const v = speed(t); if (Math.abs(v) < 600) return; ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 5;
+  for (let i = 0; i < 14; i++) { const y = (i * 137 + t * 3000) % H, x = (i * 271) % W; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (c.ang > 0 ? -30 : 30), y - 160); ctx.stroke(); } ctx.restore(); }
+// ---------------------------------------------------------------- HUD
+function scoreboard(t) { const [a, b, g] = score(t); const flash = g ? 1 - k01(t, g[0], g[0] + .6) : 0; ctx.save(); ctx.translate(W / 2, 210);
+  ctx.fillStyle = '#111'; ctx.strokeStyle = flash > 0 ? (g[1] === 'ATM' ? ATM : BET) : '#f2c230'; ctx.lineWidth = 8 + 10 * flash; ctx.beginPath(); ctx.roundRect(-330, -80, 660, 160, 24); ctx.fill(); ctx.stroke();
+  ctx.font = `400 58px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = ATM; ctx.fillText('ATLÉTICO', -205, -30); ctx.fillStyle = BET; ctx.fillText('BETIS', 215, -30);
+  const pk = g ? eBack(k01(t, g[0], g[0] + .3)) : 1; ctx.save(); ctx.scale(pk, pk); ctx.font = `400 130px ${FONT}`; ctx.fillStyle = '#fff'; ctx.fillText(`${a}-${b}`, 0, 22); ctx.restore();
+  ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#f2c230'; ctx.fillText(g ? g[3] : "0'", -205, 34); ctx.restore(); }
+function goalTag(t) { for (const e of GOALS) { const k = k01(t, e[0], e[0] + .25), out = 1 - k01(t, e[0] + 1.3, e[0] + 1.6); if (t < e[0] || out <= 0) continue;
+  ctx.save(); ctx.globalAlpha = out; ctx.translate(W / 2, 380); ctx.scale(eBack(k), eBack(k)); ctx.font = `400 62px ${FONT}`; const s = `${e[2]} ${e[3]}`; const tw = ctx.measureText(s).width + 60;
+  ctx.fillStyle = e[1] === 'ATM' ? ATM : BET; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-tw / 2, -44, tw, 88, 18); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 4); ctx.restore(); } }
+function hook(t) {
+  if (V.hook === 'B') caption('2-0 UP. WHAT COULD GO WRONG?', 3.9, 6.9, t, 1420, { size: 64 });
+  if (V.hook === 'A') caption('ATLÉTICO v BETIS', .1, 1.4, t, 1420, { size: 72 });
+  if (V.hook === 'C' && t < 1.3) { stamp("90+9'", W / 2, 900, k01(t, 0, .2), BET, 200); if (t > .8) { ctx.fillStyle = `rgba(255,255,255,${k01(t, .8, 1.3)})`; ctx.fillRect(0, 0, W, H); stamp('◀◀ REWIND', W / 2, 1100, k01(t, .8, .95), '#111', 110, 0); } }
+  if (V.hook !== 'C') caption('SIMEONE', .2, 3.2, t, 1400, { size: 56, bg: '#111', col: '#f2c230', sub: 'Atlético coach since 2011' }); }
+function penalty(t) { // the peak: 81' penalty, first kick SAVED, VAR, RETAKE, scored
+  if (t < T.PEN - .2 || t > T.G5 + 1.2) return;
+  caption("81' PENALTY · GRIMALDO", T.PEN, T.SAVE, t, 560, { size: 60, bg: '#fff3b0' });
+  if (V.peak === 'A') return;   // A: straight to the goal
+  if (t >= T.SAVE && t < T.VAR + .1) stamp('SAVED!', W / 2, 540, k01(t, T.SAVE, T.SAVE + .2), BET, 170, -.12);
+  if (t >= T.VAR && t < T.G5) { // VAR screen
+    const k = eBack(k01(t, T.VAR, T.VAR + .3)); ctx.save(); ctx.translate(W / 2, 530); ctx.scale(k, k); ctx.fillStyle = '#0d1b3d'; ctx.strokeStyle = '#7fd0ff'; ctx.lineWidth = 10; ctx.beginPath(); ctx.roundRect(-300, -150, 600, 300, 24); ctx.fill(); ctx.stroke();
+    ctx.font = `400 70px ${FONT}`; ctx.fillStyle = '#7fd0ff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('VAR', 0, -80);
+    const on = t > T.RETAKE - .1; ctx.font = `400 ${on ? 120 : 64}px ${FONT}`; ctx.fillStyle = on ? '#f2c230' : '#fff'; ctx.fillText(on ? 'RETAKE' : 'CHECKING…', 0, 30);
+    ctx.font = '400 34px ' + FONT; ctx.fillStyle = '#cfe8ff'; ctx.fillText(on ? 'encroachment' : '', 0, 110); ctx.restore();
+    if (V.peak === 'C' && on) { stamp('↑', W / 2 + 330, 540, k01(t, T.RETAKE, T.RETAKE + .2), '#f2c230', 160, 0); } }
+  if (t >= T.G5) stamp('5-4!', W / 2, 560, k01(t, T.G5, T.G5 + .2), ATM, 190, -.08); }
+function ending(t, c) { if (t < T.LAST - .3) return;
+  if (t < T.CRASH) caption("90+9'", T.LAST - .3, T.CRASH, t, 560, { size: 90, bg: '#fff3b0' });
+  if (t >= T.CRASH) { const k = k01(t, T.CRASH, T.CRASH + .2); // dust cloud + crater rim in world space is drawn by crash(); stat card here
+    if (t > T.STAT) caption('6 CONCEDED. FIRST TIME', T.STAT, T.END - 2.6, t, 1340, { size: 66, bg: '#111', col: '#fff', sub: 'in 15 years of Simeone' });
+    if (V.ending === 'B' && t > T.Q) caption('THRILLER OR DISASTER?', T.Q, T.END, t, 400, { size: 76, bg: '#f2c230' });
+    if (V.ending !== 'B' && t > T.Q) caption('BEST GAME OF THE SEASON?', T.Q, T.END, t, 400, { size: 70, bg: '#f2c230' }); } }
+function crash(t, c) { if (t < T.CRASH - .05) return; const k = k01(t, T.CRASH, T.CRASH + .6);
+  // the car stuck nose-down in a pit; dust; little stars
+  ctx.save(); ctx.translate(c.x, c.y + 40); ctx.fillStyle = `rgba(200,180,160,${.7 * (1 - k)})`; for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI, r = 120 + 260 * eOut(k); ctx.beginPath(); ctx.arc(Math.cos(a) * r, -Math.sin(a) * r * .5, 70 * (1 - k * .5), 0, 7); ctx.fill(); }
+  ctx.restore();
+  if (V.ending === 'C' && t > T.STAT) { // a tiny Betis flag planted on the track above
+    const fx = c.x - 380, fy = trackY(c.x - 380) - 40; ctx.save(); ctx.translate(fx, fy); ctx.strokeStyle = '#ddd'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -140); ctx.stroke();
+    ctx.fillStyle = BET; ctx.fillRect(0, -140, 90 * eBack(k01(t, T.STAT, T.STAT + .3)), 56); ctx.restore(); } }
+function stars(t, c) { if (t < T.CRASH + .4) return; for (let i = 0; i < 5; i++) { const a = t * 3 + i * 1.256; ctx.fillStyle = '#f2c230'; ctx.font = `400 50px ${FONT}`; ctx.fillText('★', c.x + 20 + Math.cos(a) * 150, c.y - 560 + Math.sin(a) * 40); } }
+// ---------------------------------------------------------------- render
+window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+  const cam = camera(t), c = cam.car; sky(t, cam);
+  const shake = (t > T.CRASH && t < T.CRASH + .5) ? 24 * (1 - k01(t, T.CRASH, T.CRASH + .5)) : (Math.abs(speed(t)) > 600 ? 5 : 0);
+  ctx.save(); ctx.translate(W / 2 + Math.sin(t * 80) * shake, H / 2 + Math.cos(t * 67) * shake); ctx.rotate(cam.ro); ctx.scale(cam.sc, cam.sc); ctx.translate(-cam.fx, -cam.fy);
+  signs(t); ground(t); track(t, c); car(t, c); crash(t, c); stars(t, c); ctx.restore();
+  if (t < T.CRASH) fog(t, cam); speedLines(t, c);
+  scoreboard(t); goalTag(t); hook(t); penalty(t); ending(t, c);
+  if (t > T.CRASH && t < T.CRASH + .12) { ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillRect(0, 0, W, H); }
+  ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1890); ctx.restore();
+  CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1560, line: 'Follow for the next one' }); };
+if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
+</script></body></html>
