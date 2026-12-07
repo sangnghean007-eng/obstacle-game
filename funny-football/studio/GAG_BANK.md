@@ -308,10 +308,16 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U231 | Every step of the biggest number shakes the tunnel (Ep59) | escalation | M |
 | U232 | The coach holds up a BENCH card and the top scorer sits down meekly on a bench that slides in (Ep59) | visual pun | L |
 | U233 | The legends' banners (474, 311) unroll and shrink the top scorer to half size: (21 felt big a minute ago) (Ep59) | anticlimax | L |
-| U234 | The score is a Jenga tower: home goals slam blocks on, away goals pull them out (Ep60) | visual pun | L |
-| U235 | Every away goal pulls a block a different way: pinch, flick, yank, boot kick, shot, one pinky (Ep60) | escalation | M |
-| U236 | The kicked block flies into the camera and cracks the lens (Ep60) | 4th-wall | M |
-| U237 | A keeper's glove punches the penalty block away until the video check orders a retake (Ep60) | misdirection | L |
-| U238 | One pinky with an ASSIST tag pulls the bottom block and the tower waits in silence before it falls (Ep60) | anticlimax | L |
-| U239 | The players' sleeves toss the coach in the air and he spins airborne (Ep60) | escalation | M |
-| U240 | The buried coach pops out dazed and one last block bonks his head (Ep60) | anticlimax | M |
+| U234 | The score is a Jenga tower: home goals slam blocks on, away goals pull them out (Ep60 TOWER cut, replaced by WATCH PARTY) | visual pun | L |
+| U235 | Every away goal pulls a block a different way: pinch, flick, yank, boot kick, shot, one pinky (Ep60 TOWER cut, replaced by WATCH PARTY) | escalation | M |
+| U236 | The kicked block flies into the camera and cracks the lens (Ep60 TOWER cut, replaced by WATCH PARTY) | 4th-wall | M |
+| U237 | A keeper's glove punches the penalty block away until the video check orders a retake (Ep60 TOWER cut, replaced by WATCH PARTY) | misdirection | L |
+| U238 | One pinky with an ASSIST tag pulls the bottom block and the tower waits in silence before it falls (Ep60 TOWER cut, replaced by WATCH PARTY) | anticlimax | L |
+| U239 | The players' sleeves toss the coach in the air and he spins airborne (Ep60 TOWER cut, replaced by WATCH PARTY) | escalation | M |
+| U240 | The buried coach pops out dazed and one last block bonks his head (Ep60 TOWER cut, replaced by WATCH PARTY) | anticlimax | M |
+| U241 | One fixed living-room shot where only the TV score changes and the coach acts out every goal (Ep60) | escalation | L |
+| U242 | Two rival players film the coach through his window and mirror every goal in reverse (Ep60) | misdirection | L |
+| U243 | Faces squashed flat on the window glass, laughing at the equaliser (Ep60) | visual pun | M |
+| U244 | The remote thrown at a 90th-minute winner cracks the screen right on the final score (Ep60) | anticlimax | L |
+| U245 | The rivals open the window and throw confetti onto the coach lying face down (Ep60) | escalation | M |
+| U246 | The TV snaps back to 0-0 and the coach pops back onto the sofa, so the video loops (Ep60) | callback | M |

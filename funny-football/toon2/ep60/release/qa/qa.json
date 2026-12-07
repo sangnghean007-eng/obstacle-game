@@ -2,7 +2,7 @@
  [
   "length",
   "PASS",
-  "26.8 s"
+  "23.9 s"
  ],
  [
   "loudness",
@@ -16,8 +16,8 @@
  ],
  [
   "still",
-  "PASS",
-  "none >= 0.6 s"
+  "FAIL",
+  "4.3s for 0.6s"
  ],
  [
   "blank",

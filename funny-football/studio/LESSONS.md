@@ -27,13 +27,14 @@
   **confidence**: high
 
 ## Ep60
-- cue: owner rejected the roller-coaster cut ("diễn biến chậm quá, không có gì thu hút"), then asked to break out of the comfort zone; chose the Jenga tower and asked for wild celebrations with the players, panic on every goal against, total collapse at the end
-- lesson: a ride/track metaphor is slow: climbs are dead time. Every beat needs an ACTION (a hand, a kick, a jump), and every repeat must look different (six pulls, six ways).
-- lesson: open on the collapse, frozen, then rewind: the strongest frame first, the story explains it.
-- lesson: full-screen face cutaways (caric_full heads on a burst) between beats add pace for free; the deadpan one in silence is the meme frame.
-- lesson: players with no likeness art can still celebrate: club-striped sleeves (high fives, tossing the coach) read instantly and avoid fake faces.
-- lesson: end on the emotion the owner asked for (total collapse), not a smug recovery.
-- evidence: ep60/qa/probe_*.jpg, ep60/v1_ride (rejected cut) · confidence: medium
+- cue: owner rejected the roller coaster (too slow) and, after THE TOWER, sent a reference watch-along video: "Làm kiểu này này", then "don't copy 100%", "keep it simple", "the characters must DO things"; approved the watch party (one room, only the TV score changes, two rivals filming through the window)
+- lesson: the simplest set can carry 11 goals: one fixed shot, one changing number (the TV), and a distinct physical action per goal; no captions needed when the score is on screen.
+- lesson: give the reaction a counterweight: the two at the window always do the opposite of the lead, so every goal is two jokes at once.
+- lesson: plan the layout around the art, not the reverse: the remote-throw pose throws to screen right, and numbered sprites are never flipped, so the TV went on the right.
+- lesson: a loop ending (TV static → 0-0, he pops back onto the sofa, the window back to filming) makes the last frame the first frame.
+- lesson: a scene without styles.js silently falls back to a system font: always include it (or load Bangers) and check the TV digits in the snap.
+- lesson (TOWER, kept): every beat needs an ACTION, and every repeat must look different; open on the strongest frame.
+- evidence: ep60/qa/probe_*.jpg, ep60/v1_ride and ep60/v2_tower (earlier cuts) · confidence: medium
 
 ## Ep59
 - cue: ladder format (owner idea), 5 scorers in one tunnel, probes on hook / peak / ending
