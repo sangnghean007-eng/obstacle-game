@@ -27,12 +27,13 @@
   **confidence**: high
 
 ## Ep60
-- cue: "ride" format, the live score drawn as a roller-coaster track (lead × height), one caricature in one car; probes on hook / peak / ending
-- lesson: a camera that follows the car must clamp the car's tilt and keep the rider nearly upright (rot = -ang·0.75), or steep slopes tip the face out of frame.
-- lesson: in the close-up, put stamps and info boxes ABOVE the head (y≈530), not mid-frame; the follow camera's oy decides where the body lands, so solve it from the target screen y.
-- lesson: a real twist from the match (saved penalty → VAR retake → goal) is funnier than any invented one: give each step its own beat and sound.
-- lesson: green-screen sheets + cut_grid_green.py gave 0 white gaps on the first cut.
-- evidence: ep60/qa/probe_*.jpg · confidence: medium
+- cue: owner rejected the roller-coaster cut ("diễn biến chậm quá, không có gì thu hút"), then asked to break out of the comfort zone; chose the Jenga tower and asked for wild celebrations with the players, panic on every goal against, total collapse at the end
+- lesson: a ride/track metaphor is slow: climbs are dead time. Every beat needs an ACTION (a hand, a kick, a jump), and every repeat must look different (six pulls, six ways).
+- lesson: open on the collapse, frozen, then rewind: the strongest frame first, the story explains it.
+- lesson: full-screen face cutaways (caric_full heads on a burst) between beats add pace for free; the deadpan one in silence is the meme frame.
+- lesson: players with no likeness art can still celebrate: club-striped sleeves (high fives, tossing the coach) read instantly and avoid fake faces.
+- lesson: end on the emotion the owner asked for (total collapse), not a smug recovery.
+- evidence: ep60/qa/probe_*.jpg, ep60/v1_ride (rejected cut) · confidence: medium
 
 ## Ep59
 - cue: ladder format (owner idea), 5 scorers in one tunnel, probes on hook / peak / ending

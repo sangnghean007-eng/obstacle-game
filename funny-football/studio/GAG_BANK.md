@@ -308,8 +308,10 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U231 | Every step of the biggest number shakes the tunnel (Ep59) | escalation | M |
 | U232 | The coach holds up a BENCH card and the top scorer sits down meekly on a bench that slides in (Ep59) | visual pun | L |
 | U233 | The legends' banners (474, 311) unroll and shrink the top scorer to half size: (21 felt big a minute ago) (Ep59) | anticlimax | L |
-| U234 | The score is a roller-coaster track: home goals climb (chain-lift ratchet), away goals drop (Ep60) | visual pun | L |
-| U235 | Each away-goal drop is steeper and the coach gets more wind-blown: hair, cheeks, hands on head (Ep60) | escalation | M |
-| U236 | A saved penalty makes the car slip back down the lift until the video check orders a retake (Ep60) | misdirection | L |
-| U237 | The last-minute drop goes straight through the ground and the car crashes; dazed spiral eyes (Ep60) | anticlimax | L |
-| U238 | The ride attendant calmly says "Please remain seated" at the top of the final drop (Ep60) | deadpan | M |
+| U234 | The score is a Jenga tower: home goals slam blocks on, away goals pull them out (Ep60) | visual pun | L |
+| U235 | Every away goal pulls a block a different way: pinch, flick, yank, boot kick, shot, one pinky (Ep60) | escalation | M |
+| U236 | The kicked block flies into the camera and cracks the lens (Ep60) | 4th-wall | M |
+| U237 | A keeper's glove punches the penalty block away until the video check orders a retake (Ep60) | misdirection | L |
+| U238 | One pinky with an ASSIST tag pulls the bottom block and the tower waits in silence before it falls (Ep60) | anticlimax | L |
+| U239 | The players' sleeves toss the coach in the air and he spins airborne (Ep60) | escalation | M |
+| U240 | The buried coach pops out dazed and one last block bonks his head (Ep60) | anticlimax | M |
