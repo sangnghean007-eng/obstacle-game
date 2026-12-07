@@ -91,8 +91,8 @@ CUES = [
  (31.7, 'question: ding + ratchet (callback)', lambda t: (m.ding(t, 1760, .1), ratchet(t + .15, t + .9, .14))),
 ]
 VOICE_LINES = [(T['HOLD'] + .35, "Keep your arms inside the ride.", 'bm_daniel', 1.0, T['CREST'] + .4),
-               (T['RETAKE'] + .1, "Retake.", 'bm_lewis', .9, T['G5'] + .2),
-               (T['TOP'], "Please remain seated.", 'bm_daniel', 1.0, T['LAST'] + .4)]
+               (T['RETAKE'] + .05, "One more time.", 'am_eric', .95, T['G5'] + .5),
+               (T['TOP'] - .2, "Everyone, please stay seated.", 'am_liam', 1.0, T['LAST'] + .5)]
 VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
 NARR = [(T['N1'], T['HOLD'] + .3, "Two-nil up at home. What could possibly go wrong?", 1.0),
         (T['N2'], T['Q'] + .4, "Eleven goals. One very long night.", 1.0)]
