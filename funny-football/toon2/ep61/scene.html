@@ -17,7 +17,7 @@ function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x -
 // ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
 const T = { GOAL: .35, CROUCH: .7, JUMP: .95, SPIN: 1.2, BACK: 1.42, LAND: 1.65, GLOBE: 2.5, UFC: 3.2, GUARD: 4.45, MIME: 5.7, SUMO: 6.95, SHA: 8.2, GRAN: 9.45, ROO: 10.7,
   PENG: 11.95, SPACE: 13.2, EARTH: 14.45, E_JUMP: 15.05, E_LAND: 15.65, MESSI: 16.35, HIT: 16.85, LOWER: 17.65, DOWN: 18.35, HOP: 18.85, TURN: 19.15, SIU: 19.45, REACH: 20.25,
-  CUP: 20.85, SHOW: 21.75, KISS: 22.55, WHISTLE: 23.15, SIP: 23.75, FINAL: 24.35, POINT: 25.15, Q: 24.65, END: 28.35 };
+  CUP: 20.85, SHOW: 21.75, KISS: 22.55, WHISTLE: 23.15, SIP: 23.75, FINAL: 24.35, RON: 19.85, POINT: 25.15, Q: 24.65, END: 28.35 };
 window.T = T; window.DURATION = T.END;
 // ---------------------------------------------------------------- sprites
 const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
@@ -91,12 +91,12 @@ function sceneRonaldo(t) { stadium(t);
   if (t >= T.LAND) { ring(540, 1690, t, T.LAND); ring(540, 1690, t, T.LAND + .18, '255,255,255', 700); }
   const sq = 1 + decay(t, T.LAND, 3, 7) * .12; sprite('r' + f, x, y, sc, { sx: 2 - sq, sy: sq });
   word('SIUUU!', 540, 440, eBack(k01(t, T.LAND, T.LAND + .25)) * (V.hook === 'A' ? 0 : 1), GOLD, 210); if (V.hook !== 'C') counter(t, 540, 230, .9);
-  if (t > .4) messiWatch('w1', t, 0, 930, 770, 1.1);
+  if (t > .4) messiWatch('w1', t, 0, 930, 820, 1.5);
   tag('RONALDO', 540, 1840, k01(t, .05, .3) * (1 - k01(t, T.LAND - .1, T.LAND)), '#1f4aa8'); }
 function sceneGlobe(t) { space(t); const q = k01(t, T.GLOBE, T.UFC); globe(540, 960, 380, t, t * .05);
   // the wave: a golden ring flying along an arc around the globe
   const a = -2.4 + q * 3.6, wx = 540 + Math.cos(a) * 470, wy = 960 + Math.sin(a) * 470 * .9; for (let i = 0; i < 8; i++) { const aa = a - i * .08; ctx.fillStyle = `rgba(255,214,90,${.8 - i * .1})`; ctx.beginPath(); ctx.arc(540 + Math.cos(aa) * 470, 960 + Math.sin(aa) * 470 * .9, 34 - i * 3, 0, 7); ctx.fill(); }
-  word('SIUUU', wx, wy - 70, 1, GOLD, 80, 0); messiWatch('w10', t, 0, 200, 1650, 1.2); }
+  word('SIUUU', wx, wy - 70, 1, GOLD, 80, 0); messiWatch('w10', t, 0, 230, 1720, 2.0); }
 function vignetteBg(kind, t) {
   if (kind === 'fighter') { const g = ctx.createRadialGradient(540, 1300, 100, 540, 1300, 1100); g.addColorStop(0, '#3b3f4d'); g.addColorStop(1, '#0b0c12'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = '#d9d2c3'; ctx.beginPath(); ctx.ellipse(540, 1560, 560, 230, 0, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(200,200,210,.5)'; ctx.lineWidth = 3;
@@ -131,7 +131,7 @@ function vignetteBg(kind, t) {
 // one stop of the chain: crouch (frame 1) → spinning jump (frame 2) → landing (frame 3). Messi watches from the corner, deadpan.
 const STOPS = [['fighter', T.UFC, 'RIYADH', 'w2', 3.0, 0], ['guard', T.GUARD, 'LONDON', 'w5', 2.9, 0], ['mime', T.MIME, 'PARIS', 'w8', 2.9, 0], ['sumo', T.SUMO, 'TOKYO', 'w7', 2.7, 0],
   ['sha', T.SHA, 'SHANGHAI', 'w3', 2.9, 0], ['gran', T.GRAN, "GRANDMA'S KITCHEN", 'w4', 3.0, 0], ['roo', T.ROO, 'AUSTRALIA', 'w11', 2.7, 0], ['peng', T.PENG, 'ANTARCTICA', 'w9', 1.35, 0], ['astro', T.SPACE, 'SPACE', 'w10', 2.4, 0]];
-function stopChar(kind, t, t0, sc, x = 410, y = 1650, hJump = 330) {
+function stopChar(kind, t, t0, sc, x = 360, y = 1650, hJump = 330) {
   const q = t - t0; let f = q < .3 ? 1 : q < .7 ? 2 : 3, h = 0, sx = 1, sy = 1, rot = 0;
   if (f === 1) { const c = k01(q, 0, .3); sy = 1 - .08 * c; sx = 1 + .05 * c; x += Math.sin(t * 30) * 3; }
   if (f === 2) { const k = k01(q, .3, .7); h = Math.sin(k * Math.PI) * hJump; sx = Math.max(.35, Math.abs(Math.cos(k * Math.PI * 2))); }
@@ -140,23 +140,23 @@ function stopChar(kind, t, t0, sc, x = 410, y = 1650, hJump = 330) {
   else sprite(kind + f, x, y - h, sc, { sx, sy, rot });
   if (f === 3) { ring(x, y, t, t0 + .7); } return { f, h };
 }
-function messiWatch(key, t, t0, x = 875, y = 1770, sc = 1.85) { const b = 1 + Math.sin(t * 4.1) * .015; sprite(key, x + Math.sin(t * 1.9) * 4, y, sc, { sy: b, rot: Math.sin(t * 1.3) * .015 }); }
+function messiWatch(key, t, t0, x = 860, y = 1790, sc = 2.6) { const b = 1 + Math.sin(t * 4.1) * .015; sprite(key, x + Math.sin(t * 1.9) * 4, y, sc, { sy: b, rot: Math.sin(t * 1.3) * .015 }); }
 function sceneVignette(t) {
   let cur = STOPS[0]; for (const s of STOPS) if (t >= s[1]) cur = s; const [kind, t0, label, mk, sc] = cur, q = t - t0; vignetteBg(kind, t);
   const landed = q >= .7, siu = (c = GOLD, y = 400, size = 150) => word('SIUUU!', 440, y, k01(t, t0 + .72, t0 + .9), c, size);
   if (kind === 'peng') { for (let i = 0; i < 5; i++) { const tt = t0 + i * .09; stopChar('peng', t, tt, sc, 110 + i * 150, 1560 + (i % 2) * 90, 220); } if (q > .75) word('SIUUU!', 440, 420, k01(t, t0 + .78, t0 + .95), '#1f4aa8', 150); }
   else if (kind === 'astro') { ctx.save(); ctx.translate(430, 860); ctx.rotate(q * 5.5); sprite('astro2', 0, 230, sc); ctx.restore(); word('SIUUU?', 440, 330, k01(t, t0 + .4, t0 + .6), '#9fd8ff', 130); }
-  else if (kind === 'sha') { stopChar('sha', t, t0, sc, 440, 1370, 300); if (landed) { ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(440, 1355); ctx.lineTo(400, 1400); ctx.lineTo(460, 1440); ctx.moveTo(440, 1355); ctx.lineTo(520, 1420); ctx.stroke(); } siu();
+  else if (kind === 'sha') { stopChar('sha', t, t0, sc * .9, 380, 1370, 300); if (landed) { ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(440, 1355); ctx.lineTo(400, 1400); ctx.lineTo(460, 1440); ctx.moveTo(440, 1355); ctx.lineTo(520, 1420); ctx.stroke(); } siu();
     for (let i = 0; i < 6; i++) { const k = clamp((q - .2) / 1.0); const x = 200 + i * 90 + k * (i - 2.5) * 200, y = 1340 - k * 900 - Math.sin(i) * 40; ctx.fillStyle = '#9aa0ad'; ctx.beginPath(); ctx.ellipse(x, y, 26, 16, 0, 0, 7); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x - 20, y); ctx.lineTo(x - 50, y - 26 * Math.sin(t * 30 + i)); ctx.moveTo(x + 20, y); ctx.lineTo(x + 50, y - 26 * Math.sin(t * 30 + i)); ctx.stroke(); } }
-  else { const hj = kind === 'roo' ? 520 : kind === 'sumo' ? 200 : kind === 'mime' ? 240 : 330; const { f, h } = stopChar(kind, t, t0, sc, 410, 1650, hj); siu(kind === 'gran' ? '#ff6a3d' : GOLD);
+  else { const hj = kind === 'roo' ? 520 : kind === 'sumo' ? 200 : kind === 'mime' ? 240 : 330; const { f, h } = stopChar(kind, t, t0, sc * .9, 360, 1650, hj); siu(kind === 'gran' ? '#ff6a3d' : GOLD);
     if (kind === 'mime' && q > .42 && q < .9) { word('BONK', 440, 560, k01(t, t0 + .44, t0 + .52), '#fff', 90, .12); ctx.strokeStyle = '#9fd8ff'; ctx.lineWidth = 6; ctx.setLineDash([18, 14]); ctx.strokeRect(220, 640, 440, 1020); ctx.setLineDash([]); }
     if (kind === 'gran') { const k = k01(q, .3, .65), px = lerp(300, 380, k), py = q < .3 ? 1500 : lerp(1500, 34, eOut(k)); ctx.fillStyle = '#e8b45a'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(px, py, 80, py < 60 ? 36 : 24, 0, 0, 7); ctx.fill(); ctx.stroke(); } }
   // Messi in the corner: one bored reaction per stop; the guard's bearskin hat lands on his head
-  if (kind !== 'peng') messiWatch(mk, t, t0); else messiWatch(mk, t, t0, 900, 1240, 1.5);
-  if (kind === 'guard') { const k1 = k01(q, .3, .75), k2 = k01(q, .8, 1.1); const hx = q < .8 ? lerp(440, 640, k1) : lerp(640, 872, eOut(k2)), hy = q < .3 ? -999 : q < .8 ? lerp(640, 120, eOut(k1)) : lerp(120, 1392, eIn(k2));
-    if (q >= .3) sprite('hat', hx, hy, 2.1, { rot: q < 1.1 ? q * 6 : 0 }); }
-  if (kind === 'fighter') tag('MESSI', 875, 1300, k01(q, .1, .35), '#4aa3df', 48);
+  if (kind !== 'peng') messiWatch(mk, t, t0); else messiWatch(mk, t, t0, 880, 1300, 2.2);
+  if (kind === 'guard') { const k1 = k01(q, .3, .75), k2 = k01(q, .8, 1.1); const hx = q < .8 ? lerp(440, 640, k1) : lerp(640, 858, eOut(k2)), hy = q < .3 ? -999 : q < .8 ? lerp(640, 120, eOut(k1)) : lerp(120, 1270, eIn(k2));
+    if (q >= .3) sprite('hat', hx, hy, 2.8, { rot: q < 1.1 ? q * 6 : 0 }); }
+  if (kind === 'fighter') tag('MESSI', 860, 1150, k01(q, .1, .35), '#4aa3df', 48);
   tag(label, 540, 1840, eBack(k01(t, t0, t0 + .2)), '#e0412f', 60);
 }
 function sceneEarth(t) { space(t); const q1 = k01(t, T.EARTH, T.E_JUMP), q2 = k01(t, T.E_JUMP, T.E_LAND);
@@ -167,17 +167,20 @@ function sceneEarth(t) { space(t); const q1 = k01(t, T.EARTH, T.E_JUMP), q2 = k0
   globe(540, y, 380, t, spin, sq); ring(540, 1000, t, T.E_LAND, '255,214,90', 1100); ring(540, 1000, t, T.E_LAND + .2, '255,255,255', 900);
   // arms of the Earth: two little gold streaks on the landing
   if (t >= T.E_LAND) { ctx.strokeStyle = GOLD; ctx.lineWidth = 16; ctx.lineCap = 'round'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(540 + sd * 380, 1000); ctx.lineTo(540 + sd * 520, 1130); ctx.stroke(); } }
-  ctx.fillStyle = '#6b6560'; ctx.beginPath(); ctx.ellipse(180, 1430, 140, 50, .1, 0, 7); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke(); sprite('w6', 180, 1420, 1.5);   // Messi on an asteroid: the only thing that does not move
+  ctx.fillStyle = '#6b6560'; ctx.beginPath(); ctx.ellipse(200, 770, 190, 60, .1, 0, 7); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.stroke(); sprite('w6', 200, 760, 2.2);   // Messi on an asteroid: the only thing that does not move
   word('SIUUUUU!', 540, 1580, k01(t, T.E_LAND, T.E_LAND + .25), GOLD, 190); tag('THE WHOLE PLANET', 540, 1820, eBack(k01(t, T.EARTH, T.EARTH + .25)), '#e0412f', 60); }
 function patio(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#f7b267'); g.addColorStop(.6, '#f4845f'); g.addColorStop(.61, '#c2a27c'); g.addColorStop(1, '#9a7b57'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = 'rgba(255,240,200,.85)'; ctx.beginPath(); ctx.arc(820, 520, 110, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.15)'; ctx.lineWidth = 3; for (let y = 1180; y < H; y += 90) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
   ctx.fillStyle = '#3f7a3a'; for (const [x, s] of [[110, 1], [980, 1.2]]) { ctx.beginPath(); ctx.ellipse(x, 1060, 90 * s, 200 * s, 0, 0, 7); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.stroke(); ctx.fillStyle = '#b5603a'; ctx.fillRect(x - 70 * s, 1190, 140 * s, 120); ctx.strokeRect(x - 70 * s, 1190, 140 * s, 120); ctx.fillStyle = '#3f7a3a'; } }
 function sceneMessi(t) { patio(t);
   let f = 1; if (t >= T.LOWER) f = 2; if (t >= T.DOWN) f = 3; if (t >= T.HOP) f = 4; if (t >= T.TURN) f = 5; if (t >= T.SIU) f = 6; if (t >= T.REACH) f = 7; if (t >= T.CUP) f = 8; if (t >= T.SHOW) f = 9; if (t >= T.KISS) f = 10; if (t >= T.WHISTLE) f = 11; if (t >= T.SIP) f = 12;
-  let y = 1790, sc = 4.2, x = 540; if (f === 4) y -= 24; if (f === 5) y -= 28;     // the lazy hop: barely off the ground
-  if (f >= 8 && f <= 10) { rays(540, 900, t, k01(t, T.CUP, T.CUP + .3) * (1 - k01(t, T.WHISTLE - .1, T.WHISTLE))); }
+  let y = 1790, sc = 4.2, x = lerp(540, 720, eOut(k01(t, T.RON, T.REACH))); if (f === 4) y -= 24; if (f === 5) y -= 28;     // the lazy hop: barely off the ground
+  if (f >= 8 && f <= 10) { rays(x, 900, t, k01(t, T.CUP, T.CUP + .3) * (1 - k01(t, T.WHISTLE - .1, T.WHISTLE))); }
   if (V.peak === 'C' && f >= 11) f = 10;
-  if (f === 9 && V.peak !== 'A') { sc = lerp(4.2, 5.2, eOut(k01(t, T.SHOW, T.SHOW + .3))); y = lerp(1790, 1960, eOut(k01(t, T.SHOW, T.SHOW + .3))); }
+  if (f === 9 && V.peak !== 'A') { const k = eOut(k01(t, T.SHOW, T.SHOW + .3)); sc = lerp(4.2, 4.5, k); x = lerp(720, 680, k); y = lerp(1790, 1850, k); }   // shoves the cup into Ronaldo's face
+  // Ronaldo runs in to see who did not do it: smug, then the cup, then shock, then the sulk
+  if (t >= T.RON) { const rf = t < T.REACH ? 1 : t < T.CUP + .1 ? 8 : t < T.KISS ? 9 : 10, rx = lerp(-260, 230, eOut(k01(t, T.RON, T.REACH))), rsh = rf === 9 ? Math.sin(t * 40) * 6 * (1 - k01(t, T.CUP + .1, T.CUP + .6)) : 0;
+    sprite('r' + rf, rx + rsh, 1820, 4.0, { sy: 1 + Math.sin(t * 5.7) * .012 }); tag('RONALDO', 250, 1840, k01(t, T.RON + .1, T.RON + .3) * (1 - k01(t, T.CUP - .2, T.CUP)), '#1f4aa8'); }
   // the wave arrives and fizzles: a ring that hits him and only lifts one strand of hair
   if (t < T.HIT + .5) { const q = k01(t, T.MESSI, T.HIT); ctx.strokeStyle = `rgba(255,214,90,${1 - k01(t, T.HIT, T.HIT + .4)})`; ctx.lineWidth = 26; ctx.beginPath(); ctx.ellipse(lerp(-300, 540, q), 1100, 160, 420, 0, 0, 7); ctx.stroke(); }
   const br = 1 + Math.sin(t * 5.2) * .018, sq = (f === 6 ? 1 + decay(t, T.SIU, 2, 9) * .04 : 1) * br; x += Math.sin(t * 2.3) * 8; sprite('m' + f, x, y, sc, { sy: sq, sx: 2 - sq, rot: Math.sin(t * 1.7) * .02 });

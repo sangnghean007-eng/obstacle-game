@@ -1,4 +1,4 @@
-// Ep61 SIUUU cover: the meme frame (22.0 s): Messi zooms the gold cup into the camera after the lazy siu; card at the bottom.
+// Ep61 SIUUU cover: the meme frame (22.0 s): Messi shoves the gold cup into a shocked Ronaldo’s face; card at the bottom.
 const { chromium } = require('playwright'); const path = require('path');
 (async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto('file://' + path.resolve(__dirname, 'scene.html') + '?render'); await p.evaluate(() => window.CAST_READY || null);

@@ -24,7 +24,7 @@
   },
   {
    "shot": "cu",
-   "idea": "the wave reaches Messi on a patio and fizzles; music dies; he sips mate, a tiny hop, a lazy 'siu.', then pulls out a gold cup, zooms it into camera, kisses it, and at a whistle stuffs it in a bag and sips again",
+   "idea": "the wave reaches Messi on a patio and fizzles; music dies; he sips mate, a tiny hop, a lazy 'siu.'; Ronaldo runs in, arms crossed, smug; Messi pulls out a gold cup and shoves it in Ronaldo's face, kisses it; Ronaldo sulks; at a whistle Messi stuffs it in a bag and sips again",
    "text": "siu."
   },
   {
@@ -66,7 +66,7 @@
   "Messi stands on an asteroid and is the only thing that does not move when the Earth jumps",
   "the counter never reaches 1000: the dashed 1000 line keeps flashing"
  ],
- "meme_frame": "22.0-22.4: Messi zooms the gold cup into the camera with a smug grin after the lazy 'siu.'",
+ "meme_frame": "22.0-22.4: Messi shoves the gold cup into a shocked Ronaldo's face after the lazy 'siu.'",
  "hook_frame0": "Ronaldo sprinting at the camera in the Al-Nassr kit with the 987 counter above him",
  "style": "fullbody-caricature-world-tour-vignettes",
  "prev_style": "fullbody-caricature-fixed-room-watch-party",
@@ -133,7 +133,7 @@
     },
     {
      "id": "B",
-     "idea": "the cup zooms into the camera, kiss, then the whistle and the cup stuffed in a bag",
+     "idea": "Ronaldo runs in smug; the cup is shoved into his face, kiss, then the whistle and the cup stuffed in a bag",
      "scores": {
       "funny": 8,
       "surprise": 8,
@@ -153,7 +153,7 @@
     }
    ],
    "adopted": "B",
-   "why": "A is a still photo at the biggest moment; C ends on the brag; B gives the meme frame (the cup in your face) and a second laugh when he hides it at the whistle."
+   "why": "A is a still photo at the biggest moment; C ends on the brag; B aims the brag at Ronaldo (owner: Messi should flaunt it at Ronaldo), gives the meme frame (the cup in his shocked face) and a second laugh when Messi hides it at the whistle."
   },
   {
    "beat": "ending",
