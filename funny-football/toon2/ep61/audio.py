@@ -116,18 +116,18 @@ CUES += [  # the HOOK on every landing, growing; the astronaut's is pitched up a
  (6.4, 'HOOK siuuu swoop (mime, muted)', lambda t: hook(t, 0.8, 1.18, 0.14, 0.2, False)),
  (7.65, 'HOOK siuuu swoop (sumo, low)', lambda t: hook(t, 1.3, 0.78, 0.23, 0, True)),
  (8.9, 'HOOK siuuu swoop (statue)', lambda t: hook(t, 1.3, 0.86, 0.23, -0.2, True)),
- (10.15, 'HOOK siuuu swoop (grandma)', lambda t: hook(t, 1.35, 1.08, 0.23, -0.3, True)),
+ (10.15, 'HOOK siuuu swoop (grandma)', lambda t: hook(t, 1.35, 1.08, 0.2, -0.3, False)),
  (11.4, 'HOOK siuuu swoop (kangaroo)', lambda t: hook(t, 1.45, 0.96, 0.24, 0.2, True)),
  (12.65, 'HOOK siuuu swoop (penguins)', lambda t: hook(t, 1.5, 1.26, 0.24, 0.3, True)),
  (13.6, 'HOOK siuuu swoop (space, thin)', lambda t: hook(t, 0.9, 1.5, 0.14, 0, False)),
  (15.65, 'HOOK siuuu swoop (whole Earth)', lambda t: (hook(t, 2.0, .75, .26), m.crowd(t + .05, 'cheer', 1.4, .16))),
 ]
-VOICE_LINES = [(10.18, "Pancake!", "af_bella", 1.0, 10.72),
+VOICE_LINES = [(10.3, "Pancake!", "af_bella", .95, 10.95),
                (13.36, "Houston, we have a spin.", "am_puck", 1.1, 14.44),
                (17.6, "Not bad.", 'am_liam', 1.0, 18.35)]
 VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
 NARR = [(1.8, 3.25, "One goal. One shout.", 1.05),
-        (24.4, 25.9, "Goals, or the World Cup?", 1.05)]
+        (24.3, 25.92, "Which one would you pick?", 1.0)]
 def fit_line(t0, tmax, line, voice, sp):
     for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3) if x > sp]:
         x = say(line, voice, s_); nz_ = np.nonzero(np.abs(x) > .02)[0]; nt = np.nonzero(np.abs(x) > .004)[0]; x = x[max(0, nz_[0] - 400): nt[-1] + 900].copy(); x[-900:] *= np.linspace(1, 0, 900)
