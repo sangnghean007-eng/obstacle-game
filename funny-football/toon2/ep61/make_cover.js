@@ -1,8 +1,8 @@
-// Ep61 SIUUU cover: the meme frame (19.25 s): Messi zooms the gold cup into the camera after the lazy siu; card at the bottom.
+// Ep61 SIUUU cover: the meme frame (22.0 s): Messi zooms the gold cup into the camera after the lazy siu; card at the bottom.
 const { chromium } = require('playwright'); const path = require('path');
 (async () => { const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }); const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   await p.goto('file://' + path.resolve(__dirname, 'scene.html') + '?render'); await p.evaluate(() => window.CAST_READY || null);
-  await p.evaluate((ct) => { render(ct || 19.25); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#1d1f26'; ctx.fillRect(0, 1700, 1080, 220);
+  await p.evaluate((ct) => { render(ct || 22.0); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#1d1f26'; ctx.fillRect(0, 1700, 1080, 220);
     const card = (s, y, size, bg, rot) => { ctx.save(); ctx.translate(540, y); ctx.rotate(rot); ctx.font = `400 ${size}px "Bangers", Impact`; const w = ctx.measureText(s).width + 70, h = size * 1.4;
       ctx.fillStyle = bg; ctx.strokeStyle = '#15110d'; ctx.lineWidth = 9; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 22); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#15110d'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 6); ctx.restore(); };

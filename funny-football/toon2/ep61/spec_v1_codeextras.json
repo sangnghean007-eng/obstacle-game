@@ -1,0 +1,62 @@
+{
+ "logline": "Ronaldo's 988th-goal Siuuu becomes a shockwave that circles the planet: a fighter, a statue, a grandma, penguins, an astronaut, the whole Earth all do it. Then it reaches Messi, who sips mate, gives a lazy 'siu' and pulls out a gold cup.",
+ "format": "chain-wave",
+ "set": "a stadium at night, a spinning globe in space, five one-shot stops (cage, Shanghai skyline, kitchen, ice, orbit), a sunset patio",
+ "gag": "one celebration travels round the world and gets bigger at every stop, until the one man it cannot move",
+ "cast": {"lead": "ronaldo", "support": ["messi"]},
+ "moment": "Ronaldo's 988th career goal (Al-Nassr 1-0 Al Qadsiah, early Dec 2026), the week a UFC fighter did the Siuuu in front of him in Riyadh and a 7-metre Siuuu statue stood in Shanghai",
+ "duration": 25.6,
+ "beats": [
+  {"shot": "low", "idea": "goal 988: Ronaldo runs, crouches, leaps, spins and lands the Siuuu; the counter flips 987 to 988 and the shout leaves the stadium", "text": "RONALDO · 988"},
+  {"shot": "wide", "idea": "the wave flies round the globe: a faceless UFC fighter, the bronze Shanghai statue hops off its plinth, grandma's pancake sticks to the ceiling, five penguins, an astronaut who never stops spinning, then the whole Earth jumps and shakes the moon", "text": "RIYADH · SHANGHAI · SPACE"},
+  {"shot": "cu", "idea": "the wave reaches Messi on a patio and fizzles; music dies; he sips mate, a tiny hop, a lazy 'siu.', then pulls out a gold cup, zooms it into camera, kisses it, and at a whistle stuffs it in a bag and sips again", "text": "siu."},
+  {"shot": "split", "idea": "split screen: Ronaldo under a flashing 1000 line with the counter on 988 points up; Messi holds the cup; question card", "text": "1000 GOALS or WORLD CUP?"}
+ ],
+ "techniques": ["escalation", "anticlimax", "deadpan", "rule-of-3", "sound gag", "visual pun", "callback"],
+ "gags": [
+  "a goal celebration turns into a shockwave that travels round the globe and every stop copies it",
+  "the bronze celebration statue hops off its plinth and does the celebration itself",
+  "grandma does the celebration mid-cook and the pancake sticks to the ceiling",
+  "an astronaut does the celebration in zero gravity and cannot stop spinning",
+  "the whole planet jumps and lands the celebration, shaking the moon",
+  "the rival answers the worldwide shout with a lazy deadpan 'siu' and pulls out a trophy",
+  "at a whistle the rival stuffs the trophy back into a sports bag and sips his drink"
+ ],
+ "twist": "the wave that moved the entire planet hits Messi and dies: one slurp, a two-centimetre hop, 'siu.', and the one thing the shout never brought: a gold cup",
+ "callback": "the counter from the first second returns in the split screen, still on 988 under the 1000 line; Messi ends sipping mate exactly as he started",
+ "ending": "two-sided question 1000 GOALS or WORLD CUP? on a split screen, follow card",
+ "hidden_details": [
+  "the gold cup has no year on it (let them argue)",
+  "the statue's plinth cracks when it lands back on it",
+  "the astronaut is still spinning when the Earth jumps",
+  "the counter never reaches 1000: the dashed 1000 line keeps flashing"
+ ],
+ "meme_frame": "19.0-19.6: Messi zooms the gold cup into the camera with a smug grin after the lazy 'siu.'",
+ "hook_frame0": "Ronaldo sprinting at the camera in the Al-Nassr kit with the 987 counter above him",
+ "style": "fullbody-caricature-world-tour-vignettes",
+ "prev_style": "fullbody-caricature-fixed-room-watch-party",
+ "probes": [
+  {"beat": "hook", "times": [0.3, 1.0, 1.8],
+   "variants": [
+    {"id": "A", "idea": "no SIUUU word on the landing", "scores": {"funny": 6, "surprise": 5, "clear": 6, "share": 6}},
+    {"id": "B", "idea": "987→988 counter on top plus a big SIUUU! word on the landing", "scores": {"funny": 7, "surprise": 6, "clear": 9, "share": 8}},
+    {"id": "C", "idea": "SIUUU word but no counter", "scores": {"funny": 7, "surprise": 6, "clear": 6, "share": 6}}],
+   "adopted": "B",
+   "why": "A shows a jump but no shout, so the wave that follows has no source; C loses the 988 that the whole ending pays off; B states the stakes (988) and names the sound in the first two seconds."},
+  {"beat": "peak", "times": [18.4, 19.2, 20.6],
+   "variants": [
+    {"id": "A", "idea": "the cup held up, no zoom", "scores": {"funny": 6, "surprise": 6, "clear": 8, "share": 6}},
+    {"id": "B", "idea": "the cup zooms into the camera, kiss, then the whistle and the cup stuffed in a bag", "scores": {"funny": 8, "surprise": 8, "clear": 8, "share": 9}},
+    {"id": "C", "idea": "zoom and kiss, no bag", "scores": {"funny": 7, "surprise": 6, "clear": 8, "share": 8}}],
+   "adopted": "B",
+   "why": "A is a still photo at the biggest moment; C ends on the brag; B gives the meme frame (the cup in your face) and a second laugh when he hides it at the whistle."},
+  {"beat": "ending", "times": [21.8, 22.6, 23.0],
+   "variants": [
+    {"id": "A", "idea": "split screen, no question", "scores": {"funny": 6, "surprise": 5, "clear": 6, "share": 5}},
+    {"id": "B", "idea": "question card 1000 GOALS or WORLD CUP?", "scores": {"funny": 7, "surprise": 6, "clear": 9, "share": 9}},
+    {"id": "C", "idea": "question card SIUUU OR SIU?", "scores": {"funny": 8, "surprise": 7, "clear": 6, "share": 7}}],
+   "adopted": "B",
+   "why": "A leaves nothing to answer; C is the funnier line but only for fans of the celebration, so it moves to the pinned comment; B splits everybody into two camps with the image that is already on screen."}
+ ],
+ "source": "ep61/facts.md (beIN, ESPN, Gulf News, WST, Bolavip; Bloody Elbow, Free Press Journal; GBC Ghana, Dongqiudi, World Today Journal; ABC, NBC, FIFA)"
+}

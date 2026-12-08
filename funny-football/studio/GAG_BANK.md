@@ -328,3 +328,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U251 | The whole planet jumps and lands the celebration, shaking the moon (Ep61) | escalation | L |
 | U252 | The rival answers the worldwide shout with a lazy deadpan 'siu' and pulls out a trophy (Ep61) | deadpan | L |
 | U253 | At a whistle the rival stuffs the trophy back into a sports bag (Ep61) | anticlimax | M |
+| U254 | A royal guard breaks his stance for the celebration and his bearskin hat lands on the bored rival's head (Ep61) | callback | M |
+| U255 | A street mime does the celebration and bonks his head on the invisible ceiling (Ep61) | visual pun | M |
+| U256 | A sumo wrestler lands the celebration and cracks the ring (Ep61) | escalation | M |
+| U257 | A kangaroo does the celebration and the joey in its pouch copies it (Ep61) | rule-of-3 | M |
+| U258 | The rival watches every stop of the worldwide celebration from the corner, bored, sipping mate (Ep61) | deadpan | L |

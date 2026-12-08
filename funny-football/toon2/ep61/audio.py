@@ -13,13 +13,13 @@ from mix import Desk
 from fx2 import Mix2
 from narrate import say
 # ---------- timeline (copy of `const T` in scene.html)
-T = dict(GOAL=.35, CROUCH=.7, JUMP=.95, SPIN=1.2, BACK=1.42, LAND=1.65, GLOBE=2.5, UFC=3.2, SHA=4.9, GRAN=6.6, PENG=8.3, SPACE=10.0, EARTH=11.7,
-         E_JUMP=12.3, E_LAND=12.9, MESSI=13.6, HIT=14.1, LOWER=14.9, DOWN=15.6, HOP=16.1, TURN=16.4, SIU=16.7, REACH=17.5, CUP=18.1, SHOW=19.0,
-         KISS=19.8, WHISTLE=20.4, SIP=21.0, FINAL=21.6, POINT=22.4, Q=21.9, END=25.6)
+T = dict(GOAL=.35, CROUCH=.7, JUMP=.95, SPIN=1.2, BACK=1.42, LAND=1.65, GLOBE=2.5, UFC=3.2, GUARD=4.45, MIME=5.7, SUMO=6.95, SHA=8.2, GRAN=9.45, ROO=10.7,
+         PENG=11.95, SPACE=13.2, EARTH=14.45, E_JUMP=15.05, E_LAND=15.65, MESSI=16.35, HIT=16.85, LOWER=17.65, DOWN=18.35, HOP=18.85, TURN=19.15, SIU=19.45,
+         REACH=20.25, CUP=20.85, SHOW=21.75, KISS=22.55, WHISTLE=23.15, SIP=23.75, FINAL=24.35, POINT=25.15, Q=24.65, END=28.35)
 D = T['END']; N = int(D * SR); k_ = np.arange(N) / SR
 m = Mix2(D, ep=61); r = np.random.default_rng(61061); I = Inst(r)
 # =====================================================================  MUSIC: funk, E minor, 108 BPM
-song = Song('funk', bpm=108, key='E', minor=True, seed=6161).form([('intro', 1), ('drop', 4), ('break', 1), ('drop', 2), ('outro', 4)])
+song = Song('funk', bpm=108, key='E', minor=True, seed=6161).form([('intro', 1), ('drop', 4), ('break', 1), ('drop', 3), ('outro', 4)])
 st = song.render(); L = min(len(st['drums']), N); stems = {k: np.zeros(N) for k in st}
 for k in st: stems[k][:L] = st[k][:L]
 # groove for the trip round the world; dead silence when the wave hits Messi; out again under the whistle; back for the question
@@ -62,58 +62,72 @@ CUES = [
  (1.65, 'landing thud + sub boom', lambda t: (m.thump(t, .36), m.sub_boom(t + .02, .22))),
  (2.5, 'whoosh into space', lambda t: m.whoosh(t, .5, .2, True)),
  (2.55, 'the wave flies: sparkle trail', lambda t: m.sparkle(t, .7, .08)),
- (3.2, 'arena crowd roar', lambda t: m.crowd(t, 'cheer', 1.4, .1, .3)),
- (4.17, 'cage landing thud', lambda t: m.thump(t, .3)),
- (5.1, 'bronze statue creak', lambda t: F(lp(np.sign(np.sin(2 * np.pi * np.cumsum(70 + 30 * np.sin(2 * np.pi * 3 * tt(.6))) / SR)), 600) * np.clip((.6 - tt(.6)) / .1, 0, 1), t, 0, .12, .2)),
- (5.2, 'pigeons fly off', lambda t: flutter(t, .12)),
- (5.87, 'statue lands: clang + crack', lambda t: (m.clang(t, .24), crack(t + .03, .2))),
- (7.2, 'pan flip: boing', lambda t: m.spring(t, .16, .4)),
- (7.6, 'pancake splat on the ceiling', lambda t: m.smack(t, .26, .4)),
- (8.4, 'icy wind', lambda t: F(bp(noise(1.4), 400, 1800) * np.sin(np.pi * tt(1.4) / 1.4), t, -.3, .08, .3)),
- (8.6, 'penguin squeaks', lambda t: [m.squeak(t + j * .12, .12, -.6 + j * .3) for j in range(5)]),
- (10.05, 'space: astronaut spinning whoosh', lambda t: [m.whoosh(t + j * .3, .28, .12, j % 2 == 0) for j in range(4)]),
- (10.12, 'radio beep', lambda t: (F(np.sin(2 * np.pi * 1400 * tt(.08)), t, .4, .06, .05), F(np.sin(2 * np.pi * 1400 * tt(.08)), t + .12, .4, .06, .05))),
- (11.7, 'planet rumble build', lambda t: F(I.riser(.6) * .8 + lp(noise(.6), 120) * (tt(.6) / .6), t, 0, .2, .2)),
- (12.3, 'Earth jumps: big whoosh', lambda t: m.whoosh(t, .5, .26, True)),
- (12.9, 'Earth lands: boom', lambda t: m.boom(t, .5)),
- (13.05, 'moon rattle', lambda t: [F(bp(noise(.05), 800, 3000) * ex(.05, 60), t + j * .06, .6, .08, .05) for j in range(10)]),
- (13.6, 'wave approaches: whoosh', lambda t: m.whoosh(t, .5, .22, True, -.6)),
- (14.15, 'wave fizzles: deflate', lambda t: m.wahwah(t, .12)),
- (14.3, 'patio birds (silence)', lambda t: birds(t, 4, .05)),
- (14.2, 'patio breeze bed', lambda t: F(lp(noise(7.4), 700) * np.clip(tt(7.4) / .4, 0, 1) * np.clip((7.4 - tt(7.4)) / .4, 0, 1), t, 0, .05, .3)),
- (16.1, 'lazy hop: tiny squeak', lambda t: m.squeak(t, .1, .2)),
- (16.35, 'yawn half-turn: cloth rustle', lambda t: F(bp(noise(.3), 1500, 6000) * np.sin(np.pi * tt(.3) / .3), t, .2, .06, .05)),
- (15.9, 'more birds', lambda t: birds(t, 3, .05)),
- (15.6, 'gourd set down: clink', lambda t: F(np.sin(2 * np.pi * 2400 * tt(.15)) * ex(.15, 30), t, .2, .08, .1)),
- (16.7, 'lazy siu: tiny kazoo', lambda t: m.kazoo(t, ['G5', 'E5'], .18, .1, .3)),
- (16.9, 'crowd laugh at the lazy siu', lambda t: m.crowd(t, 'laugh', 1.0, .14)),
- (17.5, 'reach behind: zip', lambda t: zip_bag(t, .12)),
- (18.1, 'the cup: choir + brass swell', lambda t: choir(t, 2.25, .14)),
- (18.12, 'the cup: sparkle', lambda t: m.sparkle(t, 1.2, .1)),
- (19.0, 'zoom: crash', lambda t: F(I.crash(1.2), t, 0, .12, .3)),
- (19.8, 'kiss smack', lambda t: m.smack(t, .14, .2)),
- (20.4, 'referee whistle', lambda t: whistle(t, .55, .2)),
- (20.6, 'cup stuffed in the bag: zip', lambda t: zip_bag(t, .2)),
- (21.0, 'sip: slurp', lambda t: slurp(t, .5, .16)),
- (21.6, 'split screen whoosh', lambda t: m.whoosh(t, .35, .2, False)),
- (22.4, 'Ronaldo points up: slide whistle', lambda t: m.slide_whistle(t, True, .4, .12, -.4)),
+ (3.2, 'arena crowd roar', lambda t: m.crowd(t, 'cheer', 1.2, .1, .3)),
+ (3.9, 'cage landing thud', lambda t: (m.thump(t, .32), F(bp(noise(.4), 200, 900) * ex(.4, 6), t, 0, .1, .1))),
+ (4.45, 'parade snare roll', lambda t: [F(bp(noise(.05), 1500, 6000) * ex(.05, 50), t + j * .045, -.2, .09, .1) for j in range(7)]),
+ (4.75, 'bearskin hat flies off: whoosh', lambda t: m.whoosh(t, .4, .18, True, .3)),
+ (5.15, 'guard boots stomp', lambda t: (m.thump(t, .26), m.thump(t + .05, .2))),
+ (5.55, 'hat plops on Messi: furry thud', lambda t: F(lp(noise(.18), 500) * ex(.18, 18), t, .5, .26, .05)),
+ (6.14, 'mime hits the invisible ceiling: bonk', lambda t: (m.clang(t, .12, -.2), m.pop(t, .2, 300))),
+ (6.4, 'mime lands: silent squeak', lambda t: m.squeak(t, .14, -.2)),
+ (6.95, 'taiko drum hits', lambda t: [m.timpani(t + j * .22, 70, .3) for j in range(2)]),
+ (7.65, 'sumo lands: boom + ring cracks', lambda t: (m.boom(t, .45), crack(t + .04, .24))),
+ (8.25, 'bronze statue creak', lambda t: F(lp(np.sign(np.sin(2 * np.pi * np.cumsum(70 + 30 * np.sin(2 * np.pi * 3 * tt(.6))) / SR)), 600) * np.clip((.6 - tt(.6)) / .1, 0, 1), t, 0, .12, .2)),
+ (8.35, 'pigeons fly off', lambda t: flutter(t, .12)),
+ (8.9, 'statue lands: clang + crack', lambda t: (m.clang(t, .24), crack(t + .03, .2))),
+ (9.75, 'pan flip: boing', lambda t: m.spring(t, .16, .4)),
+ (10.1, 'pancake splat on the ceiling', lambda t: m.smack(t, .26, .4)),
+ (11.0, 'kangaroo huge spring jump', lambda t: m.spring(t, .2, .6)),
+ (11.4, 'kangaroo lands: thud', lambda t: m.thump(t, .3)),
+ (12.0, 'icy wind', lambda t: F(bp(noise(1.2), 400, 1800) * np.sin(np.pi * tt(1.2) / 1.2), t, -.3, .08, .3)),
+ (12.65, 'penguin squeaks', lambda t: [m.squeak(t + j * .09, .12, -.6 + j * .3) for j in range(5)]),
+ (13.25, 'space: astronaut spinning whoosh', lambda t: [m.whoosh(t + j * .3, .28, .12, j % 2 == 0) for j in range(4)]),
+ (13.3, 'radio beep', lambda t: (F(np.sin(2 * np.pi * 1400 * tt(.08)), t, .4, .06, .05), F(np.sin(2 * np.pi * 1400 * tt(.08)), t + .12, .4, .06, .05))),
+ (14.45, 'planet rumble build', lambda t: F(I.riser(.6) * .8 + lp(noise(.6), 120) * (tt(.6) / .6), t, 0, .2, .2)),
+ (15.05, 'Earth jumps: big whoosh', lambda t: m.whoosh(t, .5, .26, True)),
+ (15.65, 'Earth lands: boom', lambda t: m.boom(t, .5)),
+ (15.8, 'moon rattle', lambda t: [F(bp(noise(.05), 800, 3000) * ex(.05, 60), t + j * .06, .6, .08, .05) for j in range(10)]),
+ (16.35, 'wave approaches: whoosh', lambda t: m.whoosh(t, .5, .22, True, -.6)),
+ (16.9, 'wave fizzles: deflate', lambda t: m.wahwah(t, .12)),
+ (17.05, 'patio birds (silence)', lambda t: birds(t, 4, .05)),
+ (16.95, 'patio breeze bed', lambda t: F(lp(noise(7.4), 700) * np.clip(tt(7.4) / .4, 0, 1) * np.clip((7.4 - tt(7.4)) / .4, 0, 1), t, 0, .05, .3)),
+ (18.85, 'lazy hop: tiny squeak', lambda t: m.squeak(t, .1, .2)),
+ (19.1, 'yawn half-turn: cloth rustle', lambda t: F(bp(noise(.3), 1500, 6000) * np.sin(np.pi * tt(.3) / .3), t, .2, .06, .05)),
+ (18.65, 'more birds', lambda t: birds(t, 3, .05)),
+ (18.35, 'gourd set down: clink', lambda t: F(np.sin(2 * np.pi * 2400 * tt(.15)) * ex(.15, 30), t, .2, .08, .1)),
+ (19.45, 'lazy siu: tiny kazoo', lambda t: m.kazoo(t, ['G5', 'E5'], .18, .1, .3)),
+ (19.65, 'crowd laugh at the lazy siu', lambda t: m.crowd(t, 'laugh', 1.0, .14)),
+ (20.25, 'reach behind: zip', lambda t: zip_bag(t, .12)),
+ (20.85, 'the cup: choir + brass swell', lambda t: choir(t, 2.25, .14)),
+ (20.87, 'the cup: sparkle', lambda t: m.sparkle(t, 1.2, .1)),
+ (21.75, 'zoom: crash', lambda t: F(I.crash(1.2), t, 0, .12, .3)),
+ (22.55, 'kiss smack', lambda t: m.smack(t, .14, .2)),
+ (23.15, 'referee whistle', lambda t: whistle(t, .55, .2)),
+ (23.35, 'cup stuffed in the bag: zip', lambda t: zip_bag(t, .2)),
+ (23.75, 'sip: slurp', lambda t: slurp(t, .5, .16)),
+ (24.35, 'split screen whoosh', lambda t: m.whoosh(t, .35, .2, False)),
+ (25.15, 'Ronaldo points up: slide whistle', lambda t: m.slide_whistle(t, True, .4, .12, -.4)),
 ]
 CUES += [  # the HOOK on every landing, growing; the astronaut's is pitched up and thin; the Earth's is the biggest
- (1.65, 'HOOK siuuu swoop (Ronaldo)', lambda t: hook(t, 1.0, 1.0, .22)),
- (2.95, 'HOOK siuuu swoop (globe, small)', lambda t: hook(t, .5, 1.12, .12, .4, False)),
- (4.17, 'HOOK siuuu swoop (fighter)', lambda t: hook(t, 1.1, .94, .22, .2)),
- (5.87, 'HOOK siuuu swoop (statue)', lambda t: hook(t, 1.25, .84, .23, -.2)),
- (7.57, 'HOOK siuuu swoop (grandma)', lambda t: hook(t, 1.3, 1.06, .23, -.3)),
- (9.45, 'HOOK siuuu swoop (penguins)', lambda t: hook(t, 1.4, 1.26, .23, .3)),
- (10.6, 'HOOK siuuu swoop (space, thin)', lambda t: hook(t, .9, 1.5, .14, 0, False)),
- (12.9, 'HOOK siuuu swoop (whole Earth)', lambda t: (hook(t, 2.0, .75, .26), m.crowd(t + .05, 'cheer', 1.4, .16))),
+ (1.65, 'HOOK siuuu swoop (Ronaldo)', lambda t: hook(t, 1.0, 1.0, 0.22, 0, True)),
+ (2.95, 'HOOK siuuu swoop (globe, small)', lambda t: hook(t, 0.5, 1.12, 0.12, 0.4, False)),
+ (3.9, 'HOOK siuuu swoop (fighter)', lambda t: hook(t, 1.05, 0.94, 0.21, 0.2, True)),
+ (5.15, 'HOOK siuuu swoop (guard)', lambda t: hook(t, 1.1, 1.0, 0.21, -0.2, True)),
+ (6.4, 'HOOK siuuu swoop (mime, muted)', lambda t: hook(t, 0.8, 1.18, 0.14, 0.2, False)),
+ (7.65, 'HOOK siuuu swoop (sumo, low)', lambda t: hook(t, 1.3, 0.78, 0.23, 0, True)),
+ (8.9, 'HOOK siuuu swoop (statue)', lambda t: hook(t, 1.3, 0.86, 0.23, -0.2, True)),
+ (10.15, 'HOOK siuuu swoop (grandma)', lambda t: hook(t, 1.35, 1.08, 0.23, -0.3, True)),
+ (11.4, 'HOOK siuuu swoop (kangaroo)', lambda t: hook(t, 1.45, 0.96, 0.24, 0.2, True)),
+ (12.65, 'HOOK siuuu swoop (penguins)', lambda t: hook(t, 1.5, 1.26, 0.24, 0.3, True)),
+ (13.6, 'HOOK siuuu swoop (space, thin)', lambda t: hook(t, 0.9, 1.5, 0.14, 0, False)),
+ (15.65, 'HOOK siuuu swoop (whole Earth)', lambda t: (hook(t, 2.0, .75, .26), m.crowd(t + .05, 'cheer', 1.4, .16))),
 ]
-VOICE_LINES = [(7.62, "Pancake!", "af_bella", 1.0, 8.34),
-               (10.3, "Houston, we have a spin.", "am_puck", 1.05, 11.68),
-               (14.85, "Not bad.", 'am_liam', 1.0, 15.6)]
+VOICE_LINES = [(10.18, "Pancake!", "af_bella", 1.0, 10.72),
+               (13.36, "Houston, we have a spin.", "am_puck", 1.1, 14.44),
+               (17.6, "Not bad.", 'am_liam', 1.0, 18.35)]
 VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
 NARR = [(1.8, 3.25, "One goal. One shout.", 1.05),
-        (21.65, 23.15, "Goals, or the World Cup?", 1.05)]
+        (24.4, 25.9, "Goals, or the World Cup?", 1.05)]
 def fit_line(t0, tmax, line, voice, sp):
     for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3) if x > sp]:
         x = say(line, voice, s_); nz_ = np.nonzero(np.abs(x) > .02)[0]; nt = np.nonzero(np.abs(x) > .004)[0]; x = x[max(0, nz_[0] - 400): nt[-1] + 900].copy(); x[-900:] *= np.linspace(1, 0, 900)
@@ -145,7 +159,7 @@ class Desk61(Desk):
 d = Desk61(D)
 d.add_stems({k: v for k, v in stems.items() if k != 'fx'}); d.b['drums'] *= .8; d.b['bass'] *= .85
 d.add('fx', (m.fx + m.music).T, 0, 1.0); d.add('vox', m.vox.T, 0, 1.3)
-d.duck('music', [1.65, 4.17, 5.87, 7.57, 9.45, 12.9], .3, .1, .25)
+d.duck('music', [1.65, 3.9, 5.15, 7.65, 8.9, 10.15, 11.4, 12.65, 15.65], .3, .1, .25)
 d.room('fx', 'room', .08)
 for t0, x in NX: d.add('crowd', x, t0, 1.2, 0)
 from mix import peak as _peq; d.b['crowd'] = _peq(_peq(d.b['crowd'], 2500, 5000, 2.5), 5000, 9000, 4)
