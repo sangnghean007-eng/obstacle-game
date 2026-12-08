@@ -53,7 +53,7 @@ def birds(t, n=4, g=.06): [F(np.sin(2 * np.pi * np.cumsum(3200 + 900 * np.sin(2 
 def crack(t, g=.24): [F(bp(noise(.08), 1500, 7000) * ex(.08, 40), t + j * .03, 0, g * (1 - j / 6), .1) for j in range(5)]
 def flutter(t, g=.12): [F(bp(noise(.05), 300, 1500) * ex(.05, 50), t + j * .045, r.uniform(-.6, .6), g, .05) for j in range(16)]
 def zip_bag(t, g=.18): k = tt(.4); F(bp(noise(.4), 2000, 7000) * (1 + np.sign(np.sin(2 * np.pi * 70 * k))) * .5, t, .3, g, .05)
-_SH = {}
+_SH = {}; SHX = []; SHOUT_GAIN = 4.0
 def shout(t, voice, sp=.8, pitch=1.0, g=.3, pan=0, kind='plain', text="See-yoooo!"):  # each character's own Siuuu (generic Kokoro voices, never a real voice)
     key = (voice, sp, text)
     if key not in _SH: _SH[key] = say(text, voice, sp)
@@ -62,7 +62,7 @@ def shout(t, voice, sp=.8, pitch=1.0, g=.3, pan=0, kind='plain', text="See-yoooo
     if kind == 'muffled': x = lp(x, 500) * .7                                      # the mime, inside his invisible box
     if kind == 'metal': x = x + .5 * np.concatenate([np.zeros(int(.012 * SR)), x])[:len(x)] + .3 * np.concatenate([np.zeros(int(.031 * SR)), x])[:len(x)]   # the bronze statue
     if kind == 'radio': x = np.tanh(bp(x, 400, 3000) * 4) * .5                     # the astronaut's helmet radio
-    m.put(m.vox, x, t, g, pan, .25)
+    SHX.append((t, x, g, pan))  # mixed like a voice line: clear bus + music ducked under it (owner 8 Dec: "Không có voice siuuu à")
 def giant(t, g=.34):  # the whole planet: every voice at once, pitched way down
     for v, pi in [('am_fenrir', .6), ('am_onyx', .55), ('bm_lewis', .65), ('af_bella', .7), ('am_puck', .62)]: shout(t + r.uniform(0, .04), v, .7, pi, g / 3)
 CUES = [
@@ -124,7 +124,7 @@ CUES = [
  (25.15, 'Ronaldo points up: slide whistle', lambda t: m.slide_whistle(t, True, .4, .12, -.4)),
 ]
 CUES += [  # every character shouts its OWN Siuuu on its landing (owner 8 Dec: "thiếu tiếng siuuu cho từng người")
- (1.67, 'shout: Ronaldo siuuu (generic voice)', lambda t: shout(t, 'am_michael', .8, 1.0, .34)),
+ (1.67, 'shout: Ronaldo siuuu (generic voice)', lambda t: shout(t, 'am_michael', .95, 1.0, .34)),
  (3.92, 'shout: fighter siuuu, deep', lambda t: shout(t, 'am_fenrir', .8, .85, .32, .1)),
  (5.17, 'shout: guard siuuu, British', lambda t: shout(t, 'bm_lewis', .8, 1.0, .32, -.1)),
  (6.42, 'shout: mime siuuu, muffled by the box', lambda t: shout(t, 'am_puck', .8, 1.05, .3, .1, 'muffled')),
@@ -153,7 +153,7 @@ CUES += [  # the HOOK on every landing, growing; the astronaut's is pitched up a
 ]
 VOICE_LINES = [(17.6, "Not bad.", 'am_liam', 1.0, 18.35)]
 VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
-NARR = [(1.8, 3.25, "One goal. One shout.", 1.05),
+NARR = [(2.5, 3.88, "One goal. One shout.", 1.15),
         (24.3, 25.92, "Which one would you pick?", 1.0)]
 def fit_line(t0, tmax, line, voice, sp):
     for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3) if x > sp]:
@@ -175,6 +175,8 @@ def voice_env(depth_db, att=.08, rel=.3):
     for t0, x in NX:
         a0, a1, b1 = t0 - att, t0, t0 + len(x) / SR; b2 = b1 + rel
         g = np.maximum(g, np.interp(k_, [a0, a1, b1, b2], [0, 1, 1, 0], left=0, right=0))
+    for t0, x, g0, _ in SHX:  # every character's shout punches through the mix too
+        a0, a1, b1 = t0 - .04, t0, t0 + len(x) / SR; g = np.maximum(g, np.interp(k_, [a0, a1, b1, b1 + .25], [0, 1, 1, 0], left=0, right=0))
     return 10 ** (-depth_db * g / 20)
 VENV = {'music': voice_env(14), 'drums': voice_env(13), 'bass': voice_env(12), 'fx': voice_env(11), 'vox': voice_env(12)}
 class Desk61(Desk):
@@ -189,6 +191,7 @@ d.add('fx', (m.fx + m.music).T, 0, 1.0); d.add('vox', m.vox.T, 0, 1.3)
 d.duck('music', [1.65, 3.9, 5.15, 7.65, 8.9, 10.15, 11.4, 12.65, 15.65], .3, .1, .25)
 d.room('fx', 'room', .08)
 for t0, x in NX: d.add('crowd', x, t0, 1.2, 0)
+for t0, x, g0, pan in SHX: d.add('crowd', x, t0, g0 * SHOUT_GAIN, pan)
 from mix import peak as _peq; d.b['crowd'] = _peq(_peq(d.b['crowd'], 2500, 5000, 2.5), 5000, 9000, 4)
 d.room('crowd', 'room', .03)
 out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, 'release', 'ep61-sound.wav')
