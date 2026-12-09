@@ -32,6 +32,7 @@
 - lesson: keep the star big by giving him the stare, the turned back and the payoff (laugh, Siuuu, 989 point); the kid gets the full arc: joy, freeze, fear, begging, relief tears, pride.
 - lesson: realism comes from real-match references: thumbnail crops of the actual kit (Al-Nassr white-gold away) fed into the sheet generation beat any text description of the kit.
 - lesson: a music gate that drops to zero (heartbeat only) for the stare and the turned back makes the apologies feel tense without any extra sound.
+- lesson (v2→v3, owner: "quá ít khung hình", "sao không làm phông nền chi tiết", "chưa đủ hấp dẫn"): polish alone does not make it engaging. v3 fixed the story: a frozen-frame cold open (1 cm), shorter stare with a gag (eye twitch, sweat flood), five escalating apologies each in a new shot (ball, gift, scroll up the stand, card mosaic, rewinding the stadium clock), and a callback button that loops (next match, the palm on his face, 989 loading 99%). Props must never be blank (owner: "the paper has nothing written on it").
 - evidence: ep62/qa/probe_*.jpg, cast/rakan/frames_check.jpg, cast/ronaldo/white_frames_check.jpg · confidence: medium
 
 ## Ep61

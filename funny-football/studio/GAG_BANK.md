@@ -339,3 +339,6 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U262 | An apology letter unrolls across the whole pitch and under the star's boots (Ep62) | escalation | M |
 | U263 | The star's silent stare turns out to be a laugh he cannot hold in (Ep62) | misdirection | L |
 | U264 | The star and the kid who took his goal do the signature celebration together, the kid's version tiny (Ep62) | callback | L |
+| U265 | A whole stand flips a card mosaic spelling an apology to the star (Ep62) | escalation | L |
+| U266 | The young scorer climbs the stadium clock and winds the minute hand back to undo his goal (Ep62) | visual pun | L |
+| U267 | Next match the kid dives in by instinct again and the star's palm lands flat on his face (Ep62) | callback | L |
