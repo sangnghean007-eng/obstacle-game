@@ -1,0 +1,54 @@
+{
+ "logline": "Ronaldo waits like a king for goal 989; a 21-year-old teammate pokes it in first. Silence. The kid apologises bigger and bigger. The king's verdict: a laugh, and their first Siuuu together.",
+ "format": "escalating-apology",
+ "set": "a night stadium goalmouth (Al-Gharafa away, 90+6'), black-and-gold close-up stage, the same pitch under confetti",
+ "gag": "the kid tries to give the goal back, each apology bigger than the last, while the king does not move",
+ "cast": {"lead": "rakan", "support": ["ronaldo"]},
+ "moment": "Al-Gharafa 1-3 Al-Nassr, AFC Champions League Elite, 8 Dec 2026: Rakan Al Ghamdi (21, #56) scores his first Al-Nassr goal in 90+6' just as Ronaldo is about to tap in career goal 989; he does not celebrate; Ronaldo posts 'All good kid' with a laughing emoji",
+ "duration": 31.6,
+ "beats": [
+  {"shot": "low", "idea": "slow motion, 90+6': Ronaldo stands at the far post like a king, arms open, counter 988 with a glowing 989?; the ball rolls across; Rakan sprints in from nowhere and slides it in a split second before Ronaldo's boot; GOAL!; the counter lights 989 then glitches back to 988 with a red X; half a second of joy; the kid freezes and looks back", "text": "989?"},
+  {"shot": "cu", "idea": "music dies, heartbeat: Ronaldo's dead silent stare; Rakan gulps, sweat; one eyebrow slowly rises; the kid's forced grin", "text": "..."},
+  {"shot": "wide", "idea": "the apology escalates: he offers the ball back, then a gift box, then unrolls a SORRY scroll across the pitch under Ronaldo's boots, then drops to his knees in a fountain of tears; Ronaldo, arms crossed, does not move, then turns his back", "text": "SORRY! · SORRYYY! · PLEASE!!!"},
+  {"shot": "cu", "idea": "Ronaldo's cheeks puff, he cannot hold it: explodes laughing; his real post pops up 'All good kid 😂'; the kid's tears of relief; wide: Ronaldo ruffles his hair, thumbs up, FIRST GOAL ✓; they jump the Siuuu together, the king high, the kid his first small one; Ronaldo points up: 988, 989 next; side hug; question", "text": "SHOULD HE HAVE LEFT IT? 👇"}
+ ],
+ "techniques": ["escalation", "misdirection", "deadpan", "rule-of-3", "callback", "sound gag"],
+ "gags": [
+  "a goal counter lights the record number then glitches back because a teammate scored it",
+  "the young scorer offers the ball back to the star like a lost item",
+  "the young scorer offers the star a wrapped gift box as an apology",
+  "an apology letter unrolls across the whole pitch and under the star's boots",
+  "the star's silent stare turns out to be a laugh he cannot hold in",
+  "the star and the kid who took his goal do the signature celebration together, the kid's version tiny"
+ ],
+ "twist": "the silent stare and the turned back look like fury; it is a laugh he cannot hold: 'All good kid', then he gives the kid his first celebration",
+ "callback": "the 988 counter from the first second returns when Ronaldo points to the sky: still 988, 989 is the next one",
+ "ending": "two-sided question SHOULD HE HAVE LEFT IT? over a side hug, follow card",
+ "hidden_details": [
+  "a tiny red '7' sticker on Rakan's boot: he is a Ronaldo fan",
+  "the SORRY scroll keeps running under Ronaldo's boots and off the screen",
+  "the clock reads 90+6', the real minute",
+  "the kid's Siuuu is half the height of the king's"
+ ],
+ "meme_frame": "19.5-20.3: Ronaldo explodes laughing as 'All good kid 😂' pops up",
+ "hook_frame0": "slow-motion goalmouth: Ronaldo arms open like a king, counter 988 with a glowing 989?, the 90+6' clock, the ball rolling in",
+ "style": "fullbody-caricature-slowmo-goalmouth-and-closeups",
+ "prev_style": "fullbody-caricature-world-tour-vignettes",
+ "probes": [
+  {"beat": "hook", "times": [0.3, 1.2, 2.7, 3.4], "variants": [
+    {"id": "A", "idea": "no counter: just the slow-motion goalmouth", "scores": {"funny": 6, "surprise": 5, "clear": 5, "share": 5}},
+    {"id": "B", "idea": "counter 988 + glowing 989? above the king; lights 989 on the goal, then glitches back with a red X", "scores": {"funny": 8, "surprise": 8, "clear": 9, "share": 8}},
+    {"id": "C", "idea": "no rays, bigger 90+6' clock as the only stake", "scores": {"funny": 6, "surprise": 6, "clear": 7, "share": 6}}],
+   "adopted": "B", "why": "only B tells a stranger in one second what is at stake (989) and what was lost (the glitch back to 988)"},
+  {"beat": "peak", "times": [18.9, 19.6, 20.3], "variants": [
+    {"id": "A", "idea": "laughs at once, no held-in laugh", "scores": {"funny": 6, "surprise": 6, "clear": 8, "share": 6}},
+    {"id": "B", "idea": "puffed cheeks holding it in, then the explosion and his real post 'All good kid 😂'", "scores": {"funny": 9, "surprise": 8, "clear": 9, "share": 9}},
+    {"id": "C", "idea": "held-in laugh and explosion, no post card", "scores": {"funny": 8, "surprise": 7, "clear": 7, "share": 7}}],
+   "adopted": "B", "why": "the held-in laugh pays off the silent stare; the real post makes it shareable and true"},
+  {"beat": "ending", "times": [28.6, 29.6], "variants": [
+    {"id": "A", "idea": "SHOULD HE HAVE LEFT IT? 👇", "scores": {"funny": 7, "surprise": 6, "clear": 9, "share": 9}},
+    {"id": "B", "idea": "989: NEXT MATCH? 👇", "scores": {"funny": 6, "surprise": 5, "clear": 7, "share": 6}},
+    {"id": "C", "idea": "KING OR KID? 👇", "scores": {"funny": 7, "surprise": 6, "clear": 6, "share": 7}}],
+   "adopted": "A", "why": "A splits the comments into two clear camps (leave it for Ronaldo / a goal is a goal)"}
+ ]
+}
