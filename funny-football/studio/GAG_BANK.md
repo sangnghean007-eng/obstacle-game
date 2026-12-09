@@ -333,3 +333,9 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U256 | A sumo wrestler lands the celebration and cracks the ring (Ep61) | escalation | M |
 | U257 | A kangaroo does the celebration and the joey in its pouch copies it (Ep61) | rule-of-3 | M |
 | U258 | The rival watches every stop of the worldwide celebration from the corner, bored, sipping mate (Ep61) | deadpan | L |
+| U259 | A goal counter lights the record number, then glitches back because a teammate scored it (Ep62) | misdirection | L |
+| U260 | The young scorer offers the ball back to the star like a lost item (Ep62) | deadpan | M |
+| U261 | The young scorer offers the star a wrapped gift box as an apology (Ep62) | escalation | M |
+| U262 | An apology letter unrolls across the whole pitch and under the star's boots (Ep62) | escalation | M |
+| U263 | The star's silent stare turns out to be a laugh he cannot hold in (Ep62) | misdirection | L |
+| U264 | The star and the kid who took his goal do the signature celebration together, the kid's version tiny (Ep62) | callback | L |

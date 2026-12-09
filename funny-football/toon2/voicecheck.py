@@ -41,8 +41,8 @@ def main(mp4, audio_py, cover=.1):
     for i, (t0, txt) in enumerate(L):  # window: word-count estimate, stretched up to 5 s (dramatic pauses) but never into the next line
         nxt = L[i + 1][0] if i + 1 < len(L) else t0 + 9
         dur = max(1.2, len(words(txt)) * .45 + .8, min(5.0, nxt - t0 - .2))
-        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', str(t0 + cover - .15), '-t', str(dur), '-i', mp4, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
-        x = np.frombuffer(raw, np.float32); st = rec.create_stream(); st.accept_waveform(16000, x); rec.decode_stream(st); heard = st.result.text.strip()
+        raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{max(0.0, t0 + cover - .15):.3f}', '-t', str(dur), '-i', mp4, '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout
+        x = np.frombuffer(raw, np.float32); x = x if len(x) else np.zeros(1600, np.float32); st = rec.create_stream(); st.accept_waveform(16000, x); rec.decode_stream(st); heard = st.result.text.strip()
         want = words(txt); got = set(words(heard))
         # tiny Whisper sometimes glues two spoken words into one ('long way' -> 'longway'): count both as heard
         glued = {i for i in range(len(want) - 1) if want[i] + want[i + 1] in got}; ok_w = [w in got or i in glued or i - 1 in glued for i, w in enumerate(want)]

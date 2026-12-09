@@ -23,8 +23,8 @@ song = Song('western', bpm=92, key='A', minor=True, seed=6262).form([('intro', 1
 st = song.render(); L = min(len(st['drums']), N); stems = {k: np.zeros(N) for k in st}
 for k in st: stems[k][:L] = st[k][:L]
 # the groove under the slow-mo tap-in; dead at the freeze (heartbeat only); creeping back under the apologies; silence on the turned back; full for the laugh
-G = [(0, .75), (T['FREEZE'] - .05, .75), (T['FREEZE'], 0), (T['SORRY'], 0), (T['SORRY'] + .3, .35), (T['KNEEL'], .55), (T['AWAY'] - .05, .55), (T['AWAY'], 0),
-     (T['LAUGH'] - .05, 0), (T['LAUGH'] + .4, .7), (T['LAND'], .95), (D - .3, .9), (D, 0)]
+G = [(0, .75), (T['FREEZE'] - .05, .75), (T['FREEZE'], 0), (T['SORRY'], 0), (T['SORRY'] + .3, .35), (T['KNEEL'], .55), (T['AWAY'] - .05, .55), (T['AWAY'], .1),
+     (T['LAUGH'] - .05, .1), (T['LAUGH'] + .4, .7), (T['LAND'], .95), (D - .3, .9), (D, 0)]
 gate = np.interp(k_, [p[0] for p in G], [p[1] for p in G])
 for k in stems: stems[k] *= gate
 def F(x, t, pan=0, g=1.0, rev=.1): m.put(m.fx, np.asarray(x, float), t, g, pan, rev)
@@ -69,6 +69,7 @@ CUES = [
  (3.25, 'counter glitch back to 988', lambda t: glitch(t)),
  (3.75, 'freeze: record scratch', lambda t: m.record_scratch(t, .45)),
  (4.2, 'slow head turn creak', lambda t: F(lp(np.sign(np.sin(2 * np.pi * np.cumsum(60 + 25 * np.sin(2 * np.pi * 2 * tt(.7))) / SR)), 500) * np.sin(np.pi * tt(.7) / .7), t, .3, .1, .2)),
+ (4.5, 'low tension drone into the stare', lambda t: F(lp(np.sin(2 * np.pi * 55 * tt(1.2)) + .4 * noise(1.2), 400) * np.sin(np.pi * tt(1.2) / 1.2), t, 0, .25, .3)),
  (5.2, 'HOOK stand-off twang on the stare', lambda t: hook(t, False, .24, .2)),
  (5.25, 'heartbeat under the stare', lambda t: [heartbeat(t + j * .62, .5) for j in range(7)]),
  (6.6, 'gulp', lambda t: gulp(t)),
@@ -84,9 +85,12 @@ CUES = [
  (15.9, 'HOOK twang as he turns his back', lambda t: hook(t, False, .26, .3)),
  (15.95, 'crowd gasp', lambda t: m.crowd(t, 'gasp', 1.0, .14) if 'gasp' in getattr(m, 'CROWD_KINDS', ('gasp',)) else m.crowd(t, 'cheer', .6, .05)),
  (17.4, 'dead silence: a lone cricket', lambda t: [F(np.sin(2 * np.pi * 4200 * tt(.05)) * (np.sin(2 * np.pi * 40 * tt(.05)) > 0) * ex(.05, 10), t + j * .32, .5, .06, .1) for j in range(3)]),
+ (17.45, 'empty-stadium hush: wind and far crowd', lambda t: F(lp(noise(2.2), 700) * np.sin(np.pi * tt(2.2) / 2.2) ** .5, t, 0, .3, .5)),
+ (18.25, 'held breath: shaky inhale', lambda t: F(bp(noise(.6), 800, 3000) * np.sin(np.pi * tt(.6) / .6) * (1 + .5 * np.sin(2 * np.pi * 11 * tt(.6))), t, .1, .3, .05)),
+ (18.95, 'second snort, louder', lambda t: F(bp(noise(.35), 250, 1400) * ex(.35, 6), t, 0, .2, .05)),
  (18.6, 'cheeks puff: held-in snort', lambda t: F(bp(noise(.3), 300, 1500) * ex(.3, 8), t + .2, 0, .14, .05)),
  (19.5, 'the laugh bursts: sub boom', lambda t: m.sub_boom(t, .3)),
- (19.55, 'crowd laugh', lambda t: m.crowd(t, 'laugh', 1.8, .16)),
+ (21.95, 'crowd laugh', lambda t: m.crowd(t, 'laugh', 1.8, .14)),
  (19.9, 'post pops up: notification blip', lambda t: (F(np.sin(2 * np.pi * 1320 * tt(.08)) * ex(.08, 30), t, .3, .12, .1), F(np.sin(2 * np.pi * 1760 * tt(.1)) * ex(.1, 25), t + .09, .3, .12, .1))),
  (21.2, 'relief: harp-like rise', lambda t: m.xylo_rise(t, .16)),
  (22.4, 'hair ruffle', lambda t: F(bp(noise(.5), 2000, 6000) * (1 + np.sin(2 * np.pi * 9 * tt(.5))) * .5, t, -.2, .1, .05)),
@@ -101,11 +105,11 @@ CUES = [
  (25.52, 'shout: Ronaldo Siuuu (generic voice)', lambda t: shout(t, 'am_michael', .8, 1.0, .36, .15)),
  (25.62, 'shout: the kid small siuuu (generic voice)', lambda t: shout(t, 'am_puck', .9, 1.22, .24, -.25)),
 ]
-VOICE_LINES = [(9.75, "Sorry!", 'am_puck', 1.0, 10.9), (15.15, "Please!", 'am_puck', 1.0, 15.85), (19.55, "Ha ha ha!", 'am_michael', 1.0, 20.6), (20.65, "All good, kid.", 'am_michael', 1.0, 21.9)]
+VOICE_LINES = [(9.75, "Sorry!", 'am_puck', 1.0, 10.9), (15.15, "Please!", 'am_puck', 1.0, 15.85), (19.6, "Hey, relax!", 'am_michael', 1.0, 20.6), (20.65, "All good, kid.", 'am_michael', 1.0, 21.9)]
 VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
-NARR = [(0.35, 2.3, "Minute ninety six. Goal nine eight nine?", 1.1),
-        (26.85, 28.15, "Some records can wait.", 1.0),
-        (28.3, 29.9, "Should he have left it?", 1.0)]
+NARR = [(0.05, 2.62, "Number 989?", 1.0),
+        (26.45, 28.25, "Some records can wait.", 1.0),
+        (28.35, 30.1, "Should he have left it?", 1.0)]
 def fit_line(t0, tmax, line, voice, sp):
     for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3) if x > sp]:
         x = say(line, voice, s_); nz_ = np.nonzero(np.abs(x) > .02)[0]; nt = np.nonzero(np.abs(x) > .004)[0]; x = x[max(0, nz_[0] - 400): nt[-1] + 900].copy(); x[-900:] *= np.linspace(1, 0, 900)

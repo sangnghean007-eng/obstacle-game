@@ -26,6 +26,14 @@
   **evidence**: "RUSHWORTH" tag on a generic keeper face, caught on the frame sheet and removed
   **confidence**: high
 
+## Ep62
+- cue: owner tip "the young player who scored right in front of Ronaldo's boot today"; "dramatic, but don't let Ronaldo fade"; "the new lead must not be shallow either"; "caricature but as real as possible, kit and logos"
+- lesson: a stolen-moment story works best as an escalating apology to a stone face: each apology is bigger (ball, gift, scroll, kneel), the star says nothing, and the silence carries the tension so the laugh lands as a twist.
+- lesson: keep the star big by giving him the stare, the turned back and the payoff (laugh, Siuuu, 989 point); the kid gets the full arc: joy, freeze, fear, begging, relief tears, pride.
+- lesson: realism comes from real-match references: thumbnail crops of the actual kit (Al-Nassr white-gold away) fed into the sheet generation beat any text description of the kit.
+- lesson: a music gate that drops to zero (heartbeat only) for the stare and the turned back makes the apologies feel tense without any extra sound.
+- evidence: ep62/qa/probe_*.jpg, cast/rakan/frames_check.jpg, cast/ronaldo/white_frames_check.jpg · confidence: medium
+
 ## Ep61
 - cue: owner idea "global Siuuu", then Messi "sips mate deadpan, lazy siu, pulls out the gold World Cup"; "the more debate the better"; ending "1000 goals vs WC"; approved ("Duyệt")
 - lesson: a chain format (one action travels from stop to stop) escalates for free: each stop only has to be bigger than the last, and the audience learns the pattern by the second stop.
