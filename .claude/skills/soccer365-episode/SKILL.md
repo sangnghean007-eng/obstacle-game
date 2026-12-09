@@ -26,6 +26,7 @@ Talk to the owner in **Vietnamese**; everything on screen and in posts is **Engl
 ## 3. Scene (`toon2/epNN/scene.html`, canvas)
 - Cast: `chibi.js` body + `castimg.js` caricature heads (`CASTIMG.preload([...])`); helpers `card`, `stamp`, `CB` (copy from the previous episode).
 - Camera: `shots.js` (≥5 types, never the same twice in a row). Transitions on every cut: `MOTION.cut(ctx, t, tCut, 'whip'|'flash'|'leak'|'iris')`; pop-ins with `MOTION.spring` (`motion.js`).
+- **Life + detail by default** (owner 9 Dec 2026: "Quá ít khung hình nên chưa có các chuyển động mượt mà" + "Sao bạn không làm phông nền chi tiết phụ họa" + "hãy luôn tìm cách tối ưu hóa, sao bạn hời hợt thế"): include `../life.js`, call `LIFE.init(ctx, IM)`, draw every character with `LIFE.actor(id, f, t)` (pose crossfade + squash pop, breathing, motion stretch, contact shadow), use `LIFE.stadium` / `LIFE.bokeh` (or an equally detailed set) instead of flat gradients, `LIFE.push` for slow camera moves with background parallax, and particles (dust, spray, tears, confetti) on every action. Render with `OUT_FPS=60`. Never ship flat backgrounds or frozen characters; look for the next upgrade yourself every episode.
 - Check: `node --check` on the extracted script, then `node toon2/snap.js toon2/epNN/scene.html out.jpg t1,t2,... cols` and **look** at the sheet; fix overlap, hidden faces, off-frame action.
 - Pitfall: never append `// comment` mid-line in one-line functions.
 
