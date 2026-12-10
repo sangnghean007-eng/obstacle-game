@@ -1,10 +1,8 @@
-"""Ep63 v2 "TOUCHLINE" sound. Music: music.py 'latin' at 104 BPM, E minor (conga, rim, shaker, plucked bass): a touchline groove that
-drops out on every Real goal (the Emirates goes quiet) and doubles up on Arsenal's goals.
-HOOK: THE COUNT, a cash-register "ching" + one xylophone note that climbs every time Mourinho raises another finger
-(E5, G5, B5, E6), and comes back as a full four-note run + ching ching on the six fingers at the end.
-Arsenal goals: home roar, air horns, the knee slide on wet grass. Real goals: crowd groan, a record scratch, Arteta's frozen squeak.
-Second half: a fast-forward tape whir, wind and a tumbleweed, crickets, two DINGs off the woodwork, the full-time whistle.
-Voices: generic Kokoro voices only (narrator, two short manager lines each). Never an imitation of a real person."""
+"""Ep63 v3 "THE RUN" sound. Music: music.py 'surf' at 164 BPM, A minor (driving drums, organ, plucked bass, twangy lead): the chase.
+It halves into a heartbeat for the slow-mo chop, cuts to silence for the strike, and comes back full on the net.
+HOOK: THE BURST, a rising zip + three bright notes (A5, C6, E6) on every big step: the race starts, the shirt snaps, the net, the 78.
+Footsteps tick under the race; the shirt stretches like rubber and snaps; Konsa's slide scrapes the turf, a bonk and the away end laughs;
+left-foot smack, the ball whistles, net swish, sub boom. Voices: generic Kokoro voices only (narrator + three short lines). Never an imitation of a real person."""
 import os, sys, wave, numpy as np
 from scipy.signal import resample_poly
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'sfx'))
@@ -13,92 +11,97 @@ from mix import Desk
 from fx2 import Mix2
 from narrate import say
 # ---------- timeline (copy of `const T` in scene.html)
-T = dict(G1=1.6, G2=3.1, A1=4.8, G3=7.0, CRAZY=7.6, A2=9.4, G4=11.5, HT=13.3, H2=14.3, POST1=15.4, POST2=16.4, FT=17.6, SHAKE=18.3, SIX=19.9, Q=21.0, END=24.0)
-GOALS = [('G1', 0), ('G2', 0), ('A1', 1), ('G3', 0), ('A2', 1), ('G4', 0)]
+T = dict(COLD=0, REW=1.25, MAP=1.8, LONG=2.9, RACE=4.4, TUG=6.5, SNAP=7.8, CHOP=9.8, PLANT=10.6, SLIDE=10.9, CUT=11.5, DAZED=12.4,
+         SHOT=13.8, KICK=14.65, NET=15.15, CALMA=17.4, REC=20.2, CRAZY=23.0, Q=24.2, END=27.5)
 D = T['END']; N = int(D * SR); k_ = np.arange(N) / SR
-m = Mix2(D, ep=63); r = np.random.default_rng(63263)
-# =====================================================================  MUSIC: latin, E minor, 104 BPM
-song = Song('latin', bpm=104, key='E', minor=True, seed=6364).form([('intro', 1), ('drop', 4), ('break', 2), ('drop', 4), ('outro', 2)])
+m = Mix2(D, ep=63); r = np.random.default_rng(63363)
+# =====================================================================  MUSIC: surf, A minor, 164 BPM
+song = Song('surf', bpm=164, key='A', minor=True, seed=6373).form([('intro', 2), ('drop', 8), ('break', 4), ('drop', 8), ('outro', 4)])
 st = song.render(); L = min(len(st['drums']), N); stems = {k: np.zeros(N) for k in st}
 for k in st: stems[k][:L] = st[k][:L]
-# groove; it dies for a moment on each Real goal (the Emirates goes quiet), surges on Arsenal goals; thin for the 2nd half; warm for the six
-G = [(0, .8)]
-for k, home in GOALS:
-    t0 = T[k]; G += [(t0 - .03, .8), (t0, .12 if not home else 1.0), (t0 + .9, .12 if not home else 1.0), (t0 + 1.3, .8)]
-G += [(T['HT'] - .05, .8), (T['HT'], .25), (T['FT'] - .05, .25), (T['FT'], 0), (T['SIX'] - .05, 0), (T['SIX'], .95), (D - .3, .8), (D, 0)]
+# freeze at the start (quiet), map builds, race full, the tug drags it down, snap surges; slow-mo = low; silence on the strike; full on the net
+G = [(0, .15), (T['REW'], .15), (T['MAP'], .55), (T['RACE'] - .05, .6), (T['RACE'], 1.0), (T['TUG'], .55), (T['SNAP'] - .02, .55), (T['SNAP'], 1.05),
+     (T['CHOP'] - .05, 1.0), (T['CHOP'], .22), (T['SHOT'] - .05, .22), (T['SHOT'], .55), (T['KICK'] - .05, .55), (T['KICK'], 0), (T['NET'] - .02, 0), (T['NET'], 1.05),
+     (T['CALMA'], .8), (T['REC'], .7), (T['Q'], .75), (D - .3, .7), (D, 0)]
 gate = np.interp(k_, [p[0] for p in G], [p[1] for p in G])
-for k in stems: stems[k] *= gate
+slow = ((k_ >= T['CHOP']) & (k_ < T['SHOT'])).astype(float)
+for k in stems:
+    stems[k] *= gate
+    if k != 'bass': stems[k] = stems[k] * (1 - slow) + lp(stems[k], 700) * slow       # muffled under the slow-mo
 def F(x, t, pan=0, g=1.0, rev=.1): m.put(m.fx, np.asarray(x, float), t, g, pan, rev)
 def tt(d): return np.arange(max(1, int(d * SR))) / SR
 def noise(d): return r.standard_normal(len(tt(d)))
 def ex(d, k): return np.exp(-tt(d) * k)
 def mtof(n): return 440 * 2 ** ((n - 69) / 12)
-def bell(t, note, d=.7, g=.2, pan=.4):
-    f = mtof(note); F(sum(a * np.sin(2 * np.pi * f * mm * tt(d)) for mm, a in [(1, 1), (3.0, .3), (4.1, .12)]) * ex(d, 5) * np.clip(tt(d) / .003, 0, 1), t, pan, g, .25)
-def ching(t, g=.2, pan=.45):  # cash-register: metallic double ring + drawer clack
-    for f in (2637, 3520): F(np.sin(2 * np.pi * f * tt(.5)) * ex(.5, 7), t, pan, g * .6, .2)
-    F(bp(noise(.06), 1500, 5000) * ex(.06, 50), t, pan, g, .05)
-NOTES = [76, 79, 83, 88]
-def hook(t, n, g=.24):  # HOOK: THE COUNT, one more finger = one note higher
-    ching(t, g * .8); bell(t + .05, NOTES[n - 1], .8, g)
-def home_roar(t, g=.2): m.crowd(t, 'cheer', 2.0, g, -.2); m.crowd(t + .15, 'cheer', 1.6, g * .8, .3); m.honk(t + .3, .12); m.honk(t + .5, .12)
-def quiet(t, g=.13): m.crowd(t, 'groan', 1.3, g, 0)
-def ref_whistle(t, d=.35, g=.18):  # pea whistle: 2.9 kHz with a fast trill
-    k = tt(d); F(np.sin(2 * np.pi * np.cumsum(2900 + 140 * np.sign(np.sin(2 * np.pi * 28 * k))) / SR) * np.clip(k / .01, 0, 1) * np.clip((d - k) / .04, 0, 1), t, 0, g, .3)
-def ff_whir(t, d=1.0, g=.1):  # fast-forward tape whir
-    k = tt(d); F(bp(noise(d), 1500, 6000) * .4 + .5 * np.sin(2 * np.pi * np.cumsum(900 + 1400 * k / d) / SR), t, .2, g, .05)
-def wind(t, d=2.6, g=.1): F(lp(bp(noise(d), 200, 1400), 900) * np.sin(np.pi * np.clip(tt(d) / d, 0, 1)), t, -.4, g, .3)
-def crickets(t, d=1.2, g=.06):
-    for j in range(int(d / .35)): F(np.sin(2 * np.pi * 4500 * tt(.12)) * (np.sin(2 * np.pi * 60 * tt(.12)) > 0) * ex(.12, 8), t + j * .35, .6, g, .2)
-def post(t, g=.26): m.clang(t, g, .2); m.ding(t + .01, 1318, g * .7, .2)
+def bell(t, note, d=.6, g=.2, pan=.3):
+    f = mtof(note); F(sum(a * np.sin(2 * np.pi * f * mm * tt(d)) for mm, a in [(1, 1), (2.0, .25), (3.0, .12)]) * ex(d, 6) * np.clip(tt(d) / .003, 0, 1), t, pan, g, .25)
+def hook(t, g=.22):  # HOOK: THE BURST, zip up + A5 C6 E6
+    m.zip(t, g * .7, True); [bell(t + .08 + j * .08, n, .5, g) for j, n in enumerate((81, 84, 88))]
+def step(t, g=.12, pan=0): F(lp(noise(.05), 900) * ex(.05, 60) + .6 * np.sin(2 * np.pi * 70 * tt(.05)) * ex(.05, 50), t, pan, g, .05)
+def stretch(t, d=1.25, g=.16):  # rubber shirt stretching: rising detuned creak
+    k = tt(d); f = 180 + 520 * (k / d) ** 1.6; x = np.sin(2 * np.pi * np.cumsum(f) / SR) * (1 + .5 * np.sin(2 * np.pi * 23 * k)); F(bp(x, 150, 2500) * np.clip(k / .05, 0, 1), t, -.2, g, .1)
+def turf(t, d=1.0, g=.16): F(bp(noise(d), 300, 3000) * np.clip((d - tt(d)) / .3, 0, 1) * np.clip(tt(d) / .05, 0, 1), t, -.3, g, .1)
+def heartbeat(t, n=4, g=.3):
+    for j in range(n): m.thump(t + j * .8, g); m.thump(t + j * .8 + .22, g * .7)
+def rewind(t, d=.55, g=.1): k = tt(d); F(bp(noise(d), 1200, 6000) * .3 + .5 * np.sin(2 * np.pi * np.cumsum(2400 - 1600 * k / d) / SR), t, .2, g, .05)
+def swish(t, g=.22): F(hp(noise(.6), 1800) * ex(.6, 6), t, .4, g, .3)
+def ballwhistle(t, d=.45, g=.1): k = tt(d); F(np.sin(2 * np.pi * np.cumsum(1800 - 900 * k / d) / SR) * np.sin(np.pi * k / d), t, .4, g, .1)
 CUES = [
- (0.0, 'stadium murmur', lambda t: m.crowd(t, 'cheer', 1.0, .07, 0)),
- (0.05, 'kick-off whistle', lambda t: ref_whistle(t, .45, .16)),
- (0.3, 'arteta clapping', lambda t: [m.clap(t + j * .22, .18) for j in range(5)]),
- (1.65, 'freeze: record scratch', lambda t: m.record_scratch(t, .22)),
- (3.15, 'hair grab: squeak + sweat drip', lambda t: (m.squeak(t, .2, -.3), m.pop(t + .3, .1, 1500, -.3))),
- (4.85, 'knee slide on wet grass', lambda t: (m.whoosh(t, .7, .24, False, .1), F(lp(noise(.9), 1200) * np.clip((.9 - tt(.9)) / .1, 0, 1), t + .05, 0, .15, .05))),
- (5.5, 'scream in his face: slide whistle', lambda t: m.slide_whistle(t, True, .4, .1, .2)),
- (7.05, 'frozen mid-celebration: squeak', lambda t: m.squeak(t, .22, -.2)),
- (7.1, 'dragged back: zip', lambda t: m.zip(t, .14, False)),
- (9.5, 'fist pump: crowd clap rhythm', lambda t: [m.clap(t + j * .3, .14) for j in range(5)]),
- (9.65, 'mourinho checks his watch: tick tock', lambda t: [m.tick(t + j * .35, j % 2 == 0, .12) for j in range(4)]),
- (11.55, 'knees thud on the grass', lambda t: (m.thud(t + .15, .4), m.sub_boom(t + .17, .18))),
- (11.9, 'sad trombone', lambda t: m.fail_horn(t, .13)),
- (13.3, 'half-time whistle', lambda t: (ref_whistle(t, .25, .16), ref_whistle(t + .35, .5, .16))),
- (14.3, 'fast-forward tape whir', lambda t: ff_whir(t, 1.0, .09)),
- (14.4, 'wind + tumbleweed', lambda t: wind(t, 2.6, .1)),
- (14.9, 'crickets', lambda t: crickets(t, 1.0, .06)),
- (15.4, 'woodwork DING one', lambda t: post(t, .26)),
- (15.45, 'home crowd ooh', lambda t: m.crowd(t, 'gasp', .8, .13, 0)),
- (16.4, 'woodwork DING two', lambda t: post(t, .26)),
- (16.45, 'home crowd ooh again', lambda t: m.crowd(t, 'gasp', .8, .13, 0)),
- (15.95, 'back down: bonk', lambda t: m.bonk(t, .18, -.2)),
- (16.85, 'back down again: bonk', lambda t: m.bonk(t, .16, -.2)),
- (17.6, 'full-time whistle', lambda t: (ref_whistle(t, .25, .17), ref_whistle(t + .32, .25, .17), ref_whistle(t + .64, .7, .17))),
- (18.3, 'handshake smack', lambda t: m.smack(t, .3)),
- (18.5, 'away fans laugh', lambda t: m.crowd(t, 'laugh', 1.2, .09, .5)),
- (19.85, 'six reveal: sub boom', lambda t: m.sub_boom(t, .3)),
- (20.0, 'confetti sparkle', lambda t: m.sparkle(t, 1.0, .08)),
+ (0.0, 'pause click', lambda t: m.tick(t, True, .18)),
+ (0.06, 'freeze: record scratch', lambda t: m.record_scratch(t, .2)),
+ (0.12, 'home crowd hush', lambda t: m.crowd(t, 'gasp', 1.0, .07, 0)),
+ (T['REW'], 'rewind tape', lambda t: rewind(t)),
+ (T['MAP'], 'whoosh to the map', lambda t: m.whoosh(t, .5, .2, True, 0)),
+ (T['MAP'] + .08, 'short corner tap', lambda t: m.pop(t, .12, 900, .5)),
+ (T['MAP'] + .45, 'ball won: smack', lambda t: m.smack(t, .22, .3)),
+ (T['MAP'] + .5, 'home groan', lambda t: m.crowd(t, 'groan', 1.0, .1, 0)),
+ (T['MAP'] + 1.1, 'long ball whoosh', lambda t: m.whoosh(t, .8, .2, True, -.2)),
+ (T['MAP'] + 1.85, 'controlled: thud', lambda t: m.thud(t, .3)),
+ (T['MAP'] + 2.0, '1 v 1 sub boom', lambda t: m.sub_boom(t, .22)),
+ (T['RACE'] + .05, 'away end roars', lambda t: m.crowd(t, 'cheer', 2.0, .12, .5)),
+ (T['TUG'], 'shirt stretch', lambda t: stretch(t, T['SNAP'] - T['TUG'])),
+ (T['TUG'] + .05, 'grab squeak', lambda t: m.squeak(t, .2, -.3)),
+ (T['SNAP'], 'snap: cable twang + whip', lambda t: (m.cable_twang(t, .3), m.whip(t + .02, .3, .2))),
+ (T['SNAP'] + .2, 'konsa wobble spring', lambda t: m.spring(t, .22)),
+ (T['SNAP'] + 1.1, 'bye: zip', lambda t: m.zip(t, .16, True)),
+ (T['CHOP'], 'slow-mo drop', lambda t: m.slide_whistle(t, False, .8, .14, 0)),
+ (T['CHOP'] + .1, 'heartbeat', lambda t: heartbeat(t, 5, .28)),
+ (T['PLANT'], 'plant: deep thud', lambda t: (m.thud(t, .45), m.sub_boom(t + .02, .15))),
+ (T['SLIDE'] - .3, 'turf slide scrape', lambda t: turf(t, 1.1, .18)),
+ (T['CUT'], 'the chop whoosh', lambda t: m.whoosh(t, .6, .26, False, .3)),
+ (T['CUT'] + .45, 'konsa hits the floor: bonk', lambda t: (m.bonk(t, .3, -.3), m.thud(t + .05, .3))),
+ (T['DAZED'], 'dizzy birdies', lambda t: m.xylo(t, ['E6', 'C6', 'E6', 'C6', 'G6'], .1, .12, -.3)),
+ (T['DAZED'] + .1, 'away fans laugh', lambda t: m.crowd(t, 'laugh', 1.3, .13, .4)),
+ (T['SHOT'], 'crowd rising', lambda t: m.crowd(t, 'gasp', 1.0, .09, 0)),
+ (T['KICK'], 'left-foot strike: smack', lambda t: m.smack(t, .55, -.3)),
+ (T['KICK'] + .05, 'ball whistles', lambda t: ballwhistle(t, T['NET'] - T['KICK'] - .05)),
+ (T['KICK'] + .3, 'raya dive whoosh', lambda t: m.whoosh(t, .4, .16, False, .4)),
+ (T['NET'], 'net swish', lambda t: swish(t)),
+ (T['NET'], 'goal: sub boom', lambda t: m.sub_boom(t + .01, .4)),
+ (T['NET'] + .05, 'away end goes wild', lambda t: (m.crowd(t, 'cheer', 2.2, .2, .4), m.honk(t + .3, .1))),
+ (T['NET'] + .1, 'home end groans', lambda t: m.crowd(t, 'groan', 1.4, .1, -.4)),
+ (T['NET'] + .35, 'raya lands: thud', lambda t: m.thud(t, .28)),
+ (T['NET'] + 1.3, 'fist on the grass: thump', lambda t: (m.thump(t, .3), m.thump(t + .3, .25))),
+ (T['CALMA'], 'calma: sparkle', lambda t: m.sparkle(t, 1.2, .1)),
+ (T['CALMA'] + .2, 'away fans chant', lambda t: m.crowd(t, 'cheer', 2.4, .1, .3)),
+ (T['REC'] + .15, 'counter ticks', lambda t: [m.tick(t + j * .105, j % 2 == 0, .12) for j in range(8)]),
+ (T['REC'] + 1.05, 'stamp: clang', lambda t: m.clang(t, .28, 0)),
+ (T['CRAZY'], 'mourinho pops in: pop', lambda t: m.pop(t, .16, 700, .4)),
+ (T['Q'], 'path draws: xylo rise', lambda t: m.xylo_rise(t, .12)),
+ (T['Q'] + .6, 'question ding', lambda t: m.ding(t, 1318, .16, 0)),
 ]
-CUES += [  # the HOOK on Real's four goals (one note higher per finger), the run on the six; crowd per goal
- (T['G1'] + .15, 'HOOK count one', lambda t: hook(t, 1)), (T['G1'] + .02, 'emirates groan', lambda t: quiet(t)),
- (T['G2'] + .15, 'HOOK count two', lambda t: hook(t, 2)), (T['G2'] + .02, 'emirates groan', lambda t: quiet(t)),
- (T['G3'] + .15, 'HOOK count three', lambda t: hook(t, 3)), (T['G3'] + .02, 'emirates groan', lambda t: quiet(t)),
- (T['G4'] + .15, 'HOOK count four', lambda t: hook(t, 4)), (T['G4'] + .02, 'emirates groan', lambda t: quiet(t)),
- (T['A1'], 'home roar + air horns', lambda t: home_roar(t, .22)), (T['A2'], 'home roar + air horns', lambda t: home_roar(t, .2)),
- (T['SIX'], 'HOOK six: full run + ching ching', lambda t: ([bell(t + j * .09, n, .9, .2) for j, n in enumerate(NOTES)], ching(t + .4, .2), ching(t + .55, .2))),
-]
-VOICE_LINES = [(T['G2'] + .45, "No, no, no!", 'am_michael', 1.1, T['A1'] - .1),
-               (T['CRAZY'], "Crazy.", 'bm_lewis', 1.0, T['A2'] - .2),
-               (T['A2'] + .35, "Come on!", 'am_michael', 1.0, T['G4'] - .3),
-               (T['SHAKE'] - .1, "Congratulations.", 'am_michael', 1.0, T['SIX'] - .1)]
+CUES += [(T['RACE'] + .2 + j * .23, 'footsteps', (lambda t: step(t, .1, .1))) for j in range(int((T['CHOP'] - T['RACE'] - .4) / .23))]
+CUES += [(T['RACE'], 'HOOK burst: race', lambda t: hook(t)), (T['SNAP'] + .05, 'HOOK burst: snap', lambda t: hook(t, .2)),
+         (T['NET'] + .15, 'HOOK burst: net', lambda t: hook(t, .24)), (T['REC'] + 1.0, 'HOOK burst: 78', lambda t: hook(t, .22))]
+VOICE_LINES = [(T['TUG'] + .15, "Come back here!", 'am_michael', 1.0, T['SNAP'] - .05),
+               (T['CALMA'] + .4, "Calm down.", 'am_puck', 1.0, T['CALMA'] + 1.9),
+               (T['CRAZY'] + .25, "Crazy.", 'bm_lewis', 1.0, T['Q'] - .3)]
 VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
-NARR = [(.04, T["G1"] + .15, "Six goals. One half.", 1.0),
-        (T['SIX'] + .1, T['Q'] + .2, "Six from six.", 1.0),
-        (T['Q'] + .25, D - .9, "Genius, or meltdown?", 1.0)]
+NARR = [(.05, T['REW'] + .25, "Watch the defender.", 1.0),
+        (T['REC'] + .2, T['CRAZY'] - .05, "Seventy-eight. Messi had seventy-seven.", 1.0),
+        (T['Q'] + .35, D - .8, "Best solo goal this season?", 1.0)]
 def fit_line(t0, tmax, line, voice, sp):
-    for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25) if x > sp]:
+    for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3) if x > sp]:
         x = say(line, voice, s_); nz_ = np.nonzero(np.abs(x) > .02)[0]; nt = np.nonzero(np.abs(x) > .004)[0]; x = x[max(0, nz_[0] - 400): nt[-1] + 900].copy(); x[-900:] *= np.linspace(1, 0, 900)
         if t0 + len(x) / SR <= tmax - .03: break
     assert t0 + len(x) / SR <= tmax, (line, round(len(x) / SR, 2), tmax)

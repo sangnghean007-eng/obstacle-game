@@ -74,3 +74,8 @@
 - lesson: check real numbers before writing. vidIQ (last 30 Shorts): Ep60's one-fixed-shot watch party got 16,160 views, everything else ~1,000-4,000. v2 reused that engine (one shot, only the score changes) with a fresh twist: two managers side by side, one explodes, one counts on his fingers.
 - lesson: contrast between two real people in one frame is the meme frame (the knee-slide scream into a still face) and the cover.
 - evidence: ep63/release/qa/final_sheet.jpg · confidence: medium (check views after 48 h against Ep60)
+- v2 → v3 (owner 10 Dec: "hay chỉ làm lại video bàn thắng kinh điển của Mbappé thôi · càng chi tiết càng uyển chuyển càng tốt"; cap raised to 5,000 credits): one real goal, retold beat by beat in 7 shots.
+- lesson: for smooth motion draw real cycles (8-frame run, 6-frame run) and play them at 12–13 fps with a scrolling background; LIFE.actor's pose pop is for pose changes, not run cycles, so cycles get their own sprite draw.
+- lesson: a Topaz 2× upscale returns RGB with the hidden background showing; reuse the original sheet's alpha (2×) as the matte (cast/extra63c/upkey.py).
+- lesson: never start a second render while one runs: two ffmpeg writers on the same raw.mp4 corrupted it. Check `pgrep -af render_par` first.
+- evidence: ep63/release/qa/final_sheet.jpg · confidence: medium

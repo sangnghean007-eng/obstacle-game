@@ -1,70 +1,66 @@
 {
- "version": "v2 TOUCHLINE (v1 'DNA TEST' kept as spec_v1_lab.json; not posted, self-score 6/10)",
- "logline": "In one fixed touchline shot, Arteta lives every one of six first-half goals bigger and bigger while Mourinho, a metre away, only counts Real's goals on his fingers; nothing happens after half-time; they shake hands and he shows six: six wins from six.",
- "format": "split-reaction touchline: one fixed shot of both technical areas, only the big screen changes",
- "set": "Emirates touchline at night: red-and-white home stands, a hanging big screen, two perspex dugouts (red seats, white seats), dashed technical areas, the fourth official between them",
- "gag": "the contrast: one manager explodes, the other counts on his fingers like a bored accountant",
+ "version": "v3 THE RUN (owner 10 Dec: 'hay chỉ làm lại video bàn thắng kinh điển của Mbappé thôi; càng chi tiết càng uyển chuyển càng tốt'). v1 DNA TEST = spec_v1_lab.json, v2 TOUCHLINE = spec_v2_touchline.json (both unposted)",
+ "logline": "Mbappé gets Valverde's long ball on halfway, one on one with Konsa: a 60-metre footrace, a shirt tug that snaps like elastic, one chop that leaves Konsa on the floor, a left foot past Raya, then 'calm'. 78 beats Messi's 77.",
+ "format": "goal remake: one real goal retold beat by beat, multi-shot, slow-mo on the key touch",
+ "set": "Emirates at night: top-down tactics pitch, side-on tracking shot with a scrolling crowd, low slow-mo angle at the box edge, the goal from the shooter's side",
+ "gag": "the defender's shirt tug stretches the shirt like a rubber band until it snaps him off balance",
  "cast": {
-  "lead": "arteta",
+  "lead": "mbappe",
   "support": [
-   "mourinho"
+   "konsa"
   ]
  },
- "moment": "Arsenal 2-4 Real Madrid, UCL league phase MD6, Wed 9 Dec 2026, Emirates: Mbappé 2', Diomande 4', Ødegaard 13', Mbappé 19' (Mourinho: 'crazy'), Gyökeres 38', Bellingham 45+3'; 2nd half 0-0 (woodwork twice); Arteta congratulated Mourinho; Real 6/6",
- "duration": 24.0,
- "why_this_format": "real channel data 10 Dec (vidIQ, last 30 Shorts): Ep60 WATCH PARTY (one fixed shot, only the score changes, one coach acts out every goal) 16,160 views vs a ~1,000-1,300 floor; v2 reuses that engine with a new twist (two managers, contrast) and a new set",
+ "moment": "Mbappé's 19' solo goal, Arsenal 1-3 Real Madrid (final 2-4), UCL MD6, Wed 9 Dec 2026, Emirates: Arsenal corner breaks down, Valverde long ball, one on one with Konsa from halfway, shirt tug, cut inside, Konsa on the floor, left foot past Raya; 78 UCL goals before 28 (Messi 77); Mourinho: 'crazy'",
+ "duration": 27.5,
  "beats": [
   {
-   "shot": "wide",
-   "idea": "frame 0: both managers in their technical areas, big screen 0-0, '6 GOALS. 1 HALF.', name tags; narrator: six goals, one half",
-   "text": "6 GOALS. 1 HALF."
+   "shot": "high",
+   "idea": "cold open frozen on the chop (Konsa mid-slide, circled): 'WATCH THE DEFENDER', rewind; top-down map: Arsenal's short corner breaks down, Valverde's long ball, 1 v 1 on halfway, '60 METRES TO GOAL'",
+   "text": "WATCH THE DEFENDER"
   },
   {
    "shot": "wide",
-   "idea": "2' and 4': Arteta jaw drop, then hands in his hair; Mourinho raises one finger, then two (ching + rising note); 13': Arteta knee-slides right up to Mourinho and roars YES! in his face; Mourinho does not blink; 19': Arteta frozen mid-celebration; Mourinho, three fingers: 'Crazy.'; 38': Arteta pumps the crowd; Mourinho checks his watch; 45+3': Arteta on his knees, four fingers",
-   "text": "YES! · CRAZY."
+   "idea": "side-on tracking race at full speed: run cycles, the ball pushed ahead, distance counter 60M→22M; Konsa catches up and tugs the shirt, it stretches like rubber, SNAP, Konsa wobbles away, BYE",
+   "text": "SHIRT TUG! · SNAP!"
   },
   {
-   "shot": "wide",
-   "idea": "second half on fast-forward, 0 goals: cobweb on kneeling Arteta, tumbleweed, crickets; two DINGs off the woodwork make him pop up and drop again",
-   "text": "DING!"
+   "shot": "slowmo",
+   "idea": "low slow-mo at the box edge: the plant, THE CHOP, Konsa slides past on the turf and sits dazed with stars; the away end laughs",
+   "text": "THE CHOP · KONSA: FLOORED"
   },
   {
    "shot": "cu",
-   "idea": "full time: the handshake ('Congratulations.'), then Mourinho shows six fingers: 6/6, SIX FROM SIX; Arteta's jaw drops like at 2'; question",
-   "text": "SIX FROM SIX"
+   "idea": "left foot, the ball curls past Raya's dive into the far corner, net ripples, GOAL 1-3; 'CALMA.' palms-down close-up; record card 78 vs MESSI 77, RECORD BROKEN, Mourinho: 'CRAZY.'; the whole run traced on the map: best solo goal this season?",
+   "text": "CALMA. · 78"
   }
  ],
  "techniques": [
-  "deadpan",
   "escalation",
-  "rule-of-3",
-  "callback",
-  "anticlimax",
-  "sound gag",
   "visual pun",
+  "sound gag",
+  "callback",
+  "deadpan",
   "misdirection"
  ],
  "gags": [
-  "a manager counts the rival's goals on his fingers right next to the losing coach, one finger per goal",
-  "the losing coach knee-slides up to the rival and screams in his face, and the rival does not blink",
-  "a goalless second half on fast-forward: a cobweb grows on the kneeling coach and a tumbleweed rolls past",
-  "two hits off the woodwork make the kneeling coach pop up and drop again",
-  "the finger count ends on six: six goals become six wins from six"
+  "a defender's shirt tug stretches the striker's shirt like a rubber band until it snaps and flings the defender off balance",
+  "the defender slides past on the turf after one chop and sits dazed with stars orbiting his head while the away end laughs",
+  "the run opens frozen with the defender circled and a 'watch the defender' caption, then rewinds to the start of the move",
+  "a record card counts up to 78 and stamps 'record broken' across the previous holder's 77"
  ],
- "twist": "the count was never about the goals: the six fingers are six wins from six",
- "callback": "Arteta's jaw drop from the first goal returns at the six; the '6' from frame 0 (six goals) pays off as 6/6",
- "ending": "two-sided question: genius or meltdown? (narrator + pinned comment); CTA end card",
+ "twist": "the cold open told you to watch the defender, not the scorer: the joke of the goal is where Konsa ends up",
+ "callback": "the frozen chop from frame 0 plays for real at 11 s, and the final map traces the same run back from the long ball",
+ "ending": "two-sided question: best solo goal this season? yes or no (narrator + pinned comment); CTA end card",
  "hidden_details": [
-  "the fourth official's board shows +3 just before the 45+3' goal",
-  "only Arsenal's subs jump in their dugout, and only on Arsenal goals",
-  "a little spider sits in the cobweb",
-  "Mourinho checks his watch at 38', still 2-3 up"
+  "the distance counter keeps ticking down during the tug",
+  "Raya on his knees and Konsa still dazed sit behind the celebration",
+  "a block of away fans in teal sits in the home crowd during the race",
+  "the score bug only flips to 1-3 when the net moves"
  ],
- "meme_frame": "4.9-6.9: Arteta knee-slides and roars YES! in the face of a stone-still Mourinho (also the cover)",
- "hook_frame0": "two managers side by side, 0-0 on the big screen, '6 GOALS. 1 HALF.'",
- "style": "fullbody-caricature-fixed-touchline",
- "prev_style": "fullbody-caricature-lab-set-with-stadium-inserts (v1, unposted)",
+ "meme_frame": "11.3-12.4: Konsa sliding past on his back with spiral eyes while Mbappé cuts away smiling (also the cover)",
+ "hook_frame0": "frozen frame: Konsa mid-slide circled in red, 'WATCH THE DEFENDER', pause icon",
+ "style": "fullbody-caricature-multishot-goal-remake",
+ "prev_style": "fullbody-caricature-fixed-touchline",
  "probes": [
   {
    "beat": "hook",
@@ -75,124 +71,142 @@
    "variants": [
     {
      "id": "A",
-     "idea": "no caption, tags only",
+     "idea": "chronological: open on the map and the corner",
      "scores": {
-      "funny": 6,
-      "surprise": 5,
-      "clear": 5,
-      "share": 6
+      "funny": 4,
+      "surprise": 4,
+      "clear": 7,
+      "share": 5
      }
     },
     {
      "id": "B",
-     "idea": "'6 GOALS. 1 HALF.' on a dark band",
+     "idea": "freeze on the chop, Konsa circled, 'WATCH THE DEFENDER', rewind",
      "scores": {
-      "funny": 7,
-      "surprise": 6,
-      "clear": 9,
+      "funny": 8,
+      "surprise": 8,
+      "clear": 8,
       "share": 8
      }
     },
     {
      "id": "C",
-     "idea": "start on the 0-2 frame",
+     "idea": "open on the net bulging, 'HOW?'",
      "scores": {
-      "funny": 6,
-      "surprise": 7,
+      "funny": 5,
+      "surprise": 6,
       "clear": 6,
       "share": 6
      }
     }
    ],
    "adopted": "B",
-   "why": "A: anyone who doesn't know the faces is lost and has no promise to wait for; C opens on 0-2 so the first count is lost; B names both men and promises six goals in one half, the number the ending pays off."
+   "why": "the frozen slide is the funniest frame and makes the viewer watch the whole run to see how Konsa ended there; chronological start reads like a highlight reel"
   },
   {
    "beat": "peak",
    "times": [
-    5.2,
-    7.4
+    7.0,
+    7.95
    ],
    "variants": [
     {
      "id": "A",
-     "idea": "Arteta celebrates in his own area",
+     "idea": "real tug: Konsa's hand on the shirt, no exaggeration",
      "scores": {
-      "funny": 6,
-      "surprise": 5,
-      "clear": 8,
-      "share": 6
+      "funny": 4,
+      "surprise": 3,
+      "clear": 7,
+      "share": 4
      }
     },
     {
      "id": "B",
-     "idea": "knee slide into Mourinho's face",
+     "idea": "shirt stretches like rubber, SNAP flings Konsa off balance",
      "scores": {
-      "funny": 9,
-      "surprise": 8,
+      "funny": 8,
+      "surprise": 7,
       "clear": 8,
-      "share": 9
+      "share": 8
      }
     },
     {
      "id": "C",
-     "idea": "Arteta hugs Mourinho",
+     "idea": "Konsa holds on and is dragged behind like a water-skier",
      "scores": {
       "funny": 7,
       "surprise": 7,
       "clear": 6,
-      "share": 6
+      "share": 7
      }
     }
    ],
    "adopted": "B",
-   "why": "A keeps them apart so the contrast is weak; C (a hug) muddies who is losing; B puts the scream one inch from a face that does not move: the meme frame, used as the cover."
+   "why": "the snap keeps the real order of events (tug, then he gets away) and gives one loud sound beat; the water-skier hid Mbappé's run"
   },
   {
    "beat": "ending",
    "times": [
-    20.2,
-    22.5
+    22.0,
+    25.0
    ],
    "variants": [
     {
      "id": "A",
-     "idea": "end on the handshake",
+     "idea": "end on the celebration only",
      "scores": {
-      "funny": 6,
-      "surprise": 5,
-      "clear": 8,
-      "share": 6
+      "funny": 5,
+      "surprise": 4,
+      "clear": 7,
+      "share": 5
      }
     },
     {
      "id": "B",
-     "idea": "six fingers + 6/6 + jaw-drop callback",
+     "idea": "record card 78 vs Messi 77 + Mourinho 'crazy', then the run traced on the map + question",
      "scores": {
-      "funny": 8,
-      "surprise": 8,
-      "clear": 9,
-      "share": 9
+      "funny": 7,
+      "surprise": 7,
+      "clear": 8,
+      "share": 8
      }
     },
     {
      "id": "C",
-     "idea": "Mourinho walks off",
+     "idea": "ask 'better than Bale vs Barça?'",
      "scores": {
-      "funny": 5,
-      "surprise": 5,
-      "clear": 6,
-      "share": 5
+      "funny": 6,
+      "surprise": 6,
+      "clear": 5,
+      "share": 7
      }
     }
    ],
    "adopted": "B",
-   "why": "A stops on politeness with no punchline; C drifts away; B turns six goals into six wins and repeats Arteta's first jaw drop, a callback and a stat in one frame."
+   "why": "the record gives fans a fact to argue with and the traced run is a clean replay for the loop; the Bale comparison needs context strangers do not have"
   }
  ],
  "probes_note": "variants compared on contact sheets while building (not rendered as separate probe files)",
  "exceptions": [
-  "lead arteta has one motion set (8 touchline poses), not two: a fixed-shot format needs reactions, not walk cycles",
-  "one fixed wide shot by design (same exception as Ep60 WATCH PARTY, the channel's best performer): variety comes from the big screen, the poses and a punch-in on the six"
- ]
+  "support: Raya and Mourinho appear with small name tags for one beat each because the real goal involves them (the keeper beaten, the quote); Konsa is the only support with a story"
+ ],
+ "viewer_score": {
+  "hook_3s": {
+   "score": 8,
+   "why": "Frame 0 is frozen on Konsa sliding with a red circle and WATCH THE DEFENDER, then a rewind: a question in under a second."
+  },
+  "funny": {
+   "score": 8,
+   "why": "The shirt stretches like elastic and snaps, Konsa flies off, sits down with dizzy stars, then calm-down and Mourinho's deadpan Crazy."
+  },
+  "clear_without_sound": {
+   "score": 9,
+   "why": "Map, metre counter, one caption per beat and the 70 to 78 counter beside Messi 77 tell the whole goal with sound off."
+  },
+  "share": {
+   "score": 8,
+   "why": "A famous goal people already argue about, a meme frame of Konsa seated with stars, and a yes-or-no question that splits fans."
+  },
+  "sheet": "release/qa/final_sheet.jpg"
+ }
 }

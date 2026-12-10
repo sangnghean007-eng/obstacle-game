@@ -70,7 +70,7 @@ def check(path):
     if ep and int(ep.group(1)) >= 48 and os.path.exists(scene):
         au = open(os.path.join(os.path.dirname(scene), 'audio.py')).read()
         for part in re.findall(r"'(audio_part[^']+\.py)'", au): pp = os.path.join(os.path.dirname(scene), part); au += open(pp).read() if os.path.exists(pp) else ''   # spliced sound: read its parts
-        kinds = re.findall(r"\(\s*[\d.]+, '([^']+)'", au)
+        kinds = re.findall(r"\(\s*(?:[\d.]+|T\[\s*'[A-Z]+'\s*\](?:\s*[-+]\s*[\d.]+)?), '([^']+)'", au)   # times may be T['BEAT'] ± n (Ep63)
         need('CUES' in au and len(kinds) >= 20 and len(set(kinds)) >= 12, f'audio cue sheet too thin ({len(kinds)} cues / {len(set(kinds))} kinds; need CUES with ≥20 / ≥12)')
         need(bool(re.search(r"'(?:laugh|cry)'", au)) and bool(re.search(r'bonk|thud|smack|thwack', au)), 'cue sheet lacks character laughs/cries or impact sounds')
     # a real narrator voice with an emotional beat (owner 2 Dec: "Lâu giờ video chúng ta không có một ít voice hay thấm thía gì nhỉ") — from Ep54 on:

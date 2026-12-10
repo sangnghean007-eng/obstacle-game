@@ -355,3 +355,7 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U278 | A goalless second half on fast-forward: a cobweb grows on the kneeling coach, a tumbleweed rolls past (Ep63 v2) | anticlimax | M |
 | U279 | Two hits off the woodwork make the kneeling coach pop up and drop again (Ep63 v2) | rule-of-3 | S |
 | U280 | The finger count ends on six: six goals become six wins from six (Ep63 v2) | callback | M |
+| U281 | A defender's shirt tug stretches the striker's shirt like a rubber band until it snaps and flings the defender off balance (Ep63 v3) | escalation / visual pun | L |
+| U282 | The defender slides past on the turf after one chop and sits dazed with stars orbiting while the away end laughs (Ep63 v3) | sound gag | M |
+| U283 | The run opens frozen with the defender circled ("watch the defender"), then rewinds to the start of the move (Ep63 v3) | misdirection / callback | M |
+| U284 | A record card counts up to 78 and stamps "record broken" across the previous holder's 77 (Ep63 v3) | escalation | S |
