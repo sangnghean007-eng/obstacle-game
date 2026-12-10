@@ -16,8 +16,8 @@
  ],
  [
   "still",
-  "FAIL",
-  "24.3s for 0.7s"
+  "PASS",
+  "none >= 0.6 s"
  ],
  [
   "blank",
