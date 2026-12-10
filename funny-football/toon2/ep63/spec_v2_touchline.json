@@ -1,0 +1,198 @@
+{
+ "version": "v2 TOUCHLINE (v1 'DNA TEST' kept as spec_v1_lab.json; not posted, self-score 6/10)",
+ "logline": "In one fixed touchline shot, Arteta lives every one of six first-half goals bigger and bigger while Mourinho, a metre away, only counts Real's goals on his fingers; nothing happens after half-time; they shake hands and he shows six: six wins from six.",
+ "format": "split-reaction touchline: one fixed shot of both technical areas, only the big screen changes",
+ "set": "Emirates touchline at night: red-and-white home stands, a hanging big screen, two perspex dugouts (red seats, white seats), dashed technical areas, the fourth official between them",
+ "gag": "the contrast: one manager explodes, the other counts on his fingers like a bored accountant",
+ "cast": {
+  "lead": "arteta",
+  "support": [
+   "mourinho"
+  ]
+ },
+ "moment": "Arsenal 2-4 Real Madrid, UCL league phase MD6, Wed 9 Dec 2026, Emirates: Mbappé 2', Diomande 4', Ødegaard 13', Mbappé 19' (Mourinho: 'crazy'), Gyökeres 38', Bellingham 45+3'; 2nd half 0-0 (woodwork twice); Arteta congratulated Mourinho; Real 6/6",
+ "duration": 24.0,
+ "why_this_format": "real channel data 10 Dec (vidIQ, last 30 Shorts): Ep60 WATCH PARTY (one fixed shot, only the score changes, one coach acts out every goal) 16,160 views vs a ~1,000-1,300 floor; v2 reuses that engine with a new twist (two managers, contrast) and a new set",
+ "beats": [
+  {
+   "shot": "wide",
+   "idea": "frame 0: both managers in their technical areas, big screen 0-0, '6 GOALS. 1 HALF.', name tags; narrator: six goals, one half",
+   "text": "6 GOALS. 1 HALF."
+  },
+  {
+   "shot": "wide",
+   "idea": "2' and 4': Arteta jaw drop, then hands in his hair; Mourinho raises one finger, then two (ching + rising note); 13': Arteta knee-slides right up to Mourinho and roars YES! in his face; Mourinho does not blink; 19': Arteta frozen mid-celebration; Mourinho, three fingers: 'Crazy.'; 38': Arteta pumps the crowd; Mourinho checks his watch; 45+3': Arteta on his knees, four fingers",
+   "text": "YES! · CRAZY."
+  },
+  {
+   "shot": "wide",
+   "idea": "second half on fast-forward, 0 goals: cobweb on kneeling Arteta, tumbleweed, crickets; two DINGs off the woodwork make him pop up and drop again",
+   "text": "DING!"
+  },
+  {
+   "shot": "cu",
+   "idea": "full time: the handshake ('Congratulations.'), then Mourinho shows six fingers: 6/6, SIX FROM SIX; Arteta's jaw drops like at 2'; question",
+   "text": "SIX FROM SIX"
+  }
+ ],
+ "techniques": [
+  "deadpan",
+  "escalation",
+  "rule-of-3",
+  "callback",
+  "anticlimax",
+  "sound gag",
+  "visual pun",
+  "misdirection"
+ ],
+ "gags": [
+  "a manager counts the rival's goals on his fingers right next to the losing coach, one finger per goal",
+  "the losing coach knee-slides up to the rival and screams in his face, and the rival does not blink",
+  "a goalless second half on fast-forward: a cobweb grows on the kneeling coach and a tumbleweed rolls past",
+  "two hits off the woodwork make the kneeling coach pop up and drop again",
+  "the finger count ends on six: six goals become six wins from six"
+ ],
+ "twist": "the count was never about the goals: the six fingers are six wins from six",
+ "callback": "Arteta's jaw drop from the first goal returns at the six; the '6' from frame 0 (six goals) pays off as 6/6",
+ "ending": "two-sided question: genius or meltdown? (narrator + pinned comment); CTA end card",
+ "hidden_details": [
+  "the fourth official's board shows +3 just before the 45+3' goal",
+  "only Arsenal's subs jump in their dugout, and only on Arsenal goals",
+  "a little spider sits in the cobweb",
+  "Mourinho checks his watch at 38', still 2-3 up"
+ ],
+ "meme_frame": "4.9-6.9: Arteta knee-slides and roars YES! in the face of a stone-still Mourinho (also the cover)",
+ "hook_frame0": "two managers side by side, 0-0 on the big screen, '6 GOALS. 1 HALF.'",
+ "style": "fullbody-caricature-fixed-touchline",
+ "prev_style": "fullbody-caricature-lab-set-with-stadium-inserts (v1, unposted)",
+ "probes": [
+  {
+   "beat": "hook",
+   "times": [
+    0.3,
+    1.0
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "no caption, tags only",
+     "scores": {
+      "funny": 6,
+      "surprise": 5,
+      "clear": 5,
+      "share": 6
+     }
+    },
+    {
+     "id": "B",
+     "idea": "'6 GOALS. 1 HALF.' on a dark band",
+     "scores": {
+      "funny": 7,
+      "surprise": 6,
+      "clear": 9,
+      "share": 8
+     }
+    },
+    {
+     "id": "C",
+     "idea": "start on the 0-2 frame",
+     "scores": {
+      "funny": 6,
+      "surprise": 7,
+      "clear": 6,
+      "share": 6
+     }
+    }
+   ],
+   "adopted": "B",
+   "why": "A: anyone who doesn't know the faces is lost and has no promise to wait for; C opens on 0-2 so the first count is lost; B names both men and promises six goals in one half, the number the ending pays off."
+  },
+  {
+   "beat": "peak",
+   "times": [
+    5.2,
+    7.4
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "Arteta celebrates in his own area",
+     "scores": {
+      "funny": 6,
+      "surprise": 5,
+      "clear": 8,
+      "share": 6
+     }
+    },
+    {
+     "id": "B",
+     "idea": "knee slide into Mourinho's face",
+     "scores": {
+      "funny": 9,
+      "surprise": 8,
+      "clear": 8,
+      "share": 9
+     }
+    },
+    {
+     "id": "C",
+     "idea": "Arteta hugs Mourinho",
+     "scores": {
+      "funny": 7,
+      "surprise": 7,
+      "clear": 6,
+      "share": 6
+     }
+    }
+   ],
+   "adopted": "B",
+   "why": "A keeps them apart so the contrast is weak; C (a hug) muddies who is losing; B puts the scream one inch from a face that does not move: the meme frame, used as the cover."
+  },
+  {
+   "beat": "ending",
+   "times": [
+    20.2,
+    22.5
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "end on the handshake",
+     "scores": {
+      "funny": 6,
+      "surprise": 5,
+      "clear": 8,
+      "share": 6
+     }
+    },
+    {
+     "id": "B",
+     "idea": "six fingers + 6/6 + jaw-drop callback",
+     "scores": {
+      "funny": 8,
+      "surprise": 8,
+      "clear": 9,
+      "share": 9
+     }
+    },
+    {
+     "id": "C",
+     "idea": "Mourinho walks off",
+     "scores": {
+      "funny": 5,
+      "surprise": 5,
+      "clear": 6,
+      "share": 5
+     }
+    }
+   ],
+   "adopted": "B",
+   "why": "A stops on politeness with no punchline; C drifts away; B turns six goals into six wins and repeats Arteta's first jaw drop, a callback and a stat in one frame."
+  }
+ ],
+ "probes_note": "variants compared on contact sheets while building (not rendered as separate probe files)",
+ "exceptions": [
+  "lead arteta has one motion set (8 touchline poses), not two: a fixed-shot format needs reactions, not walk cycles",
+  "one fixed wide shot by design (same exception as Ep60 WATCH PARTY, the channel's best performer): variety comes from the big screen, the poses and a punch-in on the six"
+ ]
+}

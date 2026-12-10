@@ -70,3 +70,7 @@
 - lesson: when the second half is goalless, make the stall the twist (the scissors bend) instead of skipping it.
 - lesson: Wikimedia rate-limits this session (429); public YouTube thumbnail crops of press conferences make a good likeness refboard, uploaded via the repo raw URL.
 - evidence: cast/extra63/frames_check.jpg, ep63/release/cover-9x16.jpg · confidence: medium
+- v1 → v2 (owner: "Bạn nghĩ mấy này hấp dẫn được người xem sao", "6/10 mà bạn vẫn làm là sao"): v1 needed the quote to make sense, had no human rival and ran 33 s. I shipped it at a self-score of 6. New rule + post_gate check: viewer_score ≥8 on the final render or no ship.
+- lesson: check real numbers before writing. vidIQ (last 30 Shorts): Ep60's one-fixed-shot watch party got 16,160 views, everything else ~1,000-4,000. v2 reused that engine (one shot, only the score changes) with a fresh twist: two managers side by side, one explodes, one counts on his fingers.
+- lesson: contrast between two real people in one frame is the meme frame (the knee-slide scream into a still face) and the cover.
+- evidence: ep63/release/qa/final_sheet.jpg · confidence: medium (check views after 48 h against Ep60)

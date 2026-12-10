@@ -1,28 +1,28 @@
-# Ep63 "DNA TEST" — posts (dna-9x16.mp4, 33.0 s, 60 fps) + reusable sound (dna-sound.mp3)
-News: Arsenal 2-4 Real Madrid (Champions League league phase, Wed 9 Dec 2026, Emirates). All six goals came in the first half: Mbappé 2' and 19', Diomande 4', Bellingham 45+3'; Ødegaard 13', Gyökeres 38'. Second half 0-0. Mourinho: "We knew how to exploit Arsenal's DNA"; he called Mbappé's solo goal "crazy". Real Madrid's first ever win over Arsenal; six wins from six and into the last 16. Sources: ep63/facts.md.
-Sound: a sneaky Latin lab groove at 104 BPM in E minor; the hook is a creeping four-note pizzicato riff answered by two scissor snips, bent when the scissors bend, resolved in major when the win is filed. Upload dna-sound.mp3 as the original sound where allowed.
+# Ep63 "TOUCHLINE" — posts (touchline-9x16.mp4, 24.0 s, 60 fps) + reusable sound (touchline-sound.mp3)
+News: Arsenal 2-4 Real Madrid (Champions League league phase, Wed 9 Dec 2026, Emirates). All six goals came in the first half: Mbappé 2' and 19', Diomande 4', Bellingham 45+3'; Ødegaard 13', Gyökeres 38'. Second half 0-0, with two shots off the woodwork. Arteta called it "a really strange game" and congratulated Mourinho after; Mourinho called Mbappé's solo goal "crazy". Real Madrid: six wins from six. Sources: ep63/facts.md.
+Sound: a Latin touchline groove at 104 BPM in E minor that cuts out on every Real goal; the hook is "the count", a cash-register ching plus one note that climbs each time Mourinho raises another finger, played as a full run on the six. Upload touchline-sound.mp3 as the original sound where allowed.
+Why this version: the v1 lab cartoon (DNA TEST) scored 6/10 on my own viewer check and was not posted. v2 uses the format of the channel's best Short so far (Ep60, one fixed shot, 16k views).
 Posting plan: today, 19:00–23:00 Vietnam time · original mp4 (1080×1920) · pin the comment · reply to every comment in the first hour.
 
 ## YouTube Shorts
-Title (59 chars):
+Title (68 chars):
 ```
-Mourinho Cut Arsenal's DNA ✂️ #shorts #mourinho #realmadrid
+Arteta vs Mourinho: Same Match, Two Moods 😂 #shorts #arsenal #mourinho
 ```
 
 Description:
 ```
-Mourinho said he knew Arsenal's DNA… so he brought scissors ✂️
-Snip: Mbappé 2'. Snip: Diomande 4'. Arsenal grab the tape 😂
-Six goals in one half, a first ever win over Arsenal
-and a new file for the drawer 📁
-Mourinho genius or Arsenal meltdown? 👇 Follow for the next one 🍿
+Six goals in one half. One manager lived every single one 😅
+The other just counted on his fingers ✋
+Arsenal 2-4 Real Madrid, and Mourinho's count ended on six: six wins from six.
+Who had the better night? 👇 Follow for the next one 🍿
 Cartoon parody
-#mourinho #realmadrid #shorts
+#arsenal #mourinho #shorts
 ```
 
 Tags (YouTube Studio → Tags field):
 ```
-mourinho, jose mourinho, real madrid, arsenal, arsenal vs real madrid, arsenal 2-4 real madrid, mbappe, mbappe goal, bellingham, champions league, arsenal dna, football cartoon, soccer 365
+arteta, mikel arteta, mourinho, jose mourinho, arsenal, real madrid, arsenal vs real madrid, arsenal 2-4 real madrid, mbappe, bellingham, champions league, touchline, football cartoon, soccer 365
 ```
 Pinned comment:
 ```
@@ -33,59 +33,58 @@ Upload settings: Comedy · Not made for kids · Altered or synthetic content: No
 ## TikTok
 Caption:
 ```
-Mourinho: "We knew Arsenal's DNA" 🧬
-So he cut it. Goal by goal ✂️
-Arsenal brought tape 😂
-Genius or meltdown? 👇 Follow for more 🍿
+Same match. Two moods 😂
+Arteta: every goal, full body ⚡
+Mourinho: one finger per goal ✋
+Arsenal 2-4 Real Madrid. Genius or meltdown? 👇 Follow for more 🍿
 Cartoon parody
-#mourinho #realmadrid #arsenal
+#arteta #mourinho #arsenal
 ```
 Pinned comment:
 ```
 Mourinho genius or Arsenal meltdown? 👇
 ```
-Settings: Sound name "Snip Snip (Lab Riff) – Soccer 365" · Duet and Stitch on.
+Settings: Sound name "The Count – Soccer 365" · Duet and Stitch on.
 
 ## Instagram (Reels)
 Caption:
 ```
-Mourinho said he knew how to exploit Arsenal's DNA 🧬
-So here's his lab ✂️
-Snip, Mbappé. Snip, Diomande. Arsenal tape it back.
-Mbappé's solo goal: "crazy". Bellingham: bonk.
-Six goals in one half and a first ever win over Arsenal 📁
+Six goals in one half, two managers one metre apart 😂
+Arteta jumps, grabs his hair, knee-slides, kneels.
+Mourinho counts: one, two, three, four… "Crazy."
+Second half: nothing. Then a handshake, and six fingers: six from six ✋
 Genius or meltdown? 👇 Follow for more 🍿
 Cartoon parody
-#mourinho #realmadrid #footballcartoon
+#arteta #mourinho #footballcartoon
 ```
 Alt text:
 ```
-Cartoon parody. Through a magnifying glass, Mourinho in a white lab coat studies a giant red-and-white double helix labelled Arsenal DNA; a card reads Real wins v Arsenal: 0. He snips one rung with giant scissors and we cut to the Emirates: Mbappé scores in minute 2. Another snip: Diomande, minute 4, 0-2. A little red Arsenal cannon on wheels rolls in and tapes the helix back: Ødegaard, 13, 1-2. Mbappé's solo run is a slalom through helix rungs standing in the pitch, each one popping, then his arms-folded celebration; Mourinho flings his arms wide: crazy. The cannon tapes everything in a panic: Gyökeres, 38, 2-3. A corner flag pops up in the lab and Bellingham's head flies in and headbutts the helix into a tiny spring: 45+3, 2-4. Half-time card: six goals, one half, and a sepia photo, last time 1963. Second half the last snip fails: Raya's glove saves Mbappé's shot, the ball hits both posts, the scissors bend, 0-0. Mourinho opens a filing cabinet drawer labelled Arsenal, next to a dusty 2014 6-0 file, and files 4-2, 2026. The counter flips to 1 with a first ever stamp. Six games, six wins. The cannon cries. Question: Mourinho genius or Arsenal meltdown?
+Cartoon parody. One fixed shot of the Emirates touchline at night: Arteta in a navy jacket on the left, Mourinho in a long dark coat on the right, a big screen above showing Arsenal 0-0 Real Madrid and the words six goals, one half. Mbappé scores in minute 2: Arteta's jaw drops, Mourinho raises one finger. Diomande, 4, 0-2: Arteta grabs his hair, two fingers. Ødegaard, 13, 1-2: Arteta knee-slides right up to Mourinho and screams yes in his face; Mourinho does not move. Mbappé, 19, 1-3: Arteta freezes mid-celebration, Mourinho shows three fingers and says crazy. Gyökeres, 38, 2-3: Arteta pumps the crowd, Mourinho checks his watch. Bellingham, 45+3, 2-4: Arteta drops to his knees, four fingers. Second half on fast-forward with no goals: a cobweb grows on Arteta, a tumbleweed rolls by, two shots ding off the post and he pops up and drops again. Full time: they shake hands, congratulations. Mourinho holds up six fingers: six from six. Question: Mourinho genius or Arsenal meltdown?
 ```
 Pinned comment:
 ```
 Mourinho genius or Arsenal meltdown? 👇
 ```
-Settings: Share to Feed on · Audio name "Snip Snip (Lab Riff) – Soccer 365".
+Settings: Share to Feed on · Audio name "The Count – Soccer 365".
 
 ## X (Twitter) — upload the mp4 natively
 ```
-Mourinho said he knew Arsenal's DNA… so he brought scissors ✂️
-Six goals in one half, a first ever win over Arsenal 📁
-Genius or meltdown? 👇
-(cartoon parody) #Mourinho #RealMadrid
+Same match. Two moods 😂
+Arteta lived all six goals. Mourinho just counted them on his fingers ✋
+Arsenal 2-4 Real Madrid. Genius or meltdown? 👇
+(cartoon parody) #Arteta #Mourinho
 ```
 Alt text (media):
 ```
-Cartoon parody: Mourinho in a lab coat cuts a giant Arsenal DNA helix with scissors, one snip per Real Madrid goal, while a little Arsenal cannon tapes it back; Bellingham's head turns it into a spring, the scissors bend in a goalless second half, and he files the 4-2 next to a dusty 2014 6-0: first ever win.
+Cartoon parody: on the Emirates touchline Arteta jumps, grabs his hair, knee-slides and kneels through six first-half goals while Mourinho, a metre away, counts Real's goals on his fingers; after a goalless second half they shake hands and Mourinho shows six fingers: six wins from six.
 ```
 
 ## Facebook (Reels)
 ```
-Mourinho said he knew Arsenal's DNA 🧬
-So he brought scissors ✂️
-Six goals in one half, first ever win 📁
-Genius or meltdown? 👇
+Same match. Two moods 😂
+Arteta lived every goal.
+Mourinho counted them on his fingers ✋
+Arsenal 2-4 Real Madrid. Genius or meltdown? 👇
 Cartoon parody
-#mourinho #realmadrid #arsenal
+#arteta #mourinho #arsenal
 ```

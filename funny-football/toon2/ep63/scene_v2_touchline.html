@@ -1,0 +1,133 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TOUCHLINE</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../styles.js"></script><script src="../cta2.js"></script><script src="../life.js"></script>
+<script>
+// Ep63 v2 "TOUCHLINE" (facts: ep63/facts.md). Arsenal 2-4 Real Madrid, UCL MD6, Wed 9 Dec 2026, Emirates. All six goals in the first half:
+// Mbappé 2', Diomande 4', Ødegaard 13', Mbappé 19' (Mourinho: "crazy"), Gyökeres 38', Bellingham 45+3'. Second half 0-0 (two shots hit the woodwork).
+// Arteta: "a really strange game"; he congratulated Mourinho after. Real: six wins from six.
+// v2 follows the channel's best performer (Ep60, one fixed shot, 16k views): ONE fixed touchline shot, the big screen changes, two managers side by side.
+// Arteta acts out every goal bigger and bigger; Mourinho never moves, he just counts Real's goals on his fingers (1, 2, 3, 4).
+// Second half: nothing happens (tumbleweed, cobweb, two DINGs off the post). FT handshake, then Mourinho's six fingers: six wins from six.
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d'); window.ctx = ctx;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIn = k => clamp(k) ** 2;
+const eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+const k01 = (t, a, b) => clamp((t - a) / (b - a)), decay = (t, a, f = 9, d = 6) => t >= a ? Math.exp(-(t - a) * d) * Math.sin((t - a) * f * 6.2832) : 0;
+const FONT = '"Bangers","Impact",sans-serif', INK = '#15110d', GOLD = '#ffcf3a', ARS = '#db0007', RMA = '#f4f1e8', NAVY = '#1b2a55';
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+// ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
+const T = { G1: 1.6, G2: 3.1, A1: 4.8, G3: 7.0, CRAZY: 7.6, A2: 9.4, G4: 11.5, HT: 13.3, H2: 14.3, POST1: 15.4, POST2: 16.4, FT: 17.6, SHAKE: 18.3, SIX: 19.9, Q: 21.0, END: 24.0 };
+window.T = T; window.DURATION = T.END;
+// goals: [video time, team, scorer, minute, ARS, RMA]
+const GOALS = [[T.G1, 'RMA', 'MBAPPÉ', "2'", 0, 1], [T.G2, 'RMA', 'DIOMANDE', "4'", 0, 2], [T.A1, 'ARS', 'ØDEGAARD', "13'", 1, 2], [T.G3, 'RMA', 'MBAPPÉ', "19'", 1, 3],
+  [T.A2, 'ARS', 'GYÖKERES', "38'", 2, 3], [T.G4, 'RMA', 'BELLINGHAM', "45+3'", 2, 4]];
+function lastGoal(t) { let g = null; for (const e of GOALS) if (t >= e[0]) g = e; return g; }
+// ---------------------------------------------------------------- sprites
+const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
+const jobs = []; for (let f = 1; f <= 8; f++) { const n = String(f).padStart(2, '0'); jobs.push(load('a' + f, `../cast/extra63b/frames/art/${n}.png`), load('m' + f, `../cast/extra63b/frames/mou/${n}.png`)); }
+window.CAST_READY = Promise.all([...jobs, document.fonts.load('40px Bangers')]);
+LIFE.init(ctx, IM);
+// ---------------------------------------------------------------- text helpers
+function tag(s, x, y, k, col, size = 56, fg = '#fff') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`;
+  const tw = ctx.measureText(s).width + 44; ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-tw / 2, -size * .7, tw, size * 1.4, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 4); ctx.restore(); }
+function word(s, x, y, k, col, size, rot = -.08) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = size / 7; ctx.strokeStyle = '#fff'; ctx.strokeText(s, 0, 0); ctx.lineWidth = size / 18; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); }
+function sweat(x, y, t, n = 3, s = 1) { for (let i = 0; i < n; i++) { const q = (t * 1.4 + i / n) % 1; ctx.fillStyle = `rgba(150,215,255,${1 - q})`; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  const px = x + (i - 1) * 50 * s, py = y + q * 100 * s; ctx.beginPath(); ctx.moveTo(px, py - 22 * s); ctx.quadraticCurveTo(px + 14 * s, py, px, py + 9 * s); ctx.quadraticCurveTo(px - 14 * s, py, px, py - 22 * s); ctx.fill(); ctx.stroke(); } }
+function sparks(x, y, t, t0, n = 14, col = '255,230,140') { const q = t - t0; if (q < 0 || q > .5) return; for (let i = 0; i < n; i++) { const a = rnd(i + t0) * 6.283, d = (60 + rnd(i + 2) * 140) * eOut(q / .5);
+  ctx.strokeStyle = `rgba(${col},${1 - q / .5})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * d * .5, y + Math.sin(a) * d * .5); ctx.lineTo(x + Math.cos(a) * d, y + Math.sin(a) * d); ctx.stroke(); } }
+// ---------------------------------------------------------------- the big screen: score, minute, GOAL flash with the scorer
+function minute(t) { const g = lastGoal(t); if (t >= T.FT) return 'FULL TIME'; if (t >= T.H2) return Math.min(90, 46 + Math.floor((t - T.H2) / (T.FT - T.H2) * 45)) + "'"; if (t >= T.HT) return 'HALF-TIME'; return g ? g[3] : "0'"; }
+function bigScreen(t) { const g = lastGoal(t), a = g ? g[4] : 0, r = g ? g[5] : 0, y = 215; ctx.save(); ctx.translate(540, y);
+  ctx.fillStyle = '#0b0d16'; ctx.fillRect(-14, -230, 10, 100); ctx.fillRect(4, -230, 10, 100);                                                  // hangers from the roof
+  ctx.fillStyle = 'rgba(8,10,22,.95)'; ctx.strokeStyle = GOLD; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-400, -130, 800, 260, 26); ctx.fill(); ctx.stroke();
+  const fl = g && t - g[0] < .9 ? 1 - (t - g[0]) / .9 : 0;                                                                                         // GOAL flash in the scorer's colours
+  if (fl > 0) { ctx.save(); ctx.beginPath(); ctx.roundRect(-394, -124, 788, 248, 22); ctx.clip(); ctx.fillStyle = g[1] === 'ARS' ? `rgba(219,0,7,${.9 * fl})` : `rgba(240,240,232,${.9 * fl})`; ctx.fillRect(-400, -130, 800, 260);
+    for (let i = 0; i < 12; i++) { ctx.fillStyle = `rgba(255,207,58,${.35 * fl})`; ctx.fillRect(-400 + ((i * 90 + t * 900) % 900), -130, 34, 260); } ctx.restore(); }
+  ctx.fillStyle = ARS; ctx.beginPath(); ctx.roundRect(-385, -112, 190, 120, 16); ctx.fill(); ctx.fillStyle = RMA; ctx.beginPath(); ctx.roundRect(195, -112, 190, 120, 16); ctx.fill();
+  ctx.font = `400 76px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('ARS', -290, -46); ctx.fillStyle = NAVY; ctx.fillText('RMA', 290, -46);
+  const pulse = g ? Math.exp(-(t - g[0]) * 4) : 0; ctx.save(); ctx.translate(0, -40); ctx.scale(1 + .3 * pulse, 1 + .3 * pulse); ctx.font = `400 150px ${FONT}`; ctx.lineJoin = 'round'; ctx.lineWidth = 14; ctx.strokeStyle = INK;
+  ctx.strokeText(`${a}-${r}`, 0, 8); ctx.fillStyle = pulse > .08 ? GOLD : '#fff'; ctx.fillText(`${a}-${r}`, 0, 8); ctx.restore();
+  // bottom line: GOAL · scorer, else the minute (fast-forward arrows in the 2nd half)
+  let line = minute(t), col = '#fff'; if (g && t - g[0] < 1.5 && t < T.HT) { line = `GOAL · ${g[2]} ${g[3]}`; col = g[1] === 'ARS' ? '#ff6b6b' : GOLD; }
+  if (t >= T.H2 && t < T.FT) line = '▶▶ ' + line + '  · 0 GOALS';
+  ctx.font = `400 ${line.length > 18 ? 54 : 62}px ${FONT}`; ctx.fillStyle = col; ctx.fillText(line, 0, 78); ctx.restore(); }
+// ---------------------------------------------------------------- set: Emirates stands, dugouts, technical areas
+const EMI = { shirts: ['#db0007', '#db0007', '#db0007', '#ffffff', '#ffffff', '#1b2a55', '#2a2a2a'], a: '#db0007', b: '#ffffff' };
+function excite(t) { const g = lastGoal(t); if (!g) return .35; if (t >= T.HT) return .1; return g[1] === 'ARS' ? .95 * Math.exp(-(t - g[0]) * .6) + .2 : .08; }
+function dugout(x, w, seat, t, team) { const y = 965; ctx.save();
+  ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(x - w / 2 - 10, y + 150, w + 20, 18);
+  ctx.fillStyle = '#20242e'; ctx.fillRect(x - w / 2, y + 40, w, 120);                                                                             // back wall
+  const g = lastGoal(t), home = team === 'ARS' && g && g[1] === 'ARS' && t - g[0] < 1.2;
+  for (let i = 0; i < 7; i++) { const sx = x - w / 2 + 26 + i * (w - 52) / 6; ctx.fillStyle = seat; ctx.beginPath(); ctx.roundRect(sx - 20, y + 70, 40, 62, 8); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.stroke();
+    if (i % 2 === 0 || i === 3) { const bob = home ? -Math.abs(Math.sin(t * 12 + i)) * 26 : Math.sin(t * 2 + i) * 2;                               // subs jump on home goals
+      ctx.fillStyle = team === 'ARS' ? '#1d2233' : '#f2f2f2'; ctx.beginPath(); ctx.roundRect(sx - 16, y + 78 + bob, 32, 40, 8); ctx.fill(); ctx.fillStyle = ['#e7b48a', '#a8714a', '#6e4428'][i % 3]; ctx.beginPath(); ctx.arc(sx, y + 66 + bob, 14, 0, 7); ctx.fill(); } }
+  ctx.fillStyle = 'rgba(200,225,255,.22)'; ctx.strokeStyle = 'rgba(230,240,255,.8)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x - w / 2 - 14, y + 160); ctx.lineTo(x - w / 2 - 14, y + 20); ctx.quadraticCurveTo(x, y - 40, x + w / 2 + 14, y + 20); ctx.lineTo(x + w / 2 + 14, y + 160); ctx.fill(); ctx.stroke();   // perspex shell
+  ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(x - w / 2, y + 30, 18, 120); ctx.restore(); }
+function techArea(x0, x1) { ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 8; ctx.setLineDash([34, 22]);
+  ctx.beginPath(); ctx.moveTo(x0 + 30, 1160); ctx.lineTo(x0, 1800); ctx.moveTo(x1 - 30, 1160); ctx.lineTo(x1, 1800); ctx.moveTo(x0, 1800); ctx.lineTo(x1, 1800); ctx.stroke(); ctx.restore(); }
+function fourthOfficial(t) { const x = 540, y = 1165, up = t >= T.G4 - 1.2 && t < T.G4 + .6;                                                    // hidden detail: the +3 board before 45+3'
+  ctx.save(); ctx.fillStyle = '#ffd400'; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); ctx.roundRect(x - 22, y - 90, 44, 80, 10); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#e7b48a'; ctx.beginPath(); ctx.arc(x, y - 106, 18, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#222'; ctx.fillRect(x - 18, y - 12, 14, 30); ctx.fillRect(x + 4, y - 12, 14, 30);
+  if (up) { ctx.fillStyle = '#111'; ctx.fillRect(x - 70, y - 220, 140, 84); ctx.font = `400 64px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = '#ff3333'; ctx.fillText('+3', x, y - 158); ctx.strokeStyle = '#111'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(x + 22, y - 80); ctx.lineTo(x + 30, y - 136); ctx.stroke(); }
+  ctx.restore(); }
+function set(t) { const g = lastGoal(t); LIFE.stadium(t, { horizon: 960, excite: excite(t), colors: EMI, board: ['EMIRATES', 'UCL · MD6', 'SOCCER 365', 'ARSENAL v REAL MADRID'], flash: .05 + (g && t - g[0] < .8 ? .3 : 0) });
+  dugout(250, 400, '#c8102e', t, 'ARS'); dugout(830, 400, '#f4f4f4', t, 'RMA'); techArea(60, 470); techArea(610, 1020); fourthOfficial(t);
+  ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fillRect(-80, 1868, W + 160, 12); }                                                                   // the touchline
+// ---------------------------------------------------------------- Arteta keys: [t, frame, x, hop]
+const AX = 270, AY = 1800, SC = 2.5;
+const AK = [[0, 1, AX, 0], [T.G1, 2, AX, 0], [T.G2, 3, AX, 30], [T.A1, 4, AX, 0], [T.G3, 5, 470, 0], [T.A2, 6, AX + 20, 80], [T.G4, 7, AX, 0],
+  [T.POST1, 6, AX, 90], [T.POST1 + .55, 7, AX, 0], [T.POST2, 6, AX, 60], [T.POST2 + .45, 7, AX, 0], [T.FT + .3, 8, 410, 0], [T.SIX, 2, AX + 10, 40]];
+function artPose(t) { let i = 0; for (let j = 0; j < AK.length; j++) if (t >= AK[j][0]) i = j; const k = AK[i], p = AK[Math.max(0, i - 1)], u = i ? k01(t, k[0], k[0] + .3) : 1;
+  let x = lerp(p[2], k[2], eOut(u)), y = AY - Math.sin(u * Math.PI) * k[3];
+  if (k[1] === 1) y -= Math.abs(Math.sin(t * 9)) * 26;                                                                                             // bouncing on his toes
+  if (k[0] === T.A1) x = lerp(AX, 470, eOut(k01(t, T.A1, T.A1 + .7)));                                                                             // knee slide right up to Mourinho
+  if (k[0] === T.G3) x = lerp(470, AX - 20, eOut(k01(t, T.G3 + .05, T.G3 + .45)));                                                                       // frozen... then drifts back
+  if (k[0] === T.A2) y -= Math.abs(Math.sin((t - T.A2) * 8)) * 50 * Math.exp(-(t - T.A2) * .8);
+  if (k[0] === T.FT + .3) x = lerp(AX, 410, eOut(k01(t, T.FT + .3, T.FT + .9)));
+  const jit = [2, 5].includes(k[1]) ? Math.sin(t * 61) * 3 : 0; return { k: 'a' + k[1], x: x + jit, y, gy: AY, sc: SC, t0: k[0] }; }
+// ---------------------------------------------------------------- Mourinho keys: [t, frame, x, finger count shown]
+const MX = 820, MY = 1800;
+const MK = [[0, 1, MX], [T.G1 + .15, 2, MX, 1], [T.G2 + .15, 3, MX, 2], [T.A1, 1, MX], [T.G3 + .15, 4, MX, 3], [T.A2 + .2, 6, MX], [T.G4 + .15, 5, MX, 4],
+  [T.HT, 6, MX], [T.FT + .3, 8, 670], [T.SIX, 7, MX - 30, 6]];
+function mouPose(t) { let i = 0; for (let j = 0; j < MK.length; j++) if (t >= MK[j][0]) i = j; const k = MK[i];
+  const x = k[0] === T.FT + .3 ? lerp(MX, 670, eOut(k01(t, T.FT + .3, T.FT + .9))) : k[0] === T.SIX ? lerp(670, MX - 30, eOut(k01(t, T.SIX, T.SIX + .4))) : k[2];
+  return { k: 'm' + k[1], x, y: MY, gy: MY, sc: SC, n: k[3], t0: k[0] }; }
+// ---------------------------------------------------------------- props + gags
+function cobweb(t) { const k = k01(t, T.H2 + .2, T.H2 + 1.6) * (t < T.FT + .3 ? 1 : 0); if (k <= 0) return; ctx.save(); ctx.translate(AX - 90, AY - 430); ctx.strokeStyle = `rgba(255,255,255,${.75 * k})`; ctx.lineWidth = 2.5;
+  for (let i = 0; i < 6; i++) { const a = i / 5 * 1.57; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * 150 * k, Math.sin(a) * 150 * k); ctx.stroke(); }
+  for (let r = 1; r <= 4; r++) { ctx.beginPath(); for (let i = 0; i <= 5; i++) { const a = i / 5 * 1.57, rr = r * 34 * k; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.stroke(); }
+  ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(70 * k, 60 * k + Math.sin(t * 2) * 6, 9, 0, 7); ctx.fill(); ctx.restore(); }
+function tumbleweed(t) { const q = k01(t, T.H2 + .1, T.H2 + 2.8); if (q <= 0 || q >= 1) return; const x = lerp(-140, 1220, q), y = 1700 - Math.abs(Math.sin(q * 14)) * 70;
+  LIFE.shadow(x, 1795, 60, 1795 - y); ctx.save(); ctx.translate(x, y); ctx.rotate(q * 22); ctx.strokeStyle = '#d9a650'; ctx.lineWidth = 7; for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.ellipse(0, 0, 110, 50 + i * 6, i * .7, 0, 7); ctx.stroke(); } ctx.restore(); }
+function fingers(t, p) {   // the count floats next to Mourinho's raised hand, so it reads with the sound off
+  if (!p.n) return; const age = t - p.t0, k = eBack(k01(age, 0, .25)); if (age > 2.2 && p.n < 6) return; const big = p.n === 6, s = big ? '6/6' : String(p.n);
+  ctx.save(); ctx.translate(big ? p.x : p.x - 250, (big ? 960 : 900) - Math.sin(t * 3) * 6); ctx.scale(k, k); ctx.font = `400 ${big ? 190 : 130}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = 22; ctx.strokeStyle = '#fff'; ctx.strokeText(s, 0, 0); ctx.lineWidth = 8; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); ctx.fillStyle = big ? GOLD : NAVY; ctx.fillText(s, 0, 0); ctx.restore(); }
+function postDing(t, t0) { const q = t - t0; if (q < 0 || q > 1) return; word('DING!', 540, 700, k01(q, 0, .15) * (1 - k01(q, .75, 1)), GOLD, 120, t0 === T.POST1 ? .12 : -.12); }
+function shakeAt(t) { let s = 0; for (const g of GOALS) s += Math.abs(decay(t, g[0], 7, 5)) * (g[1] === 'ARS' ? 22 : 14); s += Math.abs(decay(t, T.POST1, 8, 6)) * 10 + Math.abs(decay(t, T.POST2, 8, 6)) * 10 + Math.abs(decay(t, T.SIX, 6, 5)) * 18;
+  return [Math.sin(t * 97) * s, Math.cos(t * 83) * s]; }
+// ---------------------------------------------------------------- render
+window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H);
+  const [sx, sy] = shakeAt(t); ctx.translate(sx, sy); ctx.fillStyle = '#000'; ctx.fillRect(-60, -60, W + 120, H + 120);
+  ctx.save(); LIFE.push(t, 0, T.SIX, .05, 540, 1300); if (t >= T.SIX) LIFE.push(t, T.SIX, T.SIX + .5, .1, MX, 1300);                          // slow push all match, punch-in on the six
+  set(t); tumbleweed(t);
+  const m = mouPose(t), a = artPose(t);
+  LIFE.actor('mou', mouPose, t); LIFE.actor('art', artPose, t); cobweb(t);
+  if (['a3', 'a5'].includes(a.k)) sweat(a.x, a.y - 640, t, 3, 1.1);
+  if (a.k === 'a7' && t > T.H2) { ctx.save(); ctx.font = `400 70px ${FONT}`; ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.textAlign = 'center'; const q = (t % 1.3) / 1.3; ctx.globalAlpha = 1 - q; ctx.translate(a.x + 120, a.y - 420 - q * 80); ctx.strokeText('...', 0, 0); ctx.fillText('...', 0, 0); ctx.restore(); }
+  if (a.k === 'a4' && t - T.A1 < 1.6) { word('YES!', a.x + 40, 960, k01(t, T.A1 + .2, T.A1 + .4), '#ff3b3b', 130); sparks(a.x, 1300, t, T.A1 + .3, 16); }
+  if (t >= T.CRAZY && t < T.A2 - .2) word('CRAZY.', m.x + 40, 820, k01(t, T.CRAZY, T.CRAZY + .2), '#fff', 120, .06);
+  postDing(t, T.POST1); postDing(t, T.POST2);
+  if (t >= T.SHAKE && t < T.SIX) sparks(540, 1260, t, T.SHAKE + .15, 12, '255,255,255');
+  fingers(t, m);
+  ctx.restore();
+  bigScreen(t);
+  // hook: who is who + the promise, gone by the 2nd goal
+  tag('ARTETA', 285, 1820, k01(t, 0, .25) * (1 - k01(t, T.G2 + .2, T.G2 + .5)), ARS, 60); tag('MOURINHO', 800, 1820, k01(t, .1, .35) * (1 - k01(t, T.G2 + .2, T.G2 + .5)), RMA, 60, NAVY);
+  if (t < T.G1 + .1) { ctx.fillStyle = `rgba(8,10,22,${.75 * k01(t, 0, .2)})`; ctx.fillRect(0, 440, W, 190); word('6 GOALS. 1 HALF.', 540, 535, k01(t, 0, .2), GOLD, 132, -.04); }
+  if (t >= T.HT && t < T.H2 + .3) word('HALF-TIME', 540, 560, k01(t, T.HT, T.HT + .2) * (1 - k01(t, T.H2, T.H2 + .3)), '#fff', 110, -.05);
+  if (t >= T.SIX + .2) word('SIX FROM SIX', 540, 560, k01(t, T.SIX + .2, T.SIX + .45), GOLD, 112, -.05);
+  ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
+  CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1560, line: 'Follow for the next one' }); };
+if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
+</script></body></html>

@@ -23,6 +23,15 @@ Checked 10 Dec 2026. Every item has 2+ sources unless marked.
 | Real Madrid's first ever win over Arsenal (prior: 2006 R16 0-1, 0-0; 2025 QF 0-3, 1-2) | ESPN report; NBC/Yahoo "long wait for a win over Arsenal"; head-to-head record 2006 + 2025 |
 | April 2025 QF: Arsenal won 5-1 on aggregate | Sky Sports report 2025; Al Jazeera 2025 |
 
+| Arsenal manager Mikel Arteta; called it "a really strange game right from the beginning", two goals down so early "just an impossible thing to imagine" | Express & Star (PA) report; arsenal.com "Every word from Arteta's post-Real Madrid press conference"; Diario AS press-conference video description ("described the match as strange") |
+| After the match Arteta congratulated Mourinho ("I congratulated him on the game, on today's victory") → the final handshake | NBC Sports "Mikel Arteta reaction"; arsenal.com press-conference transcript |
+| Arteta was animated on the touchline during the game (exasperated; a dive complaint drew Mourinho off his seat) | live blogs (Yahoo live, Shango/Daily Mail summary) → only shown as generic jumping/shouting, no specific incident |
+| Ezri Konsa (Arsenal) was left one on one with Mbappé and later taken off | BeanymanSports press-conference chapters ("Leaving Ezri Konsa one on one with Mbappé", "taking Konsa off"); NBC headline "Konsa sub" → not shown on screen |
+
 ## Invented (cartoon parody, obvious)
 - The lab, the giant "Arsenal DNA" helix, the scissors, the living Arsenal cannon who tapes the helix, the "ARSENAL" file drawer.
 - No invented quotes shown as real. Real words used: "Arsenal's DNA", "crazy".
+
+## v2 (TOUCHLINE) invented parts
+- One fixed touchline shot; Arteta's reactions per goal (jumps, knee slide, kneeling) and Mourinho counting the goals on his fingers are cartoon acting, not documented moments.
+- Mourinho holding up six fingers at the end = six wins from six (fact). The handshake is real (Arteta congratulated him).

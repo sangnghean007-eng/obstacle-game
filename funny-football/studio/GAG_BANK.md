@@ -350,3 +350,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U273 | The coach's giant scissors bend on the woodwork in a goalless second half (Ep63) | anticlimax | M |
 | U274 | The coach files the win in a cabinet drawer next to an old dusty thrashing of the same rival (Ep63) | callback | M |
 | U275 | A lab stool labelled BENCH with the star winger's folded number 7 shirt (Ep63) | hidden detail | S |
+| U276 | A manager counts the rival's goals on his fingers right next to the losing coach, one finger per goal (Ep63 v2) | deadpan / rule-of-3 | L |
+| U277 | The losing coach knee-slides up to the rival and screams in his face; the rival does not blink (Ep63 v2) | deadpan | L |
+| U278 | A goalless second half on fast-forward: a cobweb grows on the kneeling coach, a tumbleweed rolls past (Ep63 v2) | anticlimax | M |
+| U279 | Two hits off the woodwork make the kneeling coach pop up and drop again (Ep63 v2) | rule-of-3 | S |
+| U280 | The finger count ends on six: six goals become six wins from six (Ep63 v2) | callback | M |
