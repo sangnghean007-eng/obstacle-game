@@ -359,3 +359,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U282 | The defender slides past on the turf after one chop and sits dazed with stars orbiting while the away end laughs (Ep63 v3) | sound gag | M |
 | U283 | The run opens frozen with the defender circled ("watch the defender"), then rewinds to the start of the move (Ep63 v3) | misdirection / callback | M |
 | U284 | A record card counts up to 78 and stamps "record broken" across the previous holder's 77 (Ep63 v3) | escalation | S |
+| U285 | A sat-nav pill says "recalculating route" when the winger's route leaves the pitch, "route found" when he comes back on, "route complete" at the end (Ep64) | callback | L |
+| U286 | Everyone outside the touchline (a ball boy, a TV camera, a bottle crate, a photographer) ducks one by one as the winger sprints past off the pitch (Ep64) | escalation | M |
+| U287 | The beaten defender looks left and right with question marks while the winger, tiny, is already far away behind him (Ep64) | visual pun | M |
+| U288 | A LEG CAM from behind the goal: the ball rolls through the keeper's legs, then the keeper looks back at it between his own legs (Ep64) | visual pun | L |
+| U289 | After the trophy card the defender stands hands on head under a "still recalculating" sat-nav pill (Ep64) | misdirection / callback | M |

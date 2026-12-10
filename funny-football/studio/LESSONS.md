@@ -88,3 +88,9 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 4. The question shot is an empty map with the CTA on top: low energy at the loop point. The ending should cut back to the opening freeze (callback + seamless loop).
 5. Only one real comedy engine (Konsa). The self-score "funny 8" was generous; a stricter score is 7. Score against the best channel Short, not against the gate.
 6. Owner: "khung thành vẫn quá chán". The old goal was a flat white rectangle with a flat grid and the ball left the frame before the net moved. Fix: toon2/goal.js (perspective 3D goal: round shaded posts, stanchions, diamond-mesh net on back/sides/roof that balloons where the ball lands and ripples outwards, worn goalmouth, frame + net shadows, perspective LED boards, kneeling photographers with flashes) plus a reverse "NET CAM" insert from behind the net with taut strings around the ball. Every goal from now on uses goal.js and shows the ball hitting the net on screen.
+## Ep64
+- cue: owner "Làm luôn tập bàn thắng của Bale đi", then tried YouTube Create for the same goal and rejected the photoreal clip ("Tui cũng chê")
+- lesson: the strangest real image of the goal (a player sprinting OUTSIDE the pitch) is the cold open and the cover; a side view needs two lanes (pitch / not the pitch) and floor labels so it reads without sound.
+- lesson: give the goal's mechanic a modern everyday metaphor (sat-nav "recalculating route") and pay it off on the loser ("still recalculating"): a running gag across map, race, trophy card and the final route.
+- lesson: a through-the-legs finish needs its own angle: a LEG CAM from behind the goal with the keeper's legs as a frame; keep the net faint in that shot or the mesh hides the ball.
+- evidence: ep64/release/qa/final_sheet.jpg, ep64/release/cover-9x16.jpg · confidence: medium (compare views with Ep63 after 48 h)
