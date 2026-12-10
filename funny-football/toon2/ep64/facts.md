@@ -19,3 +19,6 @@ Exaggerated speed, Bartra's "where did he go?" look-around, running past the pho
 ### v2 additions (all cartoon gags, none presented as real)
 An invisible glass wall on the touchline that only Bartra bumps into ("RULES ARE RULES"), the camera staying on Bartra while Bale runs out of frame, a TV tripod tipping over, a hot-dog vendor throwing his hot dogs, and an "OPEN" / "COME AGAIN" shop sign between Pinto's legs with a doorbell ding. Real fact kept: Bartra stayed on the pitch while Bale went round him outside the line.
 v3 additions (cartoon only): slow-motion "SHOP'S OPEN." before the nutmeg; after the trophy card Bartra copies Bale's off-pitch run and is locked out by the invisible wall. Bartra never did this; it is a clear end-of-video joke.
+
+### v5 (owner 10 Dec: "Bám sát diễn biến thực tế hơn nữa")
+Removed every beat that contradicts the real run: no invisible wall (Bartra did NOT stop at the line, he stayed on the pitch and chased), no copycat lock-out, no hot-dog vendor, no knee slide (celebration not verified). Added real facts: the 1-1 was Bartra's header (no minute shown), Ancelotti's first trophy at Real. Still cartoon acting: caricature faces, the GPS pill, ducking ball boy / TV camera / photographer, the OPEN / COME AGAIN sign between Pinto's legs, slow motion.

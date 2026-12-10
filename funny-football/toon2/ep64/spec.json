@@ -1,5 +1,5 @@
 {
- "version": "v4 THE LONG WAY ROUND (owner 10 Dec on v3: 'Hình ảnh còn bình thường quá chưa phải châm biếm biếm họa phóng đại vui nhộn': all three characters redrawn as extreme caricatures: bobble heads, bulging eyes, rubber limbs, tongue out, spiral eyes)",
+ "version": "v5 THE LONG WAY ROUND (owner 10 Dec: 'Bám sát diễn biến thực tế hơn nữa': invented beats that contradict the real run removed; Bartra's real 1-1 header is the callback)",
  "logline": "1-1, 85th minute of a cup final: Bartra bumps Bale out of play, Bale runs round him OFF the pitch, comes back on ahead and pokes it through Pinto's legs. 2-1.",
  "format": "goal remake: one real goal retold beat by beat, multi-shot, with a GPS 'recalculating route' running gag",
  "set": "Mestalla at night: top-down map with a GPS route, side-on race on two lanes (the pitch and the strip outside it with a ball boy, TV camera, bottles and a photographer), Bartra close-up, the finish from behind Bale and a LEG CAM from behind the goal",
@@ -20,17 +20,17 @@
   },
   {
    "shot": "wide",
-   "idea": "side-on race: BUMP!, Bale goes OUT OF PLAY and keeps running; Bartra stops at the line and splats on an invisible glass wall (BONK., 'BARTRA: RULES ARE RULES'); the camera stays on squashed Bartra while Bale runs out of frame, then whips to catch up: the scenic route past a ball boy, a falling TV tripod, a flash photographer and a hot-dog vendor; Bale back on, ahead",
-   "text": "BONK. · THE SCENIC ROUTE"
+   "idea": "side-on race: Bale knocks it past, BUMP! out of play; Bartra stays on the pitch and chases while Bale keeps sprinting OUTSIDE the line past a ducking ball boy, a TV tripod that tips and a photographer's flash; Bale comes back on ahead",
+   "text": "HE KEEPS GOING! · BACK ON. AHEAD."
   },
   {
    "shot": "cu",
-   "idea": "Bartra close-up looking left and right with question marks while tiny Bale runs away in the background; then tongue out, exhausted",
-   "text": "WHERE DID HE GO?"
+   "idea": "Bartra close-up in an all-out chase, then exhausted with his tongue out while tiny Bale is already far ahead",
+   "text": "BARTRA GIVES CHASE… TOO LATE."
   },
   {
    "shot": "low",
-   "idea": "from behind Bale: Pinto spreads his legs, bullet time 0.25x with a heartbeat: LEGS OPEN… SHOP'S OPEN.; LEG CAM: the ball rolls through, the sign flips to COME AGAIN, DING!, NUTMEG!, GOAL! with a shockwave, 2-1; knee slide and scream; 19TH COPA DEL REY; Bartra tries the scenic route himself (MY TURN.) and is locked out by the wall; route traced: best goal in a cup final?",
+   "idea": "from behind Bale: Pinto spreads his legs, bullet time: LEGS OPEN… SHOP'S OPEN.; LEG CAM: low through the legs, the sign flips to COME AGAIN, DING!, NUTMEG!, GOAL! 2-1; Bale arms wide and screaming; 19TH COPA DEL REY + Ancelotti's first trophy at Real; Bartra, earlier: headed in the 1-1, still recalculating; route traced: best goal in a cup final?",
    "text": "NUTMEG! · 2-1"
   }
  ],
@@ -48,24 +48,20 @@
   "the beaten defender looks left and right with question marks while the winger, tiny, is already far away behind him",
   "a LEG CAM from behind the goal shows the ball rolling through the keeper's legs, then the keeper looking back at it between his own legs",
   "after the trophy card the defender stands with hands on head under a 'still recalculating' sat-nav pill",
-  "the touchline is an invisible glass wall that only the rule-following defender hits; he slides down it with stars while the winger simply runs round outside",
-  "the camera politely stays on the squashed defender while the winger sprints out of frame, then whips off to catch up",
-  "props outside the line escalate: a ball boy ducks, a TV tripod falls over, a photographer's flash goes off, a hot-dog vendor's hot dogs fly",
   "the keeper's spread legs become a shop door with an OPEN sign; as the ball goes through it flips to COME AGAIN with a doorbell ding",
-  "callback: the defender copies the winger's off-pitch run ('MY TURN.') and splats on the same invisible wall from the outside: now he can't get back on"
+  "props outside the line react in turn: the ball boy ducks, the TV tripod tips over, a photographer's flash goes off",
+  "callback with a real fact: the defender who is 'still recalculating' had headed in the 1-1 earlier"
  ],
- "twist": "the rule-following defender finally breaks the rule, copies the winger, and the wall that kept him on the pitch now keeps him off it",
- "callback": "the invisible wall returns at the end: Bartra copies the scenic route, runs outside the line and cannot get back on (BONK from the other side); the final map traces the same route",
+ "twist": "the defender who scored the equaliser is the one left behind by the winner",
+ "callback": "the map's opening band says 1-1 (Bartra's header); the ending returns to it: 'Bartra, earlier: headed in the 1-1' under a still-recalculating pill; the final map traces the same route",
  "ending": "two-sided question: best goal in a cup final? yes or no (narrator + pinned comment); CTA end card",
  "hidden_details": [
   "tiny Bale already running away in the background of Bartra's close-up",
   "the floor markings read PITCH ▲ and ▼ NOT THE PITCH",
   "the ball boy's bib says BALLS",
-  "Pinto lies face down behind Bartra in the trophy shot",
-  "the hot-dog vendor's bib says HOT DOGS",
-  "smudges and a face print stay on the invisible glass"
+  "Pinto lies face down behind Bartra in the trophy shot"
  ],
- "meme_frame": "7.1-8.6: Bartra squashed on an invisible wall at the touchline while Bale runs past outside the pitch (also the cover)",
+ "meme_frame": "7.0-8.6: Bale sprinting OFF the pitch with a grin while Bartra chases ON it (also the cover)",
  "hook_frame0": "frozen frame: Bale outside the white line, circled in red, 'WATCH WHERE HE RUNS', pause icon",
  "style": "extreme-bobblehead-caricature-two-lane-race-goal-remake",
  "prev_style": "fullbody-caricature-two-lane-race-goal-remake",
@@ -149,18 +145,18 @@
      }
     },
     {
-     "id": "D",
-     "idea": "v2: Bartra stops at the line and splats on an invisible wall while Bale runs round outside, props escalate",
+     "id": "E",
+     "idea": "v5: true-to-life two lanes with caricature faces: Bartra stays on the pitch chasing, Bale outside past ducking props, the defender who scored the 1-1 left behind",
      "scores": {
-      "funny": 9,
+      "funny": 8,
       "surprise": 8,
-      "clear": 8,
+      "clear": 9,
       "share": 9
      }
     }
    ],
-   "adopted": "D",
-   "why": "owner said v1 was a recap, not a caricature; the wall exaggerates a real fact (Bartra stayed on the pitch) into a visual joke anyone gets without sound"
+   "adopted": "E",
+   "why": "owner asked to follow the real run more closely: Bartra really stayed on the pitch and chased, so the two-lane race is the truthful staging"
   },
   {
    "beat": "ending",
@@ -215,7 +211,7 @@
   },
   "funny": {
    "score": 8,
-   "why": "Bartra splats on an invisible wall, props escalate to flying hot dogs, Pinto's legs become a shop (SHOP'S OPEN in slow motion), and at the end Bartra copies Bale and gets locked out by the same wall."
+   "why": "Caricature faces push every beat: Bartra's bulging chase and tongue-out exhaustion, the ducking props, Pinto's legs as a shop that flips to COME AGAIN, and the defender who scored the 1-1 left still recalculating."
   },
   "clear_without_sound": {
    "score": 8,

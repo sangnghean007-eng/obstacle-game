@@ -107,3 +107,7 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - cue: owner "Hình ảnh còn bình thường quá chưa phải châm biếm biếm họa phóng đại vui nhộn" on v3
 - lesson: "caricature" for this owner means proportions and faces pushed to cartoon extremes (head ≈ 1/3 of the body, bulging eyes, huge tongue, spiral eyes, rubber limbs, big gloves/boots), not a realistic athlete with a slightly big head. Prompt the pose sheets that way from the start; an image edit of an existing sheet with "same poses, same cells, extreme caricature style" keeps the frame order and costs 209 credits.
 - lesson: code-side "big head" (cutting the sprite at the neck and scaling) shows a seam across shoulders and arms: don't.
+## Ep64 v5
+- cue: owner "Hình ảnh vẫn còn bị đơ cứng" then "Bám sát diễn biến thực tế hơn nữa"
+- lesson: exaggerate HOW real things happen (faces, speed, reactions, puns on real actions like the nutmeg), never WHAT happened. An invented beat that contradicts the real run (Bartra stopping at an invisible wall) reads as wrong to fans. The best ironies are real ones: the defender left behind had scored the 1-1.
+- lesson: held poses look stiff: every sprite now breathes (squash/stretch), sways like jelly from the head down, squashes on run steps, trembles when screaming and wobbles after each impact (spr() in ep64/scene.html).

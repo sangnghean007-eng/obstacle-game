@@ -22,9 +22,9 @@ m = Mix2(D, ep=64); r = np.random.default_rng(64464)
 song = Song('latin', bpm=124, key='E', minor=True, seed=6481).form([('intro', 2), ('drop', 8), ('break', 4), ('drop', 8), ('outro', 4)])
 st = song.render(); L = min(len(st['drums']), N); stems = {k: np.zeros(N) for k in st}
 for k in st: stems[k][:L] = st[k][:L]
-G = [(0, .15), (T['REW'], .15), (T['MAP'], .5), (T['GPS'], .35), (T['RACE'] - .05, .4), (T['RACE'], 1.0), (T['BUMP'], .6), (T['OFF'], 1.05), (T['WALL'] - .02, 1.05), (T['WALL'], .2), (T['WALL'] + 1.05, .2), (T['WALL'] + 1.1, 1.05),
+G = [(0, .15), (T['REW'], .15), (T['MAP'], .5), (T['GPS'], .35), (T['RACE'] - .05, .4), (T['RACE'], 1.0), (T['BUMP'], .6), (T['OFF'], 1.05), 
      (T['LOST'] - .05, 1.0), (T['LOST'], .3), (T['SHOT'] - .05, .3), (T['SHOT'], .6), (T['SPREAD'], .6), (T['SPREAD'] + .15, .1), (T['POKE'] - .05, .1), (T['POKE'], 0), (T['NET'] - .02, 0), (T['NET'], 1.05),
-     (T['CELE'], .9), (T['REV'], .7), (T['STILL'], .8), (T['LOCK'] - .02, .8), (T['LOCK'], .15), (T['Q'] - .05, .15), (T['Q'], .75), (D - .3, .7), (D, 0)]
+     (T['CELE'], .9), (T['REV'], .7), (T['STILL'], .5), (T['Q'], .75), (D - .3, .7), (D, 0)]
 gate = np.interp(k_, [p[0] for p in G], [p[1] for p in G])
 slow = ((k_ >= T['LOST']) & (k_ < T['SHOT'])).astype(float)
 for k in stems:
@@ -57,11 +57,8 @@ CUES = [
  (T['REW'], 'rewind tape', lambda t: rewind(t)),
  (T['MAP'], 'whoosh to the map', lambda t: m.whoosh(t, .5, .2, True, 0)),
  (T['MAP'] + .35, 'bale on the ball: pop', lambda t: m.pop(t, .14, 800, -.3)),
- (T['WALL'], 'invisible wall: bonk + glass squeak', lambda t: (m.bonk(t, .45, -.2), m.squeak(t + .12, .2, -.2), m.squeak(t + .4, .12, -.2))),
- (T['WALL'] + .1, 'crowd laughs at the wall', lambda t: m.crowd(t, 'laugh', 1.4, .12, -.3)),
- (T['WALL'] + 1.08, 'camera catches up: whip', lambda t: m.whip(t, .3, .3)),
+ (T['WALL'], 'he keeps going: crowd roar', lambda t: m.crowd(t, 'cheer', 1.4, .12, .3)),
  (T['SCENIC'] + .9, 'tv camera crashes: clang', lambda t: (m.clang(t, .2, .3), m.thud(t + .2, .25))),
- (T['SCENIC'] + 1.12, 'hot dogs fly: pops', lambda t: [m.pop(t + j * .07, .1, 700 + 90 * j, .2 * (j % 3 - 1)) for j in range(6)]),
  (TPASS, 'shop doorbell: ding', lambda t: m.ding(t, 1568, .2, .2)),
  (TPASS + .18, 'second ding', lambda t: m.ding(t, 1318, .14, .2)),
  (T['GPS'], 'gps recalculating ticks', lambda t: gps_tick(t, 6, .08)),
@@ -100,32 +97,28 @@ CUES = [
  (T['SCREAM'] + .05, 'crowd chant', lambda t: m.crowd(t, 'cheer', 1.8, .12, .2)),
  (T['REV'], 'trophy: sparkle', lambda t: m.sparkle(t, 1.0, .1)),
  (T['REV'] + .35, 'stamp: clang', lambda t: m.clang(t, .22, 0)),
- (T['STILL'], 'copycat: whoosh in', lambda t: m.whoosh(t, .3, .16, True, -.3)),
- (T['STILL'] + .2, 'recalculating ticks', lambda t: gps_tick(t, 4, .07)),
- (T['STILL'] + .95, 'my turn: spring', lambda t: m.spring(t, .14)),
- (T['LOCK'] - .35, 'cuts back in: zip', lambda t: m.zip(t, .16, True)),
- (T['LOCK'], 'locked out: bonk + glass', lambda t: (m.bonk(t, .5, 0), m.squeak(t + .12, .2, 0), m.squeak(t + .45, .12, 0))),
- (T['LOCK'] + .1, 'crowd howls', lambda t: m.crowd(t, 'laugh', 1.4, .15, .2)),
- (T['LOCK'] + .5, 'sad trombone', lambda t: m.fail_horn(t, .12)),
+ (T['STILL'], 'callback: whoosh in', lambda t: m.whoosh(t, .3, .16, True, -.3)),
+ (T['STILL'] + .4, 'header memory: thud', lambda t: m.thud(t, .22)),
+ (T['STILL'] + 1.4, 'still recalculating ticks', lambda t: gps_tick(t, 4, .07)),
+ (T['STILL'] + 1.9, 'sad trombone', lambda t: m.fail_horn(t, .12)),
  (T['SPREAD'] + .15, 'bullet time: heartbeat', lambda t: [m.thump(t + j * .625, .32) for j in range(2)] + [m.thump(t + j * .625 + .2, .22) for j in range(2)]),
  (T['SPREAD'] + .12, 'bullet time: slow whoosh', lambda t: m.whoosh(t, .7, .12, False, 0)),
  (T['SPREAD'] + .5, 'shop open: bell', lambda t: m.ding(t, 1175, .12, .2)),
  (T['Q'], 'route draws: xylo rise', lambda t: m.xylo_rise(t, .12)),
  (T['Q'] + .6, 'question ding', lambda t: m.ding(t, 1318, .16, 0)),
 ]
-CUES += [(T['STILL'] + .15 + j * .24, 'copycat steps', (lambda t: step(t, .09, -.1))) for j in range(int((T['LOCK'] - T['STILL'] - .5) / .24))]
 CUES += [(T['RACE'] + .2 + j * .24, 'footsteps', (lambda t: step(t, .1, .1))) for j in range(int((T['LOST'] - T['RACE'] - .4) / .24))]
 CUES += [(T['GPS'] + .2, 'HOOK route: map', lambda t: hook(t, .2)), (T['OFF'] + .5, 'HOOK route: off', lambda t: hook(t, .18)),
          (T['BACK'] + .2, 'HOOK route: found', lambda t: hook(t, .2)), (T['NET'] + .15, 'HOOK route: net', lambda t: hook(t, .24)),
          (T['Q'] + 1.5, 'HOOK route: complete', lambda t: hook(t, .22))]
-VOICE_LINES = [(T['LOST'] + .2, "Where'd he go?", 'am_michael', 1.0, T['TIRED'] - .05),
+VOICE_LINES = [(T['LOST'] + .2, "Come back!", 'am_michael', 1.0, T['TIRED'] - .05),
                (T['SCREAM'] + .2, "Yes! Yes!", 'am_fenrir', 1.0, T['REV'] - .4)]
 VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
 NARR = [(.05, T['REW'] + .25, "Watch where he runs.", 1.0),
-        (T['WALL'] + .05, T['SCENIC'] + .05, "Most players stop at the line.", 1.0),
+        (T['WALL'] + .05, T['SCENIC'] + .05, "Bartra stayed on the pitch.", 1.0),
         (T['SCENIC'] + .15, T['BACK'] + .2, "Gareth Bale took the scenic route.", 1.0),
         (T['REV'] + .3, T['STILL'] - .05, "Nineteenth Copa del Rey.", 1.0),
-        (T['LOCK'] + .2, T['Q'] - .05, "Some routes are one way.", 1.0),
+        (T['STILL'] + .2, T['Q'] - .05, "And he had scored the equaliser.", 1.0),
         (T['Q'] + .35, D - .8, "Best goal in a final? Yes or no.", 1.0)]
 def fit_line(t0, tmax, line, voice, sp):
     for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3) if x > sp]:
