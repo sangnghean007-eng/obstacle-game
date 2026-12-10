@@ -79,3 +79,11 @@
 - lesson: a Topaz 2× upscale returns RGB with the hidden background showing; reuse the original sheet's alpha (2×) as the matte (cast/extra63c/upkey.py).
 - lesson: never start a second render while one runs: two ffmpeg writers on the same raw.mp4 corrupted it. Check `pgrep -af render_par` first.
 - evidence: ep63/release/qa/final_sheet.jpg · confidence: medium
+
+### Ep63 v3 post-mortem (owner, after posting: "vẫn muốn chúng ta có thể làm tốt hơn")
+Honest re-read of release/qa/final_sheet.jpg — what held it back:
+1. The map shot (1.8–4.4 s) is 2.6 s of small dots and tiny text right after the hook: the most likely drop-off. Next time: ≤1.2 s, or show the build-up with characters, not dots.
+2. Run cycles are 8-frame sprite swaps at 12–13 fps inside a 60 fps video: the "smooth" promise is only half kept. Next time: interpolate between key poses (squash/stretch, sub-frame tween, motion blur) or generate 12–16-frame cycles.
+3. The record shot (4 s) is mostly static text; Mbappé small, Mourinho tiny and only in the last second. Give the reaction character half the frame.
+4. The question shot is an empty map with the CTA on top: low energy at the loop point. The ending should cut back to the opening freeze (callback + seamless loop).
+5. Only one real comedy engine (Konsa). The self-score "funny 8" was generous; a stricter score is 7. Score against the best channel Short, not against the gate.
