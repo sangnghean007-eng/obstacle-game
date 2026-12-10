@@ -35,3 +35,21 @@ Checked 10 Dec 2026. Every item has 2+ sources unless marked.
 ## v2 (TOUCHLINE) invented parts
 - One fixed touchline shot; Arteta's reactions per goal (jumps, knee slide, kneeling) and Mourinho counting the goals on his fingers are cartoon acting, not documented moments.
 - Mourinho holding up six fingers at the end = six wins from six (fact). The handshake is real (Arteta congratulated him).
+
+## v3 (THE RUN): Mbappé's 19' solo goal, beat by beat
+| Beat | Sources |
+|---|---|
+| Arsenal attack (short corner) broke down; Real Madrid cleared and Valverde played the long ball forward | Tribuna ("a cleared ball from Valverde"); YouTube highlight descriptions (Arsenal short corner breaks down, Valverde long ball) |
+| Mbappé picked it up near the halfway line one on one with Ezri Konsa | ESPN match report ("turned Konsa one on one on the halfway line"); BeanymanSports chapters ("Leaving Ezri Konsa one on one with Mbappé") |
+| Footrace: Mbappé sprinted away from Konsa on the break; Konsa tugged at his shirt | Sky Sports ("sprinting away from Konsa on the break before cutting inside"); YouTube highlight descriptions (shirt tug) |
+| Checked back inside, Konsa went to the floor | ESPN ("checked back inside, put Konsa on the floor"); YouTube thumbnails show Konsa #19 sliding on the turf |
+| Left-foot finish past David Raya into the far corner → 3-1, 19th minute | ESPN ("curled into the far corner"); Archyde/Eurosport ("left foot past Raya"); NBC scorer list (19') |
+| Celebration: both palms down ("calm" gesture) | Match thumbnails (several broadcasters) |
+| Real Madrid wore a dark teal away kit; Mbappé #10; Konsa #19 | Match thumbnails (several) |
+| Mbappé reached 78 Champions League goals before turning 28, passing Messi's 77 | ESPN headline "Ronaldo, Messi records fall"; two highlight video descriptions |
+| Konsa was taken off at half-time | BeanymanSports chapters; NBC headline "Konsa sub" |
+| Mourinho called the goal "crazy" | Sky Sports / Al Jazeera |
+Conflict: one source (Footballia) says he rounded Raya; the majority say he shot past him → we show the shot.
+
+### v3 invented parts (cartoon acting)
+- Exaggerated speed (speed lines, Konsa's boots smoking, shirt stretching like elastic), Konsa's dizzy stars, Raya's dive pose, slow motion and camera moves. The order of real events is kept.

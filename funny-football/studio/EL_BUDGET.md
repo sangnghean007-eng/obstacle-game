@@ -3,7 +3,7 @@
 Plan: Creator, 121,006 credits per month, resets on the 6th (next: 6 Jan 2027, 04:55 UTC).
 On 6 Dec 2026: 107,458 left, 31 days to reset.
 
-## Daily cap: 3,000 credits per video
+## Daily cap: 3,000 credits per video (owner 10 Dec 2026: raised to 5,000 per video "để đạt video chuẩn chỉnh")
 31 videos × 3,000 = 93,000 credits. That leaves about 14,000 (13%) for retakes and one-off assets.
 Check `account_get_usage` before each episode. Lower the cap to (remaining − 10,000) ÷ days left whenever that comes out below 3,000.
 
@@ -53,3 +53,7 @@ Check `account_get_usage` before each episode. Lower the cap to (remaining − 1
 | 9 Dec 2026 | Ep62 v3 (owner: "Ok làm đi, vẽ thêm luôn"): one 4×3 two-character sheet (Rakan climbing/hanging on the clock, dangling by the collar, instinct lunge, squished face, holding a card; Ronaldo grabbing collar, palm block, eye twitch, facepalm, tap set-up, shocked). Three references wired (Rakan + Ronaldo boards + Rakan sheet) doubled the price vs the ~450 quoted | 888 |
 | 10 Dec 2026 | Ep63 DNA art: Mourinho (lab coat, giant scissors, magnifier, 'crazy', file, bent-scissors shrug) + Mbappé (2 sprint frames, shot, arms-folded celebration, hands on head, fist pump) 4×3 sheet, 2 references (Mourinho refboard from press-conference thumbnails + our Mbappé caricature sheet) → `toon2/cast/extra63/frames/mou`, `mb` | 653 |
 | 10 Dec 2026 | Ep63 v2 TOUCHLINE art: Arteta (8 touchline reactions) + Mourinho in an overcoat (arms folded, 1-4 fingers, watch, six fingers, handshake) 4×4 sheet, 2 references (Arteta refboard from press-conference thumbnails + Mourinho refboard) → `toon2/cast/extra63b/frames/art`, `mou`; Ep63 total 1,306 (cap 3,000) | 653 |
+| 10 Dec 2026 | Ep63 v3 THE RUN art: Mbappé teal away kit #10 (8-frame sprint, chest control, flick, chop, cut, left-foot shot, "calm" celebration ×2) 4×4 sheet, 1 reference (our Mbappé sheet) → `toon2/cast/extra63c/frames/mb` | 419 |
+| 10 Dec 2026 | Ep63 v3 art: Konsa #19 (6-frame sprint, shirt tug, wobble, slide, dazed) + Raya (set, dive ×2, landed, hands on head, fist) 4×4 sheet, 2 references (Konsa + Raya refboards from press-conference thumbnails) → `extra63c/frames/ko`, `ra` | 653 |
+| 10 Dec 2026 | Ep63 v3: Topaz 2× upscale (CGI model, faces untouched) of the Mbappé sheet so the star stays sharp in close-ups; Ep63 total 2,847 (cap 5,000) | 469 |
+| 10 Dec 2026 | Ep63 v3: Topaz 2× upscale (CGI) of the Konsa/Raya sheet (owner raised the cap to 5,000 for this video); Ep63 total 3,316 (cap 5,000) | 469 |
