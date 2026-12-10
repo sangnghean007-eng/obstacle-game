@@ -120,3 +120,8 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - Run frames get no jelly and no fake step squash; slight forward lean; cadence ~3.1–3.4 cycles/s; dribble touches synced to the front-foot contact frame.
 - Strikes need anticipation: lean back/compress before contact, stretch through it, then follow-through.
 - Video image-to-video for a run cycle was quoted 1,407–8,864 credits — over the 3,000 cap, so not used.
+
+## Ep64 v7 — "Chân Bale chạy cứ kiểu lỗi lỗi" + "cần thêm biểu cảm khuôn mặt"
+- Code-drawn capsule legs clash with painted art and read as glitchy. Better: a cut-out puppet made from the character's OWN drawn leg (thigh / sock-shin / boot cut from one frame, jointed at hip-knee-ankle), sole kept flat while planted, 24 frames per cycle (tools/bale_runcycle2.py).
+- Faces: one 3×2 expression sheet per character (shock, confused, cry / nervous, panic, facepalm / surprised, wink, focus, smug, laugh, puff) = 209 each. Show them as comic reaction panels (rounded ink frame, pop-in spring, small shake, a pop sound) on each beat — at most one panel at a time, kept off captions and faces.
+- A face-only sheet for Bale passed the provider filter even though the full-body kit sheet was blocked.

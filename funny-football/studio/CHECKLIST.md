@@ -87,3 +87,4 @@ Every item below came from an owner complaint. They are applied by default, neve
 - Score honestly: if I would tell the owner "6/10" when asked, the number in spec.json is 6.
 - [ ] Any goal on screen uses toon2/goal.js (perspective frame, net that bulges + ripples where the ball lands, ball visible in the net) and gets one extra angle (net cam / reverse) — owner 10 Dec: "khung thành vẫn quá chán".
 - [ ] Run/walk cycles really alternate the legs (contact → down → passing → up, both sides): lay the cycle frames side by side before animating; no jelly/wobble on gait frames; strikes have anticipation + follow-through — owner 10 Dec: "chưa thật sự chuyển động hành động chuẩn".
+- [ ] Every main beat has a readable facial reaction (close-up or reaction panel) — owner 10 Dec: "cần thêm biểu cảm khuôn mặt này kia cho các nhân vật".

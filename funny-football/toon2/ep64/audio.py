@@ -107,6 +107,18 @@ CUES = [
  (T['Q'], 'route draws: xylo rise', lambda t: m.xylo_rise(t, .12)),
  (T['Q'] + .6, 'question ding', lambda t: m.ding(t, 1318, .16, 0)),
 ]
+# reaction-face panels: a pop as each panel lands + a face-specific accent
+CUES += [(T['BUMP'] + .02, 'face: bale surprised pop', lambda t: m.pop(t, .12, 900, .3)),
+         (T['WALL'] + .15, 'face: bale smug pop', lambda t: m.pop(t, .1, 700, -.3)),
+         (T['SCENIC'] - .25, 'face: bartra confused squeak', lambda t: m.squeak(t, .14, .3)),
+         (T['GRIN'] + .05, 'face: wink ping', lambda t: m.ding(t, 2093, .08, -.3)),
+         (T['BACK'] + .1, 'face: bartra shock spring', lambda t: m.spring(t, .14, .5)),
+         (T['SHOT'] + .02, 'face: bale focus pop', lambda t: m.pop(t, .1, 600, -.3)),
+         (T['RUSH'] + .3, 'face: pinto nervous gulp-pop', lambda t: m.pop(t, .1, 500, .3)),
+         (TPASS - .05, 'face: pinto panic pop', lambda t: m.pop(t, .12, 1000, -.3)),
+         (T['REV'] + .9, 'face: pinto facepalm slap', lambda t: m.smack(t, .14, .3)),
+         (T['REV'] + 1.5, 'face: bartra cry wahwah', lambda t: m.wahwah(t, .14)),
+         (T['Q'] + .5, 'face: bale laugh pop', lambda t: m.pop(t, .1, 800, .3))]
 CUES += [(T['RACE'] + .2 + j * .24, 'footsteps', (lambda t: step(t, .1, .1))) for j in range(int((T['LOST'] - T['RACE'] - .4) / .24))]
 CUES += [(T['GPS'] + .2, 'HOOK route: map', lambda t: hook(t, .2)), (T['OFF'] + .5, 'HOOK route: off', lambda t: hook(t, .18)),
          (T['BACK'] + .2, 'HOOK route: found', lambda t: hook(t, .2)), (T['NET'] + .15, 'HOOK route: net', lambda t: hook(t, .24)),
