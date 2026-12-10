@@ -69,7 +69,7 @@ def leg(cv, ox, oy, hip, p, tint):
     put(cv, THIGH, HIP, hip, h - REST_T, ox, oy, tint)
     put(cv, SHIN, KNEE, (kx, ky), s - REST_S, ox, oy, tint)
     put(cv, BOOT, ANK, (ax, ay), f, ox, oy, tint)
-PAD_T, PAD_B, PAD_X = 10, 70, 60
+PAD_T, PAD_B, PAD_X = 10, 6, 60
 CW, CH = W0 + 2 * PAD_X, H0 + PAD_T + PAD_B
 os.makedirs(OUT, exist_ok=True)
 for i in range(N):

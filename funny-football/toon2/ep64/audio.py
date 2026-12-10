@@ -108,8 +108,8 @@ CUES = [
  (T['Q'] + .6, 'question ding', lambda t: m.ding(t, 1318, .16, 0)),
 ]
 # reaction-face panels: a pop as each panel lands + a face-specific accent
-CUES += [(T['BUMP'] + .02, 'face: bale surprised pop', lambda t: m.pop(t, .12, 900, .3)),
-         (T['WALL'] + .15, 'face: bale smug pop', lambda t: m.pop(t, .1, 700, -.3)),
+CUES += [(T['OFF'] + .05, 'face: bale surprised pop', lambda t: m.pop(t, .12, 900, .3)),
+         (T['WALL'] + .3, 'face: bale smug pop', lambda t: m.pop(t, .1, 700, -.3)),
          (T['SCENIC'] - .25, 'face: bartra confused squeak', lambda t: m.squeak(t, .14, .3)),
          (T['GRIN'] + .05, 'face: wink ping', lambda t: m.ding(t, 2093, .08, -.3)),
          (T['BACK'] + .1, 'face: bartra shock spring', lambda t: m.spring(t, .14, .5)),
