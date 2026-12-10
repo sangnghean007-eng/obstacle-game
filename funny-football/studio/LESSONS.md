@@ -125,3 +125,9 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - Code-drawn capsule legs clash with painted art and read as glitchy. Better: a cut-out puppet made from the character's OWN drawn leg (thigh / sock-shin / boot cut from one frame, jointed at hip-knee-ankle), sole kept flat while planted, 24 frames per cycle (tools/bale_runcycle2.py).
 - Faces: one 3×2 expression sheet per character (shock, confused, cry / nervous, panic, facepalm / surprised, wink, focus, smug, laugh, puff) = 209 each. Show them as comic reaction panels (rounded ink frame, pop-in spring, small shake, a pop sound) on each beat — at most one panel at a time, kept off captions and faces.
 - A face-only sheet for Bale passed the provider filter even though the full-body kit sheet was blocked.
+
+## Ep64 v7.1 — review every sheet before sending (owner: "Bạn có kiểm tra trước khi xuất không vậy")
+- Automated QA PASS ≠ reviewed. Run `./review_sheet.sh <mp4>` and look at every 6 s sheet.
+- Found by looking: Bale floating 80 px (sprite bottom padding), panels covering captions/faces, a 4.5 s frozen Bartra pose, and a callback caption ("HEADED IN THE 1-1") shown over a hands-on-head pose that contradicted it.
+- Callbacks must SHOW the remembered action (flashback leap + header + ball off the head), then cut to the present reaction.
+- A caption must never sit over a different moment ("NOW:" + "HEADED IN THE 1-1" read as one sentence) — fade one before the next.

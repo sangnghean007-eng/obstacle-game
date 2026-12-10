@@ -333,11 +333,32 @@ function copycat(t) { const q = t - T.STILL;   // real callback: Bartra had head
   ctx.save(); LIFE.push(t, T.STILL, T.Q, .1, 540, 1200);
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a0f1e'); g.addColorStop(1, '#0b1430'); ctx.fillStyle = g; ctx.fillRect(-80, -80, W + 160, H + 160);
   LIFE.bokeh(t, { c1: '#2a0f1e', c2: '#05080a', pal: ['165,0,68', '0,77,152', '255,214,90'], a: .35 });
-  spr('bt10', 540, 1900, 4.6, { gy: 1900 });
+  const FB = 1.45;   // flashback length: the header, then back to now
+  if (q < FB) {   // flashback: Bartra rises and heads the 1-1 (sepia, wobbly frame)
+    const im = IM.bc5, sc = 3.6, w = im.width * sc * SS, h = im.height * sc * SS, gy = 1800;
+    const up = Math.sin(Math.PI * clamp((q - .15) / .8)) * 480, x = 470, y = gy - up, hx = x + w * .12, hy = y - h * .9;
+    ctx.fillStyle = '#1f5f30'; ctx.fillRect(-80, gy - 10, W + 160, 600);
+    const air = clamp(up / 480); ctx.fillStyle = `rgba(0,0,0,${.35 - .2 * air})`; ctx.beginPath(); ctx.ellipse(x, gy + 6, 150 * (1 - .45 * air), 26 * (1 - .45 * air), 0, 0, 7); ctx.fill();
+    ctx.strokeStyle = `rgba(255,255,255,${.7 * air})`; ctx.lineWidth = 8; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(x + i * 40, y + 30); ctx.lineTo(x + i * 46, y + 30 + 140 * air); ctx.stroke(); }
+    spr('bc5', x, y, sc, { gy: y, rot: -.22 * air, wob: 0 });
+    const th = .55; let bx, by;   // ball: crossed in from the left, flicked off the head to the top right
+    if (q < th) { const k = q / th; bx = lerp(-80, hx, k); by = lerp(900, hy - 30, k) - 220 * Math.sin(Math.PI * k); }
+    else { const k = clamp((q - th) / .7); bx = lerp(hx, 1220, eOut(k)); by = lerp(hy - 30, 820, eOut(k)) - 140 * Math.sin(Math.PI * k); }
+    ball(bx, by, 40, q * 18);
+    if (q >= th && q < th + .25) { const k = (q - th) / .25; ctx.save(); ctx.strokeStyle = `rgba(255,240,170,${1 - k})`; ctx.lineWidth = 10; for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28; ctx.beginPath(); ctx.moveTo(hx + Math.cos(a) * 50, hy - 30 + Math.sin(a) * 50); ctx.lineTo(hx + Math.cos(a) * (90 + 120 * k), hy - 30 + Math.sin(a) * (90 + 120 * k)); ctx.stroke(); } ctx.restore(); }
+    ctx.save(); ctx.globalCompositeOperation = 'color'; ctx.fillStyle = 'rgba(150,110,60,.55)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+    ctx.save(); ctx.strokeStyle = 'rgba(255,240,210,.8)'; ctx.lineWidth = 18; ctx.setLineDash([60, 26]); ctx.lineDashOffset = -t * 120; ctx.strokeRect(30, 30, W - 60, H - 60); ctx.restore(); }
+  else {   // back to now: the same man, in tears
+    const im = IM.f_bt_cry, k = eBack(k01(q, FB, FB + .25)), w = 820 * k, h = w * im.height / im.width;
+    ctx.save(); ctx.translate(540 + Math.sin(t * 40) * 4, 1150); ctx.rotate(.02 * Math.sin(t * 7));
+    ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 40); ctx.save(); ctx.clip(); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore();
+    ctx.lineWidth = 14; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore();
+    for (let i = 0; i < 10; i++) { const qq = (t * 1.3 + i / 10) % 1, sx = i % 2 ? 1 : -1; ctx.fillStyle = `rgba(140,205,255,${.9 * (1 - qq)})`; ctx.beginPath(); ctx.ellipse(540 + sx * (180 + 260 * qq), 1050 + 520 * qq * qq, 16, 24, 0, 0, 7); ctx.fill(); } }
   ctx.restore(); LIFE.vignette(.5);
-  word('BARTRA, EARLIER:', 540, 380, k01(q, .05, .2), '#fff', 96, -.03);
-  word('HEADED IN THE 1-1', 540, 520, k01(q, .35, .5), GOLD, 100, .03);
-  gps(540, 1660, k01(q, 1.4, 1.6), 'STILL RECALCULATING…', t, false, 50); }
+  word('BARTRA, EARLIER:', 540, 380, k01(q, .05, .2) * (1 - k01(q, FB - .1, FB)), '#fff', 96, -.03);
+  word('HEADED IN THE 1-1', 540, 520, k01(q, .55, .7) * (1 - k01(q, FB - .1, FB)), GOLD, 100, .03);
+  if (q >= FB) word('SAME MAN, NOW:', 540, 520, k01(q, FB + .1, FB + .25), GOLD, 92, .03);
+  gps(540, 1660, k01(q, 1.8, 2.0), 'STILL RECALCULATING…', t, false, 50); }
 // =====================================================================================  SHOT G · the route traced (question)
 function questionShot(t) { const s = t - T.Q; ctx.save(); ctx.translate(540, 880); ctx.scale(1.25, 1.25); ctx.translate(-330, -600); pitchTop(); offZone(1);
   const upto = routeLine(eIO(k01(s, 0, 1.6)), GOLD, 12);
@@ -363,12 +384,11 @@ const FACEPANELS = () => [
   ['ba_smug', T.WALL + .3, T.WALL + 1.05, 'R', '#7fd1ff'],
   ['bt_confused', T.SCENIC - .25, T.SCENIC + .65, 'R'],
   ['ba_wink', T.GRIN, T.GRIN + .55, 'R', '#ff9ad5'],
-  ['bt_shock', T.BACK + .1, T.BACK + .9, 'R', null, 1450],
+  ['bt_shock', T.BACK + .4, T.BACK + 1.0, 'R', null, 1450],
   ['ba_focus', T.SHOT + .02, T.RUSH + .3, 'L', '#ff6b4a'],
-  ['pi_nervous', T.RUSH + .3, T.SPREAD - .02, 'R'],
+  ['pi_nervous', T.RUSH + .2, T.SPREAD + .4, 'R'],
   ['pi_panic', TPASS - .05, TPASS + .55, 'L'],
-  ['pi_facepalm', T.REV + .9, T.REV + 1.5, 'R', null, 1080],
-  ['bt_cry', T.REV + 1.5, T.STILL - .05, 'R', null, 1080],
+  ['pi_facepalm', T.REV + .9, T.STILL - .1, 'R', null, 1080],
   ['ba_laugh', T.Q + .5, T.Q + 1.35, 'R', '#ffd23f', 1260]];
 function facePanel(n, t, t0, t1, side, burst, top = 660) { const im = IM['f_' + n]; if (!im || t < t0 || t > t1) return;
   const kin = k01(t, t0, t0 + .16), kout = 1 - k01(t, t1 - .1, t1), sc = eBack(kin) * kout, w = 330, h = w * im.height / im.width;
