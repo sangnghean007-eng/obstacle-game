@@ -5,3 +5,9 @@
 - rakan/refboard.jpg, ronaldo/white_refboard.jpg (Ep62): small crops of public YouTube video thumbnails (Al-Nassr / ACL highlight channels, Dec 2026) showing Rakan Al Ghamdi's face and the white Al-Nassr away kit worn v Al-Gharafa 8 Dec 2026, plus our own Ronaldo caricature for style. Likeness/kit reference only; never shown in a video.
 - mourinho/refboard.jpg (Ep63): face crops of public YouTube video thumbnails (RNMJ TV, TNT Sports, Diario AS post-match press conferences, 9 Dec 2026). Likeness reference only; never shown in a video.
 - arteta/refboard.jpg: face crops from YouTube thumbnails (BeanymanSports sHNO572BJdY, HaytersTV _KV4FUXmUcc, Diario AS cRGyNPjgX0c), used only as a likeness reference for caricature art.
+
+## konsa/refboard.jpg (Ep63 v3)
+Face crops from YouTube thumbnails: Dfem66ls9cI (GoonersLatest), NzC97dnNwlc (HaytersTV), QaFxjwtBTkU (Sky Sports Premier League). Reference only for drawing a caricature.
+
+## raya/refboard.jpg (Ep63 v3)
+Face crops from YouTube thumbnails: BRoSdicd1BA (HaytersTV), vetKys6Ylhw (GOAL's FanZone). Reference only for drawing a caricature.
