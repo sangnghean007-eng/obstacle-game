@@ -364,3 +364,7 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U287 | The beaten defender looks left and right with question marks while the winger, tiny, is already far away behind him (Ep64) | visual pun | M |
 | U288 | A LEG CAM from behind the goal: the ball rolls through the keeper's legs, then the keeper looks back at it between his own legs (Ep64) | visual pun | L |
 | U289 | After the trophy card the defender stands hands on head under a "still recalculating" sat-nav pill (Ep64) | misdirection / callback | M |
+| U290 | The touchline is an invisible glass wall only the rule-following defender hits; he slides down it with stars ("rules are rules") while the winger runs round outside (Ep64 v2) | visual pun / deadpan | XL |
+| U291 | The camera politely stays on the squashed defender while the winger sprints out of frame, then whips off to catch up (Ep64 v2) | misdirection / fourth wall | L |
+| U292 | Props outside the line escalate: ball boy ducks, TV tripod falls over, photographer flash, hot-dog vendor's hot dogs fly (Ep64 v2) | escalation | L |
+| U293 | The keeper's spread legs become a shop door: OPEN sign, the ball goes through, it flips to COME AGAIN with a doorbell ding (Ep64 v2) | visual pun / sound gag | XL |

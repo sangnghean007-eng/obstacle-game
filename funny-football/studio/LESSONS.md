@@ -94,3 +94,9 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - lesson: give the goal's mechanic a modern everyday metaphor (sat-nav "recalculating route") and pay it off on the loser ("still recalculating"): a running gag across map, race, trophy card and the final route.
 - lesson: a through-the-legs finish needs its own angle: a LEG CAM from behind the goal with the keeper's legs as a frame; keep the net faint in that shot or the mesh hides the ball.
 - evidence: ep64/release/qa/final_sheet.jpg, ep64/release/cover-9x16.jpg · confidence: medium (compare views with Ep63 after 48 h)
+## Ep64 v2
+- cue: owner "Kịch bản chưa đủ biếm họa kịch tính hài hước này kia nữa ý" on v1 (a faithful recap with a GPS gag)
+- lesson: a goal remake must exaggerate a real fact into a physical joke, not just retell it: "Bartra stayed on the pitch" became an invisible wall he splats on. Ask for every beat "what would a cartoon do here?" and pick the version that hurts someone.
+- lesson: props should escalate, not repeat (duck → topple → flash → hot dogs fly); and let the camera itself be a character (it stays on the victim while the hero leaves frame).
+- lesson: 2x Topaz upscale of the pose sheets (234 credits per sheet) plus reusing the old cut alpha makes close shots sharp without a new background removal.
+- evidence: ep64/release/qa/final_sheet.jpg · confidence: medium

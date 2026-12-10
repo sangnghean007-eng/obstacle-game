@@ -15,3 +15,6 @@ Not used (could not verify with 2 sources): any exact run distance in metres, th
 
 ## Invented (cartoon acting, order of real events kept)
 Exaggerated speed, Bartra's "where did he go?" look-around, running past the photographers and the ball boys behind the line, the GPS "recalculating route" gag, Pinto looking back between his own legs, slow motion, camera moves.
+
+### v2 additions (all cartoon gags, none presented as real)
+An invisible glass wall on the touchline that only Bartra bumps into ("RULES ARE RULES"), the camera staying on Bartra while Bale runs out of frame, a TV tripod tipping over, a hot-dog vendor throwing his hot dogs, and an "OPEN" / "COME AGAIN" shop sign between Pinto's legs with a doorbell ding. Real fact kept: Bartra stayed on the pitch while Bale went round him outside the line.

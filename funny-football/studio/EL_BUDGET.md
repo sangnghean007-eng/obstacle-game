@@ -60,3 +60,4 @@ Check `account_get_usage` before each episode. Lower the cap to (remaining − 1
 | 10 Dec 2026 | Ep64 art: Bale #11 4×4 sheet (8-frame sprint, barge, knock-on, curve run, cut back, toe-poke, 3 celebrations), 1 reference (bale/refboard64) | 209 |
 | 10 Dec 2026 | Ep64 art: Bartra #15 (6-frame sprint, barge, lost, exhausted, hands on head) + Pinto #13 (set, rush, spread legs, looks through his legs, sitting, face down) 4×4 sheet, same reference; Ep64 total 418 (cap 3,000) | 209 |
 | 10 Dec 2026 | Ep64: background removal (birefnet) of both sheets; Ep64 total 448 (cap 3,000) | 30 |
+| 10 Dec 2026 | Ep64 v2: Topaz 2× upscale (CGI, faces untouched) of both sheets so close-ups stay sharp; alpha reused from the birefnet cut; Ep64 total 916 (cap 3,000) | 468 |
