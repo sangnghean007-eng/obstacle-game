@@ -1,0 +1,17 @@
+# Ep64 "THE LONG WAY ROUND": Bale's 85' winner, Copa del Rey final 2014
+Checked 10 Dec 2026. Every on-screen fact has 2+ sources.
+
+| Fact | Sources |
+|---|---|
+| Copa del Rey final, Wed 16 Apr 2014, Mestalla (Valencia): Barcelona 1-2 Real Madrid | UEFA.com report; HuffPost UK "Barcelona 1-2 Real Madrid"; NBC Sports; FC Barcelona official report |
+| Di María scored first for Real (11'); Bartra headed the equaliser from Xavi's corner (68' per Eurosport/TNT, 65' per realmadrid.com → we only show "1-1", no minute) | Eurosport live commentary; Fox Sports; realmadrid.com "Cup Champions" |
+| Bale's winner came in the 85th minute → 2-1 | UEFA.com ("85th-minute strike"); RTVE video description ("a los 85 minutos"); NBC Sports |
+| He got the ball around the halfway line on the left; Bartra bumped him out of play; Bale ran off the pitch around Bartra and came back on ahead of him | Bleacher Report reaction piece ("bumped off the ball and out of bounds by Marc Bartra, then recovered"); Planet Football "Anatomy of a goal"; SportBible ("swerve off the pitch to beat Bartra"); RTVE ("escapada por la banda izquierda") |
+| Finish: low, through goalkeeper José Manuel Pinto's legs | UEFA.com ("poked through Pinto's legs"); Irish Times/Guardian ("nudged it through Jose Pinto's legs"); RTVE ("batió por bajo a José Manuel Pinto") |
+| Kits: Real white 2013/14 (Fly Emirates), Bale #11 with yellow-orange boots; Barça blue-garnet stripes (Qatar Airways), Bartra #15; Pinto black GK kit #13 | Match thumbnails (Real Madrid channel yWVrolNQ4RU, ck3khRePgEs; FullestArtist84 OLSJ0VG_zqc) |
+| Real's 19th Copa del Rey; Ancelotti's first trophy at Real | UEFA.com (19th); Fox Sports / IBTimes (Ancelotti's first trophy) |
+
+Not used (could not verify with 2 sources): any exact run distance in metres, the speed of the run, quotes.
+
+## Invented (cartoon acting, order of real events kept)
+Exaggerated speed, Bartra's "where did he go?" look-around, running past the photographers and the ball boys behind the line, the GPS "recalculating route" gag, Pinto looking back between his own legs, slow motion, camera moves.
