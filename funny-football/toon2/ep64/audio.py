@@ -100,7 +100,7 @@ CUES = [
  (T['STILL'], 'callback: whoosh in', lambda t: m.whoosh(t, .3, .16, True, -.3)),
  (T['STILL'] + .55, 'header memory: thud', lambda t: m.thud(t, .22)),
  (T['STILL'] + 1.8, 'still recalculating ticks', lambda t: gps_tick(t, 4, .07)),
- (T['STILL'] + 2.2, 'sad trombone', lambda t: m.fail_horn(t, .12)),
+ (T['STILL'] + 1.9, 'sad trombone', lambda t: m.fail_horn(t, .12)),
  (T['SPREAD'] + .15, 'bullet time: heartbeat', lambda t: [m.thump(t + j * .625, .32) for j in range(2)] + [m.thump(t + j * .625 + .2, .22) for j in range(2)]),
  (T['SPREAD'] + .12, 'bullet time: slow whoosh', lambda t: m.whoosh(t, .7, .12, False, 0)),
  (T['SPREAD'] + .5, 'shop open: bell', lambda t: m.ding(t, 1175, .12, .2)),
