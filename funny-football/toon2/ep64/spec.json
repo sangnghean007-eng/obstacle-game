@@ -1,5 +1,5 @@
 {
- "version": "v3 THE LONG WAY ROUND (owner 10 Dec on v2: 'Chưa đủ đã nư': shorter map, bullet-time nutmeg, goal shockwave, Bartra copycat locked out)",
+ "version": "v4 THE LONG WAY ROUND (owner 10 Dec on v3: 'Hình ảnh còn bình thường quá chưa phải châm biếm biếm họa phóng đại vui nhộn': all three characters redrawn as extreme caricatures: bobble heads, bulging eyes, rubber limbs, tongue out, spiral eyes)",
  "logline": "1-1, 85th minute of a cup final: Bartra bumps Bale out of play, Bale runs round him OFF the pitch, comes back on ahead and pokes it through Pinto's legs. 2-1.",
  "format": "goal remake: one real goal retold beat by beat, multi-shot, with a GPS 'recalculating route' running gag",
  "set": "Mestalla at night: top-down map with a GPS route, side-on race on two lanes (the pitch and the strip outside it with a ball boy, TV camera, bottles and a photographer), Bartra close-up, the finish from behind Bale and a LEG CAM from behind the goal",
@@ -67,8 +67,8 @@
  ],
  "meme_frame": "7.1-8.6: Bartra squashed on an invisible wall at the touchline while Bale runs past outside the pitch (also the cover)",
  "hook_frame0": "frozen frame: Bale outside the white line, circled in red, 'WATCH WHERE HE RUNS', pause icon",
- "style": "fullbody-caricature-two-lane-race-goal-remake",
- "prev_style": "fullbody-caricature-multishot-goal-remake",
+ "style": "extreme-bobblehead-caricature-two-lane-race-goal-remake",
+ "prev_style": "fullbody-caricature-two-lane-race-goal-remake",
  "probes": [
   {
    "beat": "hook",

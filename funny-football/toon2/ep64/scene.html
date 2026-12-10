@@ -19,9 +19,9 @@ window.T = T; window.DURATION = T.END;
 // ---------------------------------------------------------------- sprites
 const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
 const jobs = [];
-for (let f = 1; f <= 14; f++) jobs.push(load('ba' + f, `../cast/extra64/frames2/bale/${String(f).padStart(2, '0')}.png`));
-for (let f = 1; f <= 10; f++) jobs.push(load('bt' + f, `../cast/extra64/frames2/bartra/${String(f).padStart(2, '0')}.png`));
-for (let f = 1; f <= 6; f++) jobs.push(load('pi' + f, `../cast/extra64/frames2/pinto/${String(f).padStart(2, '0')}.png`));
+for (let f = 1; f <= 14; f++) jobs.push(load('ba' + f, `../cast/extra64/frames3/bale/${String(f).padStart(2, '0')}.png`));
+for (let f = 1; f <= 10; f++) jobs.push(load('bt' + f, `../cast/extra64/frames3/bartra/${String(f).padStart(2, '0')}.png`));
+for (let f = 1; f <= 6; f++) jobs.push(load('pi' + f, `../cast/extra64/frames3/pinto/${String(f).padStart(2, '0')}.png`));
 window.CAST_READY = Promise.all([...jobs, document.fonts.load('40px Bangers')]);
 LIFE.init(ctx, IM);
 // draw a sprite: bottom-centre at (x, y); o: {flip, rot, a, sx, sy, sh (shadow width factor), gy (ground y)}
@@ -162,7 +162,7 @@ function raceShot(t, freeze) { const tt = freeze ?? t, s = tt - T.RACE, scroll =
   const shk = Math.abs(decay(tt, T.BUMP, 8, 6)) * 22 + Math.abs(decay(tt, T.WALL, 8, 6)) * 16; ctx.translate(Math.sin(tt * 97) * shk, Math.cos(tt * 83) * shk);
   raceBG(tt, cs, 900); lanes(tt, cs);
   const off = k01(tt, T.OFF, T.OFF + .35), on = k01(tt, T.BACK, T.BACK + .35), lane = eOut(off) * (1 - eIO(on));
-  const by = lerp(GP, GO, lane), bsc = lerp(2.0, 2.45, lane), bob = Math.abs(Math.sin(s * 14 * Math.PI / 6)) * 12;
+  const by = lerp(GP, GO, lane), bsc = lerp(2.35, 2.8, lane), bob = Math.abs(Math.sin(s * 14 * Math.PI / 6)) * 12;
   let bk = baleRun(s), bxp = 560 + Math.sin(s * 1.7) * 12 + lag;
   if (tt >= T.KNOCK && tt < T.BUMP) bk = 'ba8';
   if (tt >= T.GRIN && tt < T.GRIN + .5) bk = 'ba9';
@@ -171,14 +171,14 @@ function raceShot(t, freeze) { const tt = freeze ?? t, s = tt - T.RACE, scroll =
   else bx = lerp(930, bxp + 150, eIO(k01(tt, T.BACK, T.BACK + .6)));
   ball(bx, GP - 34, 34, scroll / 34, { shadowY: GP });
   // Bartra: catches up, bumps, follows to the line… and stops dead at an invisible wall. Then runs on, far behind.
-  let tk = 'bt' + (1 + Math.floor(s * 13) % 6), tx = lerp(130, 400, eIO(k01(tt, T.RACE, T.KNOCK))), ty = GP - 20, tsc = 1.95, pinned = false;
+  let tk = 'bt' + (1 + Math.floor(s * 13) % 6), tx = lerp(130, 400, eIO(k01(tt, T.RACE, T.KNOCK))), ty = GP - 20, tsc = 2.3, pinned = false;
   if (tt >= T.OFF && tt < T.WALL) { tx = lerp(430, 470, k01(tt, T.OFF, T.WALL)); ty = lerp(GP - 20, TL - 40, eIn(k01(tt, T.OFF, T.WALL))); }
-  if (tt >= T.WALL && tt < T.WALL + 1.1) { const csW = (T.WALL - T.RACE) * 1500; tk = 'bt8'; tx = 470 + csW - cs; ty = TL - 40; tsc = 2.2; pinned = true; }
+  if (tt >= T.WALL && tt < T.WALL + 1.1) { const csW = (T.WALL - T.RACE) * 1500; tk = 'bt8'; tx = 470 + csW - cs; ty = TL - 40; tsc = 2.5; pinned = true; }
   if (tt >= T.WALL + 1.1) tx = lerp(-260, 150, eIO(k01(tt, T.SCENIC, T.BACK))); if (tt >= T.BACK) tx = lerp(150, -260, eIn(k01(tt, T.BACK, T.LOST)));
   const together = tt >= T.BUMP && tt < T.OFF;
   if (!together) { spr(tk, tx, ty - (pinned ? 0 : Math.abs(Math.sin(s * 13 * Math.PI / 3)) * 10), tsc, { gy: ty, sx: pinned ? 1.06 : 1, sy: pinned ? .97 : 1 }); if (pinned) { glass(tx, tt); stars(tx, ty - 470, tt, 90, 4); } }
   for (const [k, wx, ts] of PROPS) { const x = wx - cs * 1.25; if (x > -300 && x < W + 300) prop(k, x, tt, ts); }
-  if (together) { spr('bt7', 520, GP, 2.15, { gy: GP }); LIFE.dust(560, GP, tt, T.BUMP, 12, 140); }
+  if (together) { spr('bt7', 520, GP, 2.45, { gy: GP }); LIFE.dust(560, GP, tt, T.BUMP, 12, 140); }
   else { if (tt > T.OFF && tt < T.BACK + .5) smear(bk, bxp, by - bob, bsc, 240, 3);
     spr(bk, bxp, by - bob, bsc, { gy: by }); if (tt >= T.BACK && tt < T.BACK + .5) LIFE.dust(bxp, GP, tt, T.BACK + .1, 14, 160); }
   ctx.save(); for (let i = 0; i < 26; i++) { const y = 900 + rnd(i) * 900, x = ((rnd(i + 1) * 2400 - cs * 2.2) % 2400 + 2400) % 2400 - 600, l = 160 + rnd(i + 2) * 320;

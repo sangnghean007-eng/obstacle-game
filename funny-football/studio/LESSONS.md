@@ -103,3 +103,7 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 ## Ep64 v3
 - cue: owner "Chưa đủ đã nư" on v2
 - lesson: "đã" = payoff. A gag planted early must come back bigger at the end and reverse on its victim (the wall that kept Bartra on the pitch locks him out); the climax needs a held breath before release (bullet time + heartbeat + silence, then shockwave + confetti + roar). Dead air (2.7 s of map dots) kills it: cut to ≤1.6 s.
+## Ep64 v4
+- cue: owner "Hình ảnh còn bình thường quá chưa phải châm biếm biếm họa phóng đại vui nhộn" on v3
+- lesson: "caricature" for this owner means proportions and faces pushed to cartoon extremes (head ≈ 1/3 of the body, bulging eyes, huge tongue, spiral eyes, rubber limbs, big gloves/boots), not a realistic athlete with a slightly big head. Prompt the pose sheets that way from the start; an image edit of an existing sheet with "same poses, same cells, extreme caricature style" keeps the frame order and costs 209 credits.
+- lesson: code-side "big head" (cutting the sprite at the neck and scaling) shows a seam across shoulders and arms: don't.
