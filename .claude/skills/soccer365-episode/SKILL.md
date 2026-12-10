@@ -50,6 +50,8 @@ ffmpeg -y -i /tmp/claude-0/c.mp4 -c:v copy -af "loudnorm=I=-14:TP=-2:LRA=11,ares
 python3 qa.py epNN/release/<name>-9x16.mp4      # must print QA PASS (15–30 s)
 ```
 
+- **Viewer self-score** (owner 10 Dec: "6/10 mà bạn vẫn làm là sao"): on a contact sheet of the FINAL mp4, score hook_3s / funny / clear_without_sound / share honestly in spec.json `viewer_score` (each ≥8 with a reason). Below 8 → fix and re-render. post_gate blocks Ep63+ otherwise.
+
 ## 6. Records + posts + ship
 - **Posts must pass `python3 funny-football/studio/post_gate.py toon2/epNN/release/POSTS.md`** (a PreToolUse hook also blocks SendUserFile on failure). When the owner corrects a post, add a CHECK to post_gate.py — a note alone is not enough.
 - Update `studio/EPISODES.csv` (one row), `GAG_BANK.md`, `spec.json`; posts in `epNN/release/POSTS.md` (YouTube title + 3 hashtags incl. #shorts, description, tags, settings; TikTok; Instagram + alt text + pinned comment; X ≤280; Facebook short lines; a single "Cartoon parody" line — owner 30 Nov: "Không ai mượn ghi là hư cấu đâu, mọi người hiểu mà": NO "invented"/"fictional"/"imaginary" labels and no on-screen "real quote" tags; keep only the tiny "Cartoon parody" corner text + one "Cartoon parody" line per post as the platform-impersonation shield).

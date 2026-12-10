@@ -93,6 +93,17 @@ def check(path):
     if ep and int(ep.group(1)) >= 48 and os.path.exists(scene):
         sc = open(scene).read(); m_ = re.search(r'function scorebug\(t\)(.*?)\n(?:function|const) ', sc, re.S)
         if m_: sizes = [int(x) for x in re.findall(r'(\d+)px', m_.group(1))]; need(sizes and max(sizes) >= 110, f'score bug too small (largest font {max(sizes) if sizes else 0}px, need ≥110px)')
+    # viewer score (owner 10 Dec: "6/10 mà bạn vẫn làm là sao") — from Ep63 on, spec.json must hold an honest self-score of the FINAL render,
+    # every axis ≥ 8 with a reason, scored on a contact sheet made from the released mp4 (the sheet must be newer than the mp4)
+    if ep and int(ep.group(1)) >= 63:
+        import json, glob
+        epd = os.path.dirname(os.path.dirname(os.path.abspath(path))); spp = os.path.join(epd, 'spec.json')
+        vs = (json.load(open(spp)).get('viewer_score') or {}) if os.path.exists(spp) else {}
+        for ax in ('hook_3s', 'funny', 'clear_without_sound', 'share'):
+            v = vs.get(ax) or {}; sc_ = v.get('score', 0) if isinstance(v, dict) else 0
+            need(sc_ >= 8 and isinstance(v, dict) and len(v.get('why', '')) >= 20, f'viewer_score.{ax} = {sc_} (need ≥8 with a reason in spec.json; below 8 → fix the weakest part and re-render, do not ship)')
+        mp4s = glob.glob(os.path.join(os.path.dirname(os.path.abspath(path)), '*-9x16.mp4')); sh = os.path.join(epd, vs.get('sheet', '') or 'missing')
+        need(mp4s and os.path.exists(sh) and os.path.getmtime(sh) >= max(os.path.getmtime(m) for m in mp4s), 'viewer_score not made on the final render (viewer_score.sheet must be a contact sheet newer than the released mp4)')
     for sec in ('YouTube Shorts', 'TikTok', 'Instagram'):
         b = section(md, sec)
         if b and ep and int(ep.group(1)) >= 41: need('follow' in b.lower(), f'{sec} caption has no follow ask')

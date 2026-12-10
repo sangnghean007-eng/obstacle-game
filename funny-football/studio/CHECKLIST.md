@@ -78,3 +78,10 @@ Every item below came from an owner complaint. They are applied by default, neve
 - **No white gaps:** after cutting any sheet run `python3 cast/art_check.py <frames dir>` and LOOK at the sheet; clear every real gap
   (between legs, arm and body, fingers) to transparent. Check on a coloured background, never on white.
 - Prompt every new sheet on a flat mid-grey or green background, not white, so the cut-out leaves no white islands.
+
+## Viewer self-score gate (owner 10 Dec: "6/10 mà bạn vẫn làm là sao")
+- Never ship an episode I would score below 8. After the FINAL render, make a contact sheet from the released mp4
+  (`node toon2/snap.js` is for the scene; for the mp4 use ffmpeg tile), watch it as a stranger with no sound, and write in spec.json:
+  `"viewer_score": {"sheet": "release/qa/final_sheet.jpg", "hook_3s": {"score": N, "why": "..."}, "funny": {...}, "clear_without_sound": {...}, "share": {...}}`.
+- Any axis < 8 → name the weakest part, fix it, re-render, re-score. post_gate.py blocks Ep63+ without this (sheet must be newer than the mp4).
+- Score honestly: if I would tell the owner "6/10" when asked, the number in spec.json is 6.
