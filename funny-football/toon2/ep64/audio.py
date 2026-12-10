@@ -11,8 +11,8 @@ from mix import Desk
 from fx2 import Mix2
 from narrate import say
 # ---------- timeline (copy of `const T` in scene.html)
-T = dict(COLD=0, REW=1.3, MAP=1.85, GPS=3.1, RACE=4.6, KNOCK=6.0, BUMP=6.3, OFF=6.75, WALL=7.05, SCENIC=8.7, GRIN=10.05, BACK=10.6, LOST=11.6, TIRED=12.7,
-         SHOT=13.9, RUSH=14.2, SPREAD=14.8, POKE=15.15, NET=16.05, CELE=17.7, SCREAM=18.7, REV=20.5, STILL=22.7, Q=24.2, END=28.0)
+T = dict(COLD=0, REW=1.3, MAP=1.85, GPS=2.5, RACE=3.4, KNOCK=4.8, BUMP=5.1, OFF=5.55, WALL=5.85, SCENIC=7.5, GRIN=8.85, BACK=9.4, LOST=10.4, TIRED=11.5,
+         SHOT=12.7, RUSH=13.0, SPREAD=13.6, POKE=14.55, NET=15.45, CELE=17.1, SCREAM=18.1, REV=19.9, STILL=22.1, LOCK=23.3, Q=25.1, END=28.9)
 def _eio(k): k = min(1, max(0, k)); return k * k * (3 - 2 * k)
 TPASS = next(T['POKE'] + i * .002 for i in range(2000) if _eio((i * .002) / (T['NET'] - T['POKE'])) >= (-2.8 + 5.0) / (1.85 + 5.0))
 NC0, NC1 = T['NET'] - .62, T['NET'] + .85
@@ -23,8 +23,8 @@ song = Song('latin', bpm=124, key='E', minor=True, seed=6481).form([('intro', 2)
 st = song.render(); L = min(len(st['drums']), N); stems = {k: np.zeros(N) for k in st}
 for k in st: stems[k][:L] = st[k][:L]
 G = [(0, .15), (T['REW'], .15), (T['MAP'], .5), (T['GPS'], .35), (T['RACE'] - .05, .4), (T['RACE'], 1.0), (T['BUMP'], .6), (T['OFF'], 1.05), (T['WALL'] - .02, 1.05), (T['WALL'], .2), (T['WALL'] + 1.05, .2), (T['WALL'] + 1.1, 1.05),
-     (T['LOST'] - .05, 1.0), (T['LOST'], .3), (T['SHOT'] - .05, .3), (T['SHOT'], .6), (T['POKE'] - .05, .6), (T['POKE'], 0), (T['NET'] - .02, 0), (T['NET'], 1.05),
-     (T['CELE'], .9), (T['REV'], .7), (T['STILL'], .55), (T['Q'], .75), (D - .3, .7), (D, 0)]
+     (T['LOST'] - .05, 1.0), (T['LOST'], .3), (T['SHOT'] - .05, .3), (T['SHOT'], .6), (T['SPREAD'], .6), (T['SPREAD'] + .15, .1), (T['POKE'] - .05, .1), (T['POKE'], 0), (T['NET'] - .02, 0), (T['NET'], 1.05),
+     (T['CELE'], .9), (T['REV'], .7), (T['STILL'], .8), (T['LOCK'] - .02, .8), (T['LOCK'], .15), (T['Q'] - .05, .15), (T['Q'], .75), (D - .3, .7), (D, 0)]
 gate = np.interp(k_, [p[0] for p in G], [p[1] for p in G])
 slow = ((k_ >= T['LOST']) & (k_ < T['SHOT'])).astype(float)
 for k in stems:
@@ -61,7 +61,7 @@ CUES = [
  (T['WALL'] + .1, 'crowd laughs at the wall', lambda t: m.crowd(t, 'laugh', 1.4, .12, -.3)),
  (T['WALL'] + 1.08, 'camera catches up: whip', lambda t: m.whip(t, .3, .3)),
  (T['SCENIC'] + .9, 'tv camera crashes: clang', lambda t: (m.clang(t, .2, .3), m.thud(t + .2, .25))),
- (9.82, 'hot dogs fly: pops', lambda t: [m.pop(t + j * .07, .1, 700 + 90 * j, .2 * (j % 3 - 1)) for j in range(6)]),
+ (T['SCENIC'] + 1.12, 'hot dogs fly: pops', lambda t: [m.pop(t + j * .07, .1, 700 + 90 * j, .2 * (j % 3 - 1)) for j in range(6)]),
  (TPASS, 'shop doorbell: ding', lambda t: m.ding(t, 1568, .2, .2)),
  (TPASS + .18, 'second ding', lambda t: m.ding(t, 1318, .14, .2)),
  (T['GPS'], 'gps recalculating ticks', lambda t: gps_tick(t, 6, .08)),
@@ -72,9 +72,9 @@ CUES = [
  (T['BUMP'] + .05, 'crowd oooh', lambda t: m.crowd(t, 'gasp', 1.2, .1, 0)),
  (T['OFF'], 'off the pitch: slide whistle', lambda t: m.slide_whistle(t, False, .45, .14, -.2)),
  (T['OFF'] + .4, 'what?! record scratch', lambda t: m.record_scratch(t, .12)),
- (8.32, 'ball boy ducks: squeak', lambda t: m.squeak(t, .18, .2)),
- (8.82, 'tv camera wobble: spring', lambda t: m.spring(t, .18)),
-  (9.32, 'photographer flash: pop', lambda t: m.pop(t, .16, 1200, .4)),
+ (T['SCENIC'] - .38, 'ball boy ducks: squeak', lambda t: m.squeak(t, .18, .2)),
+ (T['SCENIC'] + .12, 'tv camera wobble: spring', lambda t: m.spring(t, .18)),
+  (T['SCENIC'] + .62, 'photographer flash: pop', lambda t: m.pop(t, .16, 1200, .4)),
  (T['GRIN'], 'grin: sparkle', lambda t: m.sparkle(t, .6, .08)),
  (T['BACK'], 'back on: zip', lambda t: m.zip(t, .18, True)),
  (T['BACK'] + .1, 'crowd roars', lambda t: m.crowd(t, 'cheer', 1.4, .14, .4)),
@@ -100,11 +100,20 @@ CUES = [
  (T['SCREAM'] + .05, 'crowd chant', lambda t: m.crowd(t, 'cheer', 1.8, .12, .2)),
  (T['REV'], 'trophy: sparkle', lambda t: m.sparkle(t, 1.0, .1)),
  (T['REV'] + .35, 'stamp: clang', lambda t: m.clang(t, .22, 0)),
- (T['STILL'], 'still recalculating ticks', lambda t: gps_tick(t, 6, .07)),
- (T['STILL'] + .3, 'bartra whimpers: slide whistle', lambda t: m.slide_whistle(t, False, .5, .08, -.3)),
+ (T['STILL'], 'copycat: whoosh in', lambda t: m.whoosh(t, .3, .16, True, -.3)),
+ (T['STILL'] + .2, 'recalculating ticks', lambda t: gps_tick(t, 4, .07)),
+ (T['STILL'] + .95, 'my turn: spring', lambda t: m.spring(t, .14)),
+ (T['LOCK'] - .35, 'cuts back in: zip', lambda t: m.zip(t, .16, True)),
+ (T['LOCK'], 'locked out: bonk + glass', lambda t: (m.bonk(t, .5, 0), m.squeak(t + .12, .2, 0), m.squeak(t + .45, .12, 0))),
+ (T['LOCK'] + .1, 'crowd howls', lambda t: m.crowd(t, 'laugh', 1.4, .15, .2)),
+ (T['LOCK'] + .5, 'sad trombone', lambda t: m.fail_horn(t, .12)),
+ (T['SPREAD'] + .15, 'bullet time: heartbeat', lambda t: [m.thump(t + j * .625, .32) for j in range(2)] + [m.thump(t + j * .625 + .2, .22) for j in range(2)]),
+ (T['SPREAD'] + .12, 'bullet time: slow whoosh', lambda t: m.whoosh(t, .7, .12, False, 0)),
+ (T['SPREAD'] + .5, 'shop open: bell', lambda t: m.ding(t, 1175, .12, .2)),
  (T['Q'], 'route draws: xylo rise', lambda t: m.xylo_rise(t, .12)),
  (T['Q'] + .6, 'question ding', lambda t: m.ding(t, 1318, .16, 0)),
 ]
+CUES += [(T['STILL'] + .15 + j * .24, 'copycat steps', (lambda t: step(t, .09, -.1))) for j in range(int((T['LOCK'] - T['STILL'] - .5) / .24))]
 CUES += [(T['RACE'] + .2 + j * .24, 'footsteps', (lambda t: step(t, .1, .1))) for j in range(int((T['LOST'] - T['RACE'] - .4) / .24))]
 CUES += [(T['GPS'] + .2, 'HOOK route: map', lambda t: hook(t, .2)), (T['OFF'] + .5, 'HOOK route: off', lambda t: hook(t, .18)),
          (T['BACK'] + .2, 'HOOK route: found', lambda t: hook(t, .2)), (T['NET'] + .15, 'HOOK route: net', lambda t: hook(t, .24)),
@@ -116,6 +125,7 @@ NARR = [(.05, T['REW'] + .25, "Watch where he runs.", 1.0),
         (T['WALL'] + .05, T['SCENIC'] + .05, "Most players stop at the line.", 1.0),
         (T['SCENIC'] + .15, T['BACK'] + .2, "Gareth Bale took the scenic route.", 1.0),
         (T['REV'] + .3, T['STILL'] - .05, "Nineteenth Copa del Rey.", 1.0),
+        (T['LOCK'] + .2, T['Q'] - .05, "Some routes are one way.", 1.0),
         (T['Q'] + .35, D - .8, "Best goal in a final? Yes or no.", 1.0)]
 def fit_line(t0, tmax, line, voice, sp):
     for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3) if x > sp]:

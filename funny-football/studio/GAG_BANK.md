@@ -368,3 +368,5 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U291 | The camera politely stays on the squashed defender while the winger sprints out of frame, then whips off to catch up (Ep64 v2) | misdirection / fourth wall | L |
 | U292 | Props outside the line escalate: ball boy ducks, TV tripod falls over, photographer flash, hot-dog vendor's hot dogs fly (Ep64 v2) | escalation | L |
 | U293 | The keeper's spread legs become a shop door: OPEN sign, the ball goes through, it flips to COME AGAIN with a doorbell ding (Ep64 v2) | visual pun / sound gag | XL |
+| U294 | Callback: the rule-following defender copies the winger's off-pitch run ('MY TURN.') and splats on the same invisible wall from outside: locked out (Ep64 v3) | callback / reversal | XL |
+| U295 | Bullet time 0.25x with a heartbeat on the keeper's spread legs: 'LEGS OPEN…' becomes 'SHOP'S OPEN.' (Ep64 v3) | visual pun / suspense | M |

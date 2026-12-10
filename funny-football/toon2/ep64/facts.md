@@ -18,3 +18,4 @@ Exaggerated speed, Bartra's "where did he go?" look-around, running past the pho
 
 ### v2 additions (all cartoon gags, none presented as real)
 An invisible glass wall on the touchline that only Bartra bumps into ("RULES ARE RULES"), the camera staying on Bartra while Bale runs out of frame, a TV tripod tipping over, a hot-dog vendor throwing his hot dogs, and an "OPEN" / "COME AGAIN" shop sign between Pinto's legs with a doorbell ding. Real fact kept: Bartra stayed on the pitch while Bale went round him outside the line.
+v3 additions (cartoon only): slow-motion "SHOP'S OPEN." before the nutmeg; after the trophy card Bartra copies Bale's off-pitch run and is locked out by the invisible wall. Bartra never did this; it is a clear end-of-video joke.

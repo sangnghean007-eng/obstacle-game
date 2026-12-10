@@ -13,8 +13,8 @@ const k01 = (t, a, b) => clamp((t - a) / (b - a)), decay = (t, a, f = 9, d = 6) 
 const FONT = '"Bangers","Impact",sans-serif', INK = '#15110d', GOLD = '#ffcf3a', GAR = '#a50044', BLU = '#004d98', NAVY = '#1b2a55', TEAL = '#0f4c46';
 function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 // ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
-const T = { COLD: 0, REW: 1.3, MAP: 1.85, GPS: 3.1, RACE: 4.6, KNOCK: 6.0, BUMP: 6.3, OFF: 6.75, WALL: 7.05, SCENIC: 8.7, GRIN: 10.05, BACK: 10.6, LOST: 11.6, TIRED: 12.7,
-  SHOT: 13.9, RUSH: 14.2, SPREAD: 14.8, POKE: 15.15, NET: 16.05, CELE: 17.7, SCREAM: 18.7, REV: 20.5, STILL: 22.7, Q: 24.2, END: 28.0 };
+const T = { COLD: 0, REW: 1.3, MAP: 1.85, GPS: 2.5, RACE: 3.4, KNOCK: 4.8, BUMP: 5.1, OFF: 5.55, WALL: 5.85, SCENIC: 7.5, GRIN: 8.85, BACK: 9.4, LOST: 10.4, TIRED: 11.5,
+  SHOT: 12.7, RUSH: 13.0, SPREAD: 13.6, POKE: 14.55, NET: 15.45, CELE: 17.1, SCREAM: 18.1, REV: 19.9, STILL: 22.1, LOCK: 23.3, Q: 25.1, END: 28.9 };
 window.T = T; window.DURATION = T.END;
 // ---------------------------------------------------------------- sprites
 const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
@@ -140,7 +140,7 @@ function lanes(t, scroll) {   // near touchline + the strip outside the pitch (d
   ctx.font = `400 40px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.textAlign = 'left'; const ox = ((-scroll * 1.25) % 900 + 900) % 900 - 300;
   for (let i = 0; i < 3; i++) { ctx.fillText('PITCH ▲', ox + i * 900, TL - 24); ctx.fillText('▼ NOT THE PITCH', ox + i * 900 + 420, TL + 52); } }
 function baleRun(s) { return 'ba' + (1 + Math.floor(s * 14) % 6); }
-const PROPS = [['boy', 8.35], ['tv', 8.85], ['snap', 9.35], ['vendor', 9.85]].map(([k, ts]) => [k, 560 + 1.25 * 1500 * (ts - T.RACE), ts]);
+const PROPS = [['boy', T.SCENIC - .35], ['tv', T.SCENIC + .15], ['snap', T.SCENIC + .65], ['vendor', T.SCENIC + 1.15]].map(([k, ts]) => [k, 560 + 1.25 * 1500 * (ts - T.RACE), ts]);
 function prop(k, x, t, ts) { const near = clamp(1 - Math.abs(x - 600) / 260), duck = eOut(near), y = GO - 40, q = t - ts;
   if (k === 'boy') person(x, y, 1.2, duck, '#ff8a1e', t, k);
   if (k === 'snap') { person(x, y, 1.15, duck, '#cfd6e0', t, k); if (q > -.05 && q < .5) { const a = 1 - clamp((q + .05) / .55); const g = ctx.createRadialGradient(x - 90, y - 220, 0, x - 90, y - 220, 420); g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - 520, y - 640, 860, 860); } }
@@ -152,7 +152,7 @@ function prop(k, x, t, ts) { const near = clamp(1 - Math.abs(x - 600) / 260), du
     ctx.fillStyle = '#ff3b3b'; ctx.beginPath(); ctx.arc(-60, -280, 9, 0, 7); ctx.fill(); ctx.font = `400 44px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('TV', -10, -228); ctx.restore(); if (tip > 1.3) LIFE.dust(x + 200, y, t, ts + .25, 10, 140); }
   if (duck > .4 && k !== 'tv') word('!', x + 40, GO - 420, duck, '#ff5a5a', 110, .1); }
 function lagAt(tt) { return tt >= T.WALL && tt < T.WALL + 1.1 ? 1300 * eIO(k01(tt, T.WALL, T.WALL + 1.0)) : 0; }   // camera holds on Bartra while Bale runs out of frame
-function glass(x, tt) { const k = k01(tt, T.WALL - .05, T.WALL + .05); if (k <= 0) return; ctx.save(); ctx.globalAlpha = k;
+function glass(x, tt, t0 = T.WALL, base = TL) { const k = k01(tt, t0 - .05, t0 + .05); if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.translate(0, base - TL);
   ctx.fillStyle = 'rgba(190,225,255,.16)'; ctx.fillRect(x - 330, TL - 560, 660, 560); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 5; ctx.strokeRect(x - 330, TL - 560, 660, 560);
   ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 14; for (const o of [-220, -150, 160]) { ctx.beginPath(); ctx.moveTo(x + o, TL - 520); ctx.lineTo(x + o + 120, TL - 380); ctx.stroke(); }
   ctx.fillStyle = 'rgba(255,255,255,.28)'; for (const [dx, dy] of [[-170, -330], [170, -330], [0, -420]]) { ctx.beginPath(); ctx.ellipse(x + dx, TL + dy, 46, 30, 0, 0, 7); ctx.fill(); }
@@ -267,7 +267,15 @@ function shotShot(t) { if (t >= NC0 && t < NC1) return legCam(t);
   if (t >= T.POKE && t < T.POKE + .22) { ctx.save(); const q = (t - T.POKE) / .22, b0 = c.P(...SHOTP.from); ctx.strokeStyle = `rgba(255,240,180,${1 - q})`; ctx.lineWidth = 8; for (let i = 0; i < 9; i++) { const a = -2.6 + i * .3; ctx.beginPath(); ctx.moveTo(b0[0] + Math.cos(a) * 50, b0[1] + Math.sin(a) * 50); ctx.lineTo(b0[0] + Math.cos(a) * (90 + 110 * q), b0[1] + Math.sin(a) * (90 + 110 * q)); ctx.stroke(); } ctx.restore(); }
   ctx.restore();
   if (t < T.POKE) tag('PINTO', 560, 760, k01(t, T.SHOT + .2, T.SHOT + .4), '#222', 54);
-  if (t >= T.SPREAD - .1 && t < T.POKE + .1) word('LEGS OPEN…', 540, 560, k01(t, T.SPREAD - .1, T.SPREAD + .1), '#fff', 116, -.05);
+  const bt = k01(t, T.SPREAD + .1, T.SPREAD + .25) * (1 - k01(t, T.POKE - .05, T.POKE + .05));
+  if (bt > 0) { ctx.save(); ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = `rgba(128,128,128,${.75 * bt})`; ctx.fillRect(0, 0, W, H); ctx.restore();
+    ctx.fillStyle = `rgba(10,20,50,${.22 * bt})`; ctx.fillRect(0, 0, W, H); LIFE.vignette(.7 * bt);
+    const hb = Math.max(0, Math.sin((t - T.SPREAD) * 2 * Math.PI * 1.6)) ** 8; ctx.save(); ctx.strokeStyle = `rgba(255,70,70,${.5 * bt * hb})`; ctx.lineWidth = 30; ctx.strokeRect(15, 15, W - 30, H - 30); ctx.restore();
+    ctx.save(); ctx.globalAlpha = bt; ctx.font = `400 60px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('▶ 0.25×', 60, 300); ctx.restore(); }
+  if (t >= T.SPREAD - .1 && t < T.SPREAD + .5) word('LEGS OPEN…', 540, 560, k01(t, T.SPREAD - .1, T.SPREAD + .1) * (1 - k01(t, T.SPREAD + .4, T.SPREAD + .5)), '#fff', 116, -.05);
+  if (t >= T.SPREAD + .5 && t < T.POKE + .1) word("SHOP'S OPEN.", 540, 560, k01(t, T.SPREAD + .5, T.SPREAD + .62), GOLD, 130, .05);
+  if (t >= NC1 && t < NC1 + .7) { const q = (t - NC1) / .7; ctx.save(); ctx.strokeStyle = `rgba(255,220,90,${1 - q})`; ctx.lineWidth = 40 * (1 - q) + 4; ctx.beginPath(); ctx.arc(540, 1000, 80 + 1100 * eOut(q), 0, 7); ctx.stroke(); ctx.restore(); }
+  if (t >= NC1) LIFE.confetti(t, NC1 + .05, 70, ['#ffffff', '#ffcf3a', '#f4f1e8']);
   if (t >= NC1) { word('GOAL!', 540, 470, k01(t, NC1, NC1 + .18), GOLD, 210, -.07);
     const k = k01(t, NC1 + .2, NC1 + .45); if (k > 0) { ctx.save(); ctx.translate(540, 690); ctx.scale(eBack(k), eBack(k)); ctx.font = `400 130px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
       ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.strokeText('2-1', 0, 0); ctx.fillStyle = '#fff'; ctx.fillText('2-1', 0, 0); ctx.restore(); } } }
@@ -295,10 +303,21 @@ function revShot(t) { const s = t - T.REV; ctx.save(); LIFE.push(t, T.REV, T.Q, 
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 70px ${FONT}`; ctx.fillStyle = '#fff'; ctx.globalAlpha = k01(s, .2, .4); ctx.fillText('REAL MADRID', 540, 400); ctx.restore();
     word('19TH COPA DEL REY', 540, 540, k01(s, .35, .55), GOLD, 96, -.03);
     spr('pi6', 820, 1760, 2.3, { gy: 1760 }); spr('bt10', 230, 1760, 3.6, { gy: 1760, a: .9 }); }
-  else { const q = t - T.STILL; spr('pi6', 820, 1760, 2.3, { gy: 1760 }); spr('bt10', 400, 1780, 5.2 * (1 + .015 * Math.sin(t * 6)), { gy: 1780 });
-    gps(400, 760, k01(q, 0, .25), 'STILL RECALCULATING…', t, false, 50);
-    word('BARTRA, LATER…', 540, 470, k01(q, .1, .3), '#fff', 110, -.04); }
+  else { ctx.restore(); return copycat(t); }
   ctx.restore(); LIFE.vignette(.4); }
+// =====================================================================================  SHOT F2 · callback: Bartra tries the scenic route… and is locked out
+function copycat(t) { const q = t - T.STILL, L = T.LOCK - T.STILL, run = Math.min(q, L), cs = run * 900;
+  ctx.save(); const shk = Math.abs(decay(t, T.LOCK, 8, 6)) * 22; ctx.translate(Math.sin(t * 97) * shk, Math.cos(t * 83) * shk);
+  const pz = 1 + .22 * eIO(k01(t, T.LOCK + .2, T.Q)); ctx.translate(560, 1300); ctx.scale(pz, pz); ctx.translate(-560, -1300);
+  raceBG(t, cs, 900); lanes(t, cs);
+  const up = eIn(k01(q, L - .35, L)), x = lerp(180, 560, eOut(k01(q, 0, L - .35))), y = lerp(GO, TL + 60, up), pinned = t >= T.LOCK;
+  if (!pinned) { const k = 'bt' + (1 + Math.floor(q * 13) % 6); smear(k, x, y, 2.8, 200, 3); spr(k, x, y - Math.abs(Math.sin(q * 13 * Math.PI / 3)) * 10, 2.8, { gy: y }); }
+  else { const sl = eIn(k01(t, T.LOCK + .3, T.Q)); spr('bt8', 560, TL + 60 + 50 * sl, 2.8, { gy: TL + 60 + 50 * sl, sx: 1.06 + .06 * sl, sy: .97 - .08 * sl, rot: .05 * Math.sin(t * 5) * sl }); glass(560, t, T.LOCK, TL + 60); stars(560, TL + 60 - 560, t, 90, 4); }
+  ctx.restore();
+  word('BARTRA, LATER…', 540, 470, k01(q, .05, .25) * (1 - k01(q, .9, 1.05)), '#fff', 110, -.04);
+  if (q > .95 && !pinned) word('MY TURN.', 540, 470, k01(q, .95, 1.1), GAR, 130, .05);
+  if (pinned) { word('BONK.', 540, 470, k01(t, T.LOCK, T.LOCK + .1), '#fff', 170, .08); tag('NOW HE CAN\'T GET BACK ON', 540, 1720, k01(t, T.LOCK + .3, T.LOCK + .45), GAR, 54); }
+  gps(540, 330, k01(q, .1, .3), pinned ? 'STILL RECALCULATING…' : 'RECALCULATING…', t, false, 46); }
 // =====================================================================================  SHOT G · the route traced (question)
 function questionShot(t) { const s = t - T.Q; ctx.save(); ctx.translate(540, 880); ctx.scale(1.25, 1.25); ctx.translate(-330, -600); pitchTop(); offZone(1);
   const upto = routeLine(eIO(k01(s, 0, 1.6)), GOLD, 12);
@@ -309,7 +328,7 @@ function questionShot(t) { const s = t - T.Q; ctx.save(); ctx.translate(540, 880
   band('BEST GOAL IN A CUP FINAL?', 190, k01(s, .6, .85), '#fff', 64);
   word('YES or NO 👇', 540, 330, k01(s, 1.0, 1.2), GOLD, 100, -.04); }
 // =====================================================================================  cold open: frozen with Bale OFF the pitch, then rewind
-function coldOpen(t) { const rew = k01(t, T.REW, T.MAP), FT = 8.45; const ft = rew > 0 ? lerp(FT, T.RACE + .2, eIn(rew)) : FT;
+function coldOpen(t) { const rew = k01(t, T.REW, T.MAP), FT = T.SCENIC - .25; const ft = rew > 0 ? lerp(FT, T.RACE + .2, eIn(rew)) : FT;
   const pz = 1 + .12 * eIO(k01(t, 0, T.REW)) * (1 - rew); ctx.save(); ctx.translate(560, 1500); ctx.scale(pz, pz); ctx.rotate(.015 * Math.sin(t * 2.2) * (1 - rew)); ctx.translate(-560, -1500);
   const b = raceShot(t, ft); ctx.restore();
   ctx.fillStyle = 'rgba(20,24,40,.3)'; ctx.fillRect(0, 0, W, H);

@@ -100,3 +100,6 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - lesson: props should escalate, not repeat (duck → topple → flash → hot dogs fly); and let the camera itself be a character (it stays on the victim while the hero leaves frame).
 - lesson: 2x Topaz upscale of the pose sheets (234 credits per sheet) plus reusing the old cut alpha makes close shots sharp without a new background removal.
 - evidence: ep64/release/qa/final_sheet.jpg · confidence: medium
+## Ep64 v3
+- cue: owner "Chưa đủ đã nư" on v2
+- lesson: "đã" = payoff. A gag planted early must come back bigger at the end and reverse on its victim (the wall that kept Bartra on the pitch locks him out); the climax needs a held breath before release (bullet time + heartbeat + silence, then shockwave + confetti + roar). Dead air (2.7 s of map dots) kills it: cut to ≤1.6 s.
