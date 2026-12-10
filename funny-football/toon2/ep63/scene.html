@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><title>THE RUN</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
-<script src="../cta2.js"></script><script src="../life.js"></script>
+<script src="../cta2.js"></script><script src="../life.js"></script><script src="../goal.js"></script>
 <script>
 // Ep63 v3 "THE RUN" (facts: ep63/facts.md, section v3). Arsenal 2-4 Real Madrid, UCL MD6, Wed 9 Dec 2026, Emirates. Mbappé's 19' solo goal, beat by beat:
 // Arsenal corner breaks down → Valverde's long ball → Mbappé one on one with Konsa from halfway → footrace, Konsa tugs the shirt →
@@ -179,46 +179,72 @@ function chopShot(t, freeze) { const tt = freeze ?? t, s = tt - T.CHOP;
   tag('KONSA', 330, 1720, k01(t, T.DAZED + .1, T.DAZED + .3), ARS, 54); }
 // =====================================================================================  SHOT D · the finish: left foot, far corner, past Raya
 const GL = 520, GR = 1040, GT = 1020, GB = 1360;   // goal mouth on screen
-function goalFrame(t, bulge) {
-  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 2.5;
-  const bxp = 990, byp = 1080, dep = 120, bu = (x, y) => { const d = Math.hypot(x - bxp, y - byp), w = bulge * 90 * Math.exp(-d * d / 26000); return [x + w * .55, y - w * .25]; };
-  for (let i = 0; i <= 22; i++) { const x = lerp(GL + dep, GR + dep, i / 22); ctx.beginPath(); for (let j = 0; j <= 16; j++) { const [px, py] = bu(x, lerp(GT - 50, GB - 20, j / 16)); ctx.lineTo(px, py); } ctx.stroke(); }
-  for (let j = 0; j <= 16; j++) { const y = lerp(GT - 50, GB - 20, j / 16); ctx.beginPath(); for (let i = 0; i <= 22; i++) { const [px, py] = bu(lerp(GL + dep, GR + dep, i / 22), y); ctx.lineTo(px, py); } ctx.stroke(); }
-  ctx.restore();
-  ctx.strokeStyle = '#fff'; ctx.lineWidth = 18; ctx.lineCap = 'square'; ctx.beginPath(); ctx.moveTo(GL, GB); ctx.lineTo(GL, GT); ctx.lineTo(GR, GT); ctx.lineTo(GR, GB); ctx.stroke();
-  ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(GL + 9, GB); ctx.lineTo(GL + 9, GT + 9); ctx.lineTo(GR - 9, GT + 9); ctx.stroke();
-  ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-80, GB + 4); ctx.lineTo(W + 80, GB - 10); ctx.stroke(); }
-function shotPath(q) { const p0 = [400, 1790], p1 = [560, 1080], p2 = [1000, 1095], x = (1 - q) ** 2 * p0[0] + 2 * (1 - q) * q * p1[0] + q * q * p2[0], y = (1 - q) ** 2 * p0[1] + 2 * (1 - q) * q * p1[1] + q * q * p2[1];
-  return [x, y, lerp(40, 17, q)]; }
-function shotShot(t) { const s = t - T.SHOT; ctx.save();
-  const shake = Math.abs(decay(t, T.NET, 7, 4)) * 24; ctx.translate(Math.sin(t * 97) * shake, Math.cos(t * 83) * shake);
-  const z = 1 + .05 * eIO(k01(t, T.SHOT, T.KICK)) + .08 * eOut(k01(t, T.NET, T.NET + .4)); ctx.translate(800, 1200); ctx.scale(z, z); ctx.translate(-800, -1200);
-  const g = t >= T.NET && t - T.NET < .8;
-  LIFE.stadium(t, { horizon: 900, excite: t >= T.NET ? .06 : .3, colors: { shirts: ['#db0007', '#db0007', '#ffffff', '#0f4c46'], a: '#db0007', b: '#ffffff' }, board: ['SOCCER 365', 'EMIRATES', 'UCL · MD6'], flash: g ? .4 : .05 });
-  ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(380, 1560); ctx.lineTo(1160, 1530); ctx.moveTo(380, 1560); ctx.lineTo(470, GB); ctx.stroke();
-  const bulge = t >= T.NET ? Math.exp(-(t - T.NET) * 3.5) * Math.cos((t - T.NET) * 14) : 0; goalFrame(t, bulge);
-  let rk = 'ra1', rx = 760, ry = GB + 10, rrot = 0;
-  if (t >= T.KICK + .1) { rk = 'ra2'; rx = lerp(760, 820, k01(t, T.KICK + .1, T.KICK + .25)); }
-  if (t >= T.KICK + .25) { rk = 'ra3'; const q = k01(t, T.KICK + .25, T.NET + .15); rx = lerp(820, 930, eOut(q)); ry = GB + 10 - Math.sin(q * Math.PI) * 200 - 40 * (1 - q); rrot = -.15 * (1 - q); }
-  if (t >= T.NET + .35) { rk = 'ra4'; rx = 900; ry = GB + 20; rrot = 0; }
-  if (t >= T.NET + 1.3) { rk = 'ra6'; rx = 880; }
-  spr(rk, rx, ry, 1.25, { gy: GB + 20, rot: rrot });
-  if (rk === 'ra4' && t < T.NET + .9) LIFE.dust(rx, GB + 20, t, T.NET + .35, 12, 140);
-  if (t < T.KICK) { const [x, y, r] = shotPath(0); ball(lerp(320, x, eOut(k01(t, T.SHOT, T.KICK))), y, r, s * 5, { shadowY: 1830 }); }
-  else if (t < T.NET) { const q = eIO(k01(t, T.KICK, T.NET) ** .85); for (let i = 1; i <= 8; i++) { const [x, y, r] = shotPath(Math.max(0, q - i * .03)); ctx.fillStyle = `rgba(255,255,255,${.3 - i * .035})`; ctx.beginPath(); ctx.arc(x, y, r * (1 - i * .05), 0, 7); ctx.fill(); }
-    const [x, y, r] = shotPath(q); ball(x, y, r, q * 25); }
-  else { const q = k01(t, T.NET, T.NET + .8), [x0, y0] = shotPath(1); ball(x0 + 40 * eOut(q), y0 + (GB - 40 - y0) * eIn(q), 17, 25 + q * 3); }
+// detailed perspective goal (goal.js): front camera behind Mbappé, and a NET CAM insert from behind the goal
+const CAMF = GOAL.cam({ x: 0, y: 2.6, z: -8.5, f: 880, cx: 560, cy: 977, ys: 1.35 });
+const CAMR = GOAL.cam({ rev: true, x: 2.4, y: 1.25, z: 5.0, f: 1150, cx: 560, cy: 1000, ys: 1 });
+const HIT = { t0: T.NET, x: 3.0, y: 1.35, z: 1.35, A: 1.4, slow: .55 }, NC0 = T.NET - .12, NC1 = T.NET + .75;
+const SHOTP = { from: [-.6, .3, -5], to: [3.0, 1.35, 1.2], curl: .5, lift: .9 };
+function shotQ(t) { return eIO(k01(t, T.KICK, T.NET) ** .85); }
+function ballW(t) {   // world position of the ball through the whole goal sequence
+  if (t < T.KICK) { const k = eOut(k01(t, T.SHOT, T.KICK)); return [lerp(-1.9, -.6, k), .11 + .19 * k01(t, T.KICK - .1, T.KICK), lerp(-5.6, -5, k)]; }
+  if (t < T.NET) return GOAL.path(shotQ(t), SHOTP);
+  const tau = (t - T.NET) * HIT.slow, pk = tau < .1 ? Math.sin(tau / .1 * Math.PI / 2) : Math.exp(-(tau - .1) * 2.6) * Math.cos((tau - .1) * 7);
+  const fall = Math.max(0, tau - .18), y = Math.max(.11, HIT.y - 4.9 * fall * fall * 2.2), roll = clamp(fall * 2);
+  return [HIT.x - .35 * roll, y, Math.min(1.95, lerp(1.2 + .8 * Math.max(0, pk), 1.9, roll))]; }
+const ballF = (x, y, r, sp) => ball(x, y, r, sp);
+function sprH(k, x, y, hpx, o = {}) { const im = IM[k]; if (!im) return; spr(k, x, y, hpx / im.height, o); }
+function netCam(t) { const c = CAMR, s = t - NC0;
+  const bi = c.P(...ballW(T.NET + .05)) || [560, 900], zp = .28 * eOut(k01(t, T.NET - .02, T.NET + .14)) * (1 - .4 * k01(t, T.NET + .3, NC1));
+  ctx.save(); const z = 1 + .04 * k01(t, NC0, NC1) + zp; ctx.translate(bi[0], bi[1]); ctx.scale(z, z); ctx.translate(-bi[0], -bi[1]);
+  const shake = Math.abs(decay(t, T.NET, 9, 5)) * 26; ctx.translate(Math.sin(t * 91) * shake, Math.cos(t * 77) * shake);
+  LIFE.stadium(t, { horizon: c.cy, boards: false, excite: t >= T.NET ? .7 : .25, colors: { shirts: ['#ffffff', '#0f4c46', '#db0007', '#ffffff'], a: '#ffffff', b: '#0f4c46' }, flash: 0 });
+  GOAL.backdrop(ctx, t, c, { flash: t >= T.NET ? .5 : .05, board: ['EMIRATES', 'SOCCER 365', 'UCL · MD6'] }); GOAL.ground(ctx, t, c);
+  const pm = c.P(-.6, 0, -5.4); if (pm) sprH('mb15', pm[0], pm[1], 1.85 * pm[2], { gy: pm[1], flip: true, sh: .2 });
+  const rq = k01(t, NC0 - .25, T.NET + .3), pr = c.P(lerp(.6, 2.3, eOut(rq)), 0, -.35); if (pr) { const lift = Math.sin(clamp(rq) * Math.PI) * .7 * pr[2];
+    if (t < T.NET + .3) sprH('ra3', pr[0], pr[1] - lift, 1.1 * pr[2], { gy: pr[1], flip: true, rot: .12, sh: .3 }); else sprH('ra4', pr[0], pr[1], 1.0 * pr[2], { gy: pr[1], flip: true }); }
+  const bw = ballW(t); if (bw[2] < 0) GOAL.ball(ctx, c, bw, t * 30, ballF, 1.9);
+  GOAL.frame(ctx, t, c, { shake: .04, shakeT0: T.NET });
+  if (bw[2] >= 0) { const b = GOAL.ball(ctx, c, bw, t * 30 - (t > T.NET ? (t - T.NET) * 20 : 0), ballF, 1.9);
+    if (b && t >= T.NET && t < T.NET + .22) { const q = (t - T.NET) / .22; ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${1 - q})`; ctx.lineWidth = 10; for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; ctx.beginPath(); ctx.moveTo(b[0] + Math.cos(a) * b[2] * 1.2, b[1] + Math.sin(a) * b[2] * 1.2); ctx.lineTo(b[0] + Math.cos(a) * b[2] * (1.6 + 1.6 * q), b[1] + Math.sin(a) * b[2] * (1.6 + 1.6 * q)); ctx.stroke(); } ctx.restore(); } }
+  GOAL.net(ctx, t, c, { hit: HIT, col: 'rgba(255,255,255,.88)', fill: 'rgba(230,240,255,.05)' });
+  if (t >= T.NET) { const b = c.P(...ballW(t)), pk = Math.exp(-(t - T.NET) * 3); if (b && pk > .05) { const r = .11 * 1.9 * b[2];   // net strings pulled taut around the ball
+    ctx.save(); ctx.strokeStyle = `rgba(255,255,255,${.95 * pk})`; ctx.lineCap = 'round'; for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283 + .3, R = r * (2.6 + .5 * Math.sin(i * 2.3));
+      ctx.lineWidth = Math.max(2, .03 * b[2]); ctx.beginPath(); ctx.moveTo(b[0] + Math.cos(a) * r * .5, b[1] + Math.sin(a) * r * .5); ctx.quadraticCurveTo(b[0] + Math.cos(a + .2) * r * 1.2, b[1] + Math.sin(a + .2) * r * 1.2, b[0] + Math.cos(a) * R, b[1] + Math.sin(a) * R); ctx.stroke(); }
+    ctx.strokeStyle = `rgba(255,255,255,${.6 * pk})`; ctx.lineWidth = Math.max(2, .02 * b[2]); ctx.beginPath(); ctx.arc(b[0], b[1], r * 1.05, 0, 7); ctx.stroke(); ctx.restore(); } }
+  ctx.restore(); if (t >= T.NET && t < T.NET + .06) { ctx.fillStyle = `rgba(255,255,255,${.55 * (1 - (t - T.NET) / .06)})`; ctx.fillRect(0, 0, W, H); }
+  LIFE.vignette(.6); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 150); ctx.fillRect(0, H - 150, W, 150);
+  ctx.save(); ctx.font = `400 54px ${FONT}`; ctx.fillStyle = '#ff3b3b'; ctx.textAlign = 'left'; ctx.fillText('● NET CAM', 50, 110); ctx.restore();
+  if (t >= T.NET) word('SWISH!', 760, 430, k01(t, T.NET, T.NET + .12), '#fff', 150, .06); }
+function shotShot(t) { if (t >= NC0 && t < NC1) return netCam(t);
+  const s = t - T.SHOT, c = CAMF; ctx.save();
+  const shake = Math.abs(decay(t, NC1, 4, 4)) * 10; ctx.translate(Math.sin(t * 97) * shake, Math.cos(t * 83) * shake);
+  const z = 1 + .05 * eIO(k01(t, T.SHOT, T.KICK)) + .1 * eOut(k01(t, NC1, NC1 + .6)); ctx.translate(760, 1180); ctx.scale(z, z); ctx.translate(-760, -1180);
+  const g = t >= T.NET && t - T.NET < 1.2;
+  LIFE.stadium(t, { horizon: c.cy, boards: false, excite: t >= T.NET ? .06 : .3, colors: { shirts: ['#db0007', '#db0007', '#ffffff', '#0f4c46'], a: '#db0007', b: '#ffffff' }, flash: g ? .4 : .05 });
+  GOAL.backdrop(ctx, t, c, { flash: g ? .45 : .04 }); GOAL.ground(ctx, t, c);
+  GOAL.net(ctx, t, c, { hit: HIT });
+  const bw = ballW(t); if (bw[2] > .05) GOAL.ball(ctx, c, bw, t * 25, ballF);
+  GOAL.frame(ctx, t, c);
+  const GBY = c.P(0, 0, 0)[1];
+  let rk = 'ra1', rx = 560, ry = GBY + 6, rrot = 0;
+  if (t >= T.KICK + .1) { rk = 'ra2'; rx = lerp(560, 600, k01(t, T.KICK + .1, T.KICK + .25)); }
+  if (t >= T.KICK + .25) { rk = 'ra3'; const q = k01(t, T.KICK + .25, T.NET + .15); rx = lerp(600, 660, eOut(q)); ry = GBY + 6 - Math.sin(q * Math.PI) * 60 - 20 * (1 - q); rrot = -.1 * (1 - q); }
+  if (t >= T.NET + .35) { rk = 'ra4'; rx = 610; ry = GBY + 14; rrot = 0; }
+  if (t >= T.NET + 1.3) { rk = 'ra6'; rx = 600; }
+  spr(rk, rx, ry, .92, { gy: GBY + 14, rot: rrot });
+  if (rk === 'ra4' && t < T.NET + .9) LIFE.dust(rx, GBY + 14, t, T.NET + .35, 12, 140);
+  if (bw[2] <= .05) { if (t >= T.KICK && t < T.NET) for (let i = 1; i <= 8; i++) { const p = c.P(...GOAL.path(Math.max(0, shotQ(t) - i * .03), SHOTP)); if (p) { ctx.fillStyle = `rgba(255,255,255,${.3 - i * .035})`; ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(4, .11 * 1.7 * p[2] * 1.16) * (1 - i * .05), 0, 7); ctx.fill(); } }
+    GOAL.ball(ctx, c, bw, t * 25, ballF); }
   let mk = 'mb' + (1 + Math.floor(s * 12) % 8), mx = lerp(110, 260, k01(t, T.SHOT, T.KICK - .35));
   if (t >= T.KICK - .35) { mk = 'mb13'; mx = 270; } if (t >= T.KICK) { mk = 'mb14'; mx = 285; }
-  if (t >= T.NET + .7) { mk = 'mb15'; mx = lerp(285, 330, k01(t, T.NET + .7, T.NET + 1.1)); }
+  if (t >= NC1) { mk = 'mb15'; mx = lerp(285, 330, k01(t, NC1, NC1 + .4)); }
   spr(mk, mx, 1880, 2.1, { gy: 1880 });
   if (t >= T.KICK && t < T.KICK + .25) { ctx.save(); const q = (t - T.KICK) / .25; ctx.strokeStyle = `rgba(255,240,180,${1 - q})`; ctx.lineWidth = 8; for (let i = 0; i < 9; i++) { const a = -1.2 + i * .25; ctx.beginPath(); ctx.moveTo(420 + Math.cos(a) * 50, 1760 + Math.sin(a) * 50); ctx.lineTo(420 + Math.cos(a) * (90 + 120 * q), 1760 + Math.sin(a) * (90 + 120 * q)); ctx.stroke(); } ctx.restore(); }
   ctx.restore();
-  flash(t, T.NET, .22);
-  if (t >= T.NET) { word('GOAL!', 540, 560, k01(t, T.NET, T.NET + .18), GOLD, 210, -.07);
-    const k = k01(t, T.NET + .3, T.NET + .55); if (k > 0) { ctx.save(); ctx.translate(540, 780); ctx.scale(eBack(k), eBack(k)); ctx.font = `400 130px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  if (t >= T.NET) { word('GOAL!', 540, 560, k01(t, NC1, NC1 + .18), GOLD, 210, -.07);
+    const k = k01(t, NC1 + .2, NC1 + .45); if (k > 0) { ctx.save(); ctx.translate(540, 780); ctx.scale(eBack(k), eBack(k)); ctx.font = `400 130px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
       ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.strokeText('1-3', 0, 0); ctx.fillStyle = '#fff'; ctx.fillText('1-3', 0, 0); ctx.restore(); } }
-  if (t < T.KICK + .2) tag('RAYA', 760, 960, k01(t, T.SHOT + .2, T.SHOT + .4), '#e0b400', 54, INK);
+  if (t < T.KICK + .2) tag('RAYA', 560, 900, k01(t, T.SHOT + .2, T.SHOT + .4), '#e0b400', 54, INK);
   if (t >= T.KICK - .2 && t < T.NET) word('LEFT FOOT…', 540, 640, k01(t, T.KICK - .2, T.KICK), '#fff', 120, -.05); }
 // =====================================================================================  SHOT E · "calm" celebration close-up
 function calmaShot(t) { const s = t - T.CALMA; ctx.save(); LIFE.push(t, T.CALMA, T.REC, .07, 540, 1100);
@@ -277,7 +303,7 @@ window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0
   else if (t < T.Q) recordShot(t);
   else questionShot(t);
   if (t >= T.MAP && t < T.Q) scoreBug(t);
-  whip(t, T.MAP); whip(t, T.RACE); flash(t, T.CHOP, .15); whip(t, T.SHOT); flash(t, T.CALMA, .2); whip(t, T.REC); whip(t, T.Q);
+  whip(t, T.MAP); whip(t, T.RACE); flash(t, T.CHOP, .15); whip(t, T.SHOT); whip(t, T.NET - .12, .14); whip(t, T.NET + .75, .16); flash(t, T.CALMA, .2); whip(t, T.REC); whip(t, T.Q);
   ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
   CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1560, line: 'Follow for the next one' }); };
 if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }

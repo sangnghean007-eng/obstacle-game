@@ -85,3 +85,4 @@ Every item below came from an owner complaint. They are applied by default, neve
   `"viewer_score": {"sheet": "release/qa/final_sheet.jpg", "hook_3s": {"score": N, "why": "..."}, "funny": {...}, "clear_without_sound": {...}, "share": {...}}`.
 - Any axis < 8 → name the weakest part, fix it, re-render, re-score. post_gate.py blocks Ep63+ without this (sheet must be newer than the mp4).
 - Score honestly: if I would tell the owner "6/10" when asked, the number in spec.json is 6.
+- [ ] Any goal on screen uses toon2/goal.js (perspective frame, net that bulges + ripples where the ball lands, ball visible in the net) and gets one extra angle (net cam / reverse) — owner 10 Dec: "khung thành vẫn quá chán".
