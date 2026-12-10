@@ -342,3 +342,11 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U265 | A whole stand flips a card mosaic spelling an apology to the star (Ep62) | escalation | L |
 | U266 | The young scorer climbs the stadium clock and winds the minute hand back to undo his goal (Ep62) | visual pun | L |
 | U267 | Next match the kid dives in by instinct again and the star's palm lands flat on his face (Ep62) | callback | L |
+| U268 | A manager's quote about the rival's DNA becomes a giant double helix he cuts with scissors (Ep63) | visual pun | L |
+| U269 | Every goal for is a snip of the rival's DNA helix (Ep63) | rule-of-3 | M |
+| U270 | A living club-crest cannon rushes in with duct tape to patch the DNA after each of its team's goals (Ep63) | escalation | M |
+| U271 | A solo dribble is a slalom through DNA rungs planted in the pitch, each one popping (Ep63) | visual pun | L |
+| U272 | A header arrives as a flying head that headbutts the helix into a tiny spring (Ep63) | escalation | L |
+| U273 | The coach's giant scissors bend on the woodwork in a goalless second half (Ep63) | anticlimax | M |
+| U274 | The coach files the win in a cabinet drawer next to an old dusty thrashing of the same rival (Ep63) | callback | M |
+| U275 | A lab stool labelled BENCH with the star winger's folded number 7 shirt (Ep63) | hidden detail | S |

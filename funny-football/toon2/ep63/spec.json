@@ -1,0 +1,201 @@
+{
+ "logline": "Mourinho says he knew Arsenal's DNA, so he runs the match as a lab experiment: each Real goal snips the helix, an Arsenal cannon tapes it back, the scissors bend after half-time, and he files the win next to 2014.",
+ "format": "lab-experiment",
+ "set": "a mad-scientist lab (bubbling flasks, a tactics chalkboard, a window onto the red Emirates bowl, a filing cabinet) cut against goal inserts at the Emirates with a red-and-white home crowd",
+ "gag": "the 'Arsenal DNA' quote taken literally: a giant red-and-white double helix that Real cut rung by rung while Arsenal tape it back",
+ "cast": {
+  "lead": "mourinho",
+  "support": [
+   "mbappe"
+  ]
+ },
+ "moment": "Arsenal 2-4 Real Madrid, UCL league phase MD6, Wed 9 Dec 2026, Emirates: Mbappé 2', Diomande 4', Ødegaard 13', Mbappé 19' (solo, 'crazy'), Gyökeres 38', Bellingham 45+3'; second half 0-0; Mourinho: 'We knew how to exploit Arsenal's DNA'; Real's first ever win over Arsenal; 6/6, last 16",
+ "duration": 33.0,
+ "beats": [
+  {
+   "shot": "xcu",
+   "idea": "cold open through a magnifying glass: Mourinho in a lab coat inspects a giant red-and-white helix labelled ARSENAL DNA; a card reads REAL WINS v ARSENAL: 0; narrator: he cracked their DNA",
+   "text": "ARSENAL DNA?"
+  },
+  {
+   "shot": "wide",
+   "idea": "SNIP: a rung breaks and we cut to the Emirates: Mbappé 2'; SNIP again: Diomande 4' (0-2); the Arsenal cannon rolls in and tapes the helix (Ødegaard 13', 1-2)",
+   "text": "SNIP! · GOAL! · AGAIN!"
+  },
+  {
+   "shot": "low",
+   "idea": "Mbappé's solo run (19') is a slalom through the helix rungs planted in the pitch, each one pops; arms-folded celebration; Mourinho close-up: CRAZY!; the cannon tapes everything (Gyökeres 38', 2-3); a corner flag pops up in the lab and Bellingham's head flies in and headbutts the helix into a tiny spring (45+3', 2-4)",
+   "text": "POP! · CRAZY! · BONK!"
+  },
+  {
+   "shot": "cu",
+   "idea": "half-time card 6 GOALS ONE HALF + sepia photo 1963; second half the last snip fails: Raya's glove, DING, DING, the scissors bend, 2ND HALF 0-0; he opens the ARSENAL drawer: a dusty 2014 6-0 file, drops in 4-2 2026, the counter flips 0 → 1 FIRST EVER; 6 GAMES 6 WINS; the cannon cries; question; he lifts the magnifier again",
+   "text": "FILED. · FIRST EVER"
+  }
+ ],
+ "techniques": [
+  "visual pun",
+  "escalation",
+  "rule-of-3",
+  "deadpan",
+  "anticlimax",
+  "callback",
+  "sound gag",
+  "misdirection"
+ ],
+ "gags": [
+  "a manager's quote about the rival's DNA becomes a giant double helix he cuts with scissors",
+  "every goal for is a snip of the rival's DNA helix",
+  "a living club-crest cannon rushes in with duct tape to patch the DNA after each of its team's goals",
+  "a solo dribble is a slalom through DNA rungs planted in the pitch, each one popping",
+  "a header arrives as a flying head that headbutts the helix into a tiny spring",
+  "the coach's giant scissors bend on the woodwork in a goalless second half",
+  "the coach files the win in a cabinet drawer next to an old dusty thrashing of the same rival",
+  "a lab stool labelled BENCH with the star winger's folded number 7 shirt"
+ ],
+ "twist": "the master plan stalls: in the second half the scissors bend (Raya's save, the woodwork twice, 0-0), so the genius shrugs and simply files it",
+ "callback": "the cold-open counter REAL WINS v ARSENAL: 0 flips to 1 with a FIRST EVER stamp, and the last shot is the magnifier again",
+ "ending": "two-sided question + loop: MOURINHO GENIUS OR ARSENAL MELTDOWN? 👇, he lifts the magnifier again",
+ "hidden_details": [
+  "the chalkboard says GAME 200: it was Mourinho's 200th game as Real coach",
+  "a lab stool labelled BENCH with a folded number 7 shirt: Vinícius started on the bench",
+  "the tape patches are labelled with Arsenal's scorers",
+  "the cabinet has a CHELSEA drawer too",
+  "the old file is dusty: 2014, 6-0"
+ ],
+ "meme_frame": "12.8-14.2: Mourinho close-up, arms flung wide, CRAZY!",
+ "hook_frame0": "magnifying glass over a giant red-and-white helix labelled ARSENAL DNA, a counter REAL WINS v ARSENAL: 0",
+ "style": "fullbody-caricature-lab-set-with-stadium-inserts",
+ "prev_style": "fullbody-caricature-slowmo-goalmouth-and-closeups",
+ "probes": [
+  {
+   "beat": "hook",
+   "times": [
+    0.3,
+    0.8,
+    1.5
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "start on the pitch with the first goal",
+     "scores": {
+      "funny": 5,
+      "surprise": 4,
+      "clear": 7,
+      "share": 5
+     }
+    },
+    {
+     "id": "B",
+     "idea": "magnifier on the ARSENAL DNA helix + REAL WINS v ARSENAL: 0",
+     "scores": {
+      "funny": 8,
+      "surprise": 8,
+      "clear": 8,
+      "share": 8
+     }
+    },
+    {
+     "id": "C",
+     "idea": "press-room quote card first",
+     "scores": {
+      "funny": 5,
+      "surprise": 5,
+      "clear": 7,
+      "share": 5
+     }
+    }
+   ],
+   "adopted": "B",
+   "why": "the helix + the 0 counter say in one second what the joke is (the DNA quote) and what is at stake (a first ever win)"
+  },
+  {
+   "beat": "peak",
+   "times": [
+    16.4,
+    16.8,
+    17.2
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "the header shown on the pitch",
+     "scores": {
+      "funny": 6,
+      "surprise": 5,
+      "clear": 8,
+      "share": 6
+     }
+    },
+    {
+     "id": "B",
+     "idea": "a corner flag pops up in the lab and the head headbutts the helix into a spring",
+     "scores": {
+      "funny": 9,
+      "surprise": 8,
+      "clear": 8,
+      "share": 8
+     }
+    },
+    {
+     "id": "C",
+     "idea": "Bellingham shown full body heading the ball in the lab",
+     "scores": {
+      "funny": 7,
+      "surprise": 6,
+      "clear": 7,
+      "share": 6
+     }
+    }
+   ],
+   "adopted": "B",
+   "why": "it turns the 4th goal into the helix's end, the biggest step of the escalation"
+  },
+  {
+   "beat": "ending",
+   "times": [
+    29.6,
+    31.0
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "MOURINHO GENIUS OR ARSENAL MELTDOWN? 👇",
+     "scores": {
+      "funny": 7,
+      "surprise": 6,
+      "clear": 9,
+      "share": 9
+     }
+    },
+    {
+     "id": "B",
+     "idea": "REVENGE FOR 5-1? 👇",
+     "scores": {
+      "funny": 6,
+      "surprise": 6,
+      "clear": 6,
+      "share": 7
+     }
+    },
+    {
+     "id": "C",
+     "idea": "FIRST EVER WIN: DESERVED? 👇",
+     "scores": {
+      "funny": 5,
+      "surprise": 5,
+      "clear": 8,
+      "share": 7
+     }
+    }
+   ],
+   "adopted": "A",
+   "why": "two camps that both want to comment: Real fans (genius) and Arsenal fans (we just collapsed)"
+  }
+ ],
+ "extras": [
+  "bellingham (flying head, 4th goal only)",
+  "arsenal cannon (object)"
+ ]
+}

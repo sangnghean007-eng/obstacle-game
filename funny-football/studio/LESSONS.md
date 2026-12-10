@@ -62,3 +62,11 @@
 - lesson: generated sheets on white leave white islands (between legs, arm and body) after the cut: run cast/art_check.py, and generate on grey/green.
 - lesson: generated kits miss numbers and crests: kit checklist in the prompt + cast/kit_details.py overlay.
 - evidence: ep59/qa/probe_*.jpg, ep59/qa/kits_fixed.jpg · confidence: medium
+
+## Ep63
+- cue: owner picked idea 1 (Arsenal 2-4 Real Madrid, "Xây dựng trận real Madrid đi") from three pitched ideas
+- lesson: take the manager's own quote literally ("Arsenal's DNA" → a giant helix he snips): the post-match quote becomes the set, the prop and the running gag, and every real goal becomes one beat of it (snip = Real goal, tape = Arsenal goal).
+- lesson: a 6-goal match needs a scoreboard on every shot plus one physical change per goal (rung cut, tape patch, slalom pop, headbutt spring) so the stranger never loses count.
+- lesson: when the second half is goalless, make the stall the twist (the scissors bend) instead of skipping it.
+- lesson: Wikimedia rate-limits this session (429); public YouTube thumbnail crops of press conferences make a good likeness refboard, uploaded via the repo raw URL.
+- evidence: cast/extra63/frames_check.jpg, ep63/release/cover-9x16.jpg · confidence: medium

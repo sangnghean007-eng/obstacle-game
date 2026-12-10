@@ -38,28 +38,29 @@
   // ------------------------------------------------------------------ stadium (cached layers)
   const cache = {};
   function mk(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; }
+  let PAL = null;   // optional home-crowd colours (Ep63): {shirts:[...], a:'#..', b:'#..'}
   function crowdLayer(up) {   // 3 tiers; up = arms raised. 1400 px wide so the camera can pan.
-    const key = 'crowd' + up; if (cache[key]) return cache[key]; const [c, g] = mk(1400, 520);
+    const key = 'crowd' + up + (PAL ? PAL.shirts.join() : ''); if (cache[key]) return cache[key]; const [c, g] = mk(1400, 520);
     const tiers = [[0, 150, .55], [165, 330, .75], [345, 520, 1]];
     tiers.forEach(([y0, y1, sz], ti) => { const gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, '#0d1530'); gr.addColorStop(1, '#1b2750'); g.fillStyle = gr; g.fillRect(0, y0, 1400, y1 - y0);
       g.fillStyle = 'rgba(0,0,0,.55)'; g.fillRect(0, y1 - 6, 1400, 10);   // tier lip
       const rows = Math.round((y1 - y0) / (16 * sz)); for (let r = 0; r < rows; r++) { const y = y0 + 12 * sz + r * 16 * sz;
         g.fillStyle = 'rgba(255,255,255,.04)'; g.fillRect(0, y + 7 * sz, 1400, 2);
         for (let x = 4 + (r % 2) * 6 * sz; x < 1400; x += 13 * sz) { const i = ti * 100000 + r * 1000 + Math.round(x); if (rnd(i) < .06) continue;   // empty seat
-          const shirt = ['#ffd23f', '#ffd23f', '#1f4aa8', '#1f4aa8', '#f4f4f4', '#7a1f3d', '#2a2a2a'][Math.floor(rnd(i + 1) * 7)], skin = ['#f1c9a5', '#d9a679', '#a8714a', '#6e4428'][Math.floor(rnd(i + 2) * 4)];
+          const SH = PAL ? PAL.shirts : ['#ffd23f', '#ffd23f', '#1f4aa8', '#1f4aa8', '#f4f4f4', '#7a1f3d', '#2a2a2a'], shirt = SH[Math.floor(rnd(i + 1) * SH.length)], skin = ['#f1c9a5', '#d9a679', '#a8714a', '#6e4428'][Math.floor(rnd(i + 2) * 4)];
           const lift = up && rnd(i + 5) < .8 ? -4 * sz : 0;
           g.fillStyle = shirt; g.fillRect(x - 4 * sz, y + lift, 8 * sz, 9 * sz);
           g.fillStyle = skin; g.beginPath(); g.arc(x, y - 3 * sz + lift, 3.6 * sz, 0, 7); g.fill();
           if (rnd(i + 3) < .25) { g.fillStyle = '#1a1a1a'; g.fillRect(x - 3.6 * sz, y - 7 * sz + lift, 7.2 * sz, 3 * sz); }   // hair / caps
           if (up && rnd(i + 5) < .8) { g.strokeStyle = skin; g.lineWidth = 2 * sz; g.beginPath(); g.moveTo(x - 4 * sz, y + lift); g.lineTo(x - 7 * sz, y - 10 * sz + lift); g.moveTo(x + 4 * sz, y + lift); g.lineTo(x + 7 * sz, y - 10 * sz + lift); g.stroke(); } } } });
     // a few big tifo flags in the crowd
-    for (let i = 0; i < 6; i++) { const x = 120 + i * 230 + rnd(i) * 60, y = 360 + rnd(i + 9) * 100; g.fillStyle = ['#ffd23f', '#1f4aa8'][i % 2]; g.fillRect(x, y, 110, 54); g.fillStyle = ['#1f4aa8', '#ffd23f'][i % 2]; g.fillRect(x, y + 20, 110, 14); }
+    for (let i = 0; i < 6; i++) { const x = 120 + i * 230 + rnd(i) * 60, y = 360 + rnd(i + 9) * 100; const FA = PAL ? PAL.a : '#ffd23f', FB = PAL ? PAL.b : '#1f4aa8'; g.fillStyle = [FA, FB][i % 2]; g.fillRect(x, y, 110, 54); g.fillStyle = [FB, FA][i % 2]; g.fillRect(x, y + 20, 110, 14); }
     return (cache[key] = c); }
   function grassTex() { if (cache.grass) return cache.grass; const [c, g] = mk(256, 256);
     for (let i = 0; i < 2600; i++) { g.fillStyle = rnd(i) < .5 ? 'rgba(0,0,0,.10)' : 'rgba(255,255,255,.07)'; g.fillRect(rnd(i + 1) * 256, rnd(i + 2) * 256, 1 + rnd(i + 3) * 2, 3 + rnd(i + 4) * 5); }
     return (cache.grass = c); }
   L.stadium = function (t, o = {}) {
-    const hz = o.horizon ?? 825, cam = o.cam ?? 0, ex = clamp(o.excite ?? .15), dim = o.dim ?? 0;
+    PAL = o.colors || null; const hz = o.horizon ?? 825, cam = o.cam ?? 0, ex = clamp(o.excite ?? .15), dim = o.dim ?? 0;
     // sky + roof
     let g = ctx.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, '#050914'); g.addColorStop(1, '#101c40'); ctx.fillStyle = g; ctx.fillRect(-80, -80, W + 160, hz + 80);
     ctx.save(); ctx.translate(-cam * .25, 0); ctx.fillStyle = '#0a0f1f'; ctx.beginPath(); ctx.moveTo(-200, 0); ctx.lineTo(1300, 0); ctx.lineTo(1300, 120); ctx.quadraticCurveTo(540, 200, -200, 120); ctx.fill();
@@ -72,7 +73,7 @@
     for (let i = 0; i < 70; i++) { if (rnd(i + Math.floor(t * 6) * 71) > .06 + ex * .25) continue; const x = rnd(i * 3) * W, y = top + 30 + rnd(i * 5) * 440;   // phone flashes
       const fg = ctx.createRadialGradient(x, y, 0, x, y, 16); fg.addColorStop(0, 'rgba(255,255,255,.95)'); fg.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = fg; ctx.fillRect(x - 16, y - 16, 32, 32); }
     for (let i = 0; i < 14; i++) { const x = 40 + i * 76 + rnd(i) * 30, y = top + 120 + rnd(i + 4) * 330, w = Math.sin(t * 7 + i) * 16 * (.3 + ex);   // scarves
-      ctx.strokeStyle = i % 2 ? '#ffd23f' : '#1f4aa8'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x - 22, y + w); ctx.lineTo(x + 22, y - w); ctx.stroke(); }
+      ctx.strokeStyle = i % 2 ? (PAL ? PAL.a : '#ffd23f') : (PAL ? PAL.b : '#1f4aa8'); ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x - 22, y + w); ctx.lineTo(x + 22, y - w); ctx.stroke(); }
     // floodlight towers + beams
     for (const [fx, fy] of [[70 - cam * .2, 150], [1010 - cam * .2, 150]]) {
       ctx.fillStyle = '#0b0f1c'; ctx.fillRect(fx - 8, fy, 16, hz - fy); ctx.fillStyle = '#1a2033'; ctx.fillRect(fx - 70, fy - 60, 140, 80);
