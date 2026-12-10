@@ -63,3 +63,5 @@ Check `account_get_usage` before each episode. Lower the cap to (remaining − 1
 | 10 Dec 2026 | Ep64 v2: Topaz 2× upscale (CGI, faces untouched) of both sheets so close-ups stay sharp; alpha reused from the birefnet cut; Ep64 total 916 (cap 3,000) | 468 |
 | 10 Dec 2026 | Ep64 v4: Bale sheet redrawn as extreme caricature (bobble head, rubber legs, huge expressions), same 4×4 layout; owner 'chưa phải châm biếm biếm họa phóng đại'; Ep64 total 1,125 (cap 3,000) | 209 |
 | 10 Dec 2026 | Ep64 v4: Bartra+Pinto sheet redrawn as extreme caricature (209) + Topaz 2× of both new sheets (2×234); Ep64 total 1,802 (cap 3,000) | 677 |
+| 10 Dec 2026 | Ep64 v6: real motion sheets (8-frame run cycle + shot for Bale; run cycle + barge/chase for Bartra), 2×209; video run-cycle quotes (1,407–8,864) rejected as over cap; Ep64 total 2,220 (cap 3,000) | 418 |
+| 10 Dec 2026 | Ep64 v6: note: the Bale motion sheet was blocked by the provider's content filter (not retried; Bale run cycle built in code instead); Bartra sheet birefnet cut (15) + Topaz 2× (234); Ep64 total ≤2,469 (cap 3,000) | 249 |

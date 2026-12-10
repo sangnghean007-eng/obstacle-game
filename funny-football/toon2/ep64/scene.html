@@ -21,6 +21,8 @@ const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image()
 const jobs = [];
 for (let f = 1; f <= 14; f++) jobs.push(load('ba' + f, `../cast/extra64/frames3/bale/${String(f).padStart(2, '0')}.png`));
 for (let f = 1; f <= 10; f++) jobs.push(load('bt' + f, `../cast/extra64/frames3/bartra/${String(f).padStart(2, '0')}.png`));
+for (let f = 1; f <= 12; f++) jobs.push(load('br' + f, `../cast/extra64/frames4/balerun/${String(f).padStart(2, '0')}.png`));
+for (let f = 1; f <= 12; f++) jobs.push(load('bc' + f, `../cast/extra64/frames4/bartra/${String(f).padStart(2, '0')}.png`));
 for (let f = 1; f <= 6; f++) jobs.push(load('pi' + f, `../cast/extra64/frames3/pinto/${String(f).padStart(2, '0')}.png`));
 window.CAST_READY = Promise.all([...jobs, document.fonts.load('40px Bangers')]);
 LIFE.init(ctx, IM);
@@ -29,14 +31,14 @@ const SS = .5;   // frames2 are 2× upscales: draw at half their pixel size
 const HITS = () => [T.BUMP, T.OFF, T.NET + .85, T.SCREAM, T.TIRED, T.LOST, T.STILL];
 function spr(k, x, y, sc, o = {}) { const im = IM[k]; if (!im) return; const w = im.width * sc * SS, h = im.height * sc * SS;
   if (o.sh !== 0) LIFE.shadow(x, (o.gy ?? y) - 4, w * (o.sh || .34), Math.max(0, (o.gy ?? y) - y));
-  const t = window.__T || 0, ph = (k.charCodeAt(1) * 1.7 + (+k.slice(2) || 0) * 2.3) % 6.28, wob = o.wob ?? 1;
+  const t = window.__T || 0, ph = (k.charCodeAt(1) * 1.7 + (+k.slice(2) || 0) * 2.3) % 6.28, isRun = /^(br\d+|bc[1-8])$/.test(k), wob = o.wob ?? (isRun ? .12 : 1);
   let jig = 0; for (const ti of HITS()) jig += Math.abs(decay(t, ti, 4, 3.5));
   // cartoon life: breathing squash-stretch, step squash on run frames, scream tremble
   let ssx = 1 - .025 * wob * Math.sin(t * 6.5 + ph), ssy = 1 + .035 * wob * Math.sin(t * 6.5 + ph);
-  if (/^(ba|bt)[1-6]$/.test(k)) { const st = Math.cos(t * Math.PI * 7 + ph); ssy *= 1 + .07 * st; ssx *= 1 - .05 * st; }
+  if (/^(ba|bt)[1-6]$/.test(k) && !isRun) { const st = Math.cos(t * Math.PI * 7 + ph); ssy *= 1 + .07 * st; ssx *= 1 - .05 * st; }
   ssy *= 1 + .12 * jig * Math.sin(t * 40); ssx *= 1 - .1 * jig * Math.sin(t * 40);
   const trem = (k === 'ba12' || k === 'ba13' || k === 'bt10' || k === 'bt8') ? Math.sin(t * 57) * w * .006 : 0;
-  ctx.save(); ctx.translate(x + trem, y); if (o.rot) ctx.rotate(o.rot); ctx.rotate(.025 * wob * Math.sin(t * 3.3 + ph));
+  ctx.save(); ctx.translate(x + trem, y); if (o.rot) ctx.rotate(o.rot); ctx.rotate(.025 * wob * Math.sin(t * 3.3 + ph) + (isRun ? .06 : 0));
   ctx.scale((o.flip ? -1 : 1) * (o.sx || 1) * ssx, (o.sy || 1) * ssy); ctx.globalAlpha *= o.a ?? 1;
   // jelly: draw in horizontal strips, the top (big head) sways most
   const N = 14, A = w * (.03 * wob + .1 * Math.min(1, jig)), sh = im.height / N, dh = h / N;
@@ -153,7 +155,10 @@ function lanes(t, scroll) {   // near touchline + the strip outside the pitch (d
   ctx.fillStyle = '#fff'; ctx.fillRect(-80, TL - 8, W + 160, 16);
   ctx.font = `400 40px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.textAlign = 'left'; const ox = ((-scroll * 1.25) % 900 + 900) % 900 - 300;
   for (let i = 0; i < 3; i++) { ctx.fillText('PITCH ▲', ox + i * 900, TL - 24); ctx.fillText('▼ NOT THE PITCH', ox + i * 900 + 420, TL + 52); } }
-function baleRun(s) { return 'ba' + (1 + Math.floor(s * 14) % 6); }
+const BALE_HZ = 3.4, BART_HZ = 3.1;   // sprint cadence (cycles per second)
+function baleRun(s) { return 'br' + (1 + Math.floor(s * BALE_HZ * 12) % 12); }
+function bartRun(s) { return 'bc' + (1 + Math.floor(s * BART_HZ * 8) % 8); }
+function bartBob(s) { const f = Math.floor(s * BART_HZ * 8) % 4; return [0, 4, 10, 6][f]; }
 const PROPS = [['boy', T.SCENIC - .35], ['tv', T.SCENIC + .15], ['snap', T.SCENIC + .65]].map(([k, ts]) => [k, 560 + 1.25 * 1500 * (ts - T.RACE), ts]);
 function prop(k, x, t, ts) { const near = clamp(1 - Math.abs(x - 600) / 260), duck = eOut(near), y = GO - 40, q = t - ts;
   if (k === 'boy') person(x, y, 1.2, duck, '#ff8a1e', t, k);
@@ -176,20 +181,20 @@ function raceShot(t, freeze) { const tt = freeze ?? t, s = tt - T.RACE, scroll =
   const shk = Math.abs(decay(tt, T.BUMP, 8, 6)) * 22 + Math.abs(decay(tt, T.WALL, 8, 6)) * 16; ctx.translate(Math.sin(tt * 97) * shk, Math.cos(tt * 83) * shk);
   raceBG(tt, cs, 900); lanes(tt, cs);
   const off = k01(tt, T.OFF, T.OFF + .35), on = k01(tt, T.BACK, T.BACK + .35), lane = eOut(off) * (1 - eIO(on));
-  const by = lerp(GP, GO, lane), bsc = lerp(2.35, 2.8, lane), bob = Math.abs(Math.sin(s * 14 * Math.PI / 6)) * 12;
+  const by = lerp(GP, GO, lane), bsc = lerp(2.35, 2.8, lane), bob = 0;
   let bk = baleRun(s), bxp = 560 + Math.sin(s * 1.7) * 12 + lag;
   if (tt >= T.KNOCK && tt < T.BUMP) bk = 'ba8';
   if (tt >= T.GRIN && tt < T.GRIN + .5) bk = 'ba9';
   if (tt >= T.BACK && tt < T.BACK + .4) bk = 'ba10';
-  let bx; if (tt < T.KNOCK) bx = bxp + 140 + 40 * Math.sin((s % .43) / .43 * Math.PI); else if (tt < T.BACK) bx = lerp(bxp + 150, 930 + lag, eOut(k01(tt, T.KNOCK, T.OFF + .5))) + 10 * Math.sin(tt * 3);
+  let bx; if (tt < T.KNOCK) { const q = (((s * BALE_HZ - .25) / 2) % 1 + 1) % 1; bx = bxp + 150 + 90 * Math.sin(Math.PI * Math.pow(q, .6)); }   // touched by the front boot every second stride else if (tt < T.BACK) bx = lerp(bxp + 150, 930 + lag, eOut(k01(tt, T.KNOCK, T.OFF + .5))) + 10 * Math.sin(tt * 3);
   else bx = lerp(930, bxp + 150, eIO(k01(tt, T.BACK, T.BACK + .6)));
   ball(bx, GP - 34, 34, scroll / 34, { shadowY: GP });
   // Bartra: catches up, bumps Bale out of play, stays on the pitch and chases, then falls behind
-  let tk = 'bt' + (1 + Math.floor(s * 13) % 6), tx = lerp(130, 400, eIO(k01(tt, T.RACE, T.KNOCK))), ty = GP - 20, tsc = 2.3, pinned = false;
-  if (tt >= T.OFF) tx = lerp(430, 300, eIO(k01(tt, T.OFF, T.BACK)));   // real: Bartra stays on the pitch and chases, just behind
-  if (tt >= T.BACK) { tx = lerp(300, -260, eOut(k01(tt, T.BACK, T.BACK + .7))); if (tt > T.BACK + .3) tk = 'bt9'; }
+  let tk = bartRun(s), tx = lerp(130, 400, eIO(k01(tt, T.RACE, T.KNOCK))), ty = GP - 20, tsc = 2.3, pinned = false;
+  if (tt >= T.OFF) { tx = lerp(430, 300, eIO(k01(tt, T.OFF, T.BACK))); if (tt < T.OFF + .3) tk = 'bc10'; }   // real: Bartra stays on the pitch and chases, just behind
+  if (tt >= T.BACK) { tx = lerp(300, -260, eOut(k01(tt, T.BACK, T.BACK + .7))); tk = tt < T.BACK + .35 ? 'bc11' : 'bc12'; }
   const together = tt >= T.BUMP && tt < T.OFF;
-  if (!together) { spr(tk, tx, ty - (pinned ? 0 : Math.abs(Math.sin(s * 13 * Math.PI / 3)) * 10), tsc, { gy: ty, sx: pinned ? 1.06 : 1, sy: pinned ? .97 : 1 }); if (pinned) { glass(tx, tt); stars(tx, ty - 470, tt, 90, 4); } }
+  if (!together) { spr(tk, tx, ty - (/^bc[1-8]$/.test(tk) ? bartBob(s) : 0), tsc, { gy: ty, sx: pinned ? 1.06 : 1, sy: pinned ? .97 : 1 }); if (pinned) { glass(tx, tt); stars(tx, ty - 470, tt, 90, 4); } }
   for (const [k, wx, ts] of PROPS) { const x = wx - cs * 1.25; if (x > -300 && x < W + 300) prop(k, x, tt, ts); }
   if (together) { spr('bt7', 520, GP, 2.45, { gy: GP }); LIFE.dust(560, GP, tt, T.BUMP, 12, 140); }
   else { if (tt > T.OFF && tt < T.BACK + .5) smear(bk, bxp, by - bob, bsc, 240, 3);
@@ -211,8 +216,8 @@ function lostShot(t) { const s = t - T.LOST; ctx.save(); LIFE.push(t, T.LOST, T.
   LIFE.stadium(t, { horizon: 1000, excite: .3, colors: { shirts: ['#ffffff', '#ffffff', GAR, BLU], a: '#ffffff', b: GAR }, board: ['SOCCER 365', 'COPA DEL REY FINAL', 'MESTALLA'], flash: .04 });
   if (s > .2 && s < 1.0) { const q = k01(s, .2, 1.0); spr(baleRun(s), lerp(1150, 760, q), 1060, .55, { gy: 1060 }); ball(lerp(1150, 760, q) + 50, 1050, 9, s * 20); }   // hidden: Bale far away, already gone
   const tired = t >= T.TIRED, look = !tired && Math.floor(s / .4) % 2 === 1;
-  const k = tired ? 'bt9' : 'bt' + (1 + Math.floor(s * 13) % 6), sc = tired ? 4.6 : 4.2, br = tired ? Math.sin(t * 9) * .03 : 0;
-  spr(k, 470, 1880, sc, { gy: 1880, sy: 1 + br });
+  const k = tired ? 'bt9' : bartRun(s), sc = tired ? 4.6 : 4.2, br = tired ? Math.sin(t * 9) * .03 : 0;
+  spr(k, 470, 1880 - (tired ? 0 : bartBob(s) * 2), sc, { gy: 1880, sy: 1 + br });
   if (false) for (let i = 0; i < 3; i++) word('?', 330 + i * 190, 760 - 40 * Math.sin(t * 5 + i), k01(s, .15 + i * .15, .3 + i * .15), '#fff', 130 + i * 20, -.2 + i * .2);
   else { for (let i = 0; i < 6; i++) { const q = (t * 1.6 + i / 6) % 1; ctx.fillStyle = `rgba(150,215,255,${1 - q})`; ctx.beginPath(); ctx.ellipse(400 + rnd(i) * 300, 900 + q * 220, 12, 18, 0, 0, 7); ctx.fill(); } }
   ctx.restore(); LIFE.vignette(.45);
@@ -276,7 +281,10 @@ function shotShot(t) { if (t >= NC0 && t < NC1) return legCam(t);
   let bk = baleRun(s), bxs = lerp(40, 250, k01(t, T.SHOT, T.POKE - .3));
   if (t >= T.POKE - .3) { bk = 'ba10'; bxs = 260; } if (t >= T.POKE - .08) { bk = 'ba11'; bxs = 300; }
   if (t >= NC1) { bk = 'ba9'; bxs = lerp(300, 420, k01(t, NC1, NC1 + .6)); }
-  spr(bk, bxs, 1890, 2.5, { gy: 1890 });
+  // strike mechanics: plant + lean back (anticipation), whip through (stretch), follow-through
+  const wind = k01(t, T.POKE - .3, T.POKE - .08) * (1 - k01(t, T.POKE - .08, T.POKE)), snap = k01(t, T.POKE - .08, T.POKE) * (1 - k01(t, T.POKE + .1, T.POKE + .45));
+  const krot = t < NC1 ? -.12 * eIO(wind) + .1 * eOut(snap) : 0, ksx = 1 - .06 * wind + .1 * snap, ksy = 1 + .04 * wind - .06 * snap;
+  spr(bk, bxs + 40 * snap, 1890, 2.5, { gy: 1890, rot: krot, sx: ksx, sy: ksy, wob: bk.startsWith('br') ? .12 : .4 });
   if (t >= T.POKE && t < T.POKE + .22) { ctx.save(); const q = (t - T.POKE) / .22, b0 = c.P(...SHOTP.from); ctx.strokeStyle = `rgba(255,240,180,${1 - q})`; ctx.lineWidth = 8; for (let i = 0; i < 9; i++) { const a = -2.6 + i * .3; ctx.beginPath(); ctx.moveTo(b0[0] + Math.cos(a) * 50, b0[1] + Math.sin(a) * 50); ctx.lineTo(b0[0] + Math.cos(a) * (90 + 110 * q), b0[1] + Math.sin(a) * (90 + 110 * q)); ctx.stroke(); } ctx.restore(); }
   ctx.restore();
   if (t < T.POKE) tag('PINTO', 560, 760, k01(t, T.SHOT + .2, T.SHOT + .4), '#222', 54);

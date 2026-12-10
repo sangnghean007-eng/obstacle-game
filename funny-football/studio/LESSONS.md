@@ -111,3 +111,12 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - cue: owner "Hình ảnh vẫn còn bị đơ cứng" then "Bám sát diễn biến thực tế hơn nữa"
 - lesson: exaggerate HOW real things happen (faces, speed, reactions, puns on real actions like the nutmeg), never WHAT happened. An invented beat that contradicts the real run (Bartra stopping at an invisible wall) reads as wrong to fans. The best ironies are real ones: the defender left behind had scored the 1-1.
 - lesson: held poses look stiff: every sprite now breathes (squash/stretch), sways like jelly from the head down, squashes on run steps, trembles when screaming and wobbles after each impact (spr() in ep64/scene.html).
+
+## Ep64 v6 — "Chưa thật sự chuyển động hành động chuẩn" (owner, 10 Dec)
+- Root cause: the 6 "run" frames from the pose sheet were all the SAME stride pose, so the characters slid with a jelly wobble instead of running. Wobble cannot fake a gait.
+- Rule: before animating any run/walk, put the cycle frames side by side and check that the legs actually alternate (contact → down → passing → up, both legs). If not, the cycle is not a cycle.
+- Fix that worked: ask for an explicit 8-frame run cycle sheet (contact/down/passing/up ×2, arms opposite) — Bartra's came out clean (209 + 15 bg cut + 234 Topaz).
+- When the image provider blocks a sheet (Bale was blocked), don't retry or switch providers: build the legs in code (tools/bale_runcycle.py: upper body from one frame + two-bone legs + the boot cut from the frame, feet planted on a common ground line).
+- Run frames get no jelly and no fake step squash; slight forward lean; cadence ~3.1–3.4 cycles/s; dribble touches synced to the front-foot contact frame.
+- Strikes need anticipation: lean back/compress before contact, stretch through it, then follow-through.
+- Video image-to-video for a run cycle was quoted 1,407–8,864 credits — over the 3,000 cap, so not used.
