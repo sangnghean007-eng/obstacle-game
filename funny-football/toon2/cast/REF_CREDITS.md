@@ -11,3 +11,6 @@ Face crops from YouTube thumbnails: Dfem66ls9cI (GoonersLatest), NzC97dnNwlc (Ha
 
 ## raya/refboard.jpg (Ep63 v3)
 Face crops from YouTube thumbnails: BRoSdicd1BA (HaytersTV), vetKys6Ylhw (GOAL's FanZone). Reference only for drawing a caricature.
+
+## bale/refboard64.jpg (Ep64)
+Face/kit crops of public YouTube video thumbnails of the 2014 Copa del Rey final (Real Madrid ck3khRePgEs, yWVrolNQ4RU; FullestArtist84 OLSJ0VG_zqc): Bale, Bartra #15 and Pinto #13 in the 2013/14 kits. Likeness and kit reference only; never shown in a video.
