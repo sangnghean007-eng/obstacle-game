@@ -32,3 +32,6 @@ Re-checked the run against written accounts (YouTube itself is not reachable fro
 | About 60 m in about 7 s (shown as "≈60 METRES · ≈7 SECONDS") | El Heraldo (59.1 m in 7.04 s); Il Fatto Quotidiano (60 m in 7.2 s) |
 | Low finish under / through Pinto from close range | UEFA.com; Irish Times; Wikipedia (left foot, six yards) |
 Removed as invented: the ball boy, the tipping TV camera and the photographer flash.
+
+## v10 (11 Dec) — Bartra taunt (owner request)
+- INVENTED cartoon gag: Bartra points, laughs and waves bye-bye ('SEE YA!' / 'BYE-BYE!') right after the bump. No real taunt is claimed; it exaggerates the real moment (the bump that sent Bale off the pitch). Not a quote; no quote marks, not in posts.

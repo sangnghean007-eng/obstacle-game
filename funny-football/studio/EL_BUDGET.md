@@ -69,3 +69,4 @@ Check `account_get_usage` before each episode. Keep a 10,000 reserve: when remai
 | 10 Dec 2026 | Ep64 v7: facial-expression sheets (owner 'cần thêm biểu cảm khuôn mặt'): Bartra+Pinto 6 faces (209), Bale 6 faces (209); Ep64 total ≤2,887 (cap 3,000) | 418 |
 | 11 Dec 2026 | Ep64 v9: Bale 8-frame run sheet retried once at the owner's request ("Làm đi"), from the existing caricature sheet as reference — passed this time (209) + birefnet cut (15); Ep64 total ≤3,111 (cap 5,000) | 224 |
 | 11 Dec 2026 | Ep64 v9b: Bale run sheet guided by a code-drawn stick-figure pose guide (8 frames, legs swap, flight frames) — 327 + birefnet cut (15); Ep64 total ≤3,453 (cap 5,000) | 342 |
+| 11 Dec 2026 | Ep64 v10: Bartra taunt expression sheet (bye-bye, point-and-laugh, tongue, kiss, smug, ear) for the owner's 'Bartra cà khịa' beat | 209 |
