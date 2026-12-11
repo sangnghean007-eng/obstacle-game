@@ -21,7 +21,7 @@ const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image()
 const jobs = [];
 for (let f = 1; f <= 14; f++) jobs.push(load('ba' + f, `../cast/extra64/frames3/bale/${String(f).padStart(2, '0')}.png`));
 for (let f = 1; f <= 10; f++) jobs.push(load('bt' + f, `../cast/extra64/frames3/bartra/${String(f).padStart(2, '0')}.png`));
-for (let f = 1; f <= 24; f++) jobs.push(load('br' + f, `../cast/extra64/frames4/balerun/${String(f).padStart(2, '0')}.png`));
+for (let f = 1; f <= 24; f++) jobs.push(load('br' + f, `../cast/extra64/frames5/balerun/${String(f).padStart(2, '0')}.png`));
 for (let f = 1; f <= 12; f++) jobs.push(load('bc' + f, `../cast/extra64/frames4/bartra/${String(f).padStart(2, '0')}.png`));
 for (const n of ['ba_surprised', 'ba_wink', 'ba_focus', 'ba_smug', 'ba_laugh', 'ba_puff', 'bt_shock', 'bt_confused', 'bt_cry', 'pi_nervous', 'pi_panic', 'pi_facepalm']) jobs.push(load('f_' + n, `../cast/extra64/faces/${n}.png`));
 for (let f = 1; f <= 6; f++) jobs.push(load('pi' + f, `../cast/extra64/frames3/pinto/${String(f).padStart(2, '0')}.png`));
