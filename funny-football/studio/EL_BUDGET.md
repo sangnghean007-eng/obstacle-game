@@ -3,9 +3,10 @@
 Plan: Creator, 121,006 credits per month, resets on the 6th (next: 6 Jan 2027, 04:55 UTC).
 On 6 Dec 2026: 107,458 left, 31 days to reset.
 
-## Daily cap: 3,000 credits per video (owner 10 Dec 2026: raised to 5,000 per video "để đạt video chuẩn chỉnh")
-31 videos × 3,000 = 93,000 credits. That leaves about 14,000 (13%) for retakes and one-off assets.
-Check `account_get_usage` before each episode. Lower the cap to (remaining − 10,000) ÷ days left whenever that comes out below 3,000.
+## Cap: 5,000 credits per video (owner 11 Dec 2026: "Thay giới hạn lại 5000")
+On 11 Dec 2026: 86,069 left, 26 days to the 6 Jan reset. 26 × 5,000 = 130,000 is more than is left, so 5,000 is a ceiling, not a target:
+spend only what the video needs (Ep63 used 1,306; Ep64 ≤2,887).
+Check `account_get_usage` before each episode. Keep a 10,000 reserve: when remaining − 10,000 is below 5,000, that number becomes the cap for the episode, and tell the owner.
 
 ## Measured prices (estimate_only, 6 Dec 2026)
 | Item | Model | Credits |
@@ -16,7 +17,7 @@ Check `account_get_usage` before each episode. Lower the cap to (remaining − 1
 | Image, 1 | gpt-image-2.5-sunburst | ~184 |
 | Video clip, 8 s | seedance-v2.5 / flash / ltx-v2-fast | 13,500 / 8,900 / 1,400 (NOT USED: too expensive, owner 6 Dec) |
 
-## Per-episode split (target ≤ 3,000)
+## Per-episode split (typical; ceiling 5,000)
 | Use | Credits |
 |---|---|
 | Music track made for the episode's beats (biggest audible upgrade) | ~1,600 |

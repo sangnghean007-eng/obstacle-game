@@ -123,7 +123,7 @@ Old versions kept: ep32/scene_v2_chibi.html. QA length rule is now 15–30 s (da
 ## NO ARABIC (owner, 21 Nov 2026) — captions are English only; the old 'one Arabic line on Facebook' rule is cancelled.
 
 ## ElevenLabs (paid, 6 Dec 2026)
-Budget and rules: `studio/EL_BUDGET.md` (≤3,000 credits per daily video). Sound library + voice-per-role: `toon2/sfx/el/INDEX.md`.
+Budget and rules: `studio/EL_BUDGET.md` (≤5,000 credits per video, owner 11 Dec). Sound library + voice-per-role: `toon2/sfx/el/INDEX.md`.
 
 ## FOCUS RULE (owner, 6 Dec 2026) — from Ep59
 One lead (+ ≤1 support), ONE big moment, 3–4 scenes, 20–35 s, lead animated with drawn in-between frames (`toon2/cast/<lead>/frames/<action>/`, ≥2 actions × 6). spec.json: `cast`, `moment`, `duration`. Enforced by `toon2/script_gate.py`. Also new from Ep59: Propose–Probe–Compose (`studio/HARNESS.md`, `toon2/probe.py`, `studio/LESSONS.md`).
