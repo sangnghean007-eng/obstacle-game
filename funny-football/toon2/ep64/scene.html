@@ -23,7 +23,7 @@ for (let f = 1; f <= 14; f++) jobs.push(load('ba' + f, `../cast/extra64/frames3/
 for (let f = 1; f <= 10; f++) jobs.push(load('bt' + f, `../cast/extra64/frames3/bartra/${String(f).padStart(2, '0')}.png`));
 for (let f = 1; f <= 24; f++) jobs.push(load('br' + f, `../cast/extra64/frames5/balerun/${String(f).padStart(2, '0')}.png`));
 for (let f = 1; f <= 12; f++) jobs.push(load('bc' + f, `../cast/extra64/frames4/bartra/${String(f).padStart(2, '0')}.png`));
-for (const n of ['ba_surprised', 'ba_wink', 'ba_focus', 'ba_smug', 'ba_laugh', 'ba_puff', 'bt_shock', 'bt_confused', 'bt_cry', 'pi_nervous', 'pi_panic', 'pi_facepalm']) jobs.push(load('f_' + n, `../cast/extra64/faces/${n}.png`));
+for (const n of ['ba_surprised', 'bt_bye', 'bt_point', 'bt_tongue', 'ba_wink', 'ba_focus', 'ba_smug', 'ba_laugh', 'ba_puff', 'bt_shock', 'bt_confused', 'bt_cry', 'pi_nervous', 'pi_panic', 'pi_facepalm']) jobs.push(load('f_' + n, `../cast/extra64/faces/${n}.png`));
 for (let f = 1; f <= 6; f++) jobs.push(load('pi' + f, `../cast/extra64/frames3/pinto/${String(f).padStart(2, '0')}.png`));
 window.CAST_READY = Promise.all([...jobs, document.fonts.load('40px Bangers')]);
 LIFE.init(ctx, IM);
@@ -191,6 +191,10 @@ function glass(x, tt, t0 = T.WALL, base = TL) { const k = k01(tt, t0 - .05, t0 +
   ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 14; for (const o of [-220, -150, 160]) { ctx.beginPath(); ctx.moveTo(x + o, TL - 520); ctx.lineTo(x + o + 120, TL - 380); ctx.stroke(); }
   ctx.fillStyle = 'rgba(255,255,255,.28)'; for (const [dx, dy] of [[-170, -330], [170, -330], [0, -420]]) { ctx.beginPath(); ctx.ellipse(x + dx, TL + dy, 46, 30, 0, 0, 7); ctx.fill(); }
   ctx.restore(); }
+function taunt(txt, x, y, k, t) { if (k <= 0) return; ctx.save(); ctx.translate(x, y + Math.sin(t * 18) * 4); const e = eBack(k); ctx.scale(e, e); ctx.rotate(-.05 + Math.sin(t * 9) * .03);
+  ctx.font = `400 74px ${FONT}`; const w = ctx.measureText(txt).width + 70, h = 120;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 40); ctx.moveTo(-40, h / 2 - 4); ctx.lineTo(-70, h / 2 + 46); ctx.lineTo(-2, h / 2 - 4); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.fillRect(-38, h / 2 - 10, 34, 10); ctx.fillStyle = GAR; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 4); ctx.restore(); }
 function raceShot(t, freeze) { const tt = freeze ?? t, s = tt - T.RACE, scroll = s * 1500, lag = lagAt(tt), cs = scroll - lag;
   ctx.save(); const zoom = 1 + .05 * eIO(k01(s, 0, 4)) + .04 * Math.abs(decay(tt, T.BUMP, 3, 5)) + .03 * Math.abs(decay(tt, T.WALL, 3, 5)); ctx.translate(540, 1400); ctx.scale(zoom, zoom); ctx.translate(-540, -1400);
   const shk = Math.abs(decay(tt, T.BUMP, 8, 6)) * 22 + Math.abs(decay(tt, T.WALL, 8, 6)) * 16; ctx.translate(Math.sin(tt * 97) * shk, Math.cos(tt * 83) * shk);
@@ -223,6 +227,7 @@ function raceShot(t, freeze) { const tt = freeze ?? t, s = tt - T.RACE, scroll =
   tag('BARTRA', clamp(tx, 160, 900), GP - 75 - 470, k01(t, T.RACE + .3, T.RACE + .55) * (1 - k01(t, T.KNOCK - .2, T.KNOCK)), GAR, 56);
   if (t >= T.BUMP && t < T.OFF + .35) word('BUMP!', 540, 560, k01(t, T.BUMP, T.BUMP + .1) * (1 - k01(t, T.OFF + .2, T.OFF + .35)), '#ff5a5a', 170, -.08);
   if (t >= T.OFF + .35 && t < T.WALL) word('OUT OF PLAY!', 540, 560, k01(t, T.OFF + .35, T.OFF + .45), '#ff5a5a', 130, -.05);
+  if (t >= T.OFF + .05 && t < T.WALL + .55) taunt(t < T.OFF + .5 ? 'SEE YA!' : 'BYE-BYE!', clamp(tx + 40, 300, 760), GP - 75 - 470, k01(t, T.OFF + .05, T.OFF + .2) * (1 - k01(t, T.WALL + .4, T.WALL + .55)), t);   // cartoon taunt from Bartra after the bump
   if (t >= T.WALL && t < T.WALL + 1.1) { word('HE KEEPS GOING!', 540, 560, k01(t, T.WALL, T.WALL + .12), '#fff', 120, .04); }
   if (t >= T.WALL + 1.1 && t < T.BACK) word('THE SCENIC ROUTE', 540, 560, k01(t, T.WALL + 1.15, T.WALL + 1.3), GOLD, 100, -.05);
   if (t >= T.BACK) word('BACK ON. AHEAD.', 540, 560, k01(t, T.BACK + .1, T.BACK + .3), '#fff', 120, -.04);
@@ -396,8 +401,9 @@ function coldOpen(t) { const rew = k01(t, T.REW, T.MAP), FT = T.SCENIC - .25; co
   else { ctx.save(); for (let i = 0; i < 14; i++) { const y = rnd(i + Math.floor(t * 30)) * H; ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(0, y, W, 4 + rnd(i) * 10); } ctx.font = `400 90px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('◀◀ REWIND', 60, 260); ctx.restore(); } }
 // ---------------------------------------------------------------- reaction faces: comic panels that pop in on each beat
 const FACEPANELS = () => [
-  ['ba_surprised', T.OFF + .05, T.OFF + .75, 'R', '#ffd23f'],
-  ['ba_smug', T.WALL + .3, T.WALL + 1.05, 'R', '#7fd1ff'],
+  ['bt_point', T.BUMP + .25, T.OFF + .5, 'R', '#ff8fb1'],
+  ['bt_bye', T.OFF + .5, T.WALL + .5, 'R', '#ff8fb1'],
+  ['ba_smug', T.WALL + .55, T.WALL + 1.2, 'R', '#7fd1ff'],
   ['bt_confused', T.SCENIC - .25, T.SCENIC + .65, 'R'],
   ['ba_wink', T.GRIN, T.GRIN + .55, 'R', '#ff9ad5'],
   ['bt_shock', T.BACK + .4, T.BACK + 1.0, 'R', null, 1450],
