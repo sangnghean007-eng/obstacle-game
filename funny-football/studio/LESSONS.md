@@ -131,3 +131,9 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - Found by looking: Bale floating 80 px (sprite bottom padding), panels covering captions/faces, a 4.5 s frozen Bartra pose, and a callback caption ("HEADED IN THE 1-1") shown over a hands-on-head pose that contradicted it.
 - Callbacks must SHOW the remembered action (flashback leap + header + ball off the head), then cut to the present reaction.
 - A caption must never sit over a different moment ("NOW:" + "HEADED IN THE 1-1" read as one sentence) — fade one before the next.
+
+## Ep64 v9 — "Sao vẫn không giống đang chạy" (owner, 11 Dec)
+- A text-only prompt for a run cycle gives the same stride 8 times: the back foot stays planted, the legs never swap, arms frozen.
+- Fix that worked: draw an 8-frame stick-figure guide in code (red = right limbs, blue = left; contact/down/passing/flight; legs swap at frame 5; both feet off the ground in 4 and 8), host it at a raw GitHub URL, attach it as a second reference next to the character sheet, and say 'copy each same-coloured limb angle frame by frame'.
+- The Bale full-body sheet that was blocked once passed twice on 11 Dec: a one-off block can be a false positive; retry once only when the owner asks.
+- Judge a run cycle over a scrolling ground, never running in place.
