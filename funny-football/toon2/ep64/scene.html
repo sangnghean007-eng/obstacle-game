@@ -131,6 +131,8 @@ function mapShot(t) { const s = t - T.MAP; ctx.save();
   if (t >= T.GPS) routeLine(rk, 'rgba(255,230,140,.95)', 9);
   const bx = lerp(270, 250, k01(s, 0, .6)), by = lerp(1040, 965, eOut(k01(s, 0, .9)));
   const [px, py] = t < T.GPS + .3 ? [bx, by] : routeAt(rk * .32);
+  { const pk = k01(s, 0, .35), ca = 1 - k01(t, T.GPS + .2, T.GPS + .5); if (ca > 0) { ctx.save(); ctx.globalAlpha = ca; dot(420, 1330, '#f4f1e8', 'COENTRÃO', 1, false);   // real: Coentrão's pass found Bale on the left, just inside his own half
+      ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 7; ctx.setLineDash([16, 12]); ctx.beginPath(); ctx.moveTo(410, 1305); ctx.lineTo(lerp(410, 300, pk), lerp(1305, 1080, pk)); ctx.stroke(); ctx.restore(); } }
   dot(lerp(300, px + 34, k01(s, 0, .8)), lerp(1060, py - 30, k01(s, 0, .8)), '#f4f1e8', 'BALE', k01(s, .3, .5), true);
   const btx = lerp(380, 230, eIO(k01(t, T.GPS + .3, T.RACE))), bty = lerp(860, 640, eIO(k01(t, T.GPS + .3, T.RACE)));
   dot(btx, bty, GAR, 'BARTRA', k01(s, .5, .7) * (1 - k01(t, T.GPS + .9, T.GPS + 1.1)), true);
@@ -160,8 +162,9 @@ const BALE_HZ = 3.4, BART_HZ = 3.1;   // sprint cadence (cycles per second)
 function baleRun(s) { return 'br' + (1 + Math.floor(s * BALE_HZ * 24) % 24); }
 function bartRun(s) { return 'bc' + (1 + Math.floor(s * BART_HZ * 8) % 8); }
 function bartBob(s) { const f = Math.floor(s * BART_HZ * 8) % 4; return [0, 4, 10, 6][f]; }
-const PROPS = [['boy', T.SCENIC - .35], ['tv', T.SCENIC + .15], ['snap', T.SCENIC + .65]].map(([k, ts]) => [k, 560 + 1.25 * 1500 * (ts - T.RACE), ts]);
+const PROPS = [['bench', T.SCENIC - .1]].map(([k, ts]) => [k, 560 + 1.25 * 1500 * (ts - T.RACE), ts]);
 function prop(k, x, t, ts) { const near = clamp(1 - Math.abs(x - 600) / 260), duck = eOut(near), y = GO - 40, q = t - ts;
+  if (k === 'bench') { techArea(x, t, duck); return; }
   if (k === 'boy') person(x, y, 1.2, duck, '#ff8a1e', t, k);
   if (k === 'snap') { person(x, y, 1.15, duck, '#cfd6e0', t, k); if (q > -.05 && q < .5) { const a = 1 - clamp((q + .05) / .55); const g = ctx.createRadialGradient(x - 90, y - 220, 0, x - 90, y - 220, 420); g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - 520, y - 640, 860, 860); } }
   if (k === 'vendor') { person(x, y, 1.2, duck, GOLD, t, k); ctx.save(); ctx.font = `400 30px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText('HOT DOGS', x, y - 140 * 1.2); ctx.restore();
@@ -171,6 +174,17 @@ function prop(k, x, t, ts) { const near = clamp(1 - Math.abs(x - 600) / 260), du
     ctx.fillStyle = '#2a2d36'; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-90, -300, 180, 110, 16); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.roundRect(80, -280, 70, 70, 10); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#ff3b3b'; ctx.beginPath(); ctx.arc(-60, -280, 9, 0, 7); ctx.fill(); ctx.font = `400 44px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('TV', -10, -228); ctx.restore(); if (tip > 1.3) LIFE.dust(x + 200, y, t, ts + .25, 10, 140); }
   if (duck > .4 && k !== 'tv') word('!', x + 40, GO - 420, duck, '#ff5a5a', 110, .1); }
+function techArea(x, t, duck) {   // real: Bale's off-pitch run went through a technical area, past the bench
+  ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 9; ctx.setLineDash([34, 22]); ctx.beginPath(); ctx.moveTo(x - 560, TL + 10); ctx.lineTo(x - 560, GO + 30); ctx.lineTo(x + 560, GO + 30); ctx.lineTo(x + 560, TL + 10); ctx.stroke(); ctx.setLineDash([]);
+  ctx.font = `400 38px ${FONT}`; ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.textAlign = 'center'; ctx.fillText('TECHNICAL AREA', x + 330, TL + 70); ctx.restore(); }
+function benchFG(x, t, duck) {   // the dugout, in the foreground (camera side)
+  ctx.save(); ctx.translate(x, 1920); ctx.scale(1.45, 1.45); ctx.translate(-x, -1920); ctx.strokeStyle = INK; const by = 1880; ctx.fillStyle = 'rgba(20,24,36,.92)'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(x - 520, by - 40, 1040, 140, 24); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(170,200,230,.35)'; ctx.beginPath(); ctx.moveTo(x - 540, by - 30); ctx.quadraticCurveTo(x, by - 150, x + 540, by - 30); ctx.lineTo(x + 540, by - 10); ctx.quadraticCurveTo(x, by - 120, x - 540, by - 10); ctx.fill();
+  for (let i = 0; i < 7; i++) { const hx = x - 420 + i * 140, turn = Math.sin(t * 3 + i) * 4 - 26 * duck, hy = by - 50 - (i % 2) * 6 + 18 * duck;
+    ctx.fillStyle = i % 3 === 0 ? '#e8e8f0' : '#5b3a8e'; ctx.beginPath(); ctx.roundRect(hx - 46, hy + 30, 92, 90, 26); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = ['#e2b48c', '#c99470', '#8d5a3c'][i % 3]; ctx.beginPath(); ctx.arc(hx + turn, hy, 34, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(hx + turn + 12, hy - 4, 5 + 3 * duck, 0, 7); ctx.arc(hx + turn - 8, hy - 4, 5 + 3 * duck, 0, 7); ctx.fill(); }
+  ctx.restore(); }
 function lagAt(tt) { return 0; }   // camera holds on Bartra while Bale runs out of frame
 function glass(x, tt, t0 = T.WALL, base = TL) { const k = k01(tt, t0 - .05, t0 + .05); if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.translate(0, base - TL);
   ctx.fillStyle = 'rgba(190,225,255,.16)'; ctx.fillRect(x - 330, TL - 560, 660, 560); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 5; ctx.strokeRect(x - 330, TL - 560, 660, 560);
@@ -200,6 +214,7 @@ function raceShot(t, freeze) { const tt = freeze ?? t, s = tt - T.RACE, scroll =
   if (together) { spr('bt7', 520, GP, 2.45, { gy: GP }); LIFE.dust(560, GP, tt, T.BUMP, 12, 140); }
   else { if (tt > T.OFF && tt < T.BACK + .5) smear(bk, bxp, by - bob, bsc, 240, 3);
     spr(bk, bxp, by - bob, bsc, { gy: by }); if (tt >= T.BACK && tt < T.BACK + .5) LIFE.dust(bxp, GP, tt, T.BACK + .1, 14, 160); }
+  for (const [k, wx, ts] of PROPS) { const x = wx - cs * 1.25; if (k === 'bench' && x > -700 && x < W + 700) benchFG(x, tt, eOut(clamp(1 - Math.abs(x - 600) / 420))); }
   ctx.save(); for (let i = 0; i < 26; i++) { const y = 900 + rnd(i) * 900, x = ((rnd(i + 1) * 2400 - cs * 2.2) % 2400 + 2400) % 2400 - 600, l = 160 + rnd(i + 2) * 320;
     ctx.strokeStyle = `rgba(255,255,255,${.1 + .16 * rnd(i + 3)})`; ctx.lineWidth = 3 + rnd(i) * 4; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + l, y); ctx.stroke(); } ctx.restore();
   ctx.restore();
@@ -208,21 +223,21 @@ function raceShot(t, freeze) { const tt = freeze ?? t, s = tt - T.RACE, scroll =
   tag('BARTRA', clamp(tx, 160, 900), GP - 75 - 470, k01(t, T.RACE + .3, T.RACE + .55) * (1 - k01(t, T.KNOCK - .2, T.KNOCK)), GAR, 56);
   if (t >= T.BUMP && t < T.OFF + .35) word('BUMP!', 540, 560, k01(t, T.BUMP, T.BUMP + .1) * (1 - k01(t, T.OFF + .2, T.OFF + .35)), '#ff5a5a', 170, -.08);
   if (t >= T.OFF + .35 && t < T.WALL) word('OUT OF PLAY!', 540, 560, k01(t, T.OFF + .35, T.OFF + .45), '#ff5a5a', 130, -.05);
-  if (t >= T.WALL && t < T.WALL + 1.1) { word('HE KEEPS GOING!', 540, 560, k01(t, T.WALL, T.WALL + .12), '#fff', 120, .04); tag('BARTRA ON THE PITCH · BALE OFF IT', 540, 1720, k01(t, T.WALL + .2, T.WALL + .35), GAR, 50); }
+  if (t >= T.WALL && t < T.WALL + 1.1) { word('HE KEEPS GOING!', 540, 560, k01(t, T.WALL, T.WALL + .12), '#fff', 120, .04); }
   if (t >= T.WALL + 1.1 && t < T.BACK) word('THE SCENIC ROUTE', 540, 560, k01(t, T.WALL + 1.15, T.WALL + 1.3), GOLD, 100, -.05);
   if (t >= T.BACK) word('BACK ON. AHEAD.', 540, 560, k01(t, T.BACK + .1, T.BACK + .3), '#fff', 120, -.04);
   if (t >= T.OFF + .4 && !(t >= T.WALL && t < T.WALL + 1.1)) gps(540, 330, k01(t, T.OFF + .5, T.OFF + .7), t < T.SCENIC ? 'RECALCULATING…' : t < T.BACK ? 'SCENIC ROUTE · STILL FASTER' : 'ROUTE FOUND', t, t >= T.BACK, 44); }
 // =====================================================================================  SHOT C · Bartra close-up: where did he go?
 function lostShot(t) { const s = t - T.LOST; ctx.save(); LIFE.push(t, T.LOST, T.SHOT, .08, 540, 1300);
   LIFE.stadium(t, { horizon: 1000, excite: .3, colors: { shirts: ['#ffffff', '#ffffff', GAR, BLU], a: '#ffffff', b: GAR }, board: ['SOCCER 365', 'COPA DEL REY FINAL', 'MESTALLA'], flash: .04 });
-  if (s > .2 && s < 1.0) { const q = k01(s, .2, 1.0); spr(baleRun(s), lerp(1150, 760, q), 1060, .55, { gy: 1060 }); ball(lerp(1150, 760, q) + 50, 1050, 9, s * 20); }   // hidden: Bale far away, already gone
+  { const q = k01(s, 0, 1.1), bx = lerp(820, 600, q), bsc = lerp(1.7, 1.1, q); spr(baleRun(s), bx, 1180, bsc, { gy: 1180, a: 1 - k01(s, 1.0, 1.1) }); ball(bx + 70 * bsc / .7, 1105, 22 * bsc, s * 20, { shadowY: 1120 }); if (s > .15 && s < 1.0) tag('BALE', bx, 1235, k01(s, .15, .3), '#f4f1e8', 44, NAVY); }   // Bale ahead, pulling away
   const tired = t >= T.TIRED, look = !tired && Math.floor(s / .4) % 2 === 1;
   const k = tired ? 'bt9' : bartRun(s), sc = tired ? 4.6 : 4.2, br = tired ? Math.sin(t * 9) * .03 : 0;
   spr(k, 470, 1880 - (tired ? 0 : bartBob(s) * 2), sc, { gy: 1880, sy: 1 + br });
   if (false) for (let i = 0; i < 3; i++) word('?', 330 + i * 190, 760 - 40 * Math.sin(t * 5 + i), k01(s, .15 + i * .15, .3 + i * .15), '#fff', 130 + i * 20, -.2 + i * .2);
   else { for (let i = 0; i < 6; i++) { const q = (t * 1.6 + i / 6) % 1; ctx.fillStyle = `rgba(150,215,255,${1 - q})`; ctx.beginPath(); ctx.ellipse(400 + rnd(i) * 300, 900 + q * 220, 12, 18, 0, 0, 7); ctx.fill(); } }
   ctx.restore(); LIFE.vignette(.45);
-  if (!tired) word('BARTRA GIVES CHASE…', 540, 470, k01(t, T.LOST + .1, T.LOST + .3), '#fff', 92, -.04);
+  if (!tired) word('BARTRA GIVES CHASE…', 540, 470, k01(t, T.LOST + .1, T.LOST + .3), '#fff', 78, -.04);
   else word('…TOO LATE.', 540, 470, k01(t, T.TIRED, T.TIRED + .2), '#fff', 130, 0);
   tag('BARTRA #15', 540, 1800, k01(t, T.LOST + .3, T.LOST + .5), GAR, 60); }
 // =====================================================================================  SHOT D · the finish: from behind Bale, then the LEG CAM
@@ -261,7 +276,7 @@ function legCam(t) { const c = CAML;
   ctx.restore(); if (t >= T.NET && t < T.NET + .06) { ctx.fillStyle = `rgba(255,255,255,${.55 * (1 - (t - T.NET) / .06)})`; ctx.fillRect(0, 0, W, H); }
   LIFE.vignette(.6); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 150); ctx.fillRect(0, H - 150, W, 150);
   ctx.save(); ctx.font = `400 54px ${FONT}`; ctx.fillStyle = '#ff3b3b'; ctx.textAlign = 'left'; ctx.globalAlpha = .6 + .4 * Math.sin(t * 9); ctx.fillText('● LEG CAM', 50, 110); ctx.restore();
-  if (bw[2] > PZ - .2 && t < T.NET) word('THROUGH THE LEGS', 540, 430, k01(bw[2], PZ - .2, PZ + .5), GOLD, 104, -.04);
+  if (bw[2] > PZ - .2 && t < T.NET) word('THROUGH THE LEGS', 540, 430, k01(bw[2], PZ - .2, PZ + .5), GOLD, 88, -.04);
   if (t >= T.NET) word('NUTMEG!', 540, 430, k01(t, T.NET, T.NET + .12), '#fff', 170, .05); }
 function shotShot(t) { if (t >= NC0 && t < NC1) return legCam(t);
   const s = t - T.SHOT, c = CAMF; ctx.save();
@@ -311,6 +326,7 @@ function celeShot(t) { const s = t - T.CELE; ctx.save(); LIFE.push(t, T.CELE, T.
     spr('ba12', 540, 1900 + press, 5.6, { gy: 1900, sy: 1 + .02 * Math.sin(t * 13) });
     LIFE.confetti(t, T.SCREAM + .05, 90, ['#ffffff', '#ffcf3a', '#1b2a55', '#f4f1e8']);
     word('WHAT A RUN.', 540, 430, k01(t, T.SCREAM + .15, T.SCREAM + .35), GOLD, 150, -.05);
+    tag('≈60 METRES · ≈7 SECONDS', 540, 600, k01(t, T.SCREAM + .6, T.SCREAM + .8), '#ffffff', 54, NAVY);
     tag("BALE · 85' · 2-1", 540, 1760, k01(t, T.SCREAM + .4, T.SCREAM + .6), '#f4f1e8', 62, NAVY); }
   ctx.restore(); }
 // =====================================================================================  SHOT F · the trophy fact + Bartra still recalculating

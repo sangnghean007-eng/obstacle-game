@@ -22,3 +22,13 @@ v3 additions (cartoon only): slow-motion "SHOP'S OPEN." before the nutmeg; after
 
 ### v5 (owner 10 Dec: "Bám sát diễn biến thực tế hơn nữa")
 Removed every beat that contradicts the real run: no invisible wall (Bartra did NOT stop at the line, he stayed on the pitch and chased), no copycat lock-out, no hot-dog vendor, no knee slide (celebration not verified). Added real facts: the 1-1 was Bartra's header (no minute shown), Ancelotti's first trophy at Real. Still cartoon acting: caricature faces, the GPS pill, ducking ball boy / TV camera / photographer, the OPEN / COME AGAIN sign between Pinto's legs, slow motion.
+
+### v8 (owner 11 Dec: "Ý tôi là video thực tế kìa" — follow the real footage)
+Re-checked the run against written accounts (YouTube itself is not reachable from this environment):
+| Real detail now shown | Sources |
+|---|---|
+| Coentrão's pass found Bale on the left, just inside his own half | Yahoo Sports "On this day" (via search); CNN ("near the halfway line"); Ultima Hora ("sesenta metros por la banda izquierda") |
+| Off the pitch he ran through a technical area, past the bench, about 20 yards outside the touchline (whose bench is disputed: Guardian/Irish Times say Barcelona's, another account Ancelotti's → we show an unnamed bench) | Sky Sports ("20 yards ... off the touchline"); Guardian via Irish Times ("tore through Barcelona's technical area"); Bleacher Report ("ran well off the pitch") |
+| About 60 m in about 7 s (shown as "≈60 METRES · ≈7 SECONDS") | El Heraldo (59.1 m in 7.04 s); Il Fatto Quotidiano (60 m in 7.2 s) |
+| Low finish under / through Pinto from close range | UEFA.com; Irish Times; Wikipedia (left foot, six yards) |
+Removed as invented: the ball boy, the tipping TV camera and the photographer flash.
