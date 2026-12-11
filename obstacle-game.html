@@ -188,6 +188,72 @@ function doDuck(on){
   else{pl.h=36;if(pl.gnd)pl.y=GY;}
 }
 
+// Ballerina runner (ba lê): tiptoe run, grand jeté on jump, passé on double jump, low arabesque when ducking
+function drawBallerina(pc){
+  var c=pl.x+pl.w/2,y=pl.y,ph=frame*.32;
+  var tut=inv?'#ff0044':'#00ccff';
+  cx.lineCap='round';cx.lineJoin='round';
+  function seg(pts,w,col){cx.strokeStyle=col;cx.lineWidth=w;cx.beginPath();cx.moveTo(pts[0],pts[1]);for(var i=2;i<pts.length;i+=2)cx.lineTo(pts[i],pts[i+1]);cx.stroke();}
+  function leg(hx,hy,a,bend,len){ // a: thigh angle from vertical (+ = forward), bend: knee flex
+    var kx=hx+Math.sin(a)*len,ky=hy+Math.cos(a)*len;
+    var b=a-bend,fx=kx+Math.sin(b)*len,fy=ky+Math.cos(b)*len;
+    var tx=fx+Math.sin(b)*3,ty=fy+Math.cos(b)*3; // pointed toe
+    seg([hx,hy,kx,ky,fx,fy],3,pc);seg([fx,fy,tx,ty],2,'#fff');
+  }
+  function tutu(x,yy,rot){
+    cx.save();cx.translate(x,yy);cx.rotate(rot);
+    var g=cx.createLinearGradient(-12,0,12,0);g.addColorStop(0,tut);g.addColorStop(.5,'#ffffff');g.addColorStop(1,tut);
+    cx.fillStyle=g;cx.globalAlpha*=.9;cx.beginPath();cx.ellipse(0,0,12,3.2,0,0,Math.PI*2);cx.fill();
+    cx.strokeStyle=tut;cx.lineWidth=1;cx.beginPath();
+    for(var i=-11;i<=11;i+=2.75){cx.moveTo(i*.95,0);cx.lineTo(i*1.08,2.8);}cx.stroke();
+    cx.restore();
+  }
+  function head(hx,hy){
+    cx.fillStyle=pc;cx.beginPath();cx.arc(hx,hy,4.3,0,Math.PI*2);cx.fill();
+    cx.beginPath();cx.arc(hx-3.6,hy-2.6,2.2,0,Math.PI*2);cx.fill(); // bun
+    cx.shadowBlur=0;cx.fillStyle='#fff';cx.fillRect(hx+1.4,hy-1.2,2,2);
+    cx.fillStyle=inv?'#f00':'#003';cx.fillRect(hx+2.2,hy-.8,1.2,1.2);
+    cx.shadowBlur=16;
+  }
+  if(pl.duck){ // low arabesque penchée — body forward, back leg extended
+    var hx=c-3,hy=y+12;
+    seg([c+8,y+6,hx,hy],4,pc);
+    seg([c+6,y+7,c+12,y+13],2,pc); // front arm to the floor
+    seg([c+4,y+7,c-4,y+3,c-10,y+4],2,pc); // back arm
+    leg(hx,hy,.9+Math.sin(ph)*.15,1.6,4); // supporting leg folded
+    seg([hx,hy,c-12,y+5],3,pc);seg([c-12,y+5,c-14,y+4],2,'#fff'); // arabesque leg
+    tutu(hx,hy,-.35);
+    head(c+10,y+5);
+    return;
+  }
+  var sx=c,sy=y+11,wx=c,wy=y+19,hy=y+21;
+  if(!pl.gnd&&!pl.dbl){ // grand jeté: full split, arms in high V
+    var lift=Math.min(1,Math.abs(pl.vy)/11)*.15;
+    leg(c,hy,1.45+lift,0,7.5);leg(c,hy,-1.35-lift,0,7.5);
+    seg([wx,wy,sx+1,sy],4,pc);
+    seg([sx,sy+1,sx+6,sy-5,sx+9,sy-10],2,pc);seg([sx,sy+1,sx-6,sy-5,sx-9,sy-9],2,pc);
+    tutu(c,hy-1,-.1);head(sx+2,y+5);return;
+  }
+  if(!pl.gnd&&pl.dbl){ // pirouette passé: arms high fifth, working knee bent
+    leg(c,hy,.05,0,7.5);leg(c,hy,1.2,2.6,7);
+    seg([wx,wy,sx,sy],4,pc);
+    seg([sx,sy+1,sx+5,sy-6,sx+1,sy-11],2,pc);seg([sx,sy+1,sx-5,sy-6,sx-1,sy-11],2,pc);
+    tutu(c,hy-1,Math.sin(frame*.6)*.25);head(sx+1,y+5);return;
+  }
+  // tiptoe run (bourrée-ish) with soft swinging arms
+  var bob=Math.abs(Math.sin(ph))*1.2;sy-=bob;wy-=bob;hy-=bob;
+  for(var k=0;k<2;k++){
+    var q=ph+k*Math.PI,a=Math.sin(q)*.75,bend=Math.max(0,Math.cos(q))*1.3;
+    cx.globalAlpha*=k===0?.7:1; leg(c,hy,a,bend,7.4); cx.globalAlpha/=k===0?.7:1;
+  }
+  seg([wx,wy,sx+1.5,sy],4,pc);
+  var sw=Math.sin(ph)*3;
+  seg([sx+1,sy+1,sx+7,sy-1-sw*.4,sx+10,sy+2+sw],2,pc); // front arm à la seconde
+  seg([sx,sy+1,sx-6,sy-2+sw*.4,sx-10,sy+1-sw],2,pc);  // back arm
+  tutu(c,hy-1,-.08+Math.sin(ph)*.06);
+  head(sx+2.5,y+5-bob);
+}
+
 function mkPts(x,y,col,n,t){
   for(var i=0;i<n;i++){
     var a=t==='j'?Math.PI+(Math.random()-.5)*1.2:Math.random()*Math.PI*2;
@@ -370,11 +436,7 @@ function draw(){
   if(inv&&Math.floor(invT/5)%2===0)cx.globalAlpha=.32;
   var pc=inv?'#ff6688':'#00ff88';
   cx.shadowColor=pc;cx.shadowBlur=16;
-  var pg=cx.createLinearGradient(pl.x,pl.y,pl.x+pl.w,pl.y+pl.h);
-  pg.addColorStop(0,inv?'#ff6688':'#00ff88');pg.addColorStop(1,inv?'#ff0044':'#00ccff');
-  cx.fillStyle=pg;cx.fillRect(pl.x,pl.y,pl.w,pl.h);
-  cx.strokeStyle='rgba(255,255,255,.28)';cx.lineWidth=1;cx.strokeRect(pl.x+3,pl.y+3,pl.w-6,pl.h-6);
-  if(!pl.duck){cx.fillStyle='#fff';cx.shadowBlur=0;cx.fillRect(pl.x+pl.w-8,pl.y+5,5,5);cx.fillStyle=inv?'#f00':'#003';cx.fillRect(pl.x+pl.w-7,pl.y+6,3,3);}
+  drawBallerina(pc);
   cx.restore();
 
   // Particles
