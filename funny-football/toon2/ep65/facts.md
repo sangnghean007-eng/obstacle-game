@@ -14,3 +14,11 @@ Note: Twentyclubs lists United 17th in the UCL table (different tiebreak/date); 
 ## Invented (cartoon only, clearly not real)
 - The ghost, its chain of results (the results on the links are real), the night scene, Pochettino in Christmas pyjamas, the ghost getting scared and fleeing through the wall, the clock striking 20.
 - No quotes are shown. Nothing claims United will be relegated.
+
+## v3 (owner 21 Dec: MU admire Arsenal at the top → Arsenal "lift" them → show the score → flip the table)
+| Fact shown | Sources (2+) |
+|---|---|
+| Arsenal top of the Premier League after beating United 3-2 on 20 Dec 2026 (six points clear of Man City) | ESPN live/recap "beaten by leaders" (espn.com story 50837700); Al Jazeera 20 Dec 2026; sports-now.com "Arsenal extend Premier League lead" |
+| Score: Arsenal 3-2 Man Utd, Emirates, Sun 20 Dec 2026 | manutd.com match page; Al Jazeera live blog; ESPN |
+
+Invented (cartoon only): the admiring visit, Arsenal lifting United by the head, the cartoon dust-cloud scuffle, the flipped table. Arsenal's points total is NOT shown (only one source). The Arsenal player is a generic unnamed character.

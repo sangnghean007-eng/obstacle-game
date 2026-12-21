@@ -1,41 +1,38 @@
-<!doctype html><html><head><meta charset="utf-8"><title>EVEN THE GHOSTS LEFT</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<!doctype html><html><head><meta charset="utf-8"><title>TOP 1… FROM THE BOTTOM</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
 <script src="../cta2.js"></script><script src="../life.js"></script>
 <script>
-// Ep65 "EVEN THE GHOSTS LEFT" (facts: ep65/facts.md). Sun 20 Dec 2026: Arsenal 3-2 Man Utd. United 20th in the Premier League (11 pts from 16)
-// and 20th in the Champions League (8 pts from 6). 5 defeats in 6 league games under Pochettino. Bottom at Christmas for the first time since 1936.
-// INVENTED (cartoon): the ghost, the chain, the pyjamas, the ghost running away through the wall, the clock striking 20.
-// Shots: hook lunge · scream close-up · wide bedroom · glowing tables (PL / UCL) · look-up close-up · the chain · 1936 calendar ·
-// the ghost looks at the tables · terror close-up · flight through the wall · alone on the bed · clock · question.
+// Ep65 v3 "TOP 1… FROM THE BOTTOM" (owner's idea, 21 Dec 2026; facts: ep65/facts.md). Sun 20 Dec 2026: Arsenal 3-2 Man Utd.
+// Arsenal top of the Premier League; United 20th, bottom at Christmas for the first time since 1936.
+// INVENTED (cartoon): the table as a tower, United admiring and asking, Arsenal lifting them up by the head, the scoreboard, the dust-cloud scuffle,
+// the tower flipped upside down. The Arsenal player is a generic unnamed character.
 const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d'); window.ctx = ctx;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIn = k => clamp(k) ** 2;
 const eIO = k => { k = clamp(k); return k * k * (3 - 2 * k); }, eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
 const k01 = (t, a, b) => clamp((t - a) / (b - a)), decay = (t, a, f = 9, d = 6) => t >= a ? Math.exp(-(t - a) * d) * Math.sin((t - a) * f * 6.2832) : 0;
-const FONT = '"Bangers","Impact",sans-serif', INK = '#15110d', GOLD = '#ffcf3a', RED = '#da291c', GHOST = '#e8fff4', NAVY = '#1b2a55';
+const FONT = '"Bangers","Impact",sans-serif', INK = '#15110d', GOLD = '#ffcf3a', RED = '#da291c', NAVY = '#1b2a55';
 function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 // ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
-const T = { HOOK: 0, SCREAM: .9, ROOM: 2.0, PL: 3.0, DROP1: 3.6, UCL: 5.2, DROP2: 5.8, REACT: 7.2, CHAIN: 8.2, BITE: 11.6, CAL: 13.0,
-  TURN: 16.2, PALE: 16.9, TERROR: 17.8, FLEE: 18.7, WALLHIT: 19.2, ALONE: 20.0, CLOCK: 23.6, Q: 24.6, END: 28.6 };
+const T = { HOOK: 0, EARLIER: 1.6, LOOK: 1.8, TOP: 3.4, ASK: 5.0, EASY: 7.0, LIFT: 8.0, PLACE: 9.6, CHEER: 10.0, SCORE: 11.8, LAUGH: 13.0,
+  BRAWL: 15.0, DAZED: 17.6, PUSH: 19.0, SPIN: 19.8, LAND: 20.8, BOTTOM: 21.2, FACT: 23.4, Q: 27.0, END: 31.4 };
 window.T = T; window.DURATION = T.END;
 // ---------------------------------------------------------------- images
 const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
-const jobs = [load('bg', '../cast/extra65/bedroom.png')];
-for (const n of ['asleep', 'bed_scream', 'blanket', 'count', 'facepalm', 'fakesmile', 'grimace', 'h_deadpan', 'h_dizzy', 'h_scream', 'h_tear', 'jump', 'lookup', 'plead', 'slump', 'tiptoe']) jobs.push(load('p_' + n, `../cast/poch/cut/${n}.png`));
-for (const n of ['bite', 'chain', 'h_cry', 'h_gasp', 'h_grin', 'h_scream', 'laugh', 'lookback', 'lunge', 'pale', 'point', 'run', 'smug', 'tail', 'terror', 'wall']) jobs.push(load('g_' + n, `../cast/ghost/cut/${n}.png`));
+const jobs = [];
+for (const n of ['b_cheer', 'b_dangle', 'b_dizzy', 'b_heart', 'b_point', 'b_shock', 'b_upside', 'h_b_cry', 'h_p_cry', 'p_ask', 'p_cheer', 'p_dangle', 'p_dizzy', 'p_heart', 'p_shock', 'p_upside']) jobs.push(load(n, `../cast/mu65/cut/${n}.png`));
+for (const n of ['a_board', 'a_cross', 'a_dust', 'a_laugh', 'a_lift', 'a_push', 'a_thumb', 'g_brawl', 'g_dust', 'g_laugh', 'g_lift', 'g_point', 'g_sleeve', 'g_thumb', 'h_a_grin', 'h_g_laugh']) jobs.push(load(n, `../cast/ars65/cut/${n}.png`));
 { const f = new FontFace('Bangers', 'url(../fonts/bangers.woff2)'); document.fonts.add(f); jobs.push(f.load().catch(() => null)); }
 window.CAST_READY = Promise.all([...jobs]).then(() => document.fonts.load('40px Bangers'));
 LIFE.init(ctx, IM);
-// draw a cut sprite: bottom-centre at (x, y), h = height on screen; o: {flip, rot, a, wob, glow}
-const HITS = () => [T.SCREAM, T.DROP1, T.DROP2, T.BITE, T.TERROR, T.WALLHIT];
-function spr(k, x, y, h, o = {}) { const im = IM[k]; if (!im) return; const w = h * im.width / im.height, t = window.__T || 0, ph = (k.charCodeAt(2) * 1.7) % 6.28, wob = o.wob ?? 1;
+// draw a cut sprite: bottom-centre at (x, y), h = height; o: {flip, rot, a, wob}
+const HITS = () => [T.HOOK, T.PLACE, T.SCORE, T.BRAWL, T.DAZED, T.LAND];
+function spr(k, x, y, h, o = {}) { const im = IM[k]; if (!im) return; const w = h * im.width / im.height, t = window.__T || 0, ph = (k.charCodeAt(2) * 1.7 + k.length) % 6.28, wob = o.wob ?? 1;
   let jig = 0; for (const ti of HITS()) jig += Math.abs(decay(t, ti, 4, 3.5));
   const ssx = (1 - .02 * wob * Math.sin(t * 6 + ph)) * (1 - .08 * jig * Math.sin(t * 40)), ssy = (1 + .03 * wob * Math.sin(t * 6 + ph)) * (1 + .1 * jig * Math.sin(t * 40));
   ctx.save(); ctx.translate(x, y); if (o.rot) ctx.rotate(o.rot); ctx.rotate(.02 * wob * Math.sin(t * 3.1 + ph)); ctx.scale((o.flip ? -1 : 1) * ssx, ssy); ctx.globalAlpha *= o.a ?? 1;
-  if (o.glow) { const g = ctx.createRadialGradient(0, -h * .5, 10, 0, -h * .5, h * .9); g.addColorStop(0, `rgba(190,255,225,${.4 * o.glow})`); g.addColorStop(1, 'rgba(190,255,225,0)'); ctx.fillStyle = g; ctx.fillRect(-h, -h * 1.4, h * 2, h * 1.8); }
+  if (!o.noshadow) { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(0, -2, w * .38, h * .035, 0, 0, 7); ctx.fill(); }
   const N = 12, A = w * (.02 * wob + .08 * Math.min(1, jig)), sh = im.height / N, dh = h / N;
   for (let i = 0; i < N; i++) { const u = 1 - (i + .5) / N, dx = A * u * u * Math.sin(t * 7 + ph - u * 1.2); ctx.drawImage(im, 0, i * sh, im.width, sh + 1, -w / 2 + dx, -h + i * dh, w, dh + 1.2); }
   ctx.restore(); }
-const ghostY = (t, y, a = 18) => y + Math.sin(t * 3.2) * a;   // ghosts float
-function smear(k, x, y, h, dx, n = 3, o = {}) { for (let i = n; i >= 1; i--) spr(k, x - dx * i / n, y, h, Object.assign({}, o, { a: .18 / i })); }
 // ---------------------------------------------------------------- text
 function tag(s, x, y, k, col, size = 54, fg = '#fff') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`;
   const tw = ctx.measureText(s).width + 44; ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-tw / 2, -size * .7, tw, size * 1.4, 18); ctx.fill(); ctx.stroke();
@@ -52,172 +49,128 @@ function flash(t, t0, d = .18, col = '255,255,255') { const q = t - t0; if (q < 
 function whip(t, t0, d = .22) { const q = (t - t0) / d; if (q < -1 || q > 1) return; const a = 1 - Math.abs(q); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(255,255,255,${.5 * a * rnd(i)})`; ctx.fillRect(0, rnd(i + 3) * H, W, 3 + rnd(i + 1) * 26); } ctx.fillStyle = `rgba(10,14,30,${.5 * a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 function iris(t, t0, d = .3) { const q = (t - t0) / d; if (q < -1 || q > 1) return; const r = 260 + Math.abs(q) * 1100; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(540, 960, Math.max(1, r), 0, 7, true); ctx.fill(); ctx.restore(); }
-// ---------------------------------------------------------------- the bedroom (bg 1024×1536 drawn at 1280×1920, x -100). Focus (cx, cy) in default screen coords.
-const BGX = -100, BGS = 1.25;
-function room(z = 1, cx = 540, cy = 960, dim = 0, t = 0) { ctx.save(); ctx.translate(540, 960); ctx.scale(z, z); ctx.translate(-cx, -cy);
-  const shk = Math.abs(decay(t, T.SCREAM, 7, 6)) * 14 + Math.abs(decay(t, T.WALLHIT, 7, 6)) * 22; ctx.translate(Math.sin(t * 97) * shk, Math.cos(t * 83) * shk);
-  if (IM.bg) ctx.drawImage(IM.bg, BGX, 0, 1024 * BGS, 1536 * BGS); ctx.restore();
-  if (dim > 0) { ctx.fillStyle = `rgba(6,10,24,${dim})`; ctx.fillRect(0, 0, W, H); } }
-function inRoom(z, cx, cy, fn) { ctx.save(); ctx.translate(540, 960); ctx.scale(z, z); ctx.translate(-cx, -cy); fn(); ctx.restore(); }
-function quiltOver(z, cx, cy, y0 = 1040) {   // redraw the quilt + footboard over whoever is in the bed
-  inRoom(z, cx, cy, () => { ctx.save(); ctx.beginPath(); ctx.moveTo(130, y0 + 30); ctx.quadraticCurveTo(540, y0 - 30, 950, y0 + 30); ctx.lineTo(1000, 1700); ctx.lineTo(80, 1700); ctx.closePath(); ctx.clip();
-    if (IM.bg) ctx.drawImage(IM.bg, BGX, 0, 1024 * BGS, 1536 * BGS); ctx.restore(); }); }
-const HX = 700, HY = 490;   // ghost-shaped hole in the back wall (default framing coords)
-function hole(a, t, peek = 0) { if (a <= 0) return;
-  inRoom(1, 540, 960, () => { ctx.save(); ctx.globalAlpha = a; ctx.translate(HX, HY); ctx.scale(.8, .8); ctx.fillStyle = '#05070d'; ctx.strokeStyle = '#d8d2c0'; ctx.lineWidth = 8;
-    ctx.beginPath(); ctx.moveTo(-60, 150); for (let i = 0; i <= 6; i++) ctx.lineTo(-60 + i * 20, 150 - (i % 2) * 34); ctx.lineTo(60, -40); ctx.bezierCurveTo(60, -150, -60, -150, -60, -40); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = 'rgba(30,20,10,.8)'; ctx.lineWidth = 5; for (const [a1, l] of [[-2.4, 90], [-1.2, 80], [.4, 70], [2.6, 85], [1.8, 60]]) { ctx.beginPath(); ctx.moveTo(Math.cos(a1) * 70, -40 + Math.sin(a1) * 90); ctx.lineTo(Math.cos(a1) * (70 + l), -40 + Math.sin(a1) * (90 + l)); ctx.stroke(); }
-    if (peek > 0) { const bl = Math.sin(t * 2.3) > .95 ? .15 : 1; ctx.fillStyle = `rgba(230,255,240,${peek})`; for (const ex of [-20, 20]) { ctx.beginPath(); ctx.ellipse(ex, -50, 11, 16 * bl, 0, 0, 7); ctx.fill(); } }
-    ctx.restore(); }); }
-// ---------------------------------------------------------------- props
-function crest(x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);   // generic red shield (no real badge)
-  ctx.fillStyle = RED; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-60, -70); ctx.lineTo(60, -70); ctx.lineTo(60, 10); ctx.quadraticCurveTo(60, 60, 0, 85); ctx.quadraticCurveTo(-60, 60, -60, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = GOLD; ctx.beginPath(); ctx.roundRect(-46, -56, 92, 30, 8); ctx.fill(); ctx.font = `400 34px ${FONT}`; ctx.fillStyle = RED; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('MUN', 0, -39);
-  ctx.fillStyle = '#fff'; ctx.font = `400 56px ${FONT}`; ctx.fillText('20', 0, 20); ctx.restore(); }
-// a glowing league table projected by the ghost: only row `hi` is named; drops: the crest lands on it
-function table(title, sub, rows, hi, x0, y0, w, rh, k, t, tDrop, ptsTxt) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k * 1.5); const h = rows * rh + 120;
-  const sq = .92 + .08 * eBack(k); ctx.translate(x0 + w / 2, y0); ctx.scale(sq, sq); ctx.translate(-w / 2, 0);
-  ctx.shadowColor = 'rgba(160,255,215,.8)'; ctx.shadowBlur = 40; ctx.fillStyle = 'rgba(10,30,32,.96)'; ctx.strokeStyle = '#bfffe3'; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(0, 0, w, h, 24); ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
-  ctx.font = `400 ${Math.min(60, Math.round(w / 9))}px ${FONT}`; ctx.fillStyle = '#bfffe3'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(title, w / 2, 50); const cs = rh / 86; ctx.font = `400 34px ${FONT}`; ctx.fillStyle = 'rgba(191,255,227,.7)'; ctx.fillText(sub, w / 2, 94);
-  const first = Math.max(1, hi - rows + 2);
-  for (let i = 0; i < rows; i++) { const n = first + i, y = 120 + i * rh, isHi = n === hi, land = isHi && t >= tDrop;
-    if (isHi) { const p = land ? 1 + .5 * Math.abs(decay(t, tDrop, 3, 4)) : .6 + .4 * Math.sin(t * 8); ctx.fillStyle = `rgba(218,41,28,${.55 * p})`; ctx.fillRect(10, y + 3, w - 20, rh - 6); }
-    ctx.fillStyle = isHi ? '#fff' : 'rgba(191,255,227,.55)'; ctx.font = `400 ${Math.round(rh * .72)}px ${FONT}`; ctx.textAlign = 'left'; ctx.fillText(String(n), 30, y + rh / 2 + 2);
-    ctx.fillText(isHi ? 'MAN UTD' : '· · ·', 110, y + rh / 2 + 2); if (isHi) { ctx.textAlign = 'right'; ctx.fillText(ptsTxt, w - 150 * cs, y + rh / 2 + 2); } }
-  if (t >= tDrop - .45) { const q = k01(t, tDrop - .45, tDrop), y = 120 + (hi - first) * rh + rh / 2, cy = lerp(-260, y, eIn(q)); crest(w - 70 * cs, cy, .82 * cs, (1 - q) * 2.2); if (t >= tDrop) LIFE.dust(w - 70 * cs, y + 40, t, tDrop, 10, 120, '190,255,225'); }
+// ---------------------------------------------------------------- world camera: world point (cx, cy) at screen centre, zoom z
+function cam(z, cx, cy, t, shake = 0) { ctx.translate(540 + Math.sin(t * 97) * shake, 960 + Math.cos(t * 83) * shake); ctx.scale(z, z); ctx.translate(-cx, -cy); }
+const shakeAt = t => Math.abs(decay(t, T.PLACE, 7, 6)) * 10 + Math.abs(decay(t, T.BRAWL, 9, 3)) * 14 * (t < T.DAZED ? 1 : 0) + Math.abs(decay(t, T.LAND, 7, 5)) * 26 + Math.abs(decay(t, T.HOOK, 7, 6)) * 12;
+// ---------------------------------------------------------------- the table tower: 20 rows stacked, row 1 on top (normal) / row 20 on top (flipped)
+const TX = 540, TW = 780, R0 = 420, RH = 62, TOPY = R0 - RH / 2 - 14, GY = 1700, TCY = (TOPY + R0 + 19 * RH + RH / 2 + 14) / 2;
+function row(i, flipped, t) { const y = R0 + (i - 1) * RH, x0 = TX - TW / 2, hi = i === 1 ? 1 : i === 20 ? 2 : 0;
+  ctx.fillStyle = hi === 1 ? '#f6c23a' : hi === 2 ? '#c8231b' : (i % 2 ? '#173a44' : '#12303a'); ctx.fillRect(x0, y - RH / 2, TW, RH - 4);
+  if (hi === 1) { const g = .35 + .25 * Math.sin(t * 5); ctx.fillStyle = `rgba(255,255,220,${g})`; ctx.fillRect(x0, y - RH / 2, TW, 10); }
+  ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.lineWidth = 3; ctx.strokeRect(x0, y - RH / 2, TW, RH - 4);
+  ctx.save(); ctx.translate(TX, y - 2); if (flipped) ctx.rotate(Math.PI);   // text reads upright before the flip, upside down after
+  ctx.font = `400 46px ${FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillStyle = hi ? (hi === 1 ? INK : '#fff') : 'rgba(220,240,240,.85)';
+  ctx.fillText(String(i), -TW / 2 + 26, 2); ctx.fillText(hi === 1 ? 'ARSENAL' : hi === 2 ? 'MAN UTD' : '· · ·', -TW / 2 + 110, 2);
+  if (hi === 2) { ctx.textAlign = 'right'; ctx.fillText('11 PTS', TW / 2 - 26, 2); }
   ctx.restore(); }
-// a chain link with a result written on it
-function link(x, y, res, sc, k, t, broken = 0) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k) * sc; ctx.scale(e, e); ctx.rotate(.08 * Math.sin(t * 4 + x));
-  const win = res[0] === 'W'; ctx.lineWidth = 26; ctx.strokeStyle = win ? '#ffd84a' : '#6a4a30'; ctx.beginPath(); ctx.roundRect(-70, -95, 140, 190, 70); ctx.stroke();
-  ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.beginPath(); ctx.roundRect(-83, -108, 166, 216, 83); ctx.stroke(); ctx.beginPath(); ctx.roundRect(-57, -82, 114, 164, 57); ctx.stroke();
-  ctx.font = `400 72px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.strokeText(res[0], 0, -18); ctx.fillStyle = win ? GOLD : '#ff5a5a'; ctx.fillText(res[0], 0, -18);
-  ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#fff'; ctx.lineWidth = 7; ctx.strokeText(res.slice(2), 0, 42); ctx.fillText(res.slice(2), 0, 42); ctx.restore(); }
-const RES2 = ['L LIV 0-4', 'L BRE 0-4', 'L NEW 1-2', 'W COV 3-1', 'L CRY 1-2', 'L ARS 2-3'];   // United's score first (used)
-function linkPos(i) { return [190 + (i % 3) * 350, 620 + Math.floor(i / 3) * 330]; }
-// ---------------------------------------------------------------- the 1936 calendar
-function calendar(x, y, k, t) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k); ctx.scale(e, e); ctx.rotate(-.04 + .01 * Math.sin(t * 2));
-  ctx.fillStyle = '#e9d9b0'; ctx.strokeStyle = '#3b2a14'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-330, -380, 660, 760, 16); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#8a2a1a'; ctx.fillRect(-330, -380, 660, 170); ctx.font = `400 92px ${FONT}`; ctx.fillStyle = '#f4e7c4'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('DECEMBER', 0, -320); ctx.font = `400 60px ${FONT}`; ctx.fillText('1936', 0, -248);
-  ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#3b2a14'; ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach((d, i) => ctx.fillText(d, -270 + i * 90, -170));
-  for (let d = 1; d <= 31; d++) { const c = (d) % 7, r = Math.floor((d) / 7); ctx.fillStyle = d === 25 ? '#8a2a1a' : '#3b2a14'; ctx.fillText(String(d), -270 + c * 90, -100 + r * 88);
-    if (d === 25) { ctx.strokeStyle = '#c0281a'; ctx.lineWidth = 6; ctx.beginPath(); ctx.ellipse(-270 + c * 90, -100 + r * 88, 42, 34, -.2, 0, 7 * k01(t, T.CAL + .9, T.CAL + 1.4)); ctx.stroke(); } }
-  ctx.fillStyle = 'rgba(80,50,20,.15)'; for (let i = 0; i < 30; i++) { ctx.beginPath(); ctx.arc(-330 + rnd(i) * 660, -380 + rnd(i + 9) * 760, 6 + rnd(i + 2) * 20, 0, 7); ctx.fill(); }
+function tower(t, ang = 0) { ctx.save(); ctx.translate(TX, TCY); ctx.rotate(ang); ctx.translate(-TX, -TCY);
+  const x0 = TX - TW / 2 - 18, y0 = TOPY, y1 = R0 + 19 * RH + RH / 2 + 14;
+  ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(x0 + 24, y0 + 24, TW + 36, y1 - y0);
+  ctx.fillStyle = '#0b1e26'; ctx.strokeStyle = INK; ctx.lineWidth = 10; ctx.beginPath(); ctx.roundRect(x0, y0, TW + 36, y1 - y0, 22); ctx.fill(); ctx.stroke();
+  for (let i = 1; i <= 20; i++) row(i, ang > Math.PI / 2, t);
   ctx.restore(); }
-// =====================================================================================  SHOTS
-function hookShot(t) { const s = t - T.HOOK; room(1.35, 540, 1000, .45, t);
-  const z = lerp(.5, 2.4, eIn(k01(s, 0, .85))); spr('g_lunge', 540, 1150 + 300 * eIn(k01(s, .3, .85)), 560 * z, { glow: 1 });
-  word('TWENTY!', 540, 420, k01(s, .12, .3), GOLD, 190, -.05); }
-function screamShot(t) { const s = t - T.SCREAM; room(1.8, 540, 900, .15, t);
-  spr('p_bed_scream', 540, 1640, 1050, { wob: 1.4 }); LIFE.vignette(.45);
-  tag('MAURICIO POCHETTINO · MAN UTD', 540, 1720, k01(s, .25, .45), RED, 50); }
-function roomShot(t) { const s = t - T.ROOM; const z = lerp(1.05, 1.0, k01(s, 0, 1)); room(z, 540, 960, .12, t);
-  inRoom(z, 540, 960, () => spr('p_blanket', 540, 1110, 380, { wob: .6 })); quiltOver(z, 540, 960);
-  spr('g_point', 290, ghostY(t, 700), 330, { glow: 1, flip: true });
-  tag('SUN 20 DEC 2026 · ARSENAL 3-2 MAN UTD', 540, 1640, k01(s, .1, .3), NAVY, 46);
-  word('THE GHOST OF THE 20TH', 540, 300, k01(s, .3, .5), '#bfffe3', 84); }
-function tableShot(t) { const pl = t < T.UCL, s = t - (pl ? T.PL : T.UCL); room(1.0, 540, 960, .55, t);
-  inRoom(1, 540, 960, () => spr('p_blanket', 540, 1110, 380, { wob: .6 })); quiltOver(1, 540, 960);
-  if (pl) table('PREMIER LEAGUE', '20 DECEMBER · 16 GAMES', 6, 20, 120, 130, 840, 80, k01(s, 0, .3), t, T.DROP1, '11 PTS');
-  else table('CHAMPIONS LEAGUE', 'LEAGUE PHASE · 6 GAMES', 6, 20, 120, 130, 840, 80, k01(s, 0, .3), t, T.DROP2, '8 PTS');
-  const gk = pl ? 'g_point' : (t > T.DROP2 + .1 ? 'g_laugh' : 'g_point'); spr(gk, 830, ghostY(t, 1330), 340, { glow: 1, flip: gk === 'g_point' });
-  if (pl && t >= T.DROP1) word('20TH.', 300, 1150, k01(t, T.DROP1, T.DROP1 + .15), '#ff5a5a', 170, -.08);
-  if (!pl && t >= T.DROP2) word('AND 20TH.', 380, 1150, k01(t, T.DROP2, T.DROP2 + .15), '#ff5a5a', 130, -.08); }
-function reactShot(t) { const s = t - T.REACT; room(1.9, 540, 950, .2, t); spr('p_lookup', 540, 1700, 1080, { wob: 1.2 });
-  for (let i = 0; i < 2; i++) { const tb = Math.max(0, s - .35); const q = (tb * 1.4 + i * .5) % 1; if (s > .35) { ctx.fillStyle = `rgba(160,255,210,${.6 * (1 - q)})`; ctx.beginPath(); ctx.arc(540, 650 - q * 400, 60 + q * 500, 0, 7); ctx.lineWidth = 10; ctx.strokeStyle = `rgba(160,255,210,${.5 * (1 - q)})`; ctx.stroke(); } }
-  word('BOTH. 20TH.', 540, 380, k01(s, .2, .4), '#fff', 130, -.04); LIFE.vignette(.4); }
-function chainShot(t) { const s = t - T.CHAIN, bitten = t >= T.BITE + .18; room(1.15, 540, 900, .6, t);
-  ctx.save(); ctx.strokeStyle = 'rgba(120,90,60,.8)'; ctx.lineWidth = 10; ctx.setLineDash([24, 18]); ctx.beginPath(); for (let i = 0; i < 6; i++) { const [x, y] = linkPos(i); if (i === 3 && bitten) { ctx.stroke(); ctx.beginPath(); continue; } ctx.lineTo(x, y); } ctx.stroke(); ctx.restore();
-  for (let i = 0; i < 6; i++) { const [x, y] = linkPos(i), t0 = T.CHAIN + .35 + i * .45;
-    if (i === 3 && bitten) { const q = k01(t, T.BITE + .18, T.BITE + 1.0); if (q < 1) { ctx.save(); ctx.globalAlpha = 1 - q; for (let j = 0; j < 8; j++) { ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(x + (rnd(j) - .5) * 300 * q, y + 500 * q * q + (rnd(j + 4) - .5) * 80, 14, 0, 7); ctx.fill(); } ctx.restore(); } continue; }
-    const pull = (i === 3 && t >= T.BITE) ? k01(t, T.BITE, T.BITE + .18) : 0; link(lerp(x, 540, eIn(pull)), lerp(y, 1150, eIn(pull)), RES2[i], 1.25, k01(t, t0, t0 + .18), t); }
-  if (t < T.BITE) spr('g_chain', 540, ghostY(t, 1660), 520, { glow: 1 });
-  else spr('g_bite', 540, ghostY(t, 1660), 520, { glow: 1, wob: 1.5 });
-  if (t >= T.BITE + .2) word('CRUNCH!', 540, 1180, k01(t, T.BITE + .2, T.BITE + .35), GOLD, 150, .08);
-  band(t < T.BITE ? '5 DEFEATS IN 6' : 'THE WIN? EATEN.', 300, k01(s, .1, .3), t < T.BITE ? '#ff5a5a' : GOLD, 100);
-  tag('LAST 6 LEAGUE GAMES · POCHETTINO', 540, 1780, k01(s, .3, .5) * (1 - k01(t, T.BITE - .1, T.BITE)), '#2a2d36', 42); }
-function calShot(t) { const s = t - T.CAL; ctx.save(); ctx.filter = 'sepia(.7) brightness(.55)'; room(1.1, 540, 960, 0, t); ctx.restore();
-  calendar(540, 820, k01(s, .05, .3), t);
-  spr('g_smug', 820, ghostY(t, 1790, 10), 290, { glow: .7 });
-  band('BOTTOM AT CHRISTMAS', 1300, k01(s, .4, .6), '#fff', 84);
-  word('FIRST TIME SINCE 1936', 540, 1430, k01(s, 1.0, 1.2), GOLD, 84, .02);
-  ctx.save(); ctx.globalAlpha = .12; for (let i = 0; i < 50; i++) { ctx.fillStyle = '#fff'; ctx.fillRect(rnd(i + Math.floor(t * 18) * 7) * W, 0, 2, H); } ctx.restore(); }
-function turnShot(t) { const s = t - T.TURN, pale = t >= T.PALE; room(1.0, 540, 960, .5, t);
-  ctx.save(); ctx.globalAlpha = .9; table('PREMIER LEAGUE', '', 3, 20, 60, 200, 470, 70, 1, t, -9, '11'); table('CHAMPIONS LEAGUE', '', 3, 20, 550, 200, 470, 70, 1, t, -9, '8'); ctx.restore();
-  spr(pale ? 'g_pale' : 'g_lookback', 540, ghostY(t, 1400, 8), 640, { glow: pale ? .3 : 1, wob: pale ? 2 : 1 });
-  if (pale) { for (let i = 0; i < 5; i++) { const q = ((t - T.PALE) * 1.5 + i / 5) % 1; ctx.fillStyle = `rgba(150,215,255,${1 - q})`; ctx.beginPath(); ctx.ellipse(380 + rnd(i) * 320, 900 + q * 200, 12, 18, 0, 0, 7); ctx.fill(); } }
-  word(pale ? 'WAIT. BOTH?' : '…HMM?', 540, 760, k01(t, pale ? T.PALE + .05 : T.TURN + .1, (pale ? T.PALE : T.TURN) + .3), '#fff', 110, .04); }
-function terrorShot(t) { const s = t - T.TERROR; room(1.6, 700, 800, .55, t); LIFE.speedLines(t, .5);
-  spr('g_terror', 540, 1600, 1100, { glow: 1, wob: 2.2 }); word('AAAAAH!', 540, 360, k01(s, .05, .2), '#ff5a5a', 200, -.05); }
-function fleeShot(t) { const s = t - T.FLEE, hit = t >= T.WALLHIT; room(1.0, 540, 960, .15, t);
-  inRoom(1, 540, 960, () => spr('p_blanket', 540, 1110, 380, { wob: .6 })); quiltOver(1, 540, 960);
-  if (!hit) { const q = eIn(k01(t, T.FLEE, T.WALLHIT)), x = lerp(140, HX - 60, q), y = lerp(1000, HY + 90, q), h = lerp(380, 150, q); smear('g_run', x, y, h, 220 * (1 - q * .6), 4, { glow: .5 }); spr('g_run', x, y, h, { glow: 1 }); }
-  else { hole(1, t); const q = k01(t, T.WALLHIT, T.WALLHIT + .55); if (q < 1) spr('g_wall', HX - 70, HY + 80, 120, { a: 1 - eIn(q) }); LIFE.dust(HX, HY + 60, t, T.WALLHIT, 18, 200, '220,210,190'); }
-  if (hit) word('WHOOSH… GONE.', 540, 1500, k01(t, T.WALLHIT + .1, T.WALLHIT + .3), '#bfffe3', 100, -.05); }
-function aloneShot(t) { const s = t - T.ALONE; room(1.0, 540, 960, .78, t); hole(1, t);
-  const g = ctx.createRadialGradient(540, 1250, 40, 540, 1250, 620); g.addColorStop(0, 'rgba(255,240,200,.35)'); g.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = g; ctx.fillRect(0, 500, W, 1400);
-  spr('p_slump', 540, 1500, 620, { wob: .4 });
-  band('EVEN THE GHOSTS LEFT.', 1720, k01(s, .3, .55), '#fff', 84);
-  { const q = (t * .9) % 1; ctx.fillStyle = `rgba(255,255,255,${.6 * (1 - q)})`; ctx.font = `400 64px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText('…', 700 + q * 40, 980 - q * 60); } }
-function clockShot(t) { const s = t - T.CLOCK, z = lerp(2.2, 4.2, eOut(k01(s, 0, .6))); room(z, 31, 487, 0, t + Math.abs(decay(t, T.CLOCK + .1, 4, 4)));
-  const strikes = Math.min(20, Math.floor(1 + s * 22)); word('DONG!', 540, 1350, k01(s, .05, .2), GOLD, 170, -.06);
-  tag(`× ${strikes}`, 540, 1560, k01(s, .2, .35), '#2a2d36', 80, GOLD); }
-function questionShot(t) { const s = t - T.Q; room(1.0, 540, 960, .35, t); hole(1, t, k01(s, 1.6, 2.2));
-  spr('p_plead', 540, 1560, 640, { wob: .8 });
-  band('SURVIVE OR GO DOWN?', 300, k01(s, .2, .45), '#fff', 84);
-  word('👇', 540, 470, k01(s, .6, .8), GOLD, 110, 0); }
-// ---------------------------------------------------------------- reaction faces (comic panels)
-const FACEPANELS = () => [['p_facepalm', T.BITE + .4, T.CAL - .1, 'L', '#ff8f6b', 1560], ['p_h_tear', T.CAL + 1.6, T.TURN - .1, 'L', '#9ad1ff', 1500], ['p_grimace', T.FLEE + .1, T.WALLHIT + .4, 'L', '#ffd23f', 1150]];
-function facePanel(k, t, t0, t1, side, burst, top) { const im = IM[k]; if (!im || t < t0 || t > t1) return;
-  const kin = k01(t, t0, t0 + .16), kout = 1 - k01(t, t1 - .1, t1), sc = eBack(kin) * kout, w = 330, h = w * .82;
-  const x = side === 'L' ? 40 + w / 2 : W - 40 - w / 2, y = top + h / 2, tilt = (side === 'L' ? -.06 : .06) + .015 * Math.sin(t * 9), sh = Math.abs(decay(t, t0 + .12, 6, 5)) * 10;
-  ctx.save(); ctx.translate(x + Math.sin(t * 91) * sh, y + Math.cos(t * 77) * sh); ctx.rotate(tilt); ctx.scale(sc, sc);
-  ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.roundRect(-w / 2 + 14, -h / 2 + 16, w, h, 26); ctx.fill();
-  ctx.save(); ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 26); ctx.clip();
-  const g = ctx.createRadialGradient(0, 0, 10, 0, 0, w * .75); g.addColorStop(0, '#fffbe8'); g.addColorStop(1, burst); ctx.fillStyle = g; ctx.fillRect(-w / 2, -h / 2, w, h);
-  const ih = h * 1.05, iw = ih * im.width / im.height; ctx.drawImage(im, -iw / 2, h / 2 - ih, iw, ih); ctx.restore();
-  ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 26); ctx.stroke(); ctx.restore(); }
-function faces(t) { for (const [n, t0, t1, side, burst, top] of FACEPANELS()) facePanel(n, t, t0, t1, side, burst, top); }
-// ---------------------------------------------------------------- 1936 film look (v2 style: an old black-and-white cartoon reel)
-const GRAIN = [0, 1, 2, 3].map(j => { const c = document.createElement('canvas'); c.width = 270; c.height = 480; const g = c.getContext('2d'), d = g.createImageData(270, 480);
-  for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (rnd(i * .37 + j * 977) - .5) * 200; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; });
-const FF = t => Math.floor(t * 18);   // the film runs at 18 frames a second: grain, dust and weave step like an old projector
-function weave(t) { const f = FF(t); ctx.translate((rnd(f * 1.7) - .5) * 5, (rnd(f * 2.3 + 5) - .5) * 7); }
-function film(t) { const f = FF(t); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, W, H);
-  ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#f2dcb4'; ctx.fillRect(0, 0, W, H);
-  ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .55; ctx.drawImage(cv, 0, 0); ctx.globalAlpha = 1;   // punchier old-print contrast
-  ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = 'rgb(26,18,10)'; ctx.fillRect(0, 0, W, H);
-  ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .2; ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(GRAIN[f % 4], -(f * 37 % 60), -(f * 53 % 80), W + 80, H + 140); ctx.imageSmoothingEnabled = true;
-  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-  ctx.fillStyle = `rgba(0,0,0,${.02 + .06 * rnd(f * 3.1)})`; ctx.fillRect(0, 0, W, H);   // projector flicker
-  for (let k = 0; k < 2; k++) if (rnd(f * 5.3 + k) > .55) { const x = rnd(f * 7.7 + k * 3) * W; ctx.strokeStyle = `rgba(${k ? '255,245,220' : '20,12,6'},${.18 + .2 * rnd(f + k)})`; ctx.lineWidth = 1.5 + 2 * rnd(f * 1.1 + k);
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.bezierCurveTo(x + 6, H * .3, x - 6, H * .7, x + 3, H); ctx.stroke(); }   // scratches
-  for (let k = 0; k < 7; k++) { const x = rnd(f * 11.3 + k) * W, y = rnd(f * 13.7 + k * 7) * H, r = 1.5 + 4 * rnd(f * 3.3 + k * 2) ** 3; ctx.fillStyle = rnd(f + k * 17) > .5 ? 'rgba(15,10,5,.55)' : 'rgba(255,248,225,.45)';
-    ctx.beginPath(); ctx.ellipse(x, y, r, r * (.4 + rnd(k + f)), rnd(f * k), 0, 7); ctx.fill(); }   // dust and hairs
-  const v = ctx.createRadialGradient(540, 960, 520, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#0b0805'; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.roundRect(14, 14, W - 28, H - 28, 54); ctx.fill('evenodd');   // rounded film gate
-  ctx.restore(); }
+function ground(t) { ctx.fillStyle = '#1d6b34'; ctx.fillRect(-900, GY, 2900, 900); ctx.fillStyle = 'rgba(255,255,255,.08)'; for (let i = -10; i < 30; i++) ctx.fillRect(-900 + i * 140, GY, 70, 900);
+  ctx.fillStyle = '#0b1e26'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(TX - TW / 2 - 40, GY - 30, TW + 80, 44, 10); ctx.fill(); ctx.stroke();
+  ctx.font = `400 34px ${FONT}`; ctx.fillStyle = '#e8f4f4'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('PREMIER LEAGUE · SUN 20 DEC 2026', TX, GY - 8); }
+function stage(t, z, cx, cy, ang = 0) { LIFE.stadium(t, { horizon: 980, boards: false, excite: .25, colors: { shirts: ['#db0007', '#ffffff', '#da291c', '#1b2a55'], a: '#db0007', b: '#ffffff' }, flash: .03, cam: (cx - 540) * .3 });
+  ctx.save(); cam(z, cx, cy, t, shakeAt(t)); ground(t); tower(t, ang); return () => ctx.restore(); }
+// ---------------------------------------------------------------- effects
+function hearts(t, x, y, n = 6) { for (let i = 0; i < n; i++) { const q = ((t * .7 + i / n) % 1), hx = x + Math.sin(i * 2.1 + t * 2) * 60, hy = y - q * 260, s = 18 + 10 * rnd(i);
+  ctx.save(); ctx.globalAlpha = 1 - q; ctx.translate(hx, hy); ctx.fillStyle = '#ff5c8a'; ctx.beginPath(); ctx.moveTo(0, s * .4); ctx.bezierCurveTo(-s, -s * .3, -s * .5, -s, 0, -s * .45); ctx.bezierCurveTo(s * .5, -s, s, -s * .3, 0, s * .4); ctx.fill(); ctx.restore(); } }
+function stars(t, x, y, r = 70) { for (let i = 0; i < 5; i++) { const a = t * 5 + i * 1.256; star(x + Math.cos(a) * r, y + Math.sin(a) * r * .35, 16, GOLD); } }
+function star(x, y, s, col) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? s * .45 : s; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function cloud(t, x, y, R, k) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283 + t * 3, rr = R * (.62 + .18 * Math.sin(t * 9 + i)), cx = Math.cos(a) * rr * .8, cy = Math.sin(a) * rr * .55;
+    ctx.fillStyle = i % 2 ? '#d9cdb0' : '#c4b592'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, R * .42, 0, 7); ctx.fill(); ctx.stroke(); }
+  ctx.fillStyle = '#d9cdb0'; ctx.beginPath(); ctx.ellipse(0, 0, R * .78, R * .5, 0, 0, 7); ctx.fill(); ctx.restore(); }
+// ---------------------------------------------------------------- shots
+// 1 HOOK: the end state first — United cheering on the top of a flipped tower
+function hookShot(t) { const z = lerp(1.9, 1.55, eOut(t / 1.2)); const end = stage(t, z, 540, TOPY + 120, Math.PI);
+  spr('p_cheer', 380, TOPY, 330); spr('b_cheer', 700, TOPY, 330); end();
+  word('TOP 1!', 540, 1000, k01(t, .05, .3), GOLD, 190, -.05);
+  if (t > .7) { const k = k01(t, .7, .95), ry = 960 + (R0 + 19 * RH - (TOPY + 120)) * z; ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 12; ctx.globalAlpha = k; ctx.beginPath(); ctx.ellipse(540, 960 + (2 * TCY - (R0 + 19 * RH) - (TOPY + 120)) * z, 560 * k, 70, -.02, 0, 7); ctx.stroke(); ctx.restore(); word('…FROM THE BOTTOM?', 540, 1300, k01(t, .95, 1.15), '#ff6a5c', 100, .04); } }
+// 2 LOOK: at the foot of the tower, number 20 looks up at number 1
+function lookShot(t) { const s = t - T.LOOK, up = eIO(k01(t, T.LOOK + .5, T.TOP)); const z = lerp(1.35, 1.0, k01(t, T.TOP, T.TOP + .9));
+  const cy = lerp(GY - 380, TOPY + 300, up), end = stage(t, z, 540, lerp(cy, 1000, k01(t, T.TOP, T.TOP + .9)));
+  spr('a_cross', 400, TOPY, 300); spr('g_thumb', 690, TOPY, 280);
+  if (t > T.TOP) { const g = ctx.createRadialGradient(540, TOPY - 140, 20, 540, TOPY - 140, 420); g.addColorStop(0, `rgba(255,220,120,${.35 * k01(t, T.TOP, T.TOP + .4)})`); g.addColorStop(1, 'rgba(255,220,120,0)'); ctx.fillStyle = g; ctx.fillRect(100, TOPY - 560, 880, 840); }
+  spr('p_heart', 300, GY - 4, 330); spr('b_heart', 760, GY - 4, 340, { flip: true }); hearts(t, 300, GY - 330); hearts(t + .4, 760, GY - 340); end();
+  tag('MAURICIO POCHETTINO', 300, 1840, k01(t, T.LOOK + .1, T.LOOK + .3) * (1 - k01(t, T.LOOK + 1.3, T.LOOK + 1.5)), '#c8231b', 44);
+  tag('BRUNO FERNANDES', 780, 1760, k01(t, T.LOOK + .2, T.LOOK + .4) * (1 - k01(t, T.LOOK + 1.3, T.LOOK + 1.5)), '#c8231b', 44);
+  tag('MIKEL ARTETA · ARSENAL', 540, 560, k01(t, T.TOP + .2, T.TOP + .45), '#0f4c46', 48);
+  word('1ST VS 20TH', 540, 1830, k01(t, T.TOP + .5, T.TOP + .75), GOLD, 96); }
+// 3 ASK: Bruno points up, Pochettino asks; Arteta: easy
+function askShot(t) { const top = t >= T.EASY, end = top ? stage(t, 1.55, 540, TOPY - 60) : stage(t, 1.5, 540, GY - 300);
+  if (!top) { spr('p_ask', 360, GY - 4, 360); spr('b_point', 720, GY - 4, 380, { flip: false }); end(); bubble('HOW DO WE GET UP THERE?', 540, 470, k01(t, T.ASK + .25, T.ASK + .45), t, INK, 64); }
+  else { spr('a_thumb', 430, TOPY, 330); spr('g_thumb', 720, TOPY, 290); end(); bubble('EASY!', 430, 520, k01(t, T.EASY + .05, T.EASY + .25), t, '#0f4c46', 110); } }
+// 4 LIFT: Arsenal lift United up by the head and set them on top
+function liftShot(t) { const s = t - T.LIFT, up = eIO(k01(t, T.LIFT + .2, T.PLACE - .3)), placed = t >= T.PLACE;
+  const end = stage(t, 1.35, 540, TOPY + 60);
+  if (!placed) { spr('a_lift', 330, TOPY, 340); spr('g_lift', 760, TOPY, 310, { flip: true });
+    const dy = lerp(900, 0, up); spr('p_dangle', 410, TOPY - 250 + dy, 300); spr('b_dangle', 690, TOPY - 230 + dy, 300);
+    if (up < 1) { for (let i = 1; i <= 3; i++) { spr('p_dangle', 410, TOPY - 250 + dy + i * 60, 300, { a: .15 / i }); spr('b_dangle', 690, TOPY - 230 + dy + i * 60, 300, { a: .15 / i }); } } }
+  else { spr('a_thumb', 170, TOPY, 300); spr('g_thumb', 910, TOPY, 270, { flip: true }); spr('p_cheer', 420, TOPY, 330); spr('b_cheer', 670, TOPY, 330); LIFE.dust(540, TOPY, t, T.PLACE, 16, 300); }
+  end(); if (placed) { LIFE.confetti(t, T.CHEER); word('TOP 1!!', 540, 330, k01(t, T.CHEER, T.CHEER + .2), GOLD, 160, -.05); }
+  if (!placed) word('UP YOU GO!', 540, 1720, k01(t, T.LIFT + .1, T.LIFT + .3), '#fff', 96); }
+// 5 SCORE: Arteta holds up the score; Arsenal laugh, United freeze
+function scoreShot(t) { const end = stage(t, 1.6, 540, TOPY - 40), lol = t >= T.LAUGH;
+  spr(lol ? 'p_shock' : 'p_cheer', 230, TOPY, 300); spr(lol ? 'b_shock' : 'b_cheer', 860, TOPY, 300);
+  spr(lol ? 'g_laugh' : 'g_point', 660, TOPY, 280, { flip: !lol });
+  const bh = 430, bx = 440, by = TOPY, s = bh / IM.a_board.height, bw = IM.a_board.width * s; spr('a_board', bx, by, bh, { wob: 0 });
+  const L = bx - bw / 2 + 20 * s, R = bx - bw / 2 + 292 * s, Tp = by - bh + 8 * s, B = by - bh + 112 * s;
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.font = `400 ${(B - Tp) * .5}px ${FONT}`; ctx.fillText('ARS 3-2 MUN', (L + R) / 2, Tp + (B - Tp) * .38);
+  ctx.font = `400 ${(B - Tp) * .24}px ${FONT}`; ctx.fillStyle = '#c8231b'; ctx.fillText('SUN 20 DEC 2026', (L + R) / 2, Tp + (B - Tp) * .8); ctx.restore(); end();
+  bubble('REMEMBER THIS?', 520, 300, k01(t, T.SCORE + .25, T.SCORE + .45) * (1 - k01(t, T.LAUGH - .1, T.LAUGH)), t, '#0f4c46', 76);
+  if (lol) { word('HA HA HA!', 640, 300, k01(t, T.LAUGH, T.LAUGH + .2), GOLD, 120, .05); word('…OH.', 540, 1700, k01(t, T.LAUGH + .5, T.LAUGH + .7), '#fff', 110); } }
+// 6 BRAWL: sleeves up, then a cartoon dust cloud
+const BW = ['POW!', 'BONK!', 'WHAM!', 'SMACK!', 'BOINK!'];
+function brawlShot(t) { const s = t - T.BRAWL, end = stage(t, 1.5, 540, TOPY - 30), dazed = t >= T.DAZED;
+  if (s < .5) { spr('g_sleeve', 380, TOPY, 300); spr('a_cross', 640, TOPY, 330); spr('p_shock', 180, TOPY, 290); spr('b_shock', 880, TOPY, 290); }
+  else if (!dazed) { const cx = 540, cy = TOPY - 170; cloud(t, cx, cy, 300, eBack(k01(t, T.BRAWL + .5, T.BRAWL + .8)));
+    const f = Math.floor(t * 7); const pops = [['g_brawl', -150, 20], ['b_shock', 170, 40], ['p_shock', -40, -60], ['g_brawl', 150, -40]];
+    for (let j = 0; j < 2; j++) { const [k, dx, dy] = pops[(f + j * 2) % 4]; spr(k, cx + dx + (rnd(f + j) - .5) * 60, cy + 120 + dy, 230, { rot: (rnd(f * 3 + j) - .5) * .8, noshadow: true }); }
+    for (let i = 0; i < 4; i++) star(cx + (rnd(f + i * 7) - .5) * 600, cy + (rnd(f * 2 + i) - .5) * 360, 22, GOLD); }
+  else { spr('p_dizzy', 250, TOPY, 250); spr('b_dizzy', 820, TOPY, 250); stars(t, 250, TOPY - 230); stars(t + 1, 820, TOPY - 230);
+    spr('a_dust', 460, TOPY, 330); spr('g_dust', 640, TOPY, 290); LIFE.dust(540, TOPY - 20, t, T.DAZED, 18, 360); }
+  end();
+  if (s >= .5 && !dazed) { const f = Math.floor(t * 4); word(BW[f % 5], 540 + (rnd(f) - .5) * 460, 520 + rnd(f + 3) * 900, .99, ['#ffcf3a', '#ff6a3d', '#fff'][f % 3], 120, (rnd(f + 1) - .5) * .5); }
+  if (dazed) word('TOP 1. AS PROMISED.', 540, 1760, k01(t, T.DAZED + .2, T.DAZED + .45), GOLD, 92); }
+// 7 FLIP: Arteta pushes the tower, it spins over; United land on their heads on the new top
+function flipShot(t) { const sp = eIO(k01(t, T.SPIN, T.LAND)), ang = Math.PI * sp, landed = t >= T.LAND;
+  const z = .8, end = stage(t, z, 540, 860, ang);
+  spr(t < T.SPIN ? 'a_push' : 'a_dust', t < T.SPIN ? 130 : 110, GY, 300, { flip: t >= T.SPIN }); spr('g_laugh', 960, GY, 270, { flip: true });
+  if (t < T.SPIN) { spr('p_dizzy', 380, TOPY, 220); spr('b_dizzy', 700, TOPY, 220); }
+  else if (!landed) { const q = k01(t, T.SPIN, T.LAND), hy = TOPY - Math.sin(q * Math.PI) * 420; spr('p_shock', 380, hy, 230, { rot: q * 9, noshadow: true }); spr('b_shock', 700, hy - 40, 230, { rot: -q * 8, noshadow: true }); }
+  else { spr('p_upside', 400, TOPY, 280); spr('b_upside', 690, TOPY, 280); LIFE.dust(540, TOPY, t, T.LAND, 20, 420); }
+  if (t > T.SPIN && !landed) { ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 8; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(TX, TCY, 760 + i * 40, ang - .9, ang - .2); ctx.stroke(); } }
+  end();
+  if (t < T.SPIN) word('ONE LITTLE PUSH…', 540, 250, k01(t, T.PUSH + .1, T.PUSH + .3), '#fff', 96);
+  if (t >= T.BOTTOM) { band('TOP 1…', 150, k01(t, T.BOTTOM, T.BOTTOM + .2), GOLD, 120); band('FROM THE BOTTOM.', 1760, k01(t, T.BOTTOM + .6, T.BOTTOM + .8), '#ff6a5c', 100); } }
+// 8 FACT: the real numbers
+function factShot(t) { const end = stage(t, 1.25, 540, TOPY + 230, Math.PI); spr('p_upside', 400, TOPY, 280); spr('b_upside', 690, TOPY, 280); end();
+  ctx.fillStyle = 'rgba(6,10,24,.55)'; ctx.fillRect(0, 0, W, H);
+  word('20TH IN THE', 540, 860, k01(t, T.FACT + .05, T.FACT + .25), '#fff', 110); word('PREMIER LEAGUE', 540, 980, k01(t, T.FACT + .15, T.FACT + .35), '#ff6a5c', 120);
+  band('BOTTOM AT CHRISTMAS', 1220, k01(t, T.FACT + .6, T.FACT + .8), GOLD, 90); word('FIRST TIME SINCE 1936', 540, 1370, k01(t, T.FACT + 1.1, T.FACT + 1.3), '#fff', 90);
+  spr('h_p_cry', 300, 1800, 280, { noshadow: true }); spr('h_b_cry', 780, 1800, 280, { noshadow: true }); }
+// 9 QUESTION
+function questionShot(t) { const end = stage(t, 1.0, 540, 960, Math.PI);
+  spr('p_upside', 400, TOPY, 280); spr('b_upside', 690, TOPY, 280); spr('a_cross', 150, GY, 300); spr('g_point', 950, GY, 270, { flip: true }); end();
+  band('SURVIVE OR GO DOWN?', 160, k01(t, T.Q + .2, T.Q + .45), '#fff', 90); word('👇', 540, 300, k01(t, T.Q + .6, T.Q + .8), GOLD, 100, 0); }
 // ---------------------------------------------------------------- render
 window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  ctx.save(); weave(t);
-  if (t < T.SCREAM) hookShot(t);
-  else if (t < T.ROOM) screamShot(t);
-  else if (t < T.PL) roomShot(t);
-  else if (t < T.REACT) tableShot(t);
-  else if (t < T.CHAIN) reactShot(t);
-  else if (t < T.CAL) chainShot(t);
-  else if (t < T.TURN) calShot(t);
-  else if (t < T.TERROR) turnShot(t);
-  else if (t < T.FLEE) terrorShot(t);
-  else if (t < T.ALONE) fleeShot(t);
-  else if (t < T.CLOCK) aloneShot(t);
-  else if (t < T.Q) clockShot(t);
+  if (t < T.EARLIER) hookShot(t);
+  else if (t < T.LOOK) { hookShot(t); }
+  else if (t < T.ASK) lookShot(t);
+  else if (t < T.LIFT) askShot(t);
+  else if (t < T.SCORE) liftShot(t);
+  else if (t < T.BRAWL) scoreShot(t);
+  else if (t < T.PUSH) brawlShot(t);
+  else if (t < T.FACT) flipShot(t);
+  else if (t < T.Q) factShot(t);
   else questionShot(t);
-  faces(t);
-  flash(t, T.SCREAM, .12); whip(t, T.ROOM); whip(t, T.PL, .16); flash(t, T.DROP1, .1, '255,90,70'); whip(t, T.UCL); flash(t, T.DROP2, .1, '255,90,70'); whip(t, T.REACT, .16); whip(t, T.CHAIN);
-  iris(t, T.CAL, .25); whip(t, T.TURN); flash(t, T.TERROR, .1); whip(t, T.FLEE, .16); flash(t, T.WALLHIT, .08); iris(t, T.ALONE, .3); whip(t, T.CLOCK); whip(t, T.Q);
-  ctx.restore(); film(t);
+  if (t >= T.EARLIER && t < T.LOOK + .4) { const k = 1 - Math.abs((t - (T.EARLIER + .3)) / .4); ctx.save(); ctx.globalAlpha = clamp(k * 1.6); ctx.fillStyle = 'rgba(10,14,30,.75)'; ctx.fillRect(0, 0, W, H); ctx.restore(); word('EARLIER…', 540, 960, clamp(k * 3), '#fff', 140, -.04); }
+  flash(t, T.HOOK, .1); whip(t, T.EARLIER, .2); whip(t, T.ASK); whip(t, T.EASY, .16); whip(t, T.LIFT); flash(t, T.PLACE, .1, '255,230,140'); whip(t, T.SCORE); flash(t, T.LAUGH, .08);
+  whip(t, T.BRAWL); flash(t, T.DAZED, .1); whip(t, T.PUSH); flash(t, T.LAND, .1); iris(t, T.FACT, .25); whip(t, T.Q);
   ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
   CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1560, line: 'Follow for the next one' }); };
 if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }

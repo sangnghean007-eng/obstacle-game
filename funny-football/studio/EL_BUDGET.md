@@ -72,3 +72,4 @@ Check `account_get_usage` before each episode. Keep a 10,000 reserve: when remai
 | 11 Dec 2026 | Ep64 v10: Bartra taunt expression sheet (bye-bye, point-and-laugh, tongue, kiss, smug, ear) for the owner's 'Bartra cà khịa' beat | 209 |
 | 21 Dec 2026 | Ep65 art: Pochettino Christmas-pyjama caricature 4×4 sheet (1 ref: press-conference refboard) 209 + Topaz 2× 234; original chain ghost 4×4 sheet 92; bedroom background 2:3 129; Ep65 total 664 (cap 5,000) | 664 |
 | 21 Dec 2026 | Ep65 ghost Topaz 2× upscale; Ep65 total 898 (cap 5,000) | 234 |
+| 21 Dec 2026 | Ep65 v3 art: Pochettino + Bruno MU sheet 4×4 (2 refs) 327; Arteta + generic Arsenal player sheet 4×4 (1 ref) 209; + Topaz 2× ×2 468; Ep65 total 1,902 (cap 5,000) | 1,004 |

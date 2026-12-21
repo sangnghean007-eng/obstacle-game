@@ -1,7 +1,6 @@
-"""Ep65 "EVEN THE GHOSTS LEFT" sound. Music: music.py 'orchestral' at 100 BPM, A minor (strings, brass, timpani): a haunted Christmas night.
-HOOK: a music-box "Jingle Bells" phrase (public domain) in a minor-key setting, on the room, each table drop, the lonely bed and the question.
-Ghost: wailing whoosh, chain clanks; tables: glow shimmer + crest thuds; the chain: six link clanks (a ding for the win), a crunch on the bite;
-1936: an old gramophone crackle; terror: scream + record scratch; flight: whoosh + wall crash + dust; clock: deep dongs.
+"""Ep65 v3 "TOP 1… FROM THE BOTTOM" sound. Music: music.py 'chiptune' at 150 BPM, E minor: an arcade climb.
+HOOK "the climb": a five-note rising chip arpeggio (E G B D E) on every step up (the look up, the lift, TOP 1!) — and played upside down,
+falling, when the tower flips. Brawl: a burst of smacks, bonks and boings in the dust cloud; laughs from the Arsenal pair; the flip: creak + sub boom.
 Voices: generic Kokoro voices only. Never an imitation of a real person."""
 import os, sys, wave, numpy as np
 from scipy.signal import resample_poly
@@ -10,105 +9,76 @@ from music import SR, Song, lp, hp, bp
 from mix import Desk
 from fx2 import Mix2
 from narrate import say
+from vox2 import Voice
 # ---------- timeline (copy of `const T` in scene.html)
-T = dict(HOOK=0, SCREAM=.9, ROOM=2.0, PL=3.0, DROP1=3.6, UCL=5.2, DROP2=5.8, REACT=7.2, CHAIN=8.2, BITE=11.6, CAL=13.0,
-         TURN=16.2, PALE=16.9, TERROR=17.8, FLEE=18.7, WALLHIT=19.2, ALONE=20.0, CLOCK=23.6, Q=24.6, END=28.6)
+T = dict(HOOK=0, EARLIER=1.6, LOOK=1.8, TOP=3.4, ASK=5.0, EASY=7.0, LIFT=8.0, PLACE=9.6, CHEER=10.0, SCORE=11.8, LAUGH=13.0,
+         BRAWL=15.0, DAZED=17.6, PUSH=19.0, SPIN=19.8, LAND=20.8, BOTTOM=21.2, FACT=23.4, Q=27.0, END=31.4)
 D = T['END']; N = int(D * SR); k_ = np.arange(N) / SR
-m = Mix2(D, ep=65); r = np.random.default_rng(65065)
-# =====================================================================  MUSIC: noir jazz (1930s cartoon reel), A minor, 100 BPM, through a gramophone
-song = Song('noirjazz', bpm=100, key='A', minor=True, seed=6536).form([('intro', 2), ('drop', 6), ('break', 4), ('drop', 4), ('outro', 4)])
+m = Mix2(D, ep=65); r = np.random.default_rng(65365)
+# =====================================================================  MUSIC: chiptune, E minor, 150 BPM
+song = Song('chiptune', bpm=150, key='E', minor=True, seed=6537).form([('intro', 2), ('drop', 8), ('break', 4), ('drop', 6), ('outro', 4)])
 st = song.render(); L = min(len(st['drums']), N); stems = {k: np.zeros(N) for k in st}
 for k in st: stems[k][:L] = st[k][:L]
-G = [(0, .9), (T['SCREAM'], 1.0), (T['ROOM'], .45), (T['PL'], .7), (T['REACT'], .4), (T['CHAIN'], .8), (T['CAL'] - .05, .8), (T['CAL'], .35),
-     (T['TURN'], .3), (T['PALE'], .15), (T['TERROR'], 1.0), (T['ALONE'] - .05, 1.0), (T['ALONE'], .0), (T['CLOCK'] - .05, 0), (T['CLOCK'], .3), (T['Q'], .55), (D - .3, .5), (D, 0)]
+G = [(0, 1.0), (T['EARLIER'], .9), (T['EARLIER'] + .1, .2), (T['LOOK'], .5), (T['ASK'], .35), (T['LIFT'], .6), (T['CHEER'], 1.0), (T['SCORE'] - .05, 1.0), (T['SCORE'], .0),
+     (T['LAUGH'], .3), (T['BRAWL'], 1.0), (T['DAZED'] - .05, 1.0), (T['DAZED'], .15), (T['PUSH'], .3), (T['LAND'], .0), (T['BOTTOM'], .45), (T['FACT'], .3), (T['Q'], .55), (D - .3, .5), (D, 0)]
 gate = np.interp(k_, [p[0] for p in G], [p[1] for p in G])
-old = ((k_ >= T['CAL']) & (k_ < T['TURN'])).astype(float)
-for k in stems:
-    stems[k] *= gate
-    stems[k] = bp(stems[k], 180, 5200) * (1 - old) + bp(stems[k], 400, 2800) * old      # the whole reel is an old print; 1936 is narrower still
+for k in stems: stems[k] *= gate
 def F(x, t, pan=0, g=1.0, rev=.1): m.put(m.fx, np.asarray(x, float), t, g, pan, rev)
 def tt(d): return np.arange(max(1, int(d * SR))) / SR
 def noise(d): return r.standard_normal(len(tt(d)))
 def ex(d, k): return np.exp(-tt(d) * k)
 def mtof(n): return 440 * 2 ** ((n - 69) / 12)
-def mbox(t, note, d=.7, g=.16, pan=.2):   # music-box tine
-    f = mtof(note); F(sum(a * np.sin(2 * np.pi * f * mm * tt(d)) for mm, a in [(1, 1), (4.2, .3), (9.5, .08)]) * ex(d, 5) * np.clip(tt(d) / .002, 0, 1), t, pan, g, .35)
-JINGLE = [(0, 76), (1, 76), (2, 76), (4, 76), (5, 76), (6, 76), (8, 76), (9, 79), (10, 72), (11, 74), (12, 76)]   # E E E · E E E · E G C D E
-def hook(t, g=.16, step=.12, n=11, sad=0):
-    for i, (b, note) in enumerate(JINGLE[:n]): mbox(t + b * step * (1 + sad * i * .04), note - (1 if sad and note == 76 and i > 7 else 0), .8, g)
-def wail(t, d=.9, g=.14, up=True):   # ghost wail: wobbling sine glide + breath
-    k = tt(d); f = (300 + 500 * (k / d)) if up else (800 - 450 * (k / d)); f = f * (1 + .03 * np.sin(2 * np.pi * 6 * k))
-    F((np.sin(2 * np.pi * np.cumsum(f) / SR) * .7 + .3 * bp(noise(d), 500, 3000)) * np.sin(np.pi * k / d), t, -.2, g, .45)
-def clank(t, g=.16, pan=0, f=900):
-    x = sum(np.sin(2 * np.pi * f * mm * tt(.4)) * a for mm, a in [(1, 1), (2.76, .6), (5.4, .3)]) * ex(.4, 14) + .4 * hp(noise(.4), 3000) * ex(.4, 40); F(x, t, pan, g, .2)
-def chain_rattle(t, n=6, g=.1): [clank(t + j * .07 + .02 * r.random(), g * (.6 + .4 * r.random()), .3 * np.sin(j), 700 + 400 * r.random()) for j in range(n)]
-def crunch(t, g=.35): F(bp(noise(.35), 800, 6000) * ex(.35, 9) * (1 + np.sign(np.sin(2 * np.pi * 37 * tt(.35)))) * .5, t, 0, g, .1)
-def dong(t, g=.32):   # grandfather clock
-    f = 110; x = sum(np.sin(2 * np.pi * f * mm * tt(2.2)) * a for mm, a in [(1, 1), (2.0, .5), (2.4, .35), (3.0, .2), (4.2, .1)]) * ex(2.2, 1.6) * np.clip(tt(2.2) / .004, 0, 1); F(x, t, -.3, g, .5)
-def crackle(t, d, g=.05): x = np.zeros(len(tt(d))); idx = r.integers(0, len(x), int(d * 90)); x[idx] = r.standard_normal(len(idx)); F(hp(x, 1500) + .15 * lp(noise(d), 300), t, 0, g, .05)
-def shimmer(t, d=.6, g=.08): k = tt(d); F(sum(np.sin(2 * np.pi * f * k) for f in (1760, 2217, 2637)) * np.sin(np.pi * k / d) * (1 + np.sin(2 * np.pi * 9 * k)) * .3, t, .3, g, .5)
-def wallcrash(t, g=.4): F(lp(noise(.9), 1800) * ex(.9, 4), t, .5, g, .2); m.thud(t, .35)
-def tick_tock(t, n, g=.07): [m.tick(t + j * .5, j % 2 == 0, g) for j in range(n)]
+def chip(t, note, d=.12, g=.12, pan=0):
+    k = tt(d); ph = mtof(note) * k; F((np.sign(np.sin(2 * np.pi * ph)) * .5 + .25 * np.sign(np.sin(4 * np.pi * ph))) * ex(d, 6) * np.clip(k / .003, 0, 1), t, pan, g, .15)
+CLIMB = [64, 67, 71, 74, 76]   # E G B D E
+def hook(t, g=.12, step=.09, down=False):
+    for i, n in enumerate(CLIMB[::-1] if down else CLIMB): chip(t + i * step, n - (12 if down else 0) + (0 if not down else 0), .14, g, -.2 + .1 * i)
+def creak(t, d=.8, g=.12): k = tt(d); f = 140 + 60 * np.sin(2 * np.pi * 3 * k); F(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * bp(noise(d), 200, 1800) * .8 * np.sin(np.pi * k / d), t, 0, g, .2)
+def boing(t, g=.18): k = tt(.5); f = 220 + 160 * np.sin(2 * np.pi * 7 * k) * ex(.5, 4); F(np.sin(2 * np.pi * np.cumsum(f) / SR) * ex(.5, 5), t, .2, g, .1)
 CUES = [
- (0.0, 'ghost lunge: wail', lambda t: wail(t, .85, .16, True)),
- (0.02, 'hook: sub boom', lambda t: m.sub_boom(t, .3)),
- (0.05, 'chain rattle', lambda t: chain_rattle(t, 6, .09)),
- (T['SCREAM'], 'scream sting: record scratch', lambda t: m.record_scratch(t, .2)),
- (T['SCREAM'] + .02, 'bed jolt: thud', lambda t: m.thud(t, .3)),
- (T['ROOM'], 'whoosh to the room', lambda t: m.whoosh(t, .4, .16, True, 0)),
- (T['ROOM'] + .1, 'HOOK jingle: room', lambda t: hook(t, .15, .1, 7)),
- (T['ROOM'] + .4, 'clock tick-tock', lambda t: tick_tock(t, 2, .07)),
- (T['PL'], 'table glows: shimmer', lambda t: shimmer(t, .7, .09)),
- (T['DROP1'] - .45, 'crest falls: slide whistle', lambda t: m.slide_whistle(t, False, .45, .12, .3)),
- (T['DROP1'], 'crest lands: thud + clang', lambda t: (m.thud(t, .4), m.clang(t + .02, .18, .3))),
- (T['DROP1'] + .15, 'HOOK jingle: 20th', lambda t: hook(t, .14, .1, 7)),
- (T['UCL'], 'whoosh: second table', lambda t: m.whoosh(t, .3, .14, False, -.2)),
- (T['UCL'] + .05, 'second shimmer', lambda t: shimmer(t, .6, .08)),
- (T['DROP2'] - .45, 'crest falls again: slide whistle', lambda t: m.slide_whistle(t, False, .45, .12, -.3)),
- (T['DROP2'], 'crest lands: thud + clang', lambda t: (m.thud(t, .42), m.clang(t + .02, .2, -.3))),
- (T['DROP2'] + .12, 'ghost laughs: kazoo', lambda t: m.kazoo(t, ['A4', 'G4', 'A4', 'G4'], .09, .1, .3)),
- (T['DROP2'] + .6, 'HOOK jingle: and 20th', lambda t: hook(t, .14, .1, 7)),
- (T['REACT'], 'look up: spring', lambda t: m.spring(t, .12)),
- (T['REACT'] + .35, 'glow rings: shimmer', lambda t: shimmer(t, .8, .06)),
- (T['CHAIN'], 'chain rattle', lambda t: chain_rattle(t, 8, .1)),
- (T['BITE'], 'bite: crunch', lambda t: crunch(t, .35)),
- (T['BITE'] + .2, 'win gone: fail horn', lambda t: m.fail_horn(t, .13)),
- (T['BITE'] + .4, 'facepalm: smack', lambda t: m.smack(t, .2, -.3)),
- (T['CAL'], 'into 1936: crackle', lambda t: crackle(t, T['TURN'] - T['CAL'], .05)),
- (T['CAL'] + .05, 'calendar pops: cork', lambda t: m.cork(t, .16)),
- (T['CAL'] + .9, 'circle the 25th: squeak', lambda t: m.squeak(t, .1, .2)),
- (T['CAL'] + 1.6, 'tear: wahwah', lambda t: m.wahwah(t, .08)),
- (T['TURN'], 'ghost turns: whoosh', lambda t: m.whoosh(t, .3, .12, False, .2)),
- (T['TURN'] + .15, 'hmm: timpani', lambda t: m.timpani(t, 80, .3)),
- (T['PALE'], 'ghost pales: xylo fall', lambda t: m.xylo_fall(t, .12)),
- (T['TERROR'], 'terror: wail down', lambda t: wail(t, .8, .2, False)),
- (T['TERROR'] + .02, 'terror: record scratch', lambda t: m.record_scratch(t, .16)),
- (T['FLEE'], 'flight: whoosh', lambda t: m.whoosh(t, .45, .2, True, .4)),
- (T['FLEE'] + .1, 'flight: chain rattle', lambda t: chain_rattle(t, 5, .07)),
- (T['WALLHIT'], 'wall crash', lambda t: wallcrash(t, .38)),
- (T['WALLHIT'] + .25, 'plaster: pops', lambda t: [m.pop(t + j * .09, .06, 500 + 200 * j, .4) for j in range(4)]),
- (T['ALONE'] + .3, 'HOOK jingle: alone, slower', lambda t: hook(t, .16, .17, 11, 1)),
- (T['ALONE'] + 2.6, 'lonely tick-tock', lambda t: tick_tock(t, 2, .06)),
- (T['CLOCK'], 'clock: dong', lambda t: dong(t, .32)),
- (T['CLOCK'] + .45, 'clock: dong 2', lambda t: dong(t, .26)),
- (T['Q'], 'question: whoosh', lambda t: m.whoosh(t, .3, .14, False, 0)),
- (T['Q'] + .2, 'question ding', lambda t: m.ding(t, 1318, .14, 0)),
- (T['Q'] + .5, 'HOOK jingle: question', lambda t: hook(t, .15, .11, 11)),
- (T['Q'] + 1.7, 'eyes in the hole: sparkle', lambda t: m.sparkle(t, .5, .06)),
+ (0.0, 'HOOK climb: top', lambda t: hook(t, .14, .07)),
+ (0.02, 'hook: sub boom', lambda t: m.sub_boom(t, .25)),
+ (0.7, 'circle: squeak', lambda t: m.squeak(t, .15)),
+ (T['EARLIER'], 'rewind: record scratch', lambda t: m.record_scratch(t, .25)),
+ (T['LOOK'] + .4, 'hearts: sparkle', lambda t: m.sparkle(t, .8, .07)),
+ (T['LOOK'] + .5, 'tilt up: slide whistle', lambda t: m.slide_whistle(t, True, 1.0, .12)),
+ (T['TOP'], 'HOOK climb: number one', lambda t: hook(t, .12, .09)),
+ (T['TOP'] + .5, 'vs sting: timpani', lambda t: m.timpani(t, 90, .3)),
+ (T['ASK'], 'cut: whoosh', lambda t: m.whoosh(t, .35, .14, True, 0)),
+ (T['EASY'], 'easy: ding', lambda t: m.ding(t, 1568, .14, 0)),
+ (T['LIFT'] + .2, 'lift: zip up', lambda t: m.zip(t, .2, True)),
+ (T['LIFT'] + .3, 'HOOK climb: up you go', lambda t: hook(t, .12, .2)),
+ (T['PLACE'], 'set down: thud', lambda t: m.thud(t, .35)),
+ (T['CHEER'], 'top 1: cork pop', lambda t: m.cork(t, .3)),
+ (T['CHEER'] + .05, 'confetti: sparkle', lambda t: m.sparkle(t, 1.0, .09)),
+ (T['SCORE'], 'board: record scratch', lambda t: m.record_scratch(t, .3)),
+ (T['LAUGH'], 'laugh', lambda t: m.put(m.vox, m.v('generic_m').laugh('belly', 1.2), t, .45, .3, .06)),
+ (T['LAUGH'] + .15, 'laugh 2', lambda t: m.put(m.vox, Voice('generic_m', ep=65, var=7).laugh('giggle', 1.0), t, .4, -.3, .06)),
+ (T['LAUGH'] + .5, 'oh: wahwah', lambda t: m.wahwah(t, .2)),
+ (T['BRAWL'] + .1, 'sleeves: whip', lambda t: m.whip(t, .3)),
+ (T['BRAWL'] + .5, 'cloud: boom', lambda t: m.boom(t, .35)),
+ (T['DAZED'], 'dazed: cuckoo xylo', lambda t: m.xylo(t, ['C6', 'G5', 'C6', 'G5'], .12, .12)),
+ (T['DAZED'] + .4, 'dust off: whoosh', lambda t: m.whoosh(t, .3, .1, False, .3)),
+ (T['PUSH'] + .1, 'push: creak', lambda t: creak(t, .8, .14)),
+ (T['SPIN'], 'spin: whoosh', lambda t: m.whoosh(t, 1.0, .2, True, 0)),
+ (T['SPIN'] + .05, 'HOOK climb upside down', lambda t: hook(t, .14, .1, True)),
+ (T['LAND'], 'land: bonk', lambda t: m.smack(t, .5)),
+ (T['LAND'] + .02, 'land: sub boom', lambda t: m.sub_boom(t, .35)),
+ (T['BOTTOM'] + .6, 'from the bottom: fail horn', lambda t: m.fail_horn(t, .2)),
+ (T['FACT'] + .6, 'christmas: sleigh ding', lambda t: m.ding(t, 2093, .1, .2)),
+ (T['FACT'] + 1.6, 'tears: cry', lambda t: m.put(m.vox, m.v('generic_m').cry('whimper', .8), t, .3, .1, .08)),
+ (T['Q'], 'question: whoosh', lambda t: m.whoosh(t, .35, .12, False, 0)),
+ (T['Q'] + .6, 'HOOK climb: question', lambda t: hook(t, .1, .12)),
 ]
-CUES += [(T['CHAIN'] + .35 + i * .45, 'link pops: ' + ('ding (the win)' if i == 3 else 'clank'), (lambda t: m.ding(t, 1568, .14, 0)) if i == 3 else (lambda t: clank(t, .14, 0, 820)))
-         for i in range(6)]
-CUES += [(0.0, 'film crackle', lambda t: crackle(t, D, .035)), (0.0, 'projector whirr', lambda t: F(bp(noise(D), 600, 2400) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 18 * tt(D)))) * .25, t, 0, .03, 0))]
-CUES += [(T['DROP1'] + 1.15, 'laugh', lambda t: m.put(m.vox, m.v('generic_m').laugh('snicker', .7), t, .35, .3, .06)), (T['ROOM'] + .3, 'ghost float wail', lambda t: wail(t, .7, .07, True)), (T['FLEE'] + .55, 'face: grimace pop', lambda t: m.pop(t, .1, 700, -.3))]
-VOICE_LINES = [(0.05, "Twenty!", 'am_onyx', 1.0, T['SCREAM'] - .02),
-               (T['DROP1'] + .2, "Twentieth!", 'am_onyx', 1.0, T['UCL'] - .1),
-               (T['DROP2'] + .05, "Twentieth. Again!", 'am_onyx', 1.0, T['REACT'] + .05),
-               (T['PALE'] + .1, "Oh no.", 'am_onyx', 1.0, T['TERROR'] - .05)]
+CUES += [(T['BRAWL'] + .6 + i * .22, ['brawl: smack', 'brawl: bonk', 'brawl: boing', 'brawl: thud'][i % 4], [lambda t: m.smack(t, .45, .3), lambda t: m.thump(t, .4), lambda t: boing(t, .16), lambda t: m.thud(t, .3)][i % 4]) for i in range(9)]
+VOICE_LINES = [(T['ASK'] + .35, "How do we get up there?", 'am_michael', 1.0, T['EASY'] - .1),
+               (T['EASY'] + .1, "Easy.", 'bm_lewis', 1.0, T['LIFT'] - .05),
+               (T['CHEER'] + .15, "Top one!", 'am_michael', 1.0, T['SCORE'] - .3),
+               (T['SCORE'] + .3, "Remember this?", 'bm_lewis', 1.0, T['LAUGH'] - .05)]
 VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
-NARR = [(T['ROOM'] + .05, T['DROP1'] + .15, "December the twentieth.", 1.0),
-        (T['CHAIN'] + .1, T['BITE'] - .4, "Five defeats in six.", 1.0),
-        (T['CAL'] + .1, T['TURN'] - .05, "Bottom at Christmas. First time since nineteen thirty-six.", 1.0),
-        (T['ALONE'] + .5, T['CLOCK'] - .4, "Even the ghosts left.", .95),
+NARR = [(T['LOOK'] + .15, T['ASK'] - .1, "Number twenty looks up at number one.", 1.0),
+        (T['BOTTOM'] + .1, T['FACT'] - .05, "Top of the table. From the bottom.", 1.0),
+        (T['FACT'] + .1, T['Q'] - .1, "Bottom at Christmas. First time since nineteen thirty-six.", 1.0),
         (T['Q'] + .35, D - 1.0, "Survive, or go down?", 1.0)]
 def fit_line(t0, tmax, line, voice, sp):
     for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3) if x > sp]:
@@ -141,7 +111,7 @@ class Desk65(Desk):
 d = Desk65(D)
 d.add_stems({k: v for k, v in stems.items() if k != 'fx'}); d.b['drums'] *= .8; d.b['bass'] *= .8
 d.add('fx', (m.fx + m.music).T, 0, 1.0); d.add('vox', m.vox.T, 0, 1.3)
-d.room('fx', 'room', .12)
+d.room('fx', 'stadium', .1)
 for t0, x in NX: d.add('crowd', x, t0, 1.2, 0)
 from mix import peak as _peq; d.b['crowd'] = _peq(_peq(d.b['crowd'], 2500, 5000, 2.5), 5000, 9000, 4)
 d.room('crowd', 'room', .03)
