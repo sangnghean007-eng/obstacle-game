@@ -5,7 +5,7 @@ Why: the owner sent the "20th on the 20th" table meme the morning after; the sto
 Posting plan: today, 19:00–23:00 Vietnam time · original mp4 (1080×1920) · pin the comment · reply to every comment in the first hour.
 
 ## YouTube Shorts
-Title (64 chars):
+Title (69 chars):
 ```
 Man United: 20th… AND 20th… on the 20th 👻 #shorts #manutd #pochettino
 ```
