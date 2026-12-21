@@ -1,6 +1,6 @@
-# Ep65 "EVEN THE GHOSTS LEFT": posts (even-the-ghosts-left-9x16.mp4, 28.8 s, 60 fps, v1) + reusable sound (even-the-ghosts-left-sound.mp3)
+# Ep65 "EVEN THE GHOSTS LEFT": posts (even-the-ghosts-left-9x16.mp4, 28.8 s, 60 fps, v2 retro reel) + reusable sound (even-the-ghosts-left-sound.mp3)
 News: Sun 20 Dec 2026, Arsenal 3-2 Manchester United (Bruno Fernandes scored both). United are 20th in the Premier League (11 points from 16) and 20th in the Champions League league phase (8 points from 6). Bottom of the top flight at Christmas for the first time since 1936; five defeats in six league games under Mauricio Pochettino, appointed 13 Nov. Sources: ep65/facts.md.
-Sound: orchestral in A minor at 100 BPM; the hook is "Twenty Bells", a music-box Jingle Bells that turns sour, plus a clock that strikes twenty. Upload even-the-ghosts-left-sound.mp3 as the original sound where allowed.
+Sound: 1930s noir jazz in A minor at 100 BPM played through a crackling gramophone; the hook is "Twenty Bells", a music-box Jingle Bells that turns sour, plus a clock that strikes twenty. Upload even-the-ghosts-left-sound.mp3 as the original sound where allowed.
 Why: the owner sent the "20th on the 20th" table meme the morning after; the story is a Christmas ghost visit (a cartoon frame), every number on screen is real.
 Posting plan: today, 19:00–23:00 Vietnam time · original mp4 (1080×1920) · pin the comment · reply to every comment in the first hour.
 
@@ -60,7 +60,7 @@ Cartoon parody
 ```
 Alt text:
 ```
-Cartoon parody with big-headed caricatures. A ghost lunges at the camera shouting twenty. Mauricio Pochettino, as Manchester United manager, screams in bed in a dark bedroom, then peeks over his quilt while a green ghost points at him; a caption reads Sunday 20 December, Arsenal 3-2 Man Utd. Two league tables drop in: Premier League with United 20th, and Champions League with United 20th again, while the ghost laughs. The ghost rattles a chain of results, five defeats in six, and bites the one win. A sepia calendar for December 1936 reads bottom at Christmas, first time since 1936. The ghost looks back at both tables, turns pale, screams and flies through the wall, leaving a ghost-shaped hole. Pochettino sits alone under a spotlight: even the ghosts left. The clock strikes twenty. He spreads his arms and the question asks: survive or go down?
+Cartoon parody with big-headed caricatures, styled like a scratchy sepia 1930s film reel. A ghost lunges at the camera shouting twenty. Mauricio Pochettino, as Manchester United manager, screams in bed in a dark bedroom, then peeks over his quilt while a green ghost points at him; a caption reads Sunday 20 December, Arsenal 3-2 Man Utd. Two league tables drop in: Premier League with United 20th, and Champions League with United 20th again, while the ghost laughs. The ghost rattles a chain of results, five defeats in six, and bites the one win. A sepia calendar for December 1936 reads bottom at Christmas, first time since 1936. The ghost looks back at both tables, turns pale, screams and flies through the wall, leaving a ghost-shaped hole. Pochettino sits alone under a spotlight: even the ghosts left. The clock strikes twenty. He spreads his arms and the question asks: survive or go down?
 ```
 Pinned comment:
 ```

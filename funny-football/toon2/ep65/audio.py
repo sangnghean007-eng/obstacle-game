@@ -15,8 +15,8 @@ T = dict(HOOK=0, SCREAM=.9, ROOM=2.0, PL=3.0, DROP1=3.6, UCL=5.2, DROP2=5.8, REA
          TURN=16.2, PALE=16.9, TERROR=17.8, FLEE=18.7, WALLHIT=19.2, ALONE=20.0, CLOCK=23.6, Q=24.6, END=28.6)
 D = T['END']; N = int(D * SR); k_ = np.arange(N) / SR
 m = Mix2(D, ep=65); r = np.random.default_rng(65065)
-# =====================================================================  MUSIC: orchestral, A minor, 100 BPM
-song = Song('orchestral', bpm=100, key='A', minor=True, seed=6521).form([('intro', 2), ('drop', 6), ('break', 4), ('drop', 4), ('outro', 4)])
+# =====================================================================  MUSIC: noir jazz (1930s cartoon reel), A minor, 100 BPM, through a gramophone
+song = Song('noirjazz', bpm=100, key='A', minor=True, seed=6536).form([('intro', 2), ('drop', 6), ('break', 4), ('drop', 4), ('outro', 4)])
 st = song.render(); L = min(len(st['drums']), N); stems = {k: np.zeros(N) for k in st}
 for k in st: stems[k][:L] = st[k][:L]
 G = [(0, .9), (T['SCREAM'], 1.0), (T['ROOM'], .45), (T['PL'], .7), (T['REACT'], .4), (T['CHAIN'], .8), (T['CAL'] - .05, .8), (T['CAL'], .35),
@@ -25,7 +25,7 @@ gate = np.interp(k_, [p[0] for p in G], [p[1] for p in G])
 old = ((k_ >= T['CAL']) & (k_ < T['TURN'])).astype(float)
 for k in stems:
     stems[k] *= gate
-    if k != 'bass': stems[k] = stems[k] * (1 - old) + bp(stems[k], 400, 2800) * old      # 1936: an old gramophone
+    stems[k] = bp(stems[k], 180, 5200) * (1 - old) + bp(stems[k], 400, 2800) * old      # the whole reel is an old print; 1936 is narrower still
 def F(x, t, pan=0, g=1.0, rev=.1): m.put(m.fx, np.asarray(x, float), t, g, pan, rev)
 def tt(d): return np.arange(max(1, int(d * SR))) / SR
 def noise(d): return r.standard_normal(len(tt(d)))
@@ -98,6 +98,7 @@ CUES = [
 ]
 CUES += [(T['CHAIN'] + .35 + i * .45, 'link pops: ' + ('ding (the win)' if i == 3 else 'clank'), (lambda t: m.ding(t, 1568, .14, 0)) if i == 3 else (lambda t: clank(t, .14, 0, 820)))
          for i in range(6)]
+CUES += [(0.0, 'film crackle', lambda t: crackle(t, D, .035)), (0.0, 'projector whirr', lambda t: F(bp(noise(D), 600, 2400) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 18 * tt(D)))) * .25, t, 0, .03, 0))]
 CUES += [(T['DROP1'] + 1.15, 'laugh', lambda t: m.put(m.vox, m.v('generic_m').laugh('snicker', .7), t, .35, .3, .06)), (T['ROOM'] + .3, 'ghost float wail', lambda t: wail(t, .7, .07, True)), (T['FLEE'] + .55, 'face: grimace pop', lambda t: m.pop(t, .1, 700, -.3))]
 VOICE_LINES = [(0.05, "Twenty!", 'am_onyx', 1.0, T['SCREAM'] - .02),
                (T['DROP1'] + .2, "Twentieth!", 'am_onyx', 1.0, T['UCL'] - .1),

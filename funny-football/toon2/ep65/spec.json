@@ -1,5 +1,5 @@
 {
- "version": "v1 EVEN THE GHOSTS LEFT (owner's '20th on the 20th' meme, 21 Dec 2026; script approved 'Làm đi')",
+ "version": "v2 EVEN THE GHOSTS LEFT (owner 21 Dec: 'Đổi kiểu video đi'): same story, restyled as a 1936 black-and-white cartoon reel (sepia, grain, scratches, gate weave, gramophone noir jazz) — a callback to 'first time since 1936'",
  "logline": "On 20 December the Ghost of the 20th comes to haunt Pochettino with Man United's tables: 20th in the Premier League, 20th in the Champions League. Then the ghost reads them himself, turns pale and flees through the wall.",
  "format": "news satire as a Christmas ghost story: real numbers on tables, a chain and a calendar, with a reversal (the haunter gets haunted)",
  "set": "dark bedroom on a December night: bed with a quilt, wall clock, back wall that the ghost flies through; tables and a sepia 1936 calendar drop into the room",
@@ -74,8 +74,8 @@
  ],
  "meme_frame": "5.8-7.2: the ghost laughing over the UCL table with MAN UTD 20th, 'AND 20TH.' (also the cover)",
  "hook_frame0": "the ghost lunging at the camera shouting TWENTY!",
- "style": "fullbody-caricature-christmas-ghost-story",
- "prev_style": "fullbody-caricature-two-lane-race-goal-remake",
+ "style": "retro-1936-film-reel-caricature-ghost-story",
+ "prev_style": "fullbody-caricature-christmas-ghost-story (Ep65 v1)",
  "viewer_score": {
   "hook_3s": {
    "score": 8,

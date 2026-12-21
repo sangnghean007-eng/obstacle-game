@@ -177,8 +177,30 @@ function facePanel(k, t, t0, t1, side, burst, top) { const im = IM[k]; if (!im |
   const ih = h * 1.05, iw = ih * im.width / im.height; ctx.drawImage(im, -iw / 2, h / 2 - ih, iw, ih); ctx.restore();
   ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 26); ctx.stroke(); ctx.restore(); }
 function faces(t) { for (const [n, t0, t1, side, burst, top] of FACEPANELS()) facePanel(n, t, t0, t1, side, burst, top); }
+// ---------------------------------------------------------------- 1936 film look (v2 style: an old black-and-white cartoon reel)
+const GRAIN = [0, 1, 2, 3].map(j => { const c = document.createElement('canvas'); c.width = 270; c.height = 480; const g = c.getContext('2d'), d = g.createImageData(270, 480);
+  for (let i = 0; i < d.data.length; i += 4) { const v = 128 + (rnd(i * .37 + j * 977) - .5) * 200; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); return c; });
+const FF = t => Math.floor(t * 18);   // the film runs at 18 frames a second: grain, dust and weave step like an old projector
+function weave(t) { const f = FF(t); ctx.translate((rnd(f * 1.7) - .5) * 5, (rnd(f * 2.3 + 5) - .5) * 7); }
+function film(t) { const f = FF(t); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#f2dcb4'; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .55; ctx.drawImage(cv, 0, 0); ctx.globalAlpha = 1;   // punchier old-print contrast
+  ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = 'rgb(26,18,10)'; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .2; ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(GRAIN[f % 4], -(f * 37 % 60), -(f * 53 % 80), W + 80, H + 140); ctx.imageSmoothingEnabled = true;
+  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
+  ctx.fillStyle = `rgba(0,0,0,${.02 + .06 * rnd(f * 3.1)})`; ctx.fillRect(0, 0, W, H);   // projector flicker
+  for (let k = 0; k < 2; k++) if (rnd(f * 5.3 + k) > .55) { const x = rnd(f * 7.7 + k * 3) * W; ctx.strokeStyle = `rgba(${k ? '255,245,220' : '20,12,6'},${.18 + .2 * rnd(f + k)})`; ctx.lineWidth = 1.5 + 2 * rnd(f * 1.1 + k);
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.bezierCurveTo(x + 6, H * .3, x - 6, H * .7, x + 3, H); ctx.stroke(); }   // scratches
+  for (let k = 0; k < 7; k++) { const x = rnd(f * 11.3 + k) * W, y = rnd(f * 13.7 + k * 7) * H, r = 1.5 + 4 * rnd(f * 3.3 + k * 2) ** 3; ctx.fillStyle = rnd(f + k * 17) > .5 ? 'rgba(15,10,5,.55)' : 'rgba(255,248,225,.45)';
+    ctx.beginPath(); ctx.ellipse(x, y, r, r * (.4 + rnd(k + f)), rnd(f * k), 0, 7); ctx.fill(); }   // dust and hairs
+  const v = ctx.createRadialGradient(540, 960, 520, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#0b0805'; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.roundRect(14, 14, W - 28, H - 28, 54); ctx.fill('evenodd');   // rounded film gate
+  ctx.restore(); }
 // ---------------------------------------------------------------- render
 window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  ctx.save(); weave(t);
   if (t < T.SCREAM) hookShot(t);
   else if (t < T.ROOM) screamShot(t);
   else if (t < T.PL) roomShot(t);
@@ -195,6 +217,7 @@ window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0
   faces(t);
   flash(t, T.SCREAM, .12); whip(t, T.ROOM); whip(t, T.PL, .16); flash(t, T.DROP1, .1, '255,90,70'); whip(t, T.UCL); flash(t, T.DROP2, .1, '255,90,70'); whip(t, T.REACT, .16); whip(t, T.CHAIN);
   iris(t, T.CAL, .25); whip(t, T.TURN); flash(t, T.TERROR, .1); whip(t, T.FLEE, .16); flash(t, T.WALLHIT, .08); iris(t, T.ALONE, .3); whip(t, T.CLOCK); whip(t, T.Q);
+  ctx.restore(); film(t);
   ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
   CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1560, line: 'Follow for the next one' }); };
 if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
