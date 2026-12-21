@@ -1,4 +1,4 @@
-# Ep65 "TOP 1… FROM THE BOTTOM": posts (top-from-the-bottom-9x16.mp4, 31.4 s, 60 fps, v3) + reusable sound (top-from-the-bottom-sound.mp3)
+# Ep65 "TOP 1… FROM THE BOTTOM": posts (top-from-the-bottom-9x16.mp4, 31.6 s, 60 fps, v3) + reusable sound (top-from-the-bottom-sound.mp3)
 News: Sun 20 Dec 2026, Arsenal 3-2 Manchester United. Arsenal are top of the Premier League; United are 20th, bottom at Christmas for the first time since 1936. Sources: ep65/facts.md.
 Sound: 8-bit chiptune in E minor at 150 BPM; the hook is "The Climb", a rising five-note arpeggio that plays upwards on the lift and backwards on the flip. Upload top-from-the-bottom-sound.mp3 as the original sound where allowed.
 Why: the owner's idea (21 Dec): United look up at Arsenal on top, ask how to get there, get lifted up by the head, shown the score, roughed up, and the table is flipped. Top 1… from the bottom.
