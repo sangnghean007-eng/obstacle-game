@@ -375,3 +375,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U298 | Ghost-shaped hole left in the wall, with two eyes peeking out of it in the final shot (Ep65) | callback / hidden detail | M |
 | U299 | The clock strikes the league position: DONG × 20 (Ep65) | sound gag / rule-of-3 | M |
 | U300 | Music-box Jingle Bells that goes sour as the table drops (Ep65) | sound gag | S |
+| U301 | The league table as a 20-floor tower: row 1 gold at the top, row 20 red at the foot; characters climb it (Ep65 v3) | visual pun | L |
+| U302 | Rivals 'help' by lifting them up by the head like kittens, 19 floors in one go: 'UP YOU GO!' (Ep65 v3) | escalation | M |
+| U303 | Scoreboard reveal at the top: 'REMEMBER THIS?' then the hosts laugh and the guests go '…OH.' (Ep65 v3) | reversal / deadpan | M |
+| U304 | Cartoon dust-cloud brawl with POW/BONK/WHAM words and limbs popping out (Ep65 v3) | slapstick | M |
+| U305 | One push spins the table tower 180°: they are top 1… from the bottom, landing headfirst (Ep65 v3) | reversal / visual pun | XL |

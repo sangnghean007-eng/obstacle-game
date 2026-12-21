@@ -1,97 +1,109 @@
 {
- "version": "v2 EVEN THE GHOSTS LEFT (owner 21 Dec: 'Đổi kiểu video đi'): same story, restyled as a 1936 black-and-white cartoon reel (sepia, grain, scratches, gate weave, gramophone noir jazz) — a callback to 'first time since 1936'",
- "logline": "On 20 December the Ghost of the 20th comes to haunt Pochettino with Man United's tables: 20th in the Premier League, 20th in the Champions League. Then the ghost reads them himself, turns pale and flees through the wall.",
- "format": "news satire as a Christmas ghost story: real numbers on tables, a chain and a calendar, with a reversal (the haunter gets haunted)",
- "set": "dark bedroom on a December night: bed with a quilt, wall clock, back wall that the ghost flies through; tables and a sepia 1936 calendar drop into the room",
- "gag": "the ghost who came to scare the manager is the one who ends up scared: every beat the numbers get worse until the ghost itself runs",
+ "version": "v3 TOP 1… FROM THE BOTTOM (owner 21 Dec idea): MU look up at Arsenal on top 1 and admire them; Arsenal lift them up by the head to the top, show the score, laugh, beat them up, then flip the table: top 1 from the bottom",
+ "logline": "Pochettino and Bruno look up the league-table tower at Arsenal on top and ask how to get there. Arteta says 'Easy', lifts them to the top… then shows the 3-2, laughs, roughs them up and flips the whole table. They are top 1: from the bottom.",
+ "format": "news satire as a visual pun: the league table is a 20-floor tower, and the reversal turns it upside down",
+ "set": "stadium at night with a 20-row league-table tower (ARSENAL gold on row 1, MAN UTD 11 PTS red on row 20), banner PREMIER LEAGUE · SUN 20 DEC 2026",
+ "gag": "the table tower: United climb to 'top 1' only for the tower to be flipped, so they stand on top of the table as number 20",
  "cast": {
   "lead": "pochettino",
   "support": [
-   "ghost (original character)"
+   "bruno fernandes",
+   "arteta",
+   "generic arsenal player (unnamed)"
   ]
  },
- "moment": "Arsenal 3-2 Man Utd, Sun 20 Dec 2026: United 20th in the PL (11 pts from 16) and 20th in the UCL league phase (8 pts from 6); bottom at Christmas for the first time since 1936; 5 defeats in 6 league games under Pochettino",
- "duration": 28.8,
+ "moment": "Arsenal 3-2 Man Utd, Sun 20 Dec 2026: Arsenal top, United 20th; bottom at Christmas for the first time since 1936",
+ "duration": 31.4,
  "beats": [
   {
-   "shot": "cu",
-   "idea": "cold open: the ghost lunges at the camera, 'TWENTY!'; Pochettino screams in bed",
-   "text": "TWENTY!"
-  },
-  {
    "shot": "wide",
-   "idea": "bedroom: he peeks over the quilt, the ghost points; tag SUN 20 DEC 2026 · ARSENAL 3-2 MAN UTD; THE GHOST OF THE 20TH",
-   "text": "THE GHOST OF THE 20TH"
-  },
-  {
-   "shot": "table",
-   "idea": "PL table drops: MAN UTD 20th; then the UCL table drops: 20th again; the ghost laughs",
-   "text": "20TH. · AND 20TH."
+   "idea": "cold open: flipped tower, MU cheer on top; circle round the MAN UTD row",
+   "text": "TOP 1! · …FROM THE BOTTOM?"
   },
   {
    "shot": "low",
-   "idea": "the ghost rattles a chain of the last 6 results and bites off the one win",
-   "text": "5 DEFEATS IN 6 · THE WIN? EATEN."
-  },
-  {
-   "shot": "high",
-   "idea": "sepia December 1936 calendar, the 25th circled",
-   "text": "BOTTOM AT CHRISTMAS · FIRST TIME SINCE 1936"
+   "idea": "EARLIER… Pochettino and Bruno with heart eyes at the foot; tilt up to Arteta on top",
+   "text": "1ST VS 20TH"
   },
   {
    "shot": "cu",
-   "idea": "reversal: the ghost looks back at both tables, turns pale, screams and flies through the wall; ghost-shaped hole",
-   "text": "WAIT. BOTH? · AAAAAH! · WHOOSH… GONE."
+   "idea": "they ask; Arteta thumbs up",
+   "text": "HOW DO WE GET UP THERE? · EASY!"
+  },
+  {
+   "shot": "high",
+   "idea": "Arsenal lift them by the head up 19 floors and place them on top; confetti",
+   "text": "UP YOU GO! · TOP 1!!"
+  },
+  {
+   "shot": "cu",
+   "idea": "Arteta shows a board ARS 3-2 MUN; Arsenal laugh; MU realise",
+   "text": "REMEMBER THIS? · HA HA HA! · …OH."
   },
   {
    "shot": "wide",
-   "idea": "Pochettino alone under a spotlight; the clock strikes twenty; question with peeking eyes in the hole",
-   "text": "EVEN THE GHOSTS LEFT. · SURVIVE OR GO DOWN?"
+   "idea": "cartoon dust-cloud brawl, POW/BONK; MU dazed with stars",
+   "text": "TOP 1. AS PROMISED."
+  },
+  {
+   "shot": "zoom",
+   "idea": "one push: the tower spins 180°, MU land headfirst on top of the flipped table",
+   "text": "TOP 1… FROM THE BOTTOM."
+  },
+  {
+   "shot": "table",
+   "idea": "fact card",
+   "text": "20TH IN THE PREMIER LEAGUE · BOTTOM AT CHRISTMAS · FIRST TIME SINCE 1936"
+  },
+  {
+   "shot": "wide",
+   "idea": "question",
+   "text": "SURVIVE OR GO DOWN?"
   }
  ],
  "techniques": [
   "reversal",
+  "visual pun",
   "escalation",
-  "rule-of-3",
-  "sound gag",
   "callback",
+  "sound gag",
   "deadpan"
  ],
  "gags": [
-  "the haunter gets haunted: the ghost reads the tables himself, turns pale and flees through the wall",
-  "a ghost's chain made of the real last 6 results; he bites the only win off it",
-  "a ghost-shaped hole in the wall, with eyes peeking out of it in the last shot",
-  "the clock strikes the league position: DONG × 20",
-  "a music-box Jingle Bells that turns sour as the tables drop"
+  "the league table as a 20-floor tower",
+  "lifted to the top by the head like kittens",
+  "scoreboard reveal 'REMEMBER THIS?' then laughter",
+  "dust-cloud brawl with POW/BONK words",
+  "the tower flips: top 1 from the bottom, players land headfirst"
  ],
- "twist": "the ghost of the 20th is scared away by the 20th",
- "callback": "the cold open's 'TWENTY!' returns as the clock striking twenty; the hole the ghost made stays in the wall to the end",
+ "twist": "they really are on top of the table: the table is upside down",
+ "callback": "the cold open's flipped tower is explained by the flip at 19 s",
  "ending": "two-sided question: survive or go down? (narrator + pinned comment); CTA end card",
  "hidden_details": [
-  "eyes peeking out of the ghost-shaped hole in the final shot",
-  "the 25th circled on the 1936 calendar",
-  "the clock counter reaches × 20"
+  "row 20 reads MAN UTD 11 PTS on the tower",
+  "the date banner SUN 20 DEC 2026 at the foot",
+  "stars circle the dazed heads"
  ],
- "meme_frame": "5.8-7.2: the ghost laughing over the UCL table with MAN UTD 20th, 'AND 20TH.' (also the cover)",
- "hook_frame0": "the ghost lunging at the camera shouting TWENTY!",
- "style": "retro-1936-film-reel-caricature-ghost-story",
- "prev_style": "fullbody-caricature-christmas-ghost-story (Ep65 v1)",
+ "meme_frame": "21.2-23.0: flipped tower with MU upside down on top, 'TOP 1… FROM THE BOTTOM.' (also the cover)",
+ "hook_frame0": "upside-down league tower with United cheering on top",
+ "style": "fullbody-caricature-table-tower-reversal",
+ "prev_style": "retro-1936-film-reel-caricature-ghost-story (Ep65 v2, not shipped)",
  "viewer_score": {
   "hook_3s": {
    "score": 8,
-   "why": "A screaming ghost flies at the camera shouting TWENTY! and Pochettino screams in bed inside the first second; the date gag lands by 3 s."
+   "why": "Frame one is an upside-down league tower with United cheering on top and a circle around their row; '…FROM THE BOTTOM?' lands by 1.5 s."
   },
   "funny": {
-   "score": 8,
-   "why": "Escalation with a reversal: two tables drop, the ghost bites the only win off his chain, then reads the tables himself, turns pale and flees through the wall, leaving a ghost-shaped hole."
+   "score": 9,
+   "why": "Escalating reversal: admiration, a helpful lift by the head, the 3-2 board and laughter, a cartoon brawl, then the whole table flipped."
   },
   "clear_without_sound": {
    "score": 8,
-   "why": "One caption per beat (20TH. / AND 20TH. / 5 DEFEATS IN 6 / FIRST TIME SINCE 1936 / EVEN THE GHOSTS LEFT.) and big tables tell the story with the sound off."
+   "why": "One short caption per beat and a 20-row tower with team names make the joke readable with the sound off."
   },
   "share": {
    "score": 8,
-   "why": "The '20th on the 20th' meme is already circulating; the ghost who gets scared by United's table is a ready reaction image and the survive-or-go-down question splits fans."
+   "why": "'Top 1 from the bottom' is a ready rival-fan meme for Arsenal fans and a split question for United fans."
   },
   "sheet": "release/qa/final_sheet.jpg"
  }

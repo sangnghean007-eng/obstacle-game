@@ -1,29 +1,29 @@
-# Ep65 "EVEN THE GHOSTS LEFT": posts (even-the-ghosts-left-9x16.mp4, 28.8 s, 60 fps, v2 retro reel) + reusable sound (even-the-ghosts-left-sound.mp3)
-News: Sun 20 Dec 2026, Arsenal 3-2 Manchester United (Bruno Fernandes scored both). United are 20th in the Premier League (11 points from 16) and 20th in the Champions League league phase (8 points from 6). Bottom of the top flight at Christmas for the first time since 1936; five defeats in six league games under Mauricio Pochettino, appointed 13 Nov. Sources: ep65/facts.md.
-Sound: 1930s noir jazz in A minor at 100 BPM played through a crackling gramophone; the hook is "Twenty Bells", a music-box Jingle Bells that turns sour, plus a clock that strikes twenty. Upload even-the-ghosts-left-sound.mp3 as the original sound where allowed.
-Why: the owner sent the "20th on the 20th" table meme the morning after; the story is a Christmas ghost visit (a cartoon frame), every number on screen is real.
+# Ep65 "TOP 1… FROM THE BOTTOM": posts (top-from-the-bottom-9x16.mp4, 31.4 s, 60 fps, v3) + reusable sound (top-from-the-bottom-sound.mp3)
+News: Sun 20 Dec 2026, Arsenal 3-2 Manchester United. Arsenal are top of the Premier League; United are 20th, bottom at Christmas for the first time since 1936. Sources: ep65/facts.md.
+Sound: 8-bit chiptune in E minor at 150 BPM; the hook is "The Climb", a rising five-note arpeggio that plays upwards on the lift and backwards on the flip. Upload top-from-the-bottom-sound.mp3 as the original sound where allowed.
+Why: the owner's idea (21 Dec): United look up at Arsenal on top, ask how to get there, get lifted up by the head, shown the score, roughed up, and the table is flipped. Top 1… from the bottom.
 Posting plan: today, 19:00–23:00 Vietnam time · original mp4 (1080×1920) · pin the comment · reply to every comment in the first hour.
 
 ## YouTube Shorts
-Title (69 chars):
+Title (60 chars):
 ```
-Man United: 20th… AND 20th… on the 20th 👻 #shorts #manutd #pochettino
+Man United are TOP 1… from the bottom 🙃 #shorts #manutd #arsenal
 ```
 
 Description:
 ```
-20 December. 20th in the Premier League.
-20th in the Champions League too 👻
-Five defeats in six. Bottom at Christmas for the first time since 1936.
-Even the ghost got scared.
+United looked up at Arsenal on top of the table and asked how to get there.
+Arsenal helped. Then showed them the score 😂
+Arsenal 3-2 Man United. Bottom at Christmas for the first time since 1936.
+Top 1… from the bottom 🙃
 Survive or go down? 👇 Follow for the next one 🍿
 Cartoon parody
-#manutd #pochettino #shorts
+#manutd #arsenal #shorts
 ```
 
 Tags (YouTube Studio → Tags field):
 ```
-man united, manchester united, man utd, pochettino, man united 20th, premier league table, champions league table, arsenal 3-2 man united, bottom at christmas, 1936, bruno fernandes, football cartoon, soccer 365
+man united, manchester united, man utd, arsenal, arsenal 3-2 man united, premier league table, man united bottom, bottom at christmas, 1936, pochettino, arteta, bruno fernandes, football cartoon, soccer 365
 ```
 Pinned comment:
 ```
@@ -34,59 +34,58 @@ Upload settings: Comedy · Not made for kids · Altered or synthetic content: No
 ## TikTok
 Caption:
 ```
-20th. And 20th. On the 20th 👻
-A ghost came to haunt Pochettino… then saw both tables and ran 😱
+United asked how to get to the top. Arsenal helped 🙃
+Arsenal 3-2 United… and now United are top 1. From the bottom.
 Bottom at Christmas for the first time since 1936.
 Survive or go down? 👇 Follow for more 🍿
 Cartoon parody
-#manutd #pochettino #premierleague
+#manutd #arsenal #premierleague
 ```
 Pinned comment:
 ```
 Survive or go down? 👇
 ```
-Settings: Sound name "Twenty Bells – Soccer 365" · Duet and Stitch on.
+Settings: Sound name "The Climb – Soccer 365" · Duet and Stitch on.
 
 ## Instagram (Reels)
 Caption:
 ```
-20th. And 20th. On the 20th 👻
-Arsenal 3-2 United on 20 December: 20th in the Premier League, 20th in the Champions League.
-Five defeats in six league games under Pochettino. Bottom at Christmas for the first time since 1936.
-The ghost came to haunt him… and left 👻
+Top 1… from the bottom 🙃
+United looked up at Arsenal on top of the table and asked how to get there. Arsenal lifted them up, showed them the 3-2, and flipped the table.
+Bottom at Christmas for the first time since 1936.
 Survive or go down? 👇 Follow for more 🍿
 Cartoon parody
-#manutd #pochettino #footballcartoon
+#manutd #arsenal #premierleague #footballcartoon
 ```
 Alt text:
 ```
-Cartoon parody with big-headed caricatures, styled like a scratchy sepia 1930s film reel. A ghost lunges at the camera shouting twenty. Mauricio Pochettino, as Manchester United manager, screams in bed in a dark bedroom, then peeks over his quilt while a green ghost points at him; a caption reads Sunday 20 December, Arsenal 3-2 Man Utd. Two league tables drop in: Premier League with United 20th, and Champions League with United 20th again, while the ghost laughs. The ghost rattles a chain of results, five defeats in six, and bites the one win. A sepia calendar for December 1936 reads bottom at Christmas, first time since 1936. The ghost looks back at both tables, turns pale, screams and flies through the wall, leaving a ghost-shaped hole. Pochettino sits alone under a spotlight: even the ghosts left. The clock strikes twenty. He spreads his arms and the question asks: survive or go down?
+Cartoon parody with big-headed caricatures. The Premier League table is a tall tower of 20 rows, Arsenal in gold on top and Man Utd with 11 points in red at the bottom. Mauricio Pochettino and Bruno Fernandes stand at the foot with heart eyes, looking up at Mikel Arteta and an Arsenal player on top. They ask how to get up there; Arteta says easy. The Arsenal pair lift them up by the head to the top, and they cheer top 1. Arteta then holds up a board reading Arsenal 3-2 Man Utd, Sunday 20 December 2026, and the Arsenal pair laugh. A cartoon dust cloud brawl follows with pow and bonk words, and the United pair end up dazed with stars. One push spins the whole tower upside down, so United land headfirst on top of a flipped table: top 1 from the bottom. A card reads 20th in the Premier League, bottom at Christmas, first time since 1936. The question asks: survive or go down?
 ```
 Pinned comment:
 ```
 Survive or go down? 👇
 ```
-Settings: Share to Feed on · Audio name "Twenty Bells – Soccer 365".
+Settings: Share to Feed on · Audio name "The Climb – Soccer 365".
 
 ## X (Twitter): upload the mp4 natively
 ```
-20th. And 20th. On the 20th 👻
-20th in the Premier League, 20th in the Champions League, bottom at Christmas for the first time since 1936.
-Even the ghost ran away.
+United asked how to get to the top. Arsenal helped 🙃
+Arsenal 3-2 United. Top 1… from the bottom.
+Bottom at Christmas for the first time since 1936.
 Survive or go down? 👇
-(cartoon parody) #MUFC #Pochettino
+(cartoon parody) #MUFC #Arsenal
 ```
 Alt text (media):
 ```
-Cartoon parody: a Christmas ghost visits Pochettino's bedroom with the Premier League and Champions League tables, Manchester United 20th in both on 20 December, rattles a chain of five defeats in six, then sees both tables, panics and flies through the wall; a clock strikes twenty.
+Cartoon parody: the Premier League table as a tower; Pochettino and Bruno admire Arsenal on top, get lifted up by the head, are shown a 3-2 board, roughed up in a dust cloud, then the tower is flipped so United stand on top as 20th.
 ```
 
 ## Facebook (Reels)
 ```
-20th. And 20th. On the 20th 👻
+United asked how to get to the top. Arsenal helped 🙃
+Arsenal 3-2 United. Top 1… from the bottom.
 Bottom at Christmas for the first time since 1936.
-Even the ghost ran away.
 Survive or go down? 👇
 Cartoon parody
-#manutd #pochettino #premierleague
+#manutd #arsenal #premierleague
 ```
