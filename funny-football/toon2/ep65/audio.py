@@ -98,10 +98,10 @@ CUES = [
 ]
 CUES += [(T['CHAIN'] + .35 + i * .45, 'link pops: ' + ('ding (the win)' if i == 3 else 'clank'), (lambda t: m.ding(t, 1568, .14, 0)) if i == 3 else (lambda t: clank(t, .14, 0, 820)))
          for i in range(6)]
-CUES += [(T['ROOM'] + .3, 'ghost float wail', lambda t: wail(t, .7, .07, True)), (T['FLEE'] + .55, 'face: grimace pop', lambda t: m.pop(t, .1, 700, -.3))]
+CUES += [(T['DROP1'] + 1.15, 'laugh', lambda t: m.put(m.vox, m.v('generic_m').laugh('snicker', .7), t, .35, .3, .06)), (T['ROOM'] + .3, 'ghost float wail', lambda t: wail(t, .7, .07, True)), (T['FLEE'] + .55, 'face: grimace pop', lambda t: m.pop(t, .1, 700, -.3))]
 VOICE_LINES = [(0.05, "Twenty!", 'am_onyx', 1.0, T['SCREAM'] - .02),
                (T['DROP1'] + .2, "Twentieth!", 'am_onyx', 1.0, T['UCL'] - .1),
-               (T['DROP2'] + .05, "And twentieth again!", 'am_onyx', 1.0, T['REACT'] + .05),
+               (T['DROP2'] + .05, "Twentieth. Again!", 'am_onyx', 1.0, T['REACT'] + .05),
                (T['PALE'] + .1, "Oh no.", 'am_onyx', 1.0, T['TERROR'] - .05)]
 VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
 NARR = [(T['ROOM'] + .05, T['DROP1'] + .15, "December the twentieth.", 1.0),

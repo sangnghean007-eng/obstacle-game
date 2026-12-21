@@ -1,4 +1,4 @@
-# Ep65 "EVEN THE GHOSTS LEFT": posts (even-the-ghosts-left-9x16.mp4, 60 fps, v1) + reusable sound (even-the-ghosts-left-sound.mp3)
+# Ep65 "EVEN THE GHOSTS LEFT": posts (even-the-ghosts-left-9x16.mp4, 28.8 s, 60 fps, v1) + reusable sound (even-the-ghosts-left-sound.mp3)
 News: Sun 20 Dec 2026, Arsenal 3-2 Manchester United (Bruno Fernandes scored both). United are 20th in the Premier League (11 points from 16) and 20th in the Champions League league phase (8 points from 6). Bottom of the top flight at Christmas for the first time since 1936; five defeats in six league games under Mauricio Pochettino, appointed 13 Nov. Sources: ep65/facts.md.
 Sound: orchestral in A minor at 100 BPM; the hook is "Twenty Bells", a music-box Jingle Bells that turns sour, plus a clock that strikes twenty. Upload even-the-ghosts-left-sound.mp3 as the original sound where allowed.
 Why: the owner sent the "20th on the 20th" table meme the morning after; the story is a Christmas ghost visit (a cartoon frame), every number on screen is real.

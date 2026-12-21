@@ -27,9 +27,12 @@ def lines(audio_py):
             out.append((t0, txt))
     return out
 NUM = {'0': 'zero', '1': 'one', '2': 'two', '3': 'three', '4': 'four', '5': 'five', '6': 'six', '7': 'seven', '8': 'eight', '9': 'nine', '10': 'ten', '11': 'eleven', '12': 'twelve', '13': 'thirteen', '14': 'fourteen', '15': 'fifteen', '16': 'sixteen', '17': 'seventeen', '18': 'eighteen', '19': 'nineteen', '20': 'twenty', '18th': 'eighteenth'}
+ORD = {'1st': 'first', '2nd': 'second', '3rd': 'third', '5th': 'fifth', '6th': 'sixth', '10th': 'tenth', '17th': 'seventeenth', '19th': 'nineteenth', '20th': 'twentieth'}
 TENS = {'2': 'twenty', '3': 'thirty', '4': 'forty', '5': 'fifty', '6': 'sixty', '7': 'seventy', '8': 'eighty', '9': 'ninety'}
 def _num(w):  # the recogniser writes numbers as digits: 21 -> twenty one (two words, like the hyphenated script line)
     if w in NUM: return [NUM[w]]
+    if w in ORD: return [ORD[w]]  # ordinals come back as digits too: 20th -> twentieth
+    if re.fullmatch(r'1[0-9]{3}', w) and w[2] != '0': return _num(w[:2]) + _num(w[2:])  # years: 1936 -> nineteen thirty six
     if re.fullmatch(r'[2-9][0-9]', w): return [TENS[w[0]]] + ([NUM[w[1]]] if w[1] != '0' else [])
     return [w]
 # proper names English-only Whisper can't spell: a correctly pronounced name comes back as an English look-alike. Also exact homophones (cue/queue). Never near-misses of ordinary words.
