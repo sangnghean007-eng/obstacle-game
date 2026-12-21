@@ -2,12 +2,12 @@
  [
   "length",
   "PASS",
-  "28.8 s"
+  "31.6 s"
  ],
  [
   "loudness",
   "PASS",
-  "-14.2 LUFS, true peak -4.0 dBTP"
+  "-14.0 LUFS, true peak -4.1 dBTP"
  ],
  [
   "silence",
@@ -21,8 +21,8 @@
  ],
  [
   "blank",
-  "PASS",
-  "none"
+  "FAIL",
+  "23.48-23.52s"
  ],
  [
   "variation",
