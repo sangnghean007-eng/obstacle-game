@@ -70,3 +70,5 @@ Check `account_get_usage` before each episode. Keep a 10,000 reserve: when remai
 | 11 Dec 2026 | Ep64 v9: Bale 8-frame run sheet retried once at the owner's request ("Làm đi"), from the existing caricature sheet as reference — passed this time (209) + birefnet cut (15); Ep64 total ≤3,111 (cap 5,000) | 224 |
 | 11 Dec 2026 | Ep64 v9b: Bale run sheet guided by a code-drawn stick-figure pose guide (8 frames, legs swap, flight frames) — 327 + birefnet cut (15); Ep64 total ≤3,453 (cap 5,000) | 342 |
 | 11 Dec 2026 | Ep64 v10: Bartra taunt expression sheet (bye-bye, point-and-laugh, tongue, kiss, smug, ear) for the owner's 'Bartra cà khịa' beat | 209 |
+| 21 Dec 2026 | Ep65 art: Pochettino Christmas-pyjama caricature 4×4 sheet (1 ref: press-conference refboard) 209 + Topaz 2× 234; original chain ghost 4×4 sheet 92; bedroom background 2:3 129; Ep65 total 664 (cap 5,000) | 664 |
+| 21 Dec 2026 | Ep65 ghost Topaz 2× upscale; Ep65 total 898 (cap 5,000) | 234 |

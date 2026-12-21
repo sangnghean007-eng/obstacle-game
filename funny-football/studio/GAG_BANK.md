@@ -370,3 +370,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U293 | The keeper's spread legs become a shop door: OPEN sign, the ball goes through, it flips to COME AGAIN with a doorbell ding (Ep64 v2) | visual pun / sound gag | XL |
 | U294 | Callback: the rule-following defender copies the winger's off-pitch run ('MY TURN.') and splats on the same invisible wall from outside: locked out (Ep64 v3) | callback / reversal | XL |
 | U295 | Bullet time 0.25x with a heartbeat on the keeper's spread legs: 'LEGS OPEN…' becomes 'SHOP'S OPEN.' (Ep64 v3) | visual pun / suspense | M |
+| U296 | The haunter gets haunted: the ghost who came to scare the manager reads the table himself, turns pale, screams and flies through the wall (Ep65) | reversal | XL |
+| U297 | A ghost's chain made of real results, rattled link by link; the ghost bites the only win off the chain: 'THE WIN? EATEN.' (Ep65) | visual pun / escalation | L |
+| U298 | Ghost-shaped hole left in the wall, with two eyes peeking out of it in the final shot (Ep65) | callback / hidden detail | M |
+| U299 | The clock strikes the league position: DONG × 20 (Ep65) | sound gag / rule-of-3 | M |
+| U300 | Music-box Jingle Bells that goes sour as the table drops (Ep65) | sound gag | S |

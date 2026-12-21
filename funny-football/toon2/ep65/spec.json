@@ -1,0 +1,36 @@
+{
+ "version": "v1 EVEN THE GHOSTS LEFT (owner's '20th on the 20th' meme, 21 Dec 2026; script approved 'Làm đi')",
+ "logline": "On 20 December the Ghost of the 20th comes to haunt Pochettino with Man United's tables: 20th in the Premier League, 20th in the Champions League. Then the ghost reads them himself, turns pale and flees through the wall.",
+ "format": "news satire as a Christmas ghost story: real numbers on tables, a chain and a calendar, with a reversal (the haunter gets haunted)",
+ "set": "dark bedroom on a December night: bed with a quilt, wall clock, back wall that the ghost flies through; tables and a sepia 1936 calendar drop into the room",
+ "gag": "the ghost who came to scare the manager is the one who ends up scared: every beat the numbers get worse until the ghost itself runs",
+ "cast": {"lead": "pochettino", "support": ["ghost (original character)"]},
+ "moment": "Arsenal 3-2 Man Utd, Sun 20 Dec 2026: United 20th in the PL (11 pts from 16) and 20th in the UCL league phase (8 pts from 6); bottom at Christmas for the first time since 1936; 5 defeats in 6 league games under Pochettino",
+ "duration": 28.6,
+ "beats": [
+  {"shot": "cu", "idea": "cold open: the ghost lunges at the camera, 'TWENTY!'; Pochettino screams in bed", "text": "TWENTY!"},
+  {"shot": "wide", "idea": "bedroom: he peeks over the quilt, the ghost points; tag SUN 20 DEC 2026 · ARSENAL 3-2 MAN UTD; THE GHOST OF THE 20TH", "text": "THE GHOST OF THE 20TH"},
+  {"shot": "table", "idea": "PL table drops: MAN UTD 20th; then the UCL table drops: 20th again; the ghost laughs", "text": "20TH. · AND 20TH."},
+  {"shot": "low", "idea": "the ghost rattles a chain of the last 6 results and bites off the one win", "text": "5 DEFEATS IN 6 · THE WIN? EATEN."},
+  {"shot": "high", "idea": "sepia December 1936 calendar, the 25th circled", "text": "BOTTOM AT CHRISTMAS · FIRST TIME SINCE 1936"},
+  {"shot": "cu", "idea": "reversal: the ghost looks back at both tables, turns pale, screams and flies through the wall; ghost-shaped hole", "text": "WAIT. BOTH? · AAAAAH! · WHOOSH… GONE."},
+  {"shot": "wide", "idea": "Pochettino alone under a spotlight; the clock strikes twenty; question with peeking eyes in the hole", "text": "EVEN THE GHOSTS LEFT. · SURVIVE OR GO DOWN?"}
+ ],
+ "techniques": ["reversal", "escalation", "rule-of-3", "sound gag", "callback", "deadpan"],
+ "gags": [
+  "the haunter gets haunted: the ghost reads the tables himself, turns pale and flees through the wall",
+  "a ghost's chain made of the real last 6 results; he bites the only win off it",
+  "a ghost-shaped hole in the wall, with eyes peeking out of it in the last shot",
+  "the clock strikes the league position: DONG × 20",
+  "a music-box Jingle Bells that turns sour as the tables drop"
+ ],
+ "twist": "the ghost of the 20th is scared away by the 20th",
+ "callback": "the cold open's 'TWENTY!' returns as the clock striking twenty; the hole the ghost made stays in the wall to the end",
+ "ending": "two-sided question: survive or go down? (narrator + pinned comment); CTA end card",
+ "hidden_details": ["eyes peeking out of the ghost-shaped hole in the final shot", "the 25th circled on the 1936 calendar", "the clock counter reaches × 20"],
+ "meme_frame": "5.8-7.2: the ghost laughing over the UCL table with MAN UTD 20th, 'AND 20TH.' (also the cover)",
+ "hook_frame0": "the ghost lunging at the camera shouting TWENTY!",
+ "style": "fullbody-caricature-christmas-ghost-story",
+ "prev_style": "fullbody-caricature-two-lane-race-goal-remake",
+ "viewer_score": {}
+}
