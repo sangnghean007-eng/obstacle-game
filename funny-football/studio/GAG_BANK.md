@@ -380,3 +380,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U303 | Scoreboard reveal at the top: 'REMEMBER THIS?' then the hosts laugh and the guests go '…OH.' (Ep65 v3) | reversal / deadpan | M |
 | U304 | Cartoon dust-cloud brawl with POW/BONK/WHAM words and limbs popping out (Ep65 v3) | slapstick | M |
 | U305 | One push spins the table tower 180°: they are top 1… from the bottom, landing headfirst (Ep65 v3) | reversal / visual pun | XL |
+| U306 | Hell had 18 floors; the bottom club dug two more by hand: lift stops at 18 (LAST FLOOR), the rest is a dirt hole with wooden signs (Ep66) | visual pun / escalation | XL |
+| U307 | Rumours inflate a giant monster shadow with glowing eyes; the door opens on two crying men with toy horns (Ep66) | misdirection / reversal | XL |
+| U308 | TV news package from hell: HELL NEWS bug + breaking ticker crawling the joke (Ep66) | format parody | M |
+| U309 | DANGER sign crossed out and rewritten HANDLE WITH CARE; the imp offers a tissue (Ep66) | reversal / deadpan | M |
+| U310 | A new lift button lights up below the bottom floor: CHAMPIONSHIP ↓ (Ep66) | callback / question | L |

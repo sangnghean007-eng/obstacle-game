@@ -1,0 +1,111 @@
+{
+ "version": "v1 THE 20TH FLOOR (owner 22 Dec: 'Kiểu chỉ có 18 tầng địa ngục mà mu lại khai phá ra tầng thứ 20')",
+ "logline": "Hell's news breaks that hell, which had 18 floors, now has 20. The demons fear the Red Devils who dug down there. The reporter rides down, finds a hand-dug hole, opens the door: Pochettino and Bruno with tiny horns, crying in puddles. Even hell feels sorry for them.",
+ "format": "news satire as a horror-trailer build-up with a deflating reveal: a TV news package from hell (bug + ticker), rumours that escalate, a descent, a door",
+ "set": "hell: a lava-lit cavern, a news desk, a lift that stops at 18, a hand-dug dirt shaft with wooden floor signs, a dim cave behind a DANGER door",
+ "gag": "hell's scariest new tenants are the weakest thing in hell: each rumour makes them bigger until the door opens on two crying men with toy horns",
+ "cast": {
+  "lead": "pochettino",
+  "support": [
+   "bruno fernandes",
+   "imp reporter (original)",
+   "two ogres (original)"
+  ]
+ },
+ "moment": "Man United 20th in the Premier League after Arsenal 3-2 Man Utd, Sun 20 Dec 2026; bottom at Christmas for the first time since 1936",
+ "duration": 32.0,
+ "beats": [
+  {
+   "shot": "wide",
+   "idea": "cold open: hell news desk, sign 18 crossed out, gold 20 stamped",
+   "text": "HELL HAS 18 FLOORS… · …NOW IT HAS 20!"
+  },
+  {
+   "shot": "two",
+   "idea": "ogres and the imp whisper: the Red Devils moved in",
+   "text": "DID YOU HEAR? · THE RED DEVILS MOVED IN! · ON FLOOR 20"
+  },
+  {
+   "shot": "low",
+   "idea": "the rumour grows: a giant red devil shadow rises; the ogres end up screaming",
+   "text": "SO STRONG! · SO FIERCE! · THEY DUG 2 FLOORS DEEPER!"
+  },
+  {
+   "shot": "cu",
+   "idea": "the imp rides the lift down; the counter stops at 18",
+   "text": "LAST FLOOR."
+  },
+  {
+   "shot": "high",
+   "idea": "below 18: a hand-dug shaft with wooden signs FLOOR 19 / FLOOR 20",
+   "text": "HAND-DUG."
+  },
+  {
+   "shot": "wide",
+   "idea": "DANGER door, heartbeat; it opens: Pochettino and Bruno crying in puddles; they try 'scary'",
+   "text": "THE RED DEVILS… · GO AWAY! WE ARE SCARY! · rawr."
+  },
+  {
+   "shot": "two",
+   "idea": "the imp offers a tissue; an ogre turns DANGER into HANDLE WITH CARE",
+   "text": "THERE, THERE. · HANDLE WITH CARE"
+  },
+  {
+   "shot": "table",
+   "idea": "fact card",
+   "text": "20TH IN THE PREMIER LEAGUE · BOTTOM AT CHRISTMAS · FIRST TIME SINCE 1936"
+  },
+  {
+   "shot": "cu",
+   "idea": "a new red button lights up below 20: CHAMPIONSHIP",
+   "text": "SURVIVE OR GO DOWN?"
+  }
+ ],
+ "techniques": [
+  "misdirection",
+  "escalation",
+  "reversal",
+  "rule-of-3",
+  "sound gag",
+  "callback",
+  "deadpan"
+ ],
+ "gags": [
+  "hell had 18 floors: United dug two more by hand",
+  "rumours inflate a giant devil shadow; the reality is two crying men with toy horns",
+  "the lift stops at 18, LAST FLOOR; the rest is a dirt hole with wooden signs",
+  "DANGER sign corrected to HANDLE WITH CARE",
+  "a new lift button below 20: CHAMPIONSHIP"
+ ],
+ "twist": "the scariest devils in hell are the ones hell feels sorry for",
+ "callback": "the 18/20 floor sign from the cold open returns on the fact card; the lift buttons return for the question",
+ "ending": "two-sided question: survive or go down? with the CHAMPIONSHIP button lit (narrator + pinned comment); CTA end card",
+ "hidden_details": [
+  "the ticker crawls 'NEW TENANTS ON FLOOR 20: THE RED DEVILS'",
+  "floors 19 and 20 on the lift panel are hand-written",
+  "the shaft sign says KEEP DIGGING"
+ ],
+ "meme_frame": "16.6-18.0: the door open on Pochettino and Bruno crying with tiny horns under 'THE RED DEVILS…' (also the cover)",
+ "hook_frame0": "hell news desk with a shouting imp and a FLOORS 18 sign about to be crossed out",
+ "style": "hell-news-package-horror-trailer-caricature",
+ "prev_style": "fullbody-caricature-table-tower-reversal (Ep65 v3)",
+ "viewer_score": {
+  "hook_3s": {
+   "score": 8,
+   "why": "A shouting imp on a hell news desk, a FLOORS 18 sign crossed out and a gold 20 stamped in by 2.3 s; a breaking ticker under it."
+  },
+  "funny": {
+   "score": 9,
+   "why": "A horror-trailer build-up (rumours, a giant shadow, a lift that stops at 18, a hand-dug hole, a DANGER door) that deflates into two crying men with toy horns, then DANGER becomes HANDLE WITH CARE."
+  },
+  "clear_without_sound": {
+   "score": 8,
+   "why": "Big signs and one caption per beat (18 → 20, SO STRONG, LAST FLOOR, HAND-DUG, THE RED DEVILS…) tell it with the sound off."
+  },
+  "share": {
+   "score": 8,
+   "why": "'Hell had 18 floors, United dug 20' is a one-line meme for rival fans, and the CHAMPIONSHIP button splits United fans."
+  },
+  "sheet": "release/qa/final_sheet.jpg"
+ }
+}
