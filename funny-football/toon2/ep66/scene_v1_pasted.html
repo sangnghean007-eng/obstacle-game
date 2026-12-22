@@ -1,0 +1,191 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE 20TH FLOOR</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../cta2.js"></script>
+<script>
+// Ep66 "THE 20TH FLOOR" (owner's idea, 22 Dec 2026; facts: ep66/facts.md). Man United 20th in the Premier League after Arsenal 3-2 Man Utd (20 Dec 2026),
+// bottom at Christmas for the first time since 1936. INVENTED (cartoon): hell with 18 floors (folklore), the hell news show, the imp and the ogres,
+// the rumours, the hand-dug floors 19 and 20, the Red Devils crying, the CHAMPIONSHIP button. The demons are original characters.
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d'); window.ctx = ctx;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIn = k => clamp(k) ** 2;
+const eIO = k => { k = clamp(k); return k * k * (3 - 2 * k); }, eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+const k01 = (t, a, b) => clamp((t - a) / (b - a)), decay = (t, a, f = 9, d = 6) => t >= a ? Math.exp(-(t - a) * d) * Math.sin((t - a) * f * 6.2832) : 0;
+const FONT = '"Bangers","Impact",sans-serif', INK = '#15110d', GOLD = '#ffcf3a', RED = '#da291c', NAVY = '#1b2a55';
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+// ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
+const T = { HOOK: 0, NOW: 1.8, GOSSIP: 3.6, RUMOR: 6.6, LIFT: 9.8, B18: 12.0, DIG: 13.0, DOOR: 15.4, REVEAL: 16.4, RAWR: 18.0, PITY: 20.0, SIGN: 21.7, FACT: 23.6, Q: 27.6, END: 32.0 };
+window.T = T; window.DURATION = T.END;
+// ---------------------------------------------------------------- images
+const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
+const jobs = [];
+for (const n of ['b_cry', 'b_fork', 'b_peek', 'b_rawr', 'b_shock', 'b_whine', 'b_wipe', 'h_b_cry', 'h_p_cry', 'p_button', 'p_cry', 'p_fork', 'p_hugged', 'p_rawr', 'p_shock', 'p_tissue']) jobs.push(load(n, `../cast/mu66/cut/${n}.png`));
+for (const n of ['h_i_gasp', 'h_o_tear', 'i_desk', 'i_drop', 'i_lift', 'i_mic', 'i_pity', 'i_tissue', 'i_whisper', 'o_flex', 'o_laugh', 'o_scream', 'o_shiver', 'o_sign', 'o_whisper']) jobs.push(load(n, `../cast/hell66/cut/${n}.png`));
+{ const f = new FontFace('Bangers', 'url(../fonts/bangers.woff2)'); document.fonts.add(f); jobs.push(f.load().catch(() => null)); }
+window.CAST_READY = Promise.all([...jobs]).then(() => document.fonts.load('40px Bangers'));
+
+// draw a cut sprite: bottom-centre at (x, y), h = height; o: {flip, rot, a, wob}
+const HITS = () => [T.HOOK, T.NOW, T.RUMOR, T.REVEAL, T.RAWR, T.SIGN];
+function spr(k, x, y, h, o = {}) { const im = IM[k]; if (!im) return; const w = h * im.width / im.height, t = window.__T || 0, ph = (k.charCodeAt(2) * 1.7 + k.length) % 6.28, wob = o.wob ?? 1;
+  let jig = 0; for (const ti of HITS()) jig += Math.abs(decay(t, ti, 4, 3.5));
+  const ssx = (1 - .02 * wob * Math.sin(t * 6 + ph)) * (1 - .08 * jig * Math.sin(t * 40)), ssy = (1 + .03 * wob * Math.sin(t * 6 + ph)) * (1 + .1 * jig * Math.sin(t * 40));
+  ctx.save(); ctx.translate(x, y); if (o.rot) ctx.rotate(o.rot); ctx.rotate(.02 * wob * Math.sin(t * 3.1 + ph)); ctx.scale((o.flip ? -1 : 1) * ssx, ssy); ctx.globalAlpha *= o.a ?? 1;
+  if (!o.noshadow) { ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(0, -2, w * .38, h * .035, 0, 0, 7); ctx.fill(); }
+  const N = 12, A = w * (.02 * wob + .08 * Math.min(1, jig)), sh = im.height / N, dh = h / N;
+  for (let i = 0; i < N; i++) { const u = 1 - (i + .5) / N, dx = A * u * u * Math.sin(t * 7 + ph - u * 1.2); ctx.drawImage(im, 0, i * sh, im.width, sh + 1, -w / 2 + dx, -h + i * dh, w, dh + 1.2); }
+  ctx.restore(); }
+// ---------------------------------------------------------------- text
+function tag(s, x, y, k, col, size = 54, fg = '#fff') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`;
+  const tw = ctx.measureText(s).width + 44; ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-tw / 2, -size * .7, tw, size * 1.4, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 4); ctx.restore(); }
+function word(s, x, y, k, col, size, rot = -.06) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = size / 6; ctx.strokeStyle = '#fff'; ctx.strokeText(s, 0, 0); ctx.lineWidth = size / 16; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); }
+function band(s, y, k, col = GOLD, size = 92) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k * 2); ctx.fillStyle = 'rgba(8,10,22,.8)'; ctx.fillRect(0, y - size * .85, W, size * 1.7); ctx.restore(); word(s, 540, y, k, col, size, -.03); }
+function bubble(txt, x, y, k, t, col = INK, size = 70) { if (k <= 0) return; ctx.save(); ctx.translate(x, y + Math.sin(t * 14) * 3); const e = eBack(k); ctx.scale(e, e); ctx.rotate(-.04);
+  ctx.font = `400 ${size}px ${FONT}`; const w = ctx.measureText(txt).width + 70, h = size * 1.6;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 40); ctx.moveTo(-30, h / 2 - 4); ctx.lineTo(-60, h / 2 + 46); ctx.lineTo(8, h / 2 - 4); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.fillRect(-28, h / 2 - 10, 34, 10); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 4); ctx.restore(); }
+// ---------------------------------------------------------------- transitions
+function flash(t, t0, d = .18, col = '255,255,255') { const q = t - t0; if (q < 0 || q > d) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(${col},${1 - q / d})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function whip(t, t0, d = .22) { const q = (t - t0) / d; if (q < -1 || q > 1) return; const a = 1 - Math.abs(q); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(255,255,255,${.5 * a * rnd(i)})`; ctx.fillRect(0, rnd(i + 3) * H, W, 3 + rnd(i + 1) * 26); } ctx.fillStyle = `rgba(10,14,30,${.5 * a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function iris(t, t0, d = .3) { const q = (t - t0) / d; if (q < -1 || q > 1) return; const r = 260 + Math.abs(q) * 1100; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.arc(540, 960, Math.max(1, r), 0, Math.PI * 2, true); ctx.fill(); ctx.restore(); }
+
+function stars(t, x, y, r = 70) { for (let i = 0; i < 5; i++) { const a = t * 5 + i * 1.256; star(x + Math.cos(a) * r, y + Math.sin(a) * r * .35, 16, GOLD); } }
+function star(x, y, s, col) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? s * .45 : s; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+// ---------------------------------------------------------------- hell: cavern, lava glow, flames, embers (all code)
+const GY = 1560;
+function hell(t, o = {}) { const heat = o.heat ?? 1, dy = o.dy || 0;
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#16030a'); g.addColorStop(.55, '#4a0a08'); g.addColorStop(1, `rgb(${150 + 60 * heat},${40 + 30 * heat},12)`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#0d0206'; for (let i = 0; i < 9; i++) { const x = i * 135 + 20 * rnd(i), h = 120 + 160 * rnd(i + 9); ctx.beginPath(); ctx.moveTo(x - 60, 0); ctx.lineTo(x + 60, 0); ctx.lineTo(x + 6, h + 18 * Math.sin(t + i)); ctx.closePath(); ctx.fill(); }
+  ctx.fillStyle = '#2a0607'; ctx.beginPath(); ctx.moveTo(0, GY - 60); for (let x = 0; x <= W; x += 60) ctx.lineTo(x, GY - 60 - 50 * rnd(x) - 30); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.fill();
+  for (let i = 0; i < 14; i++) { const x = i * 80 + 20, hh = (90 + 70 * rnd(i)) * heat * (1 + .25 * Math.sin(t * 9 + i * 2)); const fg = ctx.createLinearGradient(0, H, 0, H - hh * 2);
+    fg.addColorStop(0, 'rgba(255,210,60,.95)'); fg.addColorStop(.5, 'rgba(255,90,20,.8)'); fg.addColorStop(1, 'rgba(200,20,10,0)'); ctx.fillStyle = fg;
+    ctx.beginPath(); ctx.moveTo(x - 50, H); ctx.quadraticCurveTo(x - 30 + 20 * Math.sin(t * 7 + i), H - hh, x + 10 * Math.sin(t * 5 + i), H - hh * 2); ctx.quadraticCurveTo(x + 30, H - hh, x + 50, H); ctx.fill(); }
+  for (let i = 0; i < 26; i++) { const q = (t * (.15 + .1 * rnd(i)) + rnd(i + 40)) % 1, x = rnd(i + 7) * W + 30 * Math.sin(t * 2 + i), y = H - q * H * 1.1;
+    ctx.fillStyle = `rgba(255,${150 + 80 * rnd(i)},60,${(1 - q) * .8})`; ctx.beginPath(); ctx.arc(x, y, 3 + 4 * rnd(i + 3), 0, 7); ctx.fill(); } }
+// TV packaging: bug + ticker
+function newsBug(t, k = 1) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#c8101a'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(34, 150, 330, 78, 14); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = Math.sin(t * 8) > 0 ? '#fff' : '#ffb3b3'; ctx.beginPath(); ctx.arc(72, 189, 12, 0, 7); ctx.fill();
+  ctx.font = `400 50px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText('HELL NEWS', 98, 192); ctx.restore(); }
+function ticker(t, k = 1, y = 1700) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#ffcf3a'; ctx.fillRect(0, y - 44, 250, 88); ctx.fillStyle = '#1a0606'; ctx.fillRect(250, y - 44, W, 88);
+  ctx.font = `400 50px ${FONT}`; ctx.textBaseline = 'middle'; ctx.fillStyle = INK; ctx.fillText('BREAKING', 22, y + 3);
+  ctx.save(); ctx.beginPath(); ctx.rect(250, y - 44, W, 88); ctx.clip(); const s = 'HELL NOW HAS 20 FLOORS  ·  NEW TENANTS ON FLOOR 20: THE RED DEVILS  ·  ', w = ctx.measureText(s).width, x0 = 270 - ((t * 260) % w);
+  ctx.fillStyle = '#fff'; ctx.fillText(s, x0, y + 3); ctx.fillText(s, x0 + w, y + 3); ctx.restore(); ctx.restore(); }
+// a stone floor-sign with a number
+function floorSign(n, x, y, s, k, col = '#d9c9a8') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k); ctx.scale(e * s, e * s);
+  ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-150, -120, 300, 240, 30); ctx.fill(); ctx.stroke();
+  ctx.font = `400 64px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('FLOORS', 0, -72); ctx.font = `400 150px ${FONT}`; ctx.fillStyle = '#9b1b12'; ctx.fillText(n, 0, 30); ctx.restore(); }
+function cross(x, y, r, k) { if (k <= 0) return; ctx.save(); ctx.strokeStyle = '#ff2a1a'; ctx.lineWidth = 26; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - r, y - r); ctx.lineTo(x - r + 2 * r * clamp(k * 2), y - r + 2 * r * clamp(k * 2)); ctx.stroke();
+  if (k > .5) { const q = clamp(k * 2 - 1); ctx.beginPath(); ctx.moveTo(x + r, y - r); ctx.lineTo(x + r - 2 * r * q, y - r + 2 * r * q); ctx.stroke(); } ctx.restore(); }
+// the rumour: a huge red devil silhouette with glowing eyes
+function shadowDevil(t, k) { if (k <= 0) return; ctx.save(); ctx.translate(540, 1500); const s = lerp(.6, 1.15, eOut(k)) * (1 + .02 * Math.sin(t * 3)); ctx.scale(s, s); ctx.globalAlpha = clamp(k * 1.5) * .92;
+  ctx.fillStyle = '#5c0608'; ctx.beginPath(); ctx.moveTo(-430, 0); ctx.quadraticCurveTo(-460, -520, -250, -760); ctx.lineTo(-330, -1050); ctx.lineTo(-150, -820); ctx.quadraticCurveTo(0, -880, 150, -820); ctx.lineTo(330, -1050); ctx.lineTo(250, -760); ctx.quadraticCurveTo(460, -520, 430, 0); ctx.closePath(); ctx.fill();
+  const gl = .7 + .3 * Math.sin(t * 6); ctx.fillStyle = `rgba(255,220,40,${gl})`; ctx.shadowColor = '#ffcc00'; ctx.shadowBlur = 40;
+  for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sx * 60, -640); ctx.lineTo(sx * 200, -690); ctx.lineTo(sx * 180, -610); ctx.closePath(); ctx.fill(); } ctx.restore(); }
+// dirt shaft (world units: y from 0 down to 2600)
+function shaft(t, oy) { ctx.save(); ctx.translate(0, -oy);
+  for (let i = 0; i < 14; i++) { ctx.fillStyle = i % 2 ? '#4a2a17' : '#3c2213'; ctx.fillRect(0, i * 200, W, 200); }
+  for (let i = 0; i < 70; i++) { ctx.fillStyle = i % 3 ? '#6b4428' : '#2a170c'; ctx.beginPath(); ctx.ellipse(rnd(i) * W, rnd(i + 70) * 2800, 14 + 26 * rnd(i + 2), 10 + 16 * rnd(i + 5), rnd(i) * 3, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#1a0d06'; ctx.fillRect(300, 0, 480, 2800);   // the hole they dug
+  ctx.strokeStyle = '#8a5a2a'; ctx.lineWidth = 10; for (const x of [470, 610]) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 2800); ctx.stroke(); }
+  for (let y = 40; y < 2800; y += 90) { ctx.beginPath(); ctx.moveTo(470, y); ctx.lineTo(610, y); ctx.stroke(); }
+  plank('FLOOR 19', 'HAND-DUG', 170, 900, -.12, t); plank('FLOOR 20', '↓ KEEP DIGGING', 900, 1850, .1, t);
+  ctx.restore(); }
+function plank(a, b, x, y, rot, t) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot + .03 * Math.sin(t * 2 + x)); ctx.fillStyle = '#b07a3e'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-150, -80, 300, 160, 8); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#6a4220'; ctx.fillRect(-10, 80, 20, 140); ctx.font = `400 64px ${FONT}`; ctx.fillStyle = '#fff4e0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(a, 0, -22); ctx.font = `400 34px ${FONT}`; ctx.fillStyle = '#ffd27a'; ctx.fillText(b, 0, 36); ctx.restore(); }
+function cave(t) { const g = ctx.createRadialGradient(540, 1200, 60, 540, 1200, 1100); g.addColorStop(0, '#5a3418'); g.addColorStop(1, '#140904'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 40; i++) { ctx.fillStyle = i % 2 ? 'rgba(110,70,40,.5)' : 'rgba(20,10,4,.6)'; ctx.beginPath(); ctx.ellipse(rnd(i) * W, rnd(i + 9) * GY, 20 + 40 * rnd(i + 3), 14 + 20 * rnd(i), 0, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#2c180b'; ctx.fillRect(0, GY - 20, W, H); ctx.fillStyle = 'rgba(255,200,120,.08)'; ctx.fillRect(0, GY - 20, W, 14);
+  const bx = 540 + 6 * Math.sin(t * 1.3), lg = ctx.createRadialGradient(bx, 300, 10, bx, 300, 700); lg.addColorStop(0, 'rgba(255,220,140,.35)'); lg.addColorStop(1, 'rgba(255,220,140,0)'); ctx.fillStyle = lg; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#111'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(bx, 0); ctx.lineTo(bx, 250); ctx.stroke(); ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc(bx, 270, 26, 0, 7); ctx.fill(); }
+function puddle(x, y, w) { ctx.fillStyle = 'rgba(120,190,255,.75)'; ctx.beginPath(); ctx.ellipse(x, y, w, w * .16, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.ellipse(x - w * .3, y - 4, w * .25, w * .04, 0, 0, 7); ctx.fill(); }
+// ---------------------------------------------------------------- shots
+// 1 HOOK: breaking news — hell has 18 floors… now 20
+function hookShot(t) { const now = t >= T.NOW; hell(t, { heat: 1 + .3 * Math.abs(decay(t, T.NOW, 3, 3)) });
+  ctx.save(); const z = lerp(1.12, 1.0, eOut(t / .8)); ctx.translate(540, 1400); ctx.scale(z, z); ctx.translate(-540, -1400);
+  floorSign('18', 540, 740, 1.15, k01(t, .05, .3)); if (now) { cross(540, 760, 150, k01(t, T.NOW, T.NOW + .35)); floorSign('20', 760, 860, .9, k01(t, T.NOW + .45, T.NOW + .7), '#ffcf3a'); }
+  spr('i_desk', 540, 1600, 620); ctx.restore();
+  newsBug(t, k01(t, .1, .3)); ticker(t, k01(t, .2, .4));
+  word('HELL HAS 18 FLOORS…', 540, 380, k01(t, .1, .3) * (1 - k01(t, T.NOW - .1, T.NOW)), '#fff', 104);
+  word('…NOW IT HAS 20!', 540, 380, k01(t, T.NOW + .5, T.NOW + .7), GOLD, 120); }
+// 2 GOSSIP: did you hear? the red devils moved in
+function gossipShot(t) { hell(t); spr('o_whisper', 350, GY + 140, 560); spr('i_whisper', 830, GY + 120, 420, { flip: true }); newsBug(t); ticker(t);
+  bubble('DID YOU HEAR?', 380, 560, k01(t, T.GOSSIP + .2, T.GOSSIP + .4) * (1 - k01(t, T.GOSSIP + 1.4, T.GOSSIP + 1.5)), t, INK, 84);
+  bubble('THE RED DEVILS MOVED IN!', 540, 560, k01(t, T.GOSSIP + 1.5, T.GOSSIP + 1.7), t, '#c8101a', 72);
+  word('ON FLOOR 20', 540, 760, k01(t, T.GOSSIP + 2.1, T.GOSSIP + 2.3), GOLD, 96); }
+// 3 RUMOUR: the rumours grow with the shadow
+function rumorShot(t) { const s = t - T.RUMOR, late = s > 1.9; hell(t, { heat: 1.2 }); shadowDevil(t, k01(t, T.RUMOR, T.RUMOR + 1.6));
+  if (!late) spr('o_flex', 540, GY + 160, 640); else { spr('o_scream', 420, GY + 160, 560); spr('o_shiver', 870, GY + 160, 400); }
+  newsBug(t); const cap = s < .8 ? 'SO STRONG!' : s < 1.9 ? 'SO FIERCE!' : 'THEY DUG 2 FLOORS DEEPER!';
+  band(cap, 360, k01(t, T.RUMOR + (s < .8 ? .1 : s < 1.9 ? .8 : 1.9), T.RUMOR + (s < .8 ? .3 : s < 1.9 ? 1.0 : 2.1)), s < 1.9 ? GOLD : '#ff6a5c', s < 1.9 ? 120 : 84); }
+// 4 LIFT: the reporter goes down — the lift stops at 18
+function liftShot(t) { const n = t < T.B18 ? 1 + Math.floor(17 * eIn(k01(t, T.LIFT + .2, T.B18))) : 18, stuck = t >= T.B18;
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2b2f36'); g.addColorStop(1, '#0f1115'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const sh = stuck ? 0 : 5 * Math.sin(t * 60); spr('i_lift', 540 + sh, 1560, 980, { noshadow: true });
+  ctx.save(); ctx.translate(540, 360); ctx.fillStyle = '#050505'; ctx.strokeStyle = '#8a8f99'; ctx.lineWidth = 10; ctx.beginPath(); ctx.roundRect(-210, -110, 420, 220, 20); ctx.fill(); ctx.stroke();
+  ctx.font = `400 170px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = stuck && Math.sin(t * 14) > 0 ? '#ff3b2a' : '#ff8a2a'; ctx.shadowColor = '#ff5a1a'; ctx.shadowBlur = 30; ctx.fillText((stuck ? '' : '▼') + n, 0, 10); ctx.restore();
+  if (stuck) { word('LAST FLOOR.', 540, 620, k01(t, T.B18 + .15, T.B18 + .35), '#fff', 100); } }
+// 5 DIG: below 18 there is only a hand-dug hole
+function digShot(t) { const q = eIO(k01(t, T.DIG, T.DOOR - .1)), oy = q * 1500; shaft(t, oy);
+  const iy = 900 + oy * 0 + 120 * Math.sin(q * 3.14); spr('i_drop', 540, iy, 360, { rot: Math.sin(t * 6) * .3, noshadow: true });
+  for (let i = 0; i < 8; i++) { const fy = ((t * 900 + i * 300) % 2000); ctx.fillStyle = '#6b4428'; ctx.beginPath(); ctx.arc(330 + rnd(i) * 420, fy, 8 + 8 * rnd(i + 1), 0, 7); ctx.fill(); }
+  word('HAND-DUG.', 540, 1700, k01(t, T.DIG + .6, T.DIG + .8), GOLD, 110); }
+// 6 DOOR + REVEAL
+function revealShot(t) { cave(t); const open = k01(t, T.REVEAL - .3, T.REVEAL);
+  if (t < T.REVEAL) { const z = 1 + .05 * k01(t, T.DOOR, T.REVEAL) + .02 * Math.abs(Math.sin(t * 7)); ctx.save(); ctx.translate(540, 1100); ctx.scale(z, z); ctx.translate(-540, -1100); door(t, open); ctx.restore();
+    spr('i_mic', 150, GY + 40, 380, { a: 1 }); return; }
+  const rawr = t >= T.RAWR;
+  puddle(330, GY + 10, 220); puddle(760, GY + 10, 220);
+  spr(rawr ? 'p_rawr' : 'p_cry', 285, GY, rawr ? 600 : 520); spr(rawr ? 'b_rawr' : 'b_cry', 805, GY, rawr ? 580 : 500, { flip: !rawr });
+  word('THE RED DEVILS…', 540, 330, k01(t, T.REVEAL + .3, T.REVEAL + .5) * (1 - k01(t, T.RAWR - .1, T.RAWR)), '#fff', 120);
+  tag('MAURICIO POCHETTINO', 320, 1700, k01(t, T.REVEAL + .6, T.REVEAL + .8) * (1 - k01(t, T.RAWR - .1, T.RAWR)), '#c8231b', 44);
+  tag('BRUNO FERNANDES', 770, 1800, k01(t, T.REVEAL + .7, T.REVEAL + .9) * (1 - k01(t, T.RAWR - .1, T.RAWR)), '#c8231b', 44);
+  if (rawr) { bubble('GO AWAY! WE ARE SCARY!', 540, 380, k01(t, T.RAWR + .2, T.RAWR + .4), t, '#c8101a', 70); word('rawr.', 540, 1760, k01(t, T.RAWR + 1.2, T.RAWR + 1.35), '#fff', 70, .05); } }
+function door(t, open) { ctx.save(); ctx.fillStyle = '#120804'; ctx.fillRect(260, 520, 560, 1060); ctx.translate(260, 0); ctx.scale(1 - open * .9, 1);
+  ctx.fillStyle = '#7a4a22'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.fillRect(0, 520, 560, 1060); ctx.strokeRect(0, 520, 560, 1060);
+  ctx.strokeStyle = 'rgba(0,0,0,.4)'; ctx.lineWidth = 5; for (let x = 80; x < 560; x += 80) { ctx.beginPath(); ctx.moveTo(x, 520); ctx.lineTo(x, 1580); ctx.stroke(); }
+  ctx.fillStyle = '#e8d9b0'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.save(); ctx.translate(280, 820); ctx.rotate(-.05); ctx.beginPath(); ctx.roundRect(-230, -150, 460, 300, 14); ctx.fill(); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 70px ${FONT}`; ctx.fillStyle = INK; ctx.fillText('FLOOR 20', 0, -80); ctx.font = `400 84px ${FONT}`; ctx.fillStyle = '#c8101a'; ctx.fillText('DANGER!', 0, 10); ctx.font = `400 46px ${FONT}`; ctx.fillStyle = INK; ctx.fillText('RED DEVILS INSIDE', 0, 90); ctx.restore();
+  ctx.fillStyle = GOLD; ctx.beginPath(); ctx.arc(500, 1080, 18, 0, 7); ctx.fill(); ctx.restore(); }
+// 7 PITY: even hell feels sorry — tissue, then the sign
+function pityShot(t) { cave(t); const sign = t >= T.SIGN;
+  if (!sign) { puddle(330, GY + 10, 200); spr('p_tissue', 330, GY, 480); spr('i_tissue', 790, GY, 460, { flip: true }); word('THERE, THERE.', 540, 360, k01(t, T.PITY + .3, T.PITY + .5), '#fff', 100); }
+  else { const bh = 820, s = bh / IM.o_sign.height, bw = IM.o_sign.width * s, bx = 540, by = GY + 120; spr('o_sign', bx, by, bh, { wob: 0 });
+    const L = bx - bw / 2 + 95 * s, R = bx - bw / 2 + 278 * s, Tp = by - bh + 4 * s, B = by - bh + 92 * s, cx = (L + R) / 2, cy = (Tp + B) / 2, sw = R - L, chg = k01(t, T.SIGN + .9, T.SIGN + 1.1);
+    ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (chg < .5) { ctx.font = `400 ${sw * .26}px ${FONT}`; ctx.fillStyle = '#c8101a'; ctx.fillText('DANGER', cx, cy); cross(cx, cy, sw * .3, k01(t, T.SIGN + .4, T.SIGN + .8)); }
+    else { ctx.font = `400 ${sw * .2}px ${FONT}`; ctx.fillStyle = '#1b6b3a'; ctx.fillText('HANDLE', cx, cy - sw * .11); ctx.fillText('WITH CARE', cx, cy + sw * .11); }
+    ctx.restore(); hearts(t, 540, 700, 5); } }
+function hearts(t, x, y, n = 6) { for (let i = 0; i < n; i++) { const q = ((t * .7 + i / n) % 1), hx = x + Math.sin(i * 2.1 + t * 2) * 260, hy = y - q * 260, s = 22 + 10 * rnd(i);
+  ctx.save(); ctx.globalAlpha = 1 - q; ctx.translate(hx, hy); ctx.fillStyle = '#ff5c8a'; ctx.beginPath(); ctx.moveTo(0, s * .4); ctx.bezierCurveTo(-s, -s * .3, -s * .5, -s, 0, -s * .45); ctx.bezierCurveTo(s * .5, -s, s, -s * .3, 0, s * .4); ctx.fill(); ctx.restore(); } }
+// 8 FACT
+function factShot(t) { hell(t, { heat: .7 }); ctx.fillStyle = 'rgba(6,4,10,.5)'; ctx.fillRect(0, 0, W, H);
+  floorSign('20', 540, 470, 1.1, k01(t, T.FACT - .3, T.FACT - .05), '#ffcf3a');
+  word('20TH IN THE', 540, 840, k01(t, T.FACT - .25, T.FACT - .05), '#fff', 110); word('PREMIER LEAGUE', 540, 960, k01(t, T.FACT - .2, T.FACT), '#ff6a5c', 120);
+  band('BOTTOM AT CHRISTMAS', 1200, k01(t, T.FACT + .6, T.FACT + .8), GOLD, 90); word('FIRST TIME SINCE 1936', 540, 1350, k01(t, T.FACT + 1.1, T.FACT + 1.3), '#fff', 90);
+  spr('h_p_cry', 300, 1800, 300, { noshadow: true }); spr('h_b_cry', 780, 1800, 300, { noshadow: true }); }
+// 9 QUESTION: a new button below 20
+function questionShot(t) { const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2b2f36'); g.addColorStop(1, '#0f1115'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(800, 980); ctx.fillStyle = '#9aa0aa'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-190, -560, 380, 1120, 26); ctx.fill(); ctx.stroke();
+  const btn = (lab, y, col, hand) => { ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(-70, y, 44, 0, 7); ctx.fill(); ctx.stroke(); ctx.font = `400 ${hand ? 52 : 56}px ${FONT}`; ctx.fillStyle = hand ? '#7a2b10' : INK; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(lab, 0, y + 2); };
+  btn('16', -470, '#d8dce2'); btn('17', -360, '#d8dce2'); btn('18', -250, '#d8dce2'); btn('19', -140, '#c9a36a', true); btn('20', -30, '#ff6a3d', true);
+  const blink = .5 + .5 * Math.sin(t * 9), kk = k01(t, T.Q + .8, T.Q + 1.1); if (kk > 0) { ctx.save(); ctx.globalAlpha = kk; ctx.shadowColor = '#ff2a1a'; ctx.shadowBlur = 40 * blink; ctx.fillStyle = `rgb(255,${40 + 60 * blink},30)`; ctx.beginPath(); ctx.arc(-70, 160, 60, 0, 7); ctx.fill(); ctx.restore();
+    ctx.font = `400 60px ${FONT}`; ctx.fillStyle = '#c8101a'; ctx.textAlign = 'center'; ctx.fillText('CHAMPION-', 20, 290); ctx.fillText('SHIP ↓', 20, 350); }
+  ctx.restore();
+  spr('p_button', 330, 1640, 640);
+  band('SURVIVE OR GO DOWN?', 170, k01(t, T.Q + .2, T.Q + .45), GOLD, 100); }
+window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  if (t < T.GOSSIP) hookShot(t);
+  else if (t < T.RUMOR) gossipShot(t);
+  else if (t < T.LIFT) rumorShot(t);
+  else if (t < T.DIG) liftShot(t);
+  else if (t < T.DOOR) digShot(t);
+  else if (t < T.PITY) revealShot(t);
+  else if (t < T.FACT) pityShot(t);
+  else if (t < T.Q) factShot(t);
+  else questionShot(t);
+  flash(t, T.HOOK, .1); flash(t, T.NOW, .12, '255,180,80'); whip(t, T.GOSSIP); flash(t, T.RUMOR, .1, '255,80,40'); whip(t, T.LIFT); flash(t, T.B18, .08); whip(t, T.DIG, .18); whip(t, T.DOOR, .18);
+  flash(t, T.REVEAL, .12); flash(t, T.RAWR, .06); whip(t, T.PITY); flash(t, T.SIGN, .08); iris(t, T.FACT, .25); whip(t, T.Q);
+  ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
+  CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1560, line: 'Follow for the next one' }); };
+if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
+</script></body></html>

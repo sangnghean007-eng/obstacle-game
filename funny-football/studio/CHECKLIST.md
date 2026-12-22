@@ -79,6 +79,11 @@ Every item below came from an owner complaint. They are applied by default, neve
   (between legs, arm and body, fingers) to transparent. Check on a coloured background, never on white.
 - Prompt every new sheet on a flat mid-grey or green background, not white, so the cut-out leaves no white islands.
 
+## 22 Dec 2026: clean cuts, no pasted look (owner on Ep66: "Hình ảnh cắt chưa chuẩn" + "video bây giờ giống cắt dán quá vậy")
+- Cut white sheets with `toon2/cast/cut_sheet_clean.py`, NOT `cut_grid_white.py` + TOPCUT. It drops the white sticker rim and grey floor shadows, assigns horns and hands that poke into the next cell to the right figure, removes flat-white gaps between legs, and keeps shaded white kit. Check every cut on a dark background before using it.
+- Never draw a cut-out flat. Every sprite is relit for its set (light gradient, a rim on the lit side, darker feet), stands on a soft contact shadow, and has ground haze or foreground rocks in front of its feet. Each shot gets a slow push-in with handheld drift, plus front particles (embers, dust motes). Finish with a grade, vignette and grain. The reference is `spr()`, `lit()`, `haze()`, `fgRocks()`, `cam()` and `grade()` in `toon2/ep66/scene.html`.
+- Motion is body acting: breathing, a lean, sob hiccups, a pop-in spring, a squash on hits. Do not cut the sprite into wobbling horizontal strips; that jitter reads as a cheap cut-out.
+
 ## Viewer self-score gate (owner 10 Dec: "6/10 mà bạn vẫn làm là sao")
 - Never ship an episode I would score below 8. After the FINAL render, make a contact sheet from the released mp4
   (`node toon2/snap.js` is for the scene; for the mp4 use ffmpeg tile), watch it as a stranger with no sound, and write in spec.json:
