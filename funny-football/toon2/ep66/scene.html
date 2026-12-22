@@ -218,6 +218,7 @@ function pityShot(t) { ctx.save(); cam(t, sign0(t), sign0(t) + 1.8, 1.03, 1.08, 
   else { const bh = 820, s = bh / IM.o_sign.height, bw = IM.o_sign.width * s, bx = 540, by = GY + 120; spr('o_sign', bx, by, bh, { wob: 0, t0: T.SIGN }); spr('p_hugged', 190, GY + 150, 380, { t0: T.SIGN + .3, sob: true }); spr('b_peek', 900, GY + 150, 380, { t0: T.SIGN + .4, flip: true }); haze(t, GY + 60, '255,200,120', .12);
     const L = bx - bw * .41, R = bx + bw * .41, Tp = by - bh * .97, B = by - bh * .59, cx = (L + R) / 2, cy = (Tp + B) / 2, sw = R - L, chg = k01(t, T.SIGN + .9, T.SIGN + 1.1);
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.globalAlpha = k01(t, T.SIGN + .3, T.SIGN + .4);
     if (chg < .5) { ctx.font = `400 ${sw * .26}px ${FONT}`; ctx.fillStyle = '#c8101a'; ctx.fillText('DANGER', cx, cy); cross(cx, cy, sw * .3, k01(t, T.SIGN + .4, T.SIGN + .8)); }
     else { ctx.font = `400 ${sw * .2}px ${FONT}`; ctx.fillStyle = '#1b6b3a'; ctx.fillText('HANDLE', cx, cy - sw * .11); ctx.fillText('WITH CARE', cx, cy + sw * .11); }
     ctx.restore(); hearts(t, 540, 700, 5); ctx.restore(); } }
