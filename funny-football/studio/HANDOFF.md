@@ -128,3 +128,5 @@ Budget and rules: `studio/EL_BUDGET.md` (≤5,000 credits per video, owner 11 De
 ## FOCUS RULE (owner, 6 Dec 2026) — from Ep59
 One lead (+ ≤1 support), ONE big moment, 3–4 scenes, 20–35 s, lead animated with drawn in-between frames (`toon2/cast/<lead>/frames/<action>/`, ≥2 actions × 6). spec.json: `cast`, `moment`, `duration`. Enforced by `toon2/script_gate.py`. Also new from Ep59: Propose–Probe–Compose (`studio/HARNESS.md`, `toon2/probe.py`, `studio/LESSONS.md`).
 Owner is discussing → answer and wait; act only on an explicit go.
+
+- Style ideas for new looks: see `STYLE_LIBRARY.md` (read from lemo-opuscar, 22 Dec 2026; their STYLE.md text is CC BY-NC, so never copy it here).
