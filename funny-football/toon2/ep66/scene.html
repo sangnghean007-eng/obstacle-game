@@ -105,6 +105,20 @@ function hell(t, o = {}) { const heat = o.heat ?? 1, dy = o.dy || 0;
     ctx.beginPath(); ctx.moveTo(x - 50, H); ctx.quadraticCurveTo(x - 30 + 20 * Math.sin(t * 7 + i), H - hh, x + 10 * Math.sin(t * 5 + i), H - hh * 2); ctx.quadraticCurveTo(x + 30, H - hh, x + 50, H); ctx.fill(); }
   for (let i = 0; i < 26; i++) { const q = (t * (.15 + .1 * rnd(i)) + rnd(i + 40)) % 1, x = rnd(i + 7) * W + 30 * Math.sin(t * 2 + i), y = H - q * H * 1.1;
     ctx.fillStyle = `rgba(255,${150 + 80 * rnd(i)},60,${(1 - q) * .8})`; ctx.beginPath(); ctx.arc(x, y, 3 + 4 * rnd(i + 3), 0, 7); ctx.fill(); } }
+// "LIVE · FLOOR 20" monitor (owner 22 Dec: "Hình ảnh nhân vật cần xuyên suốt video"): the Red Devils are on screen from
+// second one, so the viewer always knows who the story is about; the demons hype them while we already see them crying.
+function cam20(t, cx, cy, w, h, poses, k = 1, t0 = 0) { if (k <= 0) return; const e = eBack(k); ctx.save(); ctx.translate(cx, cy); ctx.rotate(.02); ctx.scale(e, e);
+  ctx.fillStyle = '#111'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-w / 2 - 16, -h / 2 - 16, w + 32, h + 32, 22); ctx.fill(); ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.rect(-w / 2, -h / 2, w, h); ctx.clip();
+  const g = ctx.createRadialGradient(0, -h * .2, 10, 0, 0, w); g.addColorStop(0, '#6a3d1c'); g.addColorStop(1, '#1a0b04'); ctx.fillStyle = g; ctx.fillRect(-w / 2, -h / 2, w, h);
+  ctx.fillStyle = '#2c180b'; ctx.fillRect(-w / 2, h * .36, w, h); const L0 = window.__L; window.__L = 'cave';
+  const sh = h * .82; spr(poses[0], -w * .24, h * .44, sh, { noshadow: true, sob: /cry|whine|tissue/.test(poses[0]), lean: .04 }); spr(poses[1], w * .24, h * .44, sh, { noshadow: true, flip: true, sob: /cry|whine|wipe/.test(poses[1]), lean: .04 });
+  window.__L = L0;
+  if (/fork/.test(poses[0])) for (let i = 0; i < 7; i++) { const q = ((t - t0) * 1.8 + i / 7) % 1, sd = i % 2 ? 1 : -1; ctx.fillStyle = '#6b4428'; ctx.beginPath(); ctx.arc(sd * w * (.1 + .35 * q), h * .3 - h * .6 * q * (1 - q) * 2, 6 + 5 * rnd(i), 0, 7); ctx.fill(); }
+  ctx.fillStyle = 'rgba(255,255,255,.05)'; for (let y = -h / 2; y < h / 2; y += 6) ctx.fillRect(-w / 2, y, w, 2);
+  ctx.restore();
+  ctx.fillStyle = '#c8101a'; ctx.beginPath(); ctx.roundRect(-w / 2 + 12, -h / 2 + 12, 250, 50, 10); ctx.fill(); ctx.fillStyle = Math.sin(t * 8) > 0 ? '#fff' : '#ff9a9a'; ctx.beginPath(); ctx.arc(-w / 2 + 38, -h / 2 + 37, 9, 0, 7); ctx.fill();
+  ctx.font = `400 36px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText('LIVE · FLOOR 20', -w / 2 + 56, -h / 2 + 39); ctx.restore(); }
 // TV packaging: bug + ticker
 function newsBug(t, k = 1) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#c8101a'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(34, 150, 330, 78, 14); ctx.fill(); ctx.stroke();
   ctx.fillStyle = Math.sin(t * 8) > 0 ? '#fff' : '#ffb3b3'; ctx.beginPath(); ctx.arc(72, 189, 12, 0, 7); ctx.fill();
@@ -126,12 +140,15 @@ function shadowDevil(t, k) { if (k <= 0) return; ctx.save(); ctx.translate(540, 
   for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sx * 60, -640); ctx.lineTo(sx * 200, -690); ctx.lineTo(sx * 180, -610); ctx.closePath(); ctx.fill(); } ctx.restore(); }
 // dirt shaft (world units: y from 0 down to 2600)
 function shaft(t, oy) { ctx.save(); ctx.translate(0, -oy);
-  for (let i = 0; i < 14; i++) { ctx.fillStyle = i % 2 ? '#4a2a17' : '#3c2213'; ctx.fillRect(0, i * 200, W, 200); }
+  for (let i = 0; i < 18; i++) { ctx.fillStyle = i % 2 ? '#4a2a17' : '#3c2213'; ctx.fillRect(0, i * 200, W, 200); }
   for (let i = 0; i < 70; i++) { ctx.fillStyle = i % 3 ? '#6b4428' : '#2a170c'; ctx.beginPath(); ctx.ellipse(rnd(i) * W, rnd(i + 70) * 2800, 14 + 26 * rnd(i + 2), 10 + 16 * rnd(i + 5), rnd(i) * 3, 0, 7); ctx.fill(); }
-  ctx.fillStyle = '#1a0d06'; ctx.fillRect(300, 0, 480, 2800);   // the hole they dug
+  ctx.fillStyle = '#1a0d06'; ctx.fillRect(300, 0, 480, 3200);   // the hole they dug
   ctx.strokeStyle = '#8a5a2a'; ctx.lineWidth = 10; for (const x of [470, 610]) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 2800); ctx.stroke(); }
   for (let y = 40; y < 2800; y += 90) { ctx.beginPath(); ctx.moveTo(470, y); ctx.lineTo(610, y); ctx.stroke(); }
   plank('FLOOR 19', 'HAND-DUG', 170, 900, -.12, t); plank('FLOOR 20', '↓ KEEP DIGGING', 900, 1850, .1, t);
+  ctx.fillStyle = '#24130a'; ctx.fillRect(0, 3200, W, 600); ctx.fillStyle = '#3a2212'; ctx.fillRect(300, 3190, 480, 20);
+  const dig = Math.sin(t * 9); spr('p_fork', 430, 3200, 330, { rot: .12 * dig }); spr('b_fork', 660, 3200, 320, { rot: -.12 * dig, flip: true });
+  for (let i = 0; i < 8; i++) { const q = (t * 2 + i / 8) % 1, sd = i % 2 ? 1 : -1; ctx.fillStyle = '#7a4e2c'; ctx.beginPath(); ctx.arc(545 + sd * 200 * q, 3150 - 260 * q * (1 - q) * 2, 7 + 6 * rnd(i), 0, 7); ctx.fill(); }
   ctx.restore(); }
 function plank(a, b, x, y, rot, t) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot + .03 * Math.sin(t * 2 + x)); ctx.fillStyle = '#b07a3e'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-150, -80, 300, 160, 8); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#6a4220'; ctx.fillRect(-10, 80, 20, 140); ctx.font = `400 64px ${FONT}`; ctx.fillStyle = '#fff4e0'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(a, 0, -22); ctx.font = `400 34px ${FONT}`; ctx.fillStyle = '#ffd27a'; ctx.fillText(b, 0, 36); ctx.restore(); }
@@ -145,7 +162,8 @@ function puddle(x, y, w) { ctx.fillStyle = 'rgba(120,190,255,.75)'; ctx.beginPat
 // 1 HOOK: breaking news — hell has 18 floors… now 20
 function hookShot(t) { const now = t >= T.NOW; ctx.save(); cam(t, T.HOOK, T.GOSSIP, 1.02, 1.06, 540, 1300); hell(t, { heat: 1 + .3 * Math.abs(decay(t, T.NOW, 3, 3)) });
   ctx.save(); const z = lerp(1.12, 1.0, eOut(t / .8)); ctx.translate(540, 1400); ctx.scale(z, z); ctx.translate(-540, -1400);
-  floorSign('18', 540, 740, 1.15, k01(t, .05, .3)); if (now) { cross(540, 760, 150, k01(t, T.NOW, T.NOW + .35)); floorSign('20', 760, 860, .9, k01(t, T.NOW + .45, T.NOW + .7), '#ffcf3a'); }
+  floorSign('18', 290, 720, 1.0, k01(t, .05, .3)); if (now) { cross(290, 740, 130, k01(t, T.NOW, T.NOW + .35)); floorSign('20', 400, 860, .75, k01(t, T.NOW + .45, T.NOW + .7), '#ffcf3a'); }
+  cam20(t, 770, 760, 470, 400, ['p_fork', 'b_fork'], k01(t, .15, .45), 0);
   spr('i_desk', 540, 1600, 620, { lean: .02 }); ctx.restore(); haze(t, 1600, '255,110,40', .18); embersFront(t, 7);
   newsBug(t, k01(t, .1, .3)); ticker(t, k01(t, .2, .4));
   word('HELL HAS 18 FLOORS…', 540, 380, k01(t, .1, .3) * (1 - k01(t, T.NOW - .1, T.NOW)), '#fff', 104);
@@ -153,13 +171,15 @@ function hookShot(t) { const now = t >= T.NOW; ctx.save(); cam(t, T.HOOK, T.GOSS
 // 2 GOSSIP: did you hear? the red devils moved in
 function gossipShot(t) { ctx.save(); cam(t, T.GOSSIP, T.RUMOR, 1.03, 1.1, 560, 1500); hell(t); const lean = Math.sin(k01(t, T.GOSSIP, T.GOSSIP + .6) * 1.57);
   spr('o_whisper', 350 + 25 * lean, GY + 140, 560, { t0: T.GOSSIP, lean: .03 }); spr('i_whisper', 830 - 20 * lean, GY + 120, 420, { flip: true, t0: T.GOSSIP + .15, lean: .04 }); haze(t, GY + 120); fgRocks(t); embersFront(t, 6); ctx.restore(); newsBug(t); ticker(t);
-  bubble('DID YOU HEAR?', 380, 560, k01(t, T.GOSSIP + .2, T.GOSSIP + .4) * (1 - k01(t, T.GOSSIP + 1.4, T.GOSSIP + 1.5)), t, INK, 84);
-  bubble('THE RED DEVILS MOVED IN!', 540, 560, k01(t, T.GOSSIP + 1.5, T.GOSSIP + 1.7), t, '#c8101a', 72);
-  word('ON FLOOR 20', 540, 760, k01(t, T.GOSSIP + 2.1, T.GOSSIP + 2.3), GOLD, 96); }
+  cam20(t, 560, 1010, 470, 330, ['p_cry', 'b_whine'], k01(t, T.GOSSIP + .3, T.GOSSIP + .6), T.GOSSIP);
+  bubble('DID YOU HEAR?', 380, 520, k01(t, T.GOSSIP + .2, T.GOSSIP + .4) * (1 - k01(t, T.GOSSIP + 1.4, T.GOSSIP + 1.5)), t, INK, 84);
+  bubble('THE RED DEVILS MOVED IN!', 540, 520, k01(t, T.GOSSIP + 1.5, T.GOSSIP + 1.7), t, '#c8101a', 72);
+  word('ON FLOOR 20', 540, 720, k01(t, T.GOSSIP + 2.1, T.GOSSIP + 2.3), GOLD, 96); }
 // 3 RUMOUR: the rumours grow with the shadow
 function rumorShot(t) { const s = t - T.RUMOR, late = s > 1.9; ctx.save(); cam(t, T.RUMOR, T.LIFT, 1.02, 1.12, 540, 1200); hell(t, { heat: 1.2 }); shadowDevil(t, k01(t, T.RUMOR, T.RUMOR + 1.6));
   if (!late) spr('o_flex', 540, GY + 160, 640, { t0: T.RUMOR, lean: .02 }); else { const sh = 6 * Math.sin(t * 50); spr('o_scream', 420 + sh, GY + 160, 560, { t0: T.RUMOR + 1.9 }); spr('o_shiver', 870 - sh, GY + 160, 400, { t0: T.RUMOR + 2.0 }); }
-  haze(t, GY + 140, '255,90,30', .26); fgRocks(t); embersFront(t, 9); ctx.restore(); newsBug(t); const cap = s < .8 ? 'SO STRONG!' : s < 1.9 ? 'SO FIERCE!' : 'THEY DUG 2 FLOORS DEEPER!';
+  haze(t, GY + 140, '255,90,30', .26); fgRocks(t); embersFront(t, 9); ctx.restore(); newsBug(t);
+  cam20(t, 830, 610, 340, 250, s < 1.9 ? ['p_tissue', 'b_wipe'] : ['p_shock', 'b_shock'], k01(t, T.RUMOR + .3, T.RUMOR + .55), T.RUMOR); const cap = s < .8 ? 'SO STRONG!' : s < 1.9 ? 'SO FIERCE!' : 'THEY DUG 2 FLOORS DEEPER!';
   band(cap, 360, k01(t, T.RUMOR + (s < .8 ? .1 : s < 1.9 ? .8 : 1.9), T.RUMOR + (s < .8 ? .3 : s < 1.9 ? 1.0 : 2.1)), s < 1.9 ? GOLD : '#ff6a5c', s < 1.9 ? 120 : 84); }
 // 4 LIFT: the reporter goes down — the lift stops at 18
 function liftShot(t) { const n = t < T.B18 ? 1 + Math.floor(17 * eIn(k01(t, T.LIFT + .2, T.B18))) : 18, stuck = t >= T.B18;
@@ -173,7 +193,7 @@ function liftShot(t) { const n = t < T.B18 ? 1 + Math.floor(17 * eIn(k01(t, T.LI
 function digShot(t) { const q = eIO(k01(t, T.DIG, T.DOOR - .1)), oy = q * 1500; shaft(t, oy);
   const iy = 900 + oy * 0 + 120 * Math.sin(q * 3.14); spr('i_drop', 540, iy, 360, { rot: Math.sin(t * 6) * .3, noshadow: true });
   for (let i = 0; i < 8; i++) { const fy = ((t * 900 + i * 300) % 2000); ctx.fillStyle = '#6b4428'; ctx.beginPath(); ctx.arc(330 + rnd(i) * 420, fy, 8 + 8 * rnd(i + 1), 0, 7); ctx.fill(); }
-  embersFront(t, 4); word('HAND-DUG.', 540, 1700, k01(t, T.DIG + .6, T.DIG + .8), GOLD, 110); }
+  embersFront(t, 4); word('HAND-DUG.', 540, 1180, k01(t, T.DIG + .6, T.DIG + .8), GOLD, 110); }
 // 6 DOOR + REVEAL
 function revealShot(t) { ctx.save(); if (t >= T.REVEAL) cam(t, T.REVEAL, T.PITY, 1.03, 1.1, 540, 1350); cave(t); const open = k01(t, T.REVEAL - .3, T.REVEAL);
   if (t < T.REVEAL) { const z = 1 + .05 * k01(t, T.DOOR, T.REVEAL) + .02 * Math.abs(Math.sin(t * 7)); ctx.save(); ctx.translate(540, 1100); ctx.scale(z, z); ctx.translate(-540, -1100); door(t, open); ctx.restore();
@@ -195,7 +215,7 @@ function door(t, open) { ctx.save(); ctx.fillStyle = '#120804'; ctx.fillRect(260
 // 7 PITY: even hell feels sorry — tissue, then the sign
 function pityShot(t) { ctx.save(); cam(t, sign0(t), sign0(t) + 1.8, 1.03, 1.08, 540, 1300); cave(t); const sign = t >= T.SIGN;
   if (!sign) { puddle(330, GY + 10, 200); spr('p_tissue', 330, GY, 480, { t0: T.PITY, sob: true }); spr('i_tissue', 790 - 40 * eOut(k01(t, T.PITY + .2, T.PITY + .8)), GY, 460, { flip: true, t0: T.PITY + .1, lean: .03 }); haze(t, GY + 20, '255,200,120', .12); motes(t, 540); ctx.restore(); word('THERE, THERE.', 540, 360, k01(t, T.PITY + .3, T.PITY + .5), '#fff', 100); }
-  else { const bh = 820, s = bh / IM.o_sign.height, bw = IM.o_sign.width * s, bx = 540, by = GY + 120; spr('o_sign', bx, by, bh, { wob: 0, t0: T.SIGN }); haze(t, GY + 60, '255,200,120', .12);
+  else { const bh = 820, s = bh / IM.o_sign.height, bw = IM.o_sign.width * s, bx = 540, by = GY + 120; spr('o_sign', bx, by, bh, { wob: 0, t0: T.SIGN }); spr('p_hugged', 190, GY + 150, 380, { t0: T.SIGN + .3, sob: true }); spr('b_peek', 900, GY + 150, 380, { t0: T.SIGN + .4, flip: true }); haze(t, GY + 60, '255,200,120', .12);
     const L = bx - bw * .41, R = bx + bw * .41, Tp = by - bh * .97, B = by - bh * .59, cx = (L + R) / 2, cy = (Tp + B) / 2, sw = R - L, chg = k01(t, T.SIGN + .9, T.SIGN + 1.1);
     ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     if (chg < .5) { ctx.font = `400 ${sw * .26}px ${FONT}`; ctx.fillStyle = '#c8101a'; ctx.fillText('DANGER', cx, cy); cross(cx, cy, sw * .3, k01(t, T.SIGN + .4, T.SIGN + .8)); }
