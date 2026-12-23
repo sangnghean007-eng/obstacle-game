@@ -9,3 +9,7 @@ Wed 23 Dec 2026, Jaber Al-Ahmad International Stadium, Kuwait City: Al-Ahli 1-3 
 | His first Saudi Super Cup | Goal ; Al Jazeera |
 Owner's reference: a viral meme image (Al-Ahli players celebrating at 1-1, 58:56, then Ronaldo) captioned "Everyone's a gangsta until the real gangsta arrives". Penalty minute differs by source (71' Goal, 72' Al Jazeera): show "PEN" without a minute, or 72'.
 Invented (to be): all gestures beyond the scoreline, the "gangsta" costume gags, dialogue. No weapons, no crime imagery: "gangsta" = swagger only.
+
+## v3 additions (23 Dec, owner: "Trận đấu thì không kể đầy đủ / Nhân vật thì quá ít / Cao trào cùng câu chuyện còn quá đơn giản")
+- Real, from the table above: Al-Ghamdi 9' (0-1), Toney penalty 59' (1-1), Ronaldo wins and scores the penalty (1-2), Mané 88' (1-3).
+- Invented (cartoon): Al-Ghamdi's shot style and aeroplane celebration; Toney's hop, shush and flex; the purple keeper's face-plant; the crew sticking out tongues at the penalty; the FOCUS / NERVOUS? close-ups; Mané's knee slide; team-mates at the lift; the mini gangsta asking for a selfie. Referee and keepers are original characters, not real people. Al-Ghamdi is drawn as a generic player with a name tag (no likeness claimed).

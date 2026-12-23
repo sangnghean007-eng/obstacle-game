@@ -93,8 +93,12 @@ function goalFrame(x, y, s, t, tg) { ctx.save(); ctx.translate(x, y); ctx.scale(
 function ball(x, y, r, t) { ctx.save(); ctx.translate(x, y); ctx.rotate(t * 12); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK;
   for (let i = 0; i < 5; i++) { const a = i * 1.2566; ctx.beginPath(); ctx.arc(Math.cos(a) * r * .62, Math.sin(a) * r * .62, r * .2, 0, 7); ctx.fill(); } ctx.beginPath(); ctx.arc(0, 0, r * .24, 0, 7); ctx.fill(); ctx.restore(); }
 // ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
-const T = { HOOK: 0, CREW: 3.0, POINT: 7.4, SCRATCH: 9.4, WALK: 9.6, RUN: 13.4, FOUL: 14.8, PEN: 16.5, RUNUP: 18.0, KICK: 18.75, GOAL: 19.0, CALM: 20.4, SHRINK: 21.4,
-  MANE: 23.0, WIN: 24.6, SIU: 25.5, LIFT: 26.9, REV: 27.8, Q: 29.4, END: 33.4 };
+// v3 (owner 23 Dec: "Trận đấu thì không kể đầy đủ / Nhân vật thì quá ít / Cao trào cùng câu chuyện còn quá đơn giản"):
+// hook at 1-1, REWIND to Al-Ghamdi 9' and Toney's penalty 59', the brag, the entrance, the foul + referee, a longer stand-off (taunts, the eyes), the penalty,
+// calm down, Mané's knee slide, the lift with team-mates, and the mini gangsta asking for a selfie.
+const T = { HOOK: 0, REW: 2.6, CREW: 3.0, G9: 3.0, G9CUT: 3.8, G9GOAL: 3.95, TON: 5.0, TONKICK: 5.9, TONCUT: 6.15, TONGOAL: 6.3, POINT: 7.4, SCRATCH: 9.4, WALK: 9.6, RUN: 13.4, FOUL: 14.8,
+  PEN: 16.5, EYES: 17.4, KEEPCU: 18.1, RUNUP: 18.6, KICK: 19.35, GOAL: 19.6, CALM: 21.0, SHRINK: 22.0,
+  MANE: 23.6, MANEKICK: 24.15, MANECUT: 24.4, MANEGOAL: 24.55, WIN: 25.6, SIU: 26.5, LIFT: 27.9, REV: 28.8, SELFIE: 29.9, Q: 30.8, END: 34.8 };
 window.T = T; window.DURATION = T.END;
 const ADS = ['SUPER CUP', 'KUWAIT CITY', 'FINAL', 'SUPER CUP', 'KUWAIT CITY'];
 const THEMES = { kw: { s0: '#050a1a', s1: '#16284a', stand: '#0e1828', ad: ['#0d7a3e', '#1d3f9a', '#c79a00'], pitch: ['#2f8f3a', '#2a8034'], fans: ['#0d7a3e', '#fff', '#ffd200', '#1d3f9a', '#0d7a3e', '#fff'] } };
@@ -109,11 +113,11 @@ function crowdCanvas(key) { if (CROWD[key]) return CROWD[key]; const th = THEMES
 // ---------------------------------------------------------------- images: frames (ElevenLabs, guided by stick-figure pose sheets) + Canva background plates
 const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
 const jobs = [];
-for (const s of ['walk', 'fall', 'pen', 'cele', 'crew', 'keep']) for (let i = 1; i <= 8; i++) jobs.push(load(`${s}${i}`, `../cast/r68/f_${s}/0${i}.png`));
+for (const s of ['walk', 'fall', 'pen', 'cele', 'crew', 'keep', 'toney', 'nas', 'ref', 'crew2']) for (let i = 1; i <= 8; i++) jobs.push(load(`${s}${i}`, `../cast/r68/f_${s}/0${i}.png`));
 for (const b of ['party', 'tunnel', 'goal', 'gold']) jobs.push(load('bg_' + b, `../cast/r68/bg/${b}.jpg`));
 { const f = new FontFace('Bangers', 'url(../fonts/bangers.woff2)'); document.fonts.add(f); jobs.push(f.load().catch(() => null)); }
 window.CAST_READY = Promise.all([...jobs]).then(() => document.fonts.load('40px Bangers'));
-const HITS = () => [T.SCRATCH, T.FOUL, T.KICK, T.GOAL, T.SHRINK, T.WIN];
+const HITS = () => [T.G9GOAL, T.TONGOAL, T.SCRATCH, T.FOUL, T.KICK, T.GOAL, T.SHRINK, T.MANEGOAL, T.WIN];
 
 // ---------------------------------------------------------------- FRAME ANIMATION (owner 23 Dec: "nhân vật đa dạng chuyển động uyển chuyển chuyên nghiệp")
 // f = frame position (float, 0-based). Each drawn frame holds, then dissolves into the next over the last `mix` of its hold (smear),
@@ -161,15 +165,16 @@ function stamp(s, x, y, t, t0, col = '#e0322a', size = 130, rot = -.12) { const 
   ctx.globalAlpha = clamp(q / .08); ctx.font = `400 ${size}px ${FONT}`; const tw = ctx.measureText(s).width + 60; ctx.strokeStyle = col; ctx.lineWidth = 12; ctx.strokeRect(-tw / 2, -size * .62, tw, size * 1.24);
   ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 6); ctx.restore(); }
 // SWAG METER: the running gag. Green while the crew brags, drains at the penalty, refills gold for the real one.
-function swag(t) { if (t >= T.Q) return; const v = t < T.CREW ? .5 + .2 * k01(t, 0, 3) : t < T.SCRATCH ? .7 + .29 * k01(t, T.CREW, T.POINT) : t < T.KICK ? .99 - .25 * k01(t, T.SCRATCH, T.KICK) : t < T.SHRINK ? .74 - .7 * eIO(k01(t, T.GOAL, T.SHRINK + .4)) : .04;
+function swag(t) { if (t >= T.Q) return; const v = t < T.REW ? .5 + .2 * k01(t, 0, 2.6) : t < T.G9GOAL ? .6 : t < T.TONGOAL ? .6 - .3 * k01(t, T.G9GOAL, T.G9GOAL + .4) : t < T.SCRATCH ? .3 + .69 * eOut(k01(t, T.TONGOAL, T.POINT + .6)) : t < T.KICK ? .99 - .25 * k01(t, T.SCRATCH, T.KICK) : t < T.SHRINK ? .74 - .7 * eIO(k01(t, T.GOAL, T.SHRINK + .4)) : .04;
   const g = t < T.KICK ? 0 : eOut(k01(t, T.GOAL, T.WIN)); ctx.save(); ctx.translate(58, 640); ctx.fillStyle = 'rgba(8,10,22,.78)'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(-30, 0, 60, 560, 30); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#25c25a'; const hh = 540 * v; ctx.beginPath(); ctx.roundRect(-20, 550 - hh, 40, hh, 20); ctx.fill(); if (g > 0) { ctx.fillStyle = GOLD; const gh = 540 * g; ctx.beginPath(); ctx.roundRect(-20, 550 - gh, 40, gh, 20); ctx.globalAlpha = .95; ctx.fill(); ctx.globalAlpha = 1; }
   ctx.save(); ctx.rotate(-Math.PI / 2); ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(g > .5 ? 'REAL SWAG' : 'SWAG METER', -280, 0); ctx.restore(); ctx.restore(); }
 // scoreboard bug (real score and minutes; the penalty minute differs by source, so the bug says PEN)
-function bug(t) { if (t >= T.Q) return; const sc = t < T.GOAL ? [1, 1] : t < T.MANE ? [1, 2] : [1, 3], clk = t < T.CREW ? '58:56' : t < T.WALK ? "59'" : t < T.PEN ? "70'" : t < T.GOAL ? 'PEN' : t < T.MANE ? 'PEN ✓' : t < T.WIN ? "88'" : 'FT';
+function bug(t) { if (t >= T.Q) return; const sc = t < T.REW ? [1, 1] : t < T.G9GOAL + .1 ? [0, 0] : t < T.TONGOAL + .1 ? [0, 1] : t < T.GOAL ? [1, 1] : t < T.MANEGOAL ? [1, 2] : [1, 3];
+  const clk = t < T.REW ? '58:56' : t < T.TON ? "9'" : t < T.WALK ? "59'" : t < T.PEN ? "70'" : t < T.GOAL ? 'PEN' : t < T.MANE ? 'PEN ✓' : t < T.WIN ? "88'" : 'FT';
   ctx.save(); ctx.translate(40, 150); ctx.fillStyle = 'rgba(8,10,22,.86)'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(0, 0, 470, 84, 16); ctx.fill(); ctx.stroke();
   ctx.fillStyle = '#0d7a3e'; ctx.fillRect(10, 10, 110, 64); ctx.fillStyle = '#ffd200'; ctx.fillRect(250, 10, 110, 64); ctx.font = `400 44px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#fff'; ctx.fillText('AHL', 65, 44); ctx.fillStyle = '#1d3f9a'; ctx.fillText('NAS', 305, 44); const pk = t >= T.GOAL ? spring(t, t >= T.MANE ? T.MANE : T.GOAL) : 1;
+  ctx.fillStyle = '#fff'; ctx.fillText('AHL', 65, 44); ctx.fillStyle = '#1d3f9a'; ctx.fillText('NAS', 305, 44); const lastG = [T.G9GOAL + .1, T.TONGOAL + .1, T.GOAL, T.MANEGOAL].filter(g => t >= g).pop(), pk = lastG ? spring(t, lastG) : 1;
   ctx.fillStyle = '#fff'; ctx.save(); ctx.translate(185, 44); ctx.scale(1, clamp(pk, .2, 1.3)); ctx.fillText(`${sc[0]}-${sc[1]}`, 0, 0); ctx.restore(); ctx.fillStyle = GOLD; ctx.font = `400 36px ${FONT}`; ctx.fillText(clk, 418, 44); ctx.restore(); }
 
 const GY = 1560;
@@ -182,7 +187,31 @@ function hookShot(t) { ctx.save(); plate('party', t, 1.04, 1.12, 0, T.CREW, 0, -
   const e = k01(t, 1.5, 1.8); if (e > 0) { ctx.fillStyle = 'rgba(0,0,0,.75)'; ctx.fillRect(900, 700, 180, 560); ctx.globalCompositeOperation = 'lighter';
     for (const dx of [-24, 24]) { const g = ctx.createRadialGradient(990 + dx, 880, 0, 990 + dx, 880, 40); g.addColorStop(0, `rgba(255,230,120,${e})`); g.addColorStop(1, 'rgba(255,200,60,0)'); ctx.fillStyle = g; ctx.fillRect(950 + dx, 840, 80, 80); }
     ctx.globalCompositeOperation = 'source-over'; }
-  ctx.restore(); band("EVERYONE'S A GANGSTA...", 470, k01(t, .25, .5), '#3cff8a', 96); tag("TONEY PEN 59' · 1-1", 540, 330, k01(t, .9, 1.1), '#0d7a3e', 54); }
+  ctx.restore(); band("EVERYONE'S A GANGSTA...", 470, k01(t, .25, .5), '#3cff8a', 96); tag('SAUDI SUPER CUP FINAL', 540, 330, k01(t, .9, 1.1), '#0b0f1e', 50, GOLD); }
+// ---------------------------------------------------------------- REWIND: the hook freezes, VHS lines, the clock spins back to 9'
+function rewShot(t) { const q = k01(t, T.REW, T.G9); ctx.save(); ctx.filter = 'grayscale(.7) contrast(1.2)'; hookShot(T.REW - .05 - q * 1.6); ctx.filter = 'none';
+  ctx.fillStyle = 'rgba(20,10,60,.35)'; ctx.fillRect(0, 0, W, H); for (let i = 0; i < 14; i++) { const y = ((i * 151 + t * 2600) % (H + 80)) - 40; ctx.fillStyle = `rgba(255,255,255,${.08 + .1 * rnd(i)})`; ctx.fillRect(0, y, W, 6 + 10 * rnd(i + 3)); }
+  ctx.restore(); word('⏪ REWIND', 540, 900, spring(t, T.REW, 2, 6), '#fff', 140, 0); const m = Math.round(lerp(59, 9, eIO(q))); tag(`${m}'`, 540, 1120, 1, '#0b0f1e', 90, GOLD); }
+// ---------------------------------------------------------------- 9' · Al-Ghamdi opens the scoring (side view strike, then the goal view: keeper beaten, lands ON the grass)
+const KGY = 1335; // goal-view ground line (the grass in front of the goal line of the 'goal' plate at zoom 1.08)
+function goalView(t, t0, kset, kkeys, kx0, kx1, bx, by, col) { const z = 1.08 + .04 * decay(t, t0 + .1, 3, 4); plate('goal', t, z, z, 0, 1, 0, 120, col);
+  const kq = eOut(k01(t, kkeys[0][0], kkeys[0][0] + .45)); anim(kset, fk(t, kkeys), lerp(kx0, kx1, kq), KGY, 470, { mix: .3, trail: t < kkeys[0][0] + .4 ? 12 : 0, sw: 1.3 });
+  const bq = eOut(k01(t, t0 - .15, t0 + .1)); ball(lerp(540, bx, bq), lerp(1760, by, bq), lerp(64, 24, bq), t);
+  if (t > t0 + .1) { ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 3; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(bx, by, 40 + i * 18 + 30 * decay(t, t0 + .1, 3, 5), 0, 7); ctx.stroke(); } } }
+function sideStrike(t, set, keys, tk, x0, x1, h, scroll) { ctx.save(); cam(t, keys[0][0], tk + .4, 1.0, 1.08, 600, 1300); stadium(t, 'kw', scroll, { flash: true });
+  const f = fk(t, keys), x = lerp(x0, x1, eOut(k01(t, keys[0][0], tk))); anim(set, f, x, GY, h, { mix: .3, trail: t > tk - .05 ? 14 : 0, sw: 1.2 });
+  if (t >= tk + .06) { const bq = (t - tk) / .3; ctx.save(); ctx.globalAlpha = .45; for (let i = 1; i < 5; i++) ball(x + 150 + bq * 900 - i * 40, GY - 40 - bq * 300, 26, t); ctx.restore(); ball(x + 150 + bq * 900, GY - 40 - bq * 300, 28, t); }
+  ctx.restore(); fgHeads(t, scroll, '#081018'); }
+function g9Shot(t) { if (t < T.G9CUT) { sideStrike(t, 'nas', [[T.G9, 4], [T.G9 + .35, 4.6], [T.G9 + .5, 5], [T.G9 + .7, 5.2]], T.G9 + .5, 200, 420, 820, (t - T.G9) * 700); tag('AL-GHAMDI', 540, 560, k01(t, T.G9 + .1, T.G9 + .3), '#ffd200', 58, '#1d3f9a'); return; }
+  ctx.save(); goalView(t, T.G9GOAL, 'keep', [[T.G9CUT, 3], [T.G9CUT + .12, 4], [T.G9CUT + .3, 5], [T.G9CUT + .5, 6]], 540, 780, 300, 1010);
+  const cq = eOut(k01(t, T.G9GOAL + .35, T.G9GOAL + .8)); if (cq > 0) anim('nas', fk(t, [[T.G9GOAL + .35, 6], [T.G9GOAL + .7, 7]]), lerp(-200, 300, cq), GY + 260, 760, { mix: .3 });
+  ctx.restore(); stamp('GOAL!', 560, 620, t, T.G9GOAL + .12, '#ffd200', 150); tag("AL-GHAMDI 9' · 0-1", 540, 800, k01(t, T.G9GOAL + .3, T.G9GOAL + .5), '#1d3f9a', 56); }
+// ---------------------------------------------------------------- 59' · Toney: the hop, the strike, the purple keeper face-first in the turf, the shush
+function tonShot(t) { if (t < T.TONCUT) { sideStrike(t, 'toney', [[T.TON, 0], [T.TON + .35, 0.2], [T.TON + .55, 1], [T.TON + .75, 2], [T.TONKICK - .05, 2.4], [T.TONKICK, 3], [T.TONKICK + .15, 4]], T.TONKICK, 220, 430, 820, (t - T.TON) * 120);
+    tag('TONEY', 540, 560, k01(t, T.TON + .15, T.TON + .35), '#0d7a3e', 58); tag('PENALTY', 540, 660, k01(t, T.TON + .3, T.TON + .5), '#0b0f1e', 46, GOLD); return; }
+  ctx.save(); goalView(t, T.TONGOAL, 'ref', [[T.TONCUT, 4], [T.TONCUT + .15, 5], [T.TONCUT + .45, 6], [T.TONCUT + .9, 6], [T.TONCUT + 1.1, 7]], 540, 260, 820, 1000, 'hue-rotate(10deg)');
+  const cq = eOut(k01(t, T.TONGOAL + .25, T.TONGOAL + .6)); if (cq > 0) anim('toney', fk(t, [[T.TONGOAL + .25, 5], [T.TONGOAL + .7, 5.2], [T.TONGOAL + .85, 7]]), lerp(1300, 760, cq), GY + 260, 820, { mix: .3 });
+  ctx.restore(); tag("TONEY PEN 59' · 1-1", 540, 620, k01(t, T.TONGOAL + .15, T.TONGOAL + .35), '#0d7a3e', 58); }
 // ---------------------------------------------------------------- SHOT 2 · CREW: rap-video swagger, money rain, swag meter climbs
 function crewShot(t) { const q = t - T.CREW; ctx.save(); plate('party', t, 1.1, 1.0, T.CREW, T.POINT, 60 * Math.sin(q * .8), 0, 'hue-rotate(-20deg) saturate(1.2)'); lasers(t, ['60,255,140', '255,80,220', '80,180,255'], .38); haze(t, '200,120,255', .2);
   const f = q * 2.6; crewTrio(t, f, 540 + 40 * Math.sin(q * 1.6), 1050);
@@ -194,12 +223,14 @@ function pointShot(t) { const q = t - T.POINT; ctx.save(); plate('tunnel', t, 1.
   // background: the real one walks out of the light (slow, darkened, out of focus)
   anim('walk', q * 3, 560 + 40 * q, 1240, 520, { loop: true, tint: 'brightness(.25) blur(2px)', noshadow: true, a: k01(t, T.POINT + .4, T.POINT + 1) });
   anim('crew', fk(t, [[T.POINT, 5], [T.POINT + .4, 6], [T.POINT + 1.4, 6], [T.POINT + 1.8, 7]]), 470, 2150, 1700, { noshadow: true });
-  ctx.restore(); }
+  money(t, T.POINT + .05, 20); ctx.restore();
+  tag('2025 FINAL: AHLI WON ON PENS', 540, 330, k01(t, T.POINT + .2, T.POINT + .4) * (1 - k01(t, T.SCRATCH - .3, T.SCRATCH - .1)), '#0d7a3e', 48);
+  bubble('WHO CAN STOP US?', 640, 560, k01(t, T.POINT + .5, T.POINT + .7) * (1 - k01(t, T.SCRATCH - .2, T.SCRATCH)), t, '#0d7a3e', 66, 1); }
 // ---------------------------------------------------------------- SHOT 3 · WALK: record scratch, golden beam, the slow-motion entrance
 function walkShot(t) { const q = t - T.WALK, fr = t < T.WALK; ctx.save(); plate('tunnel', t, 1.0, 1.1, T.WALK, T.RUN, 0, 40); beam(540, .35 + .1 * Math.sin(t * 3)); haze(t, '255,220,160', .22, 1400);
   const x = lerp(180, 520, eOut(k01(t, T.WALK, T.RUN - .8))); anim('walk', q * 2.4, x, GY + 40, 1080, { loop: true, sw: 1.2, pop: .6 });
   // the crew, sweating, at the edge of the frame
-  const cx = 930, sh = 1 - .18 * k01(t, T.WALK + 2.2, T.RUN); anim('crew', fk(t, [[T.WALK, 0], [T.WALK + 1.5, 0], [T.WALK + 2.2, 7]]), cx, GY + 20, 760 * sh, { tint: 'brightness(.7)', sha: .35 }); sweat(t, cx - 30, GY - 760 * sh + 60);
+  const cx = 930, sh = 1 - .18 * k01(t, T.WALK + 2.2, T.RUN); anim('crew2', fk(t, [[T.WALK, 0], [T.WALK + 1.7, 0.2], [T.WALK + 2.1, 1]]), cx, GY + 20, 760 * sh, { tint: 'brightness(.75)', sha: .35 }); sweat(t, cx - 30, GY - 760 * sh + 60);
   ctx.restore(); band('...UNTIL THE REAL GANGSTA ARRIVES', 520, k01(t, T.WALK + .2, T.WALK + .5) * (1 - k01(t, T.RUN - .4, T.RUN - .1)), GOLD, 78); tag('RONALDO', x, GY + 110, k01(t, T.WALK + 1.2, T.WALK + 1.4), '#ffd200', 60, '#1d3f9a'); }
 // ---------------------------------------------------------------- SHOT 4 · RUN + FOUL: tracking dribble, clipped, flying dive, penalty
 function runShot(t) { const fell = t >= T.FOUL, sc = (fell ? T.FOUL - T.RUN + .35 * (1 - Math.exp(-(t - T.FOUL) * 3)) : t - T.RUN) * 1400; ctx.save(); cam(t, T.RUN, T.PEN, 1.0, 1.06, 540, 1300);
@@ -210,16 +241,24 @@ function runShot(t) { const fell = t >= T.FOUL, sc = (fell ? T.FOUL - T.RUN + .3
     // the green leg that clipped him slides out of frame
     const lq = k01(t, T.FOUL - .15, T.FOUL + .5); if (lq < 1) { ctx.save(); ctx.translate(lerp(-120, 420, lq), GY - 30); ctx.rotate(-.1); ctx.fillStyle = '#0d7a3e'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(-260, -26, 260, 52, 20); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect(-10, -30, 90, 50, 18); ctx.fill(); ctx.stroke(); ctx.restore(); } }
+  if (fell) { const rq = eOut(k01(t, T.FOUL + .5, T.FOUL + .9)); anim('ref', fk(t, [[T.FOUL + .5, 3], [T.FOUL + .85, 3.2], [T.FOUL + .9, 0], [T.FOUL + 1.15, 0.2], [T.FOUL + 1.25, 1]]), lerp(1300, 900, rq), GY + 30, 640, { mix: .3, sha: .45 }); }
   ctx.restore(); fgHeads(t, sc, '#081018');
   stamp('PENALTY!', 540, 640, t, T.FOUL + .95, '#ffd200', 140); tag('WON IT HIMSELF', 540, 820, k01(t, T.FOUL + 1.2, T.FOUL + 1.4), '#1d3f9a', 54); }
 function runShotLoop(t) { // dribble: frames 1-3 cycle (ball at alternating feet), each 0.13 s, with a soft dissolve
   const q = (t - T.RUN) * 7.5; return q % 3; }
 // ---------------------------------------------------------------- SHOT 5 · PENALTY: split stand-off, run-up with anticipation, strike, keeper the wrong way
 function penShot(t) { const hb = Math.pow(Math.max(0, Math.sin(t * 7.5)), 8);
+  if (t >= T.EYES && t < T.RUNUP) { // THE EYES: extreme close-up on the taker, then the keeper's wobbling close-up; the stadium holds its breath
+    if (t < T.KEEPCU) { ctx.save(); plate('goal', t, 1.3, 1.36, T.EYES, T.KEEPCU, 0, 0, 'brightness(.35) blur(6px)'); const z = 1 + .06 * k01(t, T.EYES, T.KEEPCU) + .02 * hb; ctx.translate(540, 960); ctx.scale(z, z); ctx.translate(-540, -960);
+      anim('pen', 0, 470, 5050, 4600, { noshadow: true, breath: .3, pop: 0 }); ctx.restore(); const v = ctx.createRadialGradient(540, 820, 300, 540, 820, 1100); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.85)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+      word('FOCUS.', 540, 1500, k01(t, T.EYES + .2, T.EYES + .35), GOLD, 120, 0); return; }
+    ctx.save(); plate('goal', t, 1.5, 1.6, T.KEEPCU, T.RUNUP, 0, -500); anim('keep', 2 + .4 * Math.sin(t * 16), 540, 2050, 1500, { noshadow: true, pop: .4 }); sweat(t, 520, 760); ctx.restore();
+    word('NERVOUS?', 540, 1650, k01(t, T.KEEPCU + .1, T.KEEPCU + .25), '#ff7a2a', 110, .05); return; }
   if (t < T.RUNUP) { // split: keeper on top, the taker below; heartbeat zoom
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 952); ctx.clip(); plate('goal', t, 1.25 + .02 * hb, 1.3, T.PEN, T.RUNUP, 0, -350); anim('keep', (t - T.PEN) * 2.2 % 3, 540, 900, 430 * (1 + .03 * hb), { loop: false, mix: .45 }); sweat(t, 540, 500); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 952); ctx.clip(); plate('goal', t, 1.25 + .02 * hb, 1.3, T.PEN, T.RUNUP, 0, -350); anim('keep', (t - T.PEN) * 2.2 % 3, 540, 930, 430 * (1 + .03 * hb), { loop: false, mix: .45 }); sweat(t, 540, 530);
+    anim('crew2', 2 + .3 * Math.sin(t * 9), 900, 940, 330, { tint: 'brightness(.8)', sha: .3, pop: .5 }); anim('crew2', 2 + .3 * Math.sin(t * 9 + 2), 170, 940, 300, { tint: 'brightness(.7)', sha: .3, pop: .5 }); ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.rect(0, 968, W, H); ctx.clip(); plate('goal', t, 1.0, 1.05, T.PEN, T.RUNUP, 0, 0, 'brightness(.6) blur(3px)'); anim('pen', 0, 540, 2200, 1180 * (1 + .03 * hb), { noshadow: true }); ctx.restore();
-    ctx.fillStyle = '#fff'; ctx.fillRect(0, 952, W, 16); word('THE STAND-OFF', 540, 1040, k01(t, T.PEN + .2, T.PEN + .4), GOLD, 80); return; }
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 952, W, 16); word('THE STAND-OFF', 540, 1040, k01(t, T.PEN + .2, T.PEN + .4), GOLD, 80); tag('MIND GAMES', 900, 400, k01(t, T.PEN + .4, T.PEN + .6), '#0d7a3e', 40); return; }
   if (t < T.GOAL) { // side view: run-up 1-3, plant + cock (anticipation hold), strike 4, follow-through 5
     ctx.save(); cam(t, T.RUNUP, T.GOAL, 1.0, 1.1, 640, 1300); stadium(t, 'kw', (t - T.RUNUP) * 300, { flash: true });
     const f = fk(t, [[T.RUNUP, 0], [T.RUNUP + .25, 1], [T.RUNUP + .5, 2], [T.RUNUP + .6, 3], [T.KICK - .02, 3.3], [T.KICK, 4], [T.KICK + .2, 5]]), x = lerp(260, 470, eOut(k01(t, T.RUNUP, T.KICK)));
@@ -228,31 +267,36 @@ function penShot(t) { const hb = Math.pow(Math.max(0, Math.sin(t * 7.5)), 8);
     ctx.restore(); return; }
   // behind-the-ball goal view: keeper dives right, ball goes left, net bulges
   ctx.save(); const z = 1.08 + .04 * decay(t, T.GOAL + .25, 3, 4); plate('goal', t, z, z, 0, 1, 0, 120); const kf = fk(t, [[T.GOAL, 3], [T.GOAL + .2, 4], [T.GOAL + .45, 5], [T.GOAL + .8, 6]]), kx = 540 + 260 * eOut(k01(t, T.GOAL, T.GOAL + .5));
-  anim('keep', kf, kx, 1240, 520, { mix: .3, trail: t < T.GOAL + .5 ? 14 : 0 }); const bq = eOut(k01(t, T.GOAL, T.GOAL + .28)); ball(lerp(540, 300, bq), lerp(1700, 1010, bq), lerp(60, 24, bq), t);
+  anim('keep', kf, kx, KGY, 470, { mix: .3, trail: t < T.GOAL + .5 ? 14 : 0, sw: 1.3 }); grassBurst(t, T.GOAL + .5, kx, KGY - 10); const bq = eOut(k01(t, T.GOAL, T.GOAL + .28)); ball(lerp(540, 300, bq), lerp(1700, 1010, bq), lerp(60, 24, bq), t);
   if (t > T.GOAL + .28) { ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 3; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(300, 1010, 40 + i * 18 + 30 * decay(t, T.GOAL + .28, 3, 5), 0, 7); ctx.stroke(); } }
   ctx.restore(); stamp('GOAL!', 540, 620, t, T.GOAL + .3, '#ffd200', 170); tag('AHL 1-2 NAS', 540, 800, k01(t, T.GOAL + .5, T.GOAL + .7), '#1d3f9a', 60); }
 // ---------------------------------------------------------------- SHOT 6 · CALM + SHRINK: "calm down", the crew shrinks, chain snaps, shades fall
 function calmShot(t) { ctx.save(); plate('party', t, 1.0, 1.06, T.CALM, T.MANE, 0, 0, 'saturate(.6) brightness(.8)'); haze(t, '255,220,120', .14);
   anim('pen', fk(t, [[T.CALM, 6], [T.CALM + .35, 7]]), 330, GY + 20, 980, { sw: 1.2 });
   const s = t < T.SHRINK ? 1 : lerp(1, .42, eBack(k01(t, T.SHRINK, T.SHRINK + .5))), wob = t >= T.SHRINK ? .1 * decay(t, T.SHRINK, 3, 4) : 0;
-  anim('crew', t < T.SHRINK ? 0 : 7, 800, GY + 10, 960 * s, { sy: 1 + wob, sx: 1 - wob }); shades(t, T.SHRINK + .05, 820, GY - 960 + 120); chainBits(t, T.SHRINK, 800, GY - 960 * .7);
+  if (t < T.SHRINK) anim('crew', 0, 800, GY + 10, 960 * s, {}); else anim('crew2', fk(t, [[T.SHRINK, 3], [T.SHRINK + .7, 3.2], [T.SHRINK + 1.0, 4]]), 800, GY + 10, 960 * s, { sy: 1 + wob, sx: 1 - wob }); shades(t, T.SHRINK + .05, 820, GY - 960 + 120); chainBits(t, T.SHRINK, 800, GY - 960 * .7);
   if (t > T.SHRINK + .5) tears(t, 800, GY - 960 * .42 + 70);
   ctx.restore(); bubble('CALM DOWN.', 360, 470, k01(t, T.CALM + .4, T.CALM + .6), t, '#1d3f9a', 76, 1); tag('MINI GANGSTA', 800, GY - 460, k01(t, T.SHRINK + .5, T.SHRINK + .7), '#0d7a3e', 50); }
 // ---------------------------------------------------------------- SHOT 7 · MANÉ 3-1: the keeper sits and cries
-function maneShot(t) { ctx.save(); plate('goal', t, 1.0, 1.08, T.MANE, T.WIN, 0, 80, 'brightness(.85)'); const bq = eOut(k01(t, T.MANE + .1, T.MANE + .45)); ball(lerp(1000, 720, bq), lerp(1500, 1050, bq), lerp(50, 22, bq), t);
-  anim('keep', fk(t, [[T.MANE, 6], [T.MANE + .5, 7]]), 460, GY, 700); if (t > T.MANE + .6) tears(t, 460, GY - 600);
-  ctx.restore(); stamp("MANÉ 88' · 3-1", 540, 600, t, T.MANE + .45, '#ffd200', 110); }
+function maneShot(t) { if (t < T.MANECUT) { sideStrike(t, 'nas', [[T.MANE, 0], [T.MANEKICK - .1, 0.4], [T.MANEKICK, 1], [T.MANEKICK + .2, 1.2]], T.MANEKICK, 180, 430, 820, (t - T.MANE) * 900); tag('MANÉ', 540, 560, k01(t, T.MANE + .1, T.MANE + .3), '#ffd200', 58, '#1d3f9a'); return; }
+  ctx.save(); goalView(t, T.MANEGOAL, 'keep', [[T.MANECUT, 3], [T.MANECUT + .12, 4], [T.MANECUT + .3, 5], [T.MANECUT + .5, 6], [T.MANECUT + .7, 7]], 540, 800, 300, 1000, 'brightness(.9)'); if (t > T.MANECUT + .8) tears(t, 800, KGY - 380);
+  const sq = eOut(k01(t, T.MANEGOAL + .2, T.MANEGOAL + .75)); if (sq > 0) { anim('nas', fk(t, [[T.MANEGOAL + .2, 2], [T.MANEGOAL + .75, 2.2], [T.MANEGOAL + .85, 3]]), lerp(-250, 330, sq), GY + 260, 700, { mix: .3, trail: sq < 1 ? 14 : 0 }); grassBurst(t, T.MANEGOAL + .3, lerp(-250, 330, sq) - 80, GY + 240); }
+  ctx.restore(); stamp("MANÉ 88' · 3-1", 540, 600, t, T.MANEGOAL + .15, '#ffd200', 110); }
 // ---------------------------------------------------------------- SHOT 8 · WIN: celebration with real anticipation, the jump, the shout, the lift
 function winShot(t) { ctx.save(); plate('gold', t, 1.0, 1.1, T.WIN, T.Q, 0, 0); fireworks(t, T.WIN + .1); confetti(t, T.WIN + .2, 80);
   const f = fk(t, [[T.WIN, 0], [T.WIN + .3, 1], [T.WIN + .45, 1.6], [T.WIN + .7, 2], [T.WIN + .9, 3], [T.SIU, 4], [T.SIU + .9, 4.2], [T.SIU + 1.1, 5], [T.LIFT, 5.2], [T.LIFT + .3, 6], [T.LIFT + .65, 7]]);
   const air = t > T.WIN + .5 && t < T.SIU ? Math.sin(Math.PI * k01(t, T.WIN + .5, T.SIU)) * 160 : 0, x = lerp(320, 540, eOut(k01(t, T.WIN, T.SIU)));
+  const tm = eOut(k01(t, T.LIFT - .3, T.LIFT + .2)); if (tm > 0) { anim('nas', 3 + .2 * Math.sin(t * 5), lerp(-200, 150, tm), GY, 620, { tint: 'brightness(.85)', a: tm });
+    anim('nas', 7, lerp(1300, 930, tm), GY, 600, { tint: 'brightness(.85)', a: tm * (1 - k01(t, T.SELFIE - .2, T.SELFIE + .1)) }); }
   anim('cele', f, x, GY - air, 1000, { mix: .3, trail: t < T.SIU ? 14 : 0, sw: 1.3, sha: .5 - air / 500 });
+  const mq = eOut(k01(t, T.SELFIE, T.SELFIE + .35)); if (mq > 0) { anim('crew2', 6, lerp(1250, 900, mq), GY, 430, { pop: .6 }); if (t > T.SELFIE + .5) { ctx.save(); ctx.globalAlpha = .45 * Math.max(0, 1 - (t - T.SELFIE - .5) / .1); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, H); ctx.restore(); } }
   if (t > T.SIU && t < T.SIU + 1.0) word('SIUUU!', 540, 470, spring(t, T.SIU, 2, 5), GOLD, 150);
   ctx.restore(); tag('FIRST SAUDI SUPER CUP', 540, 330, k01(t, T.LIFT + .2, T.LIFT + .4), '#1d3f9a', 54);
   // goal counter and the 2025 photo, stamped
   const n = Math.round(lerp(990, 992, k01(t, T.LIFT + .4, T.LIFT + 1.2))); tag(`CAREER GOAL ${n}`, 540, 440, k01(t, T.LIFT + .4, T.LIFT + .6), '#0b0f1e', 58, GOLD); tag('8 TO 1,000', 880, 540, k01(t, T.LIFT + 1.2, T.LIFT + 1.4), '#e0322a', 44);
-  const pq = eOut(k01(t, T.REV, T.REV + .35)); if (pq > 0) { ctx.save(); ctx.translate(lerp(-300, 190, pq), 1250); ctx.rotate(-.12); ctx.scale(.8, .8); ctx.fillStyle = '#f4efe2'; ctx.fillRect(-150, -130, 300, 260); ctx.fillStyle = '#0d7a3e'; ctx.fillRect(-130, -110, 260, 170);
-    ctx.fillStyle = '#fff'; ctx.font = `400 60px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('5-3 PENS', 0, -25); ctx.fillStyle = INK; ctx.font = `400 38px ${FONT}`; ctx.fillText('2025 FINAL', 0, 95); ctx.restore(); stamp('REVENGE', 190, 1250, t, T.REV + .35, '#e0322a', 60, -.3); } }
+  const pq = eOut(k01(t, T.REV, T.REV + .35)); if (pq > 0) { ctx.save(); ctx.translate(lerp(-300, 200, pq), 760); ctx.rotate(-.12); ctx.scale(.7, .7); ctx.globalAlpha = 1 - k01(t, T.SELFIE - .3, T.SELFIE); ctx.fillStyle = '#f4efe2'; ctx.fillRect(-150, -130, 300, 260); ctx.fillStyle = '#0d7a3e'; ctx.fillRect(-130, -110, 260, 170);
+    ctx.fillStyle = '#fff'; ctx.font = `400 60px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('5-3 PENS', 0, -25); ctx.fillStyle = INK; ctx.font = `400 38px ${FONT}`; ctx.fillText('2025 FINAL', 0, 95); ctx.restore(); if (t < T.SELFIE) stamp('REVENGE', 200, 760, t, T.REV + .35, '#e0322a', 56, -.3); }
+  bubble('ONE SELFIE, PLEASE?', 690, 1000, k01(t, T.SELFIE + .3, T.SELFIE + .45), t, '#0d7a3e', 54, 1); }
 // ---------------------------------------------------------------- Q · the two-sided question
 function qShot(t) { const sp = eOut(k01(t, T.Q, T.Q + .4)); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 952); ctx.clip(); plate('party', t, 1.1, 1.15, T.Q, T.END, 0, 0, 'brightness(.6)'); anim('crew', 7, 560, 920, 620, {}); tears(t, 560, 420); ctx.restore();
   ctx.save(); ctx.beginPath(); ctx.rect(0, 968, W, H); ctx.clip(); plate('gold', t, 1.1, 1.15, T.Q, T.END, 0, 300); anim('pen', 7, 700, 1590, 600, {}); ctx.restore();
@@ -260,12 +304,12 @@ function qShot(t) { const sp = eOut(k01(t, T.Q, T.Q + .4)); ctx.save(); ctx.begi
   tag('THE CREW', 230, 230, k01(t, T.Q + .6, T.Q + .8), '#0d7a3e', 56); tag('THE REAL ONE', 230, 1110, k01(t, T.Q + .8, T.Q + 1.0), '#ffd200', 56, '#1d3f9a'); }
 window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   window.__L = t < T.WALK ? 'night' : t < T.RUN ? 'gold' : t < T.CALM ? 'night' : 'gold';
-  if (t < T.CREW) hookShot(t); else if (t < T.POINT) crewShot(t); else if (t < T.WALK) pointShot(t); else if (t < T.RUN) walkShot(t);
+  if (t < T.REW) hookShot(t); else if (t < T.G9) rewShot(t); else if (t < T.TON) g9Shot(t); else if (t < T.POINT) tonShot(t); else if (t < T.WALK) pointShot(t); else if (t < T.RUN) walkShot(t);
   else if (t < T.PEN) runShot(t); else if (t < T.CALM) penShot(t); else if (t < T.MANE) calmShot(t); else if (t < T.WIN) maneShot(t); else if (t < T.Q) winShot(t); else qShot(t);
   // freeze-frame scratch: desaturated still of the pointing crew under the record scratch
   grade(t); swag(t); bug(t); if (t < T.Q) livePill(t);
-  whip(t, T.CREW, .2); whip(t, T.POINT, .18); flash(t, T.SCRATCH, .2, '255,240,200'); whip(t, T.RUN, .2); whip(t, T.PEN, .2); whip(t, T.RUNUP, .16);
-  flash(t, T.GOAL + .3, .2, '255,230,150'); whip(t, T.CALM, .18); flash(t, T.SHRINK, .1); whip(t, T.MANE, .18); flash(t, T.WIN, .3, '255,230,150'); whip(t, T.Q, .2);
+  whip(t, T.G9, .2); whip(t, T.G9CUT, .14); whip(t, T.TON, .2); whip(t, T.TONCUT, .14); whip(t, T.POINT, .18); flash(t, T.SCRATCH, .2, '255,240,200'); whip(t, T.RUN, .2); whip(t, T.PEN, .2); whip(t, T.EYES, .12); whip(t, T.KEEPCU, .12); whip(t, T.RUNUP, .16);
+  flash(t, T.GOAL + .3, .2, '255,230,150'); whip(t, T.CALM, .18); flash(t, T.SHRINK, .1); whip(t, T.MANE, .18); whip(t, T.MANECUT, .14); flash(t, T.WIN, .3, '255,230,150'); whip(t, T.Q, .2);
   ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
   CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1620, line: 'Follow for the next legend' }); };
 if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }

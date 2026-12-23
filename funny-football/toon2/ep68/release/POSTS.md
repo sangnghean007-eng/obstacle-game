@@ -51,14 +51,14 @@ Settings: Sound name "The Flex – Soccer 365" · Duet and Stitch on.
 Caption:
 ```
 Everyone's a gangsta… until the real gangsta arrives 😤
-Al-Ahli levelled 1-1 from the spot and the party started. Then Ronaldo won a penalty, scored it, and Mané made it 3-1. First Saudi Super Cup, career goal 992, and revenge for last year's final.
+Al-Nassr scored first, Toney levelled from the spot and Al-Ahli started the party. Then Ronaldo won a penalty, scored it, and Mané made it 3-1. First Saudi Super Cup, career goal 992, and revenge for last year's final.
 Who's the real gangsta? 👇 Follow for more 🍿
 Cartoon parody
 #ronaldo #alnassr #saudisupercup #siuuu #footballcartoon
 ```
 Alt text:
 ```
-Cartoon parody of the 2026 Saudi Super Cup final. Under purple and green lasers in a night stadium, a burly cartoon footballer in a white and green kit with sunglasses and a gold chain dances with two copies of himself while money printed 5-3 rains down; a scoreboard reads AHL 1-1 NAS 58:56 and a swag meter fills up. A record scratch stops the music and a caricature of Cristiano Ronaldo in a yellow and blue number 7 kit walks in slow motion out of a golden tunnel while the green player sweats. Ronaldo dribbles, is clipped by a green leg, flies forward in a belly-flop and a PENALTY stamp lands. A split screen shows a nervous goalkeeper in orange above and Ronaldo's power stance below; Ronaldo runs up, plants, strikes, and the keeper dives the wrong way: GOAL, 1-2. Ronaldo makes a calm-down gesture and the green player shrinks to mini size as his chain snaps and his sunglasses fall. Mané makes it 3-1 and the keeper sits and cries. Under golden fireworks Ronaldo jumps, shouts SIUUU and lifts a gold trophy; tags read FIRST SAUDI SUPER CUP, CAREER GOAL 992 and 8 TO 1,000, and a 2025 photo is stamped REVENGE. The question asks: who's the real gangsta?
+Cartoon parody of the 2026 Saudi Super Cup final. Under purple and green lasers, a burly cartoon footballer in a white and green kit with sunglasses and a gold chain dances with two copies of himself at 1-1, 58:56. The picture rewinds: a yellow-shirted Al-Nassr midfielder labelled AL-GHAMDI scores at 9 minutes while an orange keeper lands on the grass; a caricature of Ivan Toney in white and green hops, scores a penalty past a chubby purple keeper who face-plants, and shushes the crowd. Money rains as the green player boasts "WHO CAN STOP US?" until a record scratch: a caricature of Cristiano Ronaldo in a yellow number 7 kit walks out of a golden tunnel while the green player's shades slide down. Ronaldo is clipped and belly-flops, a bald moustached referee whistles and points to the spot. In the stand-off the keeper wobbles and the green crew stick out their tongues; an extreme close-up shows Ronaldo's eyes with the word FOCUS, then the sweating keeper. Ronaldo scores, 1-2. He makes a calm-down gesture; the green player's chain snaps and he shrinks into a MINI GANGSTA. A caricature of Sadio Mané scores and knee-slides, 3-1, while the keeper sits and cries. Under golden fireworks Ronaldo shouts SIUUU and lifts the trophy with Mané and Al-Ghamdi beside him; tags read FIRST SAUDI SUPER CUP, CAREER GOAL 992 and 8 TO 1,000, and a 2025 photo is stamped REVENGE. The mini gangsta walks up with his phone: ONE SELFIE, PLEASE? The question asks: who's the real gangsta?
 ```
 Pinned comment:
 ```

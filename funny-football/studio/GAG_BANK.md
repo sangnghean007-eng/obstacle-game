@@ -394,3 +394,6 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U317 | Record-scratch freeze: the meme line "...UNTIL THE REAL GANGSTA ARRIVES" kills the party music, the hero walks out of a golden tunnel in slow motion (Ep68) | meme format / sound gag | XL |
 | U318 | Money rain printed with the rivals' last win score (5-3) — their swagger is last year's result (Ep68) | hidden detail / callback | M |
 | U319 | "Calm down" shrinks the show-off to mini size: chain links pop, shades fall, tiny tears (Ep68) | reversal / visual | L |
+| U320 | Meme cold open freezes, VHS REWIND to the real opening goal, then the match plays in order (Ep68 v3) | structure / hook | M |
+| U321 | The humiliated show-off ends up begging the hero for a selfie (Ep68 v3) | reversal / payoff | L |
+| U322 | Penalty climax in steps: rivals taunt → extreme close-up FOCUS → keeper close-up NERVOUS? → strike (Ep68 v3) | tension / camera | M |

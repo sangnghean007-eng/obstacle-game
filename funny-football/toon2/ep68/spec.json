@@ -1,5 +1,5 @@
 {
- "version": "v1 (owner 23 Dec: 'Cần video nhân vật đa dạng chuyển động uyển chuyển chuyên nghiệp'): every action is a guided 8-frame drawn sequence (6 sets, 48 frames), Canva painted backgrounds, continuous commentary",
+ "version": "v3",
  "logline": "A green crew in chains and shades struts at 1-1 like they own the Super Cup final, until the real gangsta walks out of a golden tunnel, wins a penalty, scores it, says 'calm down' and shrinks them to mini size.",
  "format": "rap-video meme parody: EVERYONE'S A GANGSTA... UNTIL THE REAL GANGSTA ARRIVES, with a SWAG METER",
  "set": "party night stadium with lasers (Canva), golden tunnel with smoke (Canva), tracking stadium for the dribble, split stand-off, goal view (Canva), trophy stage with fireworks (Canva)",
@@ -7,11 +7,16 @@
  "cast": {
   "lead": "ronaldo",
   "support": [
-   "green crew #99 (original character)"
+   "green crew #99 (original character)",
+   "Ivan Toney (caricature)",
+   "Sadio Mané (caricature)",
+   "Al-Ghamdi (generic Al-Nassr midfielder, name tag only)",
+   "referee (original)",
+   "orange and purple keepers (original)"
   ]
  },
- "moment": "Saudi Super Cup final, 23 Dec 2026, Kuwait City: Al-Ahli 1-3 Al-Nassr (Toney pen 59' 1-1, Ronaldo wins and scores a penalty 2-1, Mane 88' 3-1)",
- "duration": 33.4,
+ "moment": "Saudi Super Cup final, 23 Dec 2026, Kuwait City: Al-Ahli 1-3 Al-Nassr (Al-Ghamdi 9' 0-1, Toney pen 59' 1-1, Ronaldo wins and scores a penalty 1-2, Mane 88' 1-3)",
+ "duration": 34.8,
  "beats": [
   {
    "shot": "wide",
@@ -112,19 +117,19 @@
   "sheet": "release/qa/final_sheet.jpg",
   "hook_3s": {
    "score": 9,
-   "why": "Frame one: a bald, bearded show-off in a gold chain and shades dancing with two copies under purple and green lasers, EVERYONE'S A GANGSTA... on top and a 1-1 58:56 scoreboard: the meme everyone knows, set up to be paid off."
+   "why": "Frame one: the bald, bearded show-off in a gold chain and shades dancing with two copies under lasers, EVERYONE'S A GANGSTA... and a 1-1 58:56 bug; at 2.6 s the picture freezes and REWINDS, a second hook."
   },
   "funny": {
    "score": 8,
-   "why": "Record scratch, then a slow-motion walk out of a golden tunnel while the crew sweats; a flying belly-flop for the penalty; \"CALM DOWN.\" shrinks the crew to MINI GANGSTA as the chain pops and the shades fall; the keeper sits and cries at 3-1."
+   "why": "Toney shushes the crowd over a face-planted purple keeper; the crew stick out their tongues at the penalty; extreme close-up FOCUS vs the keeper's NERVOUS? wobble; CALM DOWN snaps his chain and shrinks him; the mini gangsta ends up begging Ronaldo for a selfie."
   },
   "clear_without_sound": {
    "score": 9,
-   "why": "Real scoreboard bug (1-1 → 1-2 → 1-3, PEN, 88', FT), PENALTY! / GOAL! / MANÉ 88' stamps, the SWAG METER draining green and refilling gold, and the meme lines on screen tell it with the sound off; with sound a commentator calls every beat (18 lines)."
+   "why": "The whole match in order on the bug (0-0, 0-1 9', 1-1 59', PEN, 1-2, 1-3 88', FT) with name tags AL-GHAMDI / TONEY / RONALDO / MANÉ, the referee pointing to the spot, GOAL!/PENALTY! stamps and the swag meter rising and draining; with sound a commentator calls every beat (17 lines)."
   },
   "share": {
    "score": 9,
-   "why": "A famous meme format on the same-day Super Cup final; the crew-vs-real-one split question invites both fan bases to argue in the comments."
+   "why": "Famous meme format on the same-day final, now a full mini-match with a stand-off climax and a selfie twist; the crew-vs-real-one question splits both fan bases."
   }
  }
 }
