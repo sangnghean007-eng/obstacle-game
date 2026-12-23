@@ -1,0 +1,367 @@
+<!doctype html><html><head><meta charset="utf-8"><title>16 YEARS FOR ONE CUP</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../cta2.js"></script>
+<script>
+// Ep67 "16 YEARS FOR ONE CUP" (owner 23 Dec 2026: Messi's hard road to the World Cup, from his first World Cup match). Facts: ep67/facts.md.
+// REAL: 2006 debut goal at 18 (6-0) then benched as Germany won on penalties; 2010 0-4 Germany, no goals; 2014 final 0-1 (113'), Golden Ball;
+// 2018 3-4 France in the last 16; 2022 lost game one to Saudi Arabia, then 3-3 v France and 4-2 on penalties, champion at 35.
+// INVENTED (cartoon): the trophy is a mascot with a face, arms and legs that runs away from him, teases, flies, rides a rocket, hides in a glass box,
+// and finally jumps into his arms. The trophy is drawn in code (owner 23 Dec: "Làm cúp wc cho đúng kìa"): spiral golden body, globe, two green bands.
+// Messi looks different each tournament (owner 23 Dec: "Nếu từ 2006 thì phải khác nhau"): 18 long hair #19 → 23 clean-shaven → 27 stubble + armband → 31 dark beard → 35 red beard.
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d'); window.ctx = ctx;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIn = k => clamp(k) ** 2;
+const eIO = k => { k = clamp(k); return k * k * (3 - 2 * k); }, eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+const k01 = (t, a, b) => clamp((t - a) / (b - a)), decay = (t, a, f = 9, d = 6) => t >= a ? Math.exp(-(t - a) * d) * Math.sin((t - a) * f * 6.2832) : 0;
+const FONT = '"Bangers","Impact",sans-serif', INK = '#15110d', GOLD = '#ffcf3a', SKY = '#75aadb', RED = '#e0322a';
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+// ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
+const T = { HOOK: 0, Y06: 2.8, GOAL06: 3.5, BENCH06: 5.0, Y10: 7.4, SCORE10: 8.9, Y14: 10.6, REACH14: 11.5, GOTZE: 12.6, STARE14: 13.3, WALK14: 14.7,
+  Y18: 16.4, ROCKET: 17.1, OUT18: 18.0, Y22: 19.6, SAUDI: 19.9, LAST: 21.2, FINAL: 22.4, PENS: 23.8, WIN: 25.2, HUG: 25.9, LIFT: 27.4, Q: 29.6, END: 34.0 };
+window.T = T; window.DURATION = T.END;
+// ---------------------------------------------------------------- images
+const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
+const jobs = [];
+for (const n of ['a10_head', 'a10_kick', 'a10_run', 'a10_walk', 'a14_reach', 'a14_run', 'a14_stare', 'a14_walk', 'a18_head', 'a18_hips', 'a18_kneel', 'a18_run', 'm_bench', 'm_cry', 'm_head', 'm_jump', 'm_kick',
+  'm_point', 'm_reach', 'm_run', 'm_shock', 'm_slide', 'm_tired', 'm_walk', 'm_wide', 'm_yes', 'y_bench', 'y_cry', 'y_kick', 'y_run', 'y_shock', 'y_yes']) jobs.push(load(n, `../cast/messi67/cut/${n}.png`));
+{ const f = new FontFace('Bangers', 'url(../fonts/bangers.woff2)'); document.fonts.add(f); jobs.push(f.load().catch(() => null)); }
+window.CAST_READY = Promise.all([...jobs]).then(() => document.fonts.load('40px Bangers'));
+
+// ---------------------------------------------------------------- sprites lit by the stadium (no pasted look: relight, rim, AO, contact shadow, body acting)
+const LIGHTS = {
+  night: { top: 'rgba(170,200,255,.16)', bot: 'rgba(10,20,40,.30)', rim: 'rgba(220,235,255,.9)', rdx: 6, rdy: 5, ao: 'rgba(5,15,10,.45)' },
+  dusk:  { top: 'rgba(255,190,120,.18)', bot: 'rgba(40,16,10,.30)', rim: 'rgba(255,190,110,.9)', rdx: -6, rdy: 5, ao: 'rgba(20,10,5,.45)' },
+  gold:  { top: 'rgba(255,230,150,.18)', bot: 'rgba(60,30,60,.25)', rim: 'rgba(255,225,140,.95)', rdx: 0, rdy: 7, ao: 'rgba(30,10,20,.4)' } };
+const LIT = {};
+function lit(k) { const L = window.__L || 'night', key = k + '|' + L; if (LIT[key]) return LIT[key]; const im = IM[k]; if (!im) return null; const lt = LIGHTS[L];
+  const w = im.width, h = im.height, mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+  const [c, g] = mk(); g.drawImage(im, 0, 0);
+  g.globalCompositeOperation = 'source-atop'; const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, lt.top); gr.addColorStop(.55, 'rgba(0,0,0,0)'); gr.addColorStop(1, lt.bot); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const ao = g.createLinearGradient(0, h * .84, 0, h); ao.addColorStop(0, 'rgba(0,0,0,0)'); ao.addColorStop(1, lt.ao); g.fillStyle = ao; g.fillRect(0, h * .8, w, h * .2);
+  const [e, eg] = mk(); eg.drawImage(im, 0, 0); eg.globalCompositeOperation = 'source-in'; eg.fillStyle = lt.rim; eg.fillRect(0, 0, w, h);
+  eg.globalCompositeOperation = 'destination-out'; eg.drawImage(im, lt.rdx, lt.rdy);
+  g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .7; g.drawImage(e, 0, 0); g.globalAlpha = 1;
+  return LIT[key] = c; }
+function cshadow(x, y, w, a = .5) { ctx.save(); ctx.translate(x, y); ctx.scale(1, .18); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, w); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.6, `rgba(0,0,0,${a * .45})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, w, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+const HITS = () => [T.GOAL06, T.SCORE10, T.GOTZE, T.ROCKET, T.SAUDI, T.WIN];
+// bottom-centre (x, y), height h; o: {flip, rot, a, wob, t0 pop-in, sob, lean, run, noshadow}
+function spr(k, x, y, h, o = {}) { const im = lit(k); if (!im) return; const w = h * im.width / im.height, t = window.__T || 0, ph = (k.charCodeAt(2) * 1.7 + k.length) % 6.28, wob = o.wob ?? 1;
+  let jig = 0; for (const ti of HITS()) jig += Math.abs(decay(t, ti, 3, 4)) * (t >= ti ? 1 : 0);
+  let sx = 1, sy = 1, rot = (o.rot || 0) + wob * (.016 * Math.sin(t * 1.6 + ph) + (o.lean || 0) * Math.sin(t * 2.2 + ph)), dy = 0;
+  const br = Math.sin(t * 3 + ph); sy *= 1 + .02 * wob * br; sx *= 1 - .01 * wob * br;
+  if (o.run) { const s = Math.sin(t * 15 + ph); dy -= Math.abs(s) * h * .035; rot += .03 * s; sy *= 1 + .03 * Math.abs(s); }
+  if (o.sob) { const sb = Math.max(0, Math.sin(t * 15 + ph)); sy *= 1 - .03 * sb; dy += 5 * sb; rot += .012 * Math.sin(t * 7.5); }
+  sy *= 1 - .07 * jig * Math.cos(t * 30); sx *= 1 + .05 * jig * Math.cos(t * 30);
+  let a = o.a ?? 1;
+  if (o.t0 !== undefined) { const q = t - o.t0; if (q < 0) return; const sp = q < .5 ? Math.exp(-q * 9) * Math.cos(q * 28) : 0; sy *= clamp(q / .12) * (1 + .18 * sp); sx *= clamp(q / .12) * (1 - .12 * sp); a *= clamp(q / .08); }
+  if (!o.noshadow) cshadow(x, y - 4, w * .42);
+  ctx.save(); ctx.translate(x, y + dy); ctx.rotate(rot); ctx.scale((o.flip ? -1 : 1) * sx, sy); ctx.globalAlpha *= a; ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore(); }
+
+// ---------------------------------------------------------------- THE CUP (code-drawn World Cup trophy mascot)
+// local units: base bottom at y=0, globe top at y≈-104; legs hang to y=+20. h = drawn height of the trophy without legs.
+// o: face (smile|cheeky|tongue|laugh|shock|tears|yawn|shy|sleep), arms (hips|wave|up|hug|belly|reach|tongue), legs (stand|run|jump|sit), look (-1..1 eye direction),
+//    wings, rocket, box, flip, rot, a, t0 (pop-in)
+function goldGrad(g, x0, x1) { const gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, '#7a4a00'); gr.addColorStop(.28, '#e0a21a'); gr.addColorStop(.48, '#fff0a0'); gr.addColorStop(.62, '#ffd23a'); gr.addColorStop(1, '#8a5600'); return gr; }
+function cup(x, y, h, o = {}) { const t = window.__T || 0, s = h / 104; let a = o.a ?? 1, pop = 1;
+  if (o.t0 !== undefined) { const q = t - o.t0; if (q < 0) return; pop = clamp(q / .12) * (1 + (q < .5 ? .18 * Math.exp(-q * 9) * Math.cos(q * 28) : 0)); a *= clamp(q / .08); }
+  const run = o.legs === 'run', ph = t * 16, bob = run ? -Math.abs(Math.sin(ph)) * 6 : o.legs === 'jump' ? -Math.abs(Math.sin(t * 7)) * 22 : Math.sin(t * 3) * 1.2;
+  if (!o.noshadow) cshadow(x, y + 20 * s, 34 * s, .45);
+  ctx.save(); ctx.translate(x, y + bob * s); ctx.rotate((o.rot || 0) + (run ? .06 * Math.sin(ph) : 0)); ctx.scale((o.flip ? -1 : 1) * s * pop, s * (2 - pop)); ctx.globalAlpha *= a; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const LW = 2.6;
+  if (o.rocket) rocket(t);
+  if (o.wings) for (const sd of [-1, 1]) { const f = Math.sin(t * 18) * .35; ctx.save(); ctx.translate(sd * 14, -62); ctx.rotate(sd * (-.3 + f)); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = LW;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(sd * 34, -26, sd * 50, -6); ctx.quadraticCurveTo(sd * 40, 0, sd * 44, 8); ctx.quadraticCurveTo(sd * 30, 10, sd * 32, 18); ctx.quadraticCurveTo(sd * 16, 16, 0, 8); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  // legs + sneakers
+  if (o.legs !== 'none') for (const sd of [-1, 1]) { let ang = 0, lift = 0;
+    if (run) { ang = Math.sin(ph + (sd > 0 ? 0 : Math.PI)) * .7; } else if (o.legs === 'sit') { ang = sd * 1.2; } else if (o.legs === 'jump') { ang = sd * .35; lift = -3; } else if (o.dance) ang = Math.sin(t * 9 + sd) * .4;
+    ctx.save(); ctx.translate(sd * 8, -1 + lift); ctx.rotate(ang); ctx.strokeStyle = INK; ctx.lineWidth = 7.5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 15); ctx.stroke(); ctx.strokeStyle = '#d9a520'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 15); ctx.stroke();
+    ctx.fillStyle = '#1f6b3a'; ctx.strokeStyle = INK; ctx.lineWidth = LW; ctx.beginPath(); ctx.roundRect(-5 + sd * 2, 13, 14, 8, 4); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.fillRect(-4 + sd * 2, 18, 12, 2.4); ctx.restore(); }
+  // base: gold drum with two malachite bands
+  ctx.fillStyle = goldGrad(ctx, -20, 20); ctx.strokeStyle = INK; ctx.lineWidth = LW; ctx.beginPath(); ctx.moveTo(-20, 0); ctx.quadraticCurveTo(-21, -10, -16, -20); ctx.quadraticCurveTo(0, -23, 16, -20); ctx.quadraticCurveTo(21, -10, 20, 0); ctx.quadraticCurveTo(0, 2, -20, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+  for (const [y0, y1] of [[-3, -7.5], [-11.5, -16]]) { const gg = ctx.createLinearGradient(-18, 0, 18, 0); gg.addColorStop(0, '#06361d'); gg.addColorStop(.45, '#1d8a4c'); gg.addColorStop(.55, '#3fb36e'); gg.addColorStop(1, '#06361d'); ctx.fillStyle = gg; ctx.fillRect(-19.4 + (-y1) * .12, y1, 38.8 - (-y1) * .24, y0 - y1);
+    ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 1; ctx.strokeRect(-19.4 + (-y1) * .12, y1, 38.8 - (-y1) * .24, y0 - y1); ctx.strokeStyle = 'rgba(120,230,160,.45)'; ctx.beginPath(); for (let i = 0; i < 5; i++) { ctx.moveTo(-15 + i * 7, y1 + 1); ctx.quadraticCurveTo(-12 + i * 7, (y0 + y1) / 2, -15 + i * 7 + 3, y0 - 1); } ctx.stroke(); }
+  // spiral body: narrow waist flaring up into the hands that hold the globe
+  const body = new Path2D(); body.moveTo(-14, -20); body.bezierCurveTo(-5, -28, -4, -38, -9, -48); body.bezierCurveTo(-15, -58, -27, -64, -23, -78); body.quadraticCurveTo(-20, -88, -12, -93); body.quadraticCurveTo(-8, -84, -4, -83);
+  body.lineTo(4, -83); body.quadraticCurveTo(8, -84, 12, -93); body.quadraticCurveTo(20, -88, 23, -78); body.bezierCurveTo(27, -64, 15, -58, 9, -48); body.bezierCurveTo(4, -38, 5, -28, 14, -20); body.closePath();
+  ctx.fillStyle = goldGrad(ctx, -26, 26); ctx.fill(body); ctx.strokeStyle = INK; ctx.lineWidth = LW; ctx.stroke(body);
+  ctx.save(); ctx.clip(body); ctx.strokeStyle = 'rgba(120,70,0,.75)'; ctx.lineWidth = 2.2;      // the two spiralling figures
+  ctx.beginPath(); ctx.moveTo(-12, -24); ctx.bezierCurveTo(10, -34, -10, -50, 6, -62); ctx.bezierCurveTo(16, -70, 4, -78, 14, -84); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(12, -24); ctx.bezierCurveTo(-10, -34, 10, -50, -6, -62); ctx.bezierCurveTo(-16, -70, -4, -78, -14, -84); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,220,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-3, -26); ctx.bezierCurveTo(1, -40, -4, -55, -1, -66); ctx.stroke(); ctx.restore();
+  // globe
+  const gy = -97, gr = 15; const gg = ctx.createRadialGradient(-5, gy - 6, 2, 0, gy, gr); gg.addColorStop(0, '#fff6c0'); gg.addColorStop(.5, '#f2c02a'); gg.addColorStop(1, '#8a5600');
+  ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, gy, gr, 0, 7); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = LW; ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.arc(0, gy, gr - 1, 0, 7); ctx.clip(); const sp = (t * .6) % 1;           // continents turn slowly
+  ctx.fillStyle = 'rgba(140,85,0,.65)'; for (let i = 0; i < 4; i++) { const cx = -gr + ((i * .5 + sp) % 2) * gr * 1.4 - 4, cy = gy - 6 + (i % 2) * 9; ctx.beginPath(); ctx.ellipse(cx, cy, 5 + i, 3 + (i % 2) * 2, i, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(120,70,0,.5)'; ctx.lineWidth = .8; ctx.beginPath(); ctx.ellipse(0, gy, gr, 4, 0, 0, 7); ctx.moveTo(0, gy - gr); ctx.ellipse(0, gy, 6, gr, 0, 0, 7); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.ellipse(-6, gy - 7, 4, 2.4, -.6, 0, 7); ctx.fill();
+  for (const sd of [-1, 1]) { ctx.fillStyle = goldGrad(ctx, -26, 26); ctx.strokeStyle = INK; ctx.lineWidth = LW; ctx.beginPath(); ctx.moveTo(sd * 23, -78); ctx.quadraticCurveTo(sd * 20, -88, sd * 12, -93); ctx.quadraticCurveTo(sd * 9, -90, sd * 13, -84); ctx.quadraticCurveTo(sd * 17, -80, sd * 18, -76); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  // arms
+  const arm = (sd, ang, len, glove = true) => { ctx.save(); ctx.translate(sd * 9, -56); ctx.rotate(ang); ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(sd * len, 0); ctx.stroke(); ctx.strokeStyle = '#e8b228'; ctx.lineWidth = 3.4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(sd * len, 0); ctx.stroke();
+    if (glove) { ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sd * (len + 3), 0, 5.2, 0, 7); ctx.fill(); ctx.stroke(); } ctx.restore(); };
+  const A = o.arms || 'hips';
+  if (A === 'hips') { arm(-1, .9, 9); arm(1, -.9, 9); }
+  else if (A === 'wave') { arm(-1, .9, 9); arm(1, -1.2 + .45 * Math.sin(t * 14), 16); }
+  else if (A === 'up') { arm(-1, 1.0 + .15 * Math.sin(t * 9), 16); arm(1, -1.0 - .15 * Math.sin(t * 9), 16); }
+  else if (A === 'hug') { arm(-1, .2 + .1 * Math.sin(t * 6), 18); arm(1, -.2 - .1 * Math.sin(t * 6), 18); }
+  else if (A === 'belly') { arm(-1, -.7, 9); arm(1, .7, 9); }
+  else if (A === 'run') { const r = Math.sin(ph) * .8; arm(-1, -.4 + r, 13); arm(1, .4 + r, 13); }
+  else if (A === 'tongue') { arm(-1, .45, 14); arm(1, -.45, 14); }
+  else if (A === 'cheeks') { arm(-1, .25, 10); arm(1, -.25, 10); }
+  // face
+  const fy = -60, look = (o.look || 0) * 2.4, F = o.face || 'smile';
+  if (F === 'sleep' || F === 'laugh' || F === 'yawn') { ctx.strokeStyle = INK; ctx.lineWidth = 2; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(sd * 5, fy - 4, 3, F === 'sleep' ? 0 : Math.PI, F === 'sleep' ? Math.PI : 0); ctx.stroke(); } }
+  else { const blink = Math.sin(t * 2.1 + x) > .985 ? .15 : 1; for (const sd of [-1, 1]) { ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.ellipse(sd * 5, fy - 4, 3.6, 5 * blink * (F === 'shock' ? 1.2 : 1), 0, 0, 7); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(sd * 5 + look, fy - 3.4, F === 'shock' ? 1.4 : 2.1, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sd * 5 + look + .7, fy - 4.6, .7, 0, 7); ctx.fill(); } }
+  if (F === 'cheeky' || F === 'tongue') { ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(-6.5, fy - 10.5); ctx.lineTo(-2.5, fy - 9); ctx.moveTo(6.5, fy - 10.5); ctx.lineTo(2.5, fy - 9); ctx.stroke(); }
+  ctx.fillStyle = '#5a1608'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.beginPath();
+  if (F === 'smile' || F === 'cheeky' || F === 'shy') { ctx.moveTo(-4.5, fy + 3); ctx.quadraticCurveTo(0, fy + 8, 4.5, fy + 3); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  else if (F === 'tongue') { ctx.arc(0, fy + 4, 3.5, 0, Math.PI); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ff6f8a'; ctx.beginPath(); ctx.ellipse(0, fy + 8 + Math.sin(t * 20), 2.6, 3.4, 0, 0, 7); ctx.fill(); ctx.stroke(); }
+  else if (F === 'laugh' || F === 'tears') { ctx.moveTo(-6, fy + 1.5); ctx.quadraticCurveTo(0, fy + 13 + Math.sin(t * 22), 6, fy + 1.5); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#ff6f8a'; ctx.beginPath(); ctx.ellipse(0, fy + 7, 3, 1.8, 0, 0, 7); ctx.fill(); }
+  else if (F === 'shock' || F === 'yawn') { ctx.ellipse(0, fy + 5, 3, F === 'yawn' ? 5.5 : 4.2, 0, 0, 7); ctx.fill(); ctx.stroke(); }
+  else if (F === 'sleep') { ctx.moveTo(-2, fy + 4); ctx.lineTo(2, fy + 4); ctx.stroke(); }
+  if (F === 'shy' || F === 'tears' || F === 'laugh') { ctx.fillStyle = 'rgba(255,90,90,.45)'; for (const sd of [-1, 1]) { ctx.beginPath(); ctx.ellipse(sd * 9, fy + 1, 3, 1.8, 0, 0, 7); ctx.fill(); } }
+  if (F === 'tears') for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { const q = (t * 2.2 + i / 3) % 1; ctx.fillStyle = `rgba(120,200,255,${1 - q})`; ctx.beginPath(); ctx.arc(sd * (7 + q * 10), fy - 1 + q * 16, 1.6, 0, 7); ctx.fill(); }
+  if (o.box) { ctx.fillStyle = 'rgba(190,230,255,.22)'; ctx.strokeStyle = 'rgba(230,245,255,.95)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.rect(-34, -122, 68, 144); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-34, -122); ctx.lineTo(-24, -132); ctx.lineTo(44, -132); ctx.lineTo(34, -122); ctx.moveTo(44, -132); ctx.lineTo(44, 12); ctx.lineTo(34, 22); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-26, -100); ctx.lineTo(-14, -112); ctx.moveTo(-26, -84); ctx.lineTo(-8, -102); ctx.stroke(); }
+  ctx.restore(); }
+function rocket(t) { ctx.save(); ctx.translate(0, 26); ctx.rotate(-Math.PI / 2); ctx.translate(-10, 0); ctx.fillStyle = '#e0322a'; ctx.strokeStyle = INK; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(-40, -6); ctx.lineTo(34, -6); ctx.quadraticCurveTo(54, 2, 34, 10); ctx.lineTo(-40, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.fillRect(-20, -6, 18, 16); ctx.strokeRect(-20, -6, 18, 16); ctx.fillStyle = '#7fd0ff'; ctx.beginPath(); ctx.arc(20, 2, 4.5, 0, 7); ctx.fill(); ctx.stroke();
+  const fl = 18 + 8 * Math.sin(t * 40); const g = ctx.createLinearGradient(-40, 0, -40 - fl * 2, 0); g.addColorStop(0, '#fff3a0'); g.addColorStop(.4, '#ffa020'); g.addColorStop(1, 'rgba(255,60,0,0)'); ctx.fillStyle = g;
+  ctx.beginPath(); ctx.moveTo(-40, -4); ctx.quadraticCurveTo(-40 - fl * 2, 2, -40, 8); ctx.fill(); ctx.restore(); }
+
+// ---------------------------------------------------------------- stadium sets (one per tournament), crowd pre-rendered, parallax scroll
+const THEMES = {
+  y06: { s0: '#08122e', s1: '#1c3a72', stand: '#1a2240', ad: ['#e8e8e8', '#1e6fd9', '#d92e2e'], pitch: ['#2f8f3a', '#2a8034'], L: 'night', fans: ['#75aadb', '#fff', '#d22', '#ffd23f', '#222'] },
+  y10: { s0: '#2a1030', s1: '#e07b3a', stand: '#3a1e1a', ad: ['#ffd23f', '#1b7a3a', '#e8e8e8'], pitch: ['#3b8f33', '#347f2d'], L: 'dusk', fans: ['#75aadb', '#fff', '#ffd23f', '#111', '#1b7a3a'] },
+  y14: { s0: '#062a2e', s1: '#1f6e7a', stand: '#13363a', ad: ['#ffd23f', '#e8e8e8', '#0c7a4a'], pitch: ['#2e8a3c', '#287a35'], L: 'night', fans: ['#75aadb', '#fff', '#ffd23f', '#111', '#e8e8e8'] },
+  y18: { s0: '#0b0a24', s1: '#3a2a6a', stand: '#1c1836', ad: ['#e8e8e8', '#c8102e', '#1e3a8a'], pitch: ['#2f8a3c', '#2a7c36'], L: 'night', fans: ['#75aadb', '#fff', '#1e3a8a', '#c8102e', '#ddd'] },
+  y22: { s0: '#1a0a2a', s1: '#6a2a5a', stand: '#2a1430', ad: ['#8a1538', '#ffd23f', '#e8e8e8'], pitch: ['#2f8f3a', '#2a8034'], L: 'gold', fans: ['#75aadb', '#fff', '#75aadb', '#fff', '#8a1538'] } };
+const CROWD = {};
+function crowdCanvas(key) { if (CROWD[key]) return CROWD[key]; const th = THEMES[key], c = document.createElement('canvas'); c.width = 2160; c.height = 560; const g = c.getContext('2d');
+  g.fillStyle = th.stand; g.fillRect(0, 0, 2160, 560);
+  for (let row = 0; row < 14; row++) { const y = 30 + row * 38; g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, y + 22, 2160, 6);
+    for (let i = 0; i < 120; i++) { const x = i * 18 + (row % 2) * 9 + rnd(row * 200 + i) * 6, col = th.fans[Math.floor(rnd(row * 300 + i) * th.fans.length)];
+      g.fillStyle = col; g.beginPath(); g.ellipse(x, y + 14, 7, 9, 0, 0, 7); g.fill(); g.fillStyle = '#e6b894'; g.beginPath(); g.arc(x, y + 2, 5, 0, 7); g.fill(); } }
+  for (let i = 0; i < 9; i++) { const x = 120 + i * 240, y = 90 + rnd(i + 900) * 300; g.fillStyle = i % 2 ? '#75aadb' : '#fff'; g.fillRect(x, y, 120, 46); g.fillStyle = '#75aadb'; g.fillRect(x, y + 15, 120, 16); }    // flags
+  return CROWD[key] = c; }
+const HORIZON = 1010;
+// set dressing that makes every tournament its own place (owner 23 Dec: "đa dạng hóa video đi đừng nhàm chán một màu")
+function sunset(t) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(540, 560, 40, 540, 560, 700); g.addColorStop(0, 'rgba(255,200,90,.95)'); g.addColorStop(.18, 'rgba(255,140,50,.6)'); g.addColorStop(1, 'rgba(255,80,20,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = 'rgba(255,210,120,.9)'; ctx.beginPath(); ctx.arc(540, 560, 120, 0, 7); ctx.fill();
+  ctx.fillStyle = 'rgba(40,10,10,.55)'; ctx.fillRect(0, 0, W, 330); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(255,150,80,.35)'; ctx.fillRect(0, HORIZON, W, H); ctx.restore(); }
+function snow(t, scroll = 0) { ctx.save(); for (let i = 0; i < 120; i++) { const q = (t * (.08 + .06 * rnd(i)) + rnd(i + 5)) % 1, x = ((rnd(i + 9) * W - scroll * (.6 + rnd(i)) * .5 + 30 * Math.sin(t + i)) % W + W) % W, y = q * H, r = 2 + 6 * rnd(i + 2);
+  ctx.fillStyle = `rgba(255,255,255,${.5 + .4 * rnd(i + 3)})`; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } ctx.fillStyle = 'rgba(230,240,255,.5)'; ctx.fillRect(0, HORIZON + 60, W, 20); ctx.restore(); }
+function heat(t) { ctx.save(); const g = ctx.createLinearGradient(0, 300, 0, H); g.addColorStop(0, 'rgba(255,190,90,.0)'); g.addColorStop(.5, 'rgba(255,180,80,.30)'); g.addColorStop(1, 'rgba(255,160,50,.38)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 10; i++) { const y = HORIZON - 30 + i * 9, a = .06 + .04 * Math.sin(t * 6 + i); ctx.fillStyle = `rgba(255,240,200,${a})`; ctx.fillRect(0, y + 3 * Math.sin(t * 8 + i * 2), W, 4); } ctx.restore(); }
+// 2014 museum stage: black, two spotlights, floating dust
+function museum(t, fx) { ctx.fillStyle = '#05060c'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#10121c'; ctx.fillRect(0, GY - 40, W, H);
+  for (const [x, w] of fx) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createLinearGradient(x, 0, x, GY); g.addColorStop(0, 'rgba(180,210,255,.0)'); g.addColorStop(1, 'rgba(180,210,255,.22)'); ctx.fillStyle = g;
+    ctx.beginPath(); ctx.moveTo(x - 40, 0); ctx.lineTo(x + 40, 0); ctx.lineTo(x + w, GY + 20); ctx.lineTo(x - w, GY + 20); ctx.fill(); const p = ctx.createRadialGradient(x, GY + 10, 10, x, GY + 10, w * 1.2); p.addColorStop(0, 'rgba(200,220,255,.35)'); p.addColorStop(1, 'rgba(200,220,255,0)');
+    ctx.fillStyle = p; ctx.save(); ctx.translate(x, GY + 10); ctx.scale(1, .2); ctx.translate(-x, -GY - 10); ctx.beginPath(); ctx.arc(x, GY + 10, w * 1.2, 0, 7); ctx.fill(); ctx.restore(); ctx.restore(); }
+  for (let i = 0; i < 30; i++) { const x = rnd(i) * W + 20 * Math.sin(t * .5 + i), y = 200 + ((rnd(i + 3) * 1300 + t * 15) % 1300); ctx.fillStyle = `rgba(220,230,255,${.2 + .3 * rnd(i + 7)})`; ctx.beginPath(); ctx.arc(x, y, 2 + 2 * rnd(i), 0, 7); ctx.fill(); } }
+// 2006 dugout: perspex roof arc + seat backs framing a close-up
+function dugout(t) { ctx.save(); ctx.fillStyle = 'rgba(150,190,255,.30)'; ctx.strokeStyle = 'rgba(230,240,255,.9)'; ctx.lineWidth = 22; ctx.beginPath(); ctx.moveTo(-50, 1000); ctx.quadraticCurveTo(540, 520, W + 50, 1000); ctx.lineTo(W + 50, -10); ctx.lineTo(-50, -10); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, 120); for (let i = 0; i < 6; i++) { ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(100 + i * 180, 0); ctx.lineTo(60 + i * 190, 900); ctx.stroke(); }
+  ctx.fillStyle = '#122a5a'; ctx.fillRect(0, GY - 120, W, 30); ctx.restore(); }
+
+function stadium(t, key, scroll = 0, o = {}) { const th = THEMES[key];
+  const g = ctx.createLinearGradient(0, 0, 0, 520); g.addColorStop(0, th.s0); g.addColorStop(1, th.s1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, HORIZON);
+  // roof + floodlights
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.moveTo(0, 300); ctx.quadraticCurveTo(540, 210, W, 300); ctx.lineTo(W, 330); ctx.quadraticCurveTo(540, 245, 0, 330); ctx.fill();
+  for (let i = 0; i < 4; i++) { const lx = 120 + i * 280, ly = 250 - (i === 1 || i === 2 ? 30 : 0), fl = .85 + .15 * Math.sin(t * 7 + i * 3);
+    const lg = ctx.createRadialGradient(lx, ly, 4, lx, ly, 260); lg.addColorStop(0, `rgba(255,255,240,${.9 * fl})`); lg.addColorStop(.12, `rgba(255,250,220,${.35 * fl})`); lg.addColorStop(1, 'rgba(255,250,220,0)'); ctx.fillStyle = lg; ctx.fillRect(lx - 260, ly - 260, 520, 520);
+    ctx.fillStyle = '#fff'; ctx.fillRect(lx - 36, ly - 8, 72, 16); }
+  // crowd (parallax, bouncing)
+  const cc = crowdCanvas(key), off = ((scroll * .35) % 1080 + 1080) % 1080, jump = Math.abs(Math.sin(t * 6)) * 6 * (o.hype ?? 1);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 330, W, HORIZON - 380); ctx.clip(); ctx.drawImage(cc, -off, 350 - jump, 2160, 560); ctx.drawImage(cc, 2160 - off, 350 - jump, 2160, 560); ctx.restore();
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(0, 330, W, HORIZON - 380);
+  if (o.flash) for (let i = 0; i < 18; i++) { if (rnd(i + Math.floor(t * 12) * 31) > .7) { ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(rnd(i * 7 + Math.floor(t * 12)) * W, 380 + rnd(i * 3) * 500, 4, 0, 7); ctx.fill(); } }
+  // ad boards
+  const ao = ((scroll * .7) % 360 + 360) % 360; for (let i = -1; i < 5; i++) { ctx.fillStyle = th.ad[(i + 3) % 3]; ctx.fillRect(i * 360 - ao, HORIZON - 52, 356, 52); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fillRect(i * 360 - ao + 30, HORIZON - 36, 120, 18); }
+  ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(0, HORIZON - 4, W, 4);
+  // pitch: perspective mowing stripes that slide with the run
+  const pg = ctx.createLinearGradient(0, HORIZON, 0, H); pg.addColorStop(0, th.pitch[1]); pg.addColorStop(1, th.pitch[0]); ctx.fillStyle = pg; ctx.fillRect(0, HORIZON, W, H - HORIZON);
+  const so = ((scroll) % 240 + 240) % 240; ctx.fillStyle = 'rgba(255,255,255,.07)';
+  for (let i = -6; i < 10; i += 2) { const x0 = 540 + (i * 120 - so - 540) * .55, x1 = x0 + 66, b0 = 540 + (i * 120 - so - 540) * 1.9, b1 = b0 + 228; ctx.beginPath(); ctx.moveTo(x0, HORIZON); ctx.lineTo(x1, HORIZON); ctx.lineTo(b1, H); ctx.lineTo(b0, H); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, HORIZON + 70); ctx.lineTo(W, HORIZON + 70); ctx.stroke();
+  if (key === 'y10') sunset(t); if (key === 'y22' && o.heat) heat(t); }
+// floodlight bloom + grain + vignette; foreground crowd heads parallax
+let GRAIN = null; function grade(t) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const L = window.__L, tint = { night: 'rgba(90,130,255,.30)', dusk: 'rgba(255,140,60,.30)', gold: 'rgba(255,200,90,.32)' }[L]; ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = tint; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over'; const v = ctx.createRadialGradient(540, 900, 420, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  if (!GRAIN) { GRAIN = document.createElement('canvas'); GRAIN.width = GRAIN.height = 256; const g = GRAIN.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const n = 128 + (rnd(i * .37) - .5) * 120; d.data[i] = d.data[i + 1] = d.data[i + 2] = n; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }
+  const f = Math.floor(t * 24); ctx.globalAlpha = .05; ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = ctx.createPattern(GRAIN, 'repeat'); ctx.translate(-(rnd(f) * 256), -(rnd(f + 1) * 256)); ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore(); }
+function fgHeads(t, scroll = 0, col = '#0a0d18') { ctx.save(); ctx.fillStyle = col; const off = ((scroll * 1.3) % 200 + 200) % 200;
+  for (let i = -1; i < 8; i++) { const x = i * 200 - off + 60 * rnd(i + 40), y = H - 40 + 14 * Math.sin(t * 5 + i), r = 70 + 20 * rnd(i + 3); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.fillRect(x - r * 1.3, y + r * .5, r * 2.6, 200); } ctx.restore(); }
+function cam(t, t0, t1, z0 = 1.02, z1 = 1.08, fx = 540, fy = 1200) { const q = eIO(k01(t, t0, t1)), z = lerp(z0, z1, q), dx = 7 * Math.sin(t * .9 + t0) + 3 * Math.sin(t * 2.3), dy = 6 * Math.sin(t * .7 + 1.3 * t0);
+  ctx.translate(fx + dx, fy + dy); ctx.scale(z, z); ctx.translate(-fx, -fy); }
+function speedLines(t, a = .5) { ctx.save(); for (let i = 0; i < 16; i++) { const y = 1080 + rnd(i) * 700, x = W - ((t * 2600 + rnd(i + 5) * W) % (W + 400)); ctx.fillStyle = `rgba(255,255,255,${a * rnd(i + 9)})`; ctx.fillRect(x, y, 160 + 200 * rnd(i + 2), 4); } ctx.restore(); }
+function dust(t, x, y, t0, n = 6) { for (let i = 0; i < n; i++) { const q = ((t - t0) * 1.6 + i / n) % 1; ctx.fillStyle = `rgba(220,240,200,${(1 - q) * .45})`; ctx.beginPath(); ctx.arc(x - q * 140 - i * 6, y - q * 40 * rnd(i), 8 + q * 22, 0, 7); ctx.fill(); } }
+function confetti(t, t0, n = 70) { if (t < t0) return; for (let i = 0; i < n; i++) { const q = (t - t0) * (.25 + .2 * rnd(i)) + rnd(i + 3), y = (q % 1) * (H + 100) - 50, x = rnd(i + 7) * W + 40 * Math.sin(t * 2 + i);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * 4 + i); ctx.fillStyle = ['#75aadb', '#fff', '#ffd23f'][i % 3]; ctx.fillRect(-8, -4, 16, 8); ctx.restore(); } }
+// ---------------------------------------------------------------- text
+function word(s, x, y, k, col, size, rot = -.05) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = size / 6; ctx.strokeStyle = '#fff'; ctx.strokeText(s, 0, 0); ctx.lineWidth = size / 16; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); }
+function band(s, y, k, col = GOLD, size = 92) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k * 2); ctx.fillStyle = 'rgba(8,10,22,.78)'; ctx.fillRect(0, y - size * .85, W, size * 1.7); ctx.restore(); word(s, 540, y, k, col, size, -.025); }
+function tag(s, x, y, k, col, size = 54, fg = '#fff') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`;
+  const tw = ctx.measureText(s).width + 44; ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-tw / 2, -size * .7, tw, size * 1.4, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 4); ctx.restore(); }
+function bubble(txt, x, y, k, t, col = INK, size = 66, tail = -1) { if (k <= 0) return; ctx.save(); ctx.translate(x, y + Math.sin(t * 14) * 3); const e = eBack(k); ctx.scale(e, e); ctx.rotate(-.03);
+  ctx.font = `400 ${size}px ${FONT}`; const w = ctx.measureText(txt).width + 64, h = size * 1.55;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 38); ctx.moveTo(tail * 30, h / 2 - 4); ctx.lineTo(tail * 70, h / 2 + 46); ctx.lineTo(tail * -8, h / 2 - 4); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.fillRect(Math.min(tail * 30, tail * -8) - 2, h / 2 - 10, 42, 10); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 4); ctx.restore(); }
+function board(l1, l2, x, y, k, col = '#ffd23f') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k); ctx.scale(e, e); ctx.fillStyle = '#0b0f1e'; ctx.strokeStyle = '#2b3350'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-300, -100, 600, 200, 20); ctx.fill(); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 46px ${FONT}`; ctx.fillStyle = '#cfd8ff'; ctx.fillText(l1, 0, -46); ctx.font = `400 92px ${FONT}`; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 18; ctx.fillText(l2, 0, 34); ctx.restore(); }
+// ---------------------------------------------------------------- HUD: year + age on top, the "DISTANCE TO CUP" bar at the bottom (the running gag in one glance)
+const ERAS = [[T.HOOK, '2006 → 2022', '16 YEARS', ''], [T.Y06, '2006', 'AGE 18 · #19', 'QUARTER-FINAL'], [T.Y10, '2010', 'AGE 23', 'QUARTER-FINAL'], [T.Y14, '2014', 'AGE 27 · CAPTAIN', 'FINAL'],
+  [T.Y18, '2018', 'AGE 31', 'ROUND OF 16'], [T.Y22, '2022', 'AGE 35', 'GROUP GAME 1'], [T.FINAL, '2022', 'AGE 35', 'FINAL']];
+function era(t) { let e = ERAS[0]; for (const x of ERAS) if (t >= x[0]) e = x; return e; }
+function gap(t) { const P = [[0, .9], [T.Y06, .9], [T.GOAL06, .6], [T.BENCH06, .85], [T.Y10, .8], [T.SCORE10, .9], [T.Y14, .5], [T.REACH14, .08], [T.GOTZE, .08], [T.GOTZE + .3, .3], [T.Y18, .4], [T.ROCKET, .95],
+  [T.Y22, .9], [T.SAUDI, 1], [T.FINAL, .5], [T.PENS, .25], [T.WIN, 0]]; for (let i = P.length - 1; i >= 0; i--) if (t >= P[i][0]) { const nx = P[i + 1]; if (!nx) return P[i][1]; return lerp(P[i][1], nx[1], eIO(k01(t, P[i][0], P[i][0] + .45))); } return .9; }
+function hud(t) { if (t >= T.Q) return; const e = era(t), stars = t >= T.WIN ? 3 : 2;
+  ctx.save(); ctx.fillStyle = 'rgba(8,10,22,.78)'; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.roundRect(30, 120, 420, 150, 22); ctx.fill(); ctx.stroke();
+  ctx.font = `400 ${e[1].length > 6 ? 70 : 96}px ${FONT}`; ctx.fillStyle = GOLD; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(e[1], 56, 178); ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#cfe4ff'; ctx.fillText(e[2], 58, 242);
+  for (let i = 0; i < stars; i++) { const pop = i === 2 ? eBack(k01(t, T.WIN + .3, T.WIN + .6)) : 1; ctx.save(); ctx.translate(985 - i * 62, 165); ctx.scale(pop, pop); star(0, 0, 26, GOLD); ctx.restore(); }   // hidden: Argentina's stars, 2 → 3
+  ctx.font = `400 30px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.fillText('ARGENTINA', 1020, 222);
+  // distance bar
+  const y = 1765, x0 = 120, x1 = 960, g = gap(t), mx = lerp(x0, x1 - 70, 1 - g) , cx = x1;
+  ctx.fillStyle = 'rgba(8,10,22,.72)'; ctx.beginPath(); ctx.roundRect(60, y - 70, 960, 128, 30); ctx.fill();
+  ctx.font = `400 30px ${FONT}`; ctx.fillStyle = '#cfe4ff'; ctx.textAlign = 'left'; ctx.fillText('DISTANCE TO THE CUP', 92, y - 42); ctx.textAlign = 'right'; ctx.fillStyle = GOLD; ctx.fillText(e[3], 990, y - 42);
+  ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.roundRect(x0, y + 4, x1 - x0, 14, 7); ctx.fill();
+  const gr = ctx.createLinearGradient(x0, 0, mx, 0); gr.addColorStop(0, SKY); gr.addColorStop(1, '#fff'); ctx.fillStyle = gr; ctx.beginPath(); ctx.roundRect(x0, y + 4, Math.max(14, mx - x0), 14, 7); ctx.fill();
+  ctx.save(); ctx.translate(mx, y + 11); ctx.fillStyle = SKY; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, 26, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#fff'; ctx.fillRect(-7, -24, 14, 48);
+    ctx.font = `400 26px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText(t < T.Y10 ? '19' : '10', 0, 2); ctx.restore();
+  const L0 = window.__L; cup(cx, y + 30, 70, { legs: 'none', face: g < .02 ? 'tears' : g < .2 ? 'shock' : 'cheeky', arms: 'hips', noshadow: true }); window.__L = L0;
+  if (g < .02) stars5(t, cx - 40, y); ctx.restore(); }
+function star(x, y, s, col) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 3; ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? s * .45 : s; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function stars5(t, x, y, r = 60) { for (let i = 0; i < 5; i++) { const a = t * 5 + i * 1.256; star(x + Math.cos(a) * r, y + Math.sin(a) * r * .4, 12, GOLD); } }
+// ---------------------------------------------------------------- transitions
+function flash(t, t0, d = .18, col = '255,255,255') { const q = t - t0; if (q < 0 || q > d) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(${col},${1 - q / d})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function whip(t, t0, d = .22) { const q = (t - t0) / d; if (q < -1 || q > 1) return; const a = 1 - Math.abs(q); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(255,255,255,${.5 * a * rnd(i)})`; ctx.fillRect(0, rnd(i + 3) * H, W, 3 + rnd(i + 1) * 26); } ctx.fillStyle = `rgba(10,14,30,${.5 * a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+// year "page turn": the old year card slides away as the new one lands
+function yearCard(t, t0, yr) { const q = t - t0; if (q < 0 || q > .55) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const k = q < .15 ? q / .15 : 1 - (q - .35) / .2;
+  ctx.globalAlpha = clamp(k); ctx.fillStyle = 'rgba(8,10,22,.55)'; ctx.fillRect(0, 0, W, H); ctx.restore(); word(yr, 540, 900, clamp(k), GOLD, 300, -.04); }
+
+// ---------------------------------------------------------------- shots
+const GY = 1560;
+// 1 HOOK: the cup runs away from him, cheeky; he chases (the strangest thing first)
+function hookShot(t) { const sc = t * 900; ctx.save(); cam(t, 0, T.Y06, 1.0, 1.06, 540, 1300); stadium(t, 'y22', sc, { flash: true }); speedLines(t, .45);
+  dust(t, 300, GY, 0); spr('m_run', 330, GY + 40, 760, { run: true }); cup(790 + 20 * Math.sin(t * 2), GY + 10, 470, { legs: 'run', arms: 'run', face: t > 1.9 ? 'tongue' : 'cheeky', look: -1, flip: true, t0: 0 });
+  fgHeads(t, sc); ctx.restore();
+  band('16 YEARS. ONE CUP.', 420, k01(t, .1, .3), GOLD, 120); tag('LIONEL MESSI', 330, 1640, k01(t, .5, .7) * (1 - k01(t, T.Y06 - .2, T.Y06)), SKY, 52, INK);
+  bubble('TOO SLOW!', 760, 760, k01(t, 1.9, 2.05), t, RED, 70, -1); }
+// 2 2006: 18, debut goal… then the bench, and the cup waves bye from far away
+function y06Shot(t) { const bench = t >= T.BENCH06; ctx.save(); cam(t, bench ? T.BENCH06 : T.Y06, bench ? T.Y10 : T.BENCH06, 1.02, 1.08, 540, 1300); stadium(t, 'y06', bench ? 0 : (t - T.Y06) * 120);
+  if (!bench) { const goal = t >= T.GOAL06; goalFrame(860, GY - 80, 1.0, t, T.GOAL06);
+    if (!goal) { spr('y_kick', 330, GY + 40, 640, { t0: T.Y06 }); const q = k01(t, T.Y06 + .45, T.GOAL06); if (q > 0) ball(lerp(470, 880, q), GY - 120 - 260 * q * (1 - q) * 2, 38, t); }
+    else { spr('y_yes', 360, GY + 40, 720, { t0: T.GOAL06, lean: .05 }); confetti(t, T.GOAL06, 30); }
+    cup(980, GY - 300, 150, { face: 'cheeky', arms: 'hips', t0: T.Y06 + .2, noshadow: true });
+    ctx.restore(); word('GOAL!', 540, 700, k01(t, T.GOAL06, T.GOAL06 + .15) * (1 - k01(t, T.GOAL06 + .9, T.GOAL06 + 1.0)), GOLD, 200);
+    band('DEBUT GOAL AT 18', 420, k01(t, T.GOAL06 + .3, T.GOAL06 + .5), '#fff', 100); board('ARGENTINA v SERBIA & MONT.', '6 - 0', 540, 760, k01(t, T.Y06 + .1, T.Y06 + .3) * (1 - k01(t, T.GOAL06 - .1, T.GOAL06)));
+    tag('LEO, 18', 330, 1640, k01(t, T.Y06 + .2, T.Y06 + .4), SKY, 50, INK); return; }
+  // bench
+  ctx.fillStyle = 'rgba(0,0,10,.45)'; ctx.fillRect(0, 0, W, H); dugout(t);
+  mate(150, GY - 25, t);                                                  // hidden detail: his mate gourd on the bench
+  spr('y_bench', 360, GY + 40, 600, { t0: T.BENCH06, sob: true }); cup(850, GY - 260, 220, { face: 'smile', arms: 'wave', legs: 'stand', t0: T.BENCH06 + .25, look: -1, noshadow: true });
+  ctx.restore(); board('QUARTER-FINAL · GERMANY', 'OUT ON PENS', 540, 760, k01(t, T.BENCH06 + .1, T.BENCH06 + .3), '#ff6a5c');
+  band('HE NEVER CAME ON', 420, k01(t, T.BENCH06 + .9, T.BENCH06 + 1.1), '#fff', 104); bubble('BYE, KID!', 820, 1090, k01(t, T.BENCH06 + .6, T.BENCH06 + .75), t, RED, 60, -1); }
+function goalFrame(x, y, s, t, tg) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); const sh = t >= tg ? 10 * decay(t, tg, 4, 5) : 0; ctx.translate(sh, 0);
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(-200 + i * 36, -330); ctx.lineTo(-170 + i * 30, 40); ctx.stroke(); } for (let j = 0; j < 9; j++) { ctx.beginPath(); ctx.moveTo(-200, -330 + j * 42); ctx.lineTo(220, -330 + j * 42); ctx.stroke(); }
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-220, 60); ctx.lineTo(-220, -350); ctx.lineTo(240, -350); ctx.lineTo(240, 60); ctx.stroke(); ctx.restore(); }
+function ball(x, y, r, t) { ctx.save(); ctx.translate(x, y); ctx.rotate(t * 12); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK;
+  for (let i = 0; i < 5; i++) { const a = i * 1.2566; ctx.beginPath(); ctx.arc(Math.cos(a) * r * .62, Math.sin(a) * r * .62, r * .2, 0, 7); ctx.fill(); } ctx.beginPath(); ctx.arc(0, 0, r * .24, 0, 7); ctx.fill(); ctx.restore(); }
+function mate(x, y, t) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = '#7a4a24'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(0, 0, 26, 30, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#3d7a2a'; ctx.beginPath(); ctx.ellipse(0, -24, 20, 7, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#c8c8c8'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(4, -22); ctx.lineTo(18, -64); ctx.stroke(); ctx.restore(); }
+// 3 2010: 23, clean-shaven, chasing — the cup runs faster; 4-0, no goals
+function y10Shot(t) { const out = t >= T.SCORE10, sc = out ? 0 : (t - T.Y10) * 1000; ctx.save(); cam(t, out ? T.SCORE10 : T.Y10, out ? T.Y14 : T.SCORE10, 1.02, 1.08, 540, 1300); stadium(t, 'y10', sc);
+  if (!out) { speedLines(t, .4); dust(t, 280, GY, T.Y10); spr('a10_run', 300, GY + 40, 700, { run: true, t0: T.Y10 }); cup(830 + 60 * k01(t, T.Y10, T.SCORE10), GY, 400, { legs: 'run', arms: 'run', face: 'cheeky', look: -1, flip: true }); vuvu(t); fgHeads(t, sc); ctx.restore();
+    bubble('WAIT FOR ME!', 330, 760, k01(t, T.Y10 + .2, T.Y10 + .35), t, INK, 64, 1); band('2010: CHASING', 420, k01(t, T.Y10 + .1, T.Y10 + .3), '#fff', 100); return; }
+  spr('a10_head', 380, GY + 40, 760, { t0: T.SCORE10 }); cup(870, GY - 60, 280, { face: 'tongue', arms: 'tongue', t0: T.SCORE10 + .2, look: -1 }); vuvu(t); ctx.restore();
+  board('QUARTER-FINAL · GERMANY', '0 - 4', 540, 760, k01(t, T.SCORE10, T.SCORE10 + .2), '#ff6a5c'); band('ZERO GOALS. OUT.', 420, k01(t, T.SCORE10 + .6, T.SCORE10 + .8), '#fff', 108); }
+function vuvu(t) { ctx.save(); ctx.translate(90, 980); ctx.rotate(-.5 + .03 * Math.sin(t * 20)); ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(150, -20); ctx.lineTo(150, 40); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }   // hidden: a vuvuzela
+// 4 2014: the final. He gets an arm's length away… 113', the cup jumps into a glass box. He stares. He walks past with the Golden Ball.
+function y14Shot(t) { const stage = t < T.GOTZE ? 0 : t < T.WALK14 ? 1 : 2, sc = stage === 0 ? (t - T.Y14) * 900 * (t < T.REACH14 ? 1 : .35) : 0;
+  ctx.save(); cam(t, [T.Y14, T.GOTZE, T.WALK14][stage], [T.GOTZE, T.WALK14, T.Y18][stage], 1.02, stage === 1 ? 1.14 : 1.07, 540, 1250); if (stage === 0 || t < T.STARE14) stadium(t, 'y14', sc, { flash: stage === 0 }); else museum(t, stage === 1 ? [[340, 260], [800, 240]] : [[lerp(250, 520, eIO(k01(t, T.WALK14, T.Y18))), 260], [850, 240]]);
+  if (stage === 0) { const reach = t >= T.REACH14; speedLines(t, reach ? .2 : .4);
+    spr(reach ? 'a14_reach' : 'a14_run', reach ? 390 : 330, GY + 40, reach ? 640 : 700, { run: !reach, t0: reach ? T.REACH14 : T.Y14 }); cup(reach ? 780 : 840, GY, 400, { legs: 'run', arms: reach ? 'up' : 'run', face: reach ? 'shock' : 'cheeky', look: -1, flip: true });
+    fgHeads(t, sc); ctx.restore(); band(reach ? 'ONE GOAL AWAY…' : 'THE FINAL', 420, k01(t, reach ? T.REACH14 + .1 : T.Y14 + .1, reach ? T.REACH14 + .3 : T.Y14 + .3), GOLD, 116); return; }
+  if (stage === 1) { const boxIn = k01(t, T.GOTZE, T.GOTZE + .35); cup(790, GY - 250 * Math.sin(boxIn * Math.PI) * (1 - boxIn) - 0, 420, { face: t < T.STARE14 ? 'shock' : 'shy', arms: 'cheeks', box: boxIn >= 1, look: -1 });
+    if (boxIn >= 1) { ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(560, GY - 600, 460, 640); }
+    spr(t < T.STARE14 ? 'a14_reach' : 'a14_stare', 340, GY + 40, t < T.STARE14 ? 640 : 760, { t0: t < T.STARE14 ? T.REACH14 : T.STARE14, wob: .6 }); ctx.restore();
+    if (t < T.STARE14 + .2) word("113'", 540, 600, k01(t, T.GOTZE, T.GOTZE + .12), '#ff6a5c', 230); else band('SO CLOSE.', 420, k01(t, T.STARE14 + .3, T.STARE14 + .5), '#fff', 120);
+    board('FINAL · GERMANY', '0 - 1', 540, 850, k01(t, T.GOTZE + .25, T.GOTZE + .45) * (1 - k01(t, T.STARE14 + .1, T.STARE14 + .3)), '#ff6a5c'); return; }
+  const wx = lerp(250, 520, eIO(k01(t, T.WALK14, T.Y18))); cup(850, GY, 400, { face: 'shy', arms: 'cheeks', box: true, look: -1 }); spr('a14_walk', wx, GY + 40, 720, { t0: T.WALK14 }); ctx.restore();
+  band('GOLDEN BALL. NO CUP.', 420, k01(t, T.WALK14 + .2, T.WALK14 + .4), GOLD, 104); }
+// 5 2018: 31, dark beard. The cup gets a rocket.
+function starSky(t, pan) { const g = ctx.createLinearGradient(0, -1500, 0, 400); g.addColorStop(0, '#02020a'); g.addColorStop(1, '#0b0a24'); ctx.fillStyle = g; ctx.fillRect(0, -1500, W, 1900);
+  for (let i = 0; i < 90; i++) { const x = rnd(i) * W, y = -1500 + rnd(i + 50) * 1800, tw = .5 + .5 * Math.sin(t * 5 + i); ctx.fillStyle = `rgba(255,255,255,${.4 + .5 * tw})`; ctx.beginPath(); ctx.arc(x, y, 1.5 + 2.5 * rnd(i + 3), 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#f2f0dc'; ctx.beginPath(); ctx.arc(820, -1050, 120, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(180,175,150,.6)'; for (const [x, y, r] of [[780, -1080, 22], [860, -1000, 16], [850, -1100, 12]]) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); } }
+function y18Shot(t) { const out = t >= T.OUT18, sc = out ? 0 : (t - T.Y18) * 1000, pan = out ? 0 : 1300 * eIO(k01(t, T.ROCKET + .1, T.OUT18)); ctx.save(); cam(t, out ? T.OUT18 : T.Y18, out ? T.Y22 : T.OUT18, 1.02, 1.08, 540, 1300); ctx.translate(0, pan); if (pan > 0) starSky(t, pan); stadium(t, 'y18', sc);
+  if (!out) { speedLines(t, .45); dust(t, 280, GY, T.Y18); spr('a18_run', 300, GY + 40, 720, { run: true, t0: T.Y18 }); const r = k01(t, T.ROCKET, T.OUT18);
+    cup(820 - 120 * eIn(r), GY - 30 - 2300 * eIn(r), 380, { legs: t < T.ROCKET ? 'run' : 'sit', arms: t < T.ROCKET ? 'run' : 'wave', face: t < T.ROCKET ? 'cheeky' : 'laugh', rocket: t >= T.ROCKET, rot: t >= T.ROCKET ? -.12 : 0, look: -1, flip: t < T.ROCKET });
+    if (t >= T.ROCKET) smokeTrail(t, 820, GY - 30, r); fgHeads(t, sc); ctx.restore(); bubble('BYE BYE!', 700, 640, k01(t, T.ROCKET + .1, T.ROCKET + .25) * (1 - k01(t, T.ROCKET + .7, T.ROCKET + .8)), t, RED, 70, 1); word('TO THE MOON.', 540, 1180, k01(t, T.ROCKET + .55, T.ROCKET + .7), '#fff', 96); band('2018', 420, k01(t, T.Y18 + .1, T.Y18 + .3) * (1 - k01(t, T.ROCKET, T.ROCKET + .1)), '#fff', 110); return; }
+  spr('a18_kneel', 520, GY + 40, 640, { t0: T.OUT18, sob: true }); ctx.restore(); board('LAST 16 · FRANCE', '3 - 4', 540, 760, k01(t, T.OUT18, T.OUT18 + .2), '#ff6a5c'); band('OUT. AGAIN.', 420, k01(t, T.OUT18 + .5, T.OUT18 + .7), '#fff', 120); }
+function smokeTrail(t, x, y, r) { for (let i = 0; i < 16; i++) { const q = i / 16, px = x - 120 * eIn(r * q), py = y - 2300 * eIn(r * q); ctx.fillStyle = `rgba(230,230,240,${.5 * (1 - q)})`; ctx.beginPath(); ctx.arc(px - 40, py + 40, 20 + 30 * q, 0, 7); ctx.fill(); } }
+// 6 2022 game one: lost to Saudi Arabia at 35. The cup laughs. Last chance.
+function y22aShot(t) { const last = t >= T.LAST; ctx.save(); cam(t, T.Y22, T.FINAL, 1.02, 1.1, 540, 1300); stadium(t, 'y22', 0, { heat: true });
+  spr(last ? 'm_tired' : 'm_shock', 360, GY + 40, last ? 700 : 760, { t0: last ? T.LAST : T.SAUDI }); cup(850, GY - 20, 340, { face: last ? 'yawn' : 'laugh', arms: last ? 'hips' : 'belly', t0: T.SAUDI + .2, look: -1 }); ctx.restore();
+  board('GAME 1 · SAUDI ARABIA', '1 - 2', 540, 760, k01(t, T.SAUDI, T.SAUDI + .2) * (1 - k01(t, T.LAST - .1, T.LAST)), '#ff6a5c');
+  band(last ? 'LAST CHANCE.' : 'AGE 35. LOST GAME ONE.', 420, k01(t, last ? T.LAST + .1 : T.SAUDI + .4, last ? T.LAST + .3 : T.SAUDI + .6), last ? GOLD : '#fff', last ? 130 : 96);
+  if (last) word('LAST WORLD CUP?', 540, 700, k01(t, T.LAST + .5, T.LAST + .7), '#fff', 84); }
+// 7 FINAL: 3-3, penalties… and the cup finally runs INTO his arms
+function finalShot(t) { const win = t >= T.WIN, hug = t >= T.HUG, lift = t >= T.LIFT; ctx.save(); cam(t, win ? T.WIN : T.FINAL, win ? T.Q : T.WIN, win ? 1.0 : 1.02, win ? 1.06 : 1.12, 540, 1250); stadium(t, 'y22', 0, { flash: true, hype: win ? 2.5 : 1 });
+  if (!win) { const pens = t >= T.PENS; spr(pens ? 'm_head' : 'm_point', 380, GY + 40, 760, { t0: pens ? T.PENS : T.FINAL, wob: pens ? 1.4 : 1 }); cup(860, GY - 40, 300, { face: pens ? 'shock' : 'shy', arms: 'cheeks', t0: T.FINAL + .2, look: -1 });
+    ctx.restore(); if (!pens) { board('FINAL · FRANCE', '3 - 3', 540, 760, k01(t, T.FINAL, T.FINAL + .2), GOLD); band('THE FINAL. AGAIN.', 420, k01(t, T.FINAL + .4, T.FINAL + .6), GOLD, 110); }
+    else { penSplit(t); penDots(t); band('PENALTIES…', 420, k01(t, T.PENS + .1, T.PENS + .3), '#fff', 130); } return; }
+  confetti(t, T.WIN, 90);
+  if (!hug) { const q = eOut(k01(t, T.WIN, T.HUG)); spr('m_wide', 380, GY + 40, 760, { t0: T.WIN }); cup(lerp(900, 470, q), GY - 240 - 220 * Math.sin(q * Math.PI), 340, { face: 'tears', arms: 'hug', legs: 'jump', look: -1 }); }
+  else if (!lift) { spr('m_cry', 480, GY + 40, 700, { t0: T.HUG, sob: true }); cup(730, GY - 140, 320, { face: 'tears', arms: 'hug', legs: 'jump', noshadow: true, rot: -.25, flip: true }); hearts(t, 520, 900); }
+  else { const up = eBack(k01(t, T.LIFT, T.LIFT + .4)); spr('m_point', 540, GY + 40, 820, { t0: T.LIFT }); cup(540, GY - 690 - 60 * up + 10 * Math.sin(t * 6), 380, { face: 'tears', arms: 'up', legs: 'jump', noshadow: true }); rays(t, 540, GY - 900); }
+  ctx.restore();
+  word('CHAMPIONS!', 540, 700, k01(t, T.WIN, T.WIN + .15) * (1 - k01(t, T.HUG - .1, T.HUG)), GOLD, 170);
+  if (hug) band(lift ? '16 YEARS. FINALLY.' : 'IT CAME BACK.', 420, k01(t, (lift ? T.LIFT : T.HUG) + .2, (lift ? T.LIFT : T.HUG) + .4), GOLD, 116); }
+function penSplit(t) { const hb = Math.pow(Math.max(0, Math.sin(t * 7.5)), 8); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.save(); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(W * .62, 0); ctx.lineTo(W * .38, H); ctx.lineTo(0, H); ctx.closePath(); ctx.clip(); ctx.fillStyle = '#1a0610'; ctx.fillRect(0, 0, W, H);
+    const rg = ctx.createRadialGradient(300, 1100, 50, 300, 1100, 900); rg.addColorStop(0, `rgba(200,30,40,${.35 + .4 * hb})`); rg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    const s2 = 1 + .03 * hb; ctx.translate(330, 2350); ctx.scale(s2, s2); spr('m_head', 0, 0, 2000, { noshadow: true, wob: 1.6 }); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.moveTo(W * .62, 0); ctx.lineTo(W, 0); ctx.lineTo(W, H); ctx.lineTo(W * .38, H); ctx.closePath(); ctx.clip(); ctx.fillStyle = '#100a1e'; ctx.fillRect(0, 0, W, H);
+    const rg2 = ctx.createRadialGradient(800, 1200, 50, 800, 1200, 800); rg2.addColorStop(0, `rgba(255,200,80,${.25 + .3 * hb})`); rg2.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = rg2; ctx.fillRect(0, 0, W, H);
+    cup(790, 1900, 1100, { face: 'shock', arms: 'cheeks', legs: 'none', noshadow: true, look: -1 }); ctx.restore();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(W * .62, 0); ctx.lineTo(W * .38, H); ctx.stroke(); ctx.restore(); }
+function penDots(t) { const kicks = [['ARG', [1, 1, 1, 1]], ['FRA', [1, 0, 0, 1]]], n = Math.floor(clamp((t - T.PENS - .2) / .17, 0, 8));
+  ctx.save(); ctx.fillStyle = 'rgba(8,10,22,.8)'; ctx.beginPath(); ctx.roundRect(190, 530, 700, 220, 26); ctx.fill(); ctx.font = `400 60px ${FONT}`; ctx.textBaseline = 'middle';
+  kicks.forEach(([tm, ks], r) => { ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText(tm, 220, 590 + r * 100);
+    ks.forEach((v, i) => { const shown = i * 2 + (r ? 0 : 1) < n; ctx.beginPath(); ctx.arc(420 + i * 110, 590 + r * 100, 30, 0, 7); ctx.fillStyle = !shown || v < 0 ? 'rgba(255,255,255,.18)' : v ? '#4ade80' : '#ff4a3a'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke(); }); }); ctx.restore(); }
+function hearts(t, x, y, n = 6) { for (let i = 0; i < n; i++) { const q = ((t * .7 + i / n) % 1), hx = x + Math.sin(i * 2.1 + t * 2) * 260, hy = y - q * 260, s = 24 + 10 * rnd(i);
+  ctx.save(); ctx.globalAlpha = 1 - q; ctx.translate(hx, hy); ctx.fillStyle = '#ff5c8a'; ctx.beginPath(); ctx.moveTo(0, s * .4); ctx.bezierCurveTo(-s, -s * .3, -s * .5, -s, 0, -s * .45); ctx.bezierCurveTo(s * .5, -s, s, -s * .3, 0, s * .4); ctx.fill(); ctx.restore(); } }
+function rays(t, x, y) { ctx.save(); ctx.translate(x, y); ctx.rotate(t * .3); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); ctx.fillStyle = 'rgba(255,220,120,.10)'; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-60, -900); ctx.lineTo(60, -900); ctx.fill(); } ctx.restore(); }
+// 8 QUESTION
+function qShot(t) { const sp = eOut(k01(t, T.Q, T.Q + .4));
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 960); ctx.clip(); ctx.translate(0, -560 * (1 - sp) - 660); window.__L = 'night'; museum(t, [[320, 230], [780, 210]]);
+    spr('a14_stare', 320, GY + 40, 640, { wob: .5 }); cup(780, GY, 360, { face: 'shy', arms: 'cheeks', box: true, look: -1 }); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 960, W, 960); ctx.clip(); ctx.translate(0, 560 * (1 - sp) + 180); window.__L = 'gold'; stadium(t, 'y22', 0, { hype: 2 }); confetti(t, T.WIN, 40); rays(t, 540, 1100);
+    spr('m_yes', 350, GY - 20, 600); cup(780, GY - 80, 300, { face: 'laugh', arms: 'up', legs: 'jump', dance: true }); ctx.restore();
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 952, W, 16);
+  word('2014', 150, 230, k01(t, T.Q + .3, T.Q + .45), SKY, 110); word('2022', 150, 1060, k01(t, T.Q + .35, T.Q + .5), GOLD, 110);
+  band('WORTH THE 16-YEAR WAIT?', 960, k01(t, T.Q + .5, T.Q + .7), GOLD, 92);
+  tag('2014 HURT MORE', 760, 230, k01(t, T.Q + .9, T.Q + 1.1), '#ff6a5c', 56); tag('YES. GOAT.', 790, 1080, k01(t, T.Q + 1.1, T.Q + 1.3), SKY, 60, INK); }
+window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  window.__L = t < T.Y06 ? 'gold' : t < T.Y10 ? 'night' : t < T.Y14 ? 'dusk' : t < T.Y22 ? 'night' : 'gold';
+  if (t < T.Y06) hookShot(t);
+  else if (t < T.Y10) y06Shot(t);
+  else if (t < T.Y14) y10Shot(t);
+  else if (t < T.Y18) y14Shot(t);
+  else if (t < T.Y22) y18Shot(t);
+  else if (t < T.FINAL) y22aShot(t);
+  else if (t < T.Q) finalShot(t);
+  else qShot(t);
+  grade(t); hud(t);
+  flash(t, 0, .1); yearCard(t, T.Y06, '2006'); flash(t, T.GOAL06, .14); whip(t, T.BENCH06); yearCard(t, T.Y10, '2010'); flash(t, T.SCORE10, .1, '255,80,60'); yearCard(t, T.Y14, '2014'); flash(t, T.GOTZE, .14, '255,80,60'); whip(t, T.WALK14, .18);
+  yearCard(t, T.Y18, '2018'); flash(t, T.ROCKET, .08); flash(t, T.OUT18, .1, '255,80,60'); yearCard(t, T.Y22, '2022'); flash(t, T.SAUDI, .1, '255,80,60'); whip(t, T.FINAL); flash(t, T.WIN, .3, '255,230,150'); whip(t, T.Q);
+  ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
+  CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1560, line: 'Follow for the next legend' }); };
+if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
+</script></body></html>

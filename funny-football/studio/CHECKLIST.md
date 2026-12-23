@@ -95,3 +95,9 @@ Every item below came from an owner complaint. They are applied by default, neve
 - [ ] Run/walk cycles really alternate the legs (contact → down → passing → up, both sides): lay the cycle frames side by side before animating; no jelly/wobble on gait frames; strikes have anticipation + follow-through — owner 10 Dec: "chưa thật sự chuyển động hành động chuẩn".
 - [ ] Every main beat has a readable facial reaction (close-up or reaction panel) — owner 10 Dec: "cần thêm biểu cảm khuôn mặt này kia cho các nhân vật".
 - [ ] Before sending ANY render: `./review_sheet.sh <final mp4>` and LOOK at every review sheet (4 fps): no sprite on top of another, no panel/caption over a face or caption, feet on their shadows, nothing frozen — owner 10 Dec: "Bạn có kiểm tra trước khi xuất không vậy". Automated QA PASS is not a review.
+
+## 23 Dec 2026: journeys across years (Ep67, owner: "Nếu từ 2006 thì phải khác nhau này kia chứ", "Làm cúp wc cho đúng kìa", "Sáng tạo đa dạng hóa video đi đừng nhàm chán một màu")
+- A story that spans years redraws the hero per era (hair, beard, shirt number, armband, age on screen). One look for 16 years is wrong.
+- Real objects must look like the real object (the World Cup trophy: spiral golden figures holding a globe, two green bands). If the image service blocks it, draw it in code; do not reword the prompt to sneak past the block.
+- Every chapter gets its own place, light and camera (night, sunset, spotlight stage, sky tilt-up, desert heat, split screen). Never the same stadium side view for the whole video.
+- The ElevenLabs "Allow once" prompt for image generation is set by the owner in the connector settings (Manage connectors → ElevenLabs → Always allow); I cannot change it from here.

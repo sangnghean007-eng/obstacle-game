@@ -1,0 +1,94 @@
+{
+ "version": "v1 16 YEARS FOR ONE CUP (owner 23 Dec: 'Làm video về hành trình vô địch wc đầy gian nan của Messi từ lúc bắt đầu đá trận đầu tiên tại wc / Yêu cầu hấp dẫn người xem')",
+ "logline": "Messi wants the World Cup; the trophy itself keeps running away from him for five tournaments (bench, 0-4, glass box at 113', a rocket to the moon, a laugh at the Saudi loss) until, after the 2022 shootout, it runs into his arms.",
+ "format": "era-hopping chase: one object (the trophy mascot) escapes a little differently every World Cup, with a year card, age tag and DISTANCE TO THE CUP bar",
+ "set": "five places: 2006 night stadium + dugout, 2010 sunset, 2014 final then a museum spotlight stage, 2018 night sky tilt-up to the moon, 2022 desert heat; split-screen penalties; final gold confetti",
+ "gag": "the trophy is a cheeky mascot with legs that runs from him every tournament; the bar shows how close he got",
+ "cast": {
+  "lead": "messi",
+  "support": [
+   "world cup trophy mascot (code-drawn)"
+  ]
+ },
+ "moment": "Messi's World Cup road from his debut (16 Jun 2006, 6-0, goal at 18) to the 2022 final (18 Dec 2022, 3-3, 4-2 on penalties)",
+ "duration": 34.0,
+ "beats": [
+  {
+   "shot": "wide",
+   "idea": "cold open: Messi sprints after a trophy that runs away and sticks its tongue out",
+   "text": "16 YEARS. ONE CUP. · TOO SLOW!"
+  },
+  {
+   "shot": "wide",
+   "idea": "2006: 18, long hair, #19, debut goal; then the bench, the trophy waves bye",
+   "text": "DEBUT GOAL AT 18 · HE NEVER CAME ON"
+  },
+  {
+   "shot": "tracking",
+   "idea": "2010 sunset: clean-shaven Messi chases; 0-4",
+   "text": "2010: CHASING · ZERO GOALS. OUT."
+  },
+  {
+   "shot": "museum",
+   "idea": "2014 final: an arm's length away; 113' the trophy jumps into a glass box; he stares; walks past with the Golden Ball",
+   "text": "ONE GOAL AWAY… · 113' · SO CLOSE. · GOLDEN BALL. NO CUP."
+  },
+  {
+   "shot": "tilt-up",
+   "idea": "2018: the trophy rides a rocket to the moon; 3-4 France",
+   "text": "TO THE MOON. · OUT. AGAIN."
+  },
+  {
+   "shot": "two",
+   "idea": "2022 game one lost to Saudi Arabia at 35; the trophy laughs",
+   "text": "AGE 35. LOST GAME ONE. · LAST CHANCE."
+  },
+  {
+   "shot": "split",
+   "idea": "final 3-3, split-screen penalties with real kick order",
+   "text": "THE FINAL. AGAIN. · PENALTIES…"
+  },
+  {
+   "shot": "low",
+   "idea": "the trophy cries happy tears and jumps into his arms; lift; third star",
+   "text": "CHAMPIONS! · IT CAME BACK. · 16 YEARS. FINALLY."
+  },
+  {
+   "shot": "split",
+   "idea": "question: 2014 (blue, glass box) vs 2022 (gold, dancing)",
+   "text": "WORTH THE 16-YEAR WAIT? · 2014 HURT MORE · YES. GOAT."
+  }
+ ],
+ "techniques": [
+  "escalation",
+  "running gag",
+  "rule-of-3",
+  "split screen",
+  "sound motif cut off each time",
+  "aging continuity"
+ ],
+ "gags": [
+  "trophy runs away",
+  "bye kid from the bench",
+  "glass box at 113'",
+  "golden ball no cup",
+  "rocket to the moon",
+  "trophy laughs at game-one loss",
+  "split-screen shootout",
+  "trophy jumps into his arms"
+ ],
+ "twist": "after 16 years of running, the cup runs to him",
+ "callback": "the horn call cut off every tournament finally plays in full at the win; the 2014 glass box returns in the question",
+ "ending": "two-sided question: worth the 16-year wait, or did 2014 hurt more?",
+ "hidden_details": [
+  "the mate gourd on the 2006 bench",
+  "a vuvuzela at the edge of the 2010 frame",
+  "Argentina's stars in the HUD go from 2 to 3 at the win",
+  "the HUD player icon switches from 19 to 10 after 2006",
+  "the moon in 2018"
+ ],
+ "meme_frame": "Messi staring at the trophy in the glass box under a spotlight (2014)",
+ "hook_frame0": "Messi sprinting after a running golden trophy with legs",
+ "style": "era-hopping-chase-caricature-with-code-drawn-trophy-mascot",
+ "prev_style": "hell-news-package-horror-trailer-caricature"
+}

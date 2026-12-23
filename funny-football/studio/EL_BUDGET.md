@@ -74,3 +74,4 @@ Check `account_get_usage` before each episode. Keep a 10,000 reserve: when remai
 | 21 Dec 2026 | Ep65 ghost Topaz 2× upscale; Ep65 total 898 (cap 5,000) | 234 |
 | 21 Dec 2026 | Ep65 v3 art: Pochettino + Bruno MU sheet 4×4 (2 refs) 327; Arteta + generic Arsenal player sheet 4×4 (1 ref) 209; + Topaz 2× ×2 468; Ep65 total 1,902 (cap 5,000) | 1,004 |
 | 22 Dec 2026 | Ep66 art: Pochettino + Bruno red-devil sheet 4×4 (2 refs) 327; original imp reporter + ogres sheet 4×4 92; Topaz 2× ×2 468; Ep66 total 887 (cap 5,000) | 887 |
+| 23 Dec 2026 | Ep67 art: Messi action sheet 4×4 (1 ref) 209; Messi by-age sheet 4×4 (1 ref) 209; generic gold-cup mascot sheet 92 (dropped: owner wanted the real trophy shape); real-trophy mascot sheet 92 (blocked by the service, not retried; trophy drawn in code instead); Topaz 2× ×3 703; Ep67 total 1,305 (cap 5,000) | 1,305 |

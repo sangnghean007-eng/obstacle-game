@@ -385,3 +385,8 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U308 | TV news package from hell: HELL NEWS bug + breaking ticker crawling the joke (Ep66) | format parody | M |
 | U309 | DANGER sign crossed out and rewritten HANDLE WITH CARE; the imp offers a tissue (Ep66) | reversal / deadpan | M |
 | U310 | A new lift button lights up below the bottom floor: CHAMPIONSHIP ↓ (Ep66) | callback / question | L |
+| U311 | The trophy itself is the rival: a World Cup mascot with legs that runs away every tournament (bench wave, sprint, glass box, rocket) until it jumps into his arms (Ep67) | running gag / escalation | XL |
+| U312 | DISTANCE TO THE CUP bar under the whole video: the gap shrinks, snaps back, hits zero at the win (Ep67) | HUD running gag | L |
+| U313 | 113': the trophy hops into a museum glass box and he stares at it under a spotlight (Ep67) | visual reference / pathos | L |
+| U314 | Split-screen penalties: his worried face vs the trophy's shocked face, heartbeat pulse (Ep67) | split screen / tension | M |
+| U315 | Same hero redrawn per era (18 long hair #19 → clean-shaven → stubble → dark beard → red beard) so time passing is visible (Ep67) | continuity / aging | M |
