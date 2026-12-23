@@ -1,0 +1,130 @@
+{
+ "version": "v1 (owner 23 Dec: 'Cần video nhân vật đa dạng chuyển động uyển chuyển chuyên nghiệp'): every action is a guided 8-frame drawn sequence (6 sets, 48 frames), Canva painted backgrounds, continuous commentary",
+ "logline": "A green crew in chains and shades struts at 1-1 like they own the Super Cup final, until the real gangsta walks out of a golden tunnel, wins a penalty, scores it, says 'calm down' and shrinks them to mini size.",
+ "format": "rap-video meme parody: EVERYONE'S A GANGSTA... UNTIL THE REAL GANGSTA ARRIVES, with a SWAG METER",
+ "set": "party night stadium with lasers (Canva), golden tunnel with smoke (Canva), tracking stadium for the dribble, split stand-off, goal view (Canva), trophy stage with fireworks (Canva)",
+ "gag": "the swag meter: green and full while the crew brags, drained at the penalty, refilled gold for the real one; the crew literally shrinks",
+ "cast": {
+  "lead": "ronaldo",
+  "support": [
+   "green crew #99 (original character)"
+  ]
+ },
+ "moment": "Saudi Super Cup final, 23 Dec 2026, Kuwait City: Al-Ahli 1-3 Al-Nassr (Toney pen 59' 1-1, Ronaldo wins and scores a penalty 2-1, Mane 88' 3-1)",
+ "duration": 33.4,
+ "beats": [
+  {
+   "shot": "wide",
+   "idea": "cold open: the green crew poses at 1-1 under lasers; eyes glow in the dark",
+   "text": "EVERYONE'S A GANGSTA... · TONEY PEN 59' · 1-1"
+  },
+  {
+   "shot": "orbit",
+   "idea": "rap-video swagger, money rain printed 5-3 (their 2025 shootout win), swag meter climbs",
+   "text": "2025 FINAL: AHLI WON ON PENS · WHO CAN STOP US?"
+  },
+  {
+   "shot": "close-up",
+   "idea": "the crew points at the lens; a silhouette walks out of the light behind",
+   "text": ""
+  },
+  {
+   "shot": "low",
+   "idea": "record scratch; slow-motion swagger walk in a golden beam; the crew sweats",
+   "text": "...UNTIL THE REAL GANGSTA ARRIVES · RONALDO"
+  },
+  {
+   "shot": "tracking",
+   "idea": "dribble, clipped by a green leg, flying belly-flop, appeal",
+   "text": "PENALTY! · WON IT HIMSELF"
+  },
+  {
+   "shot": "split",
+   "idea": "stand-off: nervous keeper above, power stance below; heartbeat",
+   "text": "THE STAND-OFF"
+  },
+  {
+   "shot": "side",
+   "idea": "run-up, plant (anticipation hold), strike, follow-through",
+   "text": ""
+  },
+  {
+   "shot": "goal view",
+   "idea": "keeper dives the wrong way, net bulges",
+   "text": "GOAL! · AHL 1-2 NAS"
+  },
+  {
+   "shot": "two",
+   "idea": "calm-down gesture; the crew shrinks, chain snaps, shades fall, tears",
+   "text": "CALM DOWN. · MINI GANGSTA"
+  },
+  {
+   "shot": "goal view",
+   "idea": "Mane 3-1, the keeper sits and cries",
+   "text": "MANE 88' · 3-1"
+  },
+  {
+   "shot": "stage",
+   "idea": "celebration run, jump, spin, SIUUU, trophy lift; goal counter; 2025 photo stamped REVENGE",
+   "text": "SIUUU! · FIRST SAUDI SUPER CUP · CAREER GOAL 992 · 8 TO 1,000 · REVENGE"
+  },
+  {
+   "shot": "split",
+   "idea": "question: the crew vs the real one",
+   "text": "WHO'S THE REAL GANGSTA? · THE CREW · THE REAL ONE"
+  }
+ ],
+ "techniques": [
+  "meme format",
+  "running gag meter",
+  "record scratch freeze",
+  "anticipation and follow-through",
+  "split screen",
+  "callback (2025 shootout)",
+  "continuous commentary",
+  "drawn frame sequences",
+  "ghost trails"
+ ],
+ "gags": [
+  "money rain printed 5-3",
+  "swag meter",
+  "record scratch entrance",
+  "flying belly-flop",
+  "calm down",
+  "crew shrinks, chain snaps",
+  "keeper cries"
+ ],
+ "twist": "the swagger was borrowed: the meter drains and the crew shrinks into a mini gangsta",
+ "callback": "the 2025 shootout money returns as a polaroid stamped REVENGE; the flex bell riff cut by the scratch returns after the 2-1",
+ "ending": "two-sided question: who's the real gangsta, the crew or the man in yellow?",
+ "hidden_details": [
+  "KUWAIT CITY on the ad boards",
+  "money bills printed 5-3",
+  "the silhouette walking out of the tunnel behind the pointing crew",
+  "the bug clock reads 58:56 like the meme",
+  "the swag meter label switches to REAL SWAG"
+ ],
+ "meme_frame": "the crew shrunk to mini size next to the calm-down gesture",
+ "hook_frame0": "green crew in chains posing at 1-1 under lasers",
+ "style": "rap-video-meme-parody-drawn-frame-sequences-canva-plates",
+ "prev_style": "era-hopping-chase-caricature-with-code-drawn-trophy-mascot",
+ "viewer_score": {
+  "sheet": "release/qa/final_sheet.jpg",
+  "hook_3s": {
+   "score": 9,
+   "why": "Frame one: a bald, bearded show-off in a gold chain and shades dancing with two copies under purple and green lasers, EVERYONE'S A GANGSTA... on top and a 1-1 58:56 scoreboard: the meme everyone knows, set up to be paid off."
+  },
+  "funny": {
+   "score": 8,
+   "why": "Record scratch, then a slow-motion walk out of a golden tunnel while the crew sweats; a flying belly-flop for the penalty; \"CALM DOWN.\" shrinks the crew to MINI GANGSTA as the chain pops and the shades fall; the keeper sits and cries at 3-1."
+  },
+  "clear_without_sound": {
+   "score": 9,
+   "why": "Real scoreboard bug (1-1 → 1-2 → 1-3, PEN, 88', FT), PENALTY! / GOAL! / MANÉ 88' stamps, the SWAG METER draining green and refilling gold, and the meme lines on screen tell it with the sound off; with sound a commentator calls every beat (18 lines)."
+  },
+  "share": {
+   "score": 9,
+   "why": "A famous meme format on the same-day Super Cup final; the crew-vs-real-one split question invites both fan bases to argue in the comments."
+  }
+ }
+}

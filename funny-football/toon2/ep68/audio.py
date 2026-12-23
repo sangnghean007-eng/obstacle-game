@@ -1,0 +1,160 @@
+"""Ep68 "THE REAL GANGSTA ARRIVES" sound. Music: music.py 'trap' at 140 BPM, F minor: a rap-video parody.
+HOOK "the flex": a 4-note bell riff the green crew struts to; the record scratch kills it when the real one walks in (9.4 s),
+it comes back on brass-bright bells after the 2-1 and goes full at the trophy. Voices: generic Kokoro voices only, never an imitation of a real person."""
+import os, sys, wave, numpy as np
+from scipy.signal import resample_poly
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '..', 'sfx'))
+from music import SR, Song, lp, hp, bp
+from mix import Desk
+from fx2 import Mix2
+from narrate import say
+from vox2 import Voice
+# ---------- timeline (copy of `const T` in scene.html)
+T = dict(HOOK=0, CREW=3.0, POINT=7.4, SCRATCH=9.4, WALK=9.6, RUN=13.4, FOUL=14.8, PEN=16.5, RUNUP=18.0, KICK=18.75, GOAL=19.0, CALM=20.4, SHRINK=21.4,
+         MANE=23.0, WIN=24.6, SIU=25.5, LIFT=26.9, REV=27.8, Q=29.4, END=33.4)
+D = T['END']; N = int(D * SR); k_ = np.arange(N) / SR
+m = Mix2(D, ep=68); r = np.random.default_rng(68068)
+# =====================================================================  MUSIC: trap, F minor, 140 BPM
+song = Song('trap', bpm=140, key='F', minor=True, seed=6808).form([('intro', 2), ('verse', 4), ('drop', 4), ('break', 4), ('drop', 6)])
+st = song.render(); L = min(len(st['drums']), N); stems = {k: np.zeros(N) for k in st}
+for k in st: stems[k][:L] = st[k][:L]
+G = [(0, .95), (T['POINT'], 1.0), (T['SCRATCH'] - .02, 1.0), (T['SCRATCH'] + .05, 0), (T['WALK'] + .5, .0), (T['WALK'] + .6, .35), (T['RUN'], .8), (T['FOUL'] + .7, .15),
+     (T['PEN'], .2), (T['RUNUP'], .35), (T['KICK'], .0), (T['GOAL'] + .25, .0), (T['GOAL'] + .3, 1.0), (T['CALM'], .6), (T['SHRINK'], .4), (T['MANE'], .8), (T['WIN'] - .05, .2), (T['WIN'], 1.0),
+     (T['Q'], .7), (D - .3, .6), (D, 0)]
+gate = np.interp(k_, [p[0] for p in G], [p[1] for p in G])
+for k in stems: stems[k] *= gate
+def F(x, t, pan=0, g=1.0, rev=.1): m.put(m.fx, np.asarray(x, float), t, g, pan, rev)
+def tt(d): return np.arange(max(1, int(d * SR))) / SR
+def noise(d): return r.standard_normal(len(tt(d)))
+def mtof(n): return 440 * 2 ** ((n - 69) / 12)
+def bell(t, note, d=.35, g=.14):   # FM bell for the hook
+    k = tt(d); f = mtof(note); x = np.sin(2 * np.pi * f * k + 2.2 * np.exp(-k * 9) * np.sin(2 * np.pi * f * 3.5 * k)) * np.exp(-k * 7); F(x, t, .1, g, .25)
+FLEX = [65, 68, 72, 75]                 # F Ab C Eb: the flex
+def flex(t, n=4, g=.14, step=60 / 140 / 2):
+    for i in range(n): bell(t + i * step, FLEX[i], .4 if i == n - 1 else .3, g)
+def ref_whistle(t, g=.22): k = tt(.55); x = np.sin(2 * np.pi * (3100 + 120 * np.sin(2 * np.pi * 28 * k)) * k) * np.clip(k / .02, 0, 1) * np.clip((.55 - k) / .08, 0, 1); F(x + .2 * bp(noise(.55), 2500, 4000), t, 0, g, .2)
+def kaching(t, g=.18): m.ding(t, 2093, g, .2); m.ding(t + .07, 2637, g * .8, .2)
+def heartbeat(t, n=3, g=.3):
+    for i in range(n): m.thump(t + i * .55, g); m.thump(t + i * .55 + .16, g * .7)
+def riser(t, d=1.0, g=.16): k = tt(d); f = np.linspace(300, 2400, len(k)); F(bp(noise(d), 600, 5000) * .3 * (k / d) + .4 * np.sin(2 * np.pi * np.cumsum(f) / SR) * (k / d) ** 2, t, 0, g, .2)
+CUES = [
+ (0.0, 'HOOK flex riff', lambda t: flex(t)),
+ (0.02, 'hook: sub boom', lambda t: m.sub_boom(t, .3)),
+ (0.9, 'tag pop', lambda t: m.pop(t, .16)),
+ (1.5, 'eyes: glint ding', lambda t: m.ding(t, 3136, .1, .6)),
+ (T['CREW'], 'crew: whoosh', lambda t: m.whoosh(t, .3, .12, True, 0)),
+ (T['CREW'] + .1, 'HOOK flex 2', lambda t: flex(t, 4, .12)),
+ (T['CREW'] + .2, 'money: ka-ching', lambda t: [kaching(t + i * .5, .12) for i in range(4)]),
+ (T['CREW'] + .6, 'crowd chant', lambda t: m.crowd(t, 'cheer', 2.2, .14, -.3)),
+ (T['CREW'] + 2.9, 'bubble pop', lambda t: m.pop(t, .2)),
+ (T['CREW'] + 3.0, 'crew laugh', lambda t: m.put(m.vox, Voice('generic_m', ep=68, var=4).laugh('belly', 1.4), t, .3, .3, .06)),
+ (T['POINT'], 'point: zip', lambda t: m.zip(t, .15, True)),
+ (T['POINT'] + .4, 'boots: thumps', lambda t: [m.thump(t + i * .45, .18) for i in range(4)]),
+ (T['SCRATCH'], 'RECORD SCRATCH', lambda t: m.record_scratch(t, .4)),
+ (T['WALK'] + .1, 'entrance: sub boom', lambda t: m.sub_boom(t, .4)),
+ (T['WALK'] + .3, 'entrance: riser', lambda t: riser(t, 2.6, .12)),
+ (T['WALK'] + 2.2, 'crew gulp: squeak', lambda t: m.squeak(t, .14)),
+ (T['RUN'], 'run: whoosh', lambda t: m.whoosh(t, .3, .14, False, 0)),
+ (T['RUN'] + .1, 'dribble taps', lambda t: [m.smack(t + i * .4, .08) for i in range(4)]),
+ (T['FOUL'], 'foul: smack', lambda t: m.smack(t, .45)),
+ (T['FOUL'] + .05, 'dive: slide whistle', lambda t: m.slide_whistle(t, False, .7, .12)),
+ (T['FOUL'] + .72, 'landing: thud', lambda t: m.thud(t, .4)),
+ (T['FOUL'] + .9, 'referee whistle', lambda t: ref_whistle(t)),
+ (T['FOUL'] + .95, 'PENALTY stamp: clang', lambda t: m.clang(t, .25)),
+ (T['PEN'], 'stand-off: heartbeat', lambda t: heartbeat(t, 3, .3)),
+ (T['PEN'] + .2, 'keeper: wobble kazoo', lambda t: m.kazoo(t, ['E4', 'D#4', 'E4', 'D#4'], .2, .08)),
+ (T['RUNUP'], 'run-up: riser', lambda t: riser(t, .75, .14)),
+ (T['KICK'], 'kick: boom', lambda t: m.boom(t, .4)),
+ (T['GOAL'] + .28, 'net: whip', lambda t: m.whip(t, .3)),
+ (T['GOAL'] + .3, 'goal: crowd cheer', lambda t: m.crowd(t, 'cheer', 2.0, .14)),
+ (T['GOAL'] + .3, 'HOOK flex returns', lambda t: flex(t, 4, .16)),
+ (T['CALM'] + .4, 'calm: bubble pop', lambda t: m.pop(t, .18)),
+ (T['SHRINK'], 'shrink: xylo fall', lambda t: m.xylo_fall(t, .16)),
+ (T['SHRINK'] + .05, 'chain: clangs', lambda t: [m.clang(t + i * .12, .08, (i - 1) * .4) for i in range(3)]),
+ (T['SHRINK'] + .3, 'shrink: wahwah', lambda t: m.wahwah(t, .16)),
+ (T['SHRINK'] + .5, 'crowd laughs at the mini gangsta', lambda t: m.crowd(t, 'laugh', 1.6, .13, .2)),
+ (T['SHRINK'] + .6, 'mini crew: cry', lambda t: m.put(m.vox, Voice('generic_m', ep=68, var=5).cry('whimper', 1.2), t, .22, .3, .08)),
+ (T['MANE'], 'mane: whoosh', lambda t: m.whoosh(t, .3, .12, True, .3)),
+ (T['MANE'] + .45, 'three-one: cork pop', lambda t: m.cork(t, .2)),
+ (T['MANE'] + .6, 'keeper: sob', lambda t: m.put(m.vox, m.v('generic_m').cry('sob', 1.2), t, .2, -.2, .08)),
+ (T['WIN'] - .1, 'win: timpani', lambda t: m.timpani(t, 53, .4)),
+ (T['WIN'], 'win: crowd roar', lambda t: m.crowd(t, 'cheer', 3.5, .3)),
+ (T['WIN'] + .1, 'fireworks', lambda t: [m.boom(t + i * .45, .07) for i in range(7)]),
+ (T['SIU'], 'siu: sub boom', lambda t: m.sub_boom(t, .35)),
+ (T['LIFT'], 'lift: xylo rise', lambda t: m.xylo_rise(t, .12)),
+ (T['LIFT'] + .05, 'HOOK flex full', lambda t: flex(t, 4, .18)),
+ (T['LIFT'] + .4, 'counter: cowbell', lambda t: [m.cowbell(t + i * .4, .08) for i in range(2)]),
+ (T['REV'] + .35, 'revenge stamp: clang', lambda t: m.clang(t, .22)),
+ (T['Q'], 'question: whoosh', lambda t: m.whoosh(t, .35, .12, False, 0)),
+ (T['Q'] + .6, 'tag pops', lambda t: [m.pop(t + i * .2, .14) for i in range(2)]),
+]
+# One commentator through the whole video (≈1 line per 1.6 s, commas not full stops), generic Kokoro voice.
+VOICE_LINES = []; VOICE_END = {}
+NARR = [
+        (0.15, 2.95, "It's level, everyone's a gangster,", 1.0),
+        (3.0, 4.95, "Toney scores from the spot,", 1.0),
+        (5.0, 7.35, "Last year they won this final on penalties,", 1.05),
+        (7.4, 9.35, "Big talk, big chains,", 1.0),
+        (9.65, 11.6, "Until the real one walks in,", 1.0),
+        (11.65, 13.35, "No hurry, no worries,", 1.0),
+        (13.45, 14.75, "He takes them on,", 1.0),
+        (14.8, 16.45, "He goes down, it's a penalty!", 1.0),
+        (16.5, 17.95, "Him against the keeper,", 1.0),
+        (19.05, 20.35, "It's in the net!", 1.0),
+        (20.45, 21.4, "Calm down,", 1.0),
+        (21.45, 22.95, "Look at the gangsta now,", 1.0),
+        (23.05, 24.55, "A third goal, game over!", 1.0),
+        (24.65, 26.85, "Ronaldo lifts the Super Cup!", 1.0),
+        (26.9, 28.4, "His first one in Saudi,", 1.0),
+        (28.45, 29.4, "Revenge!", 1.0),
+        (29.45, 31.3, "So, who's the real gangsta?", 1.0),
+        (31.35, 33.3, "The crew, or the man in yellow?", 1.0)]
+def fit_line(t0, tmax, line, voice, sp):
+    for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3) if x > sp]:
+        x = say(line, voice, s_); nz_ = np.nonzero(np.abs(x) > .02)[0]; nt = np.nonzero(np.abs(x) > .004)[0]; x = x[max(0, nz_[0] - 400): nt[-1] + 900].copy(); x[-900:] *= np.linspace(1, 0, 900)
+        if t0 + len(x) / SR <= tmax - .03: break
+    assert t0 + len(x) / SR <= tmax, (line, round(len(x) / SR, 2), tmax)
+    print(f'{voice} @{t0}: speed {s_}, {len(x) / SR:.2f} s, ends {t0 + len(x) / SR:.2f} (max {tmax})  "{line}"'); return x
+NX = []
+for t0, tmax, line, sp in NARR:
+    NX.append((t0, fit_line(t0, tmax, line, 'am_michael', sp))); CUES.append((t0, 'narrator ' + ' '.join(line.lower().split()[:2]), None))
+_env = np.zeros(int(D * 30) + 1)
+for t0, x in NX:
+    for j in range(int(len(x) / SR * 30)):
+        seg = x[int(j * SR / 30): int((j + 1) * SR / 30)]
+        if len(seg): _env[int(t0 * 30) + j] = max(_env[int(t0 * 30) + j], min(1.0, float(np.sqrt(np.mean(seg ** 2))) * 6))
+open(os.path.join(H, 'vox_env.js'), 'w').write('window.VOX=[' + ','.join(f'{v:.2f}' for v in _env) + '];\n')
+for t0, kind, fn in sorted(CUES, key=lambda c: c[0]):
+    if fn: fn(t0)
+m.cta(D - 2.4)
+# =====================================================================  DESK
+def voice_env(depth_db, att=.08, rel=.3):
+    g = np.zeros(N)
+    for t0, x in NX:
+        a0, a1, b1 = t0 - att, t0, t0 + len(x) / SR; b2 = b1 + rel
+        g = np.maximum(g, np.interp(k_, [a0, a1, b1, b2], [0, 1, 1, 0], left=0, right=0))
+    return 10 ** (-depth_db * g / 20)
+VENV = {'music': voice_env(14), 'drums': voice_env(12), 'bass': voice_env(11), 'fx': voice_env(10), 'vox': voice_env(12)}
+class Desk68(Desk):
+    def __init__(self, dur):
+        super().__init__(dur); self.n = N; self.b = {k: np.zeros((2, N)) for k in self.BUS}
+    def _bus_chain(self, k, x):
+        y = super()._bus_chain(k, x)
+        return y * VENV[k] if k in VENV else y
+d = Desk68(D)
+d.add_stems({k: v for k, v in stems.items() if k != 'fx'}); d.b['drums'] *= .85; d.b['bass'] *= .85
+d.add('fx', (m.fx + m.music).T, 0, 1.0); d.add('vox', m.vox.T, 0, 1.3)
+d.room('fx', 'hall', .12)
+for t0, x in NX: d.add('crowd', x, t0, 1.2, 0)
+from mix import peak as _peq; d.b['crowd'] = _peq(_peq(d.b['crowd'], 2500, 5000, 2.5), 5000, 9000, 4)
+d.room('crowd', 'room', .03)
+out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(H, 'release', 'ep68-sound.wav')
+os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+info = d.master(out, os.path.join(H, 'release', 'stems'))
+with wave.open(out) as w: st2 = np.frombuffer(w.readframes(w.getnframes()), '<i2').reshape(-1, 2).astype(float) / 32767
+tp = max(np.abs(resample_poly(st2[:, c], 4, 1)).max() for c in range(2)); lim = 10 ** (-1.3 / 20)
+if tp > lim:
+    st2 *= lim / tp
+    with wave.open(out, 'wb') as w: w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(st2, -1, 1) * 32767).astype('<i2').tobytes())
+info.update(true_peak_db=round(20 * np.log10(min(tp, lim)), 2), peak=float(np.abs(st2).max()))
+print(info, f'{len(CUES)} cues / {len(set(c[1] for c in CUES))} kinds')

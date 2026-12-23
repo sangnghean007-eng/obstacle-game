@@ -390,3 +390,7 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U313 | 113': the trophy hops into a museum glass box and he stares at it under a spotlight (Ep67) | visual reference / pathos | L |
 | U314 | Split-screen penalties: his worried face vs the trophy's shocked face, heartbeat pulse (Ep67) | split screen / tension | M |
 | U315 | Same hero redrawn per era (18 long hair #19 → clean-shaven → stubble → dark beard → red beard) so time passing is visible (Ep67) | continuity / aging | M |
+| U316 | SWAG METER: fills green while the rivals brag, drains at the penalty, refills gold and relabels REAL SWAG for the hero (Ep68) | HUD running gag | L |
+| U317 | Record-scratch freeze: the meme line "...UNTIL THE REAL GANGSTA ARRIVES" kills the party music, the hero walks out of a golden tunnel in slow motion (Ep68) | meme format / sound gag | XL |
+| U318 | Money rain printed with the rivals' last win score (5-3) — their swagger is last year's result (Ep68) | hidden detail / callback | M |
+| U319 | "Calm down" shrinks the show-off to mini size: chain links pop, shades fall, tiny tears (Ep68) | reversal / visual | L |

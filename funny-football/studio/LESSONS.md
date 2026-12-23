@@ -137,3 +137,10 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - Fix that worked: draw an 8-frame stick-figure guide in code (red = right limbs, blue = left; contact/down/passing/flight; legs swap at frame 5; both feet off the ground in 4 and 8), host it at a raw GitHub URL, attach it as a second reference next to the character sheet, and say 'copy each same-coloured limb angle frame by frame'.
 - The Bale full-body sheet that was blocked once passed twice on 11 Dec: a one-off block can be a false positive; retry once only when the owner asks.
 - Judge a run cycle over a scrolling ground, never running in place.
+
+## Ep68 — "nhân vật đa dạng chuyển động uyển chuyển chuyên nghiệp" + "tận dụng tất cả" (owner, 23 Dec)
+- Six guided 8-frame sheets (stick-figure guides as a second reference) gave real actions: alternating walk legs, a dribble-clip-dive-land fall, a penalty with plant/strike/follow-through, a crouch-jump-shout-lift celebration. Cost 1,830 credits for 48 frames.
+- Brown or blurred sheet backgrounds break the white-background cutter: run background removal (≈15 credits a sheet) and cut with cast/cut_alpha_sheet.py (opens the mask with a 7×1 vertical element so ground lines don't join figures; all frames share one canvas and ground line).
+- Never flip a sprite that has a printed number or text: '99' becomes 'ee'. Draw the facing you need instead.
+- Canva generate-image only returns a 112×198 thumbnail. For full resolution, create a design with the media as references (one page each, no text) and export it as 1080×1920 jpg.
+- Frame playback: hold each frame, dissolve into the next over the last ~35% (smear), squash-pop on the new pose, ghost trails on fast moves; time keyframes by hand (fk) so anticipation holds read.
