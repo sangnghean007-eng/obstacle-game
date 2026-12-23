@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><title>16 YEARS FOR ONE CUP</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
 <script src="../cta2.js"></script>
+<script src="vox_env.js"></script>
 <script>
 // Ep67 "16 YEARS FOR ONE CUP" (owner 23 Dec 2026: Messi's hard road to the World Cup, from his first World Cup match). Facts: ep67/facts.md.
 // REAL: 2006 debut goal at 18 (6-0) then benched as Germany won on penalties; 2010 0-4 Germany, no goals; 2014 final 0-1 (113'), Golden Ball;
@@ -242,9 +243,45 @@ function flash(t, t0, d = .18, col = '255,255,255') { const q = t - t0; if (q < 
 function whip(t, t0, d = .22) { const q = (t - t0) / d; if (q < -1 || q > 1) return; const a = 1 - Math.abs(q); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(255,255,255,${.5 * a * rnd(i)})`; ctx.fillRect(0, rnd(i + 3) * H, W, 3 + rnd(i + 1) * 26); } ctx.fillStyle = `rgba(10,14,30,${.5 * a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 // year "page turn": the old year card slides away as the new one lands
-function yearCard(t, t0, yr) { const q = t - t0; if (q < 0 || q > .55) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); const k = q < .15 ? q / .15 : 1 - (q - .35) / .2;
-  ctx.globalAlpha = clamp(k); ctx.fillStyle = 'rgba(8,10,22,.55)'; ctx.fillRect(0, 0, W, H); ctx.restore(); word(yr, 540, 900, clamp(k), GOLD, 300, -.04); }
-
+const HOSTS = { '2006': ['GERMANY', ['#000', '#dd0000', '#ffce00'], 0], '2010': ['SOUTH AFRICA', ['#007a4d', '#ffb612', '#de3831'], 1], '2014': ['BRAZIL', ['#009c3b', '#ffdf00', '#002776'], 1],
+  '2018': ['RUSSIA', ['#fff', '#0039a6', '#d52b1e'], 0], '2022': ['QATAR', ['#8a1538', '#fff', '#8a1538'], 1] };
+function yearCard(t, t0, yr) { const q = t - t0; if (q < 0 || q > .72) return; const h = HOSTS[yr], k = q < .15 ? q / .15 : 1 - clamp((q - .5) / .22);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = clamp(k); ctx.fillStyle = 'rgba(6,8,20,.72)'; ctx.fillRect(0, 0, W, H);
+  // spinning globe with a flight path landing on the host
+  ctx.translate(540, 760); const e = eBack(clamp(q / .25)); ctx.scale(e, e); const R = 230, g = ctx.createRadialGradient(-70, -80, 20, 0, 0, R); g.addColorStop(0, '#5fb8ff'); g.addColorStop(1, '#0b3a78');
+  ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, 0, R, 0, 7); ctx.fill(); ctx.save(); ctx.clip();
+  ctx.fillStyle = '#3fae5a'; for (let i = 0; i < 7; i++) { const a = (t * 1.6 + i * .9) % 6.283, x = R * 1.3 * Math.cos(a), z = Math.sin(a); if (z < 0) continue; ctx.beginPath(); ctx.ellipse(x * .8, (rnd(i) - .5) * 260, 40 + 50 * rnd(i + 2), 30 + 40 * rnd(i + 4), rnd(i) * 3, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 3; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.ellipse(0, 0, Math.abs(R * Math.cos((t * 1.6 + i * .6) % 3.14)), R, 0, 0, 7); ctx.stroke(); } ctx.restore();
+  const f = clamp(q / .45); ctx.strokeStyle = '#fff'; ctx.setLineDash([14, 12]); ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-300, 180); ctx.quadraticCurveTo(-150, -260, 40, -20); ctx.stroke(); ctx.setLineDash([]);
+  const px = lerp(-300, 40, f) , py = 180 - 400 * f * (1 - f) * 1.2 - 200 * f; ctx.font = `400 70px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('✈', px, py);
+  if (f >= 1) { ctx.fillStyle = RED; ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(40, -20, 18 + 6 * Math.sin(t * 20), 0, 7); ctx.fill(); ctx.stroke(); }
+  ctx.restore();
+  // host flag strip + passport stamp
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = clamp(k); const sk = eBack(clamp((q - .1) / .2)); ctx.translate(540, 1180); ctx.rotate(-.06); ctx.scale(sk, sk);
+  for (let i = 0; i < 3; i++) { ctx.fillStyle = h[1][i]; if (h[2]) ctx.fillRect(-300 + i * 200, -140, 200, 70); else ctx.fillRect(-300, -140 + i * 23.3, 600, 23.4); } ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.strokeRect(-300, -140, 600, 70);
+  ctx.strokeStyle = GOLD; ctx.lineWidth = 9; ctx.beginPath(); ctx.roundRect(-330, -40, 660, 190, 26); ctx.stroke(); ctx.font = `400 46px ${FONT}`; ctx.fillStyle = GOLD; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('WORLD CUP · ' + h[0], 0, -8);
+  ctx.restore(); word(yr, 540, 1290, clamp(k), GOLD, 120, -.06); }
+// LIVE commentary pill: the bars follow the real narration level (vox_env.js is written by audio.py)
+function livePill(t) { if (t >= DURATION - 2.6) return; const V = window.VOX || [], v = V[Math.floor(t * 30)] || 0; ctx.save(); ctx.translate(655, 195); ctx.fillStyle = 'rgba(8,10,22,.8)'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(-150, -38, 300, 76, 38); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = v > .05 ? '#ff3b30' : '#6a2020'; ctx.beginPath(); ctx.arc(-118, 0, 12, 0, 7); ctx.fill(); ctx.font = `400 34px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('LIVE', -96, 2);
+  ctx.fillStyle = GOLD; for (let i = 0; i < 9; i++) { const a = v * (.45 + .55 * Math.abs(Math.sin(t * 23 + i * 1.7))), bh = 6 + 50 * a; ctx.fillRect(-8 + i * 16, -bh / 2, 10, bh); } ctx.restore(); }
+// close-up inset of his face (crop of the top of a sprite)
+function pip(k, x, y, r, kk, crop = .42, label = '') { if (kk <= 0) return; const im = lit(k); if (!im) return; const e = eBack(kk); ctx.save(); ctx.translate(x, y); ctx.scale(e, e);
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, r + 12, 0, 7); ctx.fill(); ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.clip(); ctx.fillStyle = '#1b2440'; ctx.fillRect(-r, -r, 2 * r, 2 * r);
+  const sh = im.height * crop, sw = sh; ctx.drawImage(im, (im.width - sw) / 2, im.height * .02, sw, sh, -r * 1.05, -r * 1.05, r * 2.1, r * 2.1); ctx.restore();
+  ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, r + 12, 0, 7); ctx.stroke(); if (label) { ctx.font = `400 36px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = RED; ctx.beginPath(); ctx.roundRect(-90, r - 6, 180, 48, 12); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(label, 0, r + 20); } ctx.restore(); }
+// heartbreak album: one polaroid per lost World Cup
+const ALBUM = [['y_bench', '2006', .40], ['a10_head', '2010', .45], ['a14_stare', '2014', .38], ['a18_kneel', '2018', .45]];
+function album(t, t0, t1) { ALBUM.forEach(([k, yr, crop], i) => { const a = t0 + i * .18, q = eOut(k01(t, a, a + .3)), out = eIn(k01(t, t1 - .3, t1)); if (q <= 0) return; const im = lit(k); if (!im) return;
+  const x = 150 + i * 260, y = 700 + (i % 2) * 40 - 900 * (1 - q) - 1200 * out, rot = (i % 2 ? .12 : -.1) + .02 * Math.sin(t * 3 + i); ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fillRect(-100, -110, 214, 254); ctx.fillStyle = '#fbf7ec'; ctx.fillRect(-110, -120, 220, 256); ctx.fillStyle = '#1b2440'; ctx.fillRect(-96, -106, 192, 180);
+  const sh = im.height * crop, sw = Math.min(im.width, sh * 192 / 180); ctx.drawImage(im, (im.width - sw) / 2, 0, sw, sh, -96, -106, 192, 180);
+  ctx.font = `400 40px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(yr, 0, 108);
+  const x2 = eOut(k01(t, a + .3, a + .45)); if (x2 > 0) { ctx.strokeStyle = 'rgba(224,50,42,.92)'; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-70, -80); ctx.lineTo(-70 + 140 * x2, -80 + 130 * x2); ctx.moveTo(70, -80); ctx.lineTo(70 - 140 * x2, -80 + 130 * x2); ctx.stroke(); }
+  ctx.restore(); }); }
+function fireworks(t, t0) { if (t < t0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let b = 0; b < 7; b++) { const st = t0 + b * .45 + rnd(b) * .3, q = t - st; if (q < 0 || q > 1.4) continue;
+  const cx = 140 + rnd(b + 3) * 800, cy = 230 + rnd(b + 7) * 380, col = ['255,210,80', '120,190,255', '255,255,255', '255,120,120'][b % 4], R = 220 * eOut(q / .8);
+  for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R + 60 * q * q; ctx.fillStyle = `rgba(${col},${clamp(1.2 - q)})`; ctx.beginPath(); ctx.arc(x, y, 7 * (1 - q / 1.6), 0, 7); ctx.fill(); } } ctx.restore(); }
 // ---------------------------------------------------------------- shots
 const GY = 1560;
 // 1 HOOK: the cup runs away from him, cheeky; he chases (the strangest thing first)
@@ -267,7 +304,7 @@ function y06Shot(t) { const bench = t >= T.BENCH06; ctx.save(); cam(t, bench ? T
   mate(150, GY - 25, t);                                                  // hidden detail: his mate gourd on the bench
   spr('y_bench', 360, GY + 40, 600, { t0: T.BENCH06, sob: true }); cup(850, GY - 260, 220, { face: 'smile', arms: 'wave', legs: 'stand', t0: T.BENCH06 + .25, look: -1, noshadow: true });
   ctx.restore(); board('QUARTER-FINAL · GERMANY', 'OUT ON PENS', 540, 760, k01(t, T.BENCH06 + .1, T.BENCH06 + .3), '#ff6a5c');
-  band('HE NEVER CAME ON', 420, k01(t, T.BENCH06 + .9, T.BENCH06 + 1.1), '#fff', 104); bubble('BYE, KID!', 820, 1090, k01(t, T.BENCH06 + .6, T.BENCH06 + .75), t, RED, 60, -1); }
+  band('HE NEVER CAME ON', 420, k01(t, T.BENCH06 + .9, T.BENCH06 + 1.1), '#fff', 104); bubble('BYE, KID!', 820, 1090, k01(t, T.BENCH06 + .6, T.BENCH06 + .75), t, RED, 60, -1); pip('y_cry', 880, 610, 115, k01(t, T.BENCH06 + 1.3, T.BENCH06 + 1.5), .42, 'AGE 18'); }
 function goalFrame(x, y, s, t, tg) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); const sh = t >= tg ? 10 * decay(t, tg, 4, 5) : 0; ctx.translate(sh, 0);
   ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(-200 + i * 36, -330); ctx.lineTo(-170 + i * 30, 40); ctx.stroke(); } for (let j = 0; j < 9; j++) { ctx.beginPath(); ctx.moveTo(-200, -330 + j * 42); ctx.lineTo(220, -330 + j * 42); ctx.stroke(); }
   ctx.strokeStyle = '#fff'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-220, 60); ctx.lineTo(-220, -350); ctx.lineTo(240, -350); ctx.lineTo(240, 60); ctx.stroke(); ctx.restore(); }
@@ -279,7 +316,9 @@ function mate(x, y, t) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = '#7a4a
 function y10Shot(t) { const out = t >= T.SCORE10, sc = out ? 0 : (t - T.Y10) * 1000; ctx.save(); cam(t, out ? T.SCORE10 : T.Y10, out ? T.Y14 : T.SCORE10, 1.02, 1.08, 540, 1300); stadium(t, 'y10', sc);
   if (!out) { speedLines(t, .4); dust(t, 280, GY, T.Y10); spr('a10_run', 300, GY + 40, 700, { run: true, t0: T.Y10 }); cup(830 + 60 * k01(t, T.Y10, T.SCORE10), GY, 400, { legs: 'run', arms: 'run', face: 'cheeky', look: -1, flip: true }); vuvu(t); fgHeads(t, sc); ctx.restore();
     bubble('WAIT FOR ME!', 330, 760, k01(t, T.Y10 + .2, T.Y10 + .35), t, INK, 64, 1); band('2010: CHASING', 420, k01(t, T.Y10 + .1, T.Y10 + .3), '#fff', 100); return; }
-  spr('a10_head', 380, GY + 40, 760, { t0: T.SCORE10 }); cup(870, GY - 60, 280, { face: 'tongue', arms: 'tongue', t0: T.SCORE10 + .2, look: -1 }); vuvu(t); ctx.restore();
+  spr('a10_head', 380, GY + 40, 760, { t0: T.SCORE10 }); cup(870, GY - 60, 280, { face: 'tongue', arms: 'tongue', t0: T.SCORE10 + .2, look: -1 }); vuvu(t);
+  for (let i = 0; i < 4; i++) { const q = k01(t, T.SCORE10 + .1 + i * .28, T.SCORE10 + .4 + i * .28); if (q > 0 && q < 1) { ball(lerp(1150, -80, q), 1080 + i * 70 - 120 * Math.sin(q * 3.14), 44, t); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(lerp(1150, -80, q) + 50, 1070 + i * 70 - 120 * Math.sin(q * 3.14), 220, 8); } }
+  ctx.restore(); for (let i = 0; i < 4; i++) word(String(i + 1), [110, 250, 830, 970][i], 900, k01(t, T.SCORE10 + .4 + i * .28, T.SCORE10 + .5 + i * .28) * (1 - k01(t, T.SCORE10 + 1.4, T.SCORE10 + 1.5)), '#ff6a5c', 90);
   board('QUARTER-FINAL · GERMANY', '0 - 4', 540, 760, k01(t, T.SCORE10, T.SCORE10 + .2), '#ff6a5c'); band('ZERO GOALS. OUT.', 420, k01(t, T.SCORE10 + .6, T.SCORE10 + .8), '#fff', 108); }
 function vuvu(t) { ctx.save(); ctx.translate(90, 980); ctx.rotate(-.5 + .03 * Math.sin(t * 20)); ctx.fillStyle = '#ffd23f'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(150, -20); ctx.lineTo(150, 40); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }   // hidden: a vuvuzela
 // 4 2014: the final. He gets an arm's length away… 113', the cup jumps into a glass box. He stares. He walks past with the Golden Ball.
@@ -303,7 +342,7 @@ function y18Shot(t) { const out = t >= T.OUT18, sc = out ? 0 : (t - T.Y18) * 100
   if (!out) { speedLines(t, .45); dust(t, 280, GY, T.Y18); spr('a18_run', 300, GY + 40, 720, { run: true, t0: T.Y18 }); const r = k01(t, T.ROCKET, T.OUT18);
     cup(820 - 120 * eIn(r), GY - 30 - 2300 * eIn(r), 380, { legs: t < T.ROCKET ? 'run' : 'sit', arms: t < T.ROCKET ? 'run' : 'wave', face: t < T.ROCKET ? 'cheeky' : 'laugh', rocket: t >= T.ROCKET, rot: t >= T.ROCKET ? -.12 : 0, look: -1, flip: t < T.ROCKET });
     if (t >= T.ROCKET) smokeTrail(t, 820, GY - 30, r); fgHeads(t, sc); ctx.restore(); bubble('BYE BYE!', 700, 640, k01(t, T.ROCKET + .1, T.ROCKET + .25) * (1 - k01(t, T.ROCKET + .7, T.ROCKET + .8)), t, RED, 70, 1); word('TO THE MOON.', 540, 1180, k01(t, T.ROCKET + .55, T.ROCKET + .7), '#fff', 96); band('2018', 420, k01(t, T.Y18 + .1, T.Y18 + .3) * (1 - k01(t, T.ROCKET, T.ROCKET + .1)), '#fff', 110); return; }
-  spr('a18_kneel', 520, GY + 40, 640, { t0: T.OUT18, sob: true }); ctx.restore(); board('LAST 16 · FRANCE', '3 - 4', 540, 760, k01(t, T.OUT18, T.OUT18 + .2), '#ff6a5c'); band('OUT. AGAIN.', 420, k01(t, T.OUT18 + .5, T.OUT18 + .7), '#fff', 120); }
+  spr('a18_kneel', 520, GY + 40, 640, { t0: T.OUT18, sob: true }); ctx.restore(); board('LAST 16 · FRANCE', '3 - 4', 540, 760, k01(t, T.OUT18, T.OUT18 + .2), '#ff6a5c'); band('OUT. AGAIN.', 420, k01(t, T.OUT18 + .5, T.OUT18 + .7), '#fff', 120); pip('a18_head', 880, 1080, 120, k01(t, T.OUT18 + .8, T.OUT18 + 1.0), .5, 'AGE 31'); }
 function smokeTrail(t, x, y, r) { for (let i = 0; i < 16; i++) { const q = i / 16, px = x - 120 * eIn(r * q), py = y - 2300 * eIn(r * q); ctx.fillStyle = `rgba(230,230,240,${.5 * (1 - q)})`; ctx.beginPath(); ctx.arc(px - 40, py + 40, 20 + 30 * q, 0, 7); ctx.fill(); } }
 // 6 2022 game one: lost to Saudi Arabia at 35. The cup laughs. Last chance.
 function y22aShot(t) { const last = t >= T.LAST; ctx.save(); cam(t, T.Y22, T.FINAL, 1.02, 1.1, 540, 1300); stadium(t, 'y22', 0, { heat: true });
@@ -316,9 +355,9 @@ function finalShot(t) { const win = t >= T.WIN, hug = t >= T.HUG, lift = t >= T.
   if (!win) { const pens = t >= T.PENS; spr(pens ? 'm_head' : 'm_point', 380, GY + 40, 760, { t0: pens ? T.PENS : T.FINAL, wob: pens ? 1.4 : 1 }); cup(860, GY - 40, 300, { face: pens ? 'shock' : 'shy', arms: 'cheeks', t0: T.FINAL + .2, look: -1 });
     ctx.restore(); if (!pens) { board('FINAL · FRANCE', '3 - 3', 540, 760, k01(t, T.FINAL, T.FINAL + .2), GOLD); band('THE FINAL. AGAIN.', 420, k01(t, T.FINAL + .4, T.FINAL + .6), GOLD, 110); }
     else { penSplit(t); penDots(t); band('PENALTIES…', 420, k01(t, T.PENS + .1, T.PENS + .3), '#fff', 130); } return; }
-  confetti(t, T.WIN, 90);
+  fireworks(t, T.WIN + .1); confetti(t, T.WIN, 90);
   if (!hug) { const q = eOut(k01(t, T.WIN, T.HUG)); spr('m_wide', 380, GY + 40, 760, { t0: T.WIN }); cup(lerp(900, 470, q), GY - 240 - 220 * Math.sin(q * Math.PI), 340, { face: 'tears', arms: 'hug', legs: 'jump', look: -1 }); }
-  else if (!lift) { spr('m_cry', 480, GY + 40, 700, { t0: T.HUG, sob: true }); cup(730, GY - 140, 320, { face: 'tears', arms: 'hug', legs: 'jump', noshadow: true, rot: -.25, flip: true }); hearts(t, 520, 900); }
+  else if (!lift) { spr('m_cry', 480, GY + 40, 700, { t0: T.HUG, sob: true }); cup(730, GY - 140, 320, { face: 'tears', arms: 'hug', legs: 'jump', noshadow: true, rot: -.25, flip: true }); album(t, T.HUG + .15, T.LIFT + .2); }
   else { const up = eBack(k01(t, T.LIFT, T.LIFT + .4)); spr('m_point', 540, GY + 40, 820, { t0: T.LIFT }); cup(540, GY - 690 - 60 * up + 10 * Math.sin(t * 6), 380, { face: 'tears', arms: 'up', legs: 'jump', noshadow: true }); rays(t, 540, GY - 900); }
   ctx.restore();
   word('CHAMPIONS!', 540, 700, k01(t, T.WIN, T.WIN + .15) * (1 - k01(t, T.HUG - .1, T.HUG)), GOLD, 170);
@@ -358,7 +397,7 @@ window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0
   else if (t < T.FINAL) y22aShot(t);
   else if (t < T.Q) finalShot(t);
   else qShot(t);
-  grade(t); hud(t);
+  grade(t); hud(t); if (t < T.Q) livePill(t);
   flash(t, 0, .1); yearCard(t, T.Y06, '2006'); flash(t, T.GOAL06, .14); whip(t, T.BENCH06); yearCard(t, T.Y10, '2010'); flash(t, T.SCORE10, .1, '255,80,60'); yearCard(t, T.Y14, '2014'); flash(t, T.GOTZE, .14, '255,80,60'); whip(t, T.WALK14, .18);
   yearCard(t, T.Y18, '2018'); flash(t, T.ROCKET, .08); flash(t, T.OUT18, .1, '255,80,60'); yearCard(t, T.Y22, '2022'); flash(t, T.SAUDI, .1, '255,80,60'); whip(t, T.FINAL); flash(t, T.WIN, .3, '255,230,150'); whip(t, T.Q);
   ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();

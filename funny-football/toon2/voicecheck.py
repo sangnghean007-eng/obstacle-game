@@ -33,6 +33,8 @@ def _num(w):  # the recogniser writes numbers as digits: 21 -> twenty one (two w
     if w in NUM: return [NUM[w]]
     if w in ORD: return [ORD[w]]  # ordinals come back as digits too: 20th -> twentieth
     if re.fullmatch(r'1[0-9]{3}', w) and w[2] != '0': return _num(w[:2]) + _num(w[2:])  # years: 1936 -> nineteen thirty six
+    if re.fullmatch(r'200[0-9]', w): return ['two', 'thousand'] + ([NUM[w[3]]] if w[3] != '0' else [])  # years: 2006 -> two thousand six
+    if re.fullmatch(r'20[1-9][0-9]', w): return ['twenty'] + _num(w[2:])  # years: 2014 -> twenty fourteen
     if re.fullmatch(r'[2-9][0-9]', w): return [TENS[w[0]]] + ([NUM[w[1]]] if w[1] != '0' else [])
     return [w]
 # proper names English-only Whisper can't spell: a correctly pronounced name comes back as an English look-alike. Also exact homophones (cue/queue). Never near-misses of ordinary words.

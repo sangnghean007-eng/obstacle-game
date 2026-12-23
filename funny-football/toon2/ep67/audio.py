@@ -43,6 +43,7 @@ CUES = [
  (0.02, 'hook: sub boom', lambda t: m.sub_boom(t, .3)),
  (0.1, 'run: whoosh', lambda t: m.whoosh(t, .3, .12, True, .3)),
  (1.9, 'tease: slide whistle', lambda t: m.slide_whistle(t, True, .4, .12)),
+ (T['Y06'] + .05, 'passport stamp: thump', lambda t: [m.thump(t + d, .25) for d in (.2, 1.0 * 0)] ),
  (T['Y06'], 'year: timpani', lambda t: m.timpani(t, 73, .3)),
  (T['Y06'] + .45, 'kick: thwack', lambda t: m.smack(t, .45)),
  (T['GOAL06'], 'goal: crowd cheer', lambda t: m.crowd(t, 'cheer', 1.4, .22)),
@@ -54,6 +55,11 @@ CUES = [
  (T['Y10'] + .5, 'vuvuzela: honk', lambda t: m.honk(t, .14)),
  (T['SCORE10'], 'zero-four: fail horn', lambda t: m.fail_horn(t, .2)),
  (T['SCORE10'] + .2, 'tongue: squeak', lambda t: m.squeak(t, .14)),
+ (T['SCORE10'] + .1, 'four goals: whooshes', lambda t: [m.whoosh(t + i * .28, .12, .1, i % 2 == 0, .4) for i in range(4)]),
+ (T['OUT18'] + .8, 'close-up: zip', lambda t: m.zip(t, .1, False)),
+ (T['HUG'] + .15, 'album: card flips', lambda t: [m.pop(t + i * .18, .12) for i in range(4)]),
+ (T['HUG'] + .45, 'album: X marks', lambda t: [m.smack(t + i * .18, .1) for i in range(4)]),
+ (T['WIN'] + .1, 'fireworks', lambda t: [m.boom(t + i * .45, .07) for i in range(6)]),
  (T['Y14'], 'year 2014: timpani', lambda t: m.timpani(t, 66, .32, .6)),
  (T['Y14'] + .1, 'HOOK call 2014: 3 notes', lambda t: call(t, 3, .16)),
  (T['REACH14'], 'reach: zip', lambda t: m.zip(t, .15, True)),
@@ -85,15 +91,28 @@ CUES = [
  (T['Q'] + .9, 'vote: pop', lambda t: m.pop(t, .2)),
  (T['Q'] + 1.1, 'vote 2: cowbell', lambda t: m.cowbell(t, .1)),
 ]
-VOICE_LINES = [(1.95, "Too slow!", 'bf_emma', 1.1, T['Y06'] - .02),
-               (T['BENCH06'] + .6, "Bye, kid!", 'bf_emma', 1.0, T['BENCH06'] + 1.6),
-               (T['Y10'] + .25, "Wait for me!", 'am_michael', 1.05, T['SCORE10'] - .1),
-               (T['ROCKET'] + .05, "Bye bye!", 'bf_emma', 1.15, T['OUT18'] + .25)]
-VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOICE_LINES]
-NARR = [(0.2, 1.9, "Sixteen years. One cup.", 1.0),
-        (T['STARE14'] + .3, T['Y18'] - .1, "In twenty fourteen, it was close enough to touch.", 1.0),
-        (T['HUG'] + .15, T['Q'] - .05, "Five World Cups. He never stopped chasing.", 1.0),
-        (T['Q'] + .45, D - 2.5, "Worth sixteen years?", 1.0)]
+# One commentator through the whole video (owner 23 Dec: "voice bình luận cần xuyên suốt"): a line on every beat, generic Kokoro voice.
+VOICE_LINES = []; VOICE_END = {}
+NARR = [
+        (0.15, 2.7, "Sixteen years chasing one cup.", 1.0),
+        (2.75, 4.9, "Two thousand six, a goal at eighteen!", 1.0),
+        (4.95, 7.25, "Then penalties, and he never came on.", 1.0),
+        (7.3, 8.9, "Twenty ten, South Africa.", 1.0),
+        (8.95, 10.55, "Zero goals, out!", 1.0),
+        (10.6, 12.7, "Brazil, the final, one goal away.", 1.0),
+        (12.75, 14.65, "Minute one thirteen, gone.", 1.0),
+        (14.7, 16.4, "Golden Ball, no cup.", 1.0),
+        (16.45, 18.05, "Russia, the cup flew off.", 1.0),
+        (18.1, 19.6, "France, out again.", 1.0),
+        (19.55, 21.4, "Qatar, Saudi Arabia win!", 1.0),
+        (21.45, 22.35, "Last chance.", 1.0),
+        (22.4, 23.7, "Final, three all!", 1.0),
+        (23.72, 25.2, "Penalties, last kick.", 1.0),
+        (25.25, 26.75, "Champions of the world!", 1.0),
+        (26.8, 28.45, "Every heartbreak, paid back.", 1.0),
+        (28.5, 29.9, "Finally!", 1.0),
+        (29.95, 31.45, "Worth sixteen years?", 1.0),
+        (31.5, 33.75, "Or did twenty fourteen hurt more?", 1.0)]
 def fit_line(t0, tmax, line, voice, sp):
     for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3) if x > sp]:
         x = say(line, voice, s_); nz_ = np.nonzero(np.abs(x) > .02)[0]; nt = np.nonzero(np.abs(x) > .004)[0]; x = x[max(0, nz_[0] - 400): nt[-1] + 900].copy(); x[-900:] *= np.linspace(1, 0, 900)
@@ -103,8 +122,13 @@ def fit_line(t0, tmax, line, voice, sp):
 NX = []
 for t0, tmax, line, sp in NARR:
     NX.append((t0, fit_line(t0, tmax, line, 'bm_george', sp))); CUES.append((t0, 'narrator ' + ' '.join(line.lower().split()[:2]), None))
-for t0, line, voice, sp in VOICE_LINES:
-    NX.append((t0, fit_line(t0, VOICE_END[t0], line, voice, sp))); CUES.append((t0, 'line: ' + line.lower(), None))
+# narration level for the scene's LIVE pill (30 per second)
+_env = np.zeros(int(D * 30) + 1)
+for t0, x in NX:
+    for j in range(int(len(x) / SR * 30)):
+        seg = x[int(j * SR / 30): int((j + 1) * SR / 30)]
+        if len(seg): _env[int(t0 * 30) + j] = max(_env[int(t0 * 30) + j], min(1.0, float(np.sqrt(np.mean(seg ** 2))) * 6))
+open(os.path.join(H, 'vox_env.js'), 'w').write('window.VOX=[' + ','.join(f'{v:.2f}' for v in _env) + '];\n')
 for t0, kind, fn in sorted(CUES, key=lambda c: c[0]):
     if fn: fn(t0)
 m.cta(D - 2.4)

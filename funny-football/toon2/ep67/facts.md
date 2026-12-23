@@ -21,3 +21,6 @@ Weekdays computed with Python `datetime` (16 Jun 2006 = Friday, 18 Dec 2022 = Su
 - The trophy is an original cartoon mascot (gold cup with face, arms, legs). It runs, teases, flies off on wings, rides a rocket, hides in a glass box, then jumps into Messi's arms in 2022.
 - The "DISTANCE TO CUP" meter on screen is a gag device (stage reached is real).
 - All dialogue is invented cartoon dialogue; no real quotes are used. Opponents appear only as faceless background silhouettes.
+
+## v2 commentary (all lines state real facts above; tone is a cartoon commentator, not a real broadcaster)
+Host countries: 2006 Germany, 2010 South Africa, 2014 Brazil, 2018 Russia, 2022 Qatar (FIFA, Wikipedia). "Minute one thirteen, gone": Götze 113'. "Penalties, last kick": Montiel scored Argentina's fourth, deciding penalty (NPR, Olympics.com). The heartbreak polaroids and the globe flight are invented visuals.

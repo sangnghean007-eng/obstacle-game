@@ -1,5 +1,5 @@
 {
- "version": "v1 16 YEARS FOR ONE CUP (owner 23 Dec: 'Làm video về hành trình vô địch wc đầy gian nan của Messi từ lúc bắt đầu đá trận đầu tiên tại wc / Yêu cầu hấp dẫn người xem')",
+ "version": "v2 (owner 23 Dec: 'Bị đơn giản và sơ lược quá / Cần đa dạng về hình ảnh cũng như voice bình luận cần xuyên suốt'): 19-line commentary on every beat + LIVE pill, host-country globe cards, face close-ups, four goals flying past (2010), heartbreak polaroid album, fireworks",
  "logline": "Messi wants the World Cup; the trophy itself keeps running away from him for five tournaments (bench, 0-4, glass box at 113', a rocket to the moon, a laugh at the Saudi loss) until, after the 2022 shootout, it runs into his arms.",
  "format": "era-hopping chase: one object (the trophy mascot) escapes a little differently every World Cup, with a year card, age tag and DISTANCE TO THE CUP bar",
  "set": "five places: 2006 night stadium + dugout, 2010 sunset, 2014 final then a museum spotlight stage, 2018 night sky tilt-up to the moon, 2022 desert heat; split-screen penalties; final gold confetti",
@@ -65,7 +65,11 @@
   "rule-of-3",
   "split screen",
   "sound motif cut off each time",
-  "aging continuity"
+  "aging continuity",
+  "continuous commentary",
+  "place cards",
+  "close-up insets",
+  "callback montage"
  ],
  "gags": [
   "trophy runs away",
@@ -85,7 +89,8 @@
   "a vuvuzela at the edge of the 2010 frame",
   "Argentina's stars in the HUD go from 2 to 3 at the win",
   "the HUD player icon switches from 19 to 10 after 2006",
-  "the moon in 2018"
+  "the moon in 2018",
+  "each host card's flight path lands on a different spot of the globe"
  ],
  "meme_frame": "Messi staring at the trophy in the glass box under a spotlight (2014)",
  "hook_frame0": "Messi sprinting after a running golden trophy with legs",
@@ -99,11 +104,11 @@
   },
   "funny": {
    "score": 8,
-   "why": "The trophy escapes a new way each World Cup (waves bye at the bench, hops into a glass box at 113', rides a rocket to the moon, laughs at the Saudi loss) and finally cries happy tears and jumps into his arms."
+   "why": "The trophy escapes a new way each World Cup (waves bye at the bench, four German goals whizz past his head with a 1-2-3-4 count, glass box at 113', rocket to the moon, laughs at the Saudi loss), then cries happy tears in his arms while four crossed-out polaroids of every failure drop in."
   },
   "clear_without_sound": {
    "score": 9,
-   "why": "A year card, age tag and real scoreboard per era (6-0, OUT ON PENS, 0-4, 0-1, 3-4, 1-2, 3-3) plus the DISTANCE TO THE CUP bar tell the whole road with the sound off."
+   "why": "A globe + host-flag card opens each tournament (GERMANY, SOUTH AFRICA, BRAZIL, RUSSIA, QATAR), then a real scoreboard per era and the DISTANCE TO THE CUP bar tell the road with the sound off; with sound a commentator calls every beat (19 lines)."
   },
   "share": {
    "score": 9,
