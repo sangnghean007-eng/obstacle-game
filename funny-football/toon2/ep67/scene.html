@@ -342,7 +342,7 @@ function rays(t, x, y) { ctx.save(); ctx.translate(x, y); ctx.rotate(t * .3); ct
 function qShot(t) { const sp = eOut(k01(t, T.Q, T.Q + .4));
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 960); ctx.clip(); ctx.translate(0, -560 * (1 - sp) - 660); window.__L = 'night'; museum(t, [[320, 230], [780, 210]]);
     spr('a14_stare', 320, GY + 40, 640, { wob: .5 }); cup(780, GY, 360, { face: 'shy', arms: 'cheeks', box: true, look: -1 }); ctx.restore();
-  ctx.save(); ctx.beginPath(); ctx.rect(0, 960, W, 960); ctx.clip(); ctx.translate(0, 560 * (1 - sp) + 180); window.__L = 'gold'; stadium(t, 'y22', 0, { hype: 2 }); confetti(t, T.WIN, 40); rays(t, 540, 1100);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 960, W, 960); ctx.clip(); ctx.translate(0, 560 * (1 - sp) + 20); window.__L = 'gold'; stadium(t, 'y22', 0, { hype: 2 }); confetti(t, T.WIN, 40); rays(t, 540, 1100);
     spr('m_yes', 350, GY - 20, 600); cup(780, GY - 80, 300, { face: 'laugh', arms: 'up', legs: 'jump', dance: true }); ctx.restore();
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 952, W, 16);
   word('2014', 150, 230, k01(t, T.Q + .3, T.Q + .45), SKY, 110); word('2022', 150, 1060, k01(t, T.Q + .35, T.Q + .5), GOLD, 110);
@@ -362,6 +362,6 @@ window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0
   flash(t, 0, .1); yearCard(t, T.Y06, '2006'); flash(t, T.GOAL06, .14); whip(t, T.BENCH06); yearCard(t, T.Y10, '2010'); flash(t, T.SCORE10, .1, '255,80,60'); yearCard(t, T.Y14, '2014'); flash(t, T.GOTZE, .14, '255,80,60'); whip(t, T.WALK14, .18);
   yearCard(t, T.Y18, '2018'); flash(t, T.ROCKET, .08); flash(t, T.OUT18, .1, '255,80,60'); yearCard(t, T.Y22, '2022'); flash(t, T.SAUDI, .1, '255,80,60'); whip(t, T.FINAL); flash(t, T.WIN, .3, '255,230,150'); whip(t, T.Q);
   ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
-  CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1560, line: 'Follow for the next legend' }); };
+  CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1620, line: 'Follow for the next legend' }); };
 if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
 </script></body></html>

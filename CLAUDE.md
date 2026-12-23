@@ -9,4 +9,4 @@ Before doing anything:
 
 Owner rules (short): talk to the owner in Vietnamese; on-screen text and posts in English; facts need 2+ sources;
 ElevenLabs ≤5,000 credits per video; review every sheet (`./review_sheet.sh <mp4>`) before sending; never post on social media.
-Current episode: Ep64 "THE LONG WAY ROUND" (Bale's 2014 Copa del Rey goal), latest render in `funny-football/toon2/ep64/release/`.
+Current episode: Ep67 "16 YEARS FOR ONE CUP" (Messi's World Cup road 2006-2022), latest render in `funny-football/toon2/ep67/release/`.

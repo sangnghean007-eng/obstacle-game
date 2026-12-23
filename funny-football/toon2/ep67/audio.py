@@ -93,7 +93,7 @@ VOICE_END = {v[0]: v[4] for v in VOICE_LINES}; VOICE_LINES = [v[:4] for v in VOI
 NARR = [(0.2, 1.9, "Sixteen years. One cup.", 1.0),
         (T['STARE14'] + .3, T['Y18'] - .1, "In twenty fourteen, it was close enough to touch.", 1.0),
         (T['HUG'] + .15, T['Q'] - .05, "Five World Cups. He never stopped chasing.", 1.0),
-        (T["Q"] + .45, D - 2.5, "Worth the wait?", 1.0)]
+        (T['Q'] + .45, D - 2.5, "Worth sixteen years?", 1.0)]
 def fit_line(t0, tmax, line, voice, sp):
     for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3) if x > sp]:
         x = say(line, voice, s_); nz_ = np.nonzero(np.abs(x) > .02)[0]; nt = np.nonzero(np.abs(x) > .004)[0]; x = x[max(0, nz_[0] - 400): nt[-1] + 900].copy(); x[-900:] *= np.linspace(1, 0, 900)

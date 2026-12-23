@@ -90,5 +90,24 @@
  "meme_frame": "Messi staring at the trophy in the glass box under a spotlight (2014)",
  "hook_frame0": "Messi sprinting after a running golden trophy with legs",
  "style": "era-hopping-chase-caricature-with-code-drawn-trophy-mascot",
- "prev_style": "hell-news-package-horror-trailer-caricature"
+ "prev_style": "hell-news-package-horror-trailer-caricature",
+ "viewer_score": {
+  "sheet": "release/qa/final_sheet.jpg",
+  "hook_3s": {
+   "score": 8,
+   "why": "Frame one: bearded Messi sprinting after a golden World Cup trophy that runs on little legs and sticks its tongue out (TOO SLOW!), with 16 YEARS. ONE CUP. on top."
+  },
+  "funny": {
+   "score": 8,
+   "why": "The trophy escapes a new way each World Cup (waves bye at the bench, hops into a glass box at 113', rides a rocket to the moon, laughs at the Saudi loss) and finally cries happy tears and jumps into his arms."
+  },
+  "clear_without_sound": {
+   "score": 9,
+   "why": "A year card, age tag and real scoreboard per era (6-0, OUT ON PENS, 0-4, 0-1, 3-4, 1-2, 3-3) plus the DISTANCE TO THE CUP bar tell the whole road with the sound off."
+  },
+  "share": {
+   "score": 9,
+   "why": "Messi's road to 2022 is a story fans love to share, and the 2014-vs-2022 split question splits the comments."
+  }
+ }
 }
