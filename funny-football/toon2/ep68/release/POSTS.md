@@ -1,6 +1,6 @@
 # Ep68 "THE REAL GANGSTA ARRIVES": posts (real-gangsta-arrives-9x16.mp4, 33 s, 60 fps) + reusable sound (real-gangsta-arrives-sound.mp3)
 Story: Saudi Super Cup final, Wed 23 Dec 2026, Kuwait City. Al-Ahli 1-3 Al-Nassr: Rakan Al-Ghamdi 9', Ivan Toney penalty 59' (1-1), Cristiano Ronaldo wins and scores a penalty (2-1), Sadio Mané 88' (3-1). Ronaldo's first Saudi Super Cup and career goal 992; revenge for the 2025 final that Al-Ahli won on penalties. Sources: ep68/facts.md.
-Sound: trap at 140 BPM in F minor; the hook is "The Flex", a 4-note bell riff the crew struts to, killed by a record scratch when he walks in and back after the 2-1. Upload real-gangsta-arrives-sound.mp3 as the original sound where allowed.
+Sound: hard trap at 140 BPM in F minor with a swaggering bell melody ("The Flex"), killed by a record scratch when he walks in and back after the 2-1; a British stadium commentator calls every beat. Upload real-gangsta-arrives-sound.mp3 as the original sound where allowed.
 Why: the owner sent the "Everyone's a gangsta… until the real gangsta arrives" meme (23 Dec) and asked for smooth, professional character motion.
 Title check: vidIQ title score 92/100 ("Everyone's a Gangsta… Until Ronaldo Arrives").
 Posting plan: today, 19:00–23:00 Vietnam time · original mp4 (1080×1920) · pin the comment · reply to every comment in the first hour.

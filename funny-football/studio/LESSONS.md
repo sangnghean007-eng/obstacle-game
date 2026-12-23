@@ -144,3 +144,7 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - Never flip a sprite that has a printed number or text: '99' becomes 'ee'. Draw the facing you need instead.
 - Canva generate-image only returns a 112×198 thumbnail. For full resolution, create a design with the media as references (one page each, no text) and export it as 1080×1920 jpg.
 - Frame playback: hold each frame, dissolve into the next over the last ~35% (smear), squash-pop on the new pose, ghost trails on fast moves; time keyframes by hand (fk) so anticipation holds read.
+- ElevenLabs commentator takes run 10–60% longer than Kokoro lines of the same text. Trim the silence, speed up with ffmpeg atempo (pitch kept, at most 1.3×), let a line run up to the next one's start, and cut a line that still doesn't fit (Ep68 dropped "Look at the gangster now").
+- The ASR check hears "Super Cup" as "supercap"; use plain words for key lines ("lifts the trophy"). Soft dribble taps and whooshes under a short line ("He takes them on" → "the bomb") fail it after loudnorm, so keep FX very low under the voice.
+- ElevenLabs sound-effect parameter is duration_seconds (not duration_secs). A failed parameter check charges nothing.
+- A full ElevenLabs music track goes on the 'lead' stem (music bus) and is gated by the same envelope G; duck it 16 dB under the voice.

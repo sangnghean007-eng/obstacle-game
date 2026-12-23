@@ -16,6 +16,18 @@ All made with `eleven_text_to_sound_v3`, 1 take, **16 credits each** (6 Dec 2026
 | paper_flutter_wind.mp3 | 3.0 s | Wind gust, one sheet of paper flutters | Tumbleweed beat, sign blown away |
 | fire_ball_whoosh.mp3 | 2.0 s | Fiery ball whooshing past the camera | Rocket shot, player "on fire" |
 | phone_rec_beep.mp3 | 1.0 s | Phone camera starts recording | Fan films the moment |
+| record_scratch_stop.mp3 | 2.0 s | party music stopped by a vinyl scratch + tape-stop | the moment the real star walks in |
+| ref_whistle_long.mp3 | 1.5 s | one long sharp referee whistle in a stadium | fouls, penalties |
+| tunnel_footsteps_boom.mp3 | 4.0 s | slow studded boots on concrete, cinematic boom per step | entrances, swagger walks |
+| cash_money_rain.mp3 | 3.0 s | ka-ching then banknotes fluttering down | money gags, flexing |
+| chain_snap_links.mp3 | 2.0 s | gold chain snaps, links clink on the ground | someone loses their swagger |
+| bellyflop_grass.mp3 | 1.5 s | cartoon belly-flop splat + thud + slide | dives, falls |
+| penalty_kick_net.mp3 | 1.5 s | hard boot strike then ball rips the net | penalties, shots |
+| crowd_laugh_jeer.mp3 | 3.0 s | big stadium crowd laughs and jeers | mocking a player |
+| fireworks_stadium.mp3 | 5.0 s | fireworks launch and crackle over a cheering stadium | trophy lifts |
+| heartbeat_hush.mp3 | 2.0 s | tense heartbeat in a hushed stadium | stand-offs, penalties |
+| ep68/trap_beat_34s.mp3 | 34 s | instrumental hard trap, 140 BPM F minor, bell melody, 808s | swagger/gangsta episodes (Ep68 score) |
+| ep68/n01..n18.mp3 | — | Ep68 commentator lines (British Football Announcer); n12 unused, n14_supercup_alt replaced | Ep68 only |
 
 ## Fixed voice per role (library/premade voices only; never a cloned or imitated real voice)
 | Role | Voice (ElevenLabs library) | voice_id |

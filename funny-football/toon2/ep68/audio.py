@@ -15,9 +15,15 @@ T = dict(HOOK=0, CREW=3.0, POINT=7.4, SCRATCH=9.4, WALK=9.6, RUN=13.4, FOUL=14.8
 D = T['END']; N = int(D * SR); k_ = np.arange(N) / SR
 m = Mix2(D, ep=68); r = np.random.default_rng(68068)
 # =====================================================================  MUSIC: trap, F minor, 140 BPM
-song = Song('trap', bpm=140, key='F', minor=True, seed=6808).form([('intro', 2), ('verse', 4), ('drop', 4), ('break', 4), ('drop', 6)])
-st = song.render(); L = min(len(st['drums']), N); stems = {k: np.zeros(N) for k in st}
-for k in st: stems[k][:L] = st[k][:L]
+import subprocess
+EL = os.path.join(H, '..', 'sfx', 'el')
+def el(name, tempo=1.0):   # ElevenLabs mp3 -> mono float at the desk rate (optional pitch-kept speed-up)
+    af = ['-af', f'atempo={tempo:.3f}'] if abs(tempo - 1) > .005 else []
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(EL, name), *af, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).astype(float)
+# v2 (owner 23 Dec: "nâng cấp giọng và hiệu ứng bằng ElevenLabs"): the score is an ElevenLabs trap track (140 BPM, F minor), gated to the story.
+beat = el('ep68/trap_beat_34s.mp3'); stems = {k: np.zeros(N) for k in ('lead', 'drums', 'bass')}
+L = min(len(beat), N); stems['lead'][:L] = beat[:L] * .9
 G = [(0, .95), (T['POINT'], 1.0), (T['SCRATCH'] - .02, 1.0), (T['SCRATCH'] + .05, 0), (T['WALK'] + .5, .0), (T['WALK'] + .6, .35), (T['RUN'], .8), (T['FOUL'] + .7, .15),
      (T['PEN'], .2), (T['RUNUP'], .35), (T['KICK'], .0), (T['GOAL'] + .25, .0), (T['GOAL'] + .3, 1.0), (T['CALM'], .6), (T['SHRINK'], .4), (T['MANE'], .8), (T['WIN'] - .05, .2), (T['WIN'], 1.0),
      (T['Q'], .7), (D - .3, .6), (D, 0)]
@@ -44,42 +50,43 @@ CUES = [
  (1.5, 'eyes: glint ding', lambda t: m.ding(t, 3136, .1, .6)),
  (T['CREW'], 'crew: whoosh', lambda t: m.whoosh(t, .3, .12, True, 0)),
  (T['CREW'] + .1, 'HOOK flex 2', lambda t: flex(t, 4, .12)),
- (T['CREW'] + .2, 'money: ka-ching', lambda t: [kaching(t + i * .5, .12) for i in range(4)]),
+ (T['CREW'] + .2, 'money: ka-ching', lambda t: F(el('cash_money_rain.mp3'), t, .2, .5, .1)),
  (T['CREW'] + .6, 'crowd chant', lambda t: m.crowd(t, 'cheer', 2.2, .14, -.3)),
  (T['CREW'] + 2.9, 'bubble pop', lambda t: m.pop(t, .2)),
  (T['CREW'] + 3.0, 'crew laugh', lambda t: m.put(m.vox, Voice('generic_m', ep=68, var=4).laugh('belly', 1.4), t, .3, .3, .06)),
  (T['POINT'], 'point: zip', lambda t: m.zip(t, .15, True)),
- (T['POINT'] + .4, 'boots: thumps', lambda t: [m.thump(t + i * .45, .18) for i in range(4)]),
- (T['SCRATCH'], 'RECORD SCRATCH', lambda t: m.record_scratch(t, .4)),
+ (T['POINT'] + .4, 'boots: tunnel footsteps', lambda t: F(el('tunnel_footsteps_boom.mp3')[:int(2.0 * SR)], t, .1, .45, .2)),
+ (T['SCRATCH'] - .35, 'RECORD SCRATCH', lambda t: F(el('record_scratch_stop.mp3'), t, 0, .8, .05)),
  (T['WALK'] + .1, 'entrance: sub boom', lambda t: m.sub_boom(t, .4)),
+ (T['WALK'] + .15, 'entrance: tunnel doors + footsteps', lambda t: (F(el('tunnel_doors_boom.mp3'), t, 0, .5, .2), F(el('tunnel_footsteps_boom.mp3'), t + .6, -.1, .55, .25))),
  (T['WALK'] + .3, 'entrance: riser', lambda t: riser(t, 2.6, .12)),
  (T['WALK'] + 2.2, 'crew gulp: squeak', lambda t: m.squeak(t, .14)),
- (T['RUN'], 'run: whoosh', lambda t: m.whoosh(t, .3, .14, False, 0)),
- (T['RUN'] + .1, 'dribble taps', lambda t: [m.smack(t + i * .4, .08) for i in range(4)]),
+ (T['RUN'] - .1, 'run: whoosh', lambda t: m.whoosh(t, .3, .07, False, 0)),
+ (T['RUN'] + .1, 'dribble taps', lambda t: [m.smack(t + i * .4, .035) for i in range(4)]),
  (T['FOUL'], 'foul: smack', lambda t: m.smack(t, .45)),
  (T['FOUL'] + .05, 'dive: slide whistle', lambda t: m.slide_whistle(t, False, .7, .12)),
- (T['FOUL'] + .72, 'landing: thud', lambda t: m.thud(t, .4)),
- (T['FOUL'] + .9, 'referee whistle', lambda t: ref_whistle(t)),
+ (T['FOUL'] + .62, 'landing: thud belly-flop', lambda t: F(el('bellyflop_grass.mp3'), t, .2, .8, .05)),
+ (T['FOUL'] + .9, 'referee whistle', lambda t: F(el('ref_whistle_long.mp3'), t, 0, .55, .15)),
  (T['FOUL'] + .95, 'PENALTY stamp: clang', lambda t: m.clang(t, .25)),
- (T['PEN'], 'stand-off: heartbeat', lambda t: heartbeat(t, 3, .3)),
+ (T['PEN'], 'stand-off: heartbeat', lambda t: (F(el('heartbeat_hush.mp3'), t, 0, .7, .05), F(el('heartbeat_hush.mp3')[:int(.9 * SR)], t + 2.0, 0, .6, .05))),
  (T['PEN'] + .2, 'keeper: wobble kazoo', lambda t: m.kazoo(t, ['E4', 'D#4', 'E4', 'D#4'], .2, .08)),
  (T['RUNUP'], 'run-up: riser', lambda t: riser(t, .75, .14)),
- (T['KICK'], 'kick: boom', lambda t: m.boom(t, .4)),
+ (T['KICK'] - .05, 'kick: strike into the net', lambda t: F(el('penalty_kick_net.mp3'), t, 0, .9, .1)),
  (T['GOAL'] + .28, 'net: whip', lambda t: m.whip(t, .3)),
- (T['GOAL'] + .3, 'goal: crowd cheer', lambda t: m.crowd(t, 'cheer', 2.0, .14)),
+ (T['GOAL'] + .3, 'goal: crowd roar', lambda t: F(el('goal_roar.mp3'), t, 0, .35, .15)),
  (T['GOAL'] + .3, 'HOOK flex returns', lambda t: flex(t, 4, .16)),
  (T['CALM'] + .4, 'calm: bubble pop', lambda t: m.pop(t, .18)),
  (T['SHRINK'], 'shrink: xylo fall', lambda t: m.xylo_fall(t, .16)),
- (T['SHRINK'] + .05, 'chain: clangs', lambda t: [m.clang(t + i * .12, .08, (i - 1) * .4) for i in range(3)]),
+ (T['SHRINK'] + .05, 'chain: snap and links', lambda t: F(el('chain_snap_links.mp3'), t, .3, .7, .1)),
  (T['SHRINK'] + .3, 'shrink: wahwah', lambda t: m.wahwah(t, .16)),
- (T['SHRINK'] + .5, 'crowd laughs at the mini gangsta', lambda t: m.crowd(t, 'laugh', 1.6, .13, .2)),
+ (T['SHRINK'] + .5, 'crowd laughs at the mini gangsta', lambda t: (m.crowd(t, 'laugh', 1.6, .05, .2), F(el('crowd_laugh_jeer.mp3'), t, .1, .45, .15))),
  (T['SHRINK'] + .6, 'mini crew: cry', lambda t: m.put(m.vox, Voice('generic_m', ep=68, var=5).cry('whimper', 1.2), t, .22, .3, .08)),
  (T['MANE'], 'mane: whoosh', lambda t: m.whoosh(t, .3, .12, True, .3)),
  (T['MANE'] + .45, 'three-one: cork pop', lambda t: m.cork(t, .2)),
  (T['MANE'] + .6, 'keeper: sob', lambda t: m.put(m.vox, m.v('generic_m').cry('sob', 1.2), t, .2, -.2, .08)),
  (T['WIN'] - .1, 'win: timpani', lambda t: m.timpani(t, 53, .4)),
- (T['WIN'], 'win: crowd roar', lambda t: m.crowd(t, 'cheer', 3.5, .3)),
- (T['WIN'] + .1, 'fireworks', lambda t: [m.boom(t + i * .45, .07) for i in range(7)]),
+ (T['WIN'], 'win: crowd roar', lambda t: (F(el('goal_roar.mp3'), t, 0, .4, .15), m.crowd(t + 2, 'cheer', 2.5, .15))),
+ (T['WIN'] + .1, 'fireworks', lambda t: F(el('fireworks_stadium.mp3'), t, 0, .5, .2)),
  (T['SIU'], 'siu: sub boom', lambda t: m.sub_boom(t, .35)),
  (T['LIFT'], 'lift: xylo rise', lambda t: m.xylo_rise(t, .12)),
  (T['LIFT'] + .05, 'HOOK flex full', lambda t: flex(t, 4, .18)),
@@ -93,7 +100,7 @@ VOICE_LINES = []; VOICE_END = {}
 NARR = [
         (0.15, 2.95, "It's level, everyone's a gangster,", 1.0),
         (3.0, 4.95, "Toney scores from the spot,", 1.0),
-        (5.0, 7.35, "Last year they won this final on penalties,", 1.05),
+        (5.0, 7.38, "Last year they won this final on penalties,", 1.05),
         (7.4, 9.35, "Big talk, big chains,", 1.0),
         (9.65, 11.6, "Until the real one walks in,", 1.0),
         (11.65, 13.35, "No hurry, no worries,", 1.0),
@@ -101,14 +108,25 @@ NARR = [
         (14.8, 16.45, "He goes down, it's a penalty!", 1.0),
         (16.5, 17.95, "Him against the keeper,", 1.0),
         (19.05, 20.35, "It's in the net!", 1.0),
-        (20.45, 21.4, "Calm down,", 1.0),
-        (21.45, 22.95, "Look at the gangsta now,", 1.0),
-        (23.05, 24.55, "A third goal, game over!", 1.0),
-        (24.65, 26.85, "Ronaldo lifts the Super Cup!", 1.0),
+        (20.45, 22.9, "Calm down,", 1.0),
+        (23.0, 24.63, "A third goal, game over!", 1.0),
+        (24.66, 26.87, "Ronaldo lifts the trophy!", 1.0),
         (26.9, 28.4, "His first one in Saudi,", 1.0),
         (28.45, 29.4, "Revenge!", 1.0),
-        (29.45, 31.3, "So, who's the real gangsta?", 1.0),
-        (31.35, 33.3, "The crew, or the man in yellow?", 1.0)]
+        (29.45, 31.3, "So, who's the real gangster?", 1.0),
+        (31.35, 33.32, "The crew, or the man in yellow?", 1.0)]
+ELN = {"It's level, everyone's a gangster,": 1, "Toney scores from the spot,": 2, "Last year they won this final on penalties,": 3, "Big talk, big chains,": 4,
+       "Until the real one walks in,": 5, "No hurry, no worries,": 6, "He takes them on,": 7, "He goes down, it's a penalty!": 8, "Him against the keeper,": 9,
+       "It's in the net!": 10, "Calm down,": 11, "A third goal, game over!": 13, "Ronaldo lifts the trophy!": 14, "His first one in Saudi,": 15,
+       "Revenge!": 16, "So, who's the real gangster?": 17, "The crew, or the man in yellow?": 18}
+def el_line(t0, tmax, line):   # ElevenLabs take, trimmed, sped up (pitch kept, at most 1.3x) to fit before the next beat
+    def trim(x):
+        nz = np.nonzero(np.abs(x) > .02)[0]; nt = np.nonzero(np.abs(x) > .004)[0]; x = x[max(0, nz[0] - 600): nt[-1] + 1200].copy(); x[-1200:] *= np.linspace(1, 0, 1200); return x
+    f = f'ep68/n{ELN[line]:02d}.mp3'; x = trim(el(f)); sp = min(1.3, max(1.0, len(x) / SR / (tmax - t0 - .03)))
+    if sp > 1.0: x = trim(el(f, sp))
+    x = x / (np.abs(x).max() + 1e-9) * .9
+    assert t0 + len(x) / SR <= tmax + .02, (line, round(len(x) / SR, 2), tmax)
+    print(f'EL commentator @{t0}: speed {sp:.2f}, {len(x) / SR:.2f} s, ends {t0 + len(x) / SR:.2f} (max {tmax})  "{line}"'); return x
 def fit_line(t0, tmax, line, voice, sp):
     for s_ in [sp] + [x for x in (.95, 1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.3) if x > sp]:
         x = say(line, voice, s_); nz_ = np.nonzero(np.abs(x) > .02)[0]; nt = np.nonzero(np.abs(x) > .004)[0]; x = x[max(0, nz_[0] - 400): nt[-1] + 900].copy(); x[-900:] *= np.linspace(1, 0, 900)
@@ -117,7 +135,7 @@ def fit_line(t0, tmax, line, voice, sp):
     print(f'{voice} @{t0}: speed {s_}, {len(x) / SR:.2f} s, ends {t0 + len(x) / SR:.2f} (max {tmax})  "{line}"'); return x
 NX = []
 for t0, tmax, line, sp in NARR:
-    NX.append((t0, fit_line(t0, tmax, line, 'am_michael', sp))); CUES.append((t0, 'narrator ' + ' '.join(line.lower().split()[:2]), None))
+    NX.append((t0, el_line(t0, tmax, line))); CUES.append((t0, 'narrator ' + ' '.join(line.lower().split()[:2]), None))
 _env = np.zeros(int(D * 30) + 1)
 for t0, x in NX:
     for j in range(int(len(x) / SR * 30)):
@@ -134,7 +152,7 @@ def voice_env(depth_db, att=.08, rel=.3):
         a0, a1, b1 = t0 - att, t0, t0 + len(x) / SR; b2 = b1 + rel
         g = np.maximum(g, np.interp(k_, [a0, a1, b1, b2], [0, 1, 1, 0], left=0, right=0))
     return 10 ** (-depth_db * g / 20)
-VENV = {'music': voice_env(14), 'drums': voice_env(12), 'bass': voice_env(11), 'fx': voice_env(10), 'vox': voice_env(12)}
+VENV = {'music': voice_env(16), 'drums': voice_env(12), 'bass': voice_env(11), 'fx': voice_env(10), 'vox': voice_env(12)}
 class Desk68(Desk):
     def __init__(self, dur):
         super().__init__(dur); self.n = N; self.b = {k: np.zeros((2, N)) for k in self.BUS}
