@@ -130,7 +130,7 @@ const sn = (t, f, p = 0) => Math.sin(t * f + p);
 function strikeSwing(t) { // free-kick leg: wind up, snap through at the strike (both uses of the painting)
   for (const ts of [T.ST1, T.CHIP]) if (t > ts - 1.6 && t < ts + .8) return t < ts - .12 ? .13 * eIO(k01(t, ts - 1.4, ts - .3)) : t < ts ? lerp(.13, -.05, k01(t, ts - .12, ts)) : -.05 + .05 * k01(t, ts, ts + .6);
   return 0; }
-function rigAll() {
+function rigAll() { return; // owner 24 Dec: "Chuyển động kiểu này gọi là lỗi thì đúng hơn": the warp read as glitches, off for good
   const R = (k, b) => IM[k] && WARP.rig(k, IM[k], b);
   R('champagne', [
     { cx: 740, cy: 600, rx: 150, ry: 175, px: 760, py: 740, f: t => ({ a: .07 * sn(t, 9), y: 5 * sn(t, 9) }) },                 // coach laughs, head bobbing
