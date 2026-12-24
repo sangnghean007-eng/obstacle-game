@@ -19,5 +19,5 @@
 "PUSH!", "BOOT!", "NEW STEP!", "LATER, COACH!", "ME FIRST!", "MY STEP!", "BUILT FROM BRUNO", "WHOA!", "LET ME COUNT...", the staircase, the unbuilt steps and obstacles turning into steps (v3), "WHEN WILL YOU RETIRE?" (a paraphrase of the reporters' recurring question), "NO COMMENT.", "STRIKE!", "LET'S TALK ABOUT YOUR FUTURE" (a paraphrase of Jesus's stated plan), "MY GOAL!", "THIS ONE IS MINE!", "MY EYES!", "BICYCLE!", "23 TO GO!" (a paraphrase of Infantino's wish), "WAIT, WHAT?!", the calculator "1000 - 977 = 23" / ERROR / RECOUNT. None of these are presented as real quotes.
 
 ## v3 accuracy rule (owner 24 Dec: "Cột mốc bàn thắng cần tính đúng thực tế")
-- The counter shows REAL GOALS 992 the whole time (only counts up through real goal numbers in the cold open). Steps above 992 carry names, never goal numbers; no goal 993-999 is shown as scored.
-- "23 TO GO" is shown as FIFA's outdated count (Infantino's real "23 goals remaining" remark), corrected on screen by REALLY: 8 TO GO.
+- v4 (owner: "vừa khít... tới bậc hiện tại", "tất cả nhân vật ở chung khung hình"): the climb covers his real goal numbers 988-992 and ends exactly on 992; nothing above 992 is shown as scored. The obstacles' order on goals 988-992 is cartoon, not a claim about who those goals were against.
+- "23 TO GO" is shown as FIFA's outdated count (Infantino's real "23 goals remaining" remark), corrected on screen by REALLY: 9 TO GO (he is on 991 at that moment).

@@ -9,4 +9,4 @@ Before doing anything:
 
 Owner rules (short): talk to the owner in Vietnamese; on-screen text and posts in English; facts need 2+ sources;
 ElevenLabs ≤5,000 credits per video; review every sheet (`./review_sheet.sh <mp4>`) before sending; never post on social media.
-Current episode: Ep69 v3 "THE ROAD TO 1,000" (Ronaldo on a staircase of his 992 real goals; each obstacle he boots over — reporters, Jorge Jesus, Bruno, Messi, Infantino — becomes the next step; counter stays at the real 992), latest render in `funny-football/toon2/ep69/release/`.
+Current episode: Ep69 v4 "THE ROAD TO 1,000" (one wide shot: reporters, Jorge Jesus, Bruno, Messi, Infantino stand on Ronaldo's next five steps; each one booted over becomes a real goal step 988-992, ending exactly on the real 992), latest render in `funny-football/toon2/ep69/release/`.

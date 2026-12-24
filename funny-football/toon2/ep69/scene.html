@@ -112,7 +112,7 @@ function crowdCanvas(key) { if (CROWD[key]) return CROWD[key]; const th = THEMES
 // ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
 // HOOK: Canva stadium clip, the giant screen reads 992 · five LEVELS, one boss each, every beaten boss = one goal on the counter · FIN: the shot for 1,000 freezes · Q + CTA
 const T = { HOOK: 0, REV: 1.7, S1: 3.0, K1: 5.5, L1: 6.5, S2: 7.4, K2: 9.3, L2: 10.2, S3: 11.0, GRAB: 11.3, CLAIM: 12.1, K3: 14.6, L3: 15.6,
-  S4: 16.6, LIFT: 17.2, SLIP: 18.6, CRAWL: 19.5, K4: 21.4, L4: 22.4, S5: 23.2, CALC: 24.6, K5: 26.4, L5: 27.4, FIN: 28.0, JUMP: 30.0, FRZ: 30.45, Q: 32.0, END: 35.0 };
+  S4: 16.6, LIFT: 17.2, SLIP: 18.6, CRAWL: 19.5, K4: 21.4, L4: 22.4, S5: 23.2, CALC: 24.6, K5: 26.4, L5: 27.4, FIN: 28.0, JUMP: 99, FRZ: 30.6, Q: 32.0, END: 35.0 };
 window.T = T; window.DURATION = T.END;
 const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
 const jobs = [];
@@ -186,32 +186,30 @@ function glare(t, x, y, a) { if (a <= 0) return; ctx.save(); ctx.globalComposite
 // ---------------------------------------------------------------- the staircase to 1,000 (side view)
 // v3 (owner 24 Dec): the count stays REAL. Steps up to 992 are his real goals; above that the steps are not built yet.
 // Every obstacle Ronaldo knocks down turns into the next step (named after them, never numbered).
-const TD = 340, RH = 255, DX = 46, DY = 34;
+const TD = 300, RH = 400, DX = 46, DY = 34;
 const SX = n => (n - 992) * TD, SY = n => -(n - 992) * RH;
 const land = n => n === 1000 ? 760 : TD;
 function standY(p) { const n = Math.floor(p), f = p - n; return -((n - 992) + eIO((f - .35) / .2)) * RH - DY * .5; }
 function RF(p) { return { x: (p - 992) * TD + TD * .5, y: standY(p) }; }
 function stepPt(n, u = .5) { return { x: SX(n) + u * land(n), y: SY(n) - DY * .5 }; }
-const OB = () => [[993, T.K1, 'THE PRESS', '#1d3f9a'], [994, T.K2, 'THE COACH', '#0d7a3e'], [995, T.K3, 'BRUNO', '#c0262b'], [996, T.K4, 'MESSI', '#3a8fd8'], [997, T.K5, 'FIFA', '#7a2fd0']];
+const OB = () => [[988, T.K1, 'THE PRESS', '#1d3f9a'], [989, T.K2, 'THE COACH', '#0d7a3e'], [990, T.K3, 'BRUNO', '#c0262b'], [991, T.K4, 'MESSI', '#3a8fd8'], [992, T.K5, 'FIFA', '#7a2fd0']];
 const KICKS = () => [T.K1, T.K2, T.K3, T.K4, T.K5], LANDS = () => [T.L1, T.L2, T.L3, T.L4, T.L5];
-function built(n, t) { if (n <= 992) return 1; const o = OB().find(e => e[0] === n); return o ? eOut(k01(t, o[1] + .3, o[1] + .8)) : 0; }
+function built(n, t) { if (n <= 987) return 1; const o = OB().find(e => e[0] === n); return o ? eOut(k01(t, o[1] + .3, o[1] + .8)) : 0; }
 // Ronaldo's position on the stairs (in steps) over time
-function rp(t) { return fk(t, [[0, 955], [T.REV, 992], [T.K1 + .5, 992], [T.L1, 993], [T.K2 + .5, 993], [T.L2, 994], [T.K3 + .5, 994], [T.L3, 995], [T.SLIP, 995], [T.SLIP + .45, 994], [T.CRAWL, 994], [T.K4 - .4, 995],
-  [T.K4 + .5, 995], [T.L4, 996], [T.K5 + .5, 996], [T.L5, 997], [T.JUMP, 997], [T.FRZ, 997.5]]); }
-function air(t) { let a = 0; const W8 = KICKS().map((k, i) => [k + .5, LANDS()[i], 300]); W8.push([T.JUMP, T.FRZ + .3, 260]);
+function rp(t) { return fk(t, [[0, 962], [T.REV, 987], [T.K1 + .5, 987], [T.L1, 988], [T.K2 + .5, 988], [T.L2, 989], [T.K3 + .5, 989], [T.L3, 990], [T.SLIP, 990], [T.SLIP + .45, 989], [T.CRAWL, 989], [T.K4 - .4, 990],
+  [T.K4 + .5, 990], [T.L4, 991], [T.K5 + .5, 991], [T.L5, 992]]); }
+function air(t) { let a = 0; const W8 = KICKS().map((k, i) => [k + .5, LANDS()[i], 300]); 
   for (const [t0, t1, h] of W8) if (t > t0 && t < t1) a = Math.max(a, h * Math.sin(Math.PI * (t - t0) / (t1 - t0))); return a; }
 // camera: world point C goes to screen point A at zoom z
-function camAt(t) { const p = rp(t), f = RF(p), fol = { cx: f.x + 60, cy: f.y - air(t) * .3, z: .92, ax: 360, ay: 1330 };
+const MASTER = { cx: -570, cy: 600, z: .5, ax: 540, ay: 960 };
+function camAt(t) { const p = rp(t), f = RF(p), fol = { cx: f.x + 60, cy: f.y - air(t) * .3, z: .9, ax: 420, ay: 1330 };
   const mix = (a, b, k) => ({ cx: lerp(a.cx, b.cx, k), cy: lerp(a.cy, b.cy, k), z: lerp(a.z, b.z, k), ax: lerp(a.ax, b.ax, k), ay: lerp(a.ay, b.ay, k) });
-  if (t < T.REV) return { ...fol, z: .9, ax: 420 };
-  if (t < T.S1) { const w = { cx: SX(996) + TD * .5, cy: SY(996) - 150, z: .4, ax: 540, ay: 1080 }; return mix(mix({ ...fol, z: .9, ax: 420 }, w, eIO(k01(t, T.REV, T.REV + .6))), fol, eIO(k01(t, T.S1 - .25, T.S1))); }
-  if (t >= T.S4 && t < T.S5) { const g = RF(Math.max(995, Math.min(996, p))); return { ...fol, cx: g.x + 60, cy: g.y - air(t) * .3 }; }
-  if (t >= T.FIN && t < T.Q) { const tf = Math.min(t, T.FRZ), top = stepPt(1000, .3), w = { cx: (f.x + top.x) / 2, cy: (f.y + top.y) / 2 - 60, z: .5, ax: 540, ay: 1100 };
-    const a = mix(fol, w, eIO(k01(t, T.FIN, T.FIN + .7))); return { ...a, z: a.z + .1 * eIO(k01(tf, T.FIN + .9, T.FRZ)) + (t > T.FRZ ? .03 * (t - T.FRZ) : 0) }; }
-  return fol; }
+  const m = { ...MASTER, z: MASTER.z * (1 + .012 * Math.sin(t * .7)) };
+  if (t < T.REV) return fol; const a = mix(fol, m, eIO(k01(t, T.REV, T.REV + .8)));
+  if (t < T.FIN) return a; const tf = Math.min(t, T.FRZ); const c = { cx: f.x - 40, cy: f.y - 260, z: .78 + .06 * k01(tf, T.FIN + .8, T.FRZ), ax: 600, ay: 1150 }; return mix(a, c, eIO(k01(t, T.FIN, T.FIN + .9))); }
 let CAM = { cx: 0, cy: 0, z: 1, ax: 540, ay: 960 };
 const S = (wx, wy) => ({ x: (wx - CAM.cx) * CAM.z + CAM.ax, y: (wy - CAM.cy) * CAM.z + CAM.ay });
-function skyPlate(t) { const im = IM.bg_sky; if (!im) return; const s = clamp((CAM.cy - SY(955)) / (SY(1003) - SY(955))), w = 1300, h = w * im.height / im.width;
+function skyPlate(t) { const im = IM.bg_sky; if (!im) return; const s = clamp((CAM.cy - SY(962)) / (SY(998) - SY(962))), w = 1300, h = w * im.height / im.width;
   ctx.drawImage(im, (W - w) / 2 - (CAM.cx * .004) % 40, lerp(H - h, 0, s) + 30 * Math.sin(t * .4), w, h); }
 function cloudsFg(t, a = .5) { ctx.save(); for (let i = 0; i < 6; i++) { const x = ((rnd(i) * 1600 - t * (30 + 25 * rnd(i + 4)) - CAM.cx * .08) % 1600 + 1600) % 1600 - 260, y = 1500 + rnd(i + 9) * 380 + (CAM.cy * .03) % 200;
   const g = ctx.createRadialGradient(x, y, 0, x, y, 260); g.addColorStop(0, `rgba(230,235,255,${a * .55})`); g.addColorStop(1, 'rgba(230,235,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - 260, y - 260, 520, 520); } ctx.restore(); }
@@ -236,8 +234,8 @@ function stairs(t) { const z = CAM.z, x0 = CAM.cx - CAM.ax / z, x1 = CAM.cx + (W
     ctx.fillStyle = '#c9a45c'; ctx.fillRect(x, y, w, 10); ctx.restore();
     // plaque: real goal numbers up to 992, the obstacle's name on a built step
     if (ob) { const k = k01(t, ob[1] + .55, ob[1] + .9), pk = k > 0 ? 1 + .25 * Math.exp(-(t - ob[1] - .55) * 6) * Math.cos((t - ob[1] - .55) * 18) : 0;
-      if (pk > 0) plaque(x + w / 2, y + RH * .5, pk * eBack(k), ob[2], ob[3], GOLD, '#fff', false); }
-    else plaque(x + w / 2, y + RH * .5, 1, String(n), '#141a33', n === 992 ? GOLD : '#8a7a55', n === 992 ? GOLD : '#d8dcef', n === 992);
+      if (pk > 0) { plaque(x + w / 2, y + RH * .32, pk * eBack(k), String(n), '#141a33', GOLD, GOLD, true); plaque(x + w / 2, y + RH * .62, .8 * pk * eBack(k), ob[2], ob[3], GOLD, '#fff', false); } }
+    else if (n <= 987) plaque(x + w / 2, y + RH * .32, 1, String(n), '#141a33', '#8a7a55', '#d8dcef', false);
     // build burst: marble blocks fly in, dust puff
     if (ob && t > ob[1] + .2 && t < ob[1] + 1.1) { const q = k01(t, ob[1] + .2, ob[1] + 1.1); ctx.save();
       for (let i = 0; i < 14; i++) { const a = rnd(n * 31 + i) * Math.PI * 2, r = (1 - eOut(Math.min(1, q * 1.6))) * (260 + 200 * rnd(i + n)), bx = x + w * rnd(i * 3 + n) + Math.cos(a) * r, by = y + 30 + 200 * rnd(i * 5 + n) + Math.sin(a) * r - 120 * (1 - q);
@@ -246,7 +244,7 @@ function stairs(t) { const z = CAM.z, x0 = CAM.cx - CAM.ax / z, x1 = CAM.cx + (W
       ctx.restore(); }
   }
   // golden handrail along the built steps
-  const nb = Math.min(n1, 992 + OB().filter(e => built(e[0], t) >= 1).length);
+  const nb = Math.min(n1, 987 + OB().filter(e => built(e[0], t) >= 1).length);
   ctx.save(); ctx.strokeStyle = 'rgba(255,207,58,.85)'; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(SX(n0) + DX, SY(n0) - DY - 330); ctx.lineTo(SX(nb) + TD + DX, SY(nb) - DY - 330); ctx.stroke();
   ctx.lineWidth = 6; for (let n = n0; n <= nb; n++) { ctx.beginPath(); ctx.moveTo(SX(n) + TD * .5 + DX, SY(n) - DY); ctx.lineTo(SX(n) + TD * .5 + DX, SY(n) - DY - 330 - RH * .5); ctx.stroke(); } ctx.restore();
   // heaven light on 1,000
@@ -280,82 +278,79 @@ function ronaldo(t) { const p = rp(t), f = RF(p), a = air(t); let x = f.x, y = f
   else if (t < T.S5) { set = 'cele'; fr = 5; }
   else if (t < T.K5) { fr = 1; x -= 25 * Math.abs(Math.sin((t - T.S5) * 3)); o.dy = 4 * Math.sin(t * 50); }
   else if (t < T.FIN) { set = 'cele'; fr = fk(t, [[T.L5, 2], [T.L5 + .35, 3]]); }
-  else if (t < T.JUMP) { set = 'cl'; fr = 7; }
-  else { fr = 5; o.trail = t < T.FRZ ? 10 : 0; }
+  else { set = 'cl'; fr = 7; }
   anim(set, fr, x, y, 700, o); return { x, y }; }
-function bosses(t) { const out = {};
-  // 1 · the press
-  if (t < T.K1) out.press = onStep('rr', t < T.S1 + .3 || Math.floor(t * 3) % 2 ? 1 : 0, 993, .5, 640); else knocked('rr', 2, 993, .5, 600, T.K1, t);
-  // 2 · the coach
-  if (t >= T.S1 - .2 && t < T.S2 - .2) {} else if (t < T.K2) out.coach = onStep('ji', t < T.S2 + .5 ? 0 : 1, 994, .5, 720); else knocked('ji', 2, 994, .5, 720, T.K2, t);
-  // 3 · Bruno sneaks up from behind and grabs the step first
-  if (t >= T.S3 && t < T.GRAB + .3) { const q = eOut(k01(t, T.S3, T.GRAB)), p = RF(lerp(991.6, 993.7, q)); anim('mb', 5, p.x, p.y - 80 * Math.sin(Math.PI * q), 690, { trail: 10 }); }
-  else if (t >= T.GRAB + .3 && t < T.CLAIM) { const q = k01(t, T.GRAB + .3, T.CLAIM), a = RF(993.7), b = stepPt(995, .5); anim('mb', 5, lerp(a.x, b.x, q), lerp(a.y, b.y, q) - 260 * Math.sin(Math.PI * q), 690, { trail: 10 }); }
-  else if (t >= T.CLAIM && t < T.K3) out.bruno = onStep('mb', t < T.CLAIM + 1.4 ? 6 : 7, 995, .5, 700);
-  else if (t >= T.K3) knocked('mb', 7, 995, .5, 700, T.K3, t);
-  // 4 · Messi
-  if (t >= T.S1 - .2 && t < T.S4 - .2) {} else if (t < T.K4) out.messi = onStep('mb', t > T.LIFT && t < T.K4 - .5 ? 1 : 0, 996, .5, 700); else knocked('mb', 2, 996, .5, 700, T.K4, t);
-  // 5 · FIFA's president with the calculator
-  if (t >= T.S1 - .2 && t < T.S5 - .2) {} else if (t < T.K5) out.fifa = onStep('ji', t > T.CALC ? 5 : 4, 997, .5, 720); else knocked('ji', 6, 997, .5, 720, T.K5, t);
+function bosses(t) { const out = {}; if (t < T.REV - .3) return out;
+  // drawn top-down so the lower (nearer) step is in front
+  if (t < T.K5) out.fifa = onStep('ji', t > T.CALC ? 5 : 4, 992, .5, 720); else knocked('ji', 6, 992, .5, 720, T.K5, t);
+  if (t < T.K4) out.messi = onStep('mb', t > T.LIFT && t < T.K4 - .5 ? 1 : 0, 991, .5, 700); else knocked('mb', 2, 991, .5, 700, T.K4, t);
+  if (t < T.GRAB) out.bruno = onStep('mb', 6, 990, .5, 700, { dy: t > T.S3 ? -10 * Math.abs(Math.sin(t * 6)) : 0 });
+  else if (t < T.CLAIM) out.bruno = onStep('mb', 5, 990, .3, 700, { ox: -60 });
+  else if (t < T.K3) { const h = 200 * Math.sin(Math.PI * k01(t, T.CLAIM, T.CLAIM + .4)); out.bruno = onStep('mb', t < T.CLAIM + 1.4 ? 6 : 7, 990, .5, 700, { dy: -h }); }
+  else knocked('mb', 7, 990, .5, 700, T.K3, t);
+  if (t < T.K2) out.coach = onStep('ji', t > T.S2 + .5 ? 1 : 0, 989, .5, 720); else knocked('ji', 2, 989, .5, 720, T.K2, t);
+  if (t < T.K1) out.press = onStep('rr', t < T.S1 + .3 || Math.floor(t * 3) % 2 ? 1 : 0, 988, .5, 640); else knocked('rr', 2, 988, .5, 600, T.K1, t);
   return out; }
 // ---------------------------------------------------------------- screen-space story beats
-function newStep(t, k, name, c) { if (t > k + .55 && t < k + 1.6) { word('NEW STEP!', 640, 860, spring(t, k + .55, 2, 5), GOLD, 120); } }
+// screen point of the top of a character standing on step n (head height)
+const HD = n => S(stepPt(n, .5).x, stepPt(n, .5).y - 700);
+const LX = 300;   // the free sky on the upper left holds the captions
+function boot(t, k, n) { const h0 = HD(n), h = { x: Math.min(h0.x, 820), y: Math.max(h0.y, 420) }; if (t > k && t < k + .5) word('BOOT!', h.x - 40, h.y + 60, spring(t, k, 2, 5), '#ffef9a', 110);
+  if (t > k + .55 && t < k + 1.6) word('NEW STEP!', Math.min(620, Math.max(260, h.x - 170)), h.y - 40, spring(t, k + .55, 2, 5), GOLD, 100); }
 function beats(t, B, R) { const sR = S(R.x, R.y - 640);
-  if (t < T.REV) { band('992 GOALS = 992 STEPS', 1560, k01(t, .2, .4), GOLD, 88); speed(t, .5, -1); }
-  if (t >= T.REV && t < T.S1) { band('THE REST: NOT BUILT YET', 1640, k01(t, T.REV + .45, T.REV + .65), GOLD, 84);
-    const L = [['THE PRESS', 993, '#1d3f9a'], ['THE COACH', 994, '#0d7a3e'], ['THE RIVAL', 996, '#3a8fd8'], ['FIFA', 997, '#7a2fd0']];
-    L.forEach(([s, n, c], i) => { const p = stepPt(n, .5), q = S(p.x, p.y - 760); tag(s, q.x, q.y, k01(t, T.REV + .6 + i * .1, T.REV + .8 + i * .1), c, 40); });
-    const q5 = S(stepPt(995).x, stepPt(995).y - 380); tag('?', q5.x, q5.y, k01(t, T.REV + 1, T.REV + 1.15), '#c0262b', 44); }
-  if (t >= T.S1 && t < T.S2) { const p = B.press && S(B.press.x, B.press.y - 620);
-    if (p && t > T.S1 + .25) bubble(t < T.S1 + 1.3 ? 'WHEN WILL YOU RETIRE?' : 'WHEN?! WHEN?! WHEN?!', Math.min(720, p.x), Math.max(560, p.y - 30), k01(t, T.S1 + .25, T.S1 + .4), t, INK, 58, -1);
-    if (t > T.S1 + .8 && t < T.K1 - .35) word('PUSH!', sR.x - 40, sR.y + 260, spring(t, T.S1 + .8, 2, 5), '#fff', 90);
-    if (t > T.K1 && t < T.K1 + .5) word('BOOT!', 760, 760, spring(t, T.K1, 2, 5), '#ffef9a', 130);
-    newStep(t, T.K1);
-    if (t > T.L1 + .1) bubble('NO COMMENT.', sR.x + 60, sR.y - 40, k01(t, T.L1 + .1, T.L1 + .25), t, INK, 58, -1); }
-  if (t >= T.S2 && t < T.S3) { const p = B.coach && S(B.coach.x, B.coach.y - 700);
-    if (p && t > T.S2 + .2) bubble("LET'S TALK ABOUT YOUR FUTURE", Math.min(640, p.x - 60), Math.max(560, p.y - 20), k01(t, T.S2 + .2, T.S2 + .35), t, INK, 50, -1);
-    if (t > T.S2 + 1.2 && t < T.K2) bubble('LATER, COACH!', sR.x - 10, sR.y + 120, k01(t, T.S2 + 1.2, T.S2 + 1.35), t, INK, 56, 1);
-    if (t > T.K2 && t < T.K2 + .5) word('BOOT!', 760, 760, spring(t, T.K2, 2, 5), '#ffef9a', 130);
-    newStep(t, T.K2); }
-  if (t >= T.S3 && t < T.S4) {
-    if (t > T.GRAB && t < T.CLAIM) word('ME FIRST!', 700, 760, spring(t, T.GRAB, 2, 5), '#ff8a7a', 110);
-    if (B.bruno) { const p = S(B.bruno.x, B.bruno.y - 690); if (t < T.CLAIM + 1.4) bubble('MY STEP!', Math.min(820, p.x + 60), Math.max(600, p.y + 60), k01(t, T.CLAIM + .1, T.CLAIM + .25), t, '#c0262b', 64, -1); }
-    if (t > T.CLAIM + .3 && t < T.K3) stamp('CREDITED TO BRUNO', 540, 1560, t, T.CLAIM + .3, '#e0322a', 84, -.08);
-    if (t > T.CLAIM + 1.0 && t < T.K3) tag('JUST LIKE QATAR 2022', 540, 1720, k01(t, T.CLAIM + 1.0, T.CLAIM + 1.2), '#0b0f1e', 50, GOLD);
-    if (t > T.CLAIM + 1.6 && t < T.K3 - .35) bubble('THIS ONE IS MINE!', sR.x + 40, sR.y - 20, k01(t, T.CLAIM + 1.6, T.CLAIM + 1.75), t, INK, 56, -1);
-    if (t > T.K3 && t < T.K3 + .5) word('BOOT!', 760, 760, spring(t, T.K3, 2, 5), '#ffef9a', 130);
-    if (t > T.K3 + .55) stamp('BUILT FROM BRUNO', 540, 1560, t, T.K3 + .55, '#c79a00', 80, -.06); }
-  if (t >= T.S4 && t < T.S5) {
-    if (t > T.S4 + .2 && t < T.LIFT + .4) tag('WORLD CHAMPION 2022', 540, 1720, k01(t, T.S4 + .2, T.S4 + .4), '#3a8fd8', 50);
-    if (B.messi) { const m = S(B.messi.x, B.messi.y - 640); glare(t, m.x, m.y - 40, eOut(k01(t, T.LIFT, T.LIFT + .25)) * (1 - k01(t, T.K4 - .8, T.K4 - .5))); }
-    if (t > T.LIFT + .3 && t < T.SLIP) word('MY EYES!', 300, 700, spring(t, T.LIFT + .3, 2, 5), '#ffef9a', 116);
-    if (t > T.SLIP && t < T.CRAWL) word('WHOA!', 330, 760, spring(t, T.SLIP, 2, 5), '#fff', 110);
-    if (t > T.CRAWL && t < T.K4 - .4) sweat(t, sR.x + 90, sR.y + 300);
-    if (t > T.K4 && t < T.K4 + .5) word('BOOT!', 760, 760, spring(t, T.K4, 2, 5), '#ffef9a', 130);
-    newStep(t, T.K4); }
-  if (t >= T.S5 && t < T.FIN) { const f = B.fifa && S(B.fifa.x, B.fifa.y - 700);
-    if (f && t > T.S5 + .2 && t < T.CALC) bubble('LET ME COUNT...', Math.min(820, f.x), Math.max(560, f.y - 20), k01(t, T.S5 + .2, T.S5 + .35), t, '#7a2fd0', 60, -1);
-    if (t > T.CALC && t < T.K5) { lcdPanel(t, '23 TO GO!'); }
-    if (t > T.CALC + .6 && t < T.K5) tag('REALLY: 8 TO GO', 540, 1720, k01(t, T.CALC + .6, T.CALC + .8), '#0b0f1e', 50, GOLD);
-    if (t > T.K5 && t < T.FIN) lcdPanel(t, 'ERROR', '#ff5a4a');
-    if (t > T.K5 && t < T.K5 + .5) word('BOOT!', 760, 860, spring(t, T.K5, 2, 5), '#ffef9a', 130);
-    newStep(t, T.K5); }
-  if (t >= T.FIN && t < T.Q) { if (t < T.FRZ) { band('REAL LIFE: 992. EIGHT TO GO.', 1650, k01(t, T.FIN + .1, T.FIN + .3), GOLD, 74); heartFx(t); } else freeze(t); } }
+  if (t < T.REV) { band('THE ROAD TO 1,000', 1560, k01(t, .2, .4), GOLD, 92); speed(t, .5, -1); }
+  if (t >= T.REV && t < T.S1) { tag('NEXT 5 STEPS: NOT BUILT YET', LX + 40, 470, k01(t, T.REV + .5, T.REV + .7), '#0b0f1e', 48, GOLD);
+    [['THE PRESS', 988, '#1d3f9a'], ['THE COACH', 989, '#0d7a3e'], ['BRUNO', 990, '#c0262b'], ['MESSI', 991, '#3a8fd8'], ['FIFA', 992, '#7a2fd0']]
+      .forEach(([nm, n, c], i) => { const h = HD(n); tag(nm, h.x, h.y - 10, k01(t, T.REV + .7 + i * .1, T.REV + .9 + i * .1), c, 34); }); }
+  if (t >= T.S1 && t < T.S2) { const h = HD(988);
+    if (t > T.S1 + .25 && t < T.K1) bubble(t < T.S1 + 1.3 ? 'WHEN WILL YOU RETIRE?' : 'WHEN?! WHEN?! WHEN?!', LX + 60, h.y - 90, k01(t, T.S1 + .25, T.S1 + .4), t, INK, 50, 1);
+    if (t > T.S1 + .8 && t < T.K1 - .35) word('PUSH!', sR.x + 40, sR.y + 200, spring(t, T.S1 + .8, 2, 5), '#fff', 80);
+    boot(t, T.K1, 988);
+    if (t > T.L1 + .1) bubble('NO COMMENT.', LX, sR.y - 60, k01(t, T.L1 + .1, T.L1 + .25), t, INK, 52, 1); }
+  if (t >= T.S2 && t < T.S3) { const h = HD(989);
+    if (t > T.S2 + .2 && t < T.K2) bubble("LET'S TALK ABOUT YOUR FUTURE", LX + 40, h.y - 90, k01(t, T.S2 + .2, T.S2 + .35), t, INK, 44, 1);
+    if (t > T.S2 + 1.2 && t < T.K2) bubble('LATER, COACH!', sR.x + 20, sR.y + 330, k01(t, T.S2 + 1.2, T.S2 + 1.35), t, INK, 50, 1);
+    boot(t, T.K2, 989); }
+  if (t >= T.S3 && t < T.S4) { const h = HD(990);
+    if (t > T.GRAB && t < T.CLAIM) word('ME FIRST!', LX + 40, h.y - 40, spring(t, T.GRAB, 2, 5), '#ff8a7a', 100);
+    if (t > T.CLAIM && t < T.CLAIM + 1.4) bubble('MY STEP!', LX + 80, h.y - 60, k01(t, T.CLAIM + .1, T.CLAIM + .25), t, '#c0262b', 60, 1);
+    if (t > T.CLAIM + .3 && t < T.K3) stamp('CREDITED TO BRUNO', 640, 1250, t, T.CLAIM + .3, '#e0322a', 64, -.08);
+    if (t > T.CLAIM + 1.0 && t < T.K3) tag('JUST LIKE QATAR 2022', LX + 20, 470, k01(t, T.CLAIM + 1.0, T.CLAIM + 1.2), '#0b0f1e', 46, GOLD);
+    if (t > T.CLAIM + 1.6 && t < T.K3 - .35) bubble('THIS ONE IS MINE!', LX, sR.y - 70, k01(t, T.CLAIM + 1.6, T.CLAIM + 1.75), t, INK, 50, 1);
+    boot(t, T.K3, 990);
+    if (t > T.K3 + .55) tag('BUILT FROM BRUNO', LX + 20, 470, k01(t, T.K3 + .55, T.K3 + .75), '#c0262b', 50); }
+  if (t >= T.S4 && t < T.S5) { const h = HD(991);
+    if (t > T.S4 + .2 && t < T.LIFT + .4) tag('WORLD CHAMPION 2022', LX + 20, 470, k01(t, T.S4 + .2, T.S4 + .4), '#3a8fd8', 46);
+    if (B.messi) glare(t, h.x, h.y + 20, eOut(k01(t, T.LIFT, T.LIFT + .25)) * (1 - k01(t, T.K4 - .8, T.K4 - .5)));
+    if (t > T.LIFT + .3 && t < T.SLIP) word('MY EYES!', LX, 640, spring(t, T.LIFT + .3, 2, 5), '#ffef9a', 100);
+    if (t > T.SLIP && t < T.CRAWL) word('WHOA!', LX, 680, spring(t, T.SLIP, 2, 5), '#fff', 100);
+    if (t > T.CRAWL && t < T.K4 - .4) sweat(t, sR.x + 60, sR.y + 230);
+    boot(t, T.K4, 991); }
+  if (t >= T.S5 && t < T.FIN) { const h = HD(992);
+    if (t > T.S5 + .2 && t < T.CALC) bubble('LET ME COUNT...', LX + 120, 520, k01(t, T.S5 + .2, T.S5 + .35), t, '#7a2fd0', 54, 1);
+    if (t > T.CALC && t < T.K5) lcdPanel(t, '23 TO GO!');
+    if (t > T.CALC + .6 && t < T.K5) tag('REALLY: 9 TO GO', LX + 20, 600, k01(t, T.CALC + .6, T.CALC + .8), '#0b0f1e', 48, GOLD);
+    if (t > T.K5 && t < T.K5 + .5) lcdPanel(t, 'ERROR', '#ff5a4a');
+    boot(t, T.K5, 992); }
+  if (t >= T.FIN && t < T.Q) { const g = HD(992); ctx.save(); ctx.globalCompositeOperation = 'lighter'; const gl = ctx.createRadialGradient(W, 0, 0, W, 0, 700); gl.addColorStop(0, `rgba(255,225,130,${.5 * k01(t, T.FIN, T.FIN + .6)})`); gl.addColorStop(1, 'rgba(255,200,80,0)'); ctx.fillStyle = gl; ctx.fillRect(0, 0, W, H); ctx.restore();
+    if (t < T.FRZ) { tag('REAL LIFE: 992', LX + 20, 500, k01(t, T.FIN + .2, T.FIN + .4), '#0b0f1e', 60, GOLD); tag('8 MORE TO 1,000 ↗', LX + 40, 600, k01(t, T.FIN + .6, T.FIN + .8), '#0b0f1e', 52, GOLD); heartFx(t); } else freeze(t); } }
 function lcdPanel(t, s, col = '#7dff9a') { ctx.save(); ctx.translate(540, 420); ctx.fillStyle = '#0b1210'; ctx.strokeStyle = '#7a2fd0'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-330, -70, 660, 140, 22); ctx.fill(); ctx.stroke(); ctx.restore(); lcd(s, 540, 428, 84, col); }
 function freeze(t) { ctx.save(); ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = 'rgba(128,128,128,.85)'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(255,230,190,1)'; ctx.fillRect(0, 0, W, H); ctx.restore();
   const s = eOut(k01(t, T.FRZ + .1, T.FRZ + .4)); ctx.save(); ctx.translate(lerp(-700, 40, s), 1560); ctx.fillStyle = '#f2e6c8'; ctx.strokeStyle = INK; ctx.lineWidth = 8;
   ctx.beginPath(); ctx.moveTo(0, -70); ctx.lineTo(620, -70); ctx.lineTo(700, 0); ctx.lineTo(620, 70); ctx.lineTo(0, 70); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.font = `400 64px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('TO BE CONTINUED...', 30, 4); ctx.restore();
-  tag('3 MORE STEPS TO BUILD', 540, 1760, k01(t, T.FRZ + .5, T.FRZ + .7), '#0b0f1e', 50, GOLD); }
+  tag('8 MORE STEPS TO BUILD', 540, 1760, k01(t, T.FRZ + .5, T.FRZ + .7), '#0b0f1e', 50, GOLD); }
 function heartFx(t) { const b = Math.max(0, Math.sin(t * 2 * Math.PI * 1.6)) ** 8; ctx.save(); ctx.fillStyle = `rgba(160,0,0,${.18 * b})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 // the goal counter never moves: it shows the real total
-function hud(t) { if (t >= T.Q) return; const a = eOut(k01(t, .05, .35)), v = t < T.REV ? Math.floor(rp(t)) : 992;
+function hud(t) { if (t >= T.Q) return; const a = eOut(k01(t, .05, .35)), n = OB().filter(e => t >= e[1] + .55).length, v = t < T.REV ? Math.floor(rp(t)) : 987 + n;
+  const last = OB().map(e => e[1] + .55).filter(g => t >= g).pop(), pk = last ? 1 + .25 * Math.exp(-(t - last) * 6) * Math.cos((t - last) * 18) : 1;
   ctx.save(); ctx.translate(540, lerp(60, 205, a)); ctx.globalAlpha = a;
   ctx.fillStyle = 'rgba(8,10,22,.86)'; ctx.strokeStyle = GOLD; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-300, -78, 600, 156, 26); ctx.fill(); ctx.stroke();
-  ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#cfd8ff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('REAL', -272, -28); ctx.fillText('GOALS', -272, 18);
-  ctx.save(); ctx.translate(40, -10); ctx.font = `400 112px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = GOLD; ctx.shadowColor = GOLD; ctx.shadowBlur = 22; ctx.fillText(String(v), 0, 4); ctx.restore();
+  ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#cfd8ff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('CAREER', -272, -28); ctx.fillText('GOALS', -272, 18);
+  ctx.save(); ctx.translate(40, -10); ctx.scale(pk, pk); ctx.font = `400 112px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = GOLD; ctx.shadowColor = GOLD; ctx.shadowBlur = 22; ctx.fillText(String(v), 0, 4); ctx.restore();
   ctx.font = `400 44px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('/1000', 150, 4);
-  const p = clamp((v - 950) / 50); ctx.fillStyle = 'rgba(255,255,255,.15)'; ctx.fillRect(-272, 50, 544, 14); ctx.fillStyle = '#3ddc84'; ctx.fillRect(-272, 50, 544 * p, 14); ctx.restore(); }
+  const p = clamp((v - 950) / 50); ctx.fillStyle = 'rgba(255,255,255,.15)'; ctx.fillRect(-272, 50, 544, 14); ctx.fillStyle = '#3ddc84'; ctx.fillRect(-272, 50, 544 * p, 14); ctx.restore();
+  for (const e of OB()) { const g = e[1] + .55; if (t >= g && t < g + .7) word('+1', 860, 300 - 60 * k01(t, g, g + .7), 1 - k01(t, g + .45, g + .7), '#3ddc84', 92, .08); } }
 function stairShot(t) { CAM = camAt(t); window.__L = t < T.S3 ? 'night' : t < T.S4 ? 'dusk' : 'gold';
   const shake = HITS().reduce((s, h) => s + (t >= h ? 9 * decay(t, h, 5, 6) : 0), 0);
   skyPlate(t); cloudsFg(t, .35);

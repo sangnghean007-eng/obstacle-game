@@ -397,7 +397,7 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U320 | Meme cold open freezes, VHS REWIND to the real opening goal, then the match plays in order (Ep68 v3) | structure / hook | M |
 | U321 | The humiliated show-off ends up begging the hero for a selfie (Ep68 v3) | reversal / payoff | L |
 | U322 | Penalty climax in steps: rivals taunt → extreme close-up FOCUS → keeper close-up NERVOUS? → strike (Ep68 v3) | tension / camera | M |
-| U323 | Staircase build: real goals = numbered marble steps, the missing ones are dashed outlines; each obstacle knocked down turns into a named step (Ep69 v3, the owner's idea) | format / structure | H |
-| U324 | The counter that never moves: REAL GOALS 992 all video, an official's calculator still says 23 TO GO, REALLY: 8 (Ep69 v3) | running gag | M |
+| U323 | Staircase build in one master shot: every obstacle stands on the hero's next step; each knocked over becomes that numbered step, landing exactly on the real total (Ep69 v4, the owner's idea) | format / structure | H |
+| U324 | The official's calculator still says 23 TO GO, a tag corrects it: REALLY: 9 (Ep69 v4) | running gag | M |
 | U325 | Freeze on the decisive kick in sepia with a TO BE CONTINUED arrow + REAL LIFE tag (Ep69) | ending | M |
 | U326 | BUILT FROM BRUNO: the team-mate who grabs the step first becomes the step (Ep69 v3) | visual pun | M |

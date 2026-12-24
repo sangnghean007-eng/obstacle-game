@@ -1,6 +1,6 @@
 1
 00:00:00,050 --> 00:00:02,950
-992 steps climbed, eight to go!
+The road to one thousand, and everyone is in the way!
 
 2
 00:00:03,000 --> 00:00:05,450
@@ -51,15 +51,15 @@ Then FIFA's calculator!
 Twenty-three to go?
 
 14
-00:00:26,400 --> 00:00:27,950
-Knocked down, new step!
+00:00:26,400 --> 00:00:28,900
+Knocked down, that's 992!
 
 15
-00:00:28,000 --> 00:00:29,950
+00:00:28,950 --> 00:00:30,550
 8 more to 1000,
 
 16
-00:00:30,500 --> 00:00:31,950
+00:00:30,620 --> 00:00:31,980
 To be continued,
 
 17

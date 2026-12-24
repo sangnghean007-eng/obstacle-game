@@ -11,7 +11,7 @@ from narrate import say
 from vox2 import Voice
 # ---------- timeline (copy of `const T` in scene.html)
 T = dict(HOOK=0, REV=1.7, S1=3.0, K1=5.5, L1=6.5, S2=7.4, K2=9.3, L2=10.2, S3=11.0, GRAB=11.3, CLAIM=12.1, K3=14.6, L3=15.6,
-         S4=16.6, LIFT=17.2, SLIP=18.6, CRAWL=19.5, K4=21.4, L4=22.4, S5=23.2, CALC=24.6, K5=26.4, L5=27.4, FIN=28.0, JUMP=30.0, FRZ=30.45, Q=32.0, END=35.0)
+         S4=16.6, LIFT=17.2, SLIP=18.6, CRAWL=19.5, K4=21.4, L4=22.4, S5=23.2, CALC=24.6, K5=26.4, L5=27.4, FIN=28.0, FRZ=30.6, Q=32.0, END=35.0)
 D = T['END']; N = int(D * SR); k_ = np.arange(N) / SR
 m = Mix2(D, ep=69); r = np.random.default_rng(69069)
 import subprocess
@@ -102,10 +102,10 @@ CUES = [
  (T['K5'], 'BOOT fifa -> step', lambda t: kick_build(t, 'fifa')),
  (T['K5'] + .05, 'calculator error: glitch', lambda t: glitch(t, .5, .15)),
  (T['L5'], 'hop onto the fifa step: thud', lambda t: step_thud(t)),
- (T['L5'] + .1, '999 cork pop', lambda t: m.cork(t, .2)),
+ (T['L5'] + .1, '992 reached: cork pop', lambda t: m.cork(t, .2)),
  (T['FIN'], 'hush: shhh', lambda t: F(el('shhh_echo.mp3'), t, 0, .35, .2)),
  (T['FIN'] + .2, 'heartbeat', lambda t: heartbeat(t, 2, .7)),
- (T['JUMP'] - .5, 'jump: riser', lambda t: riser(t, .9, .14)),
+ (T['FIN'] + 1.5, 'points up: riser', lambda t: riser(t, 1.0, .12)),
  (T['FRZ'], 'FREEZE: record scratch', lambda t: F(el('record_scratch_stop.mp3'), t, 0, .8, .05)),
  (T['FRZ'] + .05, 'freeze: sub boom', lambda t: m.sub_boom(t, .35)),
  (T['FRZ'] + .5, 'steps-to-build tag: pop', lambda t: m.pop(t, .16)),
@@ -114,7 +114,7 @@ CUES = [
 ]
 VOICE_LINES = []; VOICE_END = {}
 NARR = [
-        (0.05, 2.95, "992 steps climbed, eight to go!", 1.0),
+        (0.05, 2.95, "The road to one thousand, and everyone is in the way!", 1.0),
         (3.0, 5.45, "First up, the press!", 1.0),
         (5.5, 7.35, "Knocked down, new step!", 1.0),
         (7.4, 9.25, "Now the coach blocks the way!", 1.0),
@@ -127,12 +127,12 @@ NARR = [
         (20.15, 22.6, "He crawls back up, and he's over!", 1.0),
         (22.75, 24.55, "Then FIFA's calculator!", 1.0),
         (24.6, 26.35, "Twenty-three to go?", 1.0),
-        (26.4, 27.95, "Knocked down, new step!", 1.0),
-        (28.0, 29.95, "8 more to 1000,", 1.0),
-        (30.5, 31.95, "To be continued,", 1.0),
+        (26.4, 28.9, "Knocked down, that's 992!", 1.0),
+        (28.95, 30.55, "8 more to 1000,", 1.0),
+        (30.62, 31.98, "To be continued,", 1.0),
         (32.05, 34.2, "So, who stops him first?", 1.0)]
 # file names of the ElevenLabs takes (c* v2 lines, d* v3 lines, n13/n16/n18 from v1)
-ELN = {"992 steps climbed, eight to go!": 'c01', "First up, the press!": 'd02', "Knocked down, new step!": 'd06', "Now the coach blocks the way!": 'c04b', "And he breaks free!": 'c05',
+ELN = {"The road to one thousand, and everyone is in the way!": 'd01', "Knocked down, that's 992!": 'd09', "First up, the press!": 'd02', "Knocked down, new step!": 'd06', "Now the coach blocks the way!": 'c04b', "And he breaks free!": 'c05',
        "Bruno jumps in first!": 'c06', "He's claiming the step again!": 'c07', "Bruno becomes the step!": 'd07', "Now the World Cup shine!": 'c09', "Oh no, he slips!": 'c10',
        "He crawls back up, and he's over!": 'd03', "Then FIFA's calculator!": 'd08', "Twenty-three to go?": 13, "8 more to 1000,": 'd05', "To be continued,": 16, "So, who stops him first?": 18}
 def el_line(t0, tmax, line):   # ElevenLabs take, trimmed, sped up (pitch kept, at most 1.3x) to fit before the next beat

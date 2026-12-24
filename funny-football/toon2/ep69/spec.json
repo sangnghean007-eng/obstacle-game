@@ -1,7 +1,7 @@
 {
- "version": "v3",
- "logline": "Ronaldo's 992 real goals are 992 steps; the last 8 aren't built, so every obstacle he boots over (press, coach, Bruno, Messi, FIFA) becomes the next step, while the counter stays at 992.",
- "format": "staircase build: real goals = built steps (numbered to 992), the missing steps are glowing outlines; each obstacle knocked down becomes a named step; the counter never moves off the real 992",
+ "version": "v4",
+ "logline": "On one staircase, five obstacles stand on Ronaldo's next five steps; each one he boots over becomes a real goal step, 988 to 992, so the climb ends exactly on today's 992.",
+ "format": "one wide master shot of the staircase with all five obstacles on their steps; each obstacle knocked over becomes the next numbered step (988-992); the counter adds +1 and stops on the real 992",
  "set": "one continuous marble staircase in the clouds above a stadium (Canva sky plate, code-drawn steps with number plaques), golden 1,000 landing; Ep68 Canva gold stage for the question",
  "gag": "every obstacle he boots over sinks into the outline and turns to marble with their name on the plaque (THE PRESS, THE COACH, BRUNO, MESSI, FIFA); FIFA's calculator still says 23 TO GO",
  "cast": {
@@ -19,8 +19,8 @@
  "beats": [
   {
    "shot": "wide",
-   "idea": "cold open: racing up the numbered real-goal steps to 992, pull-back: above 992 only dashed outlines, an obstacle on each",
-   "text": "THE REST: NOT BUILT YET"
+   "idea": "cold open: racing up real goal numbers to 987, pull-back to ONE wide shot: the next five steps are outlines, an obstacle on each",
+   "text": "NEXT 5 STEPS: NOT BUILT YET"
   },
   {
    "shot": "low",
@@ -34,7 +34,7 @@
   },
   {
    "shot": "high",
-   "idea": "FIFA's calculator says 23 TO GO (really 8): boot, ERROR, step FIFA; REAL LIFE: 992; jump for the last outlines freezes: TO BE CONTINUED",
+   "idea": "FIFA's calculator says 23 TO GO (really 9): boot, step 992 FIFA; camera moves in, REAL LIFE: 992, 8 MORE TO 1,000; freeze",
    "text": "TO BE CONTINUED..."
   }
  ],
@@ -52,20 +52,20 @@
   "World Cup shine makes him slip a step",
   "FIFA's calculator: 23 TO GO, really 8, then ERROR",
   "the counter never moves: REAL GOALS 992",
-  "freeze mid-jump: 3 MORE STEPS TO BUILD"
+  "freeze on 992 pointing up: 8 MORE STEPS TO BUILD"
  ],
- "twist": "he can't score his way up in a cartoon, so he builds the missing steps out of the people in his way; the real count never changes",
+ "twist": "the climb lands exactly on his real total, 992, with eight unbuilt steps still above him",
  "callback": "Qatar 2022 header credited to Bruno; Infantino's real 23-goals-remaining wish turned into a calculator",
  "ending": "two-sided question: who stops him first, A Messi, B Bruno, C the coach or D the calculator? plus REAL LIFE: 992, EIGHT TO GO",
  "hidden_details": [
-  "the numbered steps in the cold open are his real goal numbers counting up to 992",
-  "the 992 plaque is the only gold number",
-  "the handrail grows only along the built steps",
-  "the 1,000 landing is still a dashed outline"
+  "the steps flying past in the cold open are real goal numbers counting up to 987",
+  "each new step keeps the obstacle's name under its number",
+  "the handrail grows only along built steps",
+  "a golden glow in the top corner marks where 1,000 is"
  ],
  "meme_frame": "Ronaldo booting Bruno, who turns into a marble step named BRUNO",
  "hook_frame0": "Ronaldo racing up a marble staircase in the clouds, real goal numbers flying past",
- "style": "staircase-build-drawn-frames-canva-sky-code-steps",
+ "style": "staircase-one-master-shot-drawn-frames-canva-sky-code-steps",
  "prev_style": "rap-video-meme-parody-drawn-frame-sequences-canva-plates",
  "probes": [
   {
@@ -200,19 +200,19 @@
   "sheet": "release/qa/final_sheet.jpg",
   "hook_3s": {
    "score": 8,
-   "why": "frame 0 is Ronaldo racing up numbered steps with the real counter ticking, then a pull-back to the unbuilt outlines with every obstacle tagged"
+   "why": "frame 0 Ronaldo racing up real goal numbers, then one pull-back reveals all five obstacles on his next five steps"
   },
   "funny": {
    "score": 8,
-   "why": "five boots, each obstacle sinks and turns into a named marble step; Bruno grabs the step and becomes it (BUILT FROM BRUNO); FIFA's calculator says 23, really 8, then ERROR"
+   "why": "five boots in one shot, each obstacle turns into a numbered step with its name; Bruno claims the step then becomes it; FIFA's calculator 23 vs really 9"
   },
   "clear_without_sound": {
    "score": 9,
-   "why": "REAL GOALS 992 never moves, NEW STEP! and the name plaques explain the rule visually; one caption at a time"
+   "why": "everyone stays in one frame, the counter adds +1 per step and stops on the real 992; one caption at a time"
   },
   "share": {
    "score": 8,
-   "why": "BUILT FROM BRUNO and the 23-vs-8 calculator are meme frames, and the who-stops-him-first question drives comments"
+   "why": "'how he really got to 992' frame and BUILT FROM BRUNO are meme frames; the who-stops-him question drives comments"
   }
  }
 }
