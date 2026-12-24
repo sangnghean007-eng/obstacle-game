@@ -1,89 +1,87 @@
-# Ep70 "LA REMONTADA": posts (la-remontada-9x16.mp4, 35.0 s, 60 fps) + reusable sound (la-remontada-sound.mp3)
-Story: Champions League round of 16, second leg, Camp Nou, Wednesday 8 March 2017. PSG had won the first leg 4-0 in Paris; Barcelona led 3-1 at 88 minutes but Cavani's away goal meant they still needed three. Neymar scored a free kick (88') and a penalty (90+1, foul on Suárez), and Sergi Roberto finished Neymar's lofted ball in the 95th minute: 6-1, 6-5 on aggregate, the first team to overturn a 4-0 first-leg defeat in the Champions League. Messi celebrated on the advertising boards in front of 96,290 fans. Unai Emery was PSG's coach. The touchline party (hat, champagne, cake, the cork) and every speech bubble are cartoon; the keeper is an original character. Sources: ep70/facts.md.
-Sound: a cinematic anthem that builds from a ticking clock to a choir release at the winner; every goal lands on a net swish + stadium roar after a hit-stop; the party breaks with a champagne cork, a bonk and a sad tuba; a British stadium commentator calls every minute.
-Why: the owner asked (24 Dec) for a video about a classic comeback match.
+# Ep70 "LA REMONTADA": posts (la-remontada-9x16.mp4, 70.5 s, 60 fps) + reusable sound (la-remontada-sound.mp3)
+Story (v4, the full tie): first leg, Parc des Princes, Tue 14 Feb 2017: PSG 4-0 Barcelona (Di María 18' and 55', Draxler 40', Cavani 71'). Second leg, Camp Nou, Wed 8 Mar 2017: Suárez 3', Kurzawa own goal 40', Messi penalty 50' (given when Meunier fell into Neymar; disputed), Cavani 62' (away goal: Barça need three more). At 85' Mascherano slid in on Di María and no penalty was given (Mascherano later admitted the foul). Neymar free kick 88', Neymar penalty 90+1' (Suárez went down after minimal contact from Marquinhos; disputed), Sergi Roberto 90+5': 6-1, 6-5 on aggregate, the first team to overturn a 4-0 first-leg defeat in the Champions League; Messi on the advertising boards in front of 96,290 fans. Afterwards PSG sent UEFA a letter listing the referee's errors, a petition to replay the match passed 200,000 signatures, and the result stood. Unai Emery was PSG's coach. The touchline party (hat, champagne, cake, the cork), the coach buried in letters and every speech bubble are cartoon. Sources: ep70/facts.md.
+Sound: a 70-second cinematic score (dark Paris rain → hope → silence at Cavani's goal → ticking clock → choir release at the winner → sly pizzicato for the aftermath); a record scratch under every CONTROVERSIAL stamp; a British stadium commentator calls every beat.
+Why: owner (24 Dec): "Kể đầy đủ từ trận trước chứ" + "Cần chỉnh có các pha gây tranh cãi này kia" + "Đừng giới hạn thời gian video".
 Posting plan: today, 19:00–23:00 Vietnam time · original mp4 (1080×1920) · pin the comment · reply to every comment in the first hour.
 
 ## YouTube Shorts
-Title (66 chars):
+Title (64 chars):
 ```
-PSG Started Partying at 3-1 😅 Then Came 6-1 #shorts #barcelona #psg
+Greatest Comeback or Greatest Robbery? 😳 #shorts #barcelona #psg
 ```
 
 Description:
 ```
-4-0 down from Paris. 3-1 at 88 minutes. Three goals needed in seven minutes ⏱️
-88' Neymar free kick ⚽ 90+1' Neymar penalty ⚽ 90+5' Sergi Roberto ⚽
-6-1. 6-5 on aggregate. La Remontada 🔥
-Meanwhile on the touchline, someone started the party a little early 🎉🎂
-Greatest comeback ever? A Barça 6-1 PSG or B Istanbul 2005? 👇 Follow for more comebacks 🍿
+PSG won 4-0 in Paris. No team had ever come back from that 😬
+Then Camp Nou: Suárez, an own goal, a Messi penalty... and three goals after 88 minutes ⏱️
+But: Meunier slipped for one penalty, Suárez went down easily for another, and Di María's shout was waved away 🟧
+PSG complained. 200,000 people signed for a replay. The result stood.
+Greatest comeback or greatest robbery? A or B 👇 Follow for more comebacks 🍿
 Cartoon parody
 #barcelona #psg #shorts
 ```
 
 Tags (YouTube Studio → Tags field):
 ```
-barcelona 6-1 psg, la remontada, barcelona psg 2017, neymar, sergi roberto, messi, champions league comeback, greatest comeback, camp nou, football meme, football cartoon, soccer 365
+barcelona 6-1 psg, la remontada, barcelona psg 2017, psg 4-0 barcelona, neymar, sergi roberto, messi, suarez, mascherano, controversial penalty, champions league comeback, greatest comeback, football cartoon, soccer 365
 ```
 Pinned comment:
 ```
-Greatest comeback ever? A Barça 6-1 PSG (2017) or B Istanbul 2005? 👇
+A = greatest comeback ever 🔵🔴  B = greatest robbery ever 🟧 Which one? 👇
 ```
 Upload settings: Sports · Not made for kids · Altered or synthetic content: No (clearly a cartoon) · English · Comments on · Thumbnail = first frame.
 
 ## TikTok
 Caption:
 ```
-They started the party at 3-1 🎉
-88' free kick, 90+1' penalty, 90+5' Sergi Roberto 😱
-From 0-4 to 6-1: La Remontada 🔥
-Greatest comeback ever? A or B? 👇 Follow for more comebacks 🍿
+4-0 down... then 6-1 🤯
+But those penalties though 🟧
+Greatest comeback or greatest robbery? A or B 👇 Follow for more comebacks 🍿
 Cartoon parody
 #barcelona #psg #football
 ```
 Pinned comment:
 ```
-Greatest comeback ever? A Barça 6-1 PSG (2017) or B Istanbul 2005? 👇
+A = greatest comeback ever 🔵🔴  B = greatest robbery ever 🟧 👇
 ```
 Settings: Sound name "La Remontada – Soccer 365" · Duet and Stitch on.
 
 ## Instagram (Reels)
 Caption:
 ```
-From 0-4 to 6-1 in seven minutes 🔥
-8 March 2017, Camp Nou. PSG won 4-0 in Paris and it was still 3-1 at 88 minutes, so the away goal had Paris through. Then: Neymar's free kick, Neymar's penalty and, in the 95th minute, Sergi Roberto's poke from Neymar's lofted ball. 6-5 on aggregate, Messi up on the advertising boards with the fans. In our cartoon, the touchline party breaks one goal at a time 🎉🎂
-Greatest comeback ever? A or B? 👇 Follow for more comebacks 🍿
+The whole story of La Remontada, and every call people still argue about 🟧
+14 Feb 2017: PSG 4-0 Barcelona in Paris. 8 March, Camp Nou: Suárez after three minutes, a Kurzawa own goal, a Messi penalty after Meunier slipped into Neymar. Cavani's away goal made it three more needed. Mascherano on Di María at 85': no penalty (he later admitted the foul). Then Neymar's free kick, Neymar's penalty after Suárez went down under minimal contact, and Sergi Roberto in the 95th minute: 6-1, 6-5 on aggregate. PSG complained to UEFA, a replay petition passed 200,000 signatures, and the result stood.
+Greatest comeback or greatest robbery? A or B 👇 Follow for more comebacks 🍿
 Cartoon parody
 #barcelona #psg #laremontada #neymar #footballcartoon
 ```
 Alt text:
 ```
-Cartoon parody, painted like a film. A scoreboard at the top reads BARÇA 3-1 PSG, AGG 3-5, NEED 3 MORE, with a clock at 87:40. On the touchline a caricature of the PSG coach in a navy suit and a party hat sprays champagne under bunting that says QUARTER-FINALS PARTY, saying "QUARTER-FINALS, HERE WE COME!". A caricature of Neymar in a blaugrana number 11 kit stands over a free kick at 88 minutes and curls it; a cartoon keeper in lime green dives but the ball goes into the top corner: 4-1, NEED 2 MORE. The coach now holds a birthday cake with lit candles and says "STILL 4-5. RELAX!". At 90+1 a penalty is given for a foul on Suárez; Neymar stutters and scores: 5-1, 5-5 on aggregate. A champagne cork bonks the coach, the cake falls on the grass and he shouts "AWAY GOAL! WE'RE STILL THROUGH!". At 94:59, last kick: Neymar lifts the ball forward, Sergi Roberto in number 20 sprints in and pokes it past the keeper in slow motion: a stamp reads 6-1, the scoreboard says AGG 6-5, BARÇA THROUGH. Sergi knee-slides toward the camera, Neymar kneels in tears, and Messi stands on an advertising board with fans' phones reaching up. The coach kneels in the cake with the bunting fallen and fireworks overhead: PARTY CANCELLED, LA REMONTADA, 4-0 DOWN → 6-1 WIN. The question asks: greatest comeback ever? A Barça 6-1 PSG (2017, from 0-4) or B Istanbul 2005 (Liverpool v Milan, 0-3 to 3-3).
+Cartoon parody, painted like a film. In the Paris rain, a caricature of the PSG coach laughs with fists up as PSG players celebrate and Barcelona players sit stunned: PSG 4-0 BARÇA, first leg, February 2017. He sprays champagne in a party hat while the four first-leg scorers pop up (Di María 18', Draxler 40', Di María 55', Cavani 71') and a band reads NO TEAM HAD EVER COME BACK FROM 4-0. At Camp Nou, Suárez bundles in a header (1-0), with an orange CONTROVERSIAL stamp and the note OFFSIDE? A PETITION LATER SAID SO. Kurzawa pokes a cross into his own net (2-0). Meunier slips on the wet grass into Neymar and a penalty is given (CONTROVERSIAL); Messi smashes it in (3-0). Cavani volleys the away goal (3-1) as the coach leaps: PARTY'S BACK ON, NOW THEY NEED 3 MORE. At 85' Mascherano slides into Di María: NO PENALTY?!, CONTROVERSIAL, MASCHERANO LATER ADMITTED THE FOUL. A red clock reads 88:00: 3 GOALS. 7 MINUTES. Neymar's free kick, drawn frame by frame, curls into the top corner (4-1). Suárez flies backwards beside a PSG defender with his hands up (CONTROVERSIAL, MINIMAL CONTACT FROM MARQUINHOS); Neymar scores the penalty (5-1). A cork bonks the coach and his cake falls. In the last minute Sergi Roberto slides in, drawn frame by frame, and pokes the ball past the keeper: 6-1, 6-5 on aggregate. Celebrations, Neymar in tears, Messi on the boards, the coach on his knees: LA REMONTADA. The next day the coach sits buried in complaint letters while a petition counter to replay the match climbs past 200,000; a stamp reads RESULT STANDS. The end asks: greatest comeback (A) or greatest robbery (B)?
 ```
 Pinned comment:
 ```
-Greatest comeback ever? A Barça 6-1 PSG (2017) or B Istanbul 2005? 👇
+A = greatest comeback ever 🔵🔴  B = greatest robbery ever 🟧 👇
 ```
 Settings: Share to Feed on · Audio name "La Remontada – Soccer 365".
 
 ## X (Twitter): upload the mp4 natively
 ```
-4-0 down. 3-1 at 88 minutes. 6-1 at full time 🔥
-Neymar 88', Neymar 90+1', Sergi Roberto 90+5'. La Remontada, 8 March 2017.
-Greatest comeback ever, or was it Istanbul? 👇
+PSG 4-0 Barça. Then 6-1 🤯
+Meunier's slip, Suárez's fall, Mascherano on Di María, a 200,000-name replay petition... the result stood.
+Greatest comeback or greatest robbery? 👇
 (cartoon parody) #Barcelona #PSG
 ```
 Alt text (media):
 ```
-Cartoon parody: Barcelona 6-1 PSG in 2017, told from 87:40 with a live scoreboard. Neymar scores a free kick and a penalty and Sergi Roberto the 95th-minute winner for 6-5 on aggregate, while the PSG coach's early touchline party (champagne, cake, bunting) breaks one goal at a time until he is on his knees in the cake.
+Cartoon parody: the full Barcelona v PSG tie of 2017, from the 4-0 first leg in Paris to the 6-1 at Camp Nou, with an orange CONTROVERSIAL stamp on each disputed call (Meunier's slip, Mascherano on Di María, Suárez's fall) and an ending where the PSG coach is buried in complaint letters as a replay petition passes 200,000 signatures, and the result stands.
 ```
 
 ## Facebook (Reels)
 ```
-They started the party at 3-1 🎉
-Then came three goals in seven minutes 😱
-From 0-4 to 6-1: La Remontada 🔥
-Greatest comeback ever? A or B? 👇
+4-0 down... then 6-1 🤯
+But those penalties though 🟧
+Greatest comeback or greatest robbery? A or B 👇
 Cartoon parody
 #barcelona #psg #football
 ```

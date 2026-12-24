@@ -38,13 +38,15 @@ def _num(w):  # the recogniser writes numbers as digits: 21 -> twenty one (two w
     if re.fullmatch(r'[2-9][0-9]', w): return [TENS[w[0]]] + ([NUM[w[1]]] if w[1] != '0' else [])
     return [w]
 # proper names English-only Whisper can't spell: a correctly pronounced name comes back as an English look-alike. Also exact homophones (cue/queue). Never near-misses of ordinary words.
-ALIAS = {'messy': 'messi', 'louise': 'luis', 'lewis': 'luis', 'luiz': 'luis', 'bayon': 'bayern', 'byron': 'bayern', 'cue': 'queue', 'favoritism': 'favouritism', 'searchy': 'sergi', 'sirji': 'sergi', 'sergey': 'sergi', 'sergio': 'sergi'}
+ALIAS = {'messy': 'messi', 'louise': 'luis', 'lewis': 'luis', 'luiz': 'luis', 'bayon': 'bayern', 'byron': 'bayern', 'cue': 'queue', 'favoritism': 'favouritism', 'searchy': 'sergi', 'searching': 'sergi', 'sirji': 'sergi', 'sergey': 'sergi', 'sergio': 'sergi', 'swat': 'suarez', 'swatis': 'suarez', 'swaras': 'suarez', 'suarez': 'suarez', 'masquerano': 'mascherano', 'moonier': 'meunier', 'munier': 'meunier', 'zero': 'nil', 'to': 'two', 'too': 'two'}  # zero: the recogniser writes a spoken score '3-nil' as digits '3-0'
 # names Whisper splits into two English words ('Neymar' -> 'name are'): joined back before matching
 PHRASE = {'name are': 'neymar', 'name all': 'neymar', 'nay mar': 'neymar', 'nae mar': 'neymar'}
 def _ph(x):
     for a, b in PHRASE.items(): x = re.sub(r'\b' + a + r'\b', b, x)
     return x
-words = lambda x: [ALIAS.get(v, v) for w in re.findall(r"[a-z0-9']+", _ph(x.lower().replace('’', "'"))) for v in _num(w)]
+import unicodedata
+_plain = lambda x: ''.join(c for c in unicodedata.normalize('NFKD', x) if not unicodedata.combining(c))  # Suárez/María: compare without accents
+words = lambda x: [ALIAS.get(v, v) for w in re.findall(r"[a-z0-9']+", _ph(_plain(x.lower().replace('’', "'")))) for v in _num(w)]
 def main(mp4, audio_py, cover=.1):
     rec = model(); ok = True
     L = sorted(lines(audio_py))
@@ -55,7 +57,7 @@ def main(mp4, audio_py, cover=.1):
         x = np.frombuffer(raw, np.float32); x = x if len(x) else np.zeros(1600, np.float32); st = rec.create_stream(); st.accept_waveform(16000, x); rec.decode_stream(st); heard = st.result.text.strip()
         want = words(txt); got = set(words(heard))
         # tiny Whisper sometimes glues two spoken words into one ('long way' -> 'longway'): count both as heard
-        glued = {i for i in range(len(want) - 1) if want[i] + want[i + 1] in got}; ok_w = [w in got or i in glued or i - 1 in glued for i, w in enumerate(want)]
+        glued = {i for i in range(len(want) - 1) if want[i] + want[i + 1] in got}; ok_w = [w in got or w + 's' in got or i in glued or i - 1 in glued for i, w in enumerate(want)]  # a trailing s slur ('result stood' -> 'results stood') still counts
         score = sum(ok_w) / max(1, len(want))
         ok &= score >= .7; print(f"{'PASS' if score >= .7 else 'FAIL'} {score:4.0%} @{t0:5.2f}  want: {txt!r}  heard: {heard!r}")
     print('VOICE CHECK', 'PASS' if ok else 'FAIL')

@@ -9,4 +9,4 @@ Before doing anything:
 
 Owner rules (short): talk to the owner in Vietnamese; on-screen text and posts in English; facts need 2+ sources;
 ElevenLabs ≤5,000 credits per video; review every sheet (`./review_sheet.sh <mp4>`) before sending; never post on social media.
-Current episode: Ep70 v2 "LA REMONTADA" (Barcelona 6-1 PSG, 8 Mar 2017; painted cinematic keyframes, the people inside puppet-warped (toon2/warp.js) and moved by a film camera, no cut-outs; the PSG coach's early party breaks one step per goal), latest render in `funny-football/toon2/ep70/release/`.
+Current episode: Ep70 v4 "LA REMONTADA" (the full Barcelona v PSG tie 2017: 4-0 in Paris → 6-1 at Camp Nou, every disputed call stamped CONTROVERSIAL, ending "greatest comeback or greatest robbery?"; painted keyframes + drawn in-between frames, never warped, 70 s), latest render in `funny-football/toon2/ep70/release/`.

@@ -92,3 +92,5 @@ In a scene: `spr(name, pose, x, feetY, standingHeight, {flip, rot, sq, hop, mid,
 | crowd_chant.mp3 | huge stadium crowd chanting and clapping in rhythm, drums, no words (20 s) |
 | crowd_tense.mp3 | stadium holding its breath, nervous murmur, whistles (15 s) |
 | cork_cake.mp3 | champagne cork pop + cartoon bonk + cake splat (3 s) |
+| ep70/score_70s.mp3 | instrumental cinematic documentary score, 70 s: dark Paris rain, hope, drop at 18 s, ticking clock, build, choir release at 47 s, sly pizzicato aftermath (eleven_music_v2_5) |
+| ep70/n01-n15.mp3 | Ep70 v4 commentator lines (British Football Announcer, eleven_v4): first leg, the second-leg goals, the disputed calls, the petition, 'greatest comeback or greatest robbery?' |

@@ -1,6 +1,6 @@
 {
- "version": "v2",
- "logline": "Down 4-0 from Paris and still 3-1 at 88 minutes, Barcelona need three goals while the PSG coach already throws a touchline party; every late goal wrecks one piece of the party until 6-1 lands in the 95th minute.",
+ "version": "v4",
+ "logline": "PSG win 4-0 in Paris; at Camp Nou Barcelona claw back through disputed calls, score three after 88 minutes for 6-1, and a 200,000-name replay petition fails: greatest comeback or greatest robbery?",
  "format": "match-story told in twelve painted cinematic keyframes (characters painted into the stadium light, no cut-outs), each moved by a film camera (dolly, push, tilt, crash zoom, hit-stop, slow-mo, whip cuts) with a live broadcast scoreboard from 87:40 to full time",
  "set": "night stadium painted into every keyframe (ElevenLabs sheets, Canva 4x upscale); code adds bloom, haze, phone flashes, spray, confetti, fireworks, letterbox for the tense beats",
  "gag": "the PSG coach's early QUARTER-FINALS PARTY: champagne at 3-1, cake at 4-1, cork bonk and cake on the grass at 5-5, on his knees with the bunting down at 6-1",
@@ -13,28 +13,28 @@
    "PSG keeper (original generic)"
   ]
  },
- "moment": "Barcelona 6-1 PSG, Champions League round of 16 second leg, Camp Nou, Wed 8 Mar 2017: three goals from 88' (Neymar free kick, Neymar penalty, Sergi Roberto 90+5) overturn the 4-0 first leg",
- "duration": 35.0,
+ "moment": "The full Barcelona v PSG round-of-16 tie 2017: PSG 4-0 in Paris (14 Feb), Barcelona 6-1 at Camp Nou (8 Mar) with three goals from 88', and the disputed calls (Meunier's slip, Mascherano on Di María, Suárez's fall)",
+ "duration": 70.5,
  "beats": [
   {
    "shot": "wide",
-   "idea": "cold open at 3-1: the PSG coach sprays champagne under QUARTER-FINALS PARTY bunting; Neymar's 88' free kick, crash zoom into the top corner, 4-1; the coach holds a birthday cake: STILL 4-5. RELAX!",
-   "text": "NEED 3 MORE"
+   "idea": "first leg in the Paris rain: the PSG coach laughs, PSG 4-0 BARÇA; champagne while the four first-leg scorers pop up; NO TEAM HAD EVER COME BACK FROM 4-0",
+   "text": "PSG 4-0 BARÇA"
   },
   {
    "shot": "low",
-   "idea": "90+1 penalty for the foul on Suárez, stutter, NERVES OF STEEL!, 5-1 and 5-5; a cork bonks the coach, cake on the grass: AWAY GOAL! WE'RE STILL THROUGH!",
-   "text": "5-5 ON AGGREGATE"
+   "idea": "Camp Nou goal by goal: Suárez 3' (OFFSIDE? per the petition), Kurzawa own goal, Meunier slips (CONTROVERSIAL), Messi 3-0, Cavani's away goal (need 3 more), Mascherano on Di María (NO PENALTY?! CONTROVERSIAL)",
+   "text": "CONTROVERSIAL"
   },
   {
    "shot": "slowmo",
-   "idea": "94:59 LAST KICK: Neymar's lofted ball, Sergi Roberto sprints in and lunges, the poke beats the keeper, 6-1 stamp, AGG 6-5",
+   "idea": "88:00, 3 goals in 7 minutes: Neymar's free kick in drawn frames, Suárez goes down (CONTROVERSIAL), Neymar's penalty, the cork bonk, Sergi Roberto's lunge in drawn frames: 6-1",
    "text": "6-1!!!"
   },
   {
-   "shot": "high",
-   "idea": "Sergi knee slide, Neymar in tears, Messi on the advertising board; LA REMONTADA band over the coach on his knees in the cake; A/B question",
-   "text": "LA REMONTADA"
+   "shot": "cu",
+   "idea": "aftermath: the coach buried in complaint letters, the replay petition passes 200,000, RESULT STANDS; greatest comeback or greatest robbery? A or B",
+   "text": "COMEBACK OR ROBBERY?"
   }
  ],
  "techniques": [
@@ -56,7 +56,7 @@
  ],
  "twist": "at 5-5 the away goal still sends Paris through, so the party survives one more beat until the 95th-minute 6-1",
  "callback": "the champagne from the cold open is what fires the cork that bonks him at 5-5",
- "ending": "two-sided question: greatest comeback ever? A Barça 6-1 PSG (2017, from 0-4) or B Istanbul 2005 (0-3 to 3-3)",
+ "ending": "Greatest comeback (A) or greatest robbery (B)? Comment A or B",
  "hidden_details": [
   "the clock in the scoreboard runs 87:40 to 95:20 with the real minutes of each goal",
   "the champagne bottle from the cold open is still in his hand when the cork hits him",
@@ -65,7 +65,7 @@
  ],
  "meme_frame": "PSG coach on his knees in the cake while the bunting falls",
  "hook_frame0": "PSG coach in a party hat spraying champagne under QUARTER-FINALS PARTY bunting, scoreboard 3-1",
- "style": "painted-cinematic-keyframes-film-camera-hud-running-party-gag; every painting puppet-warped (warp.js): heads, arms, legs, keepers, net and cake move inside the picture, timed to the beats",
+ "style": "painted-cinematic-keyframes-film-camera-hud; drawn in-between frames for the free kick and the winner (fk1-4, ln1-4), never warped; orange CONTROVERSIAL stamp as the recurring device; full story from the first leg",
  "prev_style": "staircase-one-master-shot-drawn-frames-canva-sky-code-steps",
  "probes": [
   {
@@ -195,7 +195,7 @@
    "why": "a two-sided debate with another famous comeback invites comments from both fan bases"
   }
  ],
- "gate_override": "script_gate focus rule overridden twice, as in Ep69: (1) support cast: Neymar leads, the PSG coach is the running gag, Sergi Roberto and Messi are the real scorer and celebrator of the moment (owner 23 Dec: 'Nhân vật thì quá ít'); (2) from v2 there are no sprite sets at all (owner 24 Dec: 'Đừng làm kiểu cắt ghép hình nữa' / 'chuyên nghiệp và điện ảnh hơn'): every shot is a painted keyframe; Neymar's earlier 6-frame set (kicks: run, set, free kick, stutter, penalty, chip) plus celebrations, not two 6-frame actions",
+ "gate_override": "script_gate focus rule overridden twice, as in Ep69: (1) support cast: Neymar leads, the PSG coach is the running gag, Sergi Roberto and Messi are the real scorer and celebrator of the moment (owner 23 Dec: 'Nhân vật thì quá ít'); (2) from v2 there are no sprite sets at all (owner 24 Dec: 'Đừng làm kiểu cắt ghép hình nữa' / 'chuyên nghiệp và điện ảnh hơn'): every shot is a painted keyframe; Neymar's earlier 6-frame set (kicks: run, set, free kick, stutter, penalty, chip) plus celebrations, not two 6-frame actions; (3) v4 (owner 24 Dec: 'Kể đầy đủ từ trận trước chứ' + 'Cần chỉnh có các pha gây tranh cãi này kia' + 'Đừng giới hạn thời gian video'): the whole tie from the first leg with every disputed call, 70 s, so the 20-35 s / one-moment focus rule is overridden by the owner",
  "viewer_score": {
   "sheet": "release/qa/final_sheet.jpg",
   "hook_3s": {
