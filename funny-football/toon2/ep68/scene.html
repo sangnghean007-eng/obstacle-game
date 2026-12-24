@@ -31,7 +31,11 @@ function lit(k) { const L = window.__L || 'night', key = k + '|' + L; if (LIT[ke
 function cshadow(x, y, w, a = .5) { ctx.save(); ctx.translate(x, y); ctx.scale(1, .18); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, w); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.6, `rgba(0,0,0,${a * .45})`); g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, w, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
 const HORIZON = 1010;
-function stadium(t, key, scroll = 0, o = {}) { const th = THEMES[key];
+// Canva plate (v4, owner 24 Dec: "tận dụng Canva"): a packed yellow-blue stand with the green away end, pans with the action (mirrored tiles, no text in it)
+function sidePlate(t, scroll) { const im = IM.bg_side, h = 2000, w = h * im.width / im.height, top = -320, per = 2 * w; let x = -((scroll * .55 + 600) % per);
+  for (let k = 0; k < 3; k++) { const x0 = x + k * per; ctx.drawImage(im, x0, top, w, h); ctx.save(); ctx.translate(x0 + 2 * w, top); ctx.scale(-1, 1); ctx.drawImage(im, 0, 0, w, h); ctx.restore(); }
+  ctx.drawImage(im, 0, im.height - 4, im.width, 4, 0, top + h - 2, W, H - top - h + 4); }
+function stadium(t, key, scroll = 0, o = {}) { if (IM.bg_side) return sidePlate(t, scroll); const th = THEMES[key];
   const g = ctx.createLinearGradient(0, 0, 0, 520); g.addColorStop(0, th.s0); g.addColorStop(1, th.s1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, HORIZON);
   // roof + floodlights
   ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.moveTo(0, 300); ctx.quadraticCurveTo(540, 210, W, 300); ctx.lineTo(W, 330); ctx.quadraticCurveTo(540, 245, 0, 330); ctx.fill();
@@ -114,8 +118,14 @@ function crowdCanvas(key) { if (CROWD[key]) return CROWD[key]; const th = THEMES
 const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
 const jobs = [];
 for (const s of ['walk', 'fall', 'pen', 'cele', 'crew', 'keep', 'toney', 'nas', 'ref', 'crew2']) for (let i = 1; i <= 8; i++) jobs.push(load(`${s}${i}`, `../cast/r68/f_${s}/0${i}.png`));
-for (const b of ['party', 'tunnel', 'goal', 'gold']) jobs.push(load('bg_' + b, `../cast/r68/bg/${b}.jpg`));
+for (const b of ['party', 'tunnel', 'goal', 'gold', 'side']) jobs.push(load('bg_' + b, `../cast/r68/bg/${b}.jpg`));
 { const f = new FontFace('Bangers', 'url(../fonts/bangers.woff2)'); document.fonts.add(f); jobs.push(f.load().catch(() => null)); }
+// Canva video (H3 Max, original crew #99 animated from our sheet): frames 1-92 = the swagger dance (clip 0.3-4.1 s), 93-157 = the shock, shades sliding down (5.3-7.9 s)
+for (let i = 1; i <= 157; i++) jobs.push(load('vd' + i, `vid/d${String(i).padStart(3, '0')}.jpg`));
+// Canva video 2 (H3 Max): the yellow-blue stand holds its breath, then erupts (55 frames)
+for (let i = 1; i <= 55; i++) jobs.push(load('vf' + i, `vid/f${String(i).padStart(3, '0')}.jpg`));
+function vidFrame(i, z = 1, py = 0, filt, pre = 'vd', n = 157) { const im = IM[pre + Math.max(1, Math.min(n, Math.round(i)))]; if (!im) return; const sc = Math.max(W / im.width, H / im.height) * z, w = im.width * sc, h = im.height * sc;
+  const y0 = (H - h) / 2 + py; ctx.save(); if (filt) ctx.filter = filt; ctx.drawImage(im, (W - w) / 2, y0, w, h); if (y0 > 0) ctx.drawImage(im, 0, 0, im.width, 6, (W - w) / 2, -2, w, y0 + 4); ctx.restore(); }
 window.CAST_READY = Promise.all([...jobs]).then(() => document.fonts.load('40px Bangers'));
 const HITS = () => [T.G9GOAL, T.TONGOAL, T.SCRATCH, T.FOUL, T.KICK, T.GOAL, T.SHRINK, T.MANEGOAL, T.WIN];
 
@@ -181,13 +191,12 @@ const GY = 1560;
 // ---------------------------------------------------------------- SHOT 1 · HOOK: the green crew poses at 1-1, eyes glow in the tunnel
 function crewTrio(t, f0, x, h, o = {}) { anim('crew', f0 + 2.2, x - 300, GY - 120, h * .62, { loop: true, tint: 'brightness(.6)', sha: .3, ...o.back });
   anim('crew', f0 + 4.6, x + 300, GY - 120, h * .62, { loop: true, tint: 'brightness(.6)', sha: .3, ...o.back }); anim('crew', f0, x, GY, h, { loop: true, ...o.front }); }
-function hookShot(t) { ctx.save(); plate('party', t, 1.04, 1.12, 0, T.CREW, 0, -40); lasers(t, ['60,255,140', '200,120,255'], .3); haze(t, '120,255,160', .16);
-  const f = fk(t, [[0, 0], [1.2, 1], [2.2, 4], [3, 5]]); crewTrio(t, f, 560, 900);
+function hookShot(t) { ctx.save(); vidFrame(1 + Math.max(0, t) * 1.45 * 24, 1.0 + .03 * k01(t, 0, T.REW), 170); lasers(t, ['60,255,140', '200,120,255'], .14);
   // the eyes in the dark (right edge): the real one is coming
-  const e = k01(t, 1.5, 1.8); if (e > 0) { ctx.fillStyle = 'rgba(0,0,0,.75)'; ctx.fillRect(900, 700, 180, 560); ctx.globalCompositeOperation = 'lighter';
+  const e = k01(t, 1.5, 1.8); if (e > 0) { ctx.globalCompositeOperation = 'lighter';
     for (const dx of [-24, 24]) { const g = ctx.createRadialGradient(990 + dx, 880, 0, 990 + dx, 880, 40); g.addColorStop(0, `rgba(255,230,120,${e})`); g.addColorStop(1, 'rgba(255,200,60,0)'); ctx.fillStyle = g; ctx.fillRect(950 + dx, 840, 80, 80); }
     ctx.globalCompositeOperation = 'source-over'; }
-  ctx.restore(); band("EVERYONE'S A GANGSTA...", 470, k01(t, .25, .5), '#3cff8a', 96); tag('SAUDI SUPER CUP FINAL', 540, 330, k01(t, .9, 1.1), '#0b0f1e', 50, GOLD); }
+  ctx.restore(); band("EVERYONE'S A GANGSTA...", 1480, k01(t, .25, .5), '#3cff8a', 96); tag('SAUDI SUPER CUP FINAL', 540, 330, k01(t, .9, 1.1), '#0b0f1e', 50, GOLD); }
 // ---------------------------------------------------------------- REWIND: the hook freezes, VHS lines, the clock spins back to 9'
 function rewShot(t) { const q = k01(t, T.REW, T.G9); ctx.save(); ctx.filter = 'grayscale(.7) contrast(1.2)'; hookShot(T.REW - .05 - q * 1.6); ctx.filter = 'none';
   ctx.fillStyle = 'rgba(20,10,60,.35)'; ctx.fillRect(0, 0, W, H); for (let i = 0; i < 14; i++) { const y = ((i * 151 + t * 2600) % (H + 80)) - 40; ctx.fillStyle = `rgba(255,255,255,${.08 + .1 * rnd(i)})`; ctx.fillRect(0, y, W, 6 + 10 * rnd(i + 3)); }
@@ -230,6 +239,7 @@ function pointShot(t) { const q = t - T.POINT; ctx.save(); plate('tunnel', t, 1.
 function walkShot(t) { const q = t - T.WALK, fr = t < T.WALK; ctx.save(); plate('tunnel', t, 1.0, 1.1, T.WALK, T.RUN, 0, 40); beam(540, .35 + .1 * Math.sin(t * 3)); haze(t, '255,220,160', .22, 1400);
   const x = lerp(180, 520, eOut(k01(t, T.WALK, T.RUN - .8))); anim('walk', q * 2.4, x, GY + 40, 1080, { loop: true, sw: 1.2, pop: .6 });
   // the crew, sweating, at the edge of the frame
+  if (t >= T.WALK + 1.9 && t < T.WALK + 3.3) { vidFrame(93 + (t - T.WALK - 1.9) / 1.4 * 64, 1.08, 120); ctx.restore(); return; }
   const cx = 930, sh = 1 - .18 * k01(t, T.WALK + 2.2, T.RUN); anim('crew2', fk(t, [[T.WALK, 0], [T.WALK + 1.7, 0.2], [T.WALK + 2.1, 1]]), cx, GY + 20, 760 * sh, { tint: 'brightness(.75)', sha: .35 }); sweat(t, cx - 30, GY - 760 * sh + 60);
   ctx.restore(); band('...UNTIL THE REAL GANGSTA ARRIVES', 520, k01(t, T.WALK + .2, T.WALK + .5) * (1 - k01(t, T.RUN - .4, T.RUN - .1)), GOLD, 78); tag('RONALDO', x, GY + 110, k01(t, T.WALK + 1.2, T.WALK + 1.4), '#ffd200', 60, '#1d3f9a'); }
 // ---------------------------------------------------------------- SHOT 4 · RUN + FOUL: tracking dribble, clipped, flying dive, penalty
@@ -269,6 +279,7 @@ function penShot(t) { const hb = Math.pow(Math.max(0, Math.sin(t * 7.5)), 8);
   ctx.save(); const z = 1.08 + .04 * decay(t, T.GOAL + .25, 3, 4); plate('goal', t, z, z, 0, 1, 0, 120); const kf = fk(t, [[T.GOAL, 3], [T.GOAL + .2, 4], [T.GOAL + .45, 5], [T.GOAL + .8, 6]]), kx = 540 + 260 * eOut(k01(t, T.GOAL, T.GOAL + .5));
   anim('keep', kf, kx, KGY, 470, { mix: .3, trail: t < T.GOAL + .5 ? 14 : 0, sw: 1.3 }); grassBurst(t, T.GOAL + .5, kx, KGY - 10); const bq = eOut(k01(t, T.GOAL, T.GOAL + .28)); ball(lerp(540, 300, bq), lerp(1700, 1010, bq), lerp(60, 24, bq), t);
   if (t > T.GOAL + .28) { ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 3; for (let i = 0; i < 6; i++) { ctx.beginPath(); ctx.arc(300, 1010, 40 + i * 18 + 30 * decay(t, T.GOAL + .28, 3, 5), 0, 7); ctx.stroke(); } }
+  if (t >= T.GOAL + .7) vidFrame(4 + (t - T.GOAL - .7) / (T.CALM - T.GOAL - .7) * 30, 1.05 + .04 * k01(t, T.GOAL + .7, T.CALM), 0, null, 'vf', 55);
   ctx.restore(); stamp('GOAL!', 540, 620, t, T.GOAL + .3, '#ffd200', 170); tag('AHL 1-2 NAS', 540, 800, k01(t, T.GOAL + .5, T.GOAL + .7), '#1d3f9a', 60); }
 // ---------------------------------------------------------------- SHOT 6 · CALM + SHRINK: "calm down", the crew shrinks, chain snaps, shades fall
 function calmShot(t) { ctx.save(); plate('party', t, 1.0, 1.06, T.CALM, T.MANE, 0, 0, 'saturate(.6) brightness(.8)'); haze(t, '255,220,120', .14);
@@ -308,8 +319,8 @@ window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0
   else if (t < T.PEN) runShot(t); else if (t < T.CALM) penShot(t); else if (t < T.MANE) calmShot(t); else if (t < T.WIN) maneShot(t); else if (t < T.Q) winShot(t); else qShot(t);
   // freeze-frame scratch: desaturated still of the pointing crew under the record scratch
   grade(t); swag(t); bug(t); if (t < T.Q) livePill(t);
-  whip(t, T.G9, .2); whip(t, T.G9CUT, .14); whip(t, T.TON, .2); whip(t, T.TONCUT, .14); whip(t, T.POINT, .18); flash(t, T.SCRATCH, .2, '255,240,200'); whip(t, T.RUN, .2); whip(t, T.PEN, .2); whip(t, T.EYES, .12); whip(t, T.KEEPCU, .12); whip(t, T.RUNUP, .16);
-  flash(t, T.GOAL + .3, .2, '255,230,150'); whip(t, T.CALM, .18); flash(t, T.SHRINK, .1); whip(t, T.MANE, .18); whip(t, T.MANECUT, .14); flash(t, T.WIN, .3, '255,230,150'); whip(t, T.Q, .2);
+  whip(t, T.G9, .2); whip(t, T.G9CUT, .14); whip(t, T.TON, .2); whip(t, T.TONCUT, .14); whip(t, T.POINT, .18); flash(t, T.SCRATCH, .2, '255,240,200'); whip(t, T.WALK + 1.9, .12); whip(t, T.WALK + 3.3, .12); whip(t, T.RUN, .2); whip(t, T.PEN, .2); whip(t, T.EYES, .12); whip(t, T.KEEPCU, .12); whip(t, T.RUNUP, .16);
+  flash(t, T.GOAL + .3, .2, '255,230,150'); whip(t, T.GOAL + .7, .12); whip(t, T.CALM, .18); flash(t, T.SHRINK, .1); whip(t, T.MANE, .18); whip(t, T.MANECUT, .14); flash(t, T.WIN, .3, '255,230,150'); whip(t, T.Q, .2);
   ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
   CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1620, line: 'Follow for the next legend' }); };
 if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }

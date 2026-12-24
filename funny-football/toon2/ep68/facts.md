@@ -13,3 +13,6 @@ Invented (to be): all gestures beyond the scoreline, the "gangsta" costume gags,
 ## v3 additions (23 Dec, owner: "Trận đấu thì không kể đầy đủ / Nhân vật thì quá ít / Cao trào cùng câu chuyện còn quá đơn giản")
 - Real, from the table above: Al-Ghamdi 9' (0-1), Toney penalty 59' (1-1), Ronaldo wins and scores the penalty (1-2), Mané 88' (1-3).
 - Invented (cartoon): Al-Ghamdi's shot style and aeroplane celebration; Toney's hop, shush and flex; the purple keeper's face-plant; the crew sticking out tongues at the penalty; the FOCUS / NERVOUS? close-ups; Mané's knee slide; team-mates at the lift; the mini gangsta asking for a selfie. Referee and keepers are original characters, not real people. Al-Ghamdi is drawn as a generic player with a name tag (no likeness claimed).
+
+## v4 (24 Dec, owner: "tận dụng tối đa Canva")
+- Canva AI video (2 clips): the original crew #99 dancing and his shocked close-up (animated from our own character sheet), and an anonymous cartoon stand of yellow-blue fans erupting. No real people in either clip. Canva AI images: the side-view stadium plate (anonymous fans, no crests).

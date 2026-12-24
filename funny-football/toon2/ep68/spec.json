@@ -1,5 +1,5 @@
 {
- "version": "v3",
+ "version": "v4",
  "logline": "A green crew in chains and shades struts at 1-1 like they own the Super Cup final, until the real gangsta walks out of a golden tunnel, wins a penalty, scores it, says 'calm down' and shrinks them to mini size.",
  "format": "rap-video meme parody: EVERYONE'S A GANGSTA... UNTIL THE REAL GANGSTA ARRIVES, with a SWAG METER",
  "set": "party night stadium with lasers (Canva), golden tunnel with smoke (Canva), tracking stadium for the dribble, split stand-off, goal view (Canva), trophy stage with fireworks (Canva)",
@@ -117,11 +117,11 @@
   "sheet": "release/qa/final_sheet.jpg",
   "hook_3s": {
    "score": 9,
-   "why": "Frame one: the bald, bearded show-off in a gold chain and shades dancing with two copies under lasers, EVERYONE'S A GANGSTA... and a 1-1 58:56 bug; at 2.6 s the picture freezes and REWINDS, a second hook."
+   "why": "Frame one: the bald, bearded show-off in a gold chain and shades really dancing (fluid animated clip) under lasers, EVERYONE'S A GANGSTA... and a 1-1 58:56 bug; at 2.6 s the picture freezes and REWINDS, a second hook."
   },
   "funny": {
    "score": 8,
-   "why": "Toney shushes the crowd over a face-planted purple keeper; the crew stick out their tongues at the penalty; extreme close-up FOCUS vs the keeper's NERVOUS? wobble; CALM DOWN snaps his chain and shrinks him; the mini gangsta ends up begging Ronaldo for a selfie."
+   "why": "Toney shushes the crowd over a face-planted purple keeper; the crew stick out their tongues at the penalty; extreme close-up FOCUS vs the keeper's NERVOUS? wobble; CALM DOWN snaps his chain and shrinks him; the mini gangsta ends up begging Ronaldo for a selfie. The close-up of his jaw dropping as his shades slide down is a real animated beat, not a still."
   },
   "clear_without_sound": {
    "score": 9,
@@ -129,7 +129,7 @@
   },
   "share": {
    "score": 9,
-   "why": "Famous meme format on the same-day final, now a full mini-match with a stand-off climax and a selfie twist; the crew-vs-real-one question splits both fan bases."
+   "why": "Famous meme format on the same-day final, now a full mini-match with a stand-off climax and a selfie twist; the crew-vs-real-one question splits both fan bases. Animated crowd eruption on the winning penalty gives a goosebumps beat worth rewatching."
   }
  }
 }

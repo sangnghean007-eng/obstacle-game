@@ -152,3 +152,8 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - Keeper dive frames: draw every keeper frame on the plate's real grass line (Ep68 goal view: y 1335 at zoom 1.08), not mid-net; only the airborne frame may leave the ground.
 - gpt-image-2.5 sheets now cost 419 credits each (was 209/327): budget 4 sheets max per episode on top of sound. White-background sheets cut locally: flood-fill near-white from the border and treat long thin grey ground lines as background, or the space between the legs stays white.
 - The ASR check cannot read "Al Nassr" ("I'll last her"); name teams by colour in spoken lines and put the names on screen.
+
+## Ep68 v4 (Canva)
+- Owner 24 Dec: "Canvas không vẽ nhân vật hay video này kia à / Vậy mà không biết cách tận dụng". Canva create-video (guide `generic`, engine h3max, style `cartoon`) animates an ORIGINAL character from our sheet (upload it with upload-asset-from-url from the raw GitHub URL) into a fluid 8 s clip, at no ElevenLabs cost. Use it every episode for the hook and the big reaction; extract frames with ffmpeg into epNN/vid/ and draw them with vidFrame(). Real people stay out of AI video (keep them as drawn frames).
+- Canva generate-image + upscale-image (4x) give detailed plates (11520 px wide); downloads come from media.canva.com (allowed now). Canva resize-design breaks layouts (elements fall off the page): build other aspect ratios by hand instead.
+- Anonymous crowd clips (no crests, no text) make great goal cutaways (0.6-0.7 s, after the GOAL stamp).
