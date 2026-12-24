@@ -65,7 +65,7 @@
  ],
  "meme_frame": "PSG coach on his knees in the cake while the bunting falls",
  "hook_frame0": "PSG coach in a party hat spraying champagne under QUARTER-FINALS PARTY bunting, scoreboard 3-1",
- "style": "painted-cinematic-keyframes-film-camera-hud-running-party-gag",
+ "style": "painted-cinematic-keyframes-film-camera-hud-running-party-gag; every painting puppet-warped (warp.js): heads, arms, legs, keepers, net and cake move inside the picture, timed to the beats",
  "prev_style": "staircase-one-master-shot-drawn-frames-canva-sky-code-steps",
  "probes": [
   {

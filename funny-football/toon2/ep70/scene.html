@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><title>LA REMONTADA</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
 <script src="../cta2.js"></script>
 <script src="vox_env.js"></script>
+<script src="../warp.js"></script>
 <script>
 // Ep70 "LA REMONTADA" (owner 24 Dec 2026: "Làm về trận đấu ngược dòng kinh điển nào đó đi"): Barcelona 6-1 PSG, Camp Nou, Wed 8 Mar 2017 (first leg PSG 4-0, Tue 14 Feb 2017).
 // REAL: 3-1 at 88' (Cavani's away goal 62'), Neymar free kick 88', Neymar penalty 90+1 (foul on Suárez), Sergi Roberto 90+5 from Neymar's lofted ball, 6-5 on aggregate; Messi on the advertising boards;
@@ -120,7 +121,71 @@ const jobs = [];
 const KEYS = ['champagne', 'freekick', 'topcorner', 'cake', 'penface', 'pengoal', 'bonk', 'lunge', 'slide', 'tears', 'messi', 'knees'];
 for (const k of KEYS) jobs.push(load(k, `../cast/r70/keys/k/${k}.jpg`));
 { const f = new FontFace('Bangers', 'url(../fonts/bangers.woff2)'); document.fonts.add(f); jobs.push(f.load().catch(() => null)); }
-window.CAST_READY = Promise.all([...jobs]).then(() => document.fonts.load('40px Bangers'));
+window.CAST_READY = Promise.all([...jobs]).then(() => { rigAll(); return document.fonts.load('40px Bangers'); });
+
+// ------------------------------------------- puppet warp: the people inside each painting move (warp.js)
+const bump = (t, a, b) => Math.sin(Math.PI * k01(t, a, b));          // 0 → 1 → 0 between a and b
+const after = (t, tg, f = 9, d = 4) => t < tg ? 0 : Math.exp(-(t - tg) * d) * Math.sin((t - tg) * f); // damped wobble after a hit
+const sn = (t, f, p = 0) => Math.sin(t * f + p);
+function strikeSwing(t) { // free-kick leg: wind up, snap through at the strike (both uses of the painting)
+  for (const ts of [T.ST1, T.CHIP]) if (t > ts - 1.6 && t < ts + .8) return t < ts - .12 ? .13 * eIO(k01(t, ts - 1.4, ts - .3)) : t < ts ? lerp(.13, -.05, k01(t, ts - .12, ts)) : -.05 + .05 * k01(t, ts, ts + .6);
+  return 0; }
+function rigAll() {
+  const R = (k, b) => IM[k] && WARP.rig(k, IM[k], b);
+  R('champagne', [
+    { cx: 740, cy: 600, rx: 150, ry: 175, px: 760, py: 740, f: t => ({ a: .07 * sn(t, 9), y: 5 * sn(t, 9) }) },                 // coach laughs, head bobbing
+    { cx: 560, cy: 790, rx: 175, ry: 210, px: 650, py: 860, f: t => ({ a: .09 * sn(t, 7) }) },                                    // bottle arm pumps the spray
+    { cx: 760, cy: 1000, rx: 230, ry: 330, px: 760, py: 1450, f: t => ({ a: .02 * sn(t, 4.5) }) },                                // body sways to the party
+    { cx: 200, cy: 960, rx: 120, ry: 95, f: t => ({ x: 12 * sn(t, 15) }) },                                                        // player claps
+    { cx: 170, cy: 740, rx: 100, ry: 120, px: 180, py: 850, f: t => ({ a: .05 * sn(t, 3) }) }]);
+  R('freekick', [
+    { cx: 400, cy: 1180, rx: 260, ry: 330, px: 250, py: 990, f: t => ({ a: strikeSwing(t) }) },                                   // kicking leg swings through
+    { cx: 260, cy: 680, rx: 230, ry: 260, px: 250, py: 950, f: t => ({ a: -.4 * strikeSwing(t) }) },                               // torso counter-leans
+    { cx: 690, cy: 900, rx: 260, ry: 200, f: t => ({ y: -26 * (bump(t, T.ST1 - .1, T.ST1 + .5) + bump(t, T.CHIP - .1, T.CHIP + .5)) + 2 * sn(t, 8) }) }, // the wall jumps
+    { cx: 1000, cy: 1100, rx: 70, ry: 90, f: t => ({ x: 10 * sn(t, 5) }) }]);                                                       // keeper shuffles
+  R('topcorner', [
+    { cx: 380, cy: 880, rx: 380, ry: 240, px: 300, py: 950, f: t => { const k = eOut(k01(t, T.ST1 + .3, T.G1 + .6)); return { x: 46 * k, y: -26 * k, a: -.05 * k }; } }, // keeper flies
+    { cx: 650, cy: 640, rx: 150, ry: 140, px: 520, py: 760, f: t => ({ a: -.10 * eOut(k01(t, T.ST1 + .3, T.G1 + .5)) }) },     // glove stretches, too late
+    { cx: 870, cy: 190, rx: 240, ry: 210, f: t => ({ s: 1 + .07 * after(t, T.G1, 16, 3) }) }]);                                   // net bulges
+  R('cake', [
+    { cx: 330, cy: 430, rx: 165, ry: 200, px: 350, py: 620, f: t => ({ a: .05 * sn(t, 2.4), y: 3 * sn(t, 4.8) }) },               // smug head waggle
+    { cx: 600, cy: 870, rx: 280, ry: 210, f: t => ({ y: 6 * sn(t, 2.4, 1), a: .015 * sn(t, 2.4) }) },                              // presents the cake
+    { cx: 960, cy: 720, rx: 170, ry: 260, px: 960, py: 940, f: t => ({ a: .07 * sn(t, 6) }) }]);                                   // players celebrate behind
+  R('penface', [
+    { cx: 450, cy: 660, rx: 230, ry: 360, px: 450, py: 1020, f: t => ({ sy: 1 + .014 * sn(t, 2.6), sx: 1 + .008 * sn(t, 2.6) }) }, // deep breaths
+    { cx: 450, cy: 290, rx: 140, ry: 160, px: 450, py: 430, f: t => ({ a: .035 * sn(t, 1.7) }) },
+    { cx: 790, cy: 1020, rx: 170, ry: 220, f: t => ({ x: 20 * sn(t, 3.4), y: -8 * Math.abs(sn(t, 3.4)) }) }]);                    // keeper hops on the line
+  R('pengoal', [
+    { cx: 790, cy: 990, rx: 320, ry: 180, px: 800, py: 1000, f: t => { const k = eOut(k01(t, T.ST2, T.G2 + .7)); return { x: -60 * k, y: 26 * k, a: .06 * k }; } }, // keeper dives the other way
+    { cx: 900, cy: 1380, rx: 260, ry: 300, f: t => ({ s: 1 + .06 * after(t, T.G2, 15, 3) }) },                                   // ball hits the net
+    { cx: 120, cy: 900, rx: 90, ry: 140, px: 120, py: 1000, f: t => ({ a: .08 * sn(t, 6) }) }]);
+  R('bonk', [
+    { cx: 690, cy: 420, rx: 190, ry: 230, px: 700, py: 640, f: t => ({ a: -.16 * after(t, T.E2, 11, 3.5) - .04 * k01(t, T.E2, T.E2 + .4), x: -10 * after(t, T.E2, 11, 3.5) }) }, // head snaps back
+    { cx: 630, cy: 1060, rx: 210, ry: 180, px: 630, py: 1060, f: t => { const k = k01(t, T.E2, T.E2 + 2.2); return { y: 120 * k * k, a: .35 * k * k }; } }, // cake tips off the plate
+    { cx: 300, cy: 820, rx: 150, ry: 220, px: 380, py: 900, f: t => ({ a: .06 * after(t, T.E2, 18, 2.5) }) }]);
+  R('lunge', [
+    { cx: 420, cy: 950, rx: 430, ry: 360, f: t => ({ x: 30 * k01(t, T.LUNGE - .2, T.CELE), y: 10 * k01(t, T.LUNGE - .2, T.CELE) }) }, // Sergi slides in (slow-mo)
+    { cx: 640, cy: 1160, rx: 220, ry: 150, px: 450, py: 1050, f: t => ({ a: -.05 * eOut(k01(t, T.LUNGE - .2, T.G3)) }) },          // toe pokes
+    { cx: 880, cy: 880, rx: 210, ry: 220, f: t => ({ x: -16 * k01(t, T.LUNGE - .2, T.CELE), y: 10 * k01(t, T.LUNGE - .2, T.CELE) }) }, // keeper stretches
+    { cx: 690, cy: 830, rx: 140, ry: 100, f: t => ({ x: -14 * k01(t, T.LUNGE - .2, T.CELE) }) }]);
+  R('slide', [
+    { cx: 540, cy: 1050, rx: 540, ry: 650, px: 540, py: 1500, f: t => ({ s: 1 + .05 * eOut(k01(t, T.CELE, T.CELE + 1.9)) }) },      // knee slide toward camera
+    { cx: 530, cy: 640, rx: 150, ry: 170, px: 530, py: 800, f: t => ({ a: .05 * sn(t, 12) }) },                                     // screaming head shakes
+    { cx: 150, cy: 930, rx: 190, ry: 130, px: 340, py: 900, f: t => ({ a: .09 * sn(t, 8) }) },                                     // arms flap
+    { cx: 930, cy: 980, rx: 190, ry: 140, px: 760, py: 900, f: t => ({ a: -.09 * sn(t, 8, .6) }) }]);
+  R('tears', [
+    { cx: 520, cy: 950, rx: 300, ry: 430, px: 520, py: 1400, f: t => ({ sy: 1 + .016 * sn(t, 7), sx: 1 + .006 * sn(t, 7) }) },     // sobbing breaths
+    { cx: 510, cy: 560, rx: 220, ry: 220, px: 510, py: 760, f: t => ({ a: .06 * sn(t, 1.8) }) }]);                                 // head rolls in disbelief
+  R('messi', [
+    { cx: 450, cy: 180, rx: 150, ry: 210, px: 480, py: 350, f: t => ({ a: .13 * sn(t, 6) }) },                                     // fist pumps
+    { cx: 770, cy: 300, rx: 160, ry: 130, px: 650, py: 330, f: t => ({ a: -.11 * sn(t, 6, 1) }) },
+    { cx: 560, cy: 200, rx: 110, ry: 120, px: 560, py: 300, f: t => ({ a: .04 * sn(t, 4) }) },
+    { cx: 280, cy: 1450, rx: 380, ry: 360, f: t => ({ y: 16 * sn(t, 5) }) },                                                        // crowd bounces
+    { cx: 860, cy: 1480, rx: 300, ry: 320, f: t => ({ y: 16 * sn(t, 5, 2) }) }]);
+  R('knees', [
+    { cx: 500, cy: 900, rx: 330, ry: 360, px: 500, py: 1300, f: t => ({ sy: 1 + .02 * Math.abs(sn(t, 6)) }) },                    // sobbing shoulders
+    { cx: 480, cy: 560, rx: 220, ry: 220, px: 490, py: 760, f: t => ({ a: .05 * sn(t, 11) * (.6 + .4 * sn(t, 1.3)) }) }]);       // head shakes: no, no, no
+}
 const GY = 1760;
 const HITS = () => [T.G1, T.G2, T.G3];
 function anim(set, f, x, y, h, o = {}) { const n = 8, t = window.__T || 0; let i = Math.floor(f), q = f - i;
@@ -200,9 +265,9 @@ function hud(t) { if (t >= T.MESSI) return; const a = eOut(k01(t, .05, .35)), b 
 
 // ------------------------------------------- film camera over one painted keyframe
 // a move = [cx, cy, zoom] in keyframe pixels (1080x1920); the view never leaves the painting
-function view(k, cx, cy, z, rot = 0, blur = 0) { const im = IM[k]; if (!im) return; z = Math.max(1.02, z); const hw = 540 / z, hh = 960 / z; cx = clamp(cx, hw, 1080 - hw); cy = clamp(cy, hh, 1920 - hh);
+function view(k, cx, cy, z, rot = 0, blur = 0) { const im = (window.WARP && WARP.get(k, window.__PT ?? 0)) || IM[k]; if (!im) return; z = Math.max(1.02, z); const hw = 540 / z, hh = 960 / z; cx = clamp(cx, hw, 1080 - hw); cy = clamp(cy, hh, 1920 - hh);
   ctx.save(); ctx.translate(540, 960); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-cx, -cy); if (blur) ctx.filter = `blur(${blur}px)`; ctx.drawImage(im, 0, 0, 1080, 1920); ctx.restore(); }
-function move(k, t, t0, t1, A, B, ease = eIO, o = {}) { const q = ease(k01(t, t0, t1)), z = lerp(A[2], B[2], q) * (o.punch ? 1 + o.punch : 1);
+function move(k, t, t0, t1, A, B, ease = eIO, o = {}) { window.__PT = t; const q = ease(k01(t, t0, t1)), z = lerp(A[2], B[2], q) * (o.punch ? 1 + o.punch : 1);
   const br = .6 * Math.sin(t * 1.3) ; view(k, lerp(A[0], B[0], q) + br, lerp(A[1], B[1], q) + br * .6, z, (o.roll || 0) * Math.sin(t * .7), o.blur || 0); }
 // motion blur copies for a whip/crash: draws the shot several times along dx,dy
 function smear(fn, a, dx, dy) { if (a <= .01) { fn(0, 0); return; } for (let i = 0; i < 6; i++) { ctx.save(); ctx.globalAlpha = i ? .22 : 1; ctx.translate(dx * a * (i - 2.5) / 2.5, dy * a * (i - 2.5) / 2.5); fn(); ctx.restore(); } }

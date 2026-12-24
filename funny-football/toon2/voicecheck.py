@@ -40,7 +40,7 @@ def _num(w):  # the recogniser writes numbers as digits: 21 -> twenty one (two w
 # proper names English-only Whisper can't spell: a correctly pronounced name comes back as an English look-alike. Also exact homophones (cue/queue). Never near-misses of ordinary words.
 ALIAS = {'messy': 'messi', 'louise': 'luis', 'lewis': 'luis', 'luiz': 'luis', 'bayon': 'bayern', 'byron': 'bayern', 'cue': 'queue', 'favoritism': 'favouritism', 'searchy': 'sergi', 'sirji': 'sergi', 'sergey': 'sergi', 'sergio': 'sergi'}
 # names Whisper splits into two English words ('Neymar' -> 'name are'): joined back before matching
-PHRASE = {'name are': 'neymar', 'nay mar': 'neymar', 'nae mar': 'neymar'}
+PHRASE = {'name are': 'neymar', 'name all': 'neymar', 'nay mar': 'neymar', 'nae mar': 'neymar'}
 def _ph(x):
     for a, b in PHRASE.items(): x = re.sub(r'\b' + a + r'\b', b, x)
     return x

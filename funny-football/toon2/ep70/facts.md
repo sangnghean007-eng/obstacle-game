@@ -19,3 +19,4 @@
 - All speech bubbles and on-screen words ("QUARTER-FINALS, HERE WE COME!", "EASY!", "UH-OH", etc.) are invented gag lines.
 - The painted crowd shots, the advertising board under Messi and the fans' phones are an illustration of the celebration, not a copy of the real photo.
 - "AWAY GOAL" note: real rule in 2017 (5-5 would have sent PSG through on away goals) — shown as a fact.
+- Canva inserts (people-free, made in Canva for this episode): the ball tearing the net (goal 1) and fireworks over the stadium (before full time) are illustrations, not match footage.
