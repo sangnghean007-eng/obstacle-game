@@ -14,3 +14,6 @@ Face crops from YouTube thumbnails: BRoSdicd1BA (HaytersTV), vetKys6Ylhw (GOAL's
 
 ## bale/refboard64.jpg (Ep64)
 Face/kit crops of public YouTube video thumbnails of the 2014 Copa del Rey final (Real Madrid ck3khRePgEs, yWVrolNQ4RU; FullestArtist84 OLSJ0VG_zqc): Bale, Bartra #15 and Pinto #13 in the 2013/14 kits. Likeness and kit reference only; never shown in a video.
+
+## r70/refboard.jpg (Ep70)
+Face crops of public YouTube video thumbnails: zU9DfEHaoQA (CBS Sports Golazo), NsKMTiv1WwY (Beyond the Ninety), h4m68r8kWAc (FC Barcelona), ftdeWa_ytAA (Memorias del Fútbol), 1ghnlcgs3vQ. Neymar, Sergi Roberto and Unai Emery, March 2017. Likeness and kit reference only for caricature art; never shown in a video.
