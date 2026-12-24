@@ -10,8 +10,8 @@ from fx2 import Mix2
 from narrate import say
 from vox2 import Voice
 # ---------- timeline (copy of `const T` in scene.html)
-T = dict(HOOK=0, L1=2.8, K1=5.3, G1=5.6, L2=7.4, NUT=9.5, K2=10.1, G2=10.6, L3=11.8, HEAD=12.7, G3A=13.0, CLAIM=13.6, K3=15.8, G3=16.1,
-         L4=17.0, LIFT=18.0, BIKE=20.0, G4=20.4, L5=22.2, BACK=23.6, RECOUNT=24.9, S1=25.5, S2=25.95, S3=26.4, CLAP=27.0, FIN=27.8, RUNUP=28.5, FRZ=29.6, Q=31.0, END=35.0)
+T = dict(HOOK=0, REV=1.7, S1=3.0, K1=5.5, L1=6.5, S2=7.4, K2=9.3, L2=10.2, S3=11.0, GRAB=11.3, CLAIM=12.1, K3=14.6, L3=15.6,
+         S4=16.6, LIFT=17.2, SLIP=18.6, CRAWL=19.5, K4=21.4, L4=22.4, S5=23.2, CALC=24.6, K5=26.4, L5=27.4, FIN=28.0, JUMP=30.0, FRZ=30.45, Q=32.0, END=35.0)
 D = T['END']; N = int(D * SR); k_ = np.arange(N) / SR
 m = Mix2(D, ep=69); r = np.random.default_rng(69069)
 import subprocess
@@ -23,10 +23,12 @@ def el(name, tempo=1.0):   # ElevenLabs mp3 -> mono float at the desk rate (opti
 beat = el('ep69/rock_beat_34s.mp3'); stems = {k: np.zeros(N) for k in ('lead', 'drums', 'bass')}
 L = min(len(beat), N); stems['lead'][:L] = beat[:L] * .9
 # gate: full in the hook, a hit-stop under each goal, dips under the bubbles, out for the rollback glitch, heartbeat-only run-up, out at the freeze
-G = [(0, .95), (T['L1'] - .05, .95), (T['L1'] + .05, .55), (T['K1'], .55), (T['G1'], .05), (T['G1'] + .25, .9), (T['L2'], .55), (T['NUT'], .55), (T['G2'], .05), (T['G2'] + .25, .9),
-     (T['L3'], .55), (T['G3A'], .9), (T['CLAIM'] - .02, .9), (T['CLAIM'] + .05, .1), (T['K3'], .2), (T['G3'] + .1, .95), (T['L4'], .6), (T['LIFT'], .35), (T['BIKE'], .5), (T['G4'] + .1, 1.0),
-     (T['L5'], .55), (T['BACK'] - .02, .55), (T['BACK'] + .05, 0), (T['RECOUNT'] + .1, 0), (T['RECOUNT'] + .3, .7), (T['S3'] + .2, 1.0), (T['FIN'] - .05, 1.0), (T['FIN'] + .1, .15),
-     (T['FRZ'] - .02, .2), (T['FRZ'] + .02, 0), (T['Q'], 0), (T['Q'] + .15, .7), (D, .7)]
+G = [(0, .95), (T['REV'], .95), (T['REV'] + .3, .7), (T['S1'], .55)]
+for k, l in [('K1', 'L1'), ('K2', 'L2'), ('K3', 'L3'), ('K4', 'L4'), ('K5', 'L5')]:
+    G += [(T[k] - .02, .55), (T[k] + .03, .08), (T[k] + .6, .08), (T[k] + .85, .9), (T[l] + .3, .6)]
+G += [(T['CLAIM'] - .02, .55), (T['CLAIM'] + .05, .12), (T['CLAIM'] + 1.2, .45), (T['SLIP'] - .02, .4), (T['SLIP'] + .05, 0), (T['CRAWL'] + .3, 0), (T['CRAWL'] + .6, .4),
+      (T['FIN'] - .05, .7), (T['FIN'] + .1, .15), (T['FRZ'] - .02, .2), (T['FRZ'] + .02, 0), (T['Q'], 0), (T['Q'] + .15, .7), (D, .7)]
+G.sort()
 gate = np.interp(k_, [g[0] for g in G], [g[1] for g in G]); stems['lead'] *= gate
 def F(x, t, pan=0, g=1.0, rev=.1): m.put(m.fx, np.asarray(x, float), t, g, pan, rev)
 def tt(d): return np.arange(max(1, int(d * SR))) / SR
@@ -41,103 +43,102 @@ def beep(t, g=.12): k = tt(.08); F(np.sin(2 * np.pi * 2400 * k) * np.exp(-k * 30
 def heartbeat(t, n=3, g=.6): [F(el('heartbeat_hush.mp3')[:int(.9 * SR)], t + i * .62, 0, g, .05) for i in range(n)]
 def shutter(t, g=.25): k = tt(.05); x = bp(noise(.05), 2000, 9000) * np.exp(-k * 120); F(x, t, .3, g, .05); F(x * .8, t + .09, -.3, g, .05)
 def riser(t, d=1.0, g=.16): k = tt(d); f = np.linspace(300, 2400, len(k)); F(bp(noise(d), 600, 5000) * .3 * (k / d) + .4 * np.sin(2 * np.pi * np.cumsum(f) / SR) * (k / d) ** 2, t, 0, g, .2)
+def step_thud(t, g=.35): m.smack(t, g * .8); m.sub_boom(t, g * .5)
+def kick_build(t, who):  # Ronaldo boots an obstacle over -> it turns into a marble step
+    m.smack(t, .55); m.boom(t + .02, .22)
+    m.slide_whistle(t + .08, False, .45, .14)
+    [m.clang(t + .32 + i * .07, .1, .3) for i in range(6)]  # marble blocks fly in
+    m.sub_boom(t + .55, .3); m.xylo_rise(t + .55, .14); coin(t + .6, .14)
+    m.crowd(t + .6, 'cheer', .9, .05, 0)
 CUES = [
  (0.0, 'hook: sub boom', lambda t: m.sub_boom(t, .35)),
- (0.0, 'hook: crowd roar', lambda t: F(el('goal_roar.mp3'), t, 0, .35, .2)),
- (0.2, 'counter spins: beeps', lambda t: [beep(t + i * .05, .06) for i in range(14)]),
- (0.95, 'counter lands: clang', lambda t: m.clang(t, .2)),
- (0.85, 'ronaldo rises: whoosh', lambda t: m.whoosh(t, .35, .12, False, 0)),
- (1.9, 'bosses band: sub boom', lambda t: m.sub_boom(t, .28)),
- (T['L1'], 'level card: coin', lambda t: coin(t, .1)),
- (T['L1'] + .15, 'reporters rush: footsteps', lambda t: [m.squeak(t + i * .09, .06, .3) for i in range(6)]),
- (T['L1'] + .3, 'cameras: shutters', lambda t: [shutter(t + i * .37) for i in range(7)]),
- (T['L1'] + 1.0, 'bubble pop', lambda t: m.pop(t, .18)),
- (T['L1'] + 1.85, 'reporters shout: kazoo', lambda t: m.kazoo(t, ['A4', 'A4', 'A4'], .16, .08)),
- (T['K1'], 'strike: kick', lambda t: m.smack(t, .5)),
- (T['G1'] - .05, 'STRIKE: bowling pins crash', lambda t: (m.smack(t, .7, .3), m.clang(t + .03, .25, .3), m.boom(t, .35))),
- (T['G1'], 'goal +1: coin', lambda t: coin(t)),
- (T['G1'] + .3, 'mics: rattle', lambda t: [m.clang(t + i * .12, .07, .2) for i in range(4)]),
- (T['G1'] + .9, 'reporters dazed: cuckoo', lambda t: m.xylo(t, ['G5', 'E5', 'G5', 'E5'], .12, .1)),
- (T['K1'] + 1.05, 'no comment: pop', lambda t: m.pop(t, .16)),
- (T['L2'], 'level card: coin', lambda t: coin(t, .1)),
- (T['L2'] + .35, 'clipboard: tap tap', lambda t: [m.smack(t + i * .25, .05) for i in range(4)]),
- (T['L2'] + 1.0, 'dribble: taps', lambda t: [m.smack(t + i * .22, .035) for i in range(5)]),
- (T['NUT'], 'NUTMEG: slide whistle', lambda t: m.slide_whistle(t, True, .5, .14)),
- (T['NUT'] + .05, 'coach spins: spring', lambda t: m.spring(t, .25)),
- (T['NUT'] + .8, 'coach sits: thud', lambda t: F(el('bellyflop_grass.mp3'), t, -.2, .55, .05)),
- (T['K2'] - .05, 'shot into the net', lambda t: F(el('penalty_kick_net.mp3'), t, 0, .75, .1)),
- (T['G2'], 'goal +1: coin', lambda t: coin(t)),
- (T['G2'] + .05, 'goal: roar', lambda t: F(el('goal_roar.mp3'), t, .2, .3, .15)),
- (T['L3'], 'level card: coin', lambda t: coin(t, .1)),
- (T['L3'] + .35, 'bruno cross: whoosh', lambda t: m.whoosh(t, .4, .1, True, -.2)),
- (T['HEAD'], 'header misses: zip', lambda t: m.zip(t, .2, True)),
- (T['G3A'], 'goal +1: coin', lambda t: coin(t)),
- (T['G3A'] + .05, 'net: whip', lambda t: m.whip(t, .3)),
- (T['CLAIM'], 'RECORD SCRATCH: credited to Bruno', lambda t: F(el('record_scratch_stop.mp3'), t, 0, .7, .05)),
- (T['CLAIM'] + .35, 'credited stamp: clang', lambda t: m.clang(t, .25)),
- (T['CLAIM'] + .4, 'counter -1: fail horn', lambda t: m.fail_horn(t, .22)),
- (T['CLAIM'] + 1.0, 'crowd laughs at the steal', lambda t: (m.crowd(t, 'laugh', 1.6, .05, .2), F(el('crowd_laugh_jeer.mp3'), t, .1, .4, .15))),
- (T['K3'] - .05, 'own shot into the net', lambda t: F(el('penalty_kick_net.mp3'), t, 0, .8, .1)),
- (T['G3'], 'goal +1: coin', lambda t: coin(t)),
- (T['G3'] + .1, 'bruno: cry', lambda t: m.put(m.vox, Voice('generic_m', ep=69, var=3).cry('whimper', 1.0), t, .22, .3, .08)),
- (T['L4'], 'level card: coin', lambda t: coin(t, .1)),
- (T['L4'] + .1, 'rival walks in: calm footsteps', lambda t: [m.squeak(t + i * .3, .05, .2) for i in range(3)]),
- (T['LIFT'], 'trophy shine: choir ding', lambda t: (m.ding(t, 2093, .15, .8), m.ding(t + .1, 3136, .12, .8), riser(t, 1.0, .1))),
- (T['LIFT'] + .3, 'my eyes: sizzle', lambda t: F(bp(noise(.6), 3000, 8000) * .3, t, 0, .2, .1)),
- (T['BIKE'] - .3, 'bicycle: whoosh', lambda t: m.whoosh(t, .45, .15, False, .2)),
- (T['BIKE'], 'bicycle kick: smack', lambda t: m.smack(t, .6)),
- (T['G4'] - .05, 'net: strike', lambda t: F(el('penalty_kick_net.mp3'), t, 0, .6, .1)),
- (T['G4'], 'goal +1: coin', lambda t: coin(t)),
- (T['G4'] + .05, 'goal: roar + fireworks', lambda t: (F(el('goal_roar.mp3'), t, 0, .35, .15), F(el('fireworks_stadium.mp3'), t + .2, 0, .35, .2))),
- (T['L5'], 'level card: boss gong', lambda t: m.timpani(t, 45, .45, .3)),
- (T['L5'] + .25, 'screen on: power-up', lambda t: m.xylo_rise(t, .1)),
- (T['L5'] + .35, 'calculator: key beeps', lambda t: [beep(t + i * .1) for i in range(5)]),
- (T['BACK'], 'ROLLBACK: calculator glitch', lambda t: glitch(t, .9, .2)),
- (T['BACK'] + .05, 'rollback: xylo fall', lambda t: m.xylo_fall(t, .16)),
- (T['RECOUNT'], 'recount: cash register', lambda t: F(el('cash_money_rain.mp3')[:int(1.0 * SR)], t, .2, .4, .1)),
- (T['S1'] - .02, 'shot 997', lambda t: m.smack(t, .45)),
- (T['S1'] + .3, 'goal +1: coin', lambda t: coin(t)),
- (T['S2'] - .02, 'shot 998', lambda t: m.smack(t, .45)),
- (T['S2'] + .3, 'goal +1: coin', lambda t: coin(t, .14)),
- (T['S3'] - .02, 'shot 999', lambda t: m.smack(t, .5)),
- (T['S3'] + .3, 'goal +1: coin', lambda t: coin(t, .15)),
- (T['S3'] + .32, '999: cork pop', lambda t: m.cork(t, .2)),
- (T['CLAP'], 'fifa boss claps', lambda t: [m.smack(t + i * .14, .06) for i in range(6)]),
- (T['CLAP'] + .1, 'crowd laugh: the boss gives up', lambda t: m.crowd(t, 'laugh', 1.0, .05, -.2)),
- (T['FIN'], 'stand: hush', lambda t: F(el('shhh_echo.mp3'), t, 0, .35, .2)),
- (T['FIN'] + .2, 'heartbeat', lambda t: heartbeat(t, 3, .7)),
- (T['RUNUP'], 'run-up: riser', lambda t: riser(t, 1.2, .14)),
+ (0.0, 'hook: crowd far below', lambda t: F(el('goal_roar.mp3'), t, 0, .25, .3)),
+ (0.05, 'running up: footsteps', lambda t: [m.squeak(t + i * .11, .05, .2 * (-1) ** i) for i in range(15)]),
+ (0.1, 'real steps flick past: beeps', lambda t: [beep(t + i * .1, .05) for i in range(16)]),
+ (T['REV'], 'stops at 992: clang', lambda t: m.clang(t, .22)),
+ (T['REV'] + .3, 'reveal: whoosh', lambda t: m.whoosh(t, .35, .12, False, 0)),
+ (T['REV'] + .5, 'ghost steps: shimmer riser', lambda t: riser(t, .8, .12)),
+ (T['REV'] + .6, 'obstacle tags pop', lambda t: [m.pop(t + i * .1, .12) for i in range(5)]),
+ (T['S1'] + .1, 'cameras: shutters', lambda t: [shutter(t + i * .37) for i in range(6)]),
+ (T['S1'] + .3, 'bubble pop', lambda t: m.pop(t, .18)),
+ (T['S1'] + .8, 'push: strain horn', lambda t: m.kazoo(t, ['C4', 'C4'], .3, .08)),
+ (T['S1'] + 1.3, 'reporters shout: kazoo', lambda t: m.kazoo(t, ['A4', 'A4', 'A4'], .16, .08)),
+ (T['K1'] - .3, 'wind-up: whoosh', lambda t: m.whoosh(t, .3, .1, True, 0)),
+ (T['K1'], 'BOOT the press -> step', lambda t: kick_build(t, 'press')),
+ (T['K1'] + .3, 'crowd laughs at the reporters', lambda t: m.crowd(t, 'laugh', .9, .05, -.2)),
+ (T['L1'], 'hop onto the press step: thud', lambda t: step_thud(t)),
+ (T['L1'] + .15, 'no comment pop', lambda t: m.pop(t, .14)),
+ (T['S2'] + .2, 'coach bubble pop', lambda t: m.pop(t, .16)),
+ (T['S2'] + .5, 'clipboard taps', lambda t: [m.smack(t + i * .3, .05) for i in range(4)]),
+ (T['S2'] + 1.2, 'later coach pop', lambda t: m.pop(t, .14)),
+ (T['K2'] - .3, 'wind-up: whoosh', lambda t: m.whoosh(t, .3, .1, True, 0)),
+ (T['K2'], 'BOOT the coach -> step', lambda t: kick_build(t, 'coach')),
+ (T['K2'] + .25, 'coach dazed: cuckoo', lambda t: m.xylo(t, ['G5', 'E5', 'G5', 'E5'], .12, .1)),
+ (T['L2'], 'hop onto the coach step: thud', lambda t: step_thud(t)),
+ (T['S3'] + .05, 'bruno sneaks: tiptoe pizzicato', lambda t: m.xylo(t, ['C5', 'E5', 'G5'], .09, .08)),
+ (T['GRAB'], 'shirt grab: stretch', lambda t: m.kazoo(t, ['E3', 'G3'], .25, .1)),
+ (T['CLAIM'], 'bruno claims: record scratch', lambda t: F(el('record_scratch_stop.mp3'), t, 0, .5, .05)),
+ (T['CLAIM'] + .3, 'credited stamp: smack', lambda t: m.smack(t, .5)),
+ (T['CLAIM'] + .35, 'crowd laughs at the steal', lambda t: m.crowd(t, 'laugh', 1.1, .05, .2)),
+ (T['CLAIM'] + 1.0, 'qatar tag pop', lambda t: m.pop(t, .14)),
+ (T['K3'] - .3, 'wind-up: whoosh', lambda t: m.whoosh(t, .3, .1, True, 0)),
+ (T['K3'], 'BOOT bruno -> step', lambda t: kick_build(t, 'bruno')),
+ (T['K3'] + .2, 'bruno: cry', lambda t: m.crowd(t, 'cry', .8, .05, .3)),
+ (T['K3'] + .55, 'built from bruno stamp', lambda t: m.smack(t, .4)),
+ (T['L3'], 'hop onto the bruno step: thud', lambda t: step_thud(t)),
+ (T['L3'] + .1, 'crowd laughs', lambda t: m.crowd(t, 'laugh', 1.0, .05, 0)),
+ (T['LIFT'], 'trophy shine: riser', lambda t: riser(t, .8, .1)),
+ (T['LIFT'] + .05, 'glare: sparkle', lambda t: m.xylo(t, ['C6', 'G6', 'C7'], .07, .07)),
+ (T['SLIP'], 'slip: fail horn', lambda t: m.fail_horn(t, .22)),
+ (T['SLIP'] + .45, 'fall: thud', lambda t: m.boom(t, .3)),
+ (T['CRAWL'], 'crawl: heartbeat', lambda t: heartbeat(t, 3, .5)),
+ (T['K4'] - .3, 'wind-up: whoosh', lambda t: m.whoosh(t, .3, .1, True, 0)),
+ (T['K4'], 'BOOT messi -> step', lambda t: kick_build(t, 'messi')),
+ (T['L4'], 'hop onto the messi step: thud', lambda t: step_thud(t)),
+ (T['S5'] + .2, 'fifa bubble pop', lambda t: m.pop(t, .16)),
+ (T['CALC'], 'calculator buttons: beeps', lambda t: [beep(t + i * .08, .1) for i in range(6)]),
+ (T['CALC'] + .6, 'really 8 tag pop', lambda t: m.pop(t, .14)),
+ (T['K5'] - .3, 'wind-up: whoosh', lambda t: m.whoosh(t, .3, .1, True, 0)),
+ (T['K5'], 'BOOT fifa -> step', lambda t: kick_build(t, 'fifa')),
+ (T['K5'] + .05, 'calculator error: glitch', lambda t: glitch(t, .5, .15)),
+ (T['L5'], 'hop onto the fifa step: thud', lambda t: step_thud(t)),
+ (T['L5'] + .1, '999 cork pop', lambda t: m.cork(t, .2)),
+ (T['FIN'], 'hush: shhh', lambda t: F(el('shhh_echo.mp3'), t, 0, .35, .2)),
+ (T['FIN'] + .2, 'heartbeat', lambda t: heartbeat(t, 2, .7)),
+ (T['JUMP'] - .5, 'jump: riser', lambda t: riser(t, .9, .14)),
  (T['FRZ'], 'FREEZE: record scratch', lambda t: F(el('record_scratch_stop.mp3'), t, 0, .8, .05)),
  (T['FRZ'] + .05, 'freeze: sub boom', lambda t: m.sub_boom(t, .35)),
- (T['FRZ'] + .55, 'real life tag: pop', lambda t: m.pop(t, .16)),
+ (T['FRZ'] + .5, 'steps-to-build tag: pop', lambda t: m.pop(t, .16)),
  (T['Q'], 'question: whoosh', lambda t: m.whoosh(t, .35, .12, False, 0)),
  (T['Q'] + .1, 'boss pops', lambda t: [m.pop(t + i * .12, .12) for i in range(4)]),
 ]
 VOICE_LINES = []; VOICE_END = {}
 NARR = [
-        (0.05, 2.95, "Eight goals to one thousand, nothing can stop him!", 1.0),
-        (3.0, 4.95, "Level one, the press!", 1.0),
-        (5.4, 7.35, "Straight through them!", 1.0),
-        (7.4, 9.45, "Level two, the Portugal coach!", 1.0),
-        (9.5, 10.55, "Through the legs!", 1.0),
-        (10.65, 12.6, "Level three, Bruno crosses,", 1.0),
-        (12.62, 14.25, "What a header, it's in!", 1.0),
-        (14.3, 16.05, "Wait, Bruno claims it again!", 1.0),
-        (16.25, 18.5, "Level four, the world champion,", 1.0),
-        (19.7, 20.85, "Bicycle kick!", 1.0),
-        (20.95, 23.55, "Final boss, the president of FIFA,", 1.0),
-        (23.65, 24.85, "Twenty-three to go?", 1.0),
-        (25.0, 27.4, "Three in a row, 999!", 1.0),
-        (27.85, 29.5, "One more for 1000,", 1.0),
-        (29.65, 30.95, "To be continued,", 1.0),
-        (31.05, 32.9, "In real life, it's eight to go,", 1.0),
-        (32.95, 34.95, "So, who stops him first?", 1.0)]
-# file numbers of the ElevenLabs takes (n10 "He can't even see!" was generated but dropped: no room before the bicycle kick)
-ELN = dict(zip([l[2] for l in NARR], [1, 2, 3, 4, 5, 6, '07b', 8, 9, 11, 12, 13, 14, 15, 16, 17, 18]))
+        (0.05, 2.95, "992 steps climbed, eight to go!", 1.0),
+        (3.0, 5.45, "First up, the press!", 1.0),
+        (5.5, 7.35, "Knocked down, new step!", 1.0),
+        (7.4, 9.25, "Now the coach blocks the way!", 1.0),
+        (9.3, 10.95, "And he breaks free!", 1.0),
+        (10.75, 12.35, "Bruno jumps in first!", 1.0),
+        (12.37, 14.6, "He's claiming the step again!", 1.0),
+        (14.62, 16.8, "Bruno becomes the step!", 1.0),
+        (16.82, 18.58, "Now the World Cup shine!", 1.0),
+        (18.6, 20.1, "Oh no, he slips!", 1.0),
+        (20.15, 22.6, "He crawls back up, and he's over!", 1.0),
+        (22.75, 24.55, "Then FIFA's calculator!", 1.0),
+        (24.6, 26.35, "Twenty-three to go?", 1.0),
+        (26.4, 27.95, "Knocked down, new step!", 1.0),
+        (28.0, 29.95, "8 more to 1000,", 1.0),
+        (30.5, 31.95, "To be continued,", 1.0),
+        (32.05, 34.2, "So, who stops him first?", 1.0)]
+# file names of the ElevenLabs takes (c* v2 lines, d* v3 lines, n13/n16/n18 from v1)
+ELN = {"992 steps climbed, eight to go!": 'c01', "First up, the press!": 'd02', "Knocked down, new step!": 'd06', "Now the coach blocks the way!": 'c04b', "And he breaks free!": 'c05',
+       "Bruno jumps in first!": 'c06', "He's claiming the step again!": 'c07', "Bruno becomes the step!": 'd07', "Now the World Cup shine!": 'c09', "Oh no, he slips!": 'c10',
+       "He crawls back up, and he's over!": 'd03', "Then FIFA's calculator!": 'd08', "Twenty-three to go?": 13, "8 more to 1000,": 'd05', "To be continued,": 16, "So, who stops him first?": 18}
 def el_line(t0, tmax, line):   # ElevenLabs take, trimmed, sped up (pitch kept, at most 1.3x) to fit before the next beat
     def trim(x):
         nz = np.nonzero(np.abs(x) > .02)[0]; nt = np.nonzero(np.abs(x) > .004)[0]; x = x[max(0, nz[0] - 600): nt[-1] + 1200].copy(); x[-1200:] *= np.linspace(1, 0, 1200); return x
-    f = (f'ep69/n{ELN[line]:02d}.mp3' if isinstance(ELN[line], int) else f'ep69/n{ELN[line]}.mp3'); x = trim(el(f)); sp = min(1.3, max(1.0, len(x) / SR / (tmax - t0 - .03)))
+    f = (f'ep69/n{ELN[line]:02d}.mp3' if isinstance(ELN[line], int) else f'ep69/{ELN[line]}.mp3'); x = trim(el(f)); sp = min(1.3, max(1.0, len(x) / SR / (tmax - t0 - .03)))
     if sp > 1.0: x = trim(el(f, sp))
     x = x / (np.abs(x).max() + 1e-9) * .9
     assert t0 + len(x) / SR <= tmax + .02, (line, round(len(x) / SR, 2), tmax)
