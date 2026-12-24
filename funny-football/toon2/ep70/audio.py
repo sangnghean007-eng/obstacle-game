@@ -26,7 +26,7 @@ fin = el('ep70/anthem_35s.mp3')[int(29.5 * SR):]; i0 = int((T['Q'] - .3) * SR); 
 stems['lead'][i0:i0 + n_] += fin[:n_] * np.r_[np.linspace(0, 1, int(.4 * SR)), np.ones(max(0, n_ - int(.4 * SR)))][:n_] * .9
 G = [(0, .8), (T['L2'], .75), (T['CAV'] + .6, .45), (T['MASCH'], .6), (T['CLOCK'], .65), (T['FK'], .6)]
 for g in ('G1', 'G2', 'G3'):
-    G += [(T[g] - .25, .5), (T[g] - .2, .06), (T[g] + .02, .06), (T[g] + .1, .7 if g == 'G3' else 1.0), (T[g] + 1.2, .65)]
+    G += [(T[g] - .25, .5), (T[g] - .2, .06), (T[g] + .02, .06), (T[g] + .1, .5 if g == 'G3' else .75), (T[g] + 1.2, .65)]
 G += [(T['LAST'], .5), (T['LUNGE'] - .6, .3), (T['FIN'], .9), (T['LETTER'], .7), (T['Q'], .8), (D, .8)]
 G.sort()
 gate = np.interp(k_, [g[0] for g in G], [g[1] for g in G]); stems['lead'] *= gate
@@ -84,7 +84,7 @@ CUES = [
  (T['G1'] - .05, 'goal 1: trailer boom', lambda t: F(el('ep70/trailer_boom.mp3')[:int(3.5 * SR)], t, 0, .55, .1)),
  (T['G1'] + .4, 'crowd chant after 4-1', lambda t: F(el('ep70/crowd_chant.mp3')[:int(4.8 * SR)] * np.r_[np.linspace(0, 1, int(.4 * SR)), np.ones(int(4.0 * SR)), np.linspace(1, 0, int(.4 * SR))], t, 0, .35, .2)),
  (T['PEN'], 'penalty: tense stadium (bed)', lambda t: F(el('ep70/crowd_tense.mp3')[int(5 * SR):int(7.1 * SR)], t, 0, .16, .2)),
- (T['G2'] - .05, 'goal 2: trailer boom', lambda t: F(el('ep70/trailer_boom.mp3')[:int(3.5 * SR)], t, 0, .55, .1)),
+ (T['G2'] - .05, 'goal 2: trailer boom', lambda t: F(el('ep70/trailer_boom.mp3')[:int(1.2 * SR)], t, 0, .55, .1)),
  (T['LAST'], 'last kick: tense stadium (bed)', lambda t: F(el('ep70/crowd_tense.mp3')[int(8 * SR):int(10.5 * SR)], t, 0, .55, .2)),
  (T['G3'] - 2.2, 'slow-mo swell into the winner', lambda t: F(el('ep70/slowmo_swell.mp3')[:int(2.15 * SR)], t, 0, .7, .1)),
  (T['G3'] - .05, 'goal 3: trailer boom (big)', lambda t: F(el('ep70/trailer_boom.mp3'), t, 0, .35, .15)),
@@ -106,7 +106,7 @@ CUES = [
  (T['RUN2'], 'stutter steps', lambda t: [m.squeak(t + i * .2, .06, .2) for i in range(4)]),
  (T['ST2'], 'penalty strike', lambda t: m.smack(t, .5)),
  (T['G2'] - .2, 'keeper wrong way: slide whistle', lambda t: m.slide_whistle(t, False, .4, .12)),
- (T['G2'], 'GOAL 2', lambda t: goal(t, 1.0)),
+ (T['G2'], 'GOAL 2', lambda t: goal(t, .7)),
  (T['G2'] + .6, '5-5 tag pop', lambda t: m.pop(t, .16)),
  (T['E2'] - .08, 'cork bonks emery + cake splat', lambda t: F(el('ep70/cork_cake.mp3'), t, 0, .7, .05)),
  (T['E2'] + .1, 'bonk sting', lambda t: m.clang(t, .18)),
@@ -119,7 +119,7 @@ CUES = [
  (T['CHIP'] + .05, 'ball floats: riser', lambda t: m.xylo_rise(t, .12)),
  (T['SR'], 'sergi sprint', lambda t: [m.squeak(t + i * .1, .05, .25) for i in range(8)]),
  (T['LUNGE'], 'lunge: whoosh', lambda t: m.whoosh(t, .3, .14, True, 0)),
- (T['G3'], 'GOAL 3', lambda t: goal(t, .55)),
+ (T['G3'], 'GOAL 3', lambda t: goal(t, .4)),
  (T['G3'] + .05, '6-1 stamp', lambda t: m.smack(t, .5)),
  (T['G3'] + .2, 'fireworks', lambda t: F(el('fireworks_stadium.mp3'), t, 0, .35, .3)),
  (T['SLIDE'], 'knee slide', lambda t: F(el('bellyflop_grass.mp3'), t, .2, .3, .1)),
@@ -149,7 +149,7 @@ NARR = [   # (start, latest end, line, file) · e = v3 takes, n = v4 takes (owne
         (33.4, 35.95, "Paris are still partying!", 'e04'),
         (36.05, 38.95, "Suárez goes down... did he even touch him?", 'n09'),
         (39, 40.8, "Penalty! Neymar again...", 'e05'),
-        (41.25, 42.65, "He scores!", 'e06'),
+        (41.5, 42.65, "He scores!", 'e06'),
         (42.7, 45.25, "But the away goal still sends Paris through!", 'e07'),
         (45.3, 47.95, "Last kick of the game, everybody forward!", 'e08'),
         (48, 50.5, "Sergi Roberto! Unbelievable!", 'e09'),
