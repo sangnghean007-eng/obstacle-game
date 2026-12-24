@@ -1,9 +1,9 @@
 {
- "version": "v1",
+ "version": "v2",
  "logline": "Down 4-0 from Paris and still 3-1 at 88 minutes, Barcelona need three goals while the PSG coach already throws a touchline party; every late goal wrecks one piece of the party until 6-1 lands in the 95th minute.",
- "format": "match-story with a live scoreboard HUD: 88:00 to full time, three goals each told run-up, strike, net, reaction, and a cutaway to the party that gets wrecked",
- "set": "Canva Camp Nou-style night stadium wide plate (blaugrana flags), Canva touchline/dugout plate, Ep68 goal-at-night plate; code-drawn bunting, balloons, ball flights, advertising board",
- "gag": "the PSG coach's early QUARTER-FINALS PARTY: champagne at 3-1, cake at 4-1 (a balloon pops), cork bonk and cake on the grass at 5-5, on his knees with the bunting down at 6-1",
+ "format": "match-story told in twelve painted cinematic keyframes (characters painted into the stadium light, no cut-outs), each moved by a film camera (dolly, push, tilt, crash zoom, hit-stop, slow-mo, whip cuts) with a live broadcast scoreboard from 87:40 to full time",
+ "set": "night stadium painted into every keyframe (ElevenLabs sheets, Canva 4x upscale); code adds bloom, haze, phone flashes, spray, confetti, fireworks, letterbox for the tense beats",
+ "gag": "the PSG coach's early QUARTER-FINALS PARTY: champagne at 3-1, cake at 4-1, cork bonk and cake on the grass at 5-5, on his knees with the bunting down at 6-1",
  "cast": {
   "lead": "neymar",
   "support": [
@@ -18,7 +18,7 @@
  "beats": [
   {
    "shot": "wide",
-   "idea": "cold open at 3-1: the PSG coach throws a QUARTER-FINALS PARTY (champagne, hat, bunting); Neymar's 88' free kick into the top corner, 4-1; the coach brings out a cake (STILL 4-5. RELAX!) and a balloon pops",
+   "idea": "cold open at 3-1: the PSG coach sprays champagne under QUARTER-FINALS PARTY bunting; Neymar's 88' free kick, crash zoom into the top corner, 4-1; the coach holds a birthday cake: STILL 4-5. RELAX!",
    "text": "NEED 3 MORE"
   },
   {
@@ -48,7 +48,6 @@
  "gags": [
   "early touchline party",
   "NEED 3 / 2 / 1 MORE counter",
-  "balloon pops at 4-1",
   "cork bonk at 5-5",
   "AWAY GOAL! WE'RE STILL THROUGH!",
   "penalty stutter: NERVES OF STEEL!",
@@ -59,14 +58,14 @@
  "callback": "the champagne from the cold open is what fires the cork that bonks him at 5-5",
  "ending": "two-sided question: greatest comeback ever? A Barça 6-1 PSG (2017, from 0-4) or B Istanbul 2005 (0-3 to 3-3)",
  "hidden_details": [
-  "the clock in the HUD runs 87:40 to 95:20 with the real minutes of each goal",
-  "a balloon from the cold open is missing after 4-1",
-  "the cake from the 4-1 beat is still on the grass in the final dugout shot",
-  "the advertising board under Messi reads 6 - 1"
+  "the clock in the scoreboard runs 87:40 to 95:20 with the real minutes of each goal",
+  "the champagne bottle from the cold open is still in his hand when the cork hits him",
+  "the cake from the 4-1 beat is on the grass in the final shot",
+  "the wall in the free-kick shot wears navy, and the same shot returns as the last attack"
  ],
  "meme_frame": "PSG coach on his knees in the cake while the bunting falls",
  "hook_frame0": "PSG coach in a party hat spraying champagne under QUARTER-FINALS PARTY bunting, scoreboard 3-1",
- "style": "match-story-hud-countdown-drawn-frames-canva-plates-running-party-gag",
+ "style": "painted-cinematic-keyframes-film-camera-hud-running-party-gag",
  "prev_style": "staircase-one-master-shot-drawn-frames-canva-sky-code-steps",
  "probes": [
   {
@@ -121,7 +120,7 @@
    "variants": [
     {
      "id": "A",
-     "idea": "each goal wrecks one piece of the early party: cake, balloon, cork bonk, cake on the grass, knees",
+     "idea": "each goal wrecks one piece of the early party: cake, cork bonk, cake on the grass, knees",
      "scores": {
       "funny": 8,
       "surprise": 8,
@@ -196,5 +195,24 @@
    "why": "a two-sided debate with another famous comeback invites comments from both fan bases"
   }
  ],
- "gate_override": "script_gate focus rule overridden twice, as in Ep69: (1) support cast: Neymar leads, the PSG coach is the running gag, Sergi Roberto and Messi are the real scorer and celebrator of the moment (owner 23 Dec: 'Nhân vật thì quá ít'); (2) Neymar has one 6-frame drawn set (kicks: run, set, free kick, stutter, penalty, chip) plus celebrations, not two 6-frame actions"
+ "gate_override": "script_gate focus rule overridden twice, as in Ep69: (1) support cast: Neymar leads, the PSG coach is the running gag, Sergi Roberto and Messi are the real scorer and celebrator of the moment (owner 23 Dec: 'Nhân vật thì quá ít'); (2) from v2 there are no sprite sets at all (owner 24 Dec: 'Đừng làm kiểu cắt ghép hình nữa' / 'chuyên nghiệp và điện ảnh hơn'): every shot is a painted keyframe; Neymar's earlier 6-frame set (kicks: run, set, free kick, stutter, penalty, chip) plus celebrations, not two 6-frame actions",
+ "viewer_score": {
+  "sheet": "release/qa/final_sheet.jpg",
+  "hook_3s": {
+   "score": 8,
+   "why": "frame 0 is a painted, film-lit shot of the PSG coach spraying champagne in a party hat with the scoreboard reading 3-1, NEED 3 MORE: the too-early party is obvious in one second"
+  },
+  "funny": {
+   "score": 8,
+   "why": "the party breaks once per goal (champagne, smug cake, cork bonk with the cake flying, on his knees in the cake under fireworks) and AWAY GOAL! WE'RE STILL THROUGH! lands one beat before the winner"
+  },
+  "clear_without_sound": {
+   "score": 9,
+   "why": "every shot is one painted frame with one caption; the scoreboard counts NEED 3/2/1 MORE with the real minutes; crash zooms and the slow-mo letterbox make each goal read instantly"
+  },
+  "share": {
+   "score": 8,
+   "why": "a famous comeback retold like a film, a meme frame (coach in the cake) and an A/B debate against Istanbul 2005 invite comments from both sides"
+  }
+ }
 }

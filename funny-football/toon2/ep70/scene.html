@@ -5,7 +5,8 @@
 // Ep70 "LA REMONTADA" (owner 24 Dec 2026: "Làm về trận đấu ngược dòng kinh điển nào đó đi"): Barcelona 6-1 PSG, Camp Nou, Wed 8 Mar 2017 (first leg PSG 4-0, Tue 14 Feb 2017).
 // REAL: 3-1 at 88' (Cavani's away goal 62'), Neymar free kick 88', Neymar penalty 90+1 (foul on Suárez), Sergi Roberto 90+5 from Neymar's lofted ball, 6-5 on aggregate; Messi on the advertising boards;
 // 96,290 fans; Emery was PSG coach. INVENTED (cartoon): Emery's touchline party (hat, champagne, cake), the cork, every speech bubble; the keeper is an original generic keeper.
-// Art: ElevenLabs drawn frames (cast/r70), stadium + touchline plates: Canva; goal plate: cast/r68/bg/goal.jpg.
+// v2 (owner 24 Dec: "Đừng làm kiểu cắt ghép hình nữa trông chán quá" + "Làm kiểu gì chuyên nghiệp và điện ảnh hơn đi"): no cut-out sprites. Every shot is ONE painted keyframe
+// (characters painted into the stadium with its light, ElevenLabs sheets upscaled 4x by Canva, cast/r70/keys/k) moved by a film camera: dolly, push, tilt, whip, crash zoom, hit-stop.
 const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d'); window.ctx = ctx;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIn = k => clamp(k) ** 2;
 const eIO = k => { k = clamp(k); return k * k * (3 - 2 * k); }, eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
@@ -116,8 +117,8 @@ const T = { HOOK: 0, FK: 3.3, ST1: 5.0, G1: 5.6, C1: 6.4, E1: 8.4, PEN: 11.0, RU
 window.T = T; window.DURATION = T.END;
 const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
 const jobs = [];
-for (const s of ['ny', 'se', 'km']) for (let i = 1; i <= 8; i++) jobs.push(load(`${s}${i}`, `../cast/r70/f_${s}/0${i}.png`));
-jobs.push(load('bg_wide', '../cast/r70/bg/wide.jpg'), load('bg_dug', '../cast/r70/bg/dug.jpg'), load('bg_goal', '../cast/r68/bg/goal.jpg'));
+const KEYS = ['champagne', 'freekick', 'topcorner', 'cake', 'penface', 'pengoal', 'bonk', 'lunge', 'slide', 'tears', 'messi', 'knees'];
+for (const k of KEYS) jobs.push(load(k, `../cast/r70/keys/k/${k}.jpg`));
 { const f = new FontFace('Bangers', 'url(../fonts/bangers.woff2)'); document.fonts.add(f); jobs.push(f.load().catch(() => null)); }
 window.CAST_READY = Promise.all([...jobs]).then(() => document.fonts.load('40px Bangers'));
 const GY = 1760;
@@ -185,8 +186,8 @@ const NAVY = '#0f1f4d', GARNET = '#a50044', BLAU = '#1d4fb8';
 const goals = t => (t >= T.G1) + (t >= T.G2) + (t >= T.G3);
 function clockStr(t) { if (t >= T.MESSI) return 'FULL TIME'; const s = Math.floor(fk(t, [[0, 87 * 60 + 40], [T.G1, 88 * 60 + 2], [T.PEN, 90 * 60 + 30], [T.G2, 91 * 60 + 5], [T.LAST, 94 * 60 + 40], [T.G3, 95 * 60], [T.MESSI, 95 * 60 + 20]]));
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
-function hud(t) { if (t >= T.Q) return; const a = eOut(k01(t, .05, .35)), b = 3 + goals(t), last = [T.G1, T.G2, T.G3].filter(g => t >= g).pop(), pk = last ? 1 + .45 * Math.exp(-(t - last) * 5) * Math.abs(Math.cos((t - last) * 14)) : 1;
-  ctx.save(); ctx.translate(540, lerp(40, 175, a)); ctx.globalAlpha = a;
+function hud(t) { if (t >= T.MESSI) return; const a = eOut(k01(t, .05, .35)), b = 3 + goals(t), last = [T.G1, T.G2, T.G3].filter(g => t >= g).pop(), pk = last ? 1 + .45 * Math.exp(-(t - last) * 5) * Math.abs(Math.cos((t - last) * 14)) : 1;
+  ctx.save(); ctx.translate(540, lerp(20, 118, a)); ctx.scale(.74, .74); ctx.globalAlpha = a;
   ctx.fillStyle = 'rgba(8,10,22,.9)'; ctx.strokeStyle = GOLD; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-480, -95, 960, 190, 28); ctx.fill(); ctx.stroke();
   // badges as plain colour chips (no logos)
   for (const [x, c1, c2] of [[-420, BLAU, GARNET], [420, NAVY, '#d7192d']]) { ctx.save(); ctx.translate(x, -28); ctx.beginPath(); ctx.roundRect(-34, -34, 68, 68, 12); ctx.clip(); for (let i = 0; i < 5; i++) { ctx.fillStyle = i % 2 ? c2 : c1; ctx.fillRect(-34 + i * 14, -34, 14, 68); } ctx.restore(); }
@@ -196,106 +197,86 @@ function hud(t) { if (t >= T.Q) return; const a = eOut(k01(t, .05, .35)), b = 3 
   ctx.font = `400 42px ${FONT}`; ctx.fillStyle = need > 0 ? (b === 5 ? '#ff8a7a' : '#cfd8ff') : '#3ddc84'; ctx.textAlign = 'center'; ctx.fillText(b === 5 && t < T.G3 ? 'AGG 5-5 · PSG THROUGH ON AWAY GOAL' : line, 0, 52);
   const cs = clockStr(t); ctx.font = `400 40px ${FONT}`; const cw = ctx.measureText(cs).width + 36; ctx.fillStyle = t >= T.LAST && t < T.G3 ? '#e0322a' : '#20283f'; ctx.beginPath(); ctx.roundRect(-cw / 2, 100, cw, 56, 14); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(cs, 0, 130);
   ctx.restore(); }
-// ------------------------------------------- cameras
-function sideCam(cx, z = 1, cy = 1300) { const hw = 540 / z; cx = clamp(cx, hw, 3840 - hw); ctx.translate(540, 1300); ctx.scale(z, z); ctx.translate(-cx, -cy); ctx.drawImage(IM.bg_wide, 0, 0, 3840, 1920); }
-function dugCam(t, t0, t1, z0 = 1, z1 = 1.07) { const z = lerp(z0, z1, eIO(k01(t, t0, t1))); ctx.translate(540, 1300); ctx.scale(z, z); ctx.translate(-540, -1300); ctx.drawImage(IM.bg_dug, 0, 0, 1080, 1912); ctx.fillStyle = '#5c9e2a'; ctx.fillRect(0, 1900, 1080, 40); }
-function shake(t, t0, a = 18) { if (t < t0) return; const d = decay(t, t0, 5, 6) * a; ctx.translate(d, d * .6); }
-// ------------------------------------------- party props (the running gag: Emery's early party gets wrecked goal by goal)
-function bunting(t, fallen = 0) { ctx.save(); const cols = ['#d7192d', '#fff', NAVY, GOLD]; for (let i = 0; i < 13; i++) { const u = i / 12, x = lerp(-20, 1100, u), sag = 70 * Math.sin(u * Math.PI);
-    let y = 470 + sag + Math.sin(t * 3 + i) * 4; const fx = fallen * (u * 900) * u; y += fx; ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 2.4 + i) * .12 + fallen * u * .9); ctx.fillStyle = cols[i % 4]; ctx.strokeStyle = INK; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(-34, 0); ctx.lineTo(34, 0); ctx.lineTo(0, 64); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
-  ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); for (let i = 0; i <= 24; i++) { const u = i / 24; ctx.lineTo(lerp(-20, 1100, u), 470 + 70 * Math.sin(u * Math.PI) + fallen * (u * 900) * u); } ctx.stroke();
-  if (!fallen) { ctx.font = `400 58px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.strokeText('QUARTER-FINALS PARTY!', 540, 640); ctx.fillStyle = GOLD; ctx.fillText('QUARTER-FINALS PARTY!', 540, 640); }
-  ctx.restore(); }
-function balloon(x, y, r, col, t, s = 1) { if (s <= 0) return; ctx.save(); ctx.translate(x + Math.sin(t * 2 + x) * 8, y + Math.cos(t * 1.7 + x) * 6); ctx.strokeStyle = '#ddd'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, r * s); ctx.quadraticCurveTo(14, r + 120, 0, r + 260); ctx.stroke();
-  ctx.scale(s, s * (2 - s)); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(0, 0, r * .85, r, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.ellipse(-r * .3, -r * .4, r * .18, r * .28, -.4, 0, 7); ctx.fill(); ctx.restore(); }
-function balloons(t, n = 4, popAt = 99) { const B = [[110, 980, 70, '#d7192d'], [230, 1060, 60, NAVY], [900, 990, 72, GOLD], [1000, 1080, 58, '#d7192d']];
-  B.slice(0, n).forEach(([x, y, r, c], i) => { const s = i === 1 ? 1 - k01(t, popAt, popAt + .08) : 1; balloon(x, y, r, c, t, s); if (i === 1 && t > popAt && t < popAt + .5) word('POP!', x, y, spring(t, popAt, 2, 6), '#fff', 90); }); }
-function emery(t, f, x = 640, h = 1080) { anim('se', 4 + f, x, 1860, h, { pop: .6 }); }
-// ------------------------------------------- goal-face shot
-function goalShot(t, t0, tg, aim, kx, ky, late = 0) { const fx = lerp(540, aim.x, aim.f ?? .45), Z = 1.5; ctx.save(); ctx.translate(540, 1080); ctx.scale(Z, Z); ctx.translate(-fx, -1010); shake(t, tg, 14);
-  ctx.drawImage(IM.bg_goal, 0, 0, 1080, 1920);
-  // keeper: set, dive (late = how much he is beaten), then sat on the grass
-  const kd = tg - .32 + late; if (t < kd) anim('km', 0, 560, 1172, 330, { pop: .4 });
-  else if (t < tg + .55) { const q = eOut(k01(t, kd, tg + .05)); anim('km', 1, lerp(560, kx, q), lerp(1172, ky, Math.sin(q * Math.PI) * .5 + q * .5), 250, { noshadow: true, rot: (kx > 560 ? -.1 : .1) * q, flip: kx < 560 }); }
-  else anim('km', 2, kx, 1172, 300, { flip: kx < 560 });
-  // ball
-  const k = k01(t, t0 + .05, tg); if (t < tg) { const x0 = 540 + (aim.x - 540) * .15, y0 = 2000, e = eIn(k) * .35 + k * .65, x = (1 - e) ** 2 * x0 + 2 * (1 - e) * e * aim.cx + e * e * aim.x, y = (1 - e) ** 2 * y0 + 2 * (1 - e) * e * aim.cy + e * e * aim.y;
-    for (let i = 1; i <= 4; i++) { const e2 = Math.max(0, e - i * .03); ctx.globalAlpha = .18 * (5 - i) / 4; ball((1 - e2) ** 2 * x0 + 2 * (1 - e2) * e2 * aim.cx + e2 * e2 * aim.x, (1 - e2) ** 2 * y0 + 2 * (1 - e2) * e2 * aim.cy + e2 * e2 * aim.y, lerp(52, 15, e2), t); } ctx.globalAlpha = 1; ball(x, y, lerp(52, 15, e), t); }
-  else { ball(aim.x + 8 * Math.sin((t - tg) * 9) * Math.exp(-(t - tg) * 3), aim.y + 34 * eOut(k01(t, tg, tg + .5)), 15, t);
-    ctx.strokeStyle = '#fff'; for (let i = 0; i < 3; i++) { const q = (t - tg) * 1.6 - i * .2; if (q > 0 && q < 1) { ctx.globalAlpha = 1 - q; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(aim.x, aim.y, 20 + q * 120, 0, 7); ctx.stroke(); } } ctx.globalAlpha = 1; }
-  ctx.restore(); }
-// ------------------------------------------- shots
-function hookShot(t) { window.__L = 'night'; ctx.save(); dugCam(t, 0, T.FK, 1.0, 1.1); bunting(t); balloons(t); emery(t, 0); ctx.restore();
-  for (let i = 0; i < 14; i++) { const q = ((t * 1.4 + rnd(i)) % 1), x = 330 + rnd(i + 2) * 220 + (q * 120) * (rnd(i + 5) - .5), y = 900 - q * 380; ctx.fillStyle = `rgba(255,250,220,${1 - q})`; ctx.beginPath(); ctx.arc(x, y, 8 + 10 * rnd(i + 9), 0, 7); ctx.fill(); }
-  tag('FIRST LEG IN PARIS: PSG 4-0', 540, 330 + 40, k01(t, .25, .45), NAVY, 46);
-  bubble('QUARTER-FINALS, HERE WE COME!', 470, 800, k01(t, .9, 1.05), t, NAVY, 46, 1);
-  tag('PSG COACH', 820, 1880 - 80, k01(t, .5, .7), NAVY, 38); }
-function fkShot(t) { window.__L = 'night'; const z = lerp(1.0, 1.18, eIO(k01(t, T.FK, T.ST1))); ctx.save(); sideCam(1520, z, 1350); shake(t, T.ST1, 8);
-  anim('ny', t < T.ST1 - .02 ? 1 : 2, 1280, GY, 760, { pop: .7 }); ctx.restore();
-  if (t > T.ST1 && t < T.ST1 + .5) word('CURL!', 760, 900, spring(t, T.ST1, 2, 5), GOLD, 120);
-  tag("88' · FREE KICK", 540, 420, k01(t, T.FK + .1, T.FK + .3), BLAU, 50);
-  tag('NEYMAR', 330, 1880 - 70, k01(t, T.FK + .3, T.FK + .5), GARNET, 44); }
-function goal1(t) { window.__L = 'night'; goalShot(t, T.ST1 + .12, T.G1, { x: 952, y: 900, cx: 520, cy: 560 }, 930, 1040);
-  if (t > T.G1) { word('TOP CORNER!', 540, 760, spring(t, T.G1, 2, 5), GOLD, 120); flash(t, T.G1, .14, '255,240,200'); } }
-function c1Shot(t) { window.__L = 'night'; ctx.save(); sideCam(lerp(2000, 2350, k01(t, T.C1, T.E1)), 1.05, 1350); anim('ny', 6, lerp(1800, 2400, k01(t, T.C1, T.E1)), GY, 760, { trail: 10 }); ctx.restore(); speed(t, .3, -1); confetti(t, T.C1 - .2, 40);
-  tag("4-1 · NEYMAR 88'", 540, 430, k01(t, T.C1 + .1, T.C1 + .3), GARNET, 52); word('NEED 2 MORE!', 540, 640, spring(t, T.C1 + .6, 2, 5), '#fff', 96); }
-function e1Shot(t) { window.__L = 'night'; ctx.save(); dugCam(t, T.E1, T.PEN, 1.08, 1.0); bunting(t); balloons(t, 4, T.E1 + 1.5); emery(t, 1); ctx.restore();
-  bubble('STILL 4-5. RELAX!', 420, 800, k01(t, T.E1 + .2, T.E1 + .35), t, NAVY, 58, 1); }
-function penShot(t) { window.__L = 'night'; const z = lerp(1.02, 1.2, eIO(k01(t, T.PEN, T.ST2))); ctx.save(); sideCam(1600, z, 1350); shake(t, T.ST2, 8);
-  const f = t < T.RUN2 ? 1 : t < T.ST2 ? 3 : 4, x = t < T.RUN2 ? 1300 : lerp(1300, 1420, k01(t, T.RUN2, T.ST2)); anim('ny', f, x, GY, 760, { pop: .7 }); ctx.restore();
-  tag("90+1' · PENALTY!", 540, 420, k01(t, T.PEN + .05, T.PEN + .25), '#e0322a', 54); tag('FOUL ON SUÁREZ', 540, 520, k01(t, T.PEN + .35, T.PEN + .55), '#0b0f1e', 42, GOLD);
-  if (t > T.RUN2 && t < T.ST2) word('STUTTER...', 760, 800, spring(t, T.RUN2, 2, 5), '#fff', 84); }
-function goal2(t) { window.__L = 'night'; goalShot(t, T.ST2 + .1, T.G2, { x: 250, y: 1120, cx: 380, cy: 1300, f: .05 }, 780, 1120);
-  if (t > T.G2 - .2 && t < T.G2 + .9) word('NERVES OF STEEL!', 640, 720, spring(t, T.G2 - .2, 2, 5), '#ffef9a', 96); if (t > T.G2) flash(t, T.G2, .14, '255,240,200');
-  if (t > T.G2 + .6) tag('5-5 ON AGGREGATE', 540, 560, k01(t, T.G2 + .6, T.G2 + .8), GARNET, 54); }
-function e2Shot(t) { window.__L = 'night'; ctx.save(); dugCam(t, T.E2, T.LAST, 1.0, 1.12); shake(t, T.E2 + .05, 12); bunting(t, .25 * eOut(k01(t, T.E2, T.E2 + .8))); balloons(t, 4, T.E2 - 3); emery(t, 2); ctx.restore();
-  if (t < T.E2 + .9) stars(t, 640, 830, 70); sweat(t, 720, 900);
-  if (t > T.E2 + .02 && t < T.E2 + .7) word('BONK!', 520, 700, spring(t, T.E2 + .02, 2, 5), '#fff', 110);
-  bubble("AWAY GOAL! WE'RE STILL THROUGH!", 540, 560 + 140, k01(t, T.E2 + 1.0, T.E2 + 1.15), t, NAVY, 42, 1); }
-function lastShot(t) { window.__L = 'night'; const pan = eIO(k01(t, T.CHIP + .2, T.LUNGE - .2)); ctx.save(); sideCam(lerp(1150, 2850, pan), lerp(1.0, 1.08, pan), 1350); shake(t, T.LUNGE, 8);
-  if (t < T.CHIP + 1.2) anim('ny', t < T.CHIP ? 1 : 5, 980, GY, 720, { pop: .7 });
-  // Sergi Roberto bursts in from the left of the frame
-  if (t > T.SR - .3) { const x = lerp(2150, 2860, eOut(k01(t, T.SR - .3, T.LUNGE))); anim('se', t < T.LUNGE ? 0 : 1, x, GY, 720, { trail: t < T.LUNGE ? 12 : 0 }); }
-  // the lofted ball
-  if (t > T.CHIP && t < T.LUNGE) { const k = k01(t, T.CHIP, T.LUNGE), x = lerp(1110, 3020, k), y = lerp(1560, 1610, k) - 900 * Math.sin(k * Math.PI); ball(x, y, 26, t); cshadow(x, GY - 2, 30, .3 * k); }
-  ctx.restore(); if (t > T.LUNGE - .6) { speed(t, .35, 1); ctx.fillStyle = `rgba(0,0,0,${.25 * k01(t, T.LUNGE - .6, T.LUNGE)})`; ctx.fillRect(0, 0, W, H); }
-  tag("90+5' · LAST KICK", 540, 420, k01(t, T.LAST + .05, T.LAST + .25), '#e0322a', 54); tag('EVEN THE KEEPER WENT UP', 540, 520, k01(t, T.LAST + .5, T.LAST + .7) * (1 - k01(t, T.CHIP + .3, T.CHIP + .5)), '#0b0f1e', 40, GOLD);
-  if (t > T.SR) tag('SERGI ROBERTO', 540, 1880 - 80, k01(t, T.SR, T.SR + .2), GARNET, 46); }
-function goal3(t) { window.__L = 'night'; goalShot(t, T.LUNGE - .25, T.G3, { x: 880, y: 1118, cx: 700, cy: 1400 }, 760, 1110, .15);
-  if (t > T.G3) { stamp('6-1!!!', 540, 700, t, T.G3 + .05, '#e0322a', 190, -.1); flash(t, T.G3, .2, '255,245,210'); fireworks(t, T.G3 + .1); } }
-function celeShot(t) { window.__L = 'gold'; const pan = k01(t, T.CELE, T.MESSI); ctx.save(); sideCam(lerp(1900, 2500, pan), 1.06, 1350);
-  if (t < T.SLIDE) anim('se', 2, lerp(1700, 2150, k01(t, T.CELE, T.SLIDE)), GY, 740, { trail: 10 });
-  else { const x = lerp(2150, 2600, eOut(k01(t, T.SLIDE, T.SLIDE + .9))); anim('se', 3, x, GY, 600, {}); grassBurst(t, T.SLIDE, x, GY); }
-  anim('ny', t < T.CELE + 2.1 ? 6 : 7, t < T.CELE + 2.1 ? lerp(1500, 1950, k01(t, T.CELE, T.CELE + 2.1)) : 1950, GY, t < T.CELE + 2.1 ? 700 : 560, {}); if (t > T.CELE + 2.1) { const s = S2(1950, GY - 470); tears(t, s.x, s.y, 6); }
-  ctx.restore(); confetti(t, T.CELE - .3, 90);
-  tag('6-5 ON AGGREGATE', 540, 430, k01(t, T.CELE + .1, T.CELE + .3), GARNET, 56); word('THROUGH!', 540, 650, spring(t, T.CELE + .5, 2, 5), GOLD, 130);
-  if (t > T.CELE + 2.2) tag('NEYMAR: 2 GOALS + THE ASSIST', 540, 1880 - 90, k01(t, T.CELE + 2.2, T.CELE + 2.4), BLAU, 40); }
-function S2(wx, wy) { const z = 1.06, cx = clamp(lerp(1900, 2500, k01(window.__T, T.CELE, T.MESSI)), 540 / z, 3840 - 540 / z); return { x: (wx - cx) * z + 540, y: (wy - 1350) * z + 1300 }; }
-function messiShot(t) { window.__L = 'gold'; const z = lerp(1.5, 1.62, k01(t, T.MESSI, T.FIN)); ctx.save(); sideCam(1150, z, 1240);
-  // fans reaching over from behind the board
-  for (let i = 0; i < 22; i++) { const x = 820 + i * 34, up = 60 + 40 * Math.abs(Math.sin(t * 6 + i)); ctx.strokeStyle = ['#e7b48f', '#c98d63', '#f0c9a8'][i % 3]; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, 1318); ctx.lineTo(x + 10 * Math.sin(t * 5 + i), 1318 - up); ctx.stroke(); ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(x + 10 * Math.sin(t * 5 + i), 1318 - up - 8, 13, 0, 7); ctx.fill(); }
-  // the advertising board he stands on
-  ctx.fillStyle = '#10131f'; ctx.fillRect(950, 1318, 420, 80); ctx.fillStyle = `rgba(255,207,58,${.8 + .2 * Math.sin(t * 8)})`; ctx.font = `400 52px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('6 - 1', 1160, 1360);
-  anim('km', 5, 1160, 1402, 520, { pop: .8 }); ctx.restore(); camFlashes(t, 1); confetti(t, T.MESSI - .5, 60);
-  tag('MESSI JUMPS ON THE BOARDS', 540, 430, k01(t, T.MESSI + .1, T.MESSI + .3), BLAU, 50); tag('96,290 FANS', 540, 1880 - 90, k01(t, T.MESSI + .6, T.MESSI + .8), '#0b0f1e', 44, GOLD); }
-function finShot(t) { window.__L = 'gold'; ctx.save(); dugCam(t, T.FIN, T.Q, 1.0, 1.06); bunting(t, 1); balloons(t, 0); emery(t, 3, 690, 980); ctx.restore(); fireworks(t, T.FIN + .2);
-  band('LA REMONTADA', 400, k01(t, T.FIN + .1, T.FIN + .3), GOLD, 110); tag('4-0 DOWN → 6-1 WIN', 540, 560, k01(t, T.FIN + .6, T.FIN + .8), GARNET, 56);
-  tag('FIRST TEAM EVER TO OVERTURN 4-0 IN THE CHAMPIONS LEAGUE', 540, 660, k01(t, T.FIN + 1.2, T.FIN + 1.4), '#0b0f1e', 30, GOLD); tag('PARTY CANCELLED', 300, 1500, k01(t, T.FIN + 1.8, T.FIN + 2.0), NAVY, 44); }
-function qShot(t) { window.__L = 'gold'; ctx.save(); ctx.filter = 'brightness(.45) blur(2px)'; ctx.drawImage(IM.bg_goal, 0, 0, 1080, 1920); ctx.restore(); fireworks(t, T.Q);
+
+// ------------------------------------------- film camera over one painted keyframe
+// a move = [cx, cy, zoom] in keyframe pixels (1080x1920); the view never leaves the painting
+function view(k, cx, cy, z, rot = 0, blur = 0) { const im = IM[k]; if (!im) return; z = Math.max(1.02, z); const hw = 540 / z, hh = 960 / z; cx = clamp(cx, hw, 1080 - hw); cy = clamp(cy, hh, 1920 - hh);
+  ctx.save(); ctx.translate(540, 960); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-cx, -cy); if (blur) ctx.filter = `blur(${blur}px)`; ctx.drawImage(im, 0, 0, 1080, 1920); ctx.restore(); }
+function move(k, t, t0, t1, A, B, ease = eIO, o = {}) { const q = ease(k01(t, t0, t1)), z = lerp(A[2], B[2], q) * (o.punch ? 1 + o.punch : 1);
+  const br = .6 * Math.sin(t * 1.3) ; view(k, lerp(A[0], B[0], q) + br, lerp(A[1], B[1], q) + br * .6, z, (o.roll || 0) * Math.sin(t * .7), o.blur || 0); }
+// motion blur copies for a whip/crash: draws the shot several times along dx,dy
+function smear(fn, a, dx, dy) { if (a <= .01) { fn(0, 0); return; } for (let i = 0; i < 6; i++) { ctx.save(); ctx.globalAlpha = i ? .22 : 1; ctx.translate(dx * a * (i - 2.5) / 2.5, dy * a * (i - 2.5) / 2.5); fn(); ctx.restore(); } }
+function punch(t, tg, amt = .12) { return t < tg ? 0 : amt * Math.exp(-(t - tg) * 7); }
+function hitShake(t, tg, a = 22) { if (t < tg || t > tg + .6) return; const d = a * Math.exp(-(t - tg) * 8); ctx.translate(d * Math.sin(t * 90), d * .6 * Math.cos(t * 77)); }
+// light: floodlight bloom, drifting haze, crowd phone flashes, anamorphic streak
+function bloom(t, pts, a = .5) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const [x, y, r] of pts) { const f = a * (.8 + .2 * Math.sin(t * 7 + x)); const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,250,230,${f})`); g.addColorStop(1, 'rgba(255,250,230,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    ctx.fillStyle = `rgba(160,200,255,${f * .35})`; ctx.fillRect(x - r * 3, y - 2, r * 6, 4); } ctx.restore(); }
+function fog(t, a = .12) { ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let i = 0; i < 7; i++) { const x = ((rnd(i) * 1600 + t * (25 + 20 * rnd(i + 2))) % 1700) - 300, y = 700 + rnd(i + 4) * 900, r = 380 + rnd(i + 6) * 300;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(150,170,230,${a})`); g.addColorStop(1, 'rgba(150,170,230,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); } ctx.restore(); }
+function phones(t, y0, y1, n = 26, rate = 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < n; i++) { const ph = Math.floor(t * 8 * rate + rnd(i) * 8); if (rnd(i * 7 + ph) > .8) { const x = rnd(i + 11) * W, y = lerp(y0, y1, rnd(i + 23)), g = ctx.createRadialGradient(x, y, 0, x, y, 40);
+      g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - 40, y - 40, 80, 80); } } ctx.restore(); }
+function droplets(t, t0, x, y, dir = -1, n = 40, col = '255,250,225') { if (t < t0) return; ctx.save(); for (let i = 0; i < n; i++) { const q = ((t - t0) * (.9 + rnd(i) * .8) + rnd(i + 3)) % 1.2, a = -1.2 - rnd(i + 5) * .9, v = 700 + rnd(i + 8) * 600;
+    const px = x + dir * Math.cos(a) * v * q * -1, py = y + Math.sin(a) * v * q + 900 * q * q; ctx.fillStyle = `rgba(${col},${clamp(1 - q)})`; ctx.beginPath(); ctx.arc(px, py, 3 + 6 * rnd(i + 9), 0, 7); ctx.fill(); } ctx.restore(); }
+function spray(t, t0, x, y, n = 50) { if (t < t0 || t > t0 + 1.4) return; ctx.save(); for (let i = 0; i < n; i++) { const q = (t - t0) * (.6 + .6 * rnd(i)), a = -Math.PI * (.15 + .7 * rnd(i + 1)), v = 500 + 700 * rnd(i + 2);
+    ctx.fillStyle = i % 3 ? `rgba(220,240,255,${clamp(1 - q)})` : `rgba(90,150,60,${clamp(1 - q)})`; ctx.beginPath(); ctx.arc(x + Math.cos(a) * v * q, y + Math.sin(a) * v * q + 700 * q * q, 3 + 5 * rnd(i + 4), 0, 7); ctx.fill(); } ctx.restore(); }
+function letterbox(a) { if (a <= 0) return; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 120 * a); ctx.fillRect(0, H - 120 * a, W, 120 * a); }
+function slowmo(t, t0, t1) { const a = k01(t, t0, t0 + .25) * (1 - k01(t, t1 - .2, t1)); if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.fillText('SUPER SLOW-MO', 1040, 1650); ctx.fillStyle = '#e0322a'; ctx.beginPath(); ctx.arc(780, 1636, 10, 0, 7); ctx.fill(); ctx.restore(); }
+// ------------------------------------------- shots (each: one painted keyframe + a camera move + its own life)
+const SH = [
+ [T.HOOK, t => { window.__L = 'night'; move('champagne', t, 0, T.FK, [650, 760, 1.12], [720, 640, 1.32]); droplets(t, 0, 330, 240, 1, 50); bloom(t, [[880, 60, 70], [1000, 40, 60]], .35); fog(t);
+    bubble('QUARTER-FINALS, HERE WE COME!', 540, 1180, k01(t, .9, 1.05), t, NAVY, 48, 1); tag('PSG COACH', 760, 1560, k01(t, .5, .7), NAVY, 40); tag('FIRST LEG IN PARIS: PSG 4-0', 540, 420, k01(t, .25, .45), NAVY, 44); }],
+ [T.FK, t => { window.__L = 'night'; const w = k01(t, T.ST1 - .05, T.ST1 + .25);
+    smear(() => { hitShake(t, T.ST1, 10); move('freekick', t, T.FK, T.ST1, [330, 1000, 1.45], [300, 960, 1.6], eIO, { punch: 0 }); }, w * (1 - w) * 4, 60, -40);
+    fog(t, .1); bloom(t, [[300, 160, 60], [760, 120, 55]], .3); tag("88' · FREE KICK", 540, 420, k01(t, T.FK + .1, T.FK + .3), BLAU, 50); tag('NEYMAR', 300, 1560, k01(t, T.FK + .3, T.FK + .5), GARNET, 44); }],
+ [T.ST1 + .3, t => { window.__L = 'night'; const tg = T.G1; const hold = t < tg + .1 && t > tg ? tg : t;
+    ctx.save(); hitShake(t, tg, 26); move('topcorner', hold, T.ST1 + .3, T.E1, [860, 360, 1.7], [620, 900, 1.06], eOut, { punch: punch(t, tg, .14) }); ctx.restore();
+    phones(t, 950, 1350, 30, 2); if (t > tg) { flash(t, tg, .12, '255,240,200'); word('TOP CORNER!', 540, 1250, spring(t, tg + .1, 2, 5), GOLD, 120); confetti(t, tg + .3, 40); }
+    if (t > T.C1 + .3) tag("4-1 · NEYMAR 88'", 540, 1560, k01(t, T.C1 + .3, T.C1 + .5), GARNET, 50); if (t > T.C1 + 1) word('NEED 2 MORE!', 540, 1400, spring(t, T.C1 + 1, 2, 5), '#fff', 84); }],
+ [T.E1, t => { window.__L = 'night'; move('cake', t, T.E1, T.PEN, [470, 1000, 1.06], [430, 900, 1.22]); bloom(t, [[1000, 60, 60]], .3); fog(t, .1);
+    for (let i = 0; i < 5; i++) { const x = 455 + i * 26, f = .6 + .4 * Math.sin(t * 17 + i * 2); ctx.save(); ctx.globalCompositeOperation = 'lighter'; const s = (lerp(1.08, 1.3, eIO(k01(t, T.E1, T.PEN)))); ctx.restore(); }
+    bubble('STILL 4-5. RELAX!', 600, 1450, k01(t, T.E1 + .2, T.E1 + .35), t, NAVY, 60, -1); }],
+ [T.PEN, t => { window.__L = 'night'; const z = lerp(1.15, 1.55, eIO(k01(t, T.PEN, T.ST2))); move('penface', t, T.PEN, T.ST2, [430, 900, 1.1], [430, 330, 1.45]);
+    const hb = Math.max(0, Math.sin((t - T.PEN) * 7.5)) ** 8; ctx.fillStyle = `rgba(0,0,0,${.25 * hb})`; ctx.fillRect(0, 0, W, H); letterbox(eOut(k01(t, T.PEN, T.PEN + .4)));
+    tag("90+1' · PENALTY!", 540, 1480, k01(t, T.PEN + .05, T.PEN + .25), '#e0322a', 54); tag('FOUL ON SUÁREZ', 540, 1580, k01(t, T.PEN + .35, T.PEN + .55), '#0b0f1e', 42, GOLD); }],
+ [T.ST2, t => { window.__L = 'night'; const tg = T.G2, hold = t < tg + .1 && t > tg ? tg : t; ctx.save(); hitShake(t, tg, 24);
+    move('pengoal', hold, T.ST2, T.E2, [820, 1380, 1.6], [640, 1000, 1.08], eOut, { punch: punch(t, tg, .12) }); ctx.restore(); phones(t, 300, 900, 30, 2);
+    if (t > tg) { flash(t, tg, .12, '255,240,200'); word('NERVES OF STEEL!', 540, 1250, spring(t, tg + .05, 2, 5), '#ffef9a', 96); }
+    if (t > tg + .6) tag('5-5 ON AGGREGATE', 540, 560, k01(t, tg + .6, tg + .8), GARNET, 54); }],
+ [T.E2, t => { window.__L = 'night'; ctx.save(); hitShake(t, T.E2 + .04, 28); move('bonk', t, T.E2, T.LAST, [600, 600, 1.45], [560, 900, 1.08], eOut, { punch: punch(t, T.E2 + .04, .1) }); ctx.restore();
+    if (t < T.E2 + .9) stars(t, 720, 260, 90); if (t > T.E2 + .02 && t < T.E2 + .8) word('BONK!', 300, 520, spring(t, T.E2 + .02, 2, 5), '#fff', 120);
+    bubble("AWAY GOAL! WE'RE STILL THROUGH!", 540, 1380, k01(t, T.E2 + 1.0, T.E2 + 1.15), t, NAVY, 42, 1); }],
+ [T.LAST, t => { window.__L = 'night'; move('freekick', t, T.LAST, T.LUNGE - .2, [820, 820, 1.7], [520, 760, 1.12], eIO); fog(t, .14); phones(t, 300, 800, 20, .6);
+    ctx.fillStyle = `rgba(0,0,0,${.3 * k01(t, T.LUNGE - .6, T.LUNGE - .2)})`; ctx.fillRect(0, 0, W, H); letterbox(1);
+    tag("90+5' · LAST KICK", 540, 420, k01(t, T.LAST + .05, T.LAST + .25), '#e0322a', 54); tag('EVEN THE KEEPER WENT UP', 540, 520, k01(t, T.LAST + .5, T.LAST + .7) * (1 - k01(t, T.CHIP + .3, T.CHIP + .5)), '#0b0f1e', 40, GOLD);
+    if (t > T.CHIP + .2) tag("NEYMAR'S LOFTED BALL...", 540, 1560, k01(t, T.CHIP + .2, T.CHIP + .4), GARNET, 44); }],
+ [T.LUNGE - .2, t => { window.__L = 'night'; const tg = T.G3, hold = t < tg + .15 && t > tg ? tg : t; ctx.save(); hitShake(t, tg, 30);
+    move('lunge', hold, T.LUNGE - .2, T.CELE, [420, 820, 1.5], [700, 1080, 1.15], eIO, { punch: punch(t, tg, .16) }); ctx.restore(); spray(t, T.LUNGE, 820, 1330, 60);
+    letterbox(1 - k01(t, tg, tg + .3)); slowmo(t, T.LUNGE - .2, tg); tag('SERGI ROBERTO', 540, 1560, k01(t, T.LUNGE, T.LUNGE + .2) * (1 - k01(t, tg - .1, tg)), GARNET, 46);
+    if (t > tg) { flash(t, tg, .16, '255,245,210'); stamp('6-1!!!', 540, 640, t, tg + .05, '#e0322a', 190, -.1); fireworks(t, tg + .1); confetti(t, tg + .2, 60); } }],
+ [T.CELE, t => { window.__L = 'gold'; move('slide', t, T.CELE, T.CELE + 1.9, [560, 1000, 1.08], [540, 880, 1.32], eOut); spray(t, T.CELE, 560, 1650, 40); phones(t, 300, 900, 34, 1.4); confetti(t, T.CELE - .5, 70);
+    tag('6-5 ON AGGREGATE', 540, 430, k01(t, T.CELE + .1, T.CELE + .3), GARNET, 56); word('THROUGH!', 540, 1450, spring(t, T.CELE + .4, 2, 5), GOLD, 130); }],
+ [T.CELE + 1.9, t => { window.__L = 'gold'; move('tears', t, T.CELE + 1.9, T.MESSI, [470, 900, 1.1], [450, 760, 1.28]); confetti(t, T.CELE, 80);
+    tag('NEYMAR: 2 GOALS + THE ASSIST', 540, 1560, k01(t, T.CELE + 2.1, T.CELE + 2.3), BLAU, 40); }],
+ [T.MESSI, t => { window.__L = 'gold'; move('messi', t, T.MESSI, T.FIN, [560, 1500, 1.25], [560, 700, 1.08], eIO); phones(t, 1100, 1900, 30, 1.6); confetti(t, T.MESSI - .5, 60); camFlashes(t, 1);
+    tag('MESSI ON THE BOARDS', 540, 1460, k01(t, T.MESSI + .6, T.MESSI + .8), BLAU, 50); tag('96,290 FANS', 540, 1560, k01(t, T.MESSI + 1.0, T.MESSI + 1.2), '#0b0f1e', 44, GOLD); }],
+ [T.FIN, t => { window.__L = 'gold'; move('knees', t, T.FIN, T.Q, [530, 700, 1.45], [540, 900, 1.06], eOut); if (t > T.FIN + .2) { const k = k01(t, T.FIN + .2, T.FIN + .5); ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = 'rgba(8,10,22,.85)'; ctx.beginPath(); ctx.roundRect(330, 140, 420, 80, 18); ctx.fill(); ctx.font = `400 50px ${FONT}`; ctx.fillStyle = GOLD; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('FT · BARÇA 6-1 PSG', 540, 183); ctx.restore(); }
+    band('LA REMONTADA', 1330, k01(t, T.FIN + .4, T.FIN + .6), GOLD, 110); tag('4-0 DOWN → 6-1 WIN', 540, 1480, k01(t, T.FIN + .9, T.FIN + 1.1), GARNET, 56);
+    tag('FIRST TEAM EVER TO OVERTURN 4-0 IN THE CHAMPIONS LEAGUE', 540, 1580, k01(t, T.FIN + 1.4, T.FIN + 1.6), '#0b0f1e', 30, GOLD); tag('PARTY CANCELLED', 540, 300, k01(t, T.FIN + 2.0, T.FIN + 2.2), NAVY, 48); }],
+ [T.Q, t => qShot(t)],
+];
+function qShot(t) { window.__L = 'gold'; view('knees', 540, 960, 1.08, 0, 6); ctx.fillStyle = 'rgba(5,8,20,.62)'; ctx.fillRect(0, 0, W, H); fireworks(t, T.Q);
   band('GREATEST COMEBACK EVER?', 330, k01(t, T.Q + .1, T.Q + .3), GOLD, 92);
   const kA = eBack(k01(t, T.Q + .3, T.Q + .6)), kB = eBack(k01(t, T.Q + .5, T.Q + .8));
-  if (kA > 0) { anim('se', 2, 290, 1180, 520 * kA, { pop: .5 }); tag('A', 290, 560, kA, GARNET, 70); tag('BARÇA 6-1 PSG', 290, 1260, kA, GARNET, 48); tag('2017 · FROM 0-4', 290, 1345, kA, '#0b0f1e', 38, GOLD); }
+  if (kA > 0) { ctx.save(); ctx.translate(290, 900); ctx.scale(kA, kA); ctx.beginPath(); ctx.roundRect(-200, -260, 400, 360, 30); ctx.save(); ctx.clip(); ctx.drawImage(IM.slide, 140, 300, 800, 720, -200, -260, 400, 360); ctx.restore(); ctx.strokeStyle = GARNET; ctx.lineWidth = 8; ctx.stroke(); ctx.restore(); tag('A', 290, 560, kA, GARNET, 70); tag('BARÇA 6-1 PSG', 290, 1260, kA, GARNET, 48); tag('2017 · FROM 0-4', 290, 1345, kA, '#0b0f1e', 38, GOLD); }
   if (kB > 0) { ctx.save(); ctx.translate(790, 900); ctx.scale(kB, kB); ctx.fillStyle = '#0b0f1e'; ctx.strokeStyle = '#d7192d'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-200, -260, 400, 360, 30); ctx.fill(); ctx.stroke();
       ctx.font = `400 120px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('0-3', 0, -150); ctx.fillStyle = GOLD; ctx.fillText('→ 3-3', 0, -20); ctx.restore();
     tag('B', 790, 560, kB, '#d7192d', 70); tag('ISTANBUL 2005', 790, 1260, kB, '#d7192d', 48); tag('LIVERPOOL v MILAN', 790, 1345, kB, '#0b0f1e', 38, GOLD); }
   word('COMMENT A OR B 👇', 540, 1520, spring(t, T.Q + 1.2, 2, 5), '#fff', 72); }
-function chipBar(t) { }
 window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
-  const C = [[T.HOOK, hookShot], [T.FK, fkShot], [T.ST1 + .15, goal1], [T.C1, c1Shot], [T.E1, e1Shot], [T.PEN, penShot], [T.ST2 + .12, goal2], [T.E2, e2Shot], [T.LAST, lastShot], [T.LUNGE + .2, goal3], [T.CELE, celeShot], [T.MESSI, messiShot], [T.FIN, finShot], [T.Q, qShot]];
-  let f = C[0][1]; for (const [c, fn] of C) if (t >= c) f = fn; f(t);
-  grade(t); hud(t);
-  for (const [c] of C.slice(1)) whip(t, c, .12);
+  let i = 0; for (let j = 0; j < SH.length; j++) if (t >= SH[j][0]) i = j;
+  // cuts: a short directional smear into the new shot (whip), never a white flash
+  const c = SH[i][0], q = t - c, wa = i > 0 && q < .14 ? 1 - q / .14 : 0; smear(() => SH[i][1](t), wa, (i % 2 ? 1 : -1) * 90, 0);
+  grade(t); hud(t); for (const [cc] of SH.slice(1)) whip(t, cc, .1);
   ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
   CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1760, line: 'Follow for more comebacks' }); };
 if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }

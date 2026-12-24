@@ -69,3 +69,26 @@ In a scene: `spr(name, pose, x, feetY, standingHeight, {flip, rot, sq, hop, mid,
 | dave (fan) | boo, sign (blank, keep; write text in code at x 24..244, y 8..74 of 269x347), shout, whistle, phone, blown |
 | keeper (generic, never name him as a real keeper) | diveL, diveR, ready, down, blown, cry |
 | rudoni | pen, fall, celeb, run, blown, smug |
+
+## Ep70 LA REMONTADA (British Football Announcer, eleven_v4; sfx/el/ep70/)
+| file | line |
+|---|---|
+| e01.mp3 | [tense] Time's almost up, and Barcelona need a miracle! |
+| e02.mp3 | Neymar, over the free kick... |
+| e03.mp3 | [excited] Top corner! What a free kick! |
+| e04.mp3 | [laughing] Paris are still partying! |
+| e05.mp3 | [excited] Penalty! Neymar again... |
+| e06.mp3 | [shouting] He scores! |
+| e07.mp3 | But the away goal still sends Paris through! |
+| e08.mp3 | [tense] Last kick of the game, everybody forward! |
+| e09.mp3 | [shouting] Sergi Roberto! Unbelievable! |
+| e10.mp3 | [shouting] They've done it! They've done it! |
+| e11.mp3 | [excited] Messi is up with the fans! |
+| e12.mp3 | The greatest comeback in Champions League history! |
+| e13.mp3 | Greatest comeback ever? You decide! |
+| anthem_35s.mp3 | instrumental cinematic sports anthem, ticking build, choir release at 20 s (eleven_music_v2_5), 35 s |
+| trailer_boom.mp3 | cinematic trailer impact, low boom + metallic hit, long tail (8 s) |
+| slowmo_swell.mp3 | slow-motion reverse swell into silence (3 s) |
+| crowd_chant.mp3 | huge stadium crowd chanting and clapping in rhythm, drums, no words (20 s) |
+| crowd_tense.mp3 | stadium holding its breath, nervous murmur, whistles (15 s) |
+| cork_cake.mp3 | champagne cork pop + cartoon bonk + cake splat (3 s) |

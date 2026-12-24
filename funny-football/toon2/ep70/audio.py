@@ -21,7 +21,7 @@ def el(name, tempo=1.0):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(EL, name), *af, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).astype(float)
 beat = el('ep70/anthem_35s.mp3'); stems = {k: np.zeros(N) for k in ('lead', 'drums', 'bass')}
-L = min(len(beat), N); stems['lead'][:L] = beat[:L] * .9
+L = min(len(beat), N); stems['lead'][:L] = beat[:L] * 1.05
 G = [(0, .8), (T['FK'], .6)]
 for g in ('G1', 'G2', 'G3'):
     G += [(T[g] - .25, .5), (T[g] - .2, .06), (T[g] + .02, .06), (T[g] + .1, 1.0), (T[g] + 1.2, .65)]
@@ -48,6 +48,16 @@ def goal(t, big=1.0):
 def party_wreck(t): m.wahwah(t, .2)
 CUES = [
  (0.0, 'hook: champagne cork', lambda t: m.cork(t + .2, .25)),
+ (0.0, 'stadium holds its breath (bed)', lambda t: F(el('ep70/crowd_tense.mp3')[:int(5.4 * SR)] * np.linspace(1, .6, int(5.4 * SR)), t, 0, .5, .2)),
+ (T['G1'] - .05, 'goal 1: trailer boom', lambda t: F(el('ep70/trailer_boom.mp3')[:int(3.5 * SR)], t, 0, .55, .1)),
+ (T['G1'] + .4, 'crowd chant after 4-1', lambda t: F(el('ep70/crowd_chant.mp3')[:int(4.8 * SR)] * np.r_[np.linspace(0, 1, int(.4 * SR)), np.ones(int(4.0 * SR)), np.linspace(1, 0, int(.4 * SR))], t, 0, .35, .2)),
+ (T['PEN'], 'penalty: tense stadium (bed)', lambda t: F(el('ep70/crowd_tense.mp3')[int(5 * SR):int(7.1 * SR)], t, 0, .28, .2)),
+ (T['G2'] - .05, 'goal 2: trailer boom', lambda t: F(el('ep70/trailer_boom.mp3')[:int(3.5 * SR)], t, 0, .55, .1)),
+ (T['LAST'], 'last kick: tense stadium (bed)', lambda t: F(el('ep70/crowd_tense.mp3')[int(8 * SR):int(10.5 * SR)], t, 0, .55, .2)),
+ (T['G3'] - 2.2, 'slow-mo swell into the winner', lambda t: F(el('ep70/slowmo_swell.mp3')[:int(2.15 * SR)], t, 0, .7, .1)),
+ (T['G3'] - .05, 'goal 3: trailer boom (big)', lambda t: F(el('ep70/trailer_boom.mp3'), t, 0, .45, .15)),
+ (T['CELE'], 'crowd chant through the celebrations', lambda t: F(el('ep70/crowd_chant.mp3')[int(3 * SR):int(12 * SR)] * np.r_[np.linspace(0, 1, int(.5 * SR)), np.ones(int(8 * SR)), np.linspace(1, 0, int(.5 * SR))], t, 0, .4, .2)),
+ (T['FIN'] + .4, 'LA REMONTADA band: boom', lambda t: F(el('ep70/trailer_boom.mp3')[:int(3 * SR)], t, 0, .4, .2)),
  (0.3, 'champagne fizz', lambda t: F(bp(noise(1.8), 3000, 9000) * np.linspace(1, 0, len(tt(1.8))) * .3, t, .2, .3, .1)),
  (0.5, 'party horn', lambda t: m.honk(t, .14)),
  (0.0, 'clock ticking', lambda t: tick(t, 6, .12)),
@@ -63,7 +73,7 @@ CUES = [
  (T['E1'], 'cut to emery: whoosh', lambda t: m.whoosh(t, .3, .1, True, 0)),
  (T['E1'] + .2, 'emery bubble pop', lambda t: m.pop(t, .16)),
  (T['E1'] + .4, 'crowd laughs at the party', lambda t: m.crowd(t, 'laugh', 1.0, .05, .2)),
- (T['E1'] + 1.5, 'balloon pops', lambda t: (m.cork(t, .3), m.xylo_fall(t + .05, .1))),
+ (T['E1'] + 1.5, 'candles: smug party horn', lambda t: m.honk(t, .12)),
  (T['PEN'], 'referee whistle: penalty', lambda t: F(el('ref_whistle_long.mp3')[:int(1.0 * SR)], t, 0, .45, .2)),
  (T['PEN'] + .35, 'suarez tag pop', lambda t: m.pop(t, .14)),
  (T['RUN2'], 'stutter steps', lambda t: [m.squeak(t + i * .2, .06, .2) for i in range(4)]),
@@ -71,8 +81,8 @@ CUES = [
  (T['G2'] - .2, 'keeper wrong way: slide whistle', lambda t: m.slide_whistle(t, False, .4, .12)),
  (T['G2'], 'GOAL 2', lambda t: goal(t, 1.0)),
  (T['G2'] + .6, '5-5 tag pop', lambda t: m.pop(t, .16)),
- (T['E2'], 'cork bonks emery', lambda t: (m.cork(t, .3), m.clang(t + .02, .25))),
- (T['E2'] + .1, 'cake splat', lambda t: m.thump(t, .4)),
+ (T['E2'] - .08, 'cork bonks emery + cake splat', lambda t: F(el('ep70/cork_cake.mp3'), t, 0, .7, .05)),
+ (T['E2'] + .1, 'bonk sting', lambda t: m.clang(t, .18)),
  (T['E2'] + .15, 'party wrecked: wah-wah', lambda t: party_wreck(t)),
  (T['E2'] + .3, 'crowd laughs', lambda t: m.crowd(t, 'laugh', 1.2, .06, 0)),
  (T['E2'] + 1.0, 'away goal bubble', lambda t: m.pop(t, .14)),
@@ -82,7 +92,7 @@ CUES = [
  (T['CHIP'] + .05, 'ball floats: riser', lambda t: m.xylo_rise(t, .12)),
  (T['SR'], 'sergi sprint', lambda t: [m.squeak(t + i * .1, .05, .25) for i in range(8)]),
  (T['LUNGE'], 'lunge: whoosh', lambda t: m.whoosh(t, .3, .14, True, 0)),
- (T['G3'], 'GOAL 3', lambda t: goal(t, 1.4)),
+ (T['G3'], 'GOAL 3', lambda t: goal(t, 1.1)),
  (T['G3'] + .05, '6-1 stamp', lambda t: m.smack(t, .5)),
  (T['G3'] + .2, 'fireworks', lambda t: F(el('fireworks_stadium.mp3'), t, 0, .35, .3)),
  (T['SLIDE'], 'knee slide', lambda t: F(el('bellyflop_grass.mp3'), t, .2, .3, .1)),
@@ -145,7 +155,7 @@ def voice_env(depth_db, att=.08, rel=.3):
         a0, a1, b1 = t0 - att, t0, t0 + len(x) / SR; b2 = b1 + rel
         g = np.maximum(g, np.interp(k_, [a0, a1, b1, b2], [0, 1, 1, 0], left=0, right=0))
     return 10 ** (-depth_db * g / 20)
-VENV = {'music': voice_env(16), 'drums': voice_env(12), 'bass': voice_env(11), 'fx': voice_env(10), 'vox': voice_env(12)}
+VENV = {'music': voice_env(8), 'drums': voice_env(6), 'bass': voice_env(6), 'fx': voice_env(5), 'vox': voice_env(12)}  # v2 (owner: 'Voice nhạc này kia cũng cần phải hấp dẫn'): music stays present under the commentary
 class Desk70(Desk):
     def __init__(self, dur):
         super().__init__(dur); self.n = N; self.b = {k: np.zeros((2, N)) for k in self.BUS}

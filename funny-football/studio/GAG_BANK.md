@@ -401,3 +401,6 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U324 | The official's calculator still says 23 TO GO, a tag corrects it: REALLY: 9 (Ep69 v4) | running gag | M |
 | U325 | Freeze on the decisive kick in sepia with a TO BE CONTINUED arrow + REAL LIFE tag (Ep69) | ending | M |
 | U326 | BUILT FROM BRUNO: the team-mate who grabs the step first becomes the step (Ep69 v3) | visual pun | M |
+| U327 | The losing coach throws the party too early; each late goal wrecks one piece of it (champagne → cake → cork bonk → on his knees in the cake) (Ep70) | running gag | H |
+| U328 | Scoreboard that counts what is still NEEDED (NEED 3/2/1 MORE), and flips to THROUGH ON AWAY GOAL at 5-5 before the winner (Ep70) | hud counter | M |
+| U329 | Painted keyframe + film camera: one painted frame per beat, crash zoom and hit-stop on the goal, slow-mo letterbox on the winner (Ep70 v2, owner: no cut-outs) | format / style | H |

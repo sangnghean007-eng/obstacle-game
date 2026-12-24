@@ -17,4 +17,5 @@
 - The keeper's dive directions and poses in the goal shots are drawn for the cartoon; they do not claim where the real PSG keeper dived.
 - "EVEN THE KEEPER WENT UP" refers to Barcelona keeper ter Stegen going forward for the last attack (sourced above).
 - All speech bubbles and on-screen words ("QUARTER-FINALS, HERE WE COME!", "EASY!", "UH-OH", etc.) are invented gag lines.
+- The painted crowd shots, the advertising board under Messi and the fans' phones are an illustration of the celebration, not a copy of the real photo.
 - "AWAY GOAL" note: real rule in 2017 (5-5 would have sent PSG through on away goals) — shown as a fact.
