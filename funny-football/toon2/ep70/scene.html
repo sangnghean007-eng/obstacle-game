@@ -1,0 +1,302 @@
+<!doctype html><html><head><meta charset="utf-8"><title>LA REMONTADA</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../cta2.js"></script>
+<script src="vox_env.js"></script>
+<script>
+// Ep70 "LA REMONTADA" (owner 24 Dec 2026: "Làm về trận đấu ngược dòng kinh điển nào đó đi"): Barcelona 6-1 PSG, Camp Nou, Wed 8 Mar 2017 (first leg PSG 4-0, Tue 14 Feb 2017).
+// REAL: 3-1 at 88' (Cavani's away goal 62'), Neymar free kick 88', Neymar penalty 90+1 (foul on Suárez), Sergi Roberto 90+5 from Neymar's lofted ball, 6-5 on aggregate; Messi on the advertising boards;
+// 96,290 fans; Emery was PSG coach. INVENTED (cartoon): Emery's touchline party (hat, champagne, cake), the cork, every speech bubble; the keeper is an original generic keeper.
+// Art: ElevenLabs drawn frames (cast/r70), stadium + touchline plates: Canva; goal plate: cast/r68/bg/goal.jpg.
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d'); window.ctx = ctx;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIn = k => clamp(k) ** 2;
+const eIO = k => { k = clamp(k); return k * k * (3 - 2 * k); }, eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+const k01 = (t, a, b) => clamp((t - a) / (b - a)), decay = (t, a, f = 9, d = 6) => t >= a ? Math.exp(-(t - a) * d) * Math.sin((t - a) * f * 6.2832) : 0;
+const FONT = '"Bangers","Impact",sans-serif', INK = '#15110d', GOLD = '#ffcf3a', SKY = '#75aadb', RED = '#e0322a';
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+const LIGHTS = {
+  night: { top: 'rgba(170,200,255,.16)', bot: 'rgba(10,20,40,.30)', rim: 'rgba(220,235,255,.9)', rdx: 6, rdy: 5, ao: 'rgba(5,15,10,.45)' },
+  dusk:  { top: 'rgba(255,190,120,.18)', bot: 'rgba(40,16,10,.30)', rim: 'rgba(255,190,110,.9)', rdx: -6, rdy: 5, ao: 'rgba(20,10,5,.45)' },
+  gold:  { top: 'rgba(255,230,150,.18)', bot: 'rgba(60,30,60,.25)', rim: 'rgba(255,225,140,.95)', rdx: 0, rdy: 7, ao: 'rgba(30,10,20,.4)' } };
+const LIT = {};
+function lit(k) { const L = window.__L || 'night', key = k + '|' + L; if (LIT[key]) return LIT[key]; const im = IM[k]; if (!im) return null; const lt = LIGHTS[L];
+  const w = im.width, h = im.height, mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+  const [c, g] = mk(); g.drawImage(im, 0, 0);
+  g.globalCompositeOperation = 'source-atop'; const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, lt.top); gr.addColorStop(.55, 'rgba(0,0,0,0)'); gr.addColorStop(1, lt.bot); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const ao = g.createLinearGradient(0, h * .84, 0, h); ao.addColorStop(0, 'rgba(0,0,0,0)'); ao.addColorStop(1, lt.ao); g.fillStyle = ao; g.fillRect(0, h * .8, w, h * .2);
+  const [e, eg] = mk(); eg.drawImage(im, 0, 0); eg.globalCompositeOperation = 'source-in'; eg.fillStyle = lt.rim; eg.fillRect(0, 0, w, h);
+  eg.globalCompositeOperation = 'destination-out'; eg.drawImage(im, lt.rdx, lt.rdy);
+  g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .7; g.drawImage(e, 0, 0); g.globalAlpha = 1;
+  return LIT[key] = c; }
+function cshadow(x, y, w, a = .5) { ctx.save(); ctx.translate(x, y); ctx.scale(1, .18); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, w); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.6, `rgba(0,0,0,${a * .45})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, w, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+const HORIZON = 1010;
+// Canva plate (v4, owner 24 Dec: "tận dụng Canva"): a packed yellow-blue stand with the green away end, pans with the action (mirrored tiles, no text in it)
+function sidePlate(t, scroll) { const im = IM.bg_side, h = 2000, w = h * im.width / im.height, top = -320, per = 2 * w; let x = -((scroll * .55 + 600) % per);
+  for (let k = 0; k < 3; k++) { const x0 = x + k * per; ctx.drawImage(im, x0, top, w, h); ctx.save(); ctx.translate(x0 + 2 * w, top); ctx.scale(-1, 1); ctx.drawImage(im, 0, 0, w, h); ctx.restore(); }
+  ctx.drawImage(im, 0, im.height - 4, im.width, 4, 0, top + h - 2, W, H - top - h + 4); }
+function stadium(t, key, scroll = 0, o = {}) { if (IM.bg_side) return sidePlate(t, scroll); const th = THEMES[key];
+  const g = ctx.createLinearGradient(0, 0, 0, 520); g.addColorStop(0, th.s0); g.addColorStop(1, th.s1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, HORIZON);
+  // roof + floodlights
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.moveTo(0, 300); ctx.quadraticCurveTo(540, 210, W, 300); ctx.lineTo(W, 330); ctx.quadraticCurveTo(540, 245, 0, 330); ctx.fill();
+  for (let i = 0; i < 4; i++) { const lx = 120 + i * 280, ly = 250 - (i === 1 || i === 2 ? 30 : 0), fl = .85 + .15 * Math.sin(t * 7 + i * 3);
+    const lg = ctx.createRadialGradient(lx, ly, 4, lx, ly, 260); lg.addColorStop(0, `rgba(255,255,240,${.9 * fl})`); lg.addColorStop(.12, `rgba(255,250,220,${.35 * fl})`); lg.addColorStop(1, 'rgba(255,250,220,0)'); ctx.fillStyle = lg; ctx.fillRect(lx - 260, ly - 260, 520, 520);
+    ctx.fillStyle = '#fff'; ctx.fillRect(lx - 36, ly - 8, 72, 16); }
+  // crowd (parallax, bouncing)
+  const cc = crowdCanvas(key), off = ((scroll * .35) % 1080 + 1080) % 1080, jump = Math.abs(Math.sin(t * 6)) * 6 * (o.hype ?? 1);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 330, W, HORIZON - 380); ctx.clip(); ctx.drawImage(cc, -off, 350 - jump, 2160, 560); ctx.drawImage(cc, 2160 - off, 350 - jump, 2160, 560); ctx.restore();
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(0, 330, W, HORIZON - 380);
+  if (o.flash) for (let i = 0; i < 18; i++) { if (rnd(i + Math.floor(t * 12) * 31) > .7) { ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(rnd(i * 7 + Math.floor(t * 12)) * W, 380 + rnd(i * 3) * 500, 4, 0, 7); ctx.fill(); } }
+  // ad boards
+  const ao = ((scroll * .7) % 360 + 360) % 360; for (let i = -1; i < 5; i++) { ctx.fillStyle = th.ad[(i + 3) % 3]; ctx.fillRect(i * 360 - ao, HORIZON - 52, 356, 52); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = `400 34px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ADS[(i + 4) % ADS.length], i * 360 - ao + 178, HORIZON - 25); }
+  ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(0, HORIZON - 4, W, 4);
+  // pitch: perspective mowing stripes that slide with the run
+  const pg = ctx.createLinearGradient(0, HORIZON, 0, H); pg.addColorStop(0, th.pitch[1]); pg.addColorStop(1, th.pitch[0]); ctx.fillStyle = pg; ctx.fillRect(0, HORIZON, W, H - HORIZON);
+  const so = ((scroll) % 240 + 240) % 240; ctx.fillStyle = 'rgba(255,255,255,.07)';
+  for (let i = -6; i < 10; i += 2) { const x0 = 540 + (i * 120 - so - 540) * .55, x1 = x0 + 66, b0 = 540 + (i * 120 - so - 540) * 1.9, b1 = b0 + 228; ctx.beginPath(); ctx.moveTo(x0, HORIZON); ctx.lineTo(x1, HORIZON); ctx.lineTo(b1, H); ctx.lineTo(b0, H); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, HORIZON + 70); ctx.lineTo(W, HORIZON + 70); ctx.stroke();
+  }
+// floodlight bloom + grain + vignette; foreground crowd heads parallax
+let GRAIN = null; function grade(t) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const L = window.__L, tint = { night: 'rgba(90,130,255,.30)', dusk: 'rgba(255,140,60,.30)', gold: 'rgba(255,200,90,.32)' }[L]; ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = tint; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over'; const v = ctx.createRadialGradient(540, 900, 420, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  if (!GRAIN) { GRAIN = document.createElement('canvas'); GRAIN.width = GRAIN.height = 256; const g = GRAIN.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const n = 128 + (rnd(i * .37) - .5) * 120; d.data[i] = d.data[i + 1] = d.data[i + 2] = n; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }
+  const f = Math.floor(t * 24); ctx.globalAlpha = .05; ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = ctx.createPattern(GRAIN, 'repeat'); ctx.translate(-(rnd(f) * 256), -(rnd(f + 1) * 256)); ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore(); }
+function fgHeads(t, scroll = 0, col = '#0a0d18') { ctx.save(); ctx.fillStyle = col; const off = ((scroll * 1.3) % 200 + 200) % 200;
+  for (let i = -1; i < 8; i++) { const x = i * 200 - off + 60 * rnd(i + 40), y = H - 40 + 14 * Math.sin(t * 5 + i), r = 70 + 20 * rnd(i + 3); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.fillRect(x - r * 1.3, y + r * .5, r * 2.6, 200); } ctx.restore(); }
+function cam(t, t0, t1, z0 = 1.02, z1 = 1.08, fx = 540, fy = 1200) { const q = eIO(k01(t, t0, t1)), z = lerp(z0, z1, q), dx = 7 * Math.sin(t * .9 + t0) + 3 * Math.sin(t * 2.3), dy = 6 * Math.sin(t * .7 + 1.3 * t0);
+  ctx.translate(fx + dx, fy + dy); ctx.scale(z, z); ctx.translate(-fx, -fy); }
+function speedLines(t, a = .5) { ctx.save(); for (let i = 0; i < 16; i++) { const y = 1080 + rnd(i) * 700, x = W - ((t * 2600 + rnd(i + 5) * W) % (W + 400)); ctx.fillStyle = `rgba(255,255,255,${a * rnd(i + 9)})`; ctx.fillRect(x, y, 160 + 200 * rnd(i + 2), 4); } ctx.restore(); }
+function dust(t, x, y, t0, n = 6) { for (let i = 0; i < n; i++) { const q = ((t - t0) * 1.6 + i / n) % 1; ctx.fillStyle = `rgba(220,240,200,${(1 - q) * .45})`; ctx.beginPath(); ctx.arc(x - q * 140 - i * 6, y - q * 40 * rnd(i), 8 + q * 22, 0, 7); ctx.fill(); } }
+function confetti(t, t0, n = 70) { if (t < t0) return; for (let i = 0; i < n; i++) { const q = (t - t0) * (.25 + .2 * rnd(i)) + rnd(i + 3), y = (q % 1) * (H + 100) - 50, x = rnd(i + 7) * W + 40 * Math.sin(t * 2 + i);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * 4 + i); ctx.fillStyle = ['#ffd200', '#1d3f9a', '#ffd23f'][i % 3]; ctx.fillRect(-8, -4, 16, 8); ctx.restore(); } }
+function word(s, x, y, k, col, size, rot = -.05) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = size / 6; ctx.strokeStyle = '#fff'; ctx.strokeText(s, 0, 0); ctx.lineWidth = size / 16; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); }
+function band(s, y, k, col = GOLD, size = 92) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k * 2); ctx.fillStyle = 'rgba(8,10,22,.78)'; ctx.fillRect(0, y - size * .85, W, size * 1.7); ctx.restore(); word(s, 540, y, k, col, size, -.025); }
+function tag(s, x, y, k, col, size = 54, fg = '#fff') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`;
+  const tw = ctx.measureText(s).width + 44; ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-tw / 2, -size * .7, tw, size * 1.4, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 4); ctx.restore(); }
+function bubble(txt, x, y, k, t, col = INK, size = 66, tail = -1) { if (k <= 0) return; ctx.save(); ctx.translate(x, y + Math.sin(t * 14) * 3); const e = eBack(k); ctx.scale(e, e); ctx.rotate(-.03);
+  ctx.font = `400 ${size}px ${FONT}`; const w = ctx.measureText(txt).width + 64, h = size * 1.55;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 38); ctx.moveTo(tail * 30, h / 2 - 4); ctx.lineTo(tail * 70, h / 2 + 46); ctx.lineTo(tail * -8, h / 2 - 4); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.fillRect(Math.min(tail * 30, tail * -8) - 2, h / 2 - 10, 42, 10); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 4); ctx.restore(); }
+function board(l1, l2, x, y, k, col = '#ffd23f') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k); ctx.scale(e, e); ctx.fillStyle = '#0b0f1e'; ctx.strokeStyle = '#2b3350'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-300, -100, 600, 200, 20); ctx.fill(); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 46px ${FONT}`; ctx.fillStyle = '#cfd8ff'; ctx.fillText(l1, 0, -46); ctx.font = `400 92px ${FONT}`; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 18; ctx.fillText(l2, 0, 34); ctx.restore(); }
+function flash(t, t0, d = .18, col = '255,255,255') { const q = t - t0; if (q < 0 || q > d) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(${col},${1 - q / d})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function whip(t, t0, d = .22) { const q = (t - t0) / d; if (q < -1 || q > 1) return; const a = 1 - Math.abs(q); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(255,255,255,${.5 * a * rnd(i)})`; ctx.fillRect(0, rnd(i + 3) * H, W, 3 + rnd(i + 1) * 26); } ctx.fillStyle = `rgba(10,14,30,${.5 * a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function livePill(t) { if (t >= DURATION - 2.6) return; const V = window.VOX || [], v = V[Math.floor(t * 30)] || 0; ctx.save(); ctx.translate(655, 195); ctx.fillStyle = 'rgba(8,10,22,.8)'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(-150, -38, 300, 76, 38); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = v > .05 ? '#ff3b30' : '#6a2020'; ctx.beginPath(); ctx.arc(-118, 0, 12, 0, 7); ctx.fill(); ctx.font = `400 34px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('LIVE', -96, 2);
+  ctx.fillStyle = GOLD; for (let i = 0; i < 9; i++) { const a = v * (.45 + .55 * Math.abs(Math.sin(t * 23 + i * 1.7))), bh = 6 + 50 * a; ctx.fillRect(-8 + i * 16, -bh / 2, 10, bh); } ctx.restore(); }
+function fireworks(t, t0) { if (t < t0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let b = 0; b < 7; b++) { const st = t0 + b * .45 + rnd(b) * .3, q = t - st; if (q < 0 || q > 1.4) continue;
+  const cx = 140 + rnd(b + 3) * 800, cy = 230 + rnd(b + 7) * 380, col = ['255,210,80', '120,190,255', '255,255,255', '255,120,120'][b % 4], R = 220 * eOut(q / .8);
+  for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R + 60 * q * q; ctx.fillStyle = `rgba(${col},${clamp(1.2 - q)})`; ctx.beginPath(); ctx.arc(x, y, 7 * (1 - q / 1.6), 0, 7); ctx.fill(); } } ctx.restore(); }
+function goalFrame(x, y, s, t, tg) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); const sh = t >= tg ? 10 * decay(t, tg, 4, 5) : 0; ctx.translate(sh, 0);
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(-200 + i * 36, -330); ctx.lineTo(-170 + i * 30, 40); ctx.stroke(); } for (let j = 0; j < 9; j++) { ctx.beginPath(); ctx.moveTo(-200, -330 + j * 42); ctx.lineTo(220, -330 + j * 42); ctx.stroke(); }
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-220, 60); ctx.lineTo(-220, -350); ctx.lineTo(240, -350); ctx.lineTo(240, 60); ctx.stroke(); ctx.restore(); }
+function ball(x, y, r, t) { ctx.save(); ctx.translate(x, y); ctx.rotate(t * 12); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK;
+  for (let i = 0; i < 5; i++) { const a = i * 1.2566; ctx.beginPath(); ctx.arc(Math.cos(a) * r * .62, Math.sin(a) * r * .62, r * .2, 0, 7); ctx.fill(); } ctx.beginPath(); ctx.arc(0, 0, r * .24, 0, 7); ctx.fill(); ctx.restore(); }
+// ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
+// v3 (owner 23 Dec: "Trận đấu thì không kể đầy đủ / Nhân vật thì quá ít / Cao trào cùng câu chuyện còn quá đơn giản"):
+// hook at 1-1, REWIND to Al-Ghamdi 9' and Toney's penalty 59', the brag, the entrance, the foul + referee, a longer stand-off (taunts, the eyes), the penalty,
+// calm down, Mané's knee slide, the lift with team-mates, and the mini gangsta asking for a selfie.
+const ADS = ['SUPER CUP', 'KUWAIT CITY', 'FINAL', 'SUPER CUP', 'KUWAIT CITY'];
+const THEMES = { kw: { s0: '#050a1a', s1: '#16284a', stand: '#0e1828', ad: ['#0d7a3e', '#1d3f9a', '#c79a00'], pitch: ['#2f8f3a', '#2a8034'], fans: ['#0d7a3e', '#fff', '#ffd200', '#1d3f9a', '#0d7a3e', '#fff'] } };
+const CROWD = {};
+function crowdCanvas(key) { if (CROWD[key]) return CROWD[key]; const th = THEMES[key], c = document.createElement('canvas'); c.width = 2160; c.height = 560; const g = c.getContext('2d');
+  g.fillStyle = th.stand; g.fillRect(0, 0, 2160, 560);
+  for (let row = 0; row < 14; row++) { const y = 30 + row * 38; g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, y + 22, 2160, 6);
+    for (let i = 0; i < 120; i++) { const x = i * 18 + (row % 2) * 9 + rnd(row * 200 + i) * 6, col = (i < 60 ? ['#0d7a3e', '#fff', '#0d7a3e'] : ['#ffd200', '#1d3f9a', '#ffd200'])[Math.floor(rnd(row * 300 + i) * 3)];
+      g.fillStyle = col; g.beginPath(); g.ellipse(x, y + 14, 7, 9, 0, 0, 7); g.fill(); g.fillStyle = '#c99a72'; g.beginPath(); g.arc(x, y + 2, 5, 0, 7); g.fill(); } }
+  for (let i = 0; i < 9; i++) { const x = 120 + i * 240, y = 90 + rnd(i + 900) * 300, a = i < 4; g.fillStyle = a ? '#0d7a3e' : '#ffd200'; g.fillRect(x, y, 120, 46); g.fillStyle = a ? '#fff' : '#1d3f9a'; g.fillRect(x, y + 15, 120, 16); }
+  return CROWD[key] = c; }
+
+// ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
+// HOOK: Canva stadium clip, the giant screen reads 992 · five LEVELS, one boss each, every beaten boss = one goal on the counter · FIN: the shot for 1,000 freezes · Q + CTA
+const T = { HOOK: 0, FK: 3.3, ST1: 5.0, G1: 5.6, C1: 6.4, E1: 8.4, PEN: 11.0, RUN2: 11.9, ST2: 12.75, G2: 13.2, E2: 14.7, LAST: 17.3, CHIP: 18.1, SR: 18.7, LUNGE: 19.55, G3: 20.0,
+  CELE: 21.0, SLIDE: 21.9, MESSI: 24.6, FIN: 27.0, Q: 30.2, END: 35.0 };
+window.T = T; window.DURATION = T.END;
+const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
+const jobs = [];
+for (const s of ['ny', 'se', 'km']) for (let i = 1; i <= 8; i++) jobs.push(load(`${s}${i}`, `../cast/r70/f_${s}/0${i}.png`));
+jobs.push(load('bg_wide', '../cast/r70/bg/wide.jpg'), load('bg_dug', '../cast/r70/bg/dug.jpg'), load('bg_goal', '../cast/r68/bg/goal.jpg'));
+{ const f = new FontFace('Bangers', 'url(../fonts/bangers.woff2)'); document.fonts.add(f); jobs.push(f.load().catch(() => null)); }
+window.CAST_READY = Promise.all([...jobs]).then(() => document.fonts.load('40px Bangers'));
+const GY = 1760;
+const HITS = () => [T.G1, T.G2, T.G3];
+function anim(set, f, x, y, h, o = {}) { const n = 8, t = window.__T || 0; let i = Math.floor(f), q = f - i;
+  if (o.loop) i = ((i % n) + n) % n; else { if (i >= n - 1) { i = n - 1; q = 0; } if (i < 0) { i = 0; q = 0; } }
+  const j = o.loop ? (i + 1) % n : Math.min(n - 1, i + 1), A = lit(set + (i + 1)); if (!A) return; const w = h * A.width / A.height;
+  let jig = 0; for (const ti of HITS()) jig += Math.abs(decay(t, ti, 3, 5)) * (t >= ti ? 1 : 0);
+  const pop = (o.pop ?? 1) * Math.exp(-q * 7) * Math.cos(q * 14) * .05, br = Math.sin(t * 3 + x * .01) * .012 * (o.breath ?? 1);
+  const sy = 1 + pop + br - .05 * jig * Math.cos(t * 30), sx = 1 - pop * .7 - br * .5 + .04 * jig * Math.cos(t * 30), dir = o.flip ? -1 : 1;
+  if (!o.noshadow) cshadow(x + (o.shx || 0), y - 4, w * .34 * (o.sw ?? 1), o.sha ?? .5);
+  const draw = (im, a, dx = 0) => { ctx.save(); ctx.translate(x + dx, y + (o.dy || 0)); ctx.rotate(o.rot || 0); ctx.scale(dir * sx * (o.sx || 1), sy * (o.sy || 1)); ctx.globalAlpha *= a * (o.a ?? 1);
+    if (o.tint) ctx.filter = o.tint; ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore(); };
+  if (o.trail) for (let k = 3; k >= 1; k--) draw(A, .13 * (4 - k) / 3, -dir * k * o.trail);
+  draw(A, 1); const mix = o.mix ?? .35;
+  if (j !== i && mix > 0 && q > 1 - mix) { const B = lit(set + (j + 1)); if (B) draw(B, eIO((q - (1 - mix)) / mix) * .9); } }
+// frame position from a key list [[time, frame], ...] (linear between keys)
+function fk(t, K) { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return lerp(K[i - 1][1], K[i][1], (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0])); return K[K.length - 1][1]; }
+const spring = (t, t0, f = 3, d = 6) => t < t0 ? 0 : 1 - Math.exp(-(t - t0) * d) * Math.cos((t - t0) * f * 6.2832);
+
+// ---------------------------------------------------------------- sets
+function plate(k, t, z0 = 1.0, z1 = 1.08, t0 = 0, t1 = 1, px = 0, py = 0, filt) { const im = IM['bg_' + k]; if (!im) { ctx.fillStyle = '#081020'; ctx.fillRect(0, 0, W, H); return; }
+  const z = lerp(z0, z1, eIO(k01(t, t0, t1))); ctx.save(); ctx.translate(540 + px, 960 + py); ctx.scale(z, z); if (filt) ctx.filter = filt; ctx.drawImage(im, -W / 2 - 30, -H / 2 - 30, W + 60, H + 60); ctx.restore(); }
+function lasers(t, cols, a = .35) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 7; i++) { const x0 = i % 2 ? -60 : W + 60, ang = (i % 2 ? .25 : Math.PI - .25) + .35 * Math.sin(t * 1.7 + i * 1.3), c = cols[i % cols.length];
+  ctx.strokeStyle = `rgba(${c},${a})`; ctx.lineWidth = 6 + 4 * rnd(i); ctx.beginPath(); ctx.moveTo(x0, 300 + i * 70); ctx.lineTo(x0 + Math.cos(ang) * 1800, 300 + i * 70 + Math.sin(ang) * 1800); ctx.stroke(); } ctx.restore(); }
+function haze(t, col = '160,140,255', a = .18, y0 = 1250) { ctx.save(); for (let i = 0; i < 9; i++) { const x = ((rnd(i) * W + t * (20 + 30 * rnd(i + 2))) % (W + 600)) - 300, y = y0 + rnd(i + 5) * 500, r = 260 + 200 * rnd(i + 9);
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); } ctx.restore(); }
+function beam(x, a = .5) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createLinearGradient(x, 0, x, GY); g.addColorStop(0, `rgba(255,220,130,${a * .1})`); g.addColorStop(1, `rgba(255,210,110,${a})`); ctx.fillStyle = g;
+  ctx.beginPath(); ctx.moveTo(x - 70, 0); ctx.lineTo(x + 70, 0); ctx.lineTo(x + 380, GY + 40); ctx.lineTo(x - 380, GY + 40); ctx.fill(); ctx.restore(); }
+// money rain: bills printed with the 2025 final score (Al-Ahli won it on penalties) - the crew's swagger
+function money(t, t0, n = 26) { if (t < t0) return; for (let i = 0; i < n; i++) { const q = (t - t0) * (.35 + .25 * rnd(i)) + rnd(i + 3), y = (q % 1.2) * (H + 200) - 150, x = rnd(i + 7) * W + 60 * Math.sin(t * 2 + i);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * (1 + rnd(i)) + i); ctx.scale(1, Math.cos(t * 4 + i)); ctx.fillStyle = '#6fbf5a'; ctx.strokeStyle = '#1d4a1a'; ctx.lineWidth = 3; ctx.fillRect(-46, -24, 92, 48); ctx.strokeRect(-46, -24, 92, 48);
+  ctx.fillStyle = '#1d4a1a'; ctx.font = `400 26px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('5-3', 0, 2); ctx.restore(); } }
+function chainBits(t, t0, x, y) { if (t < t0) return; for (let i = 0; i < 12; i++) { const q = t - t0, vx = (rnd(i) - .5) * 600, vy = -500 - 400 * rnd(i + 3), px = x + vx * q, py = y + vy * q + 1500 * q * q;
+  if (py > GY + 20) continue; ctx.save(); ctx.translate(px, py); ctx.rotate(q * 10 + i); ctx.strokeStyle = '#ffcf3a'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(0, 0, 16, 10, 0, 0, 7); ctx.stroke(); ctx.restore(); } }
+function shades(t, t0, x, y) { if (t < t0) return; const q = t - t0, py = Math.min(GY - 10, y + 300 * q + 1600 * q * q), rot = Math.min(q * 9, 2.6); ctx.save(); ctx.translate(x + 120 * q, py); ctx.rotate(rot);
+  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.ellipse(-26, 0, 24, 15, 0, 0, 7); ctx.ellipse(26, 0, 24, 15, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#111'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-4, -4); ctx.lineTo(4, -4); ctx.stroke(); ctx.restore(); }
+function tears(t, x, y, n = 6) { for (let i = 0; i < n; i++) { const q = (t * 1.6 + i / n) % 1, s = i % 2 ? 1 : -1; ctx.fillStyle = `rgba(120,200,255,${1 - q})`; ctx.beginPath(); ctx.arc(x + s * (20 + 90 * q), y - 20 + 160 * q * q - 60 * q, 9, 0, 7); ctx.fill(); } }
+function sweat(t, x, y) { for (let i = 0; i < 3; i++) { const q = (t * 1.3 + i / 3) % 1; ctx.fillStyle = `rgba(160,220,255,${1 - q})`; ctx.beginPath(); ctx.ellipse(x + (i - 1) * 40, y + q * 80, 8, 12, 0, 0, 7); ctx.fill(); } }
+function grassBurst(t, t0, x, y) { if (t < t0 || t > t0 + .8) return; for (let i = 0; i < 18; i++) { const q = t - t0, vx = (rnd(i) - .3) * 700, vy = -300 - 300 * rnd(i + 1); ctx.fillStyle = `rgba(90,170,60,${1 - q / .8})`;
+  ctx.save(); ctx.translate(x + vx * q, y + vy * q + 1200 * q * q); ctx.rotate(i); ctx.fillRect(-8, -3, 16, 6); ctx.restore(); } }
+function speed(t, a = .45, dir = 1) { ctx.save(); for (let i = 0; i < 18; i++) { const y = 400 + rnd(i) * 1300, x = dir > 0 ? W - ((t * 2800 + rnd(i + 5) * W) % (W + 500)) : ((t * 2800 + rnd(i + 5) * W) % (W + 500)) - 400;
+  ctx.fillStyle = `rgba(255,255,255,${a * rnd(i + 9)})`; ctx.fillRect(x, y, 180 + 240 * rnd(i + 2), 4); } ctx.restore(); }
+function stamp(s, x, y, t, t0, col = '#e0322a', size = 130, rot = -.12) { const q = t - t0; if (q < 0) return; const k = q < .12 ? 2.4 - 1.4 * q / .12 : 1 + .04 * decay(t, t0 + .12, 4, 6); ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
+  ctx.globalAlpha = clamp(q / .08); ctx.font = `400 ${size}px ${FONT}`; const tw = ctx.measureText(s).width + 60; ctx.strokeStyle = col; ctx.lineWidth = 12; ctx.strokeRect(-tw / 2, -size * .62, tw, size * 1.24);
+  ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 6); ctx.restore(); }
+// SWAG METER: the running gag. Green while the crew brags, drains at the penalty, refills gold for the real one.
+// ---------------------------------------------------------------- HUD: the goal counter (the running gag: it climbs, gets stolen, gets "recalculated", climbs again)
+function flight(t, t0, t1, x0, y0, x1, y1, lift = 200, r0 = 26, r1 = 26) { if (t < t0 || t > t1) return; const k = (t - t0) / (t1 - t0);
+  for (let j = 3; j >= 1; j--) { const kk = Math.max(0, k - j * .05), x = lerp(x0, x1, kk), y = lerp(y0, y1, kk) - lift * 4 * kk * (1 - kk); ctx.fillStyle = `rgba(255,255,255,${.12 * (4 - j)})`; ctx.beginPath(); ctx.arc(x, y, lerp(r0, r1, kk), 0, 7); ctx.fill(); }
+  ball(lerp(x0, x1, k), lerp(y0, y1, k) - lift * 4 * k * (1 - k), lerp(r0, r1, k), t); }
+function mic(x, y, rot, s = 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.fillStyle = '#222'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(-9, 0, 18, 70, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#555'; ctx.beginPath(); ctx.arc(0, -6, 20, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function mics(t, t0, x, y) { if (t < t0) return; const q = t - t0; for (let i = 0; i < 5; i++) { const vx = (rnd(i + 11) - .5) * 900, vy = -900 - 500 * rnd(i + 4); mic(x + vx * q, y + vy * q + 2200 * q * q, q * (8 + i), 1.2); } }
+function camFlashes(t, a = 1) { for (let i = 0; i < 14; i++) { const ph = Math.floor(t * 9 + rnd(i) * 9); if (rnd(i * 13 + ph) > .78) { const x = rnd(i * 7 + 1) < .5 ? 40 + rnd(i + ph) * 170 : 870 + rnd(i + ph) * 170, y = 520 + rnd(i * 3 + ph) * 560;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, 70); g.addColorStop(0, `rgba(255,255,255,${.95 * a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - 70, y - 70, 140, 140); } } }
+function stars(t, x, y, r = 70) { for (let i = 0; i < 4; i++) { const a = t * 5 + i * 1.57; ctx.save(); ctx.translate(x + Math.cos(a) * r, y + Math.sin(a) * r * .35); ctx.rotate(t * 6); ctx.fillStyle = GOLD; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.beginPath(); for (let k = 0; k < 10; k++) { const rr = k % 2 ? 9 : 22; ctx.lineTo(Math.cos(k * .628) * rr, Math.sin(k * .628) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); } }
+function lcd(s, x, y, size, col = '#7dff9a', a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = size * .3; ctx.fillText(s, x, y); ctx.shadowBlur = 0; ctx.globalAlpha = a * .25; ctx.fillStyle = '#000';
+  for (let yy = y - size * .6; yy < y + size * .6; yy += 6) ctx.fillRect(x - size * 2.5, yy, size * 5, 2); ctx.restore(); }
+function glare(t, x, y, a) { if (a <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const R = 900 * a; const g = ctx.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(255,240,170,${.95 * a})`); g.addColorStop(.25, `rgba(255,210,90,${.45 * a})`); g.addColorStop(1, 'rgba(255,200,80,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.translate(x, y); ctx.rotate(t * .8); for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); ctx.fillStyle = `rgba(255,235,150,${.22 * a})`; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(1400, -60); ctx.lineTo(1400, 60); ctx.fill(); } ctx.restore(); }
+// ---------------------------------------------------------------- Ep70 sets
+const NAVY = '#0f1f4d', GARNET = '#a50044', BLAU = '#1d4fb8';
+const goals = t => (t >= T.G1) + (t >= T.G2) + (t >= T.G3);
+function clockStr(t) { if (t >= T.MESSI) return 'FULL TIME'; const s = Math.floor(fk(t, [[0, 87 * 60 + 40], [T.G1, 88 * 60 + 2], [T.PEN, 90 * 60 + 30], [T.G2, 91 * 60 + 5], [T.LAST, 94 * 60 + 40], [T.G3, 95 * 60], [T.MESSI, 95 * 60 + 20]]));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+function hud(t) { if (t >= T.Q) return; const a = eOut(k01(t, .05, .35)), b = 3 + goals(t), last = [T.G1, T.G2, T.G3].filter(g => t >= g).pop(), pk = last ? 1 + .45 * Math.exp(-(t - last) * 5) * Math.abs(Math.cos((t - last) * 14)) : 1;
+  ctx.save(); ctx.translate(540, lerp(40, 175, a)); ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgba(8,10,22,.9)'; ctx.strokeStyle = GOLD; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-480, -95, 960, 190, 28); ctx.fill(); ctx.stroke();
+  // badges as plain colour chips (no logos)
+  for (const [x, c1, c2] of [[-420, BLAU, GARNET], [420, NAVY, '#d7192d']]) { ctx.save(); ctx.translate(x, -28); ctx.beginPath(); ctx.roundRect(-34, -34, 68, 68, 12); ctx.clip(); for (let i = 0; i < 5; i++) { ctx.fillStyle = i % 2 ? c2 : c1; ctx.fillRect(-34 + i * 14, -34, 14, 68); } ctx.restore(); }
+  ctx.textBaseline = 'middle'; ctx.font = `400 62px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('BARÇA', -370, -26); ctx.textAlign = 'right'; ctx.fillText('PSG', 370, -26);
+  ctx.save(); ctx.translate(0, -26); ctx.scale(pk, pk); ctx.font = `400 104px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = GOLD; ctx.shadowColor = GOLD; ctx.shadowBlur = 18; ctx.fillText(`${b} - 1`, 0, 6); ctx.restore();
+  const need = 6 - b, line = need > 0 ? `AGG ${b}-5 · NEED ${need} MORE` : 'AGG 6-5 · BARÇA THROUGH!';
+  ctx.font = `400 42px ${FONT}`; ctx.fillStyle = need > 0 ? (b === 5 ? '#ff8a7a' : '#cfd8ff') : '#3ddc84'; ctx.textAlign = 'center'; ctx.fillText(b === 5 && t < T.G3 ? 'AGG 5-5 · PSG THROUGH ON AWAY GOAL' : line, 0, 52);
+  const cs = clockStr(t); ctx.font = `400 40px ${FONT}`; const cw = ctx.measureText(cs).width + 36; ctx.fillStyle = t >= T.LAST && t < T.G3 ? '#e0322a' : '#20283f'; ctx.beginPath(); ctx.roundRect(-cw / 2, 100, cw, 56, 14); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(cs, 0, 130);
+  ctx.restore(); }
+// ------------------------------------------- cameras
+function sideCam(cx, z = 1, cy = 1300) { const hw = 540 / z; cx = clamp(cx, hw, 3840 - hw); ctx.translate(540, 1300); ctx.scale(z, z); ctx.translate(-cx, -cy); ctx.drawImage(IM.bg_wide, 0, 0, 3840, 1920); }
+function dugCam(t, t0, t1, z0 = 1, z1 = 1.07) { const z = lerp(z0, z1, eIO(k01(t, t0, t1))); ctx.translate(540, 1300); ctx.scale(z, z); ctx.translate(-540, -1300); ctx.drawImage(IM.bg_dug, 0, 0, 1080, 1912); ctx.fillStyle = '#5c9e2a'; ctx.fillRect(0, 1900, 1080, 40); }
+function shake(t, t0, a = 18) { if (t < t0) return; const d = decay(t, t0, 5, 6) * a; ctx.translate(d, d * .6); }
+// ------------------------------------------- party props (the running gag: Emery's early party gets wrecked goal by goal)
+function bunting(t, fallen = 0) { ctx.save(); const cols = ['#d7192d', '#fff', NAVY, GOLD]; for (let i = 0; i < 13; i++) { const u = i / 12, x = lerp(-20, 1100, u), sag = 70 * Math.sin(u * Math.PI);
+    let y = 470 + sag + Math.sin(t * 3 + i) * 4; const fx = fallen * (u * 900) * u; y += fx; ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 2.4 + i) * .12 + fallen * u * .9); ctx.fillStyle = cols[i % 4]; ctx.strokeStyle = INK; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(-34, 0); ctx.lineTo(34, 0); ctx.lineTo(0, 64); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); }
+  ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); for (let i = 0; i <= 24; i++) { const u = i / 24; ctx.lineTo(lerp(-20, 1100, u), 470 + 70 * Math.sin(u * Math.PI) + fallen * (u * 900) * u); } ctx.stroke();
+  if (!fallen) { ctx.font = `400 58px ${FONT}`; ctx.textAlign = 'center'; ctx.lineWidth = 10; ctx.strokeStyle = INK; ctx.strokeText('QUARTER-FINALS PARTY!', 540, 640); ctx.fillStyle = GOLD; ctx.fillText('QUARTER-FINALS PARTY!', 540, 640); }
+  ctx.restore(); }
+function balloon(x, y, r, col, t, s = 1) { if (s <= 0) return; ctx.save(); ctx.translate(x + Math.sin(t * 2 + x) * 8, y + Math.cos(t * 1.7 + x) * 6); ctx.strokeStyle = '#ddd'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, r * s); ctx.quadraticCurveTo(14, r + 120, 0, r + 260); ctx.stroke();
+  ctx.scale(s, s * (2 - s)); ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(0, 0, r * .85, r, 0, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.beginPath(); ctx.ellipse(-r * .3, -r * .4, r * .18, r * .28, -.4, 0, 7); ctx.fill(); ctx.restore(); }
+function balloons(t, n = 4, popAt = 99) { const B = [[110, 980, 70, '#d7192d'], [230, 1060, 60, NAVY], [900, 990, 72, GOLD], [1000, 1080, 58, '#d7192d']];
+  B.slice(0, n).forEach(([x, y, r, c], i) => { const s = i === 1 ? 1 - k01(t, popAt, popAt + .08) : 1; balloon(x, y, r, c, t, s); if (i === 1 && t > popAt && t < popAt + .5) word('POP!', x, y, spring(t, popAt, 2, 6), '#fff', 90); }); }
+function emery(t, f, x = 640, h = 1080) { anim('se', 4 + f, x, 1860, h, { pop: .6 }); }
+// ------------------------------------------- goal-face shot
+function goalShot(t, t0, tg, aim, kx, ky, late = 0) { const fx = lerp(540, aim.x, aim.f ?? .45), Z = 1.5; ctx.save(); ctx.translate(540, 1080); ctx.scale(Z, Z); ctx.translate(-fx, -1010); shake(t, tg, 14);
+  ctx.drawImage(IM.bg_goal, 0, 0, 1080, 1920);
+  // keeper: set, dive (late = how much he is beaten), then sat on the grass
+  const kd = tg - .32 + late; if (t < kd) anim('km', 0, 560, 1172, 330, { pop: .4 });
+  else if (t < tg + .55) { const q = eOut(k01(t, kd, tg + .05)); anim('km', 1, lerp(560, kx, q), lerp(1172, ky, Math.sin(q * Math.PI) * .5 + q * .5), 250, { noshadow: true, rot: (kx > 560 ? -.1 : .1) * q, flip: kx < 560 }); }
+  else anim('km', 2, kx, 1172, 300, { flip: kx < 560 });
+  // ball
+  const k = k01(t, t0 + .05, tg); if (t < tg) { const x0 = 540 + (aim.x - 540) * .15, y0 = 2000, e = eIn(k) * .35 + k * .65, x = (1 - e) ** 2 * x0 + 2 * (1 - e) * e * aim.cx + e * e * aim.x, y = (1 - e) ** 2 * y0 + 2 * (1 - e) * e * aim.cy + e * e * aim.y;
+    for (let i = 1; i <= 4; i++) { const e2 = Math.max(0, e - i * .03); ctx.globalAlpha = .18 * (5 - i) / 4; ball((1 - e2) ** 2 * x0 + 2 * (1 - e2) * e2 * aim.cx + e2 * e2 * aim.x, (1 - e2) ** 2 * y0 + 2 * (1 - e2) * e2 * aim.cy + e2 * e2 * aim.y, lerp(52, 15, e2), t); } ctx.globalAlpha = 1; ball(x, y, lerp(52, 15, e), t); }
+  else { ball(aim.x + 8 * Math.sin((t - tg) * 9) * Math.exp(-(t - tg) * 3), aim.y + 34 * eOut(k01(t, tg, tg + .5)), 15, t);
+    ctx.strokeStyle = '#fff'; for (let i = 0; i < 3; i++) { const q = (t - tg) * 1.6 - i * .2; if (q > 0 && q < 1) { ctx.globalAlpha = 1 - q; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(aim.x, aim.y, 20 + q * 120, 0, 7); ctx.stroke(); } } ctx.globalAlpha = 1; }
+  ctx.restore(); }
+// ------------------------------------------- shots
+function hookShot(t) { window.__L = 'night'; ctx.save(); dugCam(t, 0, T.FK, 1.0, 1.1); bunting(t); balloons(t); emery(t, 0); ctx.restore();
+  for (let i = 0; i < 14; i++) { const q = ((t * 1.4 + rnd(i)) % 1), x = 330 + rnd(i + 2) * 220 + (q * 120) * (rnd(i + 5) - .5), y = 900 - q * 380; ctx.fillStyle = `rgba(255,250,220,${1 - q})`; ctx.beginPath(); ctx.arc(x, y, 8 + 10 * rnd(i + 9), 0, 7); ctx.fill(); }
+  tag('FIRST LEG IN PARIS: PSG 4-0', 540, 330 + 40, k01(t, .25, .45), NAVY, 46);
+  bubble('QUARTER-FINALS, HERE WE COME!', 470, 800, k01(t, .9, 1.05), t, NAVY, 46, 1);
+  tag('PSG COACH', 820, 1880 - 80, k01(t, .5, .7), NAVY, 38); }
+function fkShot(t) { window.__L = 'night'; const z = lerp(1.0, 1.18, eIO(k01(t, T.FK, T.ST1))); ctx.save(); sideCam(1520, z, 1350); shake(t, T.ST1, 8);
+  anim('ny', t < T.ST1 - .02 ? 1 : 2, 1280, GY, 760, { pop: .7 }); ctx.restore();
+  if (t > T.ST1 && t < T.ST1 + .5) word('CURL!', 760, 900, spring(t, T.ST1, 2, 5), GOLD, 120);
+  tag("88' · FREE KICK", 540, 420, k01(t, T.FK + .1, T.FK + .3), BLAU, 50);
+  tag('NEYMAR', 330, 1880 - 70, k01(t, T.FK + .3, T.FK + .5), GARNET, 44); }
+function goal1(t) { window.__L = 'night'; goalShot(t, T.ST1 + .12, T.G1, { x: 952, y: 900, cx: 520, cy: 560 }, 930, 1040);
+  if (t > T.G1) { word('TOP CORNER!', 540, 760, spring(t, T.G1, 2, 5), GOLD, 120); flash(t, T.G1, .14, '255,240,200'); } }
+function c1Shot(t) { window.__L = 'night'; ctx.save(); sideCam(lerp(2000, 2350, k01(t, T.C1, T.E1)), 1.05, 1350); anim('ny', 6, lerp(1800, 2400, k01(t, T.C1, T.E1)), GY, 760, { trail: 10 }); ctx.restore(); speed(t, .3, -1); confetti(t, T.C1 - .2, 40);
+  tag("4-1 · NEYMAR 88'", 540, 430, k01(t, T.C1 + .1, T.C1 + .3), GARNET, 52); word('NEED 2 MORE!', 540, 640, spring(t, T.C1 + .6, 2, 5), '#fff', 96); }
+function e1Shot(t) { window.__L = 'night'; ctx.save(); dugCam(t, T.E1, T.PEN, 1.08, 1.0); bunting(t); balloons(t, 4, T.E1 + 1.5); emery(t, 1); ctx.restore();
+  bubble('STILL 4-5. RELAX!', 420, 800, k01(t, T.E1 + .2, T.E1 + .35), t, NAVY, 58, 1); }
+function penShot(t) { window.__L = 'night'; const z = lerp(1.02, 1.2, eIO(k01(t, T.PEN, T.ST2))); ctx.save(); sideCam(1600, z, 1350); shake(t, T.ST2, 8);
+  const f = t < T.RUN2 ? 1 : t < T.ST2 ? 3 : 4, x = t < T.RUN2 ? 1300 : lerp(1300, 1420, k01(t, T.RUN2, T.ST2)); anim('ny', f, x, GY, 760, { pop: .7 }); ctx.restore();
+  tag("90+1' · PENALTY!", 540, 420, k01(t, T.PEN + .05, T.PEN + .25), '#e0322a', 54); tag('FOUL ON SUÁREZ', 540, 520, k01(t, T.PEN + .35, T.PEN + .55), '#0b0f1e', 42, GOLD);
+  if (t > T.RUN2 && t < T.ST2) word('STUTTER...', 760, 800, spring(t, T.RUN2, 2, 5), '#fff', 84); }
+function goal2(t) { window.__L = 'night'; goalShot(t, T.ST2 + .1, T.G2, { x: 250, y: 1120, cx: 380, cy: 1300, f: .05 }, 780, 1120);
+  if (t > T.G2 - .2 && t < T.G2 + .9) word('NERVES OF STEEL!', 640, 720, spring(t, T.G2 - .2, 2, 5), '#ffef9a', 96); if (t > T.G2) flash(t, T.G2, .14, '255,240,200');
+  if (t > T.G2 + .6) tag('5-5 ON AGGREGATE', 540, 560, k01(t, T.G2 + .6, T.G2 + .8), GARNET, 54); }
+function e2Shot(t) { window.__L = 'night'; ctx.save(); dugCam(t, T.E2, T.LAST, 1.0, 1.12); shake(t, T.E2 + .05, 12); bunting(t, .25 * eOut(k01(t, T.E2, T.E2 + .8))); balloons(t, 4, T.E2 - 3); emery(t, 2); ctx.restore();
+  if (t < T.E2 + .9) stars(t, 640, 830, 70); sweat(t, 720, 900);
+  if (t > T.E2 + .02 && t < T.E2 + .7) word('BONK!', 520, 700, spring(t, T.E2 + .02, 2, 5), '#fff', 110);
+  bubble("AWAY GOAL! WE'RE STILL THROUGH!", 540, 560 + 140, k01(t, T.E2 + 1.0, T.E2 + 1.15), t, NAVY, 42, 1); }
+function lastShot(t) { window.__L = 'night'; const pan = eIO(k01(t, T.CHIP + .2, T.LUNGE - .2)); ctx.save(); sideCam(lerp(1150, 2850, pan), lerp(1.0, 1.08, pan), 1350); shake(t, T.LUNGE, 8);
+  if (t < T.CHIP + 1.2) anim('ny', t < T.CHIP ? 1 : 5, 980, GY, 720, { pop: .7 });
+  // Sergi Roberto bursts in from the left of the frame
+  if (t > T.SR - .3) { const x = lerp(2150, 2860, eOut(k01(t, T.SR - .3, T.LUNGE))); anim('se', t < T.LUNGE ? 0 : 1, x, GY, 720, { trail: t < T.LUNGE ? 12 : 0 }); }
+  // the lofted ball
+  if (t > T.CHIP && t < T.LUNGE) { const k = k01(t, T.CHIP, T.LUNGE), x = lerp(1110, 3020, k), y = lerp(1560, 1610, k) - 900 * Math.sin(k * Math.PI); ball(x, y, 26, t); cshadow(x, GY - 2, 30, .3 * k); }
+  ctx.restore(); if (t > T.LUNGE - .6) { speed(t, .35, 1); ctx.fillStyle = `rgba(0,0,0,${.25 * k01(t, T.LUNGE - .6, T.LUNGE)})`; ctx.fillRect(0, 0, W, H); }
+  tag("90+5' · LAST KICK", 540, 420, k01(t, T.LAST + .05, T.LAST + .25), '#e0322a', 54); tag('EVEN THE KEEPER WENT UP', 540, 520, k01(t, T.LAST + .5, T.LAST + .7) * (1 - k01(t, T.CHIP + .3, T.CHIP + .5)), '#0b0f1e', 40, GOLD);
+  if (t > T.SR) tag('SERGI ROBERTO', 540, 1880 - 80, k01(t, T.SR, T.SR + .2), GARNET, 46); }
+function goal3(t) { window.__L = 'night'; goalShot(t, T.LUNGE - .25, T.G3, { x: 880, y: 1118, cx: 700, cy: 1400 }, 760, 1110, .15);
+  if (t > T.G3) { stamp('6-1!!!', 540, 700, t, T.G3 + .05, '#e0322a', 190, -.1); flash(t, T.G3, .2, '255,245,210'); fireworks(t, T.G3 + .1); } }
+function celeShot(t) { window.__L = 'gold'; const pan = k01(t, T.CELE, T.MESSI); ctx.save(); sideCam(lerp(1900, 2500, pan), 1.06, 1350);
+  if (t < T.SLIDE) anim('se', 2, lerp(1700, 2150, k01(t, T.CELE, T.SLIDE)), GY, 740, { trail: 10 });
+  else { const x = lerp(2150, 2600, eOut(k01(t, T.SLIDE, T.SLIDE + .9))); anim('se', 3, x, GY, 600, {}); grassBurst(t, T.SLIDE, x, GY); }
+  anim('ny', t < T.CELE + 2.1 ? 6 : 7, t < T.CELE + 2.1 ? lerp(1500, 1950, k01(t, T.CELE, T.CELE + 2.1)) : 1950, GY, t < T.CELE + 2.1 ? 700 : 560, {}); if (t > T.CELE + 2.1) { const s = S2(1950, GY - 470); tears(t, s.x, s.y, 6); }
+  ctx.restore(); confetti(t, T.CELE - .3, 90);
+  tag('6-5 ON AGGREGATE', 540, 430, k01(t, T.CELE + .1, T.CELE + .3), GARNET, 56); word('THROUGH!', 540, 650, spring(t, T.CELE + .5, 2, 5), GOLD, 130);
+  if (t > T.CELE + 2.2) tag('NEYMAR: 2 GOALS + THE ASSIST', 540, 1880 - 90, k01(t, T.CELE + 2.2, T.CELE + 2.4), BLAU, 40); }
+function S2(wx, wy) { const z = 1.06, cx = clamp(lerp(1900, 2500, k01(window.__T, T.CELE, T.MESSI)), 540 / z, 3840 - 540 / z); return { x: (wx - cx) * z + 540, y: (wy - 1350) * z + 1300 }; }
+function messiShot(t) { window.__L = 'gold'; const z = lerp(1.5, 1.62, k01(t, T.MESSI, T.FIN)); ctx.save(); sideCam(1150, z, 1240);
+  // fans reaching over from behind the board
+  for (let i = 0; i < 22; i++) { const x = 820 + i * 34, up = 60 + 40 * Math.abs(Math.sin(t * 6 + i)); ctx.strokeStyle = ['#e7b48f', '#c98d63', '#f0c9a8'][i % 3]; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, 1318); ctx.lineTo(x + 10 * Math.sin(t * 5 + i), 1318 - up); ctx.stroke(); ctx.fillStyle = ctx.strokeStyle; ctx.beginPath(); ctx.arc(x + 10 * Math.sin(t * 5 + i), 1318 - up - 8, 13, 0, 7); ctx.fill(); }
+  // the advertising board he stands on
+  ctx.fillStyle = '#10131f'; ctx.fillRect(950, 1318, 420, 80); ctx.fillStyle = `rgba(255,207,58,${.8 + .2 * Math.sin(t * 8)})`; ctx.font = `400 52px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('6 - 1', 1160, 1360);
+  anim('km', 5, 1160, 1402, 520, { pop: .8 }); ctx.restore(); camFlashes(t, 1); confetti(t, T.MESSI - .5, 60);
+  tag('MESSI JUMPS ON THE BOARDS', 540, 430, k01(t, T.MESSI + .1, T.MESSI + .3), BLAU, 50); tag('96,290 FANS', 540, 1880 - 90, k01(t, T.MESSI + .6, T.MESSI + .8), '#0b0f1e', 44, GOLD); }
+function finShot(t) { window.__L = 'gold'; ctx.save(); dugCam(t, T.FIN, T.Q, 1.0, 1.06); bunting(t, 1); balloons(t, 0); emery(t, 3, 690, 980); ctx.restore(); fireworks(t, T.FIN + .2);
+  band('LA REMONTADA', 400, k01(t, T.FIN + .1, T.FIN + .3), GOLD, 110); tag('4-0 DOWN → 6-1 WIN', 540, 560, k01(t, T.FIN + .6, T.FIN + .8), GARNET, 56);
+  tag('FIRST TEAM EVER TO OVERTURN 4-0 IN THE CHAMPIONS LEAGUE', 540, 660, k01(t, T.FIN + 1.2, T.FIN + 1.4), '#0b0f1e', 30, GOLD); tag('PARTY CANCELLED', 300, 1500, k01(t, T.FIN + 1.8, T.FIN + 2.0), NAVY, 44); }
+function qShot(t) { window.__L = 'gold'; ctx.save(); ctx.filter = 'brightness(.45) blur(2px)'; ctx.drawImage(IM.bg_goal, 0, 0, 1080, 1920); ctx.restore(); fireworks(t, T.Q);
+  band('GREATEST COMEBACK EVER?', 330, k01(t, T.Q + .1, T.Q + .3), GOLD, 92);
+  const kA = eBack(k01(t, T.Q + .3, T.Q + .6)), kB = eBack(k01(t, T.Q + .5, T.Q + .8));
+  if (kA > 0) { anim('se', 2, 290, 1180, 520 * kA, { pop: .5 }); tag('A', 290, 560, kA, GARNET, 70); tag('BARÇA 6-1 PSG', 290, 1260, kA, GARNET, 48); tag('2017 · FROM 0-4', 290, 1345, kA, '#0b0f1e', 38, GOLD); }
+  if (kB > 0) { ctx.save(); ctx.translate(790, 900); ctx.scale(kB, kB); ctx.fillStyle = '#0b0f1e'; ctx.strokeStyle = '#d7192d'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-200, -260, 400, 360, 30); ctx.fill(); ctx.stroke();
+      ctx.font = `400 120px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff'; ctx.fillText('0-3', 0, -150); ctx.fillStyle = GOLD; ctx.fillText('→ 3-3', 0, -20); ctx.restore();
+    tag('B', 790, 560, kB, '#d7192d', 70); tag('ISTANBUL 2005', 790, 1260, kB, '#d7192d', 48); tag('LIVERPOOL v MILAN', 790, 1345, kB, '#0b0f1e', 38, GOLD); }
+  word('COMMENT A OR B 👇', 540, 1520, spring(t, T.Q + 1.2, 2, 5), '#fff', 72); }
+function chipBar(t) { }
+window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  const C = [[T.HOOK, hookShot], [T.FK, fkShot], [T.ST1 + .15, goal1], [T.C1, c1Shot], [T.E1, e1Shot], [T.PEN, penShot], [T.ST2 + .12, goal2], [T.E2, e2Shot], [T.LAST, lastShot], [T.LUNGE + .2, goal3], [T.CELE, celeShot], [T.MESSI, messiShot], [T.FIN, finShot], [T.Q, qShot]];
+  let f = C[0][1]; for (const [c, fn] of C) if (t >= c) f = fn; f(t);
+  grade(t); hud(t);
+  for (const [c] of C.slice(1)) whip(t, c, .12);
+  ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
+  CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1760, line: 'Follow for more comebacks' }); };
+if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
+</script></body></html>

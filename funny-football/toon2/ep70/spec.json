@@ -1,0 +1,200 @@
+{
+ "version": "v1",
+ "logline": "Down 4-0 from Paris and still 3-1 at 88 minutes, Barcelona need three goals while the PSG coach already throws a touchline party; every late goal wrecks one piece of the party until 6-1 lands in the 95th minute.",
+ "format": "match-story with a live scoreboard HUD: 88:00 to full time, three goals each told run-up, strike, net, reaction, and a cutaway to the party that gets wrecked",
+ "set": "Canva Camp Nou-style night stadium wide plate (blaugrana flags), Canva touchline/dugout plate, Ep68 goal-at-night plate; code-drawn bunting, balloons, ball flights, advertising board",
+ "gag": "the PSG coach's early QUARTER-FINALS PARTY: champagne at 3-1, cake at 4-1 (a balloon pops), cork bonk and cake on the grass at 5-5, on his knees with the bunting down at 6-1",
+ "cast": {
+  "lead": "neymar",
+  "support": [
+   "Unai Emery (caricature)",
+   "Sergi Roberto (caricature)",
+   "Lionel Messi (caricature, finale only)",
+   "PSG keeper (original generic)"
+  ]
+ },
+ "moment": "Barcelona 6-1 PSG, Champions League round of 16 second leg, Camp Nou, Wed 8 Mar 2017: three goals from 88' (Neymar free kick, Neymar penalty, Sergi Roberto 90+5) overturn the 4-0 first leg",
+ "duration": 35.0,
+ "beats": [
+  {
+   "shot": "wide",
+   "idea": "cold open at 3-1: the PSG coach throws a QUARTER-FINALS PARTY (champagne, hat, bunting); Neymar's 88' free kick into the top corner, 4-1; the coach brings out a cake (STILL 4-5. RELAX!) and a balloon pops",
+   "text": "NEED 3 MORE"
+  },
+  {
+   "shot": "low",
+   "idea": "90+1 penalty for the foul on Suárez, stutter, NERVES OF STEEL!, 5-1 and 5-5; a cork bonks the coach, cake on the grass: AWAY GOAL! WE'RE STILL THROUGH!",
+   "text": "5-5 ON AGGREGATE"
+  },
+  {
+   "shot": "slowmo",
+   "idea": "94:59 LAST KICK: Neymar's lofted ball, Sergi Roberto sprints in and lunges, the poke beats the keeper, 6-1 stamp, AGG 6-5",
+   "text": "6-1!!!"
+  },
+  {
+   "shot": "high",
+   "idea": "Sergi knee slide, Neymar in tears, Messi on the advertising board; LA REMONTADA band over the coach on his knees in the cake; A/B question",
+   "text": "LA REMONTADA"
+  }
+ ],
+ "techniques": [
+  "escalation",
+  "rule-of-3",
+  "callback",
+  "cutaway",
+  "anticlimax",
+  "sound gag"
+ ],
+ "gags": [
+  "early touchline party",
+  "NEED 3 / 2 / 1 MORE counter",
+  "balloon pops at 4-1",
+  "cork bonk at 5-5",
+  "AWAY GOAL! WE'RE STILL THROUGH!",
+  "penalty stutter: NERVES OF STEEL!",
+  "party cancelled, coach on his knees in cake",
+  "Messi on the advertising board"
+ ],
+ "twist": "at 5-5 the away goal still sends Paris through, so the party survives one more beat until the 95th-minute 6-1",
+ "callback": "the champagne from the cold open is what fires the cork that bonks him at 5-5",
+ "ending": "two-sided question: greatest comeback ever? A Barça 6-1 PSG (2017, from 0-4) or B Istanbul 2005 (0-3 to 3-3)",
+ "hidden_details": [
+  "the clock in the HUD runs 87:40 to 95:20 with the real minutes of each goal",
+  "a balloon from the cold open is missing after 4-1",
+  "the cake from the 4-1 beat is still on the grass in the final dugout shot",
+  "the advertising board under Messi reads 6 - 1"
+ ],
+ "meme_frame": "PSG coach on his knees in the cake while the bunting falls",
+ "hook_frame0": "PSG coach in a party hat spraying champagne under QUARTER-FINALS PARTY bunting, scoreboard 3-1",
+ "style": "match-story-hud-countdown-drawn-frames-canva-plates-running-party-gag",
+ "prev_style": "staircase-one-master-shot-drawn-frames-canva-sky-code-steps",
+ "probes": [
+  {
+   "beat": "hook",
+   "times": [
+    0.4,
+    1.5,
+    2.5
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "the PSG coach already partying on the touchline at 3-1 (champagne, hat, bunting) with the aggregate on the HUD",
+     "scores": {
+      "funny": 8,
+      "surprise": 8,
+      "clear": 9,
+      "share": 8
+     }
+    },
+    {
+     "id": "B",
+     "idea": "a 4-0 scoreline from Paris slams on screen, Barça players stare at it",
+     "scores": {
+      "funny": 5,
+      "surprise": 5,
+      "clear": 8,
+      "share": 6
+     }
+    },
+    {
+     "id": "C",
+     "idea": "a countdown clock 88:00 ticking over an empty penalty spot",
+     "scores": {
+      "funny": 4,
+      "surprise": 6,
+      "clear": 6,
+      "share": 5
+     }
+    }
+   ],
+   "adopted": "A",
+   "why": "the snapshot at 1.5 s reads at once: a man celebrating too early, plus NEED 3 MORE on the scoreboard sets the stakes"
+  },
+  {
+   "beat": "peak",
+   "times": [
+    14.8,
+    15.8,
+    20.3
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "each goal wrecks one piece of the early party: cake, balloon, cork bonk, cake on the grass, knees",
+     "scores": {
+      "funny": 8,
+      "surprise": 8,
+      "clear": 8,
+      "share": 8
+     }
+    },
+    {
+     "id": "B",
+     "idea": "a PSG bus to the quarter-finals drives off and reverses after each goal",
+     "scores": {
+      "funny": 7,
+      "surprise": 7,
+      "clear": 6,
+      "share": 7
+     }
+    },
+    {
+     "id": "C",
+     "idea": "the HUD needle alone tells the story, no cutaways",
+     "scores": {
+      "funny": 4,
+      "surprise": 4,
+      "clear": 9,
+      "share": 5
+     }
+    }
+   ],
+   "adopted": "A",
+   "why": "the cutaway frames (cake 9.5 s, bonk 15.8 s, knees 28.5 s) are readable with no sound and escalate"
+  },
+  {
+   "beat": "ending",
+   "times": [
+    28.5,
+    31.5,
+    34.0
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "LA REMONTADA band over the coach on his knees, then A/B: Barça 6-1 PSG vs Istanbul 2005",
+     "scores": {
+      "funny": 8,
+      "surprise": 7,
+      "clear": 9,
+      "share": 9
+     }
+    },
+    {
+     "id": "B",
+     "idea": "freeze on Messi on the boards with 'never again?'",
+     "scores": {
+      "funny": 6,
+      "surprise": 6,
+      "clear": 8,
+      "share": 7
+     }
+    },
+    {
+     "id": "C",
+     "idea": "ask which goal was best: free kick, penalty or Sergi",
+     "scores": {
+      "funny": 5,
+      "surprise": 5,
+      "clear": 8,
+      "share": 7
+     }
+    }
+   ],
+   "adopted": "A",
+   "why": "a two-sided debate with another famous comeback invites comments from both fan bases"
+  }
+ ],
+ "gate_override": "script_gate focus rule overridden twice, as in Ep69: (1) support cast: Neymar leads, the PSG coach is the running gag, Sergi Roberto and Messi are the real scorer and celebrator of the moment (owner 23 Dec: 'Nhân vật thì quá ít'); (2) Neymar has one 6-frame drawn set (kicks: run, set, free kick, stutter, penalty, chip) plus celebrations, not two 6-frame actions"
+}

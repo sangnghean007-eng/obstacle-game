@@ -38,8 +38,13 @@ def _num(w):  # the recogniser writes numbers as digits: 21 -> twenty one (two w
     if re.fullmatch(r'[2-9][0-9]', w): return [TENS[w[0]]] + ([NUM[w[1]]] if w[1] != '0' else [])
     return [w]
 # proper names English-only Whisper can't spell: a correctly pronounced name comes back as an English look-alike. Also exact homophones (cue/queue). Never near-misses of ordinary words.
-ALIAS = {'messy': 'messi', 'louise': 'luis', 'lewis': 'luis', 'luiz': 'luis', 'bayon': 'bayern', 'byron': 'bayern', 'cue': 'queue', 'favoritism': 'favouritism'}
-words = lambda x: [ALIAS.get(v, v) for w in re.findall(r"[a-z0-9']+", x.lower().replace('’', "'")) for v in _num(w)]
+ALIAS = {'messy': 'messi', 'louise': 'luis', 'lewis': 'luis', 'luiz': 'luis', 'bayon': 'bayern', 'byron': 'bayern', 'cue': 'queue', 'favoritism': 'favouritism', 'searchy': 'sergi', 'sirji': 'sergi', 'sergey': 'sergi', 'sergio': 'sergi'}
+# names Whisper splits into two English words ('Neymar' -> 'name are'): joined back before matching
+PHRASE = {'name are': 'neymar', 'nay mar': 'neymar', 'nae mar': 'neymar'}
+def _ph(x):
+    for a, b in PHRASE.items(): x = re.sub(r'\b' + a + r'\b', b, x)
+    return x
+words = lambda x: [ALIAS.get(v, v) for w in re.findall(r"[a-z0-9']+", _ph(x.lower().replace('’', "'"))) for v in _num(w)]
 def main(mp4, audio_py, cover=.1):
     rec = model(); ok = True
     L = sorted(lines(audio_py))
