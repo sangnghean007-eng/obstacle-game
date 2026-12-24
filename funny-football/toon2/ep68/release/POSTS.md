@@ -1,4 +1,4 @@
-# Ep68 "THE REAL GANGSTA ARRIVES": posts (real-gangsta-arrives-9x16.mp4, 33 s, 60 fps) + reusable sound (real-gangsta-arrives-sound.mp3)
+# Ep68 "THE REAL GANGSTA ARRIVES": posts (real-gangsta-arrives-9x16.mp4, 34.8 s, 60 fps) + reusable sound (real-gangsta-arrives-sound.mp3)
 Story: Saudi Super Cup final, Wed 23 Dec 2026, Kuwait City. Al-Ahli 1-3 Al-Nassr: Rakan Al-Ghamdi 9', Ivan Toney penalty 59' (1-1), Cristiano Ronaldo wins and scores a penalty (2-1), Sadio Mané 88' (3-1). Ronaldo's first Saudi Super Cup and career goal 992; revenge for the 2025 final that Al-Ahli won on penalties. Sources: ep68/facts.md.
 Sound: hard trap at 140 BPM in F minor with a swaggering bell melody ("The Flex"), killed by a record scratch when he walks in and back after the 2-1; a British stadium commentator calls every beat. Upload real-gangsta-arrives-sound.mp3 as the original sound where allowed.
 Why: the owner sent the "Everyone's a gangsta… until the real gangsta arrives" meme (23 Dec) and asked for smooth, professional character motion.
@@ -13,9 +13,11 @@ Everyone's a Gangsta… Until Ronaldo Arrives 😤🏆 #shorts #ronaldo #alnassr
 
 Description:
 ```
-1-1. The green crew was already celebrating 😎
-Then he walked in. Penalty won. Penalty scored. "Calm down." 🤫
-Mané made it 3-1 and the Super Cup went yellow 🏆
+Al-Ghamdi 0-1, Toney 1-1 from the spot… and the green crew started the party 😎💸
+Then he walked out of the tunnel 😤
+Penalty won. Penalty scored. "Calm down." 🤫
+Mané 3-1, Super Cup to Al-Nassr, revenge for last year 🏆
+And guess who wanted a selfie at the end 📸
 Who's the real gangsta? 👇 Follow for the next legend 🍿
 Cartoon parody
 #ronaldo #alnassr #shorts
@@ -36,7 +38,8 @@ Caption:
 ```
 Everyone's a gangsta at 1-1… 😎
 until the real one walks out of the tunnel 😤
-Penalty. Calm down. Super Cup 🏆
+Penalty. FOCUS. Goal. Calm down. 3-1 🏆
+Wait for the selfie at the end 📸
 Who's the real gangsta? 👇 Follow for more 🍿
 Cartoon parody
 #ronaldo #alnassr #football
@@ -51,7 +54,7 @@ Settings: Sound name "The Flex – Soccer 365" · Duet and Stitch on.
 Caption:
 ```
 Everyone's a gangsta… until the real gangsta arrives 😤
-Al-Nassr scored first, Toney levelled from the spot and Al-Ahli started the party. Then Ronaldo won a penalty, scored it, and Mané made it 3-1. First Saudi Super Cup, career goal 992, and revenge for last year's final.
+Al-Ghamdi put Al-Nassr ahead, Toney levelled from the spot and Al-Ahli started the party. Then Ronaldo won a penalty, stared down the keeper, scored it, and Mané made it 3-1. First Saudi Super Cup, career goal 992, revenge for last year's final… and one very small gangsta asking for a selfie 📸
 Who's the real gangsta? 👇 Follow for more 🍿
 Cartoon parody
 #ronaldo #alnassr #saudisupercup #siuuu #footballcartoon
@@ -71,18 +74,21 @@ Settings: Share to Feed on · Audio name "The Flex – Soccer 365".
 Everyone's a gangsta at 1-1… 😎
 until the real one walks in 😤
 Penalty won, penalty scored, calm down, 3-1, Super Cup 🏆
+Ending: the crew asks for a selfie 📸
 Who's the real gangsta? 👇
 (cartoon parody) #Ronaldo #AlNassr
 ```
 Alt text (media):
 ```
-Cartoon parody: a green crew in chains dances at 1-1 until a cartoon Ronaldo walks out of a golden tunnel, wins and scores a penalty, makes a calm-down gesture that shrinks them, and lifts the Saudi Super Cup.
+Cartoon parody: a show-off in a gold chain dances at 1-1 after goals by Al-Ghamdi and Toney, until a cartoon Ronaldo walks out of a golden tunnel, wins and scores a penalty, shrinks him with a calm-down gesture, sees Mané make it 3-1 and lifts the Saudi Super Cup while the mini show-off asks for a selfie.
 ```
 
 ## Facebook (Reels)
 ```
 Everyone's a gangsta… until the real gangsta arrives 😤
-1-1 party. Then a penalty, a "calm down" and a Super Cup 🏆
+1-1 party with chains and cash 💸
+Then a penalty, a "calm down", Mané 3-1 and a Super Cup 🏆
+Watch till the end for the selfie 📸
 Who's the real gangsta? 👇
 Cartoon parody
 #ronaldo #alnassr #football
