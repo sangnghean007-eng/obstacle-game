@@ -157,3 +157,12 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - Owner 24 Dec: "Canvas không vẽ nhân vật hay video này kia à / Vậy mà không biết cách tận dụng". Canva create-video (guide `generic`, engine h3max, style `cartoon`) animates an ORIGINAL character from our sheet (upload it with upload-asset-from-url from the raw GitHub URL) into a fluid 8 s clip, at no ElevenLabs cost. Use it every episode for the hook and the big reaction; extract frames with ffmpeg into epNN/vid/ and draw them with vidFrame(). Real people stay out of AI video (keep them as drawn frames).
 - Canva generate-image + upscale-image (4x) give detailed plates (11520 px wide); downloads come from media.canva.com (allowed now). Canva resize-design breaks layouts (elements fall off the page): build other aspect ratios by hand instead.
 - Anonymous crowd clips (no crests, no text) make great goal cutaways (0.6-0.7 s, after the GOAL stamp).
+
+## Ep69 (THE ROAD TO 1,000)
+- cue: owner asked for many named obstacles (Messi, Bruno, Portugal coach, reporters, FIFA president). lesson: a VIDEO-GAME frame (LEVEL 1-5, one boss each, a HUD counter) keeps 5 characters readable because one rule repeats; the counter itself is the running gag (it climbs, is stolen, is rolled back). evidence: contact sheets read level by level without sound. confidence: M
+- cue: a Canva H3 Max clip with a BLANK giant screen. lesson: ask Canva for a blank screen/board, then track its bright rectangle per frame (threshold + largest box with a 1.3-2.4 aspect, Savitzky-Golay smoothed) and draw our own digits on it: the AI clip becomes an on-brand counter with no garbled text. evidence: hook frames 0.5-2.4 s. confidence: H
+- cue: ElevenLabs sheet with 3 references (style + 2 faces) cost 888 credits, 1 reference 419. lesson: one face reference per sheet unless the likeness really needs two. confidence: H
+- cue: cut sheets: a ball flying out of one cell lands in the next cell's frame (Bruno frame 6 got the cross ball). lesson: after cutting, look at every frame and delete stray parts by component. confidence: H
+- cue: voice check. lesson: whisper-tiny hears "Header, goal!" in a British accent as "Heda, go"; write numbers as digits in NARR ("999", "1000") so the check matches; keep at least ~1.1 s per short exclamation. confidence: H
+- cue: script_gate FOCUS rule (1 lead + 1 support) fails when the owner asks for a cast; the owner's request wins, logged here.
+

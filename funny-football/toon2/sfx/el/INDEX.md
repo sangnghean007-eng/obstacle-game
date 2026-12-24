@@ -28,6 +28,8 @@ All made with `eleven_text_to_sound_v3`, 1 take, **16 credits each** (6 Dec 2026
 | heartbeat_hush.mp3 | 2.0 s | tense heartbeat in a hushed stadium | stand-offs, penalties |
 | ep68/trap_beat_34s.mp3 | 34 s | instrumental hard trap, 140 BPM F minor, bell melody, 808s | swagger/gangsta episodes (Ep68 score) |
 | ep68/n01..n18.mp3, n02b, n02c, n03b | — | Ep68 commentator lines (British Football Announcer); v3 uses n02c ("The yellows score first") and n03b ("Then Toney levels from the spot"); n02/n03/n12/n02b/n14_supercup_alt unused | Ep68 only |
+| ep69/rock_beat_34s.mp3 | 34 s | instrumental video-game boss-battle rock, 160 BPM E minor, palm-muted guitars, synth lead | game/level/boss episodes (Ep69 score) |
+| ep69/n01..n18.mp3, n07b | — | Ep69 commentator lines (British Football Announcer); n07 ("Header, goal!") failed the ASR check, replaced by n07b ("What a header, it's in!"); n10 ("He can't even see!") unused |
 
 ## Fixed voice per role (library/premade voices only; never a cloned or imitated real voice)
 | Role | Voice (ElevenLabs library) | voice_id |

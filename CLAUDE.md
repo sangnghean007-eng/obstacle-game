@@ -9,4 +9,4 @@ Before doing anything:
 
 Owner rules (short): talk to the owner in Vietnamese; on-screen text and posts in English; facts need 2+ sources;
 ElevenLabs ≤5,000 credits per video; review every sheet (`./review_sheet.sh <mp4>`) before sending; never post on social media.
-Current episode: Ep68 "THE REAL GANGSTA ARRIVES" (Ronaldo, Saudi Super Cup final 23 Dec 2026), latest render in `funny-football/toon2/ep68/release/`.
+Current episode: Ep69 "THE ROAD TO 1,000" (Ronaldo 992 → 999 video-game gauntlet vs reporters, Jorge Jesus, Bruno, Messi, Infantino), latest render in `funny-football/toon2/ep69/release/`.

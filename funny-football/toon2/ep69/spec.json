@@ -1,0 +1,218 @@
+{
+ "version": "v1",
+ "logline": "Ronaldo needs eight goals for 1,000, so the road becomes a video game: reporters, the Portugal coach, Bruno, Messi with the World Cup and FIFA's calculator each try to stop the counter, it reaches 999, and the shot for 1,000 freezes.",
+ "format": "video-game gauntlet: LEVEL 1-5, one boss per level, every beaten boss = +1 on a CAREER GOALS counter",
+ "set": "Canva stadium fly-over with a blank giant screen (H3 Max clip), Canva press zone, stadium side stand (Canva), goal view (Canva), trophy stage with fireworks (Canva), Canva gala stage with a giant screen, Ep68 Canva crowd clip for the hush",
+ "gag": "the goal counter: it climbs, gets credited to Bruno (-1), gets 'recalculated' to 977 by the giant calculator, recounts, climbs to 999 and freezes",
+ "cast": {
+  "lead": "ronaldo",
+  "support": [
+   "reporters (original)",
+   "Jorge Jesus (caricature)",
+   "Bruno Fernandes (caricature)",
+   "Lionel Messi (caricature)",
+   "Gianni Infantino (caricature)"
+  ]
+ },
+ "moment": "Ronaldo on 992 career goals after the 23 Dec 2026 Saudi Super Cup final, eight from 1,000",
+ "duration": 35.0,
+ "beats": [
+  {
+   "shot": "wide",
+   "idea": "cold open: fly over the stand, the blank giant screen spins up to 992; Ronaldo rises flexing",
+   "text": "8 GOALS TO 1,000"
+  },
+  {
+   "shot": "ots",
+   "idea": "level 1 the press: WHEN WILL YOU RETIRE? -> bowled like pins, NO COMMENT",
+   "text": "STRIKE!"
+  },
+  {
+   "shot": "low",
+   "idea": "level 2 the coach with the clipboard -> nutmeg, he spins and sits; level 3 Bruno: the header misses, MY GOAL!, CREDITED TO BRUNO, then his own goal",
+   "text": "CREDITED TO BRUNO"
+  },
+  {
+   "shot": "split",
+   "idea": "level 4 Messi's World Cup shine blinds him -> bicycle kick; level 5 the giant calculator rolls back to 977, recount, three shots to 999; the hush, the run-up, TO BE CONTINUED; who stops him first? A B C D",
+   "text": "TO BE CONTINUED..."
+  }
+ ],
+ "techniques": [
+  "escalation",
+  "rule-of-3",
+  "callback",
+  "visual pun",
+  "sound gag",
+  "anticlimax"
+ ],
+ "gags": [
+  "reporters bowled over like pins: STRIKE!",
+  "coach nutmegged, clipboard lands on his head",
+  "counter credited to Bruno again",
+  "World Cup shine: MY EYES!",
+  "giant calculator rolls the counter back to 977",
+  "freeze at 999: TO BE CONTINUED"
+ ],
+ "twist": "the counter is the enemy too: it is stolen by Bruno, rolled back by the calculator, and the 1,000th never lands",
+ "callback": "Qatar 2022 header credited to Bruno; Infantino's real 23-goals-remaining wish turned into a calculator",
+ "ending": "two-sided question: who stops him first, A Messi, B Bruno, C the coach or D the calculator? plus REAL LIFE: 992, EIGHT TO GO",
+ "hidden_details": [
+  "the giant screen in the cold open counts up from 000",
+  "the calculator screen reads 1000 - 977 = 23",
+  "the progress bar under the counter turns red during the steals",
+  "the dazed reporters keep their stars spinning"
+ ],
+ "meme_frame": "sepia freeze on the kick for goal 1,000 with the TO BE CONTINUED arrow",
+ "hook_frame0": "stadium fly-over toward a giant screen spinning digits",
+ "style": "video-game-gauntlet-hud-counter-drawn-frames-canva-plates",
+ "prev_style": "rap-video-meme-parody-drawn-frame-sequences-canva-plates",
+ "probes": [
+  {
+   "beat": "hook",
+   "times": [
+    0.4,
+    1.4,
+    2.4
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "Canva fly-over to a giant blank screen that spins up to 992, Ronaldo rises flexing, band 8 GOALS TO 1,000",
+     "scores": {
+      "funny": 7,
+      "surprise": 8,
+      "clear": 9,
+      "share": 8
+     }
+    },
+    {
+     "id": "B",
+     "idea": "Ronaldo alone in the tunnel, counter appears over his head",
+     "scores": {
+      "funny": 5,
+      "surprise": 4,
+      "clear": 8,
+      "share": 5
+     }
+    },
+    {
+     "id": "C",
+     "idea": "five bosses line up silhouetted, then the counter",
+     "scores": {
+      "funny": 6,
+      "surprise": 6,
+      "clear": 6,
+      "share": 7
+     }
+    }
+   ],
+   "adopted": "A",
+   "why": "the moving crowd and the spinning screen read as a scoreboard event at a glance; B is static, C hides who the bosses are"
+  },
+  {
+   "beat": "peak",
+   "times": [
+    23.0,
+    23.8,
+    25.2
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "FIFA's giant calculator rolls the counter back to 977, ERROR, RECOUNT, then three quick goals to 999",
+     "scores": {
+      "funny": 8,
+      "surprise": 9,
+      "clear": 8,
+      "share": 9
+     }
+    },
+    {
+     "id": "B",
+     "idea": "the president simply blows a whistle and disallows the goal",
+     "scores": {
+      "funny": 6,
+      "surprise": 5,
+      "clear": 8,
+      "share": 6
+     }
+    },
+    {
+     "id": "C",
+     "idea": "the president hands him a 23-goal bill",
+     "scores": {
+      "funny": 6,
+      "surprise": 6,
+      "clear": 6,
+      "share": 7
+     }
+    }
+   ],
+   "adopted": "A",
+   "why": "the counter going DOWN in red is the clearest twist on the HUD and plays off the real 23-goals wish"
+  },
+  {
+   "beat": "ending",
+   "times": [
+    29.8,
+    31.5,
+    33.5
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "sepia freeze on the kick for 1,000, TO BE CONTINUED, REAL LIFE 992, then A/B/C/D vote who stops him first",
+     "scores": {
+      "funny": 8,
+      "surprise": 8,
+      "clear": 9,
+      "share": 9
+     }
+    },
+    {
+     "id": "B",
+     "idea": "the 1,000th goal goes in and fireworks",
+     "scores": {
+      "funny": 6,
+      "surprise": 3,
+      "clear": 9,
+      "share": 6
+     }
+    },
+    {
+     "id": "C",
+     "idea": "the counter hits 1,000 and then 'credited to Bruno'",
+     "scores": {
+      "funny": 8,
+      "surprise": 7,
+      "clear": 7,
+      "share": 8
+     }
+    }
+   ],
+   "adopted": "A",
+   "why": "he has not reached 1,000 in real life, so the freeze stays honest; the A-D vote gives a one-letter comment"
+  }
+ ],
+ "gate_override": "script_gate focus rule (max 1 support) overridden by the owner's request of 24 Dec: Messi, Bruno, the Portugal coach, reporters and the FIFA president as obstacles; one boss per level keeps it readable",
+ "viewer_score": {
+  "sheet": "release/qa/final_sheet.jpg",
+  "hook_3s": {
+   "score": 8,
+   "why": "Frame one is a moving Canva fly-over of a packed yellow-blue stand toward a giant screen spinning digits; at 1.4 s it lands on 992, Ronaldo rises flexing and the band says 8 GOALS TO 1,000, then 5 BOSSES STAND IN THE WAY: a clear goal and a clear threat in 3 s."
+  },
+  "funny": {
+   "score": 8,
+   "why": "Reporters bowled like pins (STRIKE!) with stars over their heads; the coach nutmegged and sitting with the clipboard on his head; Bruno sprinting off shouting MY GOAL! while the counter drops in red; the World Cup shine blinding Ronaldo (MY EYES!); the giant calculator turning 996 into 977, ERROR, RECOUNT, and the president scratching his head."
+  },
+  "clear_without_sound": {
+   "score": 9,
+   "why": "A HUD counter (CAREER GOALS x/1000 with a progress bar and +1 pops) and a LEVEL n · NAME chip on every frame; every boss has one big caption; the counter turns red when a goal is stolen; the ending says TO BE CONTINUED and REAL LIFE: 992. EIGHT TO GO, then an A/B/C/D line-up."
+  },
+  "share": {
+   "score": 9,
+   "why": "The 1,000-goal chase is the biggest open Ronaldo storyline; five rival fan bases each get a boss; the A/B/C/D vote invites a one-letter comment and the freeze promises a sequel when the real 1,000th goal comes."
+  }
+ }
+}

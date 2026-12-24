@@ -1,0 +1,310 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE ROAD TO 1,000</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../cta2.js"></script>
+<script src="vox_env.js"></script>
+<script>
+// Ep69 "THE ROAD TO 1,000" (owner 24 Dec 2026: Ronaldo's countdown to 1,000 goals with obstacles: Messi, Bruno, the Portugal coach, reporters, the FIFA president). Facts: ep69/facts.md.
+// REAL: 992 career goals after the 23 Dec 2026 Super Cup final (counts differ by source); Infantino's "23 goals remaining" good-luck wish; Jorge Jesus (Portugal coach since Jul 2026) wants talks
+// about Ronaldo's future; reporters keep asking about retirement; Qatar 2022: the header Ronaldo celebrated was credited to Bruno. INVENTED (cartoon): the video-game levels, the counter 993-999,
+// every obstacle's action, the calculator rollback, the bicycle kick, TO BE CONTINUED. Art: ElevenLabs drawn frames; backgrounds and the stadium clip: Canva.
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d'); window.ctx = ctx;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3, eIn = k => clamp(k) ** 2;
+const eIO = k => { k = clamp(k); return k * k * (3 - 2 * k); }, eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+const k01 = (t, a, b) => clamp((t - a) / (b - a)), decay = (t, a, f = 9, d = 6) => t >= a ? Math.exp(-(t - a) * d) * Math.sin((t - a) * f * 6.2832) : 0;
+const FONT = '"Bangers","Impact",sans-serif', INK = '#15110d', GOLD = '#ffcf3a', SKY = '#75aadb', RED = '#e0322a';
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+const LIGHTS = {
+  night: { top: 'rgba(170,200,255,.16)', bot: 'rgba(10,20,40,.30)', rim: 'rgba(220,235,255,.9)', rdx: 6, rdy: 5, ao: 'rgba(5,15,10,.45)' },
+  dusk:  { top: 'rgba(255,190,120,.18)', bot: 'rgba(40,16,10,.30)', rim: 'rgba(255,190,110,.9)', rdx: -6, rdy: 5, ao: 'rgba(20,10,5,.45)' },
+  gold:  { top: 'rgba(255,230,150,.18)', bot: 'rgba(60,30,60,.25)', rim: 'rgba(255,225,140,.95)', rdx: 0, rdy: 7, ao: 'rgba(30,10,20,.4)' } };
+const LIT = {};
+function lit(k) { const L = window.__L || 'night', key = k + '|' + L; if (LIT[key]) return LIT[key]; const im = IM[k]; if (!im) return null; const lt = LIGHTS[L];
+  const w = im.width, h = im.height, mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
+  const [c, g] = mk(); g.drawImage(im, 0, 0);
+  g.globalCompositeOperation = 'source-atop'; const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, lt.top); gr.addColorStop(.55, 'rgba(0,0,0,0)'); gr.addColorStop(1, lt.bot); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const ao = g.createLinearGradient(0, h * .84, 0, h); ao.addColorStop(0, 'rgba(0,0,0,0)'); ao.addColorStop(1, lt.ao); g.fillStyle = ao; g.fillRect(0, h * .8, w, h * .2);
+  const [e, eg] = mk(); eg.drawImage(im, 0, 0); eg.globalCompositeOperation = 'source-in'; eg.fillStyle = lt.rim; eg.fillRect(0, 0, w, h);
+  eg.globalCompositeOperation = 'destination-out'; eg.drawImage(im, lt.rdx, lt.rdy);
+  g.globalCompositeOperation = 'source-atop'; g.globalAlpha = .7; g.drawImage(e, 0, 0); g.globalAlpha = 1;
+  return LIT[key] = c; }
+function cshadow(x, y, w, a = .5) { ctx.save(); ctx.translate(x, y); ctx.scale(1, .18); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, w); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.6, `rgba(0,0,0,${a * .45})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, w, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
+const HORIZON = 1010;
+// Canva plate (v4, owner 24 Dec: "tận dụng Canva"): a packed yellow-blue stand with the green away end, pans with the action (mirrored tiles, no text in it)
+function sidePlate(t, scroll) { const im = IM.bg_side, h = 2000, w = h * im.width / im.height, top = -320, per = 2 * w; let x = -((scroll * .55 + 600) % per);
+  for (let k = 0; k < 3; k++) { const x0 = x + k * per; ctx.drawImage(im, x0, top, w, h); ctx.save(); ctx.translate(x0 + 2 * w, top); ctx.scale(-1, 1); ctx.drawImage(im, 0, 0, w, h); ctx.restore(); }
+  ctx.drawImage(im, 0, im.height - 4, im.width, 4, 0, top + h - 2, W, H - top - h + 4); }
+function stadium(t, key, scroll = 0, o = {}) { if (IM.bg_side) return sidePlate(t, scroll); const th = THEMES[key];
+  const g = ctx.createLinearGradient(0, 0, 0, 520); g.addColorStop(0, th.s0); g.addColorStop(1, th.s1); ctx.fillStyle = g; ctx.fillRect(0, 0, W, HORIZON);
+  // roof + floodlights
+  ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.beginPath(); ctx.moveTo(0, 300); ctx.quadraticCurveTo(540, 210, W, 300); ctx.lineTo(W, 330); ctx.quadraticCurveTo(540, 245, 0, 330); ctx.fill();
+  for (let i = 0; i < 4; i++) { const lx = 120 + i * 280, ly = 250 - (i === 1 || i === 2 ? 30 : 0), fl = .85 + .15 * Math.sin(t * 7 + i * 3);
+    const lg = ctx.createRadialGradient(lx, ly, 4, lx, ly, 260); lg.addColorStop(0, `rgba(255,255,240,${.9 * fl})`); lg.addColorStop(.12, `rgba(255,250,220,${.35 * fl})`); lg.addColorStop(1, 'rgba(255,250,220,0)'); ctx.fillStyle = lg; ctx.fillRect(lx - 260, ly - 260, 520, 520);
+    ctx.fillStyle = '#fff'; ctx.fillRect(lx - 36, ly - 8, 72, 16); }
+  // crowd (parallax, bouncing)
+  const cc = crowdCanvas(key), off = ((scroll * .35) % 1080 + 1080) % 1080, jump = Math.abs(Math.sin(t * 6)) * 6 * (o.hype ?? 1);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 330, W, HORIZON - 380); ctx.clip(); ctx.drawImage(cc, -off, 350 - jump, 2160, 560); ctx.drawImage(cc, 2160 - off, 350 - jump, 2160, 560); ctx.restore();
+  ctx.fillStyle = 'rgba(0,0,0,.18)'; ctx.fillRect(0, 330, W, HORIZON - 380);
+  if (o.flash) for (let i = 0; i < 18; i++) { if (rnd(i + Math.floor(t * 12) * 31) > .7) { ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.arc(rnd(i * 7 + Math.floor(t * 12)) * W, 380 + rnd(i * 3) * 500, 4, 0, 7); ctx.fill(); } }
+  // ad boards
+  const ao = ((scroll * .7) % 360 + 360) % 360; for (let i = -1; i < 5; i++) { ctx.fillStyle = th.ad[(i + 3) % 3]; ctx.fillRect(i * 360 - ao, HORIZON - 52, 356, 52); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = `400 34px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ADS[(i + 4) % ADS.length], i * 360 - ao + 178, HORIZON - 25); }
+  ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.fillRect(0, HORIZON - 4, W, 4);
+  // pitch: perspective mowing stripes that slide with the run
+  const pg = ctx.createLinearGradient(0, HORIZON, 0, H); pg.addColorStop(0, th.pitch[1]); pg.addColorStop(1, th.pitch[0]); ctx.fillStyle = pg; ctx.fillRect(0, HORIZON, W, H - HORIZON);
+  const so = ((scroll) % 240 + 240) % 240; ctx.fillStyle = 'rgba(255,255,255,.07)';
+  for (let i = -6; i < 10; i += 2) { const x0 = 540 + (i * 120 - so - 540) * .55, x1 = x0 + 66, b0 = 540 + (i * 120 - so - 540) * 1.9, b1 = b0 + 228; ctx.beginPath(); ctx.moveTo(x0, HORIZON); ctx.lineTo(x1, HORIZON); ctx.lineTo(b1, H); ctx.lineTo(b0, H); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, HORIZON + 70); ctx.lineTo(W, HORIZON + 70); ctx.stroke();
+  }
+// floodlight bloom + grain + vignette; foreground crowd heads parallax
+let GRAIN = null; function grade(t) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const L = window.__L, tint = { night: 'rgba(90,130,255,.30)', dusk: 'rgba(255,140,60,.30)', gold: 'rgba(255,200,90,.32)' }[L]; ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = tint; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over'; const v = ctx.createRadialGradient(540, 900, 420, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  if (!GRAIN) { GRAIN = document.createElement('canvas'); GRAIN.width = GRAIN.height = 256; const g = GRAIN.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const n = 128 + (rnd(i * .37) - .5) * 120; d.data[i] = d.data[i + 1] = d.data[i + 2] = n; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }
+  const f = Math.floor(t * 24); ctx.globalAlpha = .05; ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = ctx.createPattern(GRAIN, 'repeat'); ctx.translate(-(rnd(f) * 256), -(rnd(f + 1) * 256)); ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore(); }
+function fgHeads(t, scroll = 0, col = '#0a0d18') { ctx.save(); ctx.fillStyle = col; const off = ((scroll * 1.3) % 200 + 200) % 200;
+  for (let i = -1; i < 8; i++) { const x = i * 200 - off + 60 * rnd(i + 40), y = H - 40 + 14 * Math.sin(t * 5 + i), r = 70 + 20 * rnd(i + 3); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.fillRect(x - r * 1.3, y + r * .5, r * 2.6, 200); } ctx.restore(); }
+function cam(t, t0, t1, z0 = 1.02, z1 = 1.08, fx = 540, fy = 1200) { const q = eIO(k01(t, t0, t1)), z = lerp(z0, z1, q), dx = 7 * Math.sin(t * .9 + t0) + 3 * Math.sin(t * 2.3), dy = 6 * Math.sin(t * .7 + 1.3 * t0);
+  ctx.translate(fx + dx, fy + dy); ctx.scale(z, z); ctx.translate(-fx, -fy); }
+function speedLines(t, a = .5) { ctx.save(); for (let i = 0; i < 16; i++) { const y = 1080 + rnd(i) * 700, x = W - ((t * 2600 + rnd(i + 5) * W) % (W + 400)); ctx.fillStyle = `rgba(255,255,255,${a * rnd(i + 9)})`; ctx.fillRect(x, y, 160 + 200 * rnd(i + 2), 4); } ctx.restore(); }
+function dust(t, x, y, t0, n = 6) { for (let i = 0; i < n; i++) { const q = ((t - t0) * 1.6 + i / n) % 1; ctx.fillStyle = `rgba(220,240,200,${(1 - q) * .45})`; ctx.beginPath(); ctx.arc(x - q * 140 - i * 6, y - q * 40 * rnd(i), 8 + q * 22, 0, 7); ctx.fill(); } }
+function confetti(t, t0, n = 70) { if (t < t0) return; for (let i = 0; i < n; i++) { const q = (t - t0) * (.25 + .2 * rnd(i)) + rnd(i + 3), y = (q % 1) * (H + 100) - 50, x = rnd(i + 7) * W + 40 * Math.sin(t * 2 + i);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * 4 + i); ctx.fillStyle = ['#ffd200', '#1d3f9a', '#ffd23f'][i % 3]; ctx.fillRect(-8, -4, 16, 8); ctx.restore(); } }
+function word(s, x, y, k, col, size, rot = -.05) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = size / 6; ctx.strokeStyle = '#fff'; ctx.strokeText(s, 0, 0); ctx.lineWidth = size / 16; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); }
+function band(s, y, k, col = GOLD, size = 92) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k * 2); ctx.fillStyle = 'rgba(8,10,22,.78)'; ctx.fillRect(0, y - size * .85, W, size * 1.7); ctx.restore(); word(s, 540, y, k, col, size, -.025); }
+function tag(s, x, y, k, col, size = 54, fg = '#fff') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`;
+  const tw = ctx.measureText(s).width + 44; ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-tw / 2, -size * .7, tw, size * 1.4, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 4); ctx.restore(); }
+function bubble(txt, x, y, k, t, col = INK, size = 66, tail = -1) { if (k <= 0) return; ctx.save(); ctx.translate(x, y + Math.sin(t * 14) * 3); const e = eBack(k); ctx.scale(e, e); ctx.rotate(-.03);
+  ctx.font = `400 ${size}px ${FONT}`; const w = ctx.measureText(txt).width + 64, h = size * 1.55;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 38); ctx.moveTo(tail * 30, h / 2 - 4); ctx.lineTo(tail * 70, h / 2 + 46); ctx.lineTo(tail * -8, h / 2 - 4); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.fillRect(Math.min(tail * 30, tail * -8) - 2, h / 2 - 10, 42, 10); ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txt, 0, 4); ctx.restore(); }
+function board(l1, l2, x, y, k, col = '#ffd23f') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k); ctx.scale(e, e); ctx.fillStyle = '#0b0f1e'; ctx.strokeStyle = '#2b3350'; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-300, -100, 600, 200, 20); ctx.fill(); ctx.stroke();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `400 46px ${FONT}`; ctx.fillStyle = '#cfd8ff'; ctx.fillText(l1, 0, -46); ctx.font = `400 92px ${FONT}`; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = 18; ctx.fillText(l2, 0, 34); ctx.restore(); }
+function flash(t, t0, d = .18, col = '255,255,255') { const q = t - t0; if (q < 0 || q > d) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(${col},${1 - q / d})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function whip(t, t0, d = .22) { const q = (t - t0) / d; if (q < -1 || q > 1) return; const a = 1 - Math.abs(q); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(255,255,255,${.5 * a * rnd(i)})`; ctx.fillRect(0, rnd(i + 3) * H, W, 3 + rnd(i + 1) * 26); } ctx.fillStyle = `rgba(10,14,30,${.5 * a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function livePill(t) { if (t >= DURATION - 2.6) return; const V = window.VOX || [], v = V[Math.floor(t * 30)] || 0; ctx.save(); ctx.translate(655, 195); ctx.fillStyle = 'rgba(8,10,22,.8)'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(-150, -38, 300, 76, 38); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = v > .05 ? '#ff3b30' : '#6a2020'; ctx.beginPath(); ctx.arc(-118, 0, 12, 0, 7); ctx.fill(); ctx.font = `400 34px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('LIVE', -96, 2);
+  ctx.fillStyle = GOLD; for (let i = 0; i < 9; i++) { const a = v * (.45 + .55 * Math.abs(Math.sin(t * 23 + i * 1.7))), bh = 6 + 50 * a; ctx.fillRect(-8 + i * 16, -bh / 2, 10, bh); } ctx.restore(); }
+function fireworks(t, t0) { if (t < t0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let b = 0; b < 7; b++) { const st = t0 + b * .45 + rnd(b) * .3, q = t - st; if (q < 0 || q > 1.4) continue;
+  const cx = 140 + rnd(b + 3) * 800, cy = 230 + rnd(b + 7) * 380, col = ['255,210,80', '120,190,255', '255,255,255', '255,120,120'][b % 4], R = 220 * eOut(q / .8);
+  for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R + 60 * q * q; ctx.fillStyle = `rgba(${col},${clamp(1.2 - q)})`; ctx.beginPath(); ctx.arc(x, y, 7 * (1 - q / 1.6), 0, 7); ctx.fill(); } } ctx.restore(); }
+function goalFrame(x, y, s, t, tg) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); const sh = t >= tg ? 10 * decay(t, tg, 4, 5) : 0; ctx.translate(sh, 0);
+  ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 2; for (let i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(-200 + i * 36, -330); ctx.lineTo(-170 + i * 30, 40); ctx.stroke(); } for (let j = 0; j < 9; j++) { ctx.beginPath(); ctx.moveTo(-200, -330 + j * 42); ctx.lineTo(220, -330 + j * 42); ctx.stroke(); }
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-220, 60); ctx.lineTo(-220, -350); ctx.lineTo(240, -350); ctx.lineTo(240, 60); ctx.stroke(); ctx.restore(); }
+function ball(x, y, r, t) { ctx.save(); ctx.translate(x, y); ctx.rotate(t * 12); ctx.fillStyle = '#fff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.stroke(); ctx.fillStyle = INK;
+  for (let i = 0; i < 5; i++) { const a = i * 1.2566; ctx.beginPath(); ctx.arc(Math.cos(a) * r * .62, Math.sin(a) * r * .62, r * .2, 0, 7); ctx.fill(); } ctx.beginPath(); ctx.arc(0, 0, r * .24, 0, 7); ctx.fill(); ctx.restore(); }
+// ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
+// v3 (owner 23 Dec: "Trận đấu thì không kể đầy đủ / Nhân vật thì quá ít / Cao trào cùng câu chuyện còn quá đơn giản"):
+// hook at 1-1, REWIND to Al-Ghamdi 9' and Toney's penalty 59', the brag, the entrance, the foul + referee, a longer stand-off (taunts, the eyes), the penalty,
+// calm down, Mané's knee slide, the lift with team-mates, and the mini gangsta asking for a selfie.
+const ADS = ['SUPER CUP', 'KUWAIT CITY', 'FINAL', 'SUPER CUP', 'KUWAIT CITY'];
+const THEMES = { kw: { s0: '#050a1a', s1: '#16284a', stand: '#0e1828', ad: ['#0d7a3e', '#1d3f9a', '#c79a00'], pitch: ['#2f8f3a', '#2a8034'], fans: ['#0d7a3e', '#fff', '#ffd200', '#1d3f9a', '#0d7a3e', '#fff'] } };
+const CROWD = {};
+function crowdCanvas(key) { if (CROWD[key]) return CROWD[key]; const th = THEMES[key], c = document.createElement('canvas'); c.width = 2160; c.height = 560; const g = c.getContext('2d');
+  g.fillStyle = th.stand; g.fillRect(0, 0, 2160, 560);
+  for (let row = 0; row < 14; row++) { const y = 30 + row * 38; g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, y + 22, 2160, 6);
+    for (let i = 0; i < 120; i++) { const x = i * 18 + (row % 2) * 9 + rnd(row * 200 + i) * 6, col = (i < 60 ? ['#0d7a3e', '#fff', '#0d7a3e'] : ['#ffd200', '#1d3f9a', '#ffd200'])[Math.floor(rnd(row * 300 + i) * 3)];
+      g.fillStyle = col; g.beginPath(); g.ellipse(x, y + 14, 7, 9, 0, 0, 7); g.fill(); g.fillStyle = '#c99a72'; g.beginPath(); g.arc(x, y + 2, 5, 0, 7); g.fill(); } }
+  for (let i = 0; i < 9; i++) { const x = 120 + i * 240, y = 90 + rnd(i + 900) * 300, a = i < 4; g.fillStyle = a ? '#0d7a3e' : '#ffd200'; g.fillRect(x, y, 120, 46); g.fillStyle = a ? '#fff' : '#1d3f9a'; g.fillRect(x, y + 15, 120, 16); }
+  return CROWD[key] = c; }
+
+// ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
+// HOOK: Canva stadium clip, the giant screen reads 992 · five LEVELS, one boss each, every beaten boss = one goal on the counter · FIN: the shot for 1,000 freezes · Q + CTA
+const T = { HOOK: 0, L1: 2.8, K1: 5.3, G1: 5.6, L2: 7.4, NUT: 9.5, K2: 10.1, G2: 10.6, L3: 11.8, HEAD: 12.7, G3A: 13.0, CLAIM: 13.6, K3: 15.8, G3: 16.1,
+  L4: 17.0, LIFT: 18.0, BIKE: 20.0, G4: 20.4, L5: 22.2, BACK: 23.6, RECOUNT: 24.9, S1: 25.5, S2: 25.95, S3: 26.4, CLAP: 27.0, FIN: 27.8, RUNUP: 28.5, FRZ: 29.6, Q: 31.0, END: 35.0 };
+window.T = T; window.DURATION = T.END;
+const IM = {}; const load = (k, src) => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', src); r(); }; i.src = src; });
+const jobs = [];
+for (const s of ['walk', 'fall', 'pen', 'cele']) for (let i = 1; i <= 8; i++) jobs.push(load(`${s}${i}`, `../cast/r68/f_${s}/0${i}.png`));
+for (const s of ['mb', 'ji', 'rr']) for (let i = 1; i <= 8; i++) jobs.push(load(`${s}${i}`, `../cast/r69/f_${s}/0${i}.png`));
+for (const b of ['goal', 'gold', 'side']) jobs.push(load('bg_' + b, `../cast/r68/bg/${b}.jpg`));
+for (const b of ['press', 'gala']) jobs.push(load('bg_' + b, `../cast/r69/bg/${b}.jpg`));
+{ const f = new FontFace('Bangers', 'url(../fonts/bangers.woff2)'); document.fonts.add(f); jobs.push(f.load().catch(() => null)); }
+// Canva video (H3 Max): fly-over of an anonymous yellow-blue crowd toward a giant BLANK screen (158 frames); SB = the screen's box per frame (tracked), so the counter sits on it
+for (let i = 1; i <= 158; i++) jobs.push(load('vs' + i, `vid/s${String(i).padStart(3, '0')}.jpg`));
+// Canva video from Ep68: the stand holds its breath, then erupts (55 frames)
+for (let i = 1; i <= 55; i++) jobs.push(load('vf' + i, `../ep68/vid/f${String(i).padStart(3, '0')}.jpg`));
+const SB = [[255.8,224.7,253.8,134.4],[255.5,224.2,254.6,134.9],[255.1,223.7,255.5,135.4],[254.7,223.3,256.4,136.0],[254.3,223.0,257.4,136.5],[253.8,222.7,258.5,137.1],[253.2,222.5,259.7,137.8],[252.6,222.3,260.9,138.4],[252.0,222.2,262.2,139.1],[251.3,222.1,263.5,139.8],[250.6,222.1,265.0,140.5],[249.8,222.2,266.6,141.2],[249.0,222.2,268.0,142.1],[247.9,222.4,269.8,142.8],[247.0,222.7,271.6,143.6],[246.0,223.0,273.4,144.6],[245.2,223.4,275.0,145.4],[244.2,223.9,276.8,146.3],[243.2,224.5,278.8,147.2],[242.2,225.1,280.7,148.2],[241.2,225.8,282.8,149.2],[240.2,226.6,285.0,150.3],[239.2,227.3,287.3,151.3],[238.1,228.1,289.9,152.4],[237.2,229.0,292.2,153.3],[236.2,229.8,294.5,154.5],[235.2,230.7,296.9,155.8],[234.0,231.7,299.5,157.0],[233.0,232.6,302.0,158.2],[232.0,233.4,304.4,159.6],[230.9,234.3,306.9,161.0],[229.6,235.2,309.5,162.4],[228.2,236.0,312.1,163.9],[226.9,237.1,314.7,165.2],[225.6,238.1,317.4,166.7],[224.1,239.1,320.0,168.1],[222.6,240.1,322.9,169.6],[220.7,241.2,326.2,171.0],[218.9,242.2,329.5,172.6],[217.1,243.2,332.9,174.2],[215.3,244.3,336.3,175.8],[213.7,245.2,339.7,177.4],[212.0,246.1,343.0,179.0],[210.2,247.0,346.4,180.7],[208.4,247.9,349.6,182.4],[206.5,248.7,353.2,184.3],[204.6,249.6,356.8,186.0],[202.7,250.3,360.5,187.9],[200.9,250.9,364.2,189.7],[199.1,251.6,368.1,191.7],[197.1,252.2,371.7,193.5],[195.3,252.7,375.2,195.2],[193.4,253.3,378.8,196.9],[191.6,253.8,382.4,198.6],[189.6,254.2,386.2,200.4],[187.7,254.5,390.1,202.0],[185.6,254.6,394.4,203.9],[183.6,254.6,398.5,205.8],[181.6,254.5,402.6,207.7],[179.7,254.3,406.6,209.5],[177.8,253.9,410.5,211.4],[175.9,253.5,414.6,213.4],[173.8,252.9,418.5,215.3],[169.1,242.7,427.8,219.8],[165.8,237.7,434.6,223.0],[163.6,237.2,438.8,225.0],[162.7,240.8,440.7,225.9],[162.8,247.9,440.6,225.9],[163.7,258.1,438.9,225.0],[165.3,270.9,435.3,223.3],[167.7,285.7,430.2,221.0],[170.6,301.9,424.2,218.3],[173.8,319.1,417.6,215.3],[177.3,336.7,410.5,212.1],[180.9,354.2,403.4,208.8],[184.3,370.9,396.6,205.7],[187.4,386.2,390.4,202.9],[190.2,399.9,384.8,200.3],[192.4,411.3,380.5,198.4],[193.8,419.7,377.7,196.9],[194.3,424.6,376.7,196.6],[193.6,425.4,378.2,197.2],[191.5,421.5,382.2,199.1],[187.9,412.4,389.5,202.3],[186.9,412.8,391.6,203.2],[185.8,413.0,393.8,204.1],[184.7,413.3,395.9,205.1],[183.5,413.7,398.4,206.0],[182.3,414.0,400.9,207.0],[181.1,414.3,403.2,207.8],[179.8,414.5,405.6,208.9],[178.6,414.8,408.2,210.0],[177.5,415.1,410.6,211.0],[176.3,415.3,412.9,212.2],[175.0,415.4,415.5,213.5],[173.8,415.5,418.3,215.0],[172.6,415.5,420.7,216.4],[171.4,415.7,423.1,217.8],[170.1,415.8,425.6,219.2],[169.1,415.8,428.0,220.6],[167.8,415.9,430.5,222.1],[166.6,416.0,433.1,223.4],[165.3,416.1,435.8,224.9],[163.8,416.3,438.7,226.2],[162.6,416.5,441.3,227.6],[161.0,416.6,444.2,229.1],[159.5,416.8,447.1,230.4],[158.0,417.2,450.0,231.6],[156.5,417.4,452.9,232.8],[155.0,417.7,455.8,234.1],[153.5,418.0,458.6,235.4],[152.0,418.4,461.6,236.7],[150.6,418.7,464.5,238.1],[149.1,418.9,467.5,239.6],[147.5,419.1,470.7,241.3],[146.2,419.2,473.6,243.1],[144.8,419.4,476.3,244.8],[143.3,419.7,479.4,246.3],[141.7,419.8,482.4,247.9],[140.3,420.0,485.6,249.5],[138.5,420.2,488.8,250.9],[136.8,420.4,492.2,252.4],[135.0,420.5,495.9,254.0],[133.1,420.7,499.4,255.6],[131.6,420.9,502.5,257.2],[129.8,421.1,505.9,258.8],[128.0,421.3,509.2,260.4],[126.3,421.5,512.4,261.9],[124.4,421.6,515.9,263.4],[122.6,421.7,519.4,265.0],[120.8,421.9,522.9,266.5],[119.0,421.9,526.4,268.2],[117.2,422.0,530.0,269.9],[115.6,422.0,533.4,271.8],[114.1,421.9,536.8,273.8],[112.6,421.9,540.2,275.7],[110.7,422.0,543.8,277.5],[108.9,422.0,547.6,279.3],[107.0,422.0,551.4,281.2],[105.2,422.0,555.2,283.0],[103.3,422.0,559.1,284.8],[101.3,422.1,563.1,286.6],[99.6,422.0,566.9,288.5],[97.9,422.0,570.5,290.4],[96.2,422.0,574.2,292.2],[94.4,422.1,577.8,293.9],[92.4,422.1,581.6,295.5],[90.6,422.1,585.3,297.1],[88.8,422.0,588.9,298.8],[87.0,422.0,592.4,300.6],[85.3,421.9,595.9,302.3],[83.6,421.8,599.3,304.0],[81.9,421.8,602.7,305.7],[80.2,421.7,606.0,307.4],[78.5,421.5,609.3,309.1],[76.8,421.4,612.5,310.9],[75.2,421.3,615.7,312.6],[73.5,421.1,618.9,314.3]];
+function vidFrame(i, z = 1, py = 0, filt, pre = 'vs', n = 158) { const k = Math.max(1, Math.min(n, Math.round(i))), im = IM[pre + k]; if (!im) return null; const sc = Math.max(W / im.width, H / im.height) * z, w = im.width * sc, h = im.height * sc;
+  const x0 = (W - w) / 2, y0 = (H - h) / 2 + py; ctx.save(); if (filt) ctx.filter = filt; ctx.drawImage(im, x0, y0, w, h); if (y0 > 0) ctx.drawImage(im, 0, 0, im.width, 6, x0, -2, w, y0 + 4); ctx.restore(); return { k, sc, x0, y0 }; }
+window.CAST_READY = Promise.all([...jobs]).then(() => document.fonts.load('40px Bangers'));
+const GY = 1560;
+const HITS = () => [T.G1, T.NUT, T.G2, T.G3A, T.CLAIM, T.G3, T.G4, T.BACK, T.RECOUNT, T.S1, T.S2, T.S3, T.FRZ];
+
+function anim(set, f, x, y, h, o = {}) { const n = 8, t = window.__T || 0; let i = Math.floor(f), q = f - i;
+  if (o.loop) i = ((i % n) + n) % n; else { if (i >= n - 1) { i = n - 1; q = 0; } if (i < 0) { i = 0; q = 0; } }
+  const j = o.loop ? (i + 1) % n : Math.min(n - 1, i + 1), A = lit(set + (i + 1)); if (!A) return; const w = h * A.width / A.height;
+  let jig = 0; for (const ti of HITS()) jig += Math.abs(decay(t, ti, 3, 5)) * (t >= ti ? 1 : 0);
+  const pop = (o.pop ?? 1) * Math.exp(-q * 7) * Math.cos(q * 14) * .05, br = Math.sin(t * 3 + x * .01) * .012 * (o.breath ?? 1);
+  const sy = 1 + pop + br - .05 * jig * Math.cos(t * 30), sx = 1 - pop * .7 - br * .5 + .04 * jig * Math.cos(t * 30), dir = o.flip ? -1 : 1;
+  if (!o.noshadow) cshadow(x + (o.shx || 0), y - 4, w * .34 * (o.sw ?? 1), o.sha ?? .5);
+  const draw = (im, a, dx = 0) => { ctx.save(); ctx.translate(x + dx, y + (o.dy || 0)); ctx.rotate(o.rot || 0); ctx.scale(dir * sx * (o.sx || 1), sy * (o.sy || 1)); ctx.globalAlpha *= a * (o.a ?? 1);
+    if (o.tint) ctx.filter = o.tint; ctx.drawImage(im, -w / 2, -h, w, h); ctx.restore(); };
+  if (o.trail) for (let k = 3; k >= 1; k--) draw(A, .13 * (4 - k) / 3, -dir * k * o.trail);
+  draw(A, 1); const mix = o.mix ?? .35;
+  if (j !== i && mix > 0 && q > 1 - mix) { const B = lit(set + (j + 1)); if (B) draw(B, eIO((q - (1 - mix)) / mix) * .9); } }
+// frame position from a key list [[time, frame], ...] (linear between keys)
+function fk(t, K) { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return lerp(K[i - 1][1], K[i][1], (t - K[i - 1][0]) / (K[i][0] - K[i - 1][0])); return K[K.length - 1][1]; }
+const spring = (t, t0, f = 3, d = 6) => t < t0 ? 0 : 1 - Math.exp(-(t - t0) * d) * Math.cos((t - t0) * f * 6.2832);
+
+// ---------------------------------------------------------------- sets
+function plate(k, t, z0 = 1.0, z1 = 1.08, t0 = 0, t1 = 1, px = 0, py = 0, filt) { const im = IM['bg_' + k]; if (!im) { ctx.fillStyle = '#081020'; ctx.fillRect(0, 0, W, H); return; }
+  const z = lerp(z0, z1, eIO(k01(t, t0, t1))); ctx.save(); ctx.translate(540 + px, 960 + py); ctx.scale(z, z); if (filt) ctx.filter = filt; ctx.drawImage(im, -W / 2 - 30, -H / 2 - 30, W + 60, H + 60); ctx.restore(); }
+function lasers(t, cols, a = .35) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < 7; i++) { const x0 = i % 2 ? -60 : W + 60, ang = (i % 2 ? .25 : Math.PI - .25) + .35 * Math.sin(t * 1.7 + i * 1.3), c = cols[i % cols.length];
+  ctx.strokeStyle = `rgba(${c},${a})`; ctx.lineWidth = 6 + 4 * rnd(i); ctx.beginPath(); ctx.moveTo(x0, 300 + i * 70); ctx.lineTo(x0 + Math.cos(ang) * 1800, 300 + i * 70 + Math.sin(ang) * 1800); ctx.stroke(); } ctx.restore(); }
+function haze(t, col = '160,140,255', a = .18, y0 = 1250) { ctx.save(); for (let i = 0; i < 9; i++) { const x = ((rnd(i) * W + t * (20 + 30 * rnd(i + 2))) % (W + 600)) - 300, y = y0 + rnd(i + 5) * 500, r = 260 + 200 * rnd(i + 9);
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(1, `rgba(${col},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); } ctx.restore(); }
+function beam(x, a = .5) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createLinearGradient(x, 0, x, GY); g.addColorStop(0, `rgba(255,220,130,${a * .1})`); g.addColorStop(1, `rgba(255,210,110,${a})`); ctx.fillStyle = g;
+  ctx.beginPath(); ctx.moveTo(x - 70, 0); ctx.lineTo(x + 70, 0); ctx.lineTo(x + 380, GY + 40); ctx.lineTo(x - 380, GY + 40); ctx.fill(); ctx.restore(); }
+// money rain: bills printed with the 2025 final score (Al-Ahli won it on penalties) - the crew's swagger
+function money(t, t0, n = 26) { if (t < t0) return; for (let i = 0; i < n; i++) { const q = (t - t0) * (.35 + .25 * rnd(i)) + rnd(i + 3), y = (q % 1.2) * (H + 200) - 150, x = rnd(i + 7) * W + 60 * Math.sin(t * 2 + i);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * (1 + rnd(i)) + i); ctx.scale(1, Math.cos(t * 4 + i)); ctx.fillStyle = '#6fbf5a'; ctx.strokeStyle = '#1d4a1a'; ctx.lineWidth = 3; ctx.fillRect(-46, -24, 92, 48); ctx.strokeRect(-46, -24, 92, 48);
+  ctx.fillStyle = '#1d4a1a'; ctx.font = `400 26px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('5-3', 0, 2); ctx.restore(); } }
+function chainBits(t, t0, x, y) { if (t < t0) return; for (let i = 0; i < 12; i++) { const q = t - t0, vx = (rnd(i) - .5) * 600, vy = -500 - 400 * rnd(i + 3), px = x + vx * q, py = y + vy * q + 1500 * q * q;
+  if (py > GY + 20) continue; ctx.save(); ctx.translate(px, py); ctx.rotate(q * 10 + i); ctx.strokeStyle = '#ffcf3a'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(0, 0, 16, 10, 0, 0, 7); ctx.stroke(); ctx.restore(); } }
+function shades(t, t0, x, y) { if (t < t0) return; const q = t - t0, py = Math.min(GY - 10, y + 300 * q + 1600 * q * q), rot = Math.min(q * 9, 2.6); ctx.save(); ctx.translate(x + 120 * q, py); ctx.rotate(rot);
+  ctx.fillStyle = '#111'; ctx.beginPath(); ctx.ellipse(-26, 0, 24, 15, 0, 0, 7); ctx.ellipse(26, 0, 24, 15, 0, 0, 7); ctx.fill(); ctx.strokeStyle = '#111'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-4, -4); ctx.lineTo(4, -4); ctx.stroke(); ctx.restore(); }
+function tears(t, x, y, n = 6) { for (let i = 0; i < n; i++) { const q = (t * 1.6 + i / n) % 1, s = i % 2 ? 1 : -1; ctx.fillStyle = `rgba(120,200,255,${1 - q})`; ctx.beginPath(); ctx.arc(x + s * (20 + 90 * q), y - 20 + 160 * q * q - 60 * q, 9, 0, 7); ctx.fill(); } }
+function sweat(t, x, y) { for (let i = 0; i < 3; i++) { const q = (t * 1.3 + i / 3) % 1; ctx.fillStyle = `rgba(160,220,255,${1 - q})`; ctx.beginPath(); ctx.ellipse(x + (i - 1) * 40, y + q * 80, 8, 12, 0, 0, 7); ctx.fill(); } }
+function grassBurst(t, t0, x, y) { if (t < t0 || t > t0 + .8) return; for (let i = 0; i < 18; i++) { const q = t - t0, vx = (rnd(i) - .3) * 700, vy = -300 - 300 * rnd(i + 1); ctx.fillStyle = `rgba(90,170,60,${1 - q / .8})`;
+  ctx.save(); ctx.translate(x + vx * q, y + vy * q + 1200 * q * q); ctx.rotate(i); ctx.fillRect(-8, -3, 16, 6); ctx.restore(); } }
+function speed(t, a = .45, dir = 1) { ctx.save(); for (let i = 0; i < 18; i++) { const y = 400 + rnd(i) * 1300, x = dir > 0 ? W - ((t * 2800 + rnd(i + 5) * W) % (W + 500)) : ((t * 2800 + rnd(i + 5) * W) % (W + 500)) - 400;
+  ctx.fillStyle = `rgba(255,255,255,${a * rnd(i + 9)})`; ctx.fillRect(x, y, 180 + 240 * rnd(i + 2), 4); } ctx.restore(); }
+function stamp(s, x, y, t, t0, col = '#e0322a', size = 130, rot = -.12) { const q = t - t0; if (q < 0) return; const k = q < .12 ? 2.4 - 1.4 * q / .12 : 1 + .04 * decay(t, t0 + .12, 4, 6); ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
+  ctx.globalAlpha = clamp(q / .08); ctx.font = `400 ${size}px ${FONT}`; const tw = ctx.measureText(s).width + 60; ctx.strokeStyle = col; ctx.lineWidth = 12; ctx.strokeRect(-tw / 2, -size * .62, tw, size * 1.24);
+  ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 6); ctx.restore(); }
+// SWAG METER: the running gag. Green while the crew brags, drains at the penalty, refills gold for the real one.
+// ---------------------------------------------------------------- HUD: the goal counter (the running gag: it climbs, gets stolen, gets "recalculated", climbs again)
+const GOALS = () => [T.G1, T.G2, T.G3A, T.G3, T.G4, T.S1, T.S2, T.S3];
+function cnt(t) { if (t < T.G1) return 992; if (t < T.G2) return 993; if (t < T.G3A) return 994; if (t < T.CLAIM) return 995; if (t < T.G3) return 994; if (t < T.G4) return 995;
+  if (t < T.BACK) return 996; if (t < T.RECOUNT) return Math.round(lerp(996, 977, eOut(k01(t, T.BACK, T.BACK + .5)))); if (t < T.S1) return Math.round(lerp(977, 996, eOut(k01(t, T.RECOUNT, T.RECOUNT + .4))));
+  if (t < T.S2) return 997; if (t < T.S3) return 998; return 999; }
+function hud(t) { if (t < T.L1 - .05 || t >= T.Q) return; const a = eOut(k01(t, T.L1 - .05, T.L1 + .25)), v = cnt(t), bad = (t >= T.CLAIM && t < T.G3) || (t >= T.BACK && t < T.RECOUNT + .4);
+  const last = [...GOALS(), T.CLAIM, T.BACK, T.RECOUNT].filter(g => t >= g).sort((p, q) => p - q).pop(), pk = last ? 1 + .25 * Math.exp(-(t - last) * 6) * Math.cos((t - last) * 18) : 1;
+  ctx.save(); ctx.translate(540, lerp(60, 205, a)); ctx.globalAlpha = a; const gl = bad && Math.floor(t * 14) % 2 ? 6 : 0; ctx.translate(gl * (rnd(Math.floor(t * 30)) - .5), 0);
+  ctx.fillStyle = 'rgba(8,10,22,.86)'; ctx.strokeStyle = bad ? RED : GOLD; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-300, -78, 600, 156, 26); ctx.fill(); ctx.stroke();
+  ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#cfd8ff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('CAREER', -272, -28); ctx.fillText('GOALS', -272, 18);
+  ctx.save(); ctx.translate(40, -10); ctx.scale(pk, pk); ctx.font = `400 112px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = bad ? '#ff5a4a' : GOLD; ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 22; ctx.fillText(String(v), 0, 4); ctx.restore();
+  ctx.font = `400 44px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('/1000', 150, 4);
+  const p = clamp((v - 950) / 50); ctx.fillStyle = 'rgba(255,255,255,.15)'; ctx.fillRect(-272, 50, 544, 14); ctx.fillStyle = bad ? RED : '#3ddc84'; ctx.fillRect(-272, 50, 544 * p, 14); ctx.restore();
+  for (const g of GOALS()) if (t >= g && t < g + .7) word('+1', 860, 300 - 60 * k01(t, g, g + .7), 1 - k01(t, g + .45, g + .7), '#3ddc84', 92, .08); }
+const LEVELS = [[T.L1, '1', 'THE PRESS', '#1d3f9a'], [T.L2, '2', 'THE COACH', '#0d7a3e'], [T.L3, '3', 'THE TEAM-MATE', '#c0262b'], [T.L4, '4', 'THE RIVAL', '#3a8fd8'], [T.L5, '5', 'FINAL BOSS', '#7a2fd0']];
+function chip(t) { if (t >= T.FIN) return; for (let i = LEVELS.length - 1; i >= 0; i--) { const [t0, n, name, col] = LEVELS[i]; if (t >= t0) { tag(`LEVEL ${n} · ${name}`, 540, 345, k01(t, t0 + .05, t0 + .3), col, 48); return; } } }
+// ---------------------------------------------------------------- small props
+function flight(t, t0, t1, x0, y0, x1, y1, lift = 200, r0 = 26, r1 = 26) { if (t < t0 || t > t1) return; const k = (t - t0) / (t1 - t0);
+  for (let j = 3; j >= 1; j--) { const kk = Math.max(0, k - j * .05), x = lerp(x0, x1, kk), y = lerp(y0, y1, kk) - lift * 4 * kk * (1 - kk); ctx.fillStyle = `rgba(255,255,255,${.12 * (4 - j)})`; ctx.beginPath(); ctx.arc(x, y, lerp(r0, r1, kk), 0, 7); ctx.fill(); }
+  ball(lerp(x0, x1, k), lerp(y0, y1, k) - lift * 4 * k * (1 - k), lerp(r0, r1, k), t); }
+function mic(x, y, rot, s = 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.fillStyle = '#222'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(-9, 0, 18, 70, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#555'; ctx.beginPath(); ctx.arc(0, -6, 20, 0, 7); ctx.fill(); ctx.stroke(); ctx.restore(); }
+function mics(t, t0, x, y) { if (t < t0) return; const q = t - t0; for (let i = 0; i < 5; i++) { const vx = (rnd(i + 11) - .5) * 900, vy = -900 - 500 * rnd(i + 4); mic(x + vx * q, y + vy * q + 2200 * q * q, q * (8 + i), 1.2); } }
+function camFlashes(t, a = 1) { for (let i = 0; i < 14; i++) { const ph = Math.floor(t * 9 + rnd(i) * 9); if (rnd(i * 13 + ph) > .78) { const x = rnd(i * 7 + 1) < .5 ? 40 + rnd(i + ph) * 170 : 870 + rnd(i + ph) * 170, y = 520 + rnd(i * 3 + ph) * 560;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, 70); g.addColorStop(0, `rgba(255,255,255,${.95 * a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - 70, y - 70, 140, 140); } } }
+function stars(t, x, y, r = 70) { for (let i = 0; i < 4; i++) { const a = t * 5 + i * 1.57; ctx.save(); ctx.translate(x + Math.cos(a) * r, y + Math.sin(a) * r * .35); ctx.rotate(t * 6); ctx.fillStyle = GOLD; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.beginPath(); for (let k = 0; k < 10; k++) { const rr = k % 2 ? 9 : 22; ctx.lineTo(Math.cos(k * .628) * rr, Math.sin(k * .628) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); } }
+function lcd(s, x, y, size, col = '#7dff9a', a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = col; ctx.shadowColor = col; ctx.shadowBlur = size * .3; ctx.fillText(s, x, y); ctx.shadowBlur = 0; ctx.globalAlpha = a * .25; ctx.fillStyle = '#000';
+  for (let yy = y - size * .6; yy < y + size * .6; yy += 6) ctx.fillRect(x - size * 2.5, yy, size * 5, 2); ctx.restore(); }
+function glare(t, x, y, a) { if (a <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const R = 900 * a; const g = ctx.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(255,240,170,${.95 * a})`); g.addColorStop(.25, `rgba(255,210,90,${.45 * a})`); g.addColorStop(1, 'rgba(255,200,80,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.translate(x, y); ctx.rotate(t * .8); for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); ctx.fillStyle = `rgba(255,235,150,${.22 * a})`; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(1400, -60); ctx.lineTo(1400, 60); ctx.fill(); } ctx.restore(); }
+// ---------------------------------------------------------------- HOOK · Canva stadium clip, the giant blank screen becomes the counter
+function hookShot(t) { const v = vidFrame(14 + t * 24 * 1.95, 1.0 + .02 * t, 0); if (!v) return; const b = SB[v.k - 1], cx = v.x0 + (b[0] + b[2] / 2) * v.sc, cy = v.y0 + (b[1] + b[3] / 2) * v.sc, bh = b[3] * v.sc;
+  const n = t < .2 ? 0 : t < .95 ? Math.floor(lerp(0, 992, eOut(k01(t, .2, .95)))) : 992; lcd(String(n).padStart(3, '0'), cx, cy, bh * .72, '#ffcf3a', clamp(t * 6));
+  tag('CAREER GOALS', cx, cy - bh * .5 - 46, k01(t, .95, 1.15), '#0b0f1e', 46, GOLD);
+  const up = eBack(k01(t, .85, 1.25)); anim('cele', 5, 560, lerp(2700, 2010, up), 1000, { noshadow: true, pop: .6 });
+  if (t < 1.9) band('8 GOALS TO 1,000', 1060, k01(t, 1.2, 1.4), GOLD, 92); else band('5 BOSSES STAND IN THE WAY', 1060, k01(t, 1.9, 2.05), '#ff6a4a', 80); }
+// ---------------------------------------------------------------- LEVEL 1 · the press: "WHEN WILL YOU RETIRE?" -> bowled over like pins
+function pressShot(t) { plate('press', t, 1.0, 1.07, T.L1, T.L2); camFlashes(t);
+  const hit = T.G1 - .05, rx = lerp(1450, 790, eOut(k01(t, T.L1 + .15, T.L1 + .75))) + 140 * eOut(k01(t, hit, hit + .4));
+  const rf = fk(t, [[T.L1, 0], [T.L1 + .75, .6], [T.L1 + .95, 1], [hit - .01, 1], [hit, 2], [hit + .7, 2.65], [hit + .9, 3]]);
+  anim('rr', Math.min(3, rf), rx, 1730, 780, { mix: .25, dy: t > T.L1 + .95 && t < hit ? 5 * Math.sin(t * 45) : 0, sw: 1.3 });
+  if (t > hit + .9) stars(t, rx, 1300);
+  const pf = fk(t, [[T.L1, 0], [T.L1 + 1.6, 0], [T.L1 + 1.85, 1], [T.K1 - .35, 2], [T.K1 - .1, 3], [T.K1, 4], [T.K1 + .1, 5], [T.K1 + .8, 5.3], [T.K1 + 1.0, 7]]);
+  const px = lerp(230, 330, k01(t, T.L1 + 1.6, T.K1)); anim('pen', pf, px, 1740, 880, { trail: t > T.K1 - .1 && t < T.K1 + .2 ? 10 : 0 });
+  if (pf > .5 && pf < 3.9) ball(460, 1710, 28, 0); flight(t, T.K1, hit, 470, 1700, 760, 1380, 80, 28, 30); flight(t, hit, hit + .55, 760, 1380, 1150, 500, 150, 30, 30);
+  mics(t, hit, 780, 1250);
+  if (t < T.L1 + 1.85) bubble('WHEN WILL YOU RETIRE?', 600, 760, k01(t, T.L1 + 1.0, T.L1 + 1.15), t, INK, 60, 1);
+  else if (t < T.K1) bubble('WHEN?! WHEN?! WHEN?!', 620, 760, k01(t, T.L1 + 1.85, T.L1 + 1.97), t, RED, 64, 1);
+  word('STRIKE!', 700, 1000, k01(t, hit, hit + .15) * (1 - k01(t, hit + 1.0, hit + 1.2)), GOLD, 160);
+  bubble('NO COMMENT.', 360, 820, k01(t, T.K1 + 1.05, T.K1 + 1.2), t, '#1d3f9a', 62, -1); }
+// ---------------------------------------------------------------- LEVEL 2 · the coach and his clipboard: "LET'S TALK ABOUT YOUR FUTURE" -> nutmeg
+function coachShot(t) { stadium(t, 'kw', 260 + (t - T.L2) * 70); grassFix(); const tg = T.G2; goalFrame(1060, GY, .95, t, tg);
+  const jf = fk(t, [[T.L2, 0], [T.L2 + 1.1, 0], [T.L2 + 1.3, 1], [T.NUT, 1], [T.NUT + .08, 2], [T.NUT + .65, 2.6], [T.NUT + .8, 3]]);
+  anim('ji', Math.min(3, jf), 470, GY, 830, { mix: .25, rot: t > T.NUT && t < T.NUT + .7 ? .12 * Math.sin((t - T.NUT) * 30) : 0 });
+  if (t > T.NUT + .85) stars(t, 470, GY - 520);
+  if (t < T.K2 - .15) { const k = k01(t, T.L2 + 1.0, T.K2 - .15), x = lerp(-200, 730, k); if (k > 0) anim('fall', ((t - T.L2) * 9) % 3, x, GY, 830, { mix: 0, trail: 8 }); speed(t, .3 * (k > 0 && k < 1)); }
+  else { const pf = fk(t, [[T.K2 - .15, 3], [T.K2, 4], [T.K2 + .1, 5], [T.K2 + .8, 5.3], [T.L3, 7]]); anim('pen', pf, 730, GY, 860, {}); }
+  flight(t, T.K2, tg - .05, 830, GY - 30, 1030, GY - 260, 90, 28, 24);
+  if (t > T.L2 + .35 && t < T.NUT) bubble("LET'S TALK ABOUT YOUR FUTURE", 560, 640, k01(t, T.L2 + .35, T.L2 + .5), t, INK, 52, -1);
+  stamp('NUTMEG!', 470, 760, t, T.NUT + .02, RED, 110); if (t > tg) word('GOAL!', 700, 980, spring(t, tg, 2, 5), GOLD, 170); }
+// ---------------------------------------------------------------- LEVEL 3 · the team-mate: the header that never touched his hair (Qatar 2022 callback)
+function brunoShot(t) { plate('goal', t, 1.0, 1.06, T.L3, T.L4);
+  const bx = lerp(210, 870, eOut(k01(t, T.CLAIM, T.CLAIM + .6))), bf = fk(t, [[T.L3, 4], [T.CLAIM - .01, 4], [T.CLAIM, 5], [T.CLAIM + 1.2, 5], [T.CLAIM + 1.35, 6], [T.G3 - .05, 6], [T.G3 + .05, 7]]);
+  const RX = 600, GYb = 1770, air = 230 * Math.sin(Math.PI * k01(t, T.HEAD - .35, T.HEAD + .35));
+  const drawRon = () => { if (t < T.HEAD - .35) anim('cele', 1, RX, GYb, 800, {}); else if (t < T.HEAD + .45) anim('rr', 4, RX, GYb - air, 830, { sha: .5 - air / 600, shx: 0, dy: 0 });
+    else if (t < T.CLAIM + .1) anim('rr', 5, RX, GYb, 830, {}); else if (t < T.K3 - .45) anim('rr', 6, RX, GYb, 830, { dy: 3 * Math.sin(t * 50) });
+    else if (t < T.G3 + .25) anim('pen', fk(t, [[T.K3 - .45, 2], [T.K3 - .12, 3], [T.K3, 4], [T.K3 + .1, 5]]), RX, GYb, 860, {}); else anim('cele', fk(t, [[T.G3 + .25, 2], [T.G3 + .5, 3]]), RX, GYb - 120 * Math.sin(Math.PI * k01(t, T.G3 + .25, T.G3 + .9)), 830, {}); };
+  // ball: Bruno's cross sails over the hair into the net
+  const k = k01(t, T.L3 + .35, T.G3A - .05); if (t > T.L3 + .35 && t < T.G3A) { const p = (a, b, c) => (1 - k) ** 2 * a + 2 * k * (1 - k) * b + k * k * c; ball(p(330, 600, 560), p(1690, 380, 990), lerp(28, 18, k), t); }
+  flight(t, T.K3, T.G3 - .05, 700, 1740, 470, 1000, 150, 28, 18);
+  if (t >= T.CLAIM && t < T.K3 - .45) { drawRon(); anim('mb', bf, bx, 1780, 780, { mix: .25 }); } else { anim('mb', bf, bx, 1780, 780, { mix: .25 }); drawRon(); }
+  if (t > T.G3A && t < T.CLAIM) word('GOAL!', 540, 640, spring(t, T.G3A, 2, 5), GOLD, 160);
+  if (t > T.CLAIM + .05 && t < T.K3 - .45) bubble('MY GOAL!', bx + 20, 820, k01(t, T.CLAIM + .05, T.CLAIM + .2), t, RED, 76, 1);
+  stamp('CREDITED TO BRUNO', 540, 480, t, T.CLAIM + .35, RED, 80); if (t > T.CLAIM + 1.0 && t < T.K3) tag('JUST LIKE QATAR 2022', 540, 1380, k01(t, T.CLAIM + 1.0, T.CLAIM + 1.2), '#0b0f1e', 52, GOLD);
+  if (t > T.G3) word('THIS ONE IS MINE!', 540, 640, spring(t, T.G3, 2, 5), GOLD, 110); }
+// ---------------------------------------------------------------- LEVEL 4 · the rival walks in with the World Cup: the shine blinds -> bicycle kick over him
+function messiShot(t) { plate('gold', t, 1.0, 1.07, T.L4, T.L5); const tg = T.G4; goalFrame(1010, 1640, .7, t, tg);
+  const walking = t < T.L4 + .9, mx = lerp(1300, 730, eOut(k01(t, T.L4, T.L4 + .9))), mf = fk(t, [[T.L4, 0], [T.L4 + .9, .9], [T.LIFT, 1], [T.LIFT + 1.0, 1], [T.LIFT + 1.15, 2], [T.BIKE + .4, 2], [T.BIKE + .55, 3]]);
+  anim('mb', Math.min(3, mf), mx, 1760, 700, { mix: .3, dy: walking ? -12 * Math.abs(Math.sin(t * 9)) : 0 });
+  const air = 260 * Math.sin(Math.PI * k01(t, T.BIKE - .3, T.BIKE + .5));
+  if (t < T.LIFT + .1) anim('pen', 0, 250, 1770, 820, {}); else if (t < T.BIKE - .3) anim('rr', 6, 250, 1770, 820, { dy: 3 * Math.sin(t * 40) });
+  else if (t < T.BIKE) anim('rr', 7, 270, 1770 - air, 820, { rot: -.15, trail: 12, sha: .4 }); else if (t < T.BIKE + .5) anim('fall', 4, 290, 1770 - air * .8, 760, { rot: .25, trail: 10, sha: .4 }); else anim('cele', fk(t, [[T.BIKE + .5, 4], [T.BIKE + .9, 5]]), 240, 1770, 820, {});
+  flight(t, T.BIKE, tg - .05, 400, 1770 - 260 - 520, 1010, 1420, 260, 26, 22);
+  glare(t, mx, 1760 - 700 - 40, eOut(k01(t, T.LIFT, T.LIFT + .25)) * (1 - k01(t, T.BIKE - .4, T.BIKE - .1)));
+  if (t > T.L4 + .9 && t < T.LIFT + .2) tag('WORLD CHAMPION 2022', mx, 900, k01(t, T.L4 + .9, T.L4 + 1.1), '#3a8fd8', 52);
+  if (t > T.LIFT + .3 && t < T.BIKE - .3) word('MY EYES!', 260, 860, spring(t, T.LIFT + .3, 2, 5), '#ffef9a', 120);
+  if (t > T.BIKE - .2 && t < tg) word('BICYCLE!', 540, 700, spring(t, T.BIKE - .2, 2, 5), '#fff', 140); if (t > tg) word('GOAL!', 700, 760, spring(t, tg, 2, 5), GOLD, 170); }
+function grassFix() { const g = ctx.createLinearGradient(0, 1660, 0, H); g.addColorStop(0, '#3f9a3c'); g.addColorStop(1, '#22652a'); ctx.fillStyle = g; ctx.fillRect(0, 1662, W, H - 1662);
+  ctx.fillStyle = 'rgba(255,255,255,.05)'; for (let i = 0; i < 6; i++) ctx.fillRect(i * 200 - 40, 1662, 100, H - 1662); }
+function screenOn(t, z) { const a = eOut(k01(t, T.L5 + .25, T.L5 + .45)); if (a <= 0) return; ctx.save(); ctx.translate(540, 960); ctx.scale(z, z * a); ctx.translate(-540, -960);
+  ctx.fillStyle = 'rgba(6,10,24,.92)'; ctx.strokeStyle = 'rgba(255,220,120,.8)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(170, 590, 740, 230, 18); ctx.fill(); ctx.stroke(); ctx.restore(); }
+// ---------------------------------------------------------------- LEVEL 5 · final boss: the giant calculator ("23 to go") rolls the counter back
+function galaShot(t) { plate('gala', t, 1.0, 1.06, T.L5, T.FIN); const z = lerp(1, 1.06, eIO(k01(t, T.L5, T.FIN))), sy = 960 + (690 - 960) * z; screenOn(t, z);
+  if (t < T.BACK) lcd('1000 - 977 = 23', 540, sy, 84, '#7dff9a', k01(t, T.L5 + .4, T.L5 + .6)); else if (t < T.RECOUNT) lcd(Math.floor(t * 8) % 2 ? 'ERROR' : '977?!', 540, sy, 120, '#ff5a4a');
+  else if (t < T.S1) lcd('RECOUNT...', 540, sy, 110, '#7dff9a'); else lcd(String(cnt(t)), 540, sy, 170, '#ffcf3a');
+  const jf = fk(t, [[T.L5, 4], [T.BACK - .2, 4], [T.BACK, 5], [T.RECOUNT - .1, 5], [T.RECOUNT, 6], [T.CLAP - .1, 6], [T.CLAP, 7]]);
+  anim('ji', jf, 760, 1440, 660, { mix: .25, dy: t > T.CLAP ? -6 * Math.abs(Math.sin(t * 16)) : 0 });
+  const shots = [T.S1, T.S2, T.S3], near = shots.find(s => t > s - .3 && t < s + .22);
+  if (t < T.BACK) anim('pen', 0, 300, 1460, 700, {}); else if (t < T.RECOUNT + .35) anim('rr', 6, 300, 1460, 700, { dy: 3 * Math.sin(t * 40) });
+  else if (near !== undefined) anim('pen', fk(t - near, [[-.3, 2], [-.08, 3], [0, 4], [.1, 5]]), 300, 1460, 720, { trail: 8 }); else if (t < T.S3 + .22) anim('pen', 2, 300, 1460, 720, {});
+  else anim('cele', fk(t, [[T.S3 + .22, 2], [T.S3 + .5, 3], [T.FIN, 3.3]]), 300, 1460 - 110 * Math.sin(Math.PI * k01(t, T.S3 + .22, T.S3 + .8)), 720, {});
+  for (const s of shots) flight(t, s, s + .32, 380, 1440, 540, sy, 120, 26, 12);
+  if (t < T.BACK) bubble('23 TO GO!', 760, 500, k01(t, T.L5 + .35, T.L5 + .5), t, '#7a2fd0', 64, 1);
+  if (t >= T.BACK && t < T.RECOUNT) word('WAIT, WHAT?!', 330, 640, spring(t, T.BACK + .1, 2, 5), '#ff6a4a', 110);
+  shots.forEach((s, i) => { if (t > s + .3 && t < s + .62) word(['997!', '998!', '999!'][i], 540, 1640, spring(t, s + .3, 2, 6), GOLD, 140 + 20 * i); });
+  confetti(t, T.CLAP, 60); }
+// ---------------------------------------------------------------- FINAL: the stand holds its breath, the run-up, the freeze
+function finShot(t) { if (t < T.FIN + .8) { vidFrame(1 + (t - T.FIN) / .8 * 30, 1.06, 0, null, 'vf', 55); band('ONE MORE FOR 1,000', 1180, k01(t, T.FIN + .1, T.FIN + .3), GOLD, 88); return; }
+  const tf = Math.min(t, T.FRZ); ctx.save(); if (t > T.FRZ) { const zz = 1 + .05 * (t - T.FRZ); ctx.translate(540, 1100); ctx.scale(zz, zz); ctx.translate(-540, -1100); } cam(tf, T.FIN + .8, T.FRZ, 1.0, 1.12, 600, 1400); stadium(tf, 'kw', 900 + (tf - T.FIN) * 40); grassFix(); goalFrame(1080, GY, 1.0, tf, 999);
+  const pf = fk(tf, [[T.FIN + .8, 0], [T.RUNUP, 0], [T.RUNUP + .3, 1], [T.RUNUP + .65, 2], [T.FRZ - .15, 3], [T.FRZ, 4]]);
+  anim('pen', pf, lerp(330, 470, k01(tf, T.RUNUP, T.FRZ)), GY, 900, { trail: tf > T.FRZ - .2 ? 10 : 0 }); ctx.restore();
+  if (t < T.FRZ) { heartFx(t); return; }
+  ctx.save(); ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = 'rgba(128,128,128,.85)'; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = 'rgba(255,230,190,1)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  const s = eOut(k01(t, T.FRZ + .1, T.FRZ + .4)); ctx.save(); ctx.translate(lerp(-700, 40, s), 1420); ctx.fillStyle = '#f2e6c8'; ctx.strokeStyle = INK; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(0, -70); ctx.lineTo(620, -70); ctx.lineTo(700, 0); ctx.lineTo(620, 70); ctx.lineTo(0, 70); ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.font = `400 64px ${FONT}`; ctx.fillStyle = INK; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText('TO BE CONTINUED...', 30, 4); ctx.restore();
+  tag('REAL LIFE: 992. EIGHT TO GO.', 540, 1180, k01(t, T.FRZ + .55, T.FRZ + .75), '#0b0f1e', 52, GOLD); }
+function heartFx(t) { const b = Math.max(0, Math.sin(t * 2 * Math.PI * 1.6)) ** 8; ctx.save(); ctx.fillStyle = `rgba(160,0,0,${.18 * b})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+// ---------------------------------------------------------------- Q · who stops him first?
+function qShot(t) { plate('gold', t, 1.1, 1.15, T.Q, T.END, 0, 0, 'brightness(.5) blur(2px)');
+  const row = [['mb', 2, 170, 'A'], ['mb', 6, 400, 'B'], ['ji', 0, 650, 'C'], ['ji', 4, 905, 'D']];
+  row.forEach(([s, f, x, L], i) => { const k = eBack(k01(t, T.Q + .1 + i * .12, T.Q + .4 + i * .12)); if (k <= 0) return; anim(s, f, x, 1300, 470 * k, { pop: .5 }); tag(L, x, 760, k01(t, T.Q + .5 + i * .1, T.Q + .7 + i * .1), ['#3a8fd8', '#c0262b', '#0d7a3e', '#7a2fd0'][i], 60); });
+  anim('cele', 5, 540, 1720, 560, {}); band('WHO STOPS HIM FIRST?', 560, k01(t, T.Q + .25, T.Q + .45), GOLD, 92); }
+window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  window.__L = t < T.L1 ? 'night' : t < T.L2 ? 'night' : t < T.L3 ? 'dusk' : t < T.L4 ? 'night' : t < T.FIN ? 'gold' : t < T.Q ? 'night' : 'gold';
+  if (t < T.L1) hookShot(t); else if (t < T.L2) pressShot(t); else if (t < T.L3) coachShot(t); else if (t < T.L4) brunoShot(t); else if (t < T.L5) messiShot(t); else if (t < T.FIN) galaShot(t); else if (t < T.Q) finShot(t); else qShot(t);
+  grade(t); hud(t); chip(t);
+  for (const c of [T.L1, T.L2, T.L3, T.L4, T.L5, T.FIN, T.FIN + .8, T.Q]) whip(t, c, .18); flash(t, T.FRZ, .15);
+  ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
+  CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1760, line: 'Follow for goal 1,000' }); };
+if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
+</script></body></html>
