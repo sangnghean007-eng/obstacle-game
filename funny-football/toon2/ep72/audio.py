@@ -29,17 +29,18 @@ def noise(d): return r.standard_normal(len(tt(d)))
 def cut(name, a, b, fade=.15): x = el(name)[int(a * SR): int(b * SR)].copy(); n = int(fade * SR); x[-n:] *= np.linspace(1, 0, n); return x
 def hammer(t, g=.3):   # steel hammer on a chisel: click + two ringing partials, new pitch every blow
     f = 2300 * r.uniform(.92, 1.1); k = tt(.22); F((bp(noise(.22), 1500, 8000) * np.exp(-k * 160) * .8 + (np.sin(2 * np.pi * f * k) + .6 * np.sin(2 * np.pi * f * 1.51 * k)) * np.exp(-k * 28) * .5), t, .15, g, .08)
-def hammers(t0, t1, n, g=.3): [hammer(t0 + (i / n) * (t1 - t0), g) for i in range(n)]
+BLOWS = (.45, 1.17, 1.93, 2.77)   # seconds in the engraver clip where the hammer lands
+def hammers(t0, t1, off, g=.3): [hammer(t0 + (b - off) / 1.6, g) for b in BLOWS if t0 <= t0 + (b - off) / 1.6 < t1]   # same offsets and speed as PLAY.e1 in scene.html
 def sander(t, d, g=.3):   # sander: buzzing motor that bends when it bites + grit
     k = tt(d); f = 190 + 60 * np.sin(2 * np.pi * 2.3 * k) + 120 * k / d; ph = 2 * np.pi * np.cumsum(f) / SR; x = np.sign(np.sin(ph)) * .35 + bp(noise(d), 2500, 9000) * .5; F(x * np.minimum(1, k / .06) * np.minimum(1, (d - k) / .1), t, 0, g, .08)
 def goal(t, big=1.0):
     F(el('penalty_kick_net.mp3'), t - .15, 0, .45, .1); m.sub_boom(t + .02, .35 * big); m.boom(t + .05, .2 * big); F(cut('goal_roar.mp3', 0, 2.2, .8), t + .05, 0, .55 * big, .3); m.crowd(t + .1, 'cheer', 1.2, .08, 0)
 CUES = [
- (0.0, 'hammer: engraving ARGENTINA', lambda t: hammers(0, T['G23'], 4, .28)),
+ (0.0, 'hammer: engraving ARGENTINA', lambda t: hammers(0, T['G23'], .13, .34)),
  (0.0, 'stadium bed', lambda t: F(cut('ep70/crowd_tense.mp3', 0, 6, .5), t, 0, .3, .2)),
  (T['G23'], 'messi 23: net', lambda t: goal(t, .5)),
  (T['G36'], 'di maria 36: smack', lambda t: m.smack(t, .4)),
- (T['BACK'], 'hammer: faster', lambda t: hammers(T['BACK'], T['SMUG'], 4, .16)),
+ (T['BACK'], 'hammer: faster', lambda t: hammers(T['BACK'], T['SMUG'], .95, .2)),
  (T['SMUG'] + .05, 'DONE stamp + coin', lambda t: [m.smack(t, .4), m.xylo_rise(t + .05, .14)]),
  (T['PEN'], 'penalty whistle', lambda t: F(cut('ref_whistle_long.mp3', 0, .7), t, 0, .42, .2)),
  (T['PEN'] + .3, 'record scratch: not done', lambda t: m.record_scratch(t, .16)),
@@ -52,14 +53,14 @@ CUES = [
  (T['RUB'], 'sander', lambda t: sander(t, T['EXT'] - T['RUB'], .32)),
  (T['RUB'] + .1, 'crowd laugh', lambda t: m.crowd(t, 'laugh', 1.0, .06, .2)),
  (T['G108'], 'GOAL 3-2', lambda t: goal(t, .8)),
- (T['AGAIN'], 'hammer: engraving again', lambda t: hammers(t, T['NO'], 7, .17)),
+ (T['AGAIN'], 'hammer: engraving again', lambda t: hammers(t, T['NO'], .2, .22)),
  (T['NO'], 'NOOO: fail horn', lambda t: m.fail_horn(t, .16)),
  (T['NO'] + .02, 'hammer dropped: clang', lambda t: m.clang(t, .22)),
  (T['G118'], 'GOAL 3-3', lambda t: goal(t, 1.0)),
  (T['HAT'], 'hat-trick: trailer boom', lambda t: F(cut('ep70/trailer_boom.mp3', 0, 1.6, .6), t, 0, .4, .15)),
  (T['RUN'], 'one on one: crowd gasp', lambda t: m.crowd(t, 'gasp', .8, .04, 0)),
  (T['RUN'] + .1, 'sprint steps', lambda t: [m.thump(t + i * .16, .16) for i in range(6)]),
- (T['FRA'], 'hammer: FRANCE, just in case', lambda t: hammers(t, T['SPREAD'], 4, .4)),
+ (T['FRA'], 'hammer: FRANCE, just in case', lambda t: hammers(t, T['SPREAD'], .95, .45)),
  (T['SPREAD'] - .1, 'music dies: heartbeat', lambda t: [F(cut('heartbeat_hush.mp3', 0, .6), t + i * .45, 0, .75, .05) for i in range(2)]),
  (T['SPREAD'] - .1, 'held-breath stadium', lambda t: F(cut('ep70/crowd_tense.mp3', 8, 9.3, .1), t, 0, .3, .2)),
  (T['SAVE'], 'save: thud', lambda t: [m.smack(t, .75), m.thump(t, .5)]),
@@ -74,7 +75,7 @@ CUES = [
  (T['CHAMP'], 'trophy up: trailer boom', lambda t: F(cut('ep70/trailer_boom.mp3', 0, 2.2, .8), t, 0, .4, .2)),
  (T['CHAMP'] + .15, 'fireworks', lambda t: F(cut('fireworks_stadium.mp3', 0, 3, .8), t, 0, .35, .3)),
  (T['CHAMP'] + .3, 'crowd chant', lambda t: F(cut('ep70/crowd_chant.mp3', 3, 7.5, 1.2), t, 0, .32, .2)),
- (T['DONE'], 'hammer: finishing the name', lambda t: hammers(t, t + .55, 6, .36)),
+ (T['DONE'], 'hammer: finishing the name', lambda t: hammers(t, t + .55, 1.75, .4)),
  (T['DONE'] + .65, 'gold gleam: xylo', lambda t: m.xylo_rise(t, .16)),
  (T['Q'], 'question: whoosh', lambda t: m.whoosh(t, .3, .12, False, 0)),
  (T['Q'] + .1, 'card A pop', lambda t: m.pop(t, .16)),

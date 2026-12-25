@@ -70,7 +70,9 @@ window.CAST_READY = Promise.all(jobs).then(() => document.fonts.load('40px Bange
 
 // ---------------------------------------------------------------- motion clips: our own paintings animated (cast/r72/anim), played frame by frame; a painting without a clip stays a painting
 // PLAY[key] = list of [video second, clip second at that moment, speed]; the last entry that has started is used
-const ANIM = window.ANIM_N || {}, FC = new Map(), NEED = new Set(), PLAY = {};
+const ANIM = window.ANIM_N || {}, FC = new Map(), NEED = new Set();
+// e1: hammer blows land at .45, 1.17, 1.93 and 2.77 s of the clip (audio.py plays its hammer sounds from the same table)
+const PLAY = { e1: [[T.HOOK, .13, 1.6], [T.BACK, .95, 1.6], [T.AGAIN, .2, 1.6], [T.FRA, .95, 1.6], [T.DONE, 1.75, 1.6]] };
 function clipFrame(k, t) { const n = ANIM[k]; if (!n || t == null) return null; let e = [0, 0, 1], found = false; for (const p of PLAY[k] || []) if (!found || t >= p[0] - .01) { e = p; found = true; }
   const i = clamp(Math.floor((e[1] + (t - e[0]) * e[2]) * 24), 0, n - 1), id = `${k}/f${String(i + 1).padStart(3, '0')}`, im = FC.get(id); if (im) return im; NEED.add(id); return null; }
 window.prep = async t => { NEED.clear(); render(t); await Promise.all([...NEED].map(id => new Promise(r => { const i = new Image(); i.onload = () => { FC.set(id, i); r(); }; i.onerror = () => { console.error('missing', id); r(); }; i.src = `anim/${id}.jpg`; })));
@@ -101,7 +103,7 @@ function plaque(t, s, o = {}) { const n = Math.floor(o.n ?? s.length), size = o.
 function sparks(t, x, y, a = 1, n = 26) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; for (let i = 0; i < n; i++) { const q = (t * (2.2 + rnd(i)) + rnd(i + 4)) % 1, an = -.3 - 2.5 * rnd(i + 7 + Math.floor(t * 3)), v = 160 + 330 * rnd(i + 2), px = x + Math.cos(an) * v * q, py = y + Math.sin(an) * v * q + 260 * q * q;
   ctx.strokeStyle = `rgba(255,${190 + 60 * rnd(i)},90,${a * (1 - q)})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - Math.cos(an) * 24, py - Math.sin(an) * 24 - 10 * q); ctx.stroke(); } ctx.restore(); }
 // a hammer blow each time a new letter lands
-function engrave(t, t0, t1, s, from, to, o = {}) { const n = lerp(from, to, k01(t, t0, t1)), f = n % 1, hit = t < t1 ? Math.exp(-f * 7) : 0; ctx.save(); ctx.translate(0, 9 * hit);
+function engrave(t, t0, t1, s, from, to, o = {}) { const n = lerp(from, to, k01(t, t0, t1)), f = n % 1, hit = t < t1 ? Math.exp(-f * 7) : 0; ctx.save(); if (!ANIM.e1) ctx.translate(0, 9 * hit);
   move('e1', t, o.c0 ?? t0, o.c1 ?? t1, (o.A || [540, 980, 1.05]), o.B || [540, 1000, 1.14], eIO, { over: () => { const x = plaque(t, s, { n: Math.floor(n) + (t < t1 ? 1 : 0), scars: o.scars }); if (t < t1) sparks(t, Math.min(x, 900), 1250, hit + .25); } }); ctx.restore(); }
 // ---------------------------------------------------------------- the trophy (Ep67's code-drawn World Cup, no face, no legs)
 const cshadow = () => {};
