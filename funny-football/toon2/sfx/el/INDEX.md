@@ -32,6 +32,8 @@ All made with `eleven_text_to_sound_v3`, 1 take, **16 credits each** (6 Dec 2026
 | ep69/n01..n18.mp3, n07b | — | Ep69 commentator lines (British Football Announcer); n07 ("Header, goal!") failed the ASR check, replaced by n07b ("What a header, it's in!"); n10 ("He can't even see!") unused |
 | ep69/c01..c13, c04b | — | Ep69 v2 staircase lines: 992 steps climbed / Step 993, the press / He jumps right over them / Now the coach blocks the way (c04b; c04 'grabs his shirt' unused) / And he breaks free / Bruno jumps in first / He's claiming the step again / Straight over the top of him / Now the World Cup shine / Oh no, he slips / He crawls back up, 996 / FIFA turns the stairs around / He runs up anyway, 999 |
 | ep69/d01..d09 | — | Ep69 v3 lines: The road to one thousand, and everyone is in the way (d01, unused) / First up, the press (d02) / He crawls back up, and he's over (d03) / He runs up anyway, 992 (d04, unused) / [tense] Eight more to one thousand (d05) / Knocked down, new step (d06) / [laughing] Bruno becomes the step (d07) / Then FIFA's calculator (d08) / Knocked down, that's 992 (d09, unused) |
+| ep73/c_take1.mp3 | 10.5 s | Ep73 commentator, one breath, real rise and fall: "Oh, his boot's come off! He's still going! ONE boot! / Vidal! GOAL! Three-nil! / He did that... in one sock." (eleven_v4 with acting tags) | one-boot story; the delivery to copy |
+| ep73/boot_pop, boot_spin, boot_land, sock_step, boot_step, run_one_boot, ball_touch (.wav) | 0.2-2.6 s | made in code by ep73/make_sfx.py, 0 credits | lost boot, socks on grass |
 
 ## Fixed voice per role (library/premade voices only; never a cloned or imitated real voice)
 | Role | Voice (ElevenLabs library) | voice_id |
