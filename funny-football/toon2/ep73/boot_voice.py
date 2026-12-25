@@ -3,8 +3,8 @@ python3 boot_voice.py [out_dir] [speaker ids]"""
 import sys, os, json, subprocess, numpy as np, pyworld as pw, sherpa_onnx as so
 K = os.environ.get('KOKORO', '/tmp/tts/kokoro-multi-lang-v1_0'); O = sys.argv[1] if len(sys.argv) > 1 else '/tmp/boot'; os.makedirs(O, exist_ok=True)
 LINES = {   # text, reading speed, pitch up (semitones), pitch range x, droop at the end (semitones), breath
- 'b1': ("I'm Messi's right boot. Easy job. He walks.", 1.12, 1.5, .95, -1, 0), 'b2': ("Plan one: follow him everywhere.", 1.08, 1.5, .95, -.5, 0), 'b3': ("Plan two: a second goalkeeper.", 1.08, 1.5, .95, -.5, 0),
- 'b4': ("Plan three.", 1.0, 1.5, 1.0, 0, 0), 'b4x': ("Me?", .9, 4, 1.5, 3, 0), 'b5': ("Mate, he's left-footed.", .95, .5, 1.0, -1.5, 0), 'b6': ("I was just decoration.", .88, .5, 1.05, -2.5, .12)}
+ 'b1': ("I'm Messi's right boot. Easy job. He walks.", 1.12, 1.5, .95, -1, 0), 'b2': ("Plan one: follow him everywhere.", 1.08, 1.5, .95, -.5, 0), 'b3': ("Plan two: a second goalkeeper.", 1.2, 1.5, .95, -.5, 0),
+ 'b4': ("Plan three.", 1.0, 1.5, 1.0, 0, 0), 'b4x': ("Me?", .9, 4, 1.5, 3, 0), 'b5': ("Sir. He's left-footed.", .95, .5, 1.0, -1.5, 0), 'b6': ("I was just decoration.", .88, .5, 1.05, -2.5, .12)}
 def make(sid, tag, throat=1.13):
     lx = '/tmp/lexicon-boot.txt'; open(lx, 'w').write(open(K + '/lexicon-gb-en.txt').read() + "messi's m ˈ ɛ s i z\n")
     t = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(kokoro=so.OfflineTtsKokoroModelConfig(model=K + '/model.onnx', voices=K + '/voices.bin', tokens=K + '/tokens.txt', data_dir=K + '/espeak-ng-data', lexicon=lx, lang='en-gb'), num_threads=4)))

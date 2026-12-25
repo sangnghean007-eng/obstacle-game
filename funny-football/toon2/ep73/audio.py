@@ -5,6 +5,8 @@ H = os.path.dirname(os.path.abspath(__file__)); EL = os.path.join(H, '..', 'sfx'
 _a = sys.argv; sys.argv = [_a[0], '/tmp/_waltz']; from waltz import filt, strs, pizz, hz, stop; sys.argv = _a      # instruments
 S = 48000; SC = json.load(open(P + '/script.json')); D = float(SC['dur']); N = int(D * S); T = np.arange(N) / S
 TL = {l['id']: l['t'] for l in SC['lines']}; Q = {c['id']: c['t'] for c in SC['cues']}; R = np.random.default_rng(73)
+TL['b3'] = 7.0; Q['red_card'] = 9.2   # the line needs 1.9 s, so the hush before the card is 8.95-9.2 (told the picture side)
+PC = dict(map(tuple, next(l for l in SC['lines'] if l['id'] == 'c1')['pieces']))
 def rd(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(EL, f), '-ac', '1', '-ar', str(S), '-f', 'f32le', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
 def cut(x, a, b, fi=.008, fo=.05): y = x[int(a * S):int(b * S)].copy(); i, o = int(fi * S), int(fo * S); y[:i] *= np.linspace(0, 1, i); y[-o:] *= np.linspace(1, 0, o); return y
 def nrm(x, r): e = x[np.abs(x) > .02 * np.abs(x).max()]; return x / np.sqrt((e ** 2).mean()) * r
@@ -18,7 +20,7 @@ def put(b, x, t, g=1.): i = int(t * S); j = max(0, -i); i = max(0, i); n = min(l
 def boot(k, r=.15): x = rd(f'ep73/boot/{k}.wav'); i = np.where(np.abs(x) > .02)[0]; return nrm(cut(x, max(0, i[0] / S - .01), min(len(x) / S, i[-1] / S + .06)), r)
 tk = rd('ep73/c_take1.mp3'); tk = tk / np.abs(tk).max() * .85; c = Q['boot_off']; V = []
 V += [('b1', 'boot', TL['b1'], boot('b1')), ('b2', 'boot', TL['b2'], boot('b2')), ('b3', 'boot', TL['b3'], boot('b3')), ('b4', 'boot', TL['b4'], boot('b4')), ('b4x', 'boot', TL['b4'] + 1.08, boot('b4x', .19)),
-      ('c_boot', 'com', c + .45, cut(tk, 0, 1.6)), ('c_going', 'com', Q['trophy'] + .95, cut(tk, 1.76, 2.76)), ('c_vidal', 'com', Q['goal3'] - .92, cut(tk, 3.98, 4.75, .02)), ('c_goal', 'com', Q['goal3'] + .02, cut(tk, 4.75, 5.71, .01, .04)),
+      ('c_boot', 'com', PC["His boot's come off!"], cut(tk, .46, 1.62)), ('c_going', 'com', PC["He's still going!"], cut(tk, 1.76, 2.76)), ('c_vidal', 'com', PC['Vidal!'], cut(tk, 3.98, 4.75, .02)), ('c_goal', 'com', PC['GOAL!'], cut(tk, 4.75, 5.71, .01, .04)),
       ('b5', 'boot', TL['b5'], boot('b5', .16)), ('b6', 'boot', TL['b6'], boot('b6', .13))]
 os.makedirs(OUT, exist_ok=True); LEN = {}; vv = np.zeros(N)
 for k, b, t0, x in V:
@@ -47,9 +49,11 @@ def tick(n, t0):                  # the counting sign: n stamps on the file, alw
     t = np.arange(int(.16 * S)) / S; k = np.sin(2 * np.pi * 120 * t) * np.exp(-t / .03) + filt(R.normal(size=len(t)), 900, 5000) * np.exp(-t / .008) * 1.3
     for i in range(n): put('fx', k, t0 + i * .13, .3)
 G = [Q['goal1'], Q['goal2'], Q['goal3']]; pl = [Q['plan1'], Q['plan2'], Q['plan3']]; sil = Q['silence']
-band(.1, G[0]); band(pl[1], G[1], 1, 1, .008); band(pl[2], Q['boot_off'], 2, 1, .016)
+band(.1, G[0]); band(pl[1], Q['red_card'] - .27, 1, 1, .008); band(pl[2], Q['boot_off'], 2, 1, .016)
 for i in range(3): tick(i + 1, pl[i] - .13 * i - .06)
-for g, up in zip(G[:2], (0, 1)): put('music', brass((50 + up, 53 + up), .38), g + .22, .9); put('music', brass((49 + up, 52 + up), .62, -3), g + .62 - .02, .9)     # wah... waaah, short enough to end before the next plan
+for i, g in enumerate(G):              # the band trips: one sad stab, then two lower and longer, then the whole floor gives way
+    for j in range(min(i + 1, 2)): put('music', brass((49 + i - 2 * j, 52 + i - 2 * j), .42 + .1 * i, -2 - i), g + .14 + j * .34, .95 + .15 * i)
+    put('music', pizz(26, 1.1), g, .12 + .1 * i)
 f0 = Q['trophy']; F = ((0, (62, 66, 69), .16), (.18, (62, 66, 69), .16), (.36, (62, 66, 69), .16), (.54, (66, 69, 74), .5), (1.1, (64, 67, 71), .24), (1.36, (66, 69, 74), .9))
 for a, n, d in F + tuple((a + 2.4, n, d) for a, n, d in F[:4]): put('music', brass(n, d), f0 + a, .55)                                                                     # Marcelo's fanfare plays on while the goal happens behind him
 # ---- football
@@ -62,16 +66,20 @@ put('fx', cut(sfx('boot_pop'), .1, .9, .004), Q['boot_off'] - .2, .55); put('fx'
 x, k = Q['trophy'] - .5, 0
 while x < Q['pass'] - .2: put('fx', bs if k % 2 == 0 else ss, x, .24 if k % 2 == 0 else .4); x += .265; k += 1
 put('fx', sfx('ball_touch'), Q['pass'], .55)
+t = np.arange(int(.3 * S)) / S; th = np.sin(2 * np.pi * np.cumsum(130 * np.exp(-t / .05) + 55) / S) * np.exp(-t / .06); put('fx', th, Q['bump'], .5); put('fx', sfx('boot_land'), Q['bump'] + .02, .16)     # Kovacic walks into Messi
+put('fx', th, Q['red_card'], .55); from waltz import creak
+put('fx', nrm(creak(.75, 300, 560, 34), .05), Q['turn'] + .08)                                                                                                             # Marcelo's neck turns
+t = np.arange(int(1.1 * S)) / S; put('fx', sum(np.sin(2 * np.pi * f * t) * np.exp(-t * d) * a for f, d, a in ((2637, 5, 1), (5274, 9, .4), (7120, 14, .25))) * np.minimum(1, t / .002), Q['left_boot_wink'], .09)   # ting
 for i in range(3): put('fx', ss, sil + .12 + i * .33, .42 * .85 ** i)
 def pop(): t = np.arange(int(.12 * S)) / S; return filt(R.normal(size=len(t)), 700, 6000) * np.exp(-t / .012) * 1.5
 for a in (0, .22, .5, 1.5): put('fx', pop(), Q['trophy'] + a, .3)                                                                                                                # confetti cannons
 # ---- crowd: a home crowd that groans at each goal, whistles at the card, and is simply gone in the silence
-bed = nrm(loop(rd('ep70/crowd_tense.mp3'), D), .04); lv = [(0, .7), (G[0] - .5, 1), (G[0] + .3, .5), (pl[1], .8), (G[1] - .3, 1.1), (G[1] + .3, .45), (pl[2], .8), (Q['boot_off'], 1.1), (G[2] - .3, 1.5), (G[2] + .4, .6), (sil - .1, .1), (sil, 0), (D, 0)]
+bed = nrm(loop(rd('ep70/crowd_tense.mp3'), D), .04); lv = [(0, .7), (G[0] - .5, 1), (G[0] + .3, .5), (pl[1], .8), (Q['red_card'] - .32, .9), (Q['red_card'] - .24, .03), (Q['red_card'], .03), (Q['red_card'] + .05, 1), (G[1] - .3, 1.1), (G[1] + .3, .45), (pl[2], .8), (Q['boot_off'], 1.1), (G[2] - .3, 1.5), (G[2] + .4, .6), (sil - .1, .1), (sil, 0), (D, 0)]
 B['crowd'] += bed * np.interp(T, *zip(*lv)); oo = nrm(rd('../ooh_crowd.wav'), .085)
 for g in G: put('crowd', cut(oo, 0, min(1.2, len(oo) / S), .01, .5), g + .05)
 put('crowd', nrm(cut(rd('boo_stadium_8s.mp3'), 1, 2.6, .15, .7), .05), Q['red_card'] + .1); put('crowd', nrm(rd('cough_single.mp3'), .03), sil + 1.1)
 put('crowd', nrm(cut(rd('crickets_silence.mp3'), 0, 4.6, .3, 1.), .011), sil + .3)
-put('music', pizz(38, .7), TL['b6'] + LEN['b6']['len'] + .05, .3); put('music', snap(), TL['b6'] + LEN['b6']['len'] + .36, .3)                                               # one bass note, one snap: end, and into the loop
+e6 = TL['b6'] + LEN['b6']['len']; put('music', brass((45,), .3, -5), e6 + .06, 1.1); put('music', snap(), D - .12, .3)      # a flat raspberry of a horn, one snap: end, and into the loop
 # ---- mix
 r3 = np.random.default_rng(3); L = int(.5 * S); ir = r3.normal(size=L) * np.exp(-np.arange(L) / S / .12); ir[:900] = 0; ir = filt(ir, 3500); ir /= np.sqrt((ir ** 2).sum()); m = 2 ** int(np.ceil(np.log2(N + L)))
 B['com'] += .14 * np.fft.irfft(np.fft.rfft(B['com'], m) * np.fft.rfft(ir, m), m)[:N]
