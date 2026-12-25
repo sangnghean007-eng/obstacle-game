@@ -3,9 +3,13 @@ window.ANIM_N = {
   'champagne': 124,
   'fk1': 124,
   'kurzawa': 124,
+  'ln1': 124,
   'masch': 124,
   'messipen': 124,
   'meunier': 124,
   'paris': 124,
+  'pengoal': 124,
+  'slide': 124,
   'suarez3': 124,
+  'suarezdive': 124,
 };

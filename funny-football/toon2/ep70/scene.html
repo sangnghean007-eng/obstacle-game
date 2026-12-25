@@ -211,7 +211,7 @@ function hud(t) { if (t >= T.MESSI || t < .05) return; const a = eOut(k01(t, .05
 // ------------------------------------------- film camera over one painted keyframe
 // a move = [cx, cy, zoom] in keyframe pixels (1080x1920); the view never leaves the painting
 // animated keyframes: Canva clips of our own paintings, played as frames (owner 25 Dec: "Video cũ vẫn chưa có chuyển động hành động thật")
-const ANIM = window.ANIM_N || {}, AOFF = { suarez3: .4, meunier: .8, messipen: .3, masch: .5, fk1: .6 }, FC = new Map(), NEED = new Set(); let DRY = false;
+const ANIM = window.ANIM_N || {}, AOFF = { suarez3: .4, meunier: .8, messipen: .3, masch: .5, fk1: .6, pengoal: 1.92, ln1: 2.2, suarezdive: 0 }, FC = new Map(), NEED = new Set(); let DRY = false;
 function afr(k) { const n = ANIM[k]; if (!n || window.__AT == null) return null; const i = clamp(Math.floor((window.__AT + (AOFF[k] || 0)) * 24), 0, n - 1); const id = k + '/f' + String(i + 1).padStart(3, '0');
   const im = FC.get(id); if (im) return im; NEED.add(id); return null; }
 window.prep = async t => { NEED.clear(); DRY = true; try { render(t); } catch (e) {} DRY = false;
@@ -288,7 +288,7 @@ const SH = [
  [T.E1, t => { window.__L = 'night'; move('cake', t, T.E1, T.DIVE, [470, 1000, 1.06], [430, 900, 1.22]); bloom(t, [[1000, 60, 60]], .3); fog(t, .1);
     bubble('STILL 4-5. RELAX!', 600, 1450, k01(t, T.E1 + .2, T.E1 + .35), t, NAVY, 60, -1); }],
  [T.DIVE, t => { window.__L = 'night'; move('suarezdive', t, T.DIVE, T.PEN, [520, 1050, 1.12], [470, 900, 1.42], eIO); spray(t, T.DIVE + .15, 520, 1350, 40); letterbox(1);
-    tag("90' · SUÁREZ GOES DOWN", 540, 420, k01(t, T.DIVE + .1, T.DIVE + .3), GARNET, 48); ctrl(t, T.DIVE + 1.2, 1430); tag('MINIMAL CONTACT FROM MARQUINHOS', 540, 1560, k01(t, T.DIVE + 1.7, T.DIVE + 1.9), '#0b0f1e', 38, ORANGE); }],
+    tag("90' · SUÁREZ GOES DOWN", 540, 1310, k01(t, T.DIVE + .1, T.DIVE + .3), GARNET, 48); ctrl(t, T.DIVE + 1.2, 1480); tag('MINIMAL CONTACT FROM MARQUINHOS', 540, 1610, k01(t, T.DIVE + 1.7, T.DIVE + 1.9), '#0b0f1e', 38, ORANGE); }],
  [T.PEN, t => { window.__L = 'night'; move('penface', t, T.PEN, T.ST2, [430, 900, 1.1], [430, 330, 1.45]);
     const hb = Math.max(0, Math.sin((t - T.PEN) * 7.5)) ** 8; ctx.fillStyle = `rgba(0,0,0,${.25 * hb})`; ctx.fillRect(0, 0, W, H); letterbox(eOut(k01(t, T.PEN, T.PEN + .4)));
     tag("90+1' · PENALTY GIVEN", 540, 1480, k01(t, T.PEN + .05, T.PEN + .25), '#e0322a', 54); tag('NEYMAR STEPS UP', 540, 1580, k01(t, T.PEN + .35, T.PEN + .55), '#0b0f1e', 42, GOLD); }],
@@ -304,9 +304,9 @@ const SH = [
     tag("90+5' · LAST KICK", 540, 420, k01(t, T.LAST + .05, T.LAST + .25), '#e0322a', 54); tag('EVEN THE KEEPER WENT UP', 540, 520, k01(t, T.LAST + .5, T.LAST + .7) * (1 - k01(t, T.CHIP + .3, T.CHIP + .5)), '#0b0f1e', 40, GOLD);
     if (t > T.CHIP + .2) tag("NEYMAR'S LOFTED BALL...", 540, 1560, k01(t, T.CHIP + .2, T.CHIP + .4), GARNET, 44); }],
  [T.LUNGE - .2, t => { window.__L = 'night'; const tg = T.G3, hold = t < tg + .15 && t > tg ? tg : t; ctx.save(); hitShake(t, tg, 30);
-    seqv(LNF(), hold, T.LUNGE - .2, T.CELE, [560, 1000, 1.3], [620, 1000, 1.12], eIO, { punch: punch(t, tg, .16) }); ctx.restore();
+    move('ln1', hold, T.LUNGE - .2, T.CELE, [700, 1000, 1.3], [700, 1000, 1.12], eIO, { punch: punch(t, tg, .16) }); ctx.restore();
     letterbox(1 - k01(t, tg, tg + .3)); slowmo(t, T.LUNGE - .2, tg); tag('SERGI ROBERTO', 540, 1560, k01(t, T.LUNGE, T.LUNGE + .2) * (1 - k01(t, tg - .1, tg)), GARNET, 46);
-    if (t > tg) { flash(t, tg, .16, '255,245,210'); stamp('6-1!!!', 540, 640, t, tg + .05, '#e0322a', 190, -.1); fireworks(t, tg + .1); confetti(t, tg + .2, 60); } }],
+    if (t > tg) { flash(t, tg, .16, '255,245,210'); stamp('6-1!!!', 540, 1330, t, tg + .05, '#e0322a', 190, -.1); fireworks(t, tg + .1); confetti(t, tg + .2, 60); } }],
  [T.CELE, t => { window.__L = 'gold'; move('slide', t, T.CELE, T.CELE + 1.9, [560, 1000, 1.08], [540, 880, 1.32], eOut); spray(t, T.CELE, 560, 1650, 40); phones(t, 300, 900, 34, 1.4); confetti(t, T.CELE - .5, 70);
     tag('6-5 ON AGGREGATE', 540, 430, k01(t, T.CELE + .1, T.CELE + .3), GARNET, 56); word('THROUGH!', 540, 1450, spring(t, T.CELE + .4, 2, 5), GOLD, 130); }],
  [T.CELE + 1.9, t => { window.__L = 'gold'; move('tears', t, T.CELE + 1.9, T.MESSI, [470, 900, 1.1], [450, 760, 1.28]); confetti(t, T.CELE, 80);
