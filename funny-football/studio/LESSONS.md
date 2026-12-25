@@ -268,3 +268,8 @@ Owner on v3: nothing holds the viewer; first 0.1 s must be the thumbnail; the mi
 - Settle movement on small previews, run `DRY=1` (fists/elbows inside the body), then look at full-size stills for skin through the sleeves BEFORE the long render. One late sleeve fault cost a full restart.
 - `shots.py` resumes: it skips frames already on disk. Run two shots at once at most (memory).
 - Weak points: cloth is loose under the armpit with arms wide; crowd is simple; each new player needs a new head in `head.py`.
+
+## Living paintings (toon2/paint2d, 26 Dec 2026)
+- cue: owner on the 3D test: "3d xấu thế à", then "2d nhưng tìm cách code tốt hơn đi". lesson: 3D players are dropped. The better code keeps finished paintings whole, splits them with local models and bends them with bones; see `toon2/paint2d/README.md`. confidence: M (owner has not judged it yet)
+- lesson: this is not the old liquify warp: heads and limbs turn as rigid pieces, only the joint bends, and a big move goes between TWO paintings. Never turn a limb more than about 35 degrees in one painting except inside motion blur.
+- lesson: captions go in the lower third when the action is high; no scoreboard over a full-screen face.
