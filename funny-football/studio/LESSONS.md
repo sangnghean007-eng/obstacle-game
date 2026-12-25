@@ -273,3 +273,10 @@ Owner on v3: nothing holds the viewer; first 0.1 s must be the thumbnail; the mi
 - cue: owner on the 3D test: "3d xấu thế à", then "2d nhưng tìm cách code tốt hơn đi". lesson: 3D players are dropped. The better code keeps finished paintings whole, splits them with local models and bends them with bones; see `toon2/paint2d/README.md`. confidence: M (owner has not judged it yet)
 - lesson: this is not the old liquify warp: heads and limbs turn as rigid pieces, only the joint bends, and a big move goes between TWO paintings. Never turn a limb more than about 35 degrees in one painting except inside motion blur.
 - lesson: captions go in the lower third when the action is high; no scoreboard over a full-screen face.
+
+## Real running puppet and talking boot (toon2/ep73/test, 26 Dec 2026)
+- cue: owner on four bent paintings: "Thế thì sẽ không có chuyển động thật sự"; on a bare run test: nothing special; then "Các khung hình chính nên có thêm các khung hình chi tiết thêm thì video mới thật sự chuyển động chứ nhỉ". lesson: every pose must be DRAWN IN BETWEEN by code: limbs cut from one paid sheet (404 credits), two-bone reach to a foot path, planted foot locked to the ground, nearest painted limb per phase.
+- lesson: a kick needs its own keyed foot path (`KICK` in scene.js): plant, draw back, hold 0.1 s, whip through in 5-6 frames, contact, follow-through with the camera panning. Switch from puppet to a whole painting only on the contact frame.
+- lesson: hair, shirt hem, empty sock toe and grass get their own small late movement; without it the figure looks like cut paper.
+- lesson: a test shown to the owner is a staged scene with sound, never a bare movement test.
+- lesson: read voice times from the lens json at build time (`env.py`), one caption at a time, one colour per speaker; hold silence as very quiet heartbeats, not digital zero.
