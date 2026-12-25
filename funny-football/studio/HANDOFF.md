@@ -60,6 +60,7 @@ apt-get install -y -q libttspico-utils espeak-ng mbrola mbrola-us2 mbrola-us3
 Playwright, Chromium, ffmpeg, numpy and scipy are already available.
 
 ## Next
+- **Real action motion (25 Dec 2026, Ep70 v5):** every action shot is now a Canva h3max clip made from our own painted keyframe and played inside scene.html (`cast/r70/anim/`, `ep70/extract_anim.sh`, `view()` + `AOFF`). Check each clip as soon as it arrives (LESSONS.md, last entry). Needs `pip install opencv-python-headless` for `toon2/tools/remove_crest.py`. Next: Ep71 Istanbul 2005 made the same way.
 - Ep9 "NO RONALDO, NO PROBLEM?" is done (user asked for Portugal's latest match, Nov 14 2026). Post it within 24-48 h.
 - Ep8 "ROAD TO 1000" is done (Ronaldo 985 career goals as of Nov 12, 2026; mountain-expedition format; lean review FIX FIRST → 5 fixes → shipped). Waiting for user feedback.
 - Before posting Ep8, re-check the goal count; if he has scored again, say "as of Nov 12" in captions.

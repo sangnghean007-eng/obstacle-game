@@ -211,7 +211,7 @@ function hud(t) { if (t >= T.MESSI || t < .05) return; const a = eOut(k01(t, .05
 // ------------------------------------------- film camera over one painted keyframe
 // a move = [cx, cy, zoom] in keyframe pixels (1080x1920); the view never leaves the painting
 // animated keyframes: Canva clips of our own paintings, played as frames (owner 25 Dec: "Video cũ vẫn chưa có chuyển động hành động thật")
-const ANIM = window.ANIM_N || {}, AOFF = { suarez3: .4, meunier: .8, messipen: .3, masch: .5, fk1: .6, pengoal: 1.92, ln1: 2.2, suarezdive: 0 }, FC = new Map(), NEED = new Set(); let DRY = false;
+const ANIM = window.ANIM_N || {}, AOFF = { suarez3: .4, meunier: .8, messipen: .3, masch: .5, fk1: .6, pengoal: 1.92, ln1: 2.2, bonk: .5, suarezdive: 0 }, FC = new Map(), NEED = new Set(); let DRY = false;
 function afr(k) { const n = ANIM[k]; if (!n || window.__AT == null) return null; const i = clamp(Math.floor((window.__AT + (AOFF[k] || 0)) * 24), 0, n - 1); const id = k + '/f' + String(i + 1).padStart(3, '0');
   const im = FC.get(id); if (im) return im; NEED.add(id); return null; }
 window.prep = async t => { NEED.clear(); DRY = true; try { render(t); } catch (e) {} DRY = false;

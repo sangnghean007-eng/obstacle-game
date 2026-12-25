@@ -1,10 +1,12 @@
 window.ANIM_N = {
+  'bonk': 124,
   'cavani': 124,
   'champagne': 124,
   'fk1': 124,
   'kurzawa': 124,
   'ln1': 124,
   'masch': 124,
+  'messi': 124,
   'messipen': 124,
   'meunier': 124,
   'paris': 124,
