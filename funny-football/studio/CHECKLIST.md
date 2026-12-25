@@ -103,3 +103,13 @@ Every item below came from an owner complaint. They are applied by default, neve
 - The ElevenLabs "Allow once" prompt for image generation is set by the owner in the connector settings (Manage connectors → ElevenLabs → Always allow); I cannot change it from here.
 - (Ep67 v2, owner: "Bị đơn giản và sơ lược quá / Cần đa dạng về hình ảnh cũng như voice bình luận cần xuyên suốt") A journey video needs a commentator who never stops: one generic voice with a line on EVERY beat (≈1 line per 1.5–2 s, no gaps > 1 s), written with commas not full stops (Kokoro pauses on each full stop). Lines may run across a cut but never overlap each other. Show a LIVE pill whose bars follow the real voice level (audio.py writes epNN/vox_env.js).
 - Each chapter needs at least 2 visual ideas beyond the main shot: a place card (globe + host flag), a face close-up inset, a count gag (goals flying past), a callback montage (polaroids of every past failure), fireworks. Two sprites standing on a pitch per beat reads as "sơ lược".
+
+## 25 Dec 2026: every episode better than the last (owner on accepting Ep72: "vẫn yêu cầu không ngừng phát triển tối ưu chỉn chu đa dạng cho những lần sau")
+- [ ] BETTER: before starting, read the weak points of the last episode below and fix at least one of them in this one. After sending, write this episode's own weak points and the owner's words here.
+- [ ] VARIED: the story shape, the twist, the opening and the ending differ from the last three episodes in the table. A device that worked (frozen photo, dream, engraver) is not repeated in the next episode; keep the principle, change the device.
+- [ ] NEAT: first 0.1 s = thumbnail with no text on the mouth or eyes; one most valuable moment as the spine; hook, open question, twist; one painting style per character; every shot checked zoomed in; every line checked by speech recognition; every spoken number checked against facts.md.
+- [ ] After the video has been live for some days, compare its % viewed with the last ones and write one lesson.
+
+| Ep | Spine | Story shape | Twist | Ending | Weak points to fix next |
+|---|---|---|---|---|---|
+| 72 "ONE KICK" | Kolo Muani's miss, 120+3' | frozen photo, rewind, back to the photo | France win in a dream, the picture tears | "Is Messi still the greatest?" A or B | 51 s, longer than the 45 s aim; close-up paintings of Kolo Muani more realistic than his caricature; score jumps 2-2 to 3-3; crowd still in Argentina colours when France celebrate |
