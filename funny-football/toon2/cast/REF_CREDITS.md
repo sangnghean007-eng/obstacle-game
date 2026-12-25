@@ -20,3 +20,6 @@ Face crops of public YouTube video thumbnails: zU9DfEHaoQA (CBS Sports Golazo), 
 
 ## emartinez, thuram (25 Dec 2026)
 Caricature sheets drawn by vidIQ image generation (12 credits each) from a text description, with our own Mbappé caricature sheet as the style reference. No photo was used.
+
+## fra_arg72 (Coman, Rabiot, Romero), messi72 (25 Dec 2026)
+Caricature sheets by vidIQ image generation (12 credits each), text description plus our own Mbappé sheet as style reference. No photo was used.
