@@ -1,0 +1,4 @@
+<!doctype html><body style="margin:0"><canvas id="c" width="2200" height="1700"></canvas><script src="boot.js"></script><script>
+const c=document.getElementById('c').getContext('2d');c.fillStyle='#7fa65f';c.fillRect(0,0,2200,1700);
+[[{sock:1,smile:.6,lid:.30,look:[.2,.1],brow:.1,jaw:.25}],[{sock:1,look:[.1,-.8],lid:0,brow:-.8,jaw:.12,lift:.1,sweat:1,pup:.7,t:.3}],[{look:[-.2,-.1],lid:0,big:1.25,pup:.35,brow:-1,jaw:1,lift:1,laceUp:1,cut:4,t:.5}],[{look:[.1,.7],lid:.42,brow:-1,low:.2,t:1}]].forEach(([p],i)=>{c.save();c.translate((i%2)*1100+20,Math.floor(i/2)*850+130);drawBoot(c,p);c.restore()})
+</script>
