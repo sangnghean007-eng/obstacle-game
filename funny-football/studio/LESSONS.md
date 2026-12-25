@@ -253,3 +253,11 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - Code effects cost 0 credits: `FIRE` (ball), `PARTY` (smoke, flares and flame jets at real positions round the pitch, drawn behind the players), `shock`, `blast`, `embers`, `jetsFront`, `goldRain`.
 - One timeline file (`tl5.js`) read by both picture and sound: a shot can be lengthened without the two drifting apart.
 - `heartbeat_hush.mp3` holds one thump at 1.4 s and `crickets_silence.mp3` is almost silent: measure a library sound before trusting its name. The heartbeat is now synthesised (`lub`).
+
+## Ep72 v4: one frame as the spine (25 Dec 2026)
+Owner on v3: nothing holds the viewer; first 0.1 s must be the thumbnail; the missed last chance (120+3') is the story and needs a gripping voice.
+- **Thumbnail in the first 0.1 s** (`THUMB` shot): biggest face + 2 lines of text, readable at 10 % size. Export the same frame as the cover.
+- **Do not retell in order.** Open on the most valuable moment, freeze it as a photo ("Remember this frame"), rewind, and let the whole match lead back to the same photo.
+- **Fake-out:** show what would have happened (France win, the engraver carves FRANCE), then tear it away. Label it "WHAT IF" and say "That's the dream" at once, so nobody takes it as fact.
+- **Two voices:** a low, calm narrator who asks and promises, against the shouting commentator. Narrator is free: Kokoro multi-lang v1.0 (Apache 2.0, voice bm_george) through sherpa_onnx, `ep72/narrate.py`; names and contractions need FIX entries, and every line goes through speech recognition.
+- Subtitles of the narrator are the only text on screen while he speaks; no caption or number on top.
