@@ -211,3 +211,8 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - Draw the stands on a half-size layer and blur once. A blur filter on every small `drawImage` made one frame take seconds.
 - With a yawed camera a ball deep in the net can look wide of the post: check the ball's place on screen, not only in metres.
 - `range_render.js` end frame is exclusive.
+
+## Rig test 4 (`rigtest/scene4.html`, `rigtest/make_body.py`)
+- Owner on test 3: "HÌNH MẶT NHỎ QUÁ VÀ QUÁ ĐƠN GIẢN", "CODE THÂN HÌNH QUÁ NHÀM CHÁN ĐƠN GIẢN LẠC HẬU". Never draw bodies as code shapes again. `make_body.py` cuts torso, arms, shorts, legs and boots from our painted keyframes; `fig({paint: 1})` pins each part to two joints.
+- Faces fill the screen at least at the start, the save and the end (`CLOSE_UPS` layers: head, chest and fists move separately).
+- Scale a figure from where the body is (`hip`), not from its anchor: it runs many metres from the anchor, and the parts came apart.
