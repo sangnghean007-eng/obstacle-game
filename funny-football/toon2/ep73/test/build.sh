@@ -1,6 +1,6 @@
 #!/bin/bash
-# full render (4 at a time) + sound; the picture holds the breath before the pass .6 s longer than the mix. ./build.sh <workdir> <out.mp4>
+# full render (4 at a time) + sound; voice times come from lens106.json. ./build.sh <workdir> <out.mp4>
 set -e; cd "$(dirname "$0")"; W=$1; A=/mnt/project-files/messi-mot-giay/audio; mkdir -p $W; export NODE_PATH=/opt/node-tools/node_modules
-${PY:-python3} env.py $A/canh-thu/mix10.wav $A/canh-thu/lens10.json lj.json
+${PY:-python3} env.py $A/canh-thu/mix106.wav $A/canh-thu/lens106.json lj.json
 [ -n "$SKIP" ] || for r in "0 95" "95 168" "168 242" "242 318"; do node render.js $W s $r > $W/log_${r% *} 2>&1 & done; wait; ls $W/*.jpg | wc -l
-ffmpeg -v error -y -framerate 30 -i $W/s_%03d.jpg -i $A/canh-thu/mix10.wav -i $A/sfx/sock_step.wav -i $A/sfx/ball_touch.wav -f lavfi -i "aevalsrc='0.55*sin(2*PI*52*t)*(exp(-22*max(0\,t-0.10))*gte(t\,0.10)+0.8*exp(-22*max(0\,t-0.24))*gte(t\,0.24)*lt(t\,0.9))+0.004*(random(0)-0.5)':s=48000:d=0.62" -filter_complex "[1:a]asplit[a][b];[a]atrim=0:7.27,afade=t=out:st=7.2:d=0.07,apad=pad_dur=0.58[x];[b]atrim=7.25,asetpts=PTS-STARTPTS,afade=t=in:d=0.02[y];[x][y]concat=n=2:v=0:a=1[m];[2:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.8,adelay=7080:all=1[s];[3:a]aresample=48000,aformat=channel_layouts=stereo,volume=0.7,adelay=8745:all=1[v];[4:a]aformat=channel_layouts=stereo,adelay=7275:all=1[h];[m][s][v][h]amix=4:normalize=0:duration=first,alimiter=limit=0.95:level=0[o]" -map 0:v -map "[o]" -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -t 10.6 -movflags +faststart $2
+ffmpeg -v error -y -framerate 30 -i $W/s_%03d.jpg -i $A/canh-thu/mix106.wav -c:v libx264 -crf 17 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -t 10.6 -movflags +faststart $2

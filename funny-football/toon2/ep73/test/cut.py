@@ -28,7 +28,19 @@ def number(im, dx, dy, k):
     y0, y1, x0, x1 = 980, 1175, 570, 745; r = im[y0:y1, x0:x1]; b = r[..., :3].astype(int); m = ((b[..., 2] > 120) & (b[..., 1] > 120) & (b[..., 0] < 75)).astype(np.uint8) * 255
     m = cv2.dilate(m, np.ones((3, 3), np.uint8)); ys, xs = np.nonzero(m); cx, cy = xs.mean(), ys.mean(); num = r[..., :3].copy(); bgr = r[..., :3].copy(); bgr = cv2.inpaint(bgr, cv2.dilate(m, np.ones((11, 11), np.uint8)), 9, cv2.INPAINT_TELEA); im[y0:y1, x0:x1, :3] = bgr
     M = np.float32([[k, 0, cx + dx - k * cx], [0, k, cy + dy - k * cy]]); S = (x1 - x0, y1 - y0 + 120); num = cv2.warpAffine(num, M, S, flags=cv2.INTER_AREA); a = cv2.GaussianBlur(cv2.warpAffine(cv2.erode(m, np.ones((3, 3), np.uint8)), M, S), (0, 0), .8)[..., None] / 255.; t = im[y0:y1 + 120, x0:x1, :3]; t[:] = (t * (1 - a) + num * a).astype(t.dtype)
-number(n1, -20, 48, .86); save('n1', n1); save('n2', n2); save('n4', n4); save('n4f', n4f)
+# skin behind the thigh, so no grass shows through under the shorts when the far leg folds back
+def thigh(im):
+    b = np.zeros((*im.shape[:2], 4), np.uint8); P = np.array([(596, 1096), (612, 1140), (640, 1180), (682, 1236), (712, 1236), (712, 1096)]); q = im[1165:1185, 700:730, :3].reshape(-1, 3).mean(0); cv2.fillPoly(b, [P], (*map(int, q * .9), 255), cv2.LINE_AA); cv2.polylines(b, [P[1:4]], False, (10, 8, 12, 255), 9, cv2.LINE_AA)
+    a = im[..., 3:].astype(float) / 255; y = slice(1090, 1250); o = im[y].astype(float) * 1; k = b[y].astype(float); A = a[y]; ka = k[..., 3:] / 255 * (1 - A); al = A + ka; o[..., :3] = (o[..., :3] * A + k[..., :3] * ka) / np.maximum(al, 1e-3); o[..., 3:] = al * 255; im[y] = np.clip(o, 0, 255).astype(np.uint8)
+    edge = np.array([(648, 1140), (668, 1172), (690, 1236)]);                 # the old outline inside the skin goes
+    m = np.zeros(im.shape[:2], np.uint8); cv2.polylines(m, [edge], False, 255, 20); bl = (im[..., :3].max(2) < 95) & (m > 0) & (im[..., 0] < 80); return cv2.inpaint(im[..., :3], cv2.dilate(bl.astype(np.uint8) * 255, np.ones((5, 5), np.uint8)), 5, cv2.INPAINT_TELEA)
+for q in (n4, n4f): q[..., :3] = thigh(q)
+# clean slit and hem on the lifted thigh
+def slit(im):
+    u = np.linspace(0, 1, 30)[:, None]; A, B, C, D = map(np.array, ((684., 1154.), (712., 1172.), (704., 1212.), (682., 1236.))); K = ((1 - u) ** 3 * A + 3 * u * (1 - u) ** 2 * B + 3 * u * u * (1 - u) * C + u ** 3 * D).astype(int); t = im[..., :3].copy()
+    for P, col in ((np.vstack([K[2:26], K[25:1:-1] - [15, 0]]), im[1185:1200, 662:680, :3]), (np.vstack([K[3:22], K[21:2:-1] + [15, 0]]), im[1185:1200, 728:742, :3])): m = np.zeros(t.shape[:2], np.uint8); cv2.fillPoly(m, [P], 255); m = cv2.GaussianBlur(m, (0, 0), 4)[..., None] / 255.; t = (t * (1 - m) + np.median(col.reshape(-1, 3), 0) * m).astype(np.uint8)
+    cv2.polylines(t, [K[1:]], False, (12, 8, 10), 7, cv2.LINE_AA); im[..., :3] = t
+slit(n1); number(n1, -20, 48, .86); save('n1', n1); save('n2', n2); save('n4', n4); save('n4f', n4f)
 # ---- arms
 A2 = [(694,632),(655,646),(628,672),(612,712),(616,766),(646,796),(670,836),(720,908),(755,950),(800,956),(885,920),(945,875),(1045,800),(1040,690),(862,690),(862,778),(800,806),(768,738),(758,690),(742,664),(722,642)]
 FB = [(604,560),(590,588),(552,626),(526,668),(514,732),(505,800),(300,1010),(150,1010),(150,560)]
