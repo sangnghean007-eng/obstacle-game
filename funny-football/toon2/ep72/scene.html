@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><title>THE ENGRAVER'S WORST NIGHT</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
 <script src="../cta2.js"></script>
 <script src="vox_env.js"></script>
+<script src="anim/index.js"></script>
 <script>
 // Ep72 "THE ENGRAVER" (owner 25 Dec 2026: "LẤY MỘT TRẬN ĐẤU HẤP DẪN VÀ LÀM LẠI"): Argentina 3-3 France (4-2 pens), World Cup final, Lusail, Sun 18 Dec 2022.
 // The final is told by the man who engraves the winner's name: every goal makes him rub it out and start again.
@@ -67,17 +68,24 @@ const jobs = ['e1', 'e2', 'e3', 'e4', 'v1', 'v2', 'v3', 'v4', 's1', 's2', 's3', 
 { const f = new FontFace('Bangers', 'url(../fonts/bangers.woff2)'); document.fonts.add(f); jobs.push(f.load().catch(() => null)); }
 window.CAST_READY = Promise.all(jobs).then(() => document.fonts.load('40px Bangers'));
 
+// ---------------------------------------------------------------- motion clips: our own paintings animated (cast/r72/anim), played frame by frame; a painting without a clip stays a painting
+// PLAY[key] = list of [video second, clip second at that moment, speed]; the last entry that has started is used
+const ANIM = window.ANIM_N || {}, FC = new Map(), NEED = new Set(), PLAY = {};
+function clipFrame(k, t) { const n = ANIM[k]; if (!n || t == null) return null; let e = [0, 0, 1], found = false; for (const p of PLAY[k] || []) if (!found || t >= p[0] - .01) { e = p; found = true; }
+  const i = clamp(Math.floor((e[1] + (t - e[0]) * e[2]) * 24), 0, n - 1), id = `${k}/f${String(i + 1).padStart(3, '0')}`, im = FC.get(id); if (im) return im; NEED.add(id); return null; }
+window.prep = async t => { NEED.clear(); render(t); await Promise.all([...NEED].map(id => new Promise(r => { const i = new Image(); i.onload = () => { FC.set(id, i); r(); }; i.onerror = () => { console.error('missing', id); r(); }; i.src = `anim/${id}.jpg`; })));
+  while (FC.size > 60) FC.delete(FC.keys().next().value); };
 // ---------------------------------------------------------------- film camera over one painted keyframe: a move = [cx, cy, zoom] in keyframe pixels
 // o.dy lets the camera rise that many px above the painting (headroom for the scoreboard)
 // 14 px of every painting's border stay outside the frame (sheet gutters); `over` draws in the painting's own coordinates, so it moves with it
-function view(k, cx, cy, z, rot = 0, blur = 0, over = null, dy = 0) { const im = IM[k]; if (!im) return; z = Math.max(1.04, z); const hw = 540 / z + 14, hh = 960 / z + 14; cx = clamp(cx, hw, 1080 - hw); cy = clamp(cy, dy ? hh - dy : hh, 1920 - hh);
+function view(k, cx, cy, z, rot = 0, blur = 0, over = null, dy = 0, t = null) { const im = clipFrame(k, t) || IM[k]; if (!im) return; z = Math.max(1.04, z); const hw = 540 / z + 14, hh = 960 / z + 14; cx = clamp(cx, hw, 1080 - hw); cy = clamp(cy, dy ? hh - dy : hh, 1920 - hh);
   ctx.save(); ctx.translate(540, 960); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-cx, -cy); if (blur) ctx.filter = `blur(${blur}px)`; ctx.drawImage(im, 0, 0, 1080, 1920);
-  if (dy) { ctx.save(); ctx.translate(0, 28); ctx.scale(1, -1); ctx.drawImage(im, 0, 14, 1080, 340, 0, 0, 1080, 340); ctx.restore(); }   // headroom for the scoreboard: the crowd mirrored above the painting
+  if (dy) { ctx.save(); ctx.translate(0, 28); ctx.scale(1, -1); const f = im.width / 1080; ctx.drawImage(im, 0, 14 * f, im.width, 340 * f, 0, 0, 1080, 340); ctx.restore(); }   // headroom for the scoreboard: the crowd mirrored above the painting
   if (over) over(); ctx.restore(); }
 function move(k, t, t0, t1, A, B, ease = eIO, o = {}) { const q = ease(k01(t, t0, t1)), z = lerp(A[2], B[2], q) * (1 + (o.punch || 0)), br = .6 * Math.sin(t * 1.3);
-  view(k, lerp(A[0], B[0], q) + br, lerp(A[1], B[1], q) + br * .6, z, 0, o.blur || 0, o.over, o.dy || 0); }
+  view(k, lerp(A[0], B[0], q) + br, lerp(A[1], B[1], q) + br * .6, z, 0, o.blur || 0, o.over, o.dy || 0, t); }
 // drawn in-between frames: each holds until the next, with a two-frame dissolve
-function seqv(F, t, t0, t1, A, B, ease = eIO, o = {}) { let i = 0; for (let j = 0; j < F.length; j++) if (t >= F[j][0]) i = j;
+function seqv(F, t, t0, t1, A, B, ease = eIO, o = {}) { F = F.filter(f => !(ANIM.v1 && /^v[23]$/.test(f[1])) && !(ANIM.s2 && f[1] === 's3')); let i = 0; for (let j = 0; j < F.length; j++) if (t >= F[j][0]) i = j;
   move(F[i][1], t, t0, t1, A, B, ease, o); const d = .05, q = t - F[i][0]; if (i > 0 && q < d) { ctx.save(); ctx.globalAlpha = 1 - q / d; move(F[i - 1][1], t, t0, t1, A, B, ease, o); ctx.restore(); } }
 // ---------------------------------------------------------------- the plaque: chiselled letters (dark cut, light lower lip) in the painting's coordinates
 const PX = 540, PY = 1352;

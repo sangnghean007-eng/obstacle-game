@@ -1,0 +1,2 @@
+window.ANIM_N = {
+};
