@@ -243,3 +243,13 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - cue: owner on the first full cut: "bạn thật sự thấy đạt chưa". lesson: say the weak points when sending, not after being asked; seven kicks from one side camera look like one clip repeated. Give each kick its own camera (`FARS`, `LOWC`, `LOWF`, `BOOTC`, behind the net with `yaw: 180` in full.js). confidence: H
 - cue: every shake ended with a 1.2% zoom snap. lesson: tie the shake zoom to its decay; run `toon2/jumpcheck.py` on the frames before sending. confidence: H
 - cue: things held in a fist look glued on. lesson: draw the object, then redraw the same hand on top through a small round clip (trophy in `lift`). confidence: H
+
+## Ep72 v3: stillness, then the blast (owner on v2: "diễn biến qua nhanh và kiểu như chỉ đang kể lại, chưa đủ lắng đọng, đốt phá, đa dạng")
+- v2 gave every event the same 1.6 s and wall-to-wall commentary: a list, not a story. v3 (66 s, `ep72/scene5.html` + `epic.js` + `tl5.js` + `audio5.py`) picks three big moments (81' volley, 120+3' save, last penalty) and lets the rest be short.
+- Shape of a big moment: music cut dead, colour drained (`hush`), black bars, heartbeat only, slow motion, even a face that has nothing to do with the ball (the engraver), then ONE frame where everything lands: flash, shockwave, fire, pyro in the stands, roar. The blast needs the silence in front of it.
+- Open cold on the best moment (last seconds, one on one), freeze before contact, rewind, and pay it off two thirds in.
+- After the winner, slow down again: Messi with his eyes shut, Mbappé walking past the cup. Two seconds with no voice at all.
+- Quiet shots get small, still white text low in the frame; loud shots get the big yellow lettering.
+- Code effects cost 0 credits: `FIRE` (ball), `PARTY` (smoke, flares and flame jets at real positions round the pitch, drawn behind the players), `shock`, `blast`, `embers`, `jetsFront`, `goldRain`.
+- One timeline file (`tl5.js`) read by both picture and sound: a shot can be lengthened without the two drifting apart.
+- `heartbeat_hush.mp3` holds one thump at 1.4 s and `crickets_silence.mp3` is almost silent: measure a library sound before trusting its name. The heartbeat is now synthesised (`lub`).

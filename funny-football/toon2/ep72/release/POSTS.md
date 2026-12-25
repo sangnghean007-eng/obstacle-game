@@ -1,4 +1,6 @@
 # Ep72 "THE ENGRAVER": posts (moving full-match version: ep72-full-match-9x16.mp4, 30 s, 60 fps; older still-picture cut: ep72-the-engraver-9x16.mp4, 33 s) + reusable sound (ep72-the-engraver-sound.mp3)
+
+> v3 (66 s, silence and blasts, `scene5.html`): the mp4 is over GitHub's 100 MB limit, so it is only in the project files, thu-code/chung-ket-2022-tron-tran-3.mp4. Rebuild: range_render.js at 60 fps, then `mux5.sh`.
 Story: World Cup final, Lusail, Sunday 18 December 2022, Argentina 3-3 France (4-2 on penalties), told by the man engraving the winner's name. Facts and sources: ep72/facts.md. The engraver is cartoon.
 Posting plan: 19:00–23:00 Vietnam time · original mp4 (1080×1920) · pin the comment · reply to every comment in the first hour.
 
