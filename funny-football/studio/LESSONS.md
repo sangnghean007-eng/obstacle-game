@@ -198,3 +198,9 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 
 ## Rig test (25 Dec 2026): painted faces + painted plate, code does the acting
 - cue: owner: "Dùng các công cụ để vẽ khuôn mặt mà khung cảnh, còn code để làm hành động này kia" (after finding AI video too costly). lesson: `toon2/rigtest/scene.html` = caricature heads (CASTIMG) on chibi bodies over a 4800 px side plate, one continuous camera; run cycle from phase functions, the body is lifted so the planted boot stays on the grass line (footLow), poses keyed with poseKeys, story time warped for wind-up slow-mo and hit-stops. 0 credits, about 10 s to render 6.7 s at 60 fps. evidence: rigtest contact sheets. confidence: M (owner has not judged it yet)
+
+## Rig test 2: true scale (25 Dec 2026)
+- Owner on test 1: "xem thực tế và vẽ căn chỉnh cho khớp". `toon2/rigtest/scene2.html` answers it: world in metres, real sizes (player 1.78 m, keeper 1.95, ball 0.22, goal 7.32x2.44), one yawed camera shared by bodies, goal.js, boards, lines and grass.
+- Every joint is projected from the world, so feet, ball and goal always agree. The run uses a fixed stance foot plus IK, which removes foot sliding. Match the run phase so the kicking leg trails when the strike pose starts.
+- Heads are cut from the painted keyframes (`rigtest/make_assets.py`), the body skin tone is sampled from them, and the stadium is `r70/bg/wide.jpg` recoloured.
+- `range_render.js` takes frame numbers, not seconds.
