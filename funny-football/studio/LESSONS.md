@@ -220,3 +220,4 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 ## Rig test 5 (25 Dec 2026)
 - cue: owner "sao không lấy hình thực tế rồi mô phỏng lại cho giống theo phong cách biếm họa phóng đại hài hước", then "vẽ kiểu này thì tệ quá" on a local ComfyUI (Animagine) redraw of the rig.
 - lesson: use the channel's existing likeness caricature heads (`cast/<name>/caric_full`) before drawing anything new; `rigtest/make_caric.py` matches skin to the painted body, recolours the collar and makes 3x close-up copies. Scene: `rigtest/scene5.html`. Do not redraw bodies or faces with Animagine.
+- Rig test 5, second pass: `cast/emartinez` and `cast/thuram` heads came from ONE vidIQ image each (12 credits, 3x2 sheet, `cast/mbappe/caric_sheet.jpg` as style reference, traits listed in words). Owner's rule: credits for faces and expressions, free methods for everything else. In a sheet with touching rows, white out the seam before `cut_heads.py`.

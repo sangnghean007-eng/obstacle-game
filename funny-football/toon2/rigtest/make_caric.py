@@ -1,17 +1,22 @@
-"""Channel's Mbappé caricature heads -> cast/r72/caric: skin matched to the painted body, collar navy, plus 3x copies with crisp ink for close-ups."""
+"""Caricature heads (Mbappé; Martínez and Thuram, vidIQ sheets of 25 Dec 2026) -> cast/r72/caric: skin matched to the painted body, collar navy, plus 3x copies with crisp ink for close-ups."""
 from PIL import Image, ImageFilter
 import numpy as np, os
 os.makedirs('cast/r72/caric', exist_ok=True)
-GAIN = np.array([.80, .74, .82], np.float32)   # head skin (orange) -> painted arm (brown), highlights kept
-for n in ['deadpan', 'laugh', 'angry', 'shock', 'smug', 'cry']:
-    im = Image.open(f'cast/mbappe/caric_full/{n}.png').convert('RGBA'); a = np.asarray(im); f = a[..., :3].astype(np.float32); h, w = f.shape[:2]
-    mx, mn = f.max(2), f.min(2); sat = (mx - mn) / np.maximum(mx, 1)
-    skin = np.clip((sat - .30) / .15, 0, 1) * (f[..., 0] > f[..., 2] + 25) * np.clip((f[..., 1] / np.maximum(f[..., 0], 1) - .40) / .12, 0, 1)   # not tongue, not teeth
-    f *= 1 + skin[..., None] * (GAIN - 1)
-    yy = np.arange(h)[:, None] / h; col = np.clip((.34 - sat) / .12, 0, 1) * np.clip((mx - 60) / 90, 0, 1) * (yy > .87)
-    f = f * (1 - col[..., None]) + col[..., None] * (f / 255 * np.array([44, 58, 104], np.float32))
-    out = Image.fromarray(np.dstack([np.clip(f, 0, 255).astype(np.uint8), a[..., 3]]), 'RGBA'); out.save(f'cast/r72/caric/{n}.png')
-    if n in ('deadpan', 'laugh', 'angry', 'shock'):
-        flat = Image.alpha_composite(Image.new('RGBA', im.size, (20, 12, 10, 255)), out).convert('RGB'); s = (w * 3, h * 3)
-        big = flat.resize(s, Image.LANCZOS).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.UnsharpMask(5, 170, 2))
-        big.putalpha(out.getchannel('A').resize(s, Image.BICUBIC).filter(ImageFilter.GaussianBlur(3)).point(lambda v: max(0, min(255, int((v - 150) * 4.5))))); big.save(f'cast/r72/caric/big_{n}.png')
+GAINS = dict(mb=[.80, .74, .82], th=[.80, .74, .80], em=[1, .97, .95])   # head skin (orange) -> painted arm (brown), highlights kept
+SETS = [('mb', 'mbappe/caric_full', ['deadpan', 'laugh', 'angry', 'shock', 'smug', 'cry'], ['deadpan', 'laugh', 'angry', 'shock']),
+        ('em', 'emartinez/caric', ['smug', 'shock', 'angry', 'scream', 'sad', 'cry'], ['scream', 'cry', 'shock']),
+        ('th', 'thuram/caric', ['smug', 'shock', 'angry', 'laugh', 'deadpan', 'shout'], [])]
+for who, src, names, bigs in SETS:
+  GAIN = np.array(GAINS[who], np.float32)
+  for n in names:
+      im = Image.open(f'cast/{src}/{n}.png').convert('RGBA'); a = np.asarray(im); f = a[..., :3].astype(np.float32); h, w = f.shape[:2]
+      mx, mn = f.max(2), f.min(2); sat = (mx - mn) / np.maximum(mx, 1)
+      skin = np.clip((sat - .30) / .15, 0, 1) * (f[..., 0] > f[..., 2] + 25) * np.clip((f[..., 1] / np.maximum(f[..., 0], 1) - .40) / .12, 0, 1)   # not tongue, not teeth
+      f *= 1 + skin[..., None] * (GAIN - 1)
+      yy = np.arange(h)[:, None] / h; col = np.clip((.34 - sat) / .12, 0, 1) * np.clip((mx - 60) / 90, 0, 1) * (yy > .87) * (who == 'mb')
+      f = f * (1 - col[..., None]) + col[..., None] * (f / 255 * np.array([44, 58, 104], np.float32))
+      out = Image.fromarray(np.dstack([np.clip(f, 0, 255).astype(np.uint8), a[..., 3]]), 'RGBA'); out.save(f'cast/r72/caric/{who}_{n}.png')
+      if n in bigs:
+          flat = Image.alpha_composite(Image.new('RGBA', im.size, (20, 12, 10, 255)), out).convert('RGB'); s = (w * 3, h * 3)
+          big = flat.resize(s, Image.LANCZOS).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.UnsharpMask(5, 170, 2))
+          big.putalpha(out.getchannel('A').resize(s, Image.BICUBIC).filter(ImageFilter.GaussianBlur(3)).point(lambda v: max(0, min(255, int((v - 150) * 4.5))))); big.save(f'cast/r72/caric/big_{who}_{n}.png')

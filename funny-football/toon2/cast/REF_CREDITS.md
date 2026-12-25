@@ -17,3 +17,6 @@ Face/kit crops of public YouTube video thumbnails of the 2014 Copa del Rey final
 
 ## r70/refboard.jpg (Ep70)
 Face crops of public YouTube video thumbnails: zU9DfEHaoQA (CBS Sports Golazo), NsKMTiv1WwY (Beyond the Ninety), h4m68r8kWAc (FC Barcelona), ftdeWa_ytAA (Memorias del Fútbol), 1ghnlcgs3vQ. Neymar, Sergi Roberto and Unai Emery, March 2017. Likeness and kit reference only for caricature art; never shown in a video.
+
+## emartinez, thuram (25 Dec 2026)
+Caricature sheets drawn by vidIQ image generation (12 credits each) from a text description, with our own Mbappé caricature sheet as the style reference. No photo was used.
