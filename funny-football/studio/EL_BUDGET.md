@@ -86,3 +86,4 @@ Check `account_get_usage` before each episode. Keep a 10,000 reserve: when remai
 | 25 Dec 2026 | Ep72 rig test 7: 2 commentator takes (British Football Announcer) 168; Ep72 total about 4,970 (cap 5,000): spend nothing more on Ep72 | 168 |
 | 25 Dec 2026 | Ep73 Messi one boot: 1 commentator take, 5 lines in one breath, eleven_v4 with acting tags (British Football Announcer) 106; Ep73 total 106 (cap 5,000) | 106 |
 | 26 Dec 2026 | Ep73 cast (owner: "Còn đồng đều... chưa đa dạng"; paid voices allowed "không cần báo nhưng cần xem xét thật sự cần"): right boot 7 lines in one take (Álfwyn, Excitable & Squeaky) 177; left boot 3 lines (Posh Josh) 71; trailer + stadium speaker 3 lines (Atlas) 89; one take each, every word passed the speech check; Ep73 voices total 443 | 337 |
+| 26 Dec 2026 | Ep73 v10 (owner after the storyboard and the frozen-world draft: "Làm thật đi"): 1 commentator take, opening and closing question, 106; Ep73 voices total 549 | 106 |

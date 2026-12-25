@@ -1,65 +1,73 @@
-"""Ep73 "ONE BOOT. ONE ASSIST." whole-film sound, stereo, all recorded lines + code-made worlds. python3 film.py [out_dir]
-Each chapter sounds like a different film (sprint / stroll / spy film / biblical epic / horror and the run from scene_boot.py / empty stadium), one voice at a time, everything else ducks under words."""
+"""Ep73 v10 "THE WORLD STOPS", the whole film, 25 s, stereo. python3 film.py [out_dir] -> mix.wav + lens.json
+A question; a real move at full speed; the commentator is cut in half when the boot comes off; 6.5 s of one boot, one sock and breath among frozen people; the left foot restarts the world and he finishes his sentence, too late."""
 import os, sys, json, subprocess, numpy as np
-OUT = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/messi-mot-giay/audio/v9'
-sys.argv = [sys.argv[0], '/tmp/_scene']; import scene_boot as sb; from scene_boot import filt, pizz, hz, creak, piece, rd, nrm, trim, S, tt
-D = 27.; N = int(D * S); T = np.arange(N) / S; R = np.random.default_rng(8); B = {k: np.zeros((2, N)) for k in ('voice', 'fx', 'crowd', 'music')}; LEN = {}
-C = {c['id']: c['t'] for c in json.load(open('/mnt/project-files/messi-mot-giay/script.json'))['cues']}; C['slam'], C['scene'] = C['sock_slam'], C['test_scene']      # script v9.1
+OUT = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/messi-mot-giay/audio/v10'; sys.argv = [sys.argv[0], '/tmp/_waltz']
+from waltz import filt, hz; from pieces import piece, rd, nrm, S
+tt = lambda d: np.arange(int(d * S)) / S; D, L, Z = 25., 6.5, 8.; HIT = Z + L; N = int(D * S); T = np.arange(N) / S; R = np.random.default_rng(10); B = {k: np.zeros((2, N)) for k in ('voice', 'fx', 'crowd')}; LEN = {}
+CUT, FLY, RACE, STAMP, POP = 3., 3.12, 5., 7.02, 7.12; RUN, PLANT = Z + 1.25, HIT - 1.9 * L / 8 - .35; VID, NET, STILL = HIT + 1.45, HIT + 2., 19.; STATUES = [round(RUN + (PLANT - RUN) * f, 2) for f in (.24, .52, .8)]
 def put(b, x, t, g=1., pan=0.):
-    j = max(0, int(-t * S)); i = max(0, int(t * S)); n = min(len(x) - j, N - i)
+    i = int(t * S); n = min(len(x), N - i)
     if n > 0:
-        for c, s in ((0, -1), (1, 1)): B[b][c, i:i + n] += x[j:j + n] * g * np.cos(np.pi / 4 * (1 - s * pan)) * 1.414
-def say(k, t, x=None, pan=0.): x = piece(k) if x is None else x; put('voice', x, t, 1., pan); LEN[k] = {'t': round(t, 3), 'len': round(len(x) / S, 3)}
-def boom(t0, f=120, lo=45, dec=.1, g=.6): t = tt(dec * 6); put('fx', np.sin(2 * np.pi * np.cumsum(f * np.exp(-t / .05) + lo) / S) * np.exp(-t / dec), t0, g)
+        for c, s in ((0, -1), (1, 1)): B[b][c, i:i + n] += x[:n] * g * np.cos(np.pi / 4 * (1 - s * pan)) * 1.414
+def boom(t0, f, lo, dec, g, b='fx'): t = tt(dec * 6); put(b, np.sin(2 * np.pi * np.cumsum(f * np.exp(-t / .05) + lo) / S) * np.exp(-t / dec), t0, g)
 def hiss(t0, d, a, b, g, pan=0.): t = tt(d * 6); put('fx', filt(R.normal(size=len(t)), a, b) * np.exp(-t / d), t0, g, pan)
-def saw(m, d, cut, det=.06): t = tt(d); return filt(sum(2 * (hz(m + k) * t % 1) - 1 for k in (-det, det)), cut)
-def stamp(n, t0, g=1.):                    # the plan sheet: 1, 2, 3 hits
-    for i in range(n): boom(t0 + .12 * i, 90, 110, .03, .35 * g); hiss(t0 + .12 * i, .008, 900, 5000, .4 * g)
-def strike(t0): t = tt(.16); put('fx', filt(R.normal(size=len(t)), 1500, 7000) * np.sin(np.pi * t / .16) ** 2 * (1 + .6 * np.sin(2 * np.pi * 70 * t)), t0, .16, .3)            # red pen
-ss, bs = rd('ep73/sock_step.wav'), rd('ep73/boot_step.wav'); kn = rd('penalty_kick_net.mp3'); kick, net = kn[:int(.28 * S)], kn[int(.3 * S):int(1.1 * S)] * np.linspace(1, 0, int(1.1 * S) - int(.3 * S))
-def sock(t0, g=1.): put('fx', filt(nrm(ss, .2), 1600), t0 - .012, 1.35 * g, -.25); hiss(t0, .022, 250, 1400, .6 * g, -.25)
-def stud(t0, g=1.): put('fx', nrm(bs, .2), t0 - .012, g, .25); hiss(t0, .01, 1800, 7000, .5 * g, .25)
-def engine(a, b, lift=130, g=.1, st=.16):  # the sprint: strings in sixteenths locked to his feet, climbing
-    k = 0
-    while a + k * st < b - .08: put('music', saw((38, 50, 45, 50, 41, 53, 48, 53, 43, 55, 50, 55, 45, 57)[k % 14], .15, 900 + lift * k, .05) * np.exp(-tt(.15) / .06) * np.minimum(1, tt(.15) / .006), a + k * st, g * (1 + .07 * k), (-.3, .3)[k % 2]); k += 1
-# 0.1 straight in: the sock hits the lens
-boom(C['slam'], 150, 40, .16, 1.); sock(C['slam'], 1.3); engine(.16, C['earlier'], 160, .13); stud(.42); sock(.75); stud(1.08); say('c0', .35)
-# 1.3 EARLIER, a stroll in the park: somebody whistles, two boots amble, a proud little voice
-B['music'][:, int(C['earlier'] * S):] = 0; say('b1', 1.36)
-for a, m, d in ((0, 74, .2), (.24, 78, .2), (.48, 81, .4), (.96, 78, .2), (1.2, 76, .4), (1.68, 73, .2), (1.92, 74, .5), (2.4, 74, .2), (2.64, 78, .2), (2.88, 81, .5)): t = tt(d); f = hz(m + 12) * (1 + .008 * np.sin(2 * np.pi * 6 * t)); put('music', np.sin(2 * np.pi * np.cumsum(f) / S) * np.minimum(1, np.minimum(t, d - t) / .03), C['earlier'] + .05 + a, .05, .4)
-for i, m in enumerate((50, 57, 54, 57, 49, 57, 50, 57, 54)): put('music', pizz(m, .34), C['earlier'] + .05 + i * .37, .2)
-for i in range(6): stud(C['earlier'] + .25 + .52 * i, .4)
-# 4.05 the board: PLAN 1 is a spy film on tiptoe, PLAN 2 a biblical epic. Each ends the same way: red cross, distant net, groan
-def cross(t0): boom(t0, 130, 60, .05, .6); strike(t0); strike(t0 + .13); put('fx', nrm(net, .1), t0 + .02, 1., .5); n = int(.8 * S); put('crowd', oo[:n] * np.linspace(1, 0, n), t0 + .05)
-oo = nrm(rd('../ooh_crowd.wav'), .07); stamp(1, C['board']); say('p1', 4.95)
-for i, m in enumerate((38, 41, 45, 44, 43)): put('music', pizz(m, .42) + .3 * np.pad(pizz(m + 12, .3), (0, int(.42 * S) - int(.3 * S))), 4.86 + i * .36, .2); put('fx', bs, 5.04 + i * .36, .1, .3); put('fx', bs, 5.09 + i * .36, .08, -.3)
-cross(C['cross1'])
-def choir(ns, d):
-    t = tt(d); y = 0
-    for n in ns:
-        for k in range(3): y = y + 2 * (np.cumsum(hz(n + R.normal() * .09) * (1 + .007 * np.sin(2 * np.pi * (5 + R.random()) * t + k))) / S % 1) - 1
-    return (filt(y, 550, 950) + .7 * filt(y, 1000, 1500) + .25 * filt(y, 2500, 3200) + .25 * filt(y, 300)) * np.minimum(1, t / .05) * np.minimum(1, (d - t) / .02)
-stamp(2, 7.0); say('p2', 7.14); P2 = 7.2
-for a, ns, d in ((0, (50, 57, 62, 65, 69), .95), (.95, (46, 58, 62, 65, 70), .6), (1.55, (45, 57, 61, 64, 69, 73), C['cross2'] - P2 - 1.6)): put('music', choir(ns, d), P2 + a, .06)
-for a, g in ((0, 1), (.47, .6), (.95, 1), (1.25, .6), (1.55, 1), (1.75, .7), (1.95, .95)): boom(P2 + a, 100, 58, .13, .45 * g)
-put('fx', nrm(trim(rd('ref_whistle_long.mp3'))[:int(.3 * S)], .1), C['cross2'] - .02, 1., .2); cross(C['cross2'])
-# 8.9 PLAN 3 and the assist: the 10.6 s scene as it is, its own times win
-stamp(3, C['scene'] - .1, .7); i = int(C['scene'] * S); n = int((C['silence'] - C['scene']) * S); n = min(n, sb.y.shape[1]); B['voice'][:, i:i + n] += sb.y[:, :n]
-for k, l in sb.LEN.items(): LEN[k] = {'t': round(C['scene'] + l['t'], 3), 'len': l['len']}
-# nobody makes a sound: toes in a wet sock
-for k in range(4): t = tt(.13); put('fx', filt(R.normal(size=len(t)), 1200, 3800) * np.sin(np.pi * t / .13) ** 2 * (1 + .7 * np.sin(2 * np.pi * 45 * t)), C['silence'] + .05 + .17 * k, .12, -.2)
-put('fx', nrm(creak(.4, 300, 520, 34), .035), C['reveal'] - .3); say('b5', C['reveal'] + .1); boom(23.37, 110, 55, .06, .4); stamp(1, 23.37, .7); say('b6', 23.5); say('l1', 25.5)
-stamp(1, C['plan4'], .3); t = tt(.3); put('music', np.sin(2 * np.pi * np.cumsum(hz(69) * 2 ** (t / .5 * .5)) / S) * np.exp(-t / .16), C['plan4'] + .02, .03)      # PLAN 4: a stamp with a question mark
-sock(D - .06, .5)                           # the sock steps over the lens, into the loop
-# ---- crowd: a home ground, fading out under every word
-c = rd('ep70/crowd_tense.mp3'); bed = np.concatenate([nrm(c, .05)] * 12)[:N]; e = np.interp(T, *zip(*[(0, 1.2), (1.25, 1.4), (1.35, .3), (4.8, .3), (6.75, .3), (6.85, .8), (7.1, .3), (9.55, .8), (9.75, .5), (10., 0), (D, 0)])); B['crowd'][0] += bed * e; B['crowd'][1] += np.roll(bed, 900) * e
-# ---- order, ducking, loudness
-o = sorted(LEN.items(), key=lambda v: v[1]['t'])
-for (a, p), (b, q) in zip(o, o[1:]):
-    if p['t'] + p['len'] > q['t'] + .06: print('OVERLAP', a, b, round(p['t'] + p['len'] - q['t'], 2))
+ss, bs = rd('ep73/sock_step.wav'), rd('ep73/boot_step.wav'); kn = rd('penalty_kick_net.mp3'); kick = kn[:int(.28 * S)]; crowd = rd('ep70/crowd_tense.mp3'); tk = rd('ep73/c_take1.mp3'); tk = tk / np.abs(tk).max()
+def stud(t0, g=1.): put('fx', nrm(bs, .2), t0 - .012, g, .2); hiss(t0, .01, 1800, 7000, .5 * g, .2)
+def sock(t0, g=1.): put('fx', filt(nrm(ss, .2), 1600), t0 - .012, 1.35 * g, -.2); hiss(t0, .022, 250, 1400, .6 * g, -.2)
+def breath(t0, d, g, out): t = tt(d); put('fx', filt(R.normal(size=len(t)), *((350, 1500) if out else (900, 3200))) * np.sin(np.pi * (t / d) ** (.6 if out else 1.4)), t0, g, 0)
+def whoosh(t0, d, a, b, g, p0, p1): t = tt(d); u = t / d; x = filt(R.normal(size=len(t)), a, b) * np.sin(np.pi * u ** 1.6) * g; i = int(t0 * S); pn = p0 + (p1 - p0) * u; [B['fx'][c].__setitem__(slice(i, i + len(x)), B['fx'][c][i:i + len(x)] + x * np.cos(np.pi / 4 * (1 - s * pn)) * 1.414) for c, s in ((0, -1), (1, 1))]
+def say(k, x, t0, pan=0.): put('voice', x, t0, 1., pan); LEN[k] = {'t': round(t0, 3), 'len': round(len(x) / S, 3)}
+# ---- 0-3 the question: one low hit, a held note, a far-off stadium. The voice is everything
+roar = nrm(rd('goal_roar.mp3'), .1); rr = np.concatenate([roar[int(.4 * S):int(2.6 * S)]] * 3); bed = np.concatenate([nrm(crowd, .05)] * 12)[:N]
+boom(.0, 120, 42, .3, .9); t = tt(CUT); put('fx', sum(np.sin(2 * np.pi * f * t) * a for f, a in ((hz(38), 1), (hz(45), .5), (hz(50) * 1.003, .4))) * np.interp(t, [0, .1, 2.2, CUT], [0, .5, 1, 1.6]), 0, .035)
+say('q1', piece('q1'), .04); whoosh(2.45, .55, 500, 5000, .16, .6, -.6)
+# ---- 3-8 real time: the long ball, the race, the stamp. Louder every second
+put('fx', nrm(kick, .3), FLY - .02); boom(CUT, 130, 45, .12, .8); whoosh(FLY + .08, 1.45, 500, 3500, .16, .7, -.5); put('fx', nrm(rd('ep73/ball_touch.wav'), .22), 4.7)
+e = np.interp(T, [0, CUT - .02, CUT, RACE, 7., Z, Z + .004, D], [.35, .5, 3.6, 3.8, 4.6, 5.4, 0, 0]); B['crowd'][0] += bed * e; B['crowd'][1] += np.roll(bed, 900) * e; n = int((Z - CUT) * S); x = np.concatenate([rr] * 2)[:n]; put('crowd', x * np.linspace(.75, 1.7, n), CUT)
+for i in range(11): put('fx', nrm(bs, .2), RACE + .02 + i * .172, .4 + .02 * i, (-.35, .35)[i % 2])                       # two men, flat out
+i = 0
+while CUT + .1 + i * .165 < Z - .03: t = tt(.13); put('fx', filt(2 * (hz((38, 50, 45, 50, 41, 53, 48, 53)[i % 8]) * t % 1) - 1, 700 + 45 * i) * np.exp(-t / .055), CUT + .1 + i * .165, .10 + .004 * i, (-.3, .3)[i % 2]); i += 1
+boom(STAMP, 130, 50, .1, .9); hiss(STAMP, .03, 200, 3000, .8); put('fx', nrm(rd('ep73/boot_pop.wav')[int(.1 * S):int(.6 * S)], .16), POP)
+a = nrm(tk[int(.0 * S):int(1.62 * S)], .24); q = int(.86 * S); say1, say2 = a[:q].copy(), a[q:].copy(); say1[-96:] *= np.linspace(1, 0, 96); say('c_first', say1, Z - q / S)
+for k in B: B[k][:, int(Z * S):] = 0        # not a fade: a cut
+# ---- the freeze. First nothing (.45 s), then a ring in the ears, then only him
+t = tt(L - 1.); p = 2 * np.pi * np.cumsum(2900 * 2 ** (-t * .05)) / S; put('fx', np.sin(p) * np.interp(t, [0, .3, 1.6, t[-1]], [0, 1, .25, .12]), Z + .45, .016)
+say('leo', filt(nrm(piece('leo'), .13), 3200), Z + .6, .4)            # a boot hanging in the air, only its eyes can move
+t0, k = RUN, 0
+while t0 < PLANT - .12: (stud if k % 2 == 0 else sock)(t0, .5 + .025 * k); boom(t0, 80, 44, .05, .14); t0 += (.27 if k % 2 == 0 else .36) * (1 - .012 * k); k += 1               # it limps: the sock side is always late
+i, b0 = 0, RUN - .5
+while b0 < PLANT + .5: breath(b0, .3, .13, i % 2); b0 += .46; i += 1
+sl = filt(nrm(crowd[int(2 * S):int(2.6 * S)], .1), 200, 2500); st = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(S), '-ac', '1', '-i', '-', '-af', 'rubberband=tempo=.3:pitch=.62,highpass=f=120', '-f', 'f32le', '-'], input=np.concatenate([sl, nrm(tk[int(4.85 * S):int(5.4 * S)], .16)]).astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32).astype(float)
+def statue(tc, src, g):                      # a shout stuck in someone's throat; it swells and swings past as the camera goes by, and drops in pitch
+    d = 1.1; t = tt(d); u = t / d; pos = np.cumsum(1.06 - .14 / (1 + np.exp(-(u - .5) * 14))); x = np.interp(int(src * S) + pos, np.arange(len(st)), st) * np.exp(-((u - .5) / .17) ** 2) * g; pn = np.clip((u - .5) * 3, -1, 1); i = int((tc - d / 2) * S)
+    for c, s in ((0, -1), (1, 1)): B['fx'][c, i:i + len(x)] += x * np.cos(np.pi / 4 * (1 - s * pn)) * 1.414
+for f, s0, g in zip(STATUES, (.1, 2.05, .6), (2.2, 1.3, 2.4)): statue(f, s0, g)
+t = tt(HIT - .4 - RUN); u = t / t[-1]; put('fx', sum(np.sin(2 * np.pi * np.cumsum(55 * 2 ** (n + u * .5)) / S) * a for n, a in ((0, 1), (1, .5), (2, .25))) * np.interp(u, [0, .5, .97, 1], [0, .4, 1, 0]), RUN, .05)     # the floor rising
+# ---- the plant: sock in the grass, breath held, the heart gets slower instead of faster
+sock(PLANT, .8); t = tt(.3); put('fx', filt(R.normal(size=len(t)), 250, 1100) * (R.random(len(t)) > .98) * np.exp(-t / .12), PLANT + .02, 2., -.1); breath(PLANT + .3, .35, .12, 0)
+w = HIT - .42 - (PLANT + .55)
+for f, g in ((0, .5), (.38, .55), (.9, .6)):
+    for d, h in ((0, 1), (.17, .65)):
+        if PLANT + .55 + w * f + d < HIT - .3: boom(PLANT + .55 + w * f + d, 75, 50, .055, g * h); boom(PLANT + .55 + w * f + d, 150, 105, .045, .2 * g * h); hiss(PLANT + .55 + w * f + d, .016, 330, 900, .55 * g * h)      # the knock is what a phone speaker can play
+for k in B: i, j = int((HIT - .2) * S), int(HIT * S); B[k][:, i:j] *= np.linspace(1, 0, j - i) ** 3
+# ---- left foot: the world comes back all at once, and the commentator finishes his sentence
+t = tt(.17); boom(HIT, 150, 34, .4, 1.6); hiss(HIT, .03, 300, 6000, 1.2); put('fx', nrm(kick, .34), HIT); tb = rd('ep70/trailer_boom.mp3'); n = int(1.1 * S); put('fx', nrm(tb, .2)[:n] * np.linspace(1, 0, n), HIT)
+e = np.interp(T, [HIT, HIT + .01, HIT + .5, NET, NET + .02, 18., STILL, STILL + .1, 22.4, D], [0, 4., 3., 4.2, 1.2, .8, .25, .0, .0, .35]); B['crowd'][0] += bed * e; B['crowd'][1] += np.roll(bed, 900) * e
+n = int((NET - HIT) * S); put('crowd', rr[:n] * np.interp(np.arange(n) / n, [0, .02, .3, 1], [0, 1.3, .8, 1.5]), HIT)
+say('c_rest', say2, HIT + .4)
+t = tt(VID - HIT - .5); u = t / t[-1]; put('fx', filt(R.normal(size=len(t)), 700, 5000) * u ** 2, HIT + .5, .3, -.3); put('fx', nrm(kick, .26), VID, 1., .3); hiss(VID, .02, 600, 5000, .5, .3)
+v = piece('c_vidal'); g = piece('c_goal'); say('c_vidal', v, VID - .02); say('c_goal', g, NET + .04)
+net = kn[int(.3 * S):int(1.1 * S)]; put('fx', nrm(net, .16) * np.linspace(1, 0, len(net)), NET); boom(NET, 110, 45, .12, .8); oo = nrm(rd('../ooh_crowd.wav'), .08); put('crowd', oo[:int(1.2 * S)] * np.linspace(1, 0, min(len(oo), int(1.2 * S))), NET + .1)        # it is an away goal: the home crowd groans
+for k, p in ((1, -.7), (2, .7), (3, -.4)): put('crowd', filt(g, 2400 - 500 * k), NET + .04 + .23 * k, .22 / k, p)
+n = int(2.1 * S); x = rr[:n] * np.interp(np.arange(n) / n, [0, .15, .4, 1], [0, .9, .6, 0]); put('crowd', filt(x, 300, 2600), NET + .3, 1., -.8); put('crowd', nrm(oo, .1)[:int(1.2 * S)], NET + .55, 1., .5)      # one corner of the ground is going mad, the rest groans
+# ---- 19-25 a hush: the man on the grass, the sad boot, then the question on its own. The held note comes back and runs into second 0
+from waltz import creak
+put('fx', nrm(creak(.35, 300, 520, 34), .03), STILL + .15); put('crowd', nrm(rd('cough_single.mp3'), .022), STILL + .02, 1., .6); say('b5', piece('b5'), 19.55)
+q2 = piece('q2'); say('q2', q2, D - .05 - len(q2) / S); t = tt(D - 21.9); put('fx', sum(np.sin(2 * np.pi * f * t) * a for f, a in ((hz(38), 1), (hz(45), .5), (hz(50) * 1.003, .4))) * np.interp(t, [0, 1.5, t[-1]], [0, .6, 1.3]), 21.9, .03)
 vv = np.zeros(N)
-for l in LEN.values(): vv = np.maximum(vv, np.interp(T, [l['t'] - .12, l['t'], l['t'] + l['len'], l['t'] + l['len'] + .2], [0, 1, 1, 0], left=0, right=0))
-y = B['voice'] + B['fx'] * (1 - .5 * vv) + B['crowd'] * (1 - .75 * vv) + B['music'] * (1 - .62 * vv); os.makedirs(OUT, exist_ok=True); json.dump({'lines': LEN, 'cues': C}, open(OUT + '/lens.json', 'w'), indent=1)
+for l in LEN.values(): vv = np.maximum(vv, np.interp(T, [l['t'] - .1, l['t'], l['t'] + l['len'], l['t'] + l['len'] + .15], [0, 1, 1, 0], left=0, right=0))
+y = B['voice'] + B['fx'] * (1 - .35 * vv) + B['crowd'] * (1 - .6 * vv); n = int(.012 * S); y[:, -n:] *= np.linspace(1, 0, n)
+os.makedirs(OUT, exist_ok=True); json.dump({'dur': D, 'lines': LEN, 'cues': {k: (np.round(v, 3).tolist()) for k, v in dict(cut=CUT, long_ball=FLY, ball_control=4.72, race=RACE, stamp=STAMP, boot_off=POP, freeze=Z, first_step=RUN, statues=STATUES, sock_plant=PLANT, silence=HIT - .2, touch=HIT, vidal=VID, net=NET, still=STILL).items()}}, open(OUT + '/lens.json', 'w'), indent=1)
 raw = y.T.astype(np.float32).tobytes(); I = ['-f', 'f32le', '-ar', str(S), '-ac', '2', '-i', '-']
 o = subprocess.run(['ffmpeg', '-hide_banner', *I, '-af', 'highpass=f=38,ebur128', '-f', 'null', '-'], input=raw, capture_output=True).stderr.decode(errors='ignore'); lu = float(o.rsplit('I:', 1)[1].split()[0])
-subprocess.run(['ffmpeg', '-v', 'error', '-y', *I, '-af', f'highpass=f=38,volume={-14 - lu:.2f}dB,alimiter=limit=.84:level=0:release=60', '-ar', str(S), '-c:a', 'pcm_s16le', OUT + '/mix.wav'], input=raw, check=True); print('LUFS before gain', lu)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', *I, '-af', f'highpass=f=38,volume={-13.6 - lu:.2f}dB,alimiter=limit=.84:level=0:release=60', '-ar', str(S), '-c:a', 'pcm_s16le', OUT + '/mix.wav'], input=raw, check=True); print('LUFS before gain', lu)

@@ -100,3 +100,4 @@ In a scene: `spr(name, pose, x, feetY, standingHeight, {flip, rot, sq, hop, mid,
 | ep72/w01-w12.mp3 | Ep72 commentator lines (British Football Announcer, eleven_v4): World Cup final 2022; w02 "Messi from the spot, Di María on the break... it's over!" unused |
 | rig7/a.mp3, b.mp3 | Mbappé 81' live commentary (British Football Announcer, eleven_v4): build-up from Messi's restart / volley, goal, 97 seconds, the keeper's towel; cut points in rigtest/mix7.sh |
 | ep73/rb_take1, lb_take1, tr_take1 | 19 / 7 / 10 s | Ep73 cast takes: right boot (Álfwyn o7bn7T3k6h58H9hn9j3y), left boot (Posh Josh NXaTw4ifg0LAguvKuIwZ), trailer + stadium speaker (Atlas zfWx5IjUaWGWTId9hv9t); cut points in toon2/ep73/pieces.py | Ep73 |
+| ep73/c_take2.mp3 | 10.4 s | Ep73 commentator: "Remember when Messi lost his boot... and did THIS?! / Who else does this... in ONE boot?" (British Football Announcer) | question openings |
