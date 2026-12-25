@@ -85,3 +85,4 @@ Check `account_get_usage` before each episode. Keep a 10,000 reserve: when remai
 | 25 Dec 2026 | Ep72 THE ENGRAVER (World Cup final 2022): 6 painted sheets 2×2 9:16 at 4K medium, 404 each, 2,424; 12 commentator lines w01-w12 (British Football Announcer) about 329 (w02 not used); 34 s tango chase 247; sound effects reused; Ep72 total about 3,000 (cap 5,000) | 3,000 |
 | 25 Dec 2026 | Ep72 rig test 7: 2 commentator takes (British Football Announcer) 168; Ep72 total about 4,970 (cap 5,000): spend nothing more on Ep72 | 168 |
 | 26 Dec 2026 | Ep73 Messi one boot: 1 painted sheet 2×2 (sprint, mid-stride, left-foot pass, stroll) at 4K medium 404; run, boot character, scenery and in-between frames made by code | 404 |
+| 26 Dec 2026 | Ep73 v10 (owner: "Làm thật đi"): sheet A Messi 4 angles 404, sheet B Marcelo ×2 + Ronaldo + Aleix Vidal 404; Vidal hair and Ronaldo sleeves corrected locally; Ep73 pictures total 1,212 | 808 |
