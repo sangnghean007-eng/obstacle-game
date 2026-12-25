@@ -48,8 +48,9 @@ stamp(3, C['scene'] - .1, .7); i = int(C['scene'] * S); n = int((C['silence'] - 
 for k, l in sb.LEN.items(): LEN[k] = {'t': round(C['scene'] + l['t'], 3), 'len': l['len']}
 # nobody makes a sound: toes in a wet sock
 for k in range(4): t = tt(.13); put('fx', filt(R.normal(size=len(t)), 1200, 3800) * np.sin(np.pi * t / .13) ** 2 * (1 + .7 * np.sin(2 * np.pi * 45 * t)), C['silence'] + .3 + .19 * k, .12, -.2)
-put('fx', nrm(creak(.4, 300, 520, 34), .035), C['reveal'] - .3); say('b5', C['reveal'] + .1); say('l3', 23.6); say('b6', 24.75)
-stamp(1, D - .28, .4); t = tt(.3); put('music', np.sin(2 * np.pi * np.cumsum(hz(69) * 2 ** (t / .5 * .5)) / S) * np.exp(-t / .16), D - .27, .05)      # PLAN 4: a stamp with a question mark
+put('fx', nrm(creak(.4, 300, 520, 34), .035), C['reveal'] - .3); say('b5', C['reveal'] + .1); say('b6', 23.5); say('l1', 25.5)
+stamp(1, 25.42, .3); t = tt(.3); put('music', np.sin(2 * np.pi * np.cumsum(hz(69) * 2 ** (t / .5 * .5)) / S) * np.exp(-t / .16), 25.44, .03)      # PLAN 4: a stamp with a question mark
+sock(D - .06, .5)                           # the sock steps over the lens, into the loop
 # ---- crowd: a home ground, fading out under every word
 c = rd('ep70/crowd_tense.mp3'); bed = np.concatenate([nrm(c, .05)] * 12)[:N]; e = np.interp(T, *zip(*[(0, 1.2), (1.25, 1.4), (1.35, .3), (4.8, .3), (6.75, .3), (6.85, .8), (7.1, .3), (9.55, .8), (9.75, .5), (10., 0), (D, 0)])); B['crowd'][0] += bed * e; B['crowd'][1] += np.roll(bed, 900) * e
 # ---- order, ducking, loudness

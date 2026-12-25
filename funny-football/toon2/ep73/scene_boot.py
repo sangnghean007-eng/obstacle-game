@@ -5,7 +5,7 @@ H = os.path.dirname(os.path.abspath(__file__)); OUT = sys.argv[1] if len(sys.arg
 _a = sys.argv; sys.argv = [_a[0], '/tmp/_waltz']; from waltz import filt, pizz, hz, creak; sys.argv = _a
 from pieces import piece, rd, nrm, S
 D = 10.; N = int(D * S); T = np.arange(N) / S; R = np.random.default_rng(73); tt = lambda d: np.arange(int(d * S)) / S
-SNAP = (1.84, 2.02, 2.22); VOID, BACK, RUN, HUSH, HIT, FLY, NET, ALONE = 2.34, 3.4, 4.5, 6.6, 7.3, 7.95, 8.45, 9.0
+SNAP = (1.84, 2.02, 2.22); VOID, BACK, RUN, HUSH, HIT, FLY, NET, ALONE = 2.34, 3.4, 4.5, 6.4, 7.3, 7.95, 8.45, 9.0
 SOCK, BOOT = (4.66, 5.31, 5.96, 6.60), (4.99, 5.63, 6.28)
 B = {k: np.zeros((2, N)) for k in ('voice', 'world', 'close', 'music')}      # world = what the boot hears from outside, bent by the spin
 def put(b, x, t, g=1., pan=0.):
@@ -65,7 +65,7 @@ while RUN + .16 + k * st < HUSH - .1:
 for t0 in BOOT + SOCK[1:3]: t = tt(.35); put('music', np.sin(2 * np.pi * np.cumsum(85 * np.exp(-t / .05) + 46) / S) * np.exp(-t / .1), t0, .4)
 say('c_going', nrm(trim(rd('ep73/c_take1.mp3')[int(1.76 * S):int(2.76 * S)]), .23), 5.3)
 # ---- 6.6-7.3 the left boot: everything stops for it; one tiny sock-in-grass; nothing at all; then the loudest sound of the film
-put('close', filt(nrm(ss, .06), 900), SOCK[3] - .012); say('l2', trim(piece('l2'), .03, .06), 6.62)
+put('close', filt(nrm(ss, .045), 900), SOCK[3] - .012); say('l2', trim(piece('l2'), .03, .06), 6.4)
 t = tt(1.5); put('close', np.sin(2 * np.pi * np.cumsum(150 * np.exp(-t / .07) + 34) / S) * np.exp(-t / .38), HIT, 1.5); put('close', filt(R.normal(size=len(t)), 300, 6000) * np.exp(-t / .03), HIT, 1.1)
 put('close', nrm(rd('ep73/ball_touch.wav'), .3), HIT - .01); k1 = rd('penalty_kick_net.mp3'); put('close', nrm(k1[:int(.28 * S)], .32), HIT)
 put('close', nrm(rd('ep70/trailer_boom.mp3'), .2)[:int(1.1 * S)] * np.linspace(1, 0, int(1.1 * S)), HIT)
