@@ -99,3 +99,4 @@ In a scene: `spr(name, pose, x, feetY, standingHeight, {flip, rot, sq, hop, mid,
 | ep72/tango_chase_34s.mp3 | instrumental tango chase, 34 s, steady drive, final hit at 29.35 s (eleven_music_v2_5) |
 | ep72/w01-w12.mp3 | Ep72 commentator lines (British Football Announcer, eleven_v4): World Cup final 2022; w02 "Messi from the spot, Di María on the break... it's over!" unused |
 | rig7/a.mp3, b.mp3 | Mbappé 81' live commentary (British Football Announcer, eleven_v4): build-up from Messi's restart / volley, goal, 97 seconds, the keeper's towel; cut points in rigtest/mix7.sh |
+| ep73/rb_take1, lb_take1, tr_take1 | 19 / 7 / 10 s | Ep73 cast takes: right boot (Álfwyn o7bn7T3k6h58H9hn9j3y), left boot (Posh Josh NXaTw4ifg0LAguvKuIwZ), trailer + stadium speaker (Atlas zfWx5IjUaWGWTId9hv9t); cut points in toon2/ep73/pieces.py | Ep73 |
