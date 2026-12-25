@@ -1,0 +1,162 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(../fonts/anton.woff2)}
+@font-face{font-family:Caveat;src:url(../fonts/caveat.woff2);font-weight:400 700}
+body{margin:0;background:#000}canvas{display:block}
+</style>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// Ep73 plans board. Film time 4.8 to 10.0; draw(t) takes clip seconds (0 to 5.2).
+const W = 1080, H = 1920, DUR = 5.2;
+const cv = document.getElementById('c'), X = cv.getContext('2d');
+const T = { p1: 0.15, p1b: 0.95, x1: 2.0, p2: 2.34, p2b: 3.15, x2: 4.8, p3: 4.92 };
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const ease = u => u * u * (3 - 2 * u);
+const back = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.7 * Math.pow(u - 1, 3) + 1.7 * Math.pow(u - 1, 2);
+function rng(s) { return () => ((s = Math.imul(s ^ s >>> 15, 1 | s) + 0x6D2B79F5 | 0) >>> 0) / 4294967296; }
+const layer = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+
+let bg, dust;
+function init() {
+  bg = layer(W, H);
+  const g = bg.getContext('2d'), r = rng(7);
+  const wall = g.createLinearGradient(0, 0, W, H);
+  wall.addColorStop(0, '#5a6b86'); wall.addColorStop(1, '#28344a');
+  g.fillStyle = wall; g.fillRect(0, 0, W, H);
+  for (let i = 0; i < 9; i++) {              // dressing-room lockers
+    g.fillStyle = i % 2 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.10)';
+    g.fillRect(i * 130 - 30, 0, 126, H);
+    g.fillStyle = 'rgba(0,0,0,.35)';
+    for (let k = 0; k < 4; k++) g.fillRect(i * 130, 60 + k * 18, 66, 7);
+  }
+  g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 50; g.shadowOffsetY = 26;
+  g.fillStyle = '#8a5a2c'; g.beginPath(); g.roundRect(26, 214, 1028, 1330, 26); g.fill(); g.restore();
+  for (let i = 0; i < 260; i++) {            // wood grain
+    g.strokeStyle = `rgba(50,25,5,${.05 + r() * .13})`; g.lineWidth = 1 + r() * 2;
+    const y = 218 + r() * 1322; g.beginPath(); g.moveTo(30, y); g.lineTo(1050, y + r() * 8 - 4); g.stroke();
+  }
+  const b = g.createRadialGradient(480, 700, 80, 540, 880, 900);
+  b.addColorStop(0, '#2f6a50'); b.addColorStop(1, '#143a2b');
+  g.fillStyle = b; g.fillRect(62, 250, 956, 1258);
+  g.save(); g.beginPath(); g.rect(62, 250, 956, 1258); g.clip();
+  for (let i = 0; i < 90; i++) {             // old wiped chalk
+    g.strokeStyle = `rgba(255,255,255,${.008 + r() * .022})`; g.lineWidth = 20 + r() * 60;
+    const x = r() * W, y = 250 + r() * 1258; g.beginPath(); g.moveTo(x, y);
+    g.quadraticCurveTo(x + 150, y - 60 + r() * 120, x + 330, y + r() * 60); g.stroke();
+  }
+  g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 14; g.strokeRect(62, 250, 956, 1258); g.restore();
+  g.fillStyle = '#a56d38'; g.beginPath(); g.roundRect(60, 1500, 960, 34, 8); g.fill();
+  [['#fff', 170], ['#ff5a45', 262], ['#ffd84a', 330]].forEach(([c, x]) => { g.fillStyle = c; g.beginPath(); g.roundRect(x, 1484, 62, 17, 7); g.fill(); });
+
+  dust = layer(256, 256);                    // speckle that bites into the chalk
+  const d = dust.getContext('2d'), im = d.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = r(); im.data[i + 3] = v < .13 ? 190 : v < .3 ? 55 : 0; }
+  d.putImageData(im, 0, 0);
+}
+const chalk = layer(W, H), K = chalk.getContext('2d');
+
+function text(s, x, y, size, col, u = 1, font = 'Anton', align = 'left') {
+  if (u <= 0) return x;
+  K.font = `${size}px ${font}`; K.textAlign = 'left'; K.textBaseline = 'alphabetic';
+  const w = K.measureText(s).width, x0 = align === 'center' ? x - w / 2 : x;
+  K.save(); K.beginPath(); K.rect(x0 - 10, y - size * 1.2, (w + 20) * u, size * 1.6); K.clip();
+  K.fillStyle = col; K.fillText(s, x0, y); K.restore();
+  return x0 + w * u;
+}
+function poly(p, col, lw, u = 1, wob = 0) {
+  if (u <= 0) return;
+  let L = 0; const d = []; for (let i = 1; i < p.length; i++) { d.push(Math.hypot(p[i][0] - p[i-1][0], p[i][1] - p[i-1][1])); L += d[i-1]; }
+  let left = L * u; const j = a => a + (wob ? (R() - .5) * wob : 0);
+  K.strokeStyle = col; K.lineWidth = lw; K.lineCap = K.lineJoin = 'round'; K.beginPath(); K.moveTo(j(p[0][0]), j(p[0][1]));
+  for (let i = 1; i < p.length && left > 0; i++) { const f = Math.min(1, left / d[i-1]); K.lineTo(j(p[i-1][0] + (p[i][0] - p[i-1][0]) * f), j(p[i-1][1] + (p[i][1] - p[i-1][1]) * f)); left -= d[i-1]; }
+  K.stroke();
+}
+let R = Math.random;
+function man(x, y, s, col, ph, fill) {       // chalk walker, feet at y
+  const a = Math.sin(ph) * .55, hip = [x, y - 74 * s], neck = [x + 6 * s, y - 134 * s];
+  const leg = q => { const k = [hip[0] + Math.sin(q) * 38 * s, hip[1] + Math.cos(q) * 38 * s], b = q - Math.max(0, -Math.sin(ph + (q > 0 ? 0 : 1))) * .5; return [hip, k, [k[0] + Math.sin(b) * 38 * s, k[1] + Math.cos(b) * 38 * s], [k[0] + Math.sin(b) * 38 * s + 14 * s, k[1] + Math.cos(b) * 38 * s]]; };
+  const arm = q => [[neck[0], neck[1] + 12 * s], [neck[0] + Math.sin(q) * 28 * s, neck[1] + 40 * s], [neck[0] + Math.sin(q) * 28 * s + 20 * s, neck[1] + 58 * s]];
+  [leg(a), leg(-a), arm(-a), arm(a), [hip, neck]].forEach(p => poly(p, col, 9 * s, 1, 2));
+  K.beginPath(); K.arc(neck[0] + 4 * s, neck[1] - 24 * s, 23 * s, 0, 7); K.lineWidth = 8 * s; K.strokeStyle = col; if (fill) { K.fillStyle = col; K.fill(); } K.stroke();
+}
+function cross(x0, y0, x1, y1, t, at) {
+  const a = seg(t, at, at + .09), b = seg(t, at + .09, at + .18);
+  poly([[x0, y0], [x1, y1]], '#ff4a36', 24, a); poly([[x1, y0 + 6], [x0, y1 - 6]], '#ff4a36', 24, b);
+}
+function score(s, x, y, t, at) {
+  const u = back(seg(t, at + .1, at + .32)); if (u <= 0) return;
+  K.save(); K.translate(x, y); K.rotate(-.07); K.scale(u, u); text(s, 0, 50, 150, '#ffd84a', 1, 'Anton', 'center'); K.restore();
+}
+function camera(t) {                          // [centre x, centre y, zoom]
+  const k = [[0, 540, 780, 1.0], [.9, 540, 800, 1.03], [2.0, 540, 810, 1.08], [2.5, 540, 900, 1.05], [4.8, 540, 960, 1.09], [4.95, 540, 1080, 1.09], [5.2, 405, 1330, 1.75]];
+  let i = 1; while (i < k.length - 1 && t > k[i][0]) i++;
+  const a = k[i-1], b = k[i], u = ease(seg(t, a[0], b[0]));
+  return [1, 2, 3].map(n => a[n] + (b[n] - a[n]) * u);
+}
+function draw(t) {
+  R = rng(11 + Math.floor(t * 9));            // chalk drawings redraw nine times a second
+  K.setTransform(1, 0, 0, 1, 0, 0); K.globalCompositeOperation = 'source-over'; K.clearRect(0, 0, W, H);
+  const w = '#f6f7f0';
+  text('REAL MADRID', 540, 338, 54, '#ffd84a', 1, 'Anton', 'center');
+  text('HOW TO STOP MESSI', 540, 458, 112, w, 1, 'Anton', 'center');
+  poly([[140, 496], [420, 488], [700, 497], [940, 489]], w, 7);
+
+  let tip = null;
+  // plan 1
+  let u = seg(t, T.p1, T.p1 + .6), e = text('PLAN 1', 128, 640, 84, '#9fe0ff', u); if (u > 0 && u < 1) tip = [e, 606];
+  u = seg(t, T.p1b, T.p1b + .75); e = text('BE HIS SHADOW', 128, 768, 100, w, u); if (u > 0 && u < 1) tip = [e, 730];
+  u = seg(t, T.p1 + .5, T.p1 + .85);
+  if (u > 0) { K.save(); K.globalAlpha = u * (1 - seg(t, T.x1, T.x1 + .1)); man(884, 768, 1.25, w, t * 9); man(806, 768, 1.25, 'rgba(159,224,255,.75)', t * 9 - .35, true); K.restore(); }
+  poly([[128, 852], [950, 858]], 'rgba(246,247,240,.35)', 4);
+  cross(116, 566, 716, 786, t, T.x1);
+  // plan 2
+  u = seg(t, T.p2, T.p2 + .6); e = text('PLAN 2', 128, 968, 84, '#9fe0ff', u); if (u > 0 && u < 1) tip = [e, 934];
+  u = seg(t, T.p2b, T.p2b + .9); e = text('USE YOUR HANDS', 128, 1096, 94, w, u); if (u > 0 && u < 1) tip = [e, 1060];
+  u = seg(t, T.p2 + .4, T.p2 + .8);
+  if (u > 0 && t < T.x2 + .1) {
+    K.save(); K.translate(859, 1036); K.scale(.92, 1.12); K.translate(-859, -970);
+    K.save(); K.globalAlpha = u;
+    poly([[742, 1036], [742, 860], [976, 860], [976, 1036]], w, 9, 1, 2);
+    for (let i = 1; i < 6; i++) poly([[742 + i * 39, 864], [742 + i * 39, 1030]], 'rgba(246,247,240,.28)', 3);
+    for (let i = 1; i < 4; i++) poly([[746, 860 + i * 44], [972, 860 + i * 44]], 'rgba(246,247,240,.28)', 3);
+    K.restore();
+    const grow = back(seg(t, T.p2b + .25, T.p2b + .85));
+    if (grow > 0) {                            // a hand as big as the goal
+      K.save(); K.translate(859, 1000); K.scale(grow, grow); K.fillStyle = '#ffe9cf'; K.strokeStyle = '#143a2b'; K.lineWidth = 6;
+      [[-52, -78, -.32, 62], [-19, -98, -.1, 74], [17, -98, .1, 72], [50, -80, .3, 60], [-74, -12, -1.05, 54]].forEach(([x, y, a, h]) => { K.save(); K.translate(x, y); K.rotate(a); K.beginPath(); K.roundRect(-16, -h / 2, 32, h + 34, 16); K.fill(); K.stroke(); K.restore(); });
+      K.beginPath(); K.roundRect(-62, -70, 124, 104, 38); K.fill(); K.restore();
+    }
+    const b = seg(t, T.p2b + .7, T.p2b + .92);
+    if (b > 0) { K.fillStyle = '#ffe14a'; K.strokeStyle = '#143a2b'; K.lineWidth = 6; K.beginPath(); K.arc(640 + 219 * b, 1090 - 125 * b - 60 * Math.sin(b * Math.PI), 27, 0, 7); K.fill(); K.stroke(); }
+      K.restore();
+  }
+  poly([[128, 1180], [950, 1186]], 'rgba(246,247,240,.35)', 4);
+  cross(116, 894, 716, 1114, t, T.x2);
+  // plan 3: the next scene answers it
+  u = seg(t, T.p3, T.p3 + .16); text('PLAN 3', 128, 1296, 84, '#9fe0ff', u);
+  text('?', 400, 1420, 200, w, seg(t, T.p3 + .08, T.p3 + .16));
+
+  K.setTransform(1, 0, 0, 1, 0, 0); K.globalCompositeOperation = 'destination-out';
+  K.fillStyle = K.createPattern(dust, 'repeat'); K.fillRect(0, 0, W, H); K.globalCompositeOperation = 'source-over';
+  score('0-1', 852, 690, t, T.x1); score('0-2', 852, 1018, t, T.x2);
+  // red card for the handball
+  const rc = seg(t, T.p2b + 1.1, T.p2b + 1.3);
+  if (rc > 0 && t < T.x2 + .1) { K.save(); K.translate(859, 1010); K.rotate(.14); const s = 3 - 2 * ease(rc); K.scale(s, s); K.globalAlpha = Math.min(1, rc * 2); K.fillStyle = '#e3172b'; K.shadowColor = 'rgba(0,0,0,.5)'; K.shadowBlur = 20; K.beginPath(); K.roundRect(-72, -100, 144, 200, 14); K.fill(); K.restore(); }
+  if (tip) {                                   // the chalk that writes
+    K.save(); K.translate(tip[0], tip[1] + Math.sin(t * 60) * 16); K.rotate(-.7); K.fillStyle = '#fff'; K.shadowColor = 'rgba(0,0,0,.45)'; K.shadowBlur = 12; K.shadowOffsetY = 8;
+    K.beginPath(); K.roundRect(0, -12, 96, 24, 10); K.fill(); K.restore();
+    for (let i = 0; i < 9; i++) { K.fillStyle = `rgba(255,255,255,${.25 + R() * .4})`; K.beginPath(); K.arc(tip[0] - R() * 40, tip[1] + 20 + R() * 90, 1.5 + R() * 3, 0, 7); K.fill(); }
+  }
+  const hit = Math.max(0, ...[T.x1, T.x1 + .09, T.x2, T.x2 + .09, T.p2b + 1.3].map(a => t >= a ? Math.exp(-(t - a) * 16) : 0));
+  const [cx, cy, z] = camera(t), z2 = z * (1 + hit * .025);
+  X.setTransform(1, 0, 0, 1, 0, 0); X.fillStyle = '#28344a'; X.fillRect(0, 0, W, H);
+  X.translate(W / 2 + Math.sin(t * 2.1) * 4 + (R() - .5) * 26 * hit, 850 + Math.cos(t * 1.7) * 4 + (R() - .5) * 26 * hit);
+  X.rotate(Math.sin(t * 1.3) * .004); X.scale(z2, z2); X.translate(-cx, -cy);
+  X.drawImage(bg, 0, 0); X.drawImage(chalk, 0, 0);
+  X.setTransform(1, 0, 0, 1, 0, 0);
+  const v = X.createRadialGradient(540, 850, 500, 540, 900, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)');
+  X.fillStyle = v; X.fillRect(0, 0, W, H);
+}
+window.ready = Promise.all([document.fonts.load('80px Anton'), document.fonts.load('80px Caveat')]).then(init);
+</script>

@@ -1,0 +1,198 @@
+{
+ "ep": 73,
+ "title": "ONE BOOT. ONE ASSIST.",
+ "dur": 27.0,
+ "status": "v9.2 LOCKED; audio/v9/lens.json has the real times and wins",
+ "lines": [
+  {
+   "id": "c0",
+   "who": "commentator",
+   "text": "One boot!",
+   "t": 0.3,
+   "max": 0.8,
+   "caption": "ONE BOOT!"
+  },
+  {
+   "id": "b1",
+   "who": "right_boot",
+   "text": "I'm Messi's right boot! Easy job. He walks.",
+   "t": 1.3,
+   "max": 3.4,
+   "caption": "I'M MESSI'S RIGHT BOOT / EASY JOB. HE WALKS."
+  },
+  {
+   "id": "p1",
+   "who": "trailer",
+   "text": "Plan one. Be his shadow.",
+   "t": 4.9,
+   "max": 2.1,
+   "caption": "on the board"
+  },
+  {
+   "id": "p2",
+   "who": "trailer",
+   "text": "Plan two. Use your hands!",
+   "t": 7.1,
+   "max": 2.7,
+   "caption": "on the board"
+  },
+  {
+   "id": "b4",
+   "who": "right_boot",
+   "text": "Plan three... me?!",
+   "t": 10.04,
+   "max": 1.75,
+   "caption": "PLAN THREE... ME?!"
+  },
+  {
+   "id": "b4b",
+   "who": "right_boot",
+   "text": "NO!",
+   "t": 11.75,
+   "max": 0.6,
+   "caption": "NO!",
+   "style": "one long NO as the boot flies"
+  },
+  {
+   "id": "b4c",
+   "who": "right_boot",
+   "text": "Leo?",
+   "t": 12.78,
+   "max": 0.6,
+   "caption": "Leo?"
+  },
+  {
+   "id": "c1a",
+   "who": "commentator",
+   "text": "Oh, his boot's come off!",
+   "t": 13.42,
+   "max": 1.0,
+   "caption": "HIS BOOT'S COME OFF!"
+  },
+  {
+   "id": "l2",
+   "who": "left_boot",
+   "text": "My turn.",
+   "t": 16.4,
+   "max": 0.6,
+   "caption": "MY TURN."
+  },
+  {
+   "id": "c1b",
+   "who": "commentator",
+   "text": "GOAL!",
+   "t": 18.45,
+   "max": 0.8,
+   "caption": "1 BOOT. 1 ASSIST."
+  },
+  {
+   "id": "b5",
+   "who": "right_boot",
+   "text": "Sir... he's left-footed.",
+   "t": 21.3,
+   "max": 2.1,
+   "caption": "SIR... HE'S LEFT-FOOTED."
+  },
+  {
+   "id": "b6",
+   "who": "right_boot",
+   "text": "I was just... decoration.",
+   "t": 23.5,
+   "max": 1.9,
+   "caption": "I WAS JUST... DECORATION."
+  },
+  {
+   "id": "l1",
+   "who": "left_boot",
+   "text": "Speak for yourself.",
+   "t": 25.5,
+   "max": 1.45,
+   "caption": "SPEAK FOR YOURSELF.",
+   "style": "recorded; last word of the film"
+  }
+ ],
+ "cues": [
+  {
+   "id": "cover",
+   "t": 0,
+   "what": ""
+  },
+  {
+   "id": "sock_slam",
+   "t": 0.1,
+   "what": ""
+  },
+  {
+   "id": "earlier",
+   "t": 1.3,
+   "what": "plain cut, tag EARLIER"
+  },
+  {
+   "id": "board",
+   "t": 4.8,
+   "what": "title on the board: HOW TO STOP MESSI, small REAL MADRID above it"
+  },
+  {
+   "id": "cross1",
+   "t": 6.8,
+   "what": "red X, 0-1"
+  },
+  {
+   "id": "cross2",
+   "t": 9.6,
+   "what": "red X, 0-2"
+  },
+  {
+   "id": "test_scene",
+   "t": 10.0,
+   "what": "10 s"
+  },
+  {
+   "id": "goal3",
+   "t": 18.45,
+   "what": "0-3"
+  },
+  {
+   "id": "silence",
+   "t": 20.0,
+   "what": "toes wiggle in the sock"
+  },
+  {
+   "id": "reveal",
+   "t": 21.2,
+   "what": "both feet labelled"
+  },
+  {
+   "id": "plan4",
+   "t": 25.42,
+   "what": "PLAN 4: ?"
+  },
+  {
+   "id": "end",
+   "t": 27.0,
+   "what": ""
+  }
+ ],
+ "caption_style": {
+  "right_boot": "orange, tag RIGHT BOOT with an arrow on first line",
+  "left_boot": "light blue, tag LEFT BOOT",
+  "commentator": "white",
+  "trailer": "yellow, on the board"
+ },
+ "test_scene": {
+  "offset_in_film": 10.0,
+  "dur": 10.0
+ },
+ "dropped": [
+  "fan",
+  "stadium speaker",
+  "freeze and rewind",
+  "Kovacic shadow scene",
+  "Carvajal hand scene",
+  "Marcelo trophy scene",
+  "Told you."
+ ],
+ "wordless_players": "Real players never say invented words: Marcelo roars, Kovacic pants, Carvajal mumbles.",
+ "pinned_comment": "Plan 1, 2 and 3 failed. What's your PLAN 4 to stop Messi?",
+ "voice_spend": "443 credits, nothing more needed"
+}
