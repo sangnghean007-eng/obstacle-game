@@ -42,7 +42,7 @@ sock(PLANT, .8); t = tt(.3); put('fx', filt(R.normal(size=len(t)), 250, 1100) * 
 w = HIT - .42 - (PLANT + .55)
 for f, g in ((0, .5), (.38, .55), (.9, .6)):
     for d, h in ((0, 1), (.17, .65)):
-        if PLANT + .55 + w * f + d < HIT - .3: boom(PLANT + .55 + w * f + d, 75, 50, .055, g * h); boom(PLANT + .55 + w * f + d, 150, 105, .045, .2 * g * h)
+        if PLANT + .55 + w * f + d < HIT - .3: boom(PLANT + .55 + w * f + d, 75, 50, .055, g * h); boom(PLANT + .55 + w * f + d, 150, 105, .045, .2 * g * h); hiss(PLANT + .55 + w * f + d, .016, 330, 900, .55 * g * h)      # the knock is what a phone speaker can play
 for k in B: i, j = int((HIT - .2) * S), int(HIT * S); B[k][:, i:j] *= np.linspace(1, 0, j - i) ** 3
 # ---- left foot: the world comes back all at once, and the commentator finishes his sentence
 t = tt(.17); boom(HIT, 150, 34, .4, 1.6); hiss(HIT, .03, 300, 6000, 1.2); put('fx', nrm(kick, .34), HIT); tb = rd('ep70/trailer_boom.mp3'); n = int(1.1 * S); put('fx', nrm(tb, .2)[:n] * np.linspace(1, 0, n), HIT)
