@@ -23,7 +23,12 @@ h = n4.copy(); num = (h[..., 2].astype(int) - h[..., 0] > 60) & (h[..., 1] > 90)
 def grip(a, P):                                               # thin dark lines under the sock, as in the photos
     for u in np.linspace(.12, .88, 8): x = P[0][0] * (1 - u) + P[1][0] * u; y = P[0][1] * (1 - u) + P[1][1] * u; d = np.array([P[1][1] - P[0][1], -(P[1][0] - P[0][0])], float); d *= 26 / np.hypot(*d); cv2.line(a, (int(x), int(y)), (int(x + d[0] * -1 * np.sign(d[1]) * 1), int(y - abs(d[1]))), (70, 62, 60, 255), 4, cv2.LINE_AA)
 grip(n1, [(1108, 1576), (1192, 1508)]); grip(n2, [(690, 1736), (800, 1738)])
-save('n1', n1); save('n2', n2); save('n4', n4); save('n4f', n4f)
+# the number sits lower on the lifted thigh, clear of the shirt hem
+def number(im, dx, dy, k):
+    y0, y1, x0, x1 = 980, 1175, 570, 745; r = im[y0:y1, x0:x1]; b = r[..., :3].astype(int); m = ((b[..., 2] > 120) & (b[..., 1] > 120) & (b[..., 0] < 75)).astype(np.uint8) * 255
+    m = cv2.dilate(m, np.ones((3, 3), np.uint8)); ys, xs = np.nonzero(m); cx, cy = xs.mean(), ys.mean(); num = r[..., :3].copy(); bgr = r[..., :3].copy(); bgr = cv2.inpaint(bgr, cv2.dilate(m, np.ones((11, 11), np.uint8)), 9, cv2.INPAINT_TELEA); im[y0:y1, x0:x1, :3] = bgr
+    M = np.float32([[k, 0, cx + dx - k * cx], [0, k, cy + dy - k * cy]]); S = (x1 - x0, y1 - y0 + 120); num = cv2.warpAffine(num, M, S, flags=cv2.INTER_AREA); a = cv2.GaussianBlur(cv2.warpAffine(cv2.erode(m, np.ones((3, 3), np.uint8)), M, S), (0, 0), .8)[..., None] / 255.; t = im[y0:y1 + 120, x0:x1, :3]; t[:] = (t * (1 - a) + num * a).astype(t.dtype)
+number(n1, -20, 48, .86); save('n1', n1); save('n2', n2); save('n4', n4); save('n4f', n4f)
 # ---- arms
 A2 = [(694,632),(655,646),(628,672),(612,712),(616,766),(646,796),(670,836),(720,908),(755,950),(800,956),(885,920),(945,875),(1045,800),(1040,690),(862,690),(862,778),(800,806),(768,738),(758,690),(742,664),(722,642)]
 FB = [(604,560),(590,588),(552,626),(526,668),(514,732),(505,800),(300,1010),(150,1010),(150,560)]
