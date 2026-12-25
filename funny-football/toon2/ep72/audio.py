@@ -29,7 +29,7 @@ def noise(d): return r.standard_normal(len(tt(d)))
 def cut(name, a, b, fade=.15): x = el(name)[int(a * SR): int(b * SR)].copy(); n = int(fade * SR); x[-n:] *= np.linspace(1, 0, n); return x
 def hammer(t, g=.3):   # steel hammer on a chisel: click + two ringing partials, new pitch every blow
     f = 2300 * r.uniform(.92, 1.1); k = tt(.22); F((bp(noise(.22), 1500, 8000) * np.exp(-k * 160) * .8 + (np.sin(2 * np.pi * f * k) + .6 * np.sin(2 * np.pi * f * 1.51 * k)) * np.exp(-k * 28) * .5), t, .15, g, .08)
-BLOWS = (.45, 1.17, 1.93, 2.77)   # seconds in the engraver clip where the hammer lands
+BLOWS = (.52, 1.24, 2.0, 2.84)   # seconds in the engraver clip where the hammer lands
 def hammers(t0, t1, off, g=.3): [hammer(t0 + (b - off) / 1.6, g) for b in BLOWS if t0 <= t0 + (b - off) / 1.6 < t1]   # same offsets and speed as PLAY.e1 in scene.html
 def sander(t, d, g=.3):   # sander: buzzing motor that bends when it bites + grit
     k = tt(d); f = 190 + 60 * np.sin(2 * np.pi * 2.3 * k) + 120 * k / d; ph = 2 * np.pi * np.cumsum(f) / SR; x = np.sign(np.sin(ph)) * .35 + bp(noise(d), 2500, 9000) * .5; F(x * np.minimum(1, k / .06) * np.minimum(1, (d - k) / .1), t, 0, g, .08)
