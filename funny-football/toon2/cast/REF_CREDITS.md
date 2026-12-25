@@ -23,3 +23,6 @@ Caricature sheets drawn by vidIQ image generation (12 credits each) from a text 
 
 ## fra_arg72 (Coman, Rabiot, Romero), messi72 (25 Dec 2026)
 Caricature sheets by vidIQ image generation (12 credits each), text description plus our own Mbappé sheet as style reference. No photo was used.
+
+## mbappe_side, side72 (Messi, Coman, Rabiot, Thuram, Romero) (25 Dec 2026)
+Side-view sheets by vidIQ image generation (12 credits each); references are only our own caricature sheets. No photo was used.

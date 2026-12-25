@@ -226,3 +226,10 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - cue: owner "mấy khúc ghép nối còn lộ kìa cố gắng bám sát trận đấu hơn đi".
 - lesson: never outline body parts one by one. Draw a whole arm on its own layer, lay plain skin under the elbow, fade the part ends, then ink the outline of the whole arm once (`inkGroup` in rig3.js). Heads lose their collar (`make_caric.py`) and get a painted neck. `make_skins.py` turns the one painted body into France, France with fair skin, and Argentina.
 - lesson: show the whole move, not only the finish: Coman tackles Messi, Rabiot lofts it, Mbappé nods, Thuram one touch, falling volley, a hand on it, 97 seconds after the penalty ([Wikipedia](https://en.wikipedia.org/wiki/2022_FIFA_World_Cup_final), [Maldini's Chain](https://maldinischain.substack.com/p/kylian-mbappes-finest-hour)). Romero as the chasing defender and the knee slide are staging, not confirmed by those sources.
+
+## Rig test 7 (25 Dec 2026)
+- cue: owner "cảm giác cầu thủ cứ nhìn chằm chằm vào camera vậy", "khớp nỗi cổ vẫn còn lỗi kìa", "hay luôn kiểm tra tất cả trước khi xuất chứ", "video cong thiếu voice bình luộn hấp dẫn".
+- lesson: heads in play are side views with the pupils on the ball (`cast/mbappe_side`, `cast/side72`, prepared by `rigtest/make_side.py`); swap up / ahead / down / strike as the ball moves and flip the head when the ball is behind the player. Front-facing heads only for a deliberate reaction close-up.
+- lesson: a neck goes INTO a shirt: opening cut out of the torso, back of the collar behind the neck, front band over it (`collar` in rig3.js, `closeHead` in scene7.html), jaw drawn over the band.
+- lesson: before sending, look at 1:1 crops of every shot (neck, shoulder, elbow, knee, eyes, text, ball), not only the contact sheet.
+- lesson: every cut needs the live commentator, even a test scene; music and crowd duck under him (`rigtest/mix7.sh`).

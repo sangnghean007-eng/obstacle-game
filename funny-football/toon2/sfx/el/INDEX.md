@@ -96,3 +96,4 @@ In a scene: `spr(name, pose, x, feetY, standingHeight, {flip, rot, sq, hop, mid,
 | ep70/n01-n15.mp3 | Ep70 v4 commentator lines (British Football Announcer, eleven_v4): first leg, the second-leg goals, the disputed calls, the petition, 'greatest comeback or greatest robbery?' |
 | ep72/tango_chase_34s.mp3 | instrumental tango chase, 34 s, steady drive, final hit at 29.35 s (eleven_music_v2_5) |
 | ep72/w01-w12.mp3 | Ep72 commentator lines (British Football Announcer, eleven_v4): World Cup final 2022; w02 "Messi from the spot, Di María on the break... it's over!" unused |
+| rig7/a.mp3, b.mp3 | Mbappé 81' live commentary (British Football Announcer, eleven_v4): build-up from Messi's restart / volley, goal, 97 seconds, the keeper's towel; cut points in rigtest/mix7.sh |
