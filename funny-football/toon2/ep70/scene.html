@@ -211,7 +211,7 @@ function hud(t) { if (t >= T.MESSI || t < .05) return; const a = eOut(k01(t, .05
 // ------------------------------------------- film camera over one painted keyframe
 // a move = [cx, cy, zoom] in keyframe pixels (1080x1920); the view never leaves the painting
 // animated keyframes: Canva clips of our own paintings, played as frames (owner 25 Dec: "Video cũ vẫn chưa có chuyển động hành động thật")
-const ANIM = window.ANIM_N || {}, AOFF = { suarez3: .4 }, FC = new Map(), NEED = new Set(); let DRY = false;
+const ANIM = window.ANIM_N || {}, AOFF = { suarez3: .4, meunier: .8, messipen: .3, masch: .5, fk1: .6 }, FC = new Map(), NEED = new Set(); let DRY = false;
 function afr(k) { const n = ANIM[k]; if (!n || window.__AT == null) return null; const i = clamp(Math.floor((window.__AT + (AOFF[k] || 0)) * 24), 0, n - 1); const id = k + '/f' + String(i + 1).padStart(3, '0');
   const im = FC.get(id); if (im) return im; NEED.add(id); return null; }
 window.prep = async t => { NEED.clear(); DRY = true; try { render(t); } catch (e) {} DRY = false;
@@ -219,7 +219,7 @@ window.prep = async t => { NEED.clear(); DRY = true; try { render(t); } catch (e
   while (FC.size > 240) FC.delete(FC.keys().next().value); };
 function view(k, cx, cy, z, rot = 0, blur = 0) { const fr = afr(k), im = fr || IM[k]; if (!im) return; if (ANIM[k]) z = 1.02 + (Math.max(1.02, z) - 1.02) * .35; z = Math.max(1.02, z); const hw = 540 / z, hh = 960 / z; cx = clamp(cx, hw, 1080 - hw); cy = clamp(cy, hh, 1920 - hh);
   ctx.save(); ctx.translate(540, 960); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-cx, -cy); if (blur) ctx.filter = `blur(${blur}px)`; ctx.drawImage(im, 0, 0, 1080, 1920); ctx.restore(); }
-function move(k, t, t0, t1, A, B, ease = eIO, o = {}) { window.__PT = t; window.__AT = t - t0; const q = ease(k01(t, t0, t1)), z = lerp(A[2], B[2], q) * (o.punch ? 1 + o.punch : 1);
+function move(k, t, t0, t1, A, B, ease = eIO, o = {}) { window.__PT = t; window.__AT = o.still ? null : t - t0; const q = ease(k01(t, t0, t1)), z = lerp(A[2], B[2], q) * (o.punch ? 1 + o.punch : 1);
   const br = .6 * Math.sin(t * 1.3) ; view(k, lerp(A[0], B[0], q) + br, lerp(A[1], B[1], q) + br * .6, z, (o.roll || 0) * Math.sin(t * .7), o.blur || 0); }
 // motion blur copies for a whip/crash: draws the shot several times along dx,dy
 function smear(fn, a, dx, dy) { if (a <= .01) { fn(0, 0); return; } for (let i = 0; i < 6; i++) { ctx.save(); ctx.globalAlpha = i ? .22 : 1; ctx.translate(dx * a * (i - 2.5) / 2.5, dy * a * (i - 2.5) / 2.5); fn(); ctx.restore(); } }
@@ -275,11 +275,11 @@ const SH = [
  [T.MASCH, t => { window.__L = 'night'; move('masch', t, T.MASCH, T.CLOCK, [600, 1050, 1.1], [620, 800, 1.4], eIO); grassBurst(t, T.MASCH + .3, 560, 1350); letterbox(1);
     tag("85' · MASCHERANO ON DI MARÍA", 540, 420, k01(t, T.MASCH + .1, T.MASCH + .3), NAVY, 44); stamp('NO PENALTY?!', 540, 1330, t, T.MASCH + 1.0, '#e0322a', 120, -.08); ctrl(t, T.MASCH + 1.5, 1110);
     tag('MASCHERANO LATER ADMITTED THE FOUL', 540, 1560, k01(t, T.MASCH + 2.0, T.MASCH + 2.2), '#0b0f1e', 38, ORANGE); }],
- [T.CLOCK, t => { window.__L = 'night'; move('fk1', t, T.CLOCK, T.FK, [560, 900, 1.25], [380, 800, 1.45], eIO); ctx.fillStyle = 'rgba(0,0,0,.68)'; ctx.fillRect(0, 0, W, H); fog(t, .12);
+ [T.CLOCK, t => { window.__L = 'night'; move('fk1', t, T.CLOCK, T.FK, [560, 900, 1.25], [380, 800, 1.45], eIO, { still: 1 }); ctx.fillStyle = 'rgba(0,0,0,.68)'; ctx.fillRect(0, 0, W, H); fog(t, .12);
     const s = Math.floor(lerp(88 * 60 - 10, 88 * 60, k01(t, T.CLOCK, T.CLOCK + 1.2))); lcd(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, 540, 820, 230, '#ff4b3a');
     word('3 GOALS. 7 MINUTES.', 540, 1150, spring(t, T.CLOCK + 1.0, 2, 5), '#fff', 96); tag('STILL 3-1 · AGG 3-5', 540, 1340, k01(t, T.CLOCK + 1.5, T.CLOCK + 1.7), GARNET, 48); }],
  [T.FK, t => { window.__L = 'night'; const w = k01(t, T.ST1 - .05, T.ST1 + .25);
-    smear(() => { hitShake(t, T.ST1, 10); seqv(FKF(), t, T.FK, T.ST1 + .3, [380, 900, 1.3], [420, 880, 1.5]); }, w * (1 - w) * 4, 60, -40);
+    smear(() => { hitShake(t, T.ST1, 10); move('fk1', t, T.FK, T.ST1 + .3, [380, 900, 1.3], [420, 880, 1.5]); }, w * (1 - w) * 4, 60, -40);
     fog(t, .1); tag("88' · FREE KICK", 540, 420, k01(t, T.FK + .1, T.FK + .3), BLAU, 50); tag('NEYMAR', 300, 1560, k01(t, T.FK + .3, T.FK + .5), GARNET, 44); }],
  [T.ST1 + .3, t => { window.__L = 'night'; const tg = T.G1; const hold = t < tg + .1 && t > tg ? tg : t;
     ctx.save(); hitShake(t, tg, 26); move('topcorner', hold, T.ST1 + .3, T.E1, [860, 360, 1.7], [620, 900, 1.06], eOut, { punch: punch(t, tg, .14) }); ctx.restore();
