@@ -43,13 +43,13 @@ stamp(2, 7.0); say('p2', 7.14); P2 = 7.2
 for a, ns, d in ((0, (50, 57, 62, 65, 69), .95), (.95, (46, 58, 62, 65, 70), .6), (1.55, (45, 57, 61, 64, 69, 73), C['cross2'] - P2 - 1.6)): put('music', choir(ns, d), P2 + a, .06)
 for a, g in ((0, 1), (.47, .6), (.95, 1), (1.25, .6), (1.55, 1), (1.75, .7), (1.95, .95)): boom(P2 + a, 100, 58, .13, .45 * g)
 put('fx', nrm(trim(rd('ref_whistle_long.mp3'))[:int(.3 * S)], .1), C['cross2'] - .02, 1., .2); cross(C['cross2'])
-# 8.9 PLAN 3 and the assist: the 10 s scene as it is, its own times win
+# 8.9 PLAN 3 and the assist: the 10.6 s scene as it is, its own times win
 stamp(3, C['scene'] - .1, .7); i = int(C['scene'] * S); n = int((C['silence'] - C['scene']) * S); n = min(n, sb.y.shape[1]); B['voice'][:, i:i + n] += sb.y[:, :n]
 for k, l in sb.LEN.items(): LEN[k] = {'t': round(C['scene'] + l['t'], 3), 'len': l['len']}
 # nobody makes a sound: toes in a wet sock
-for k in range(4): t = tt(.13); put('fx', filt(R.normal(size=len(t)), 1200, 3800) * np.sin(np.pi * t / .13) ** 2 * (1 + .7 * np.sin(2 * np.pi * 45 * t)), C['silence'] + .3 + .19 * k, .12, -.2)
-put('fx', nrm(creak(.4, 300, 520, 34), .035), C['reveal'] - .3); say('b5', C['reveal'] + .1); say('b6', 23.5); say('l1', 25.5)
-stamp(1, 25.42, .3); t = tt(.3); put('music', np.sin(2 * np.pi * np.cumsum(hz(69) * 2 ** (t / .5 * .5)) / S) * np.exp(-t / .16), 25.44, .03)      # PLAN 4: a stamp with a question mark
+for k in range(4): t = tt(.13); put('fx', filt(R.normal(size=len(t)), 1200, 3800) * np.sin(np.pi * t / .13) ** 2 * (1 + .7 * np.sin(2 * np.pi * 45 * t)), C['silence'] + .05 + .17 * k, .12, -.2)
+put('fx', nrm(creak(.4, 300, 520, 34), .035), C['reveal'] - .3); say('b5', C['reveal'] + .1); boom(23.37, 110, 55, .06, .4); stamp(1, 23.37, .7); say('b6', 23.5); say('l1', 25.5)
+stamp(1, C['plan4'], .3); t = tt(.3); put('music', np.sin(2 * np.pi * np.cumsum(hz(69) * 2 ** (t / .5 * .5)) / S) * np.exp(-t / .16), C['plan4'] + .02, .03)      # PLAN 4: a stamp with a question mark
 sock(D - .06, .5)                           # the sock steps over the lens, into the loop
 # ---- crowd: a home ground, fading out under every word
 c = rd('ep70/crowd_tense.mp3'); bed = np.concatenate([nrm(c, .05)] * 12)[:N]; e = np.interp(T, *zip(*[(0, 1.2), (1.25, 1.4), (1.35, .3), (4.8, .3), (6.75, .3), (6.85, .8), (7.1, .3), (9.55, .8), (9.75, .5), (10., 0), (D, 0)])); B['crowd'][0] += bed * e; B['crowd'][1] += np.roll(bed, 900) * e
