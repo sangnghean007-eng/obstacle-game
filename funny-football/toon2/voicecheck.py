@@ -38,7 +38,7 @@ def _num(w):  # the recogniser writes numbers as digits: 21 -> twenty one (two w
     if re.fullmatch(r'[2-9][0-9]', w): return [TENS[w[0]]] + ([NUM[w[1]]] if w[1] != '0' else [])
     return [w]
 # proper names English-only Whisper can't spell: a correctly pronounced name comes back as an English look-alike. Also exact homophones (cue/queue). Never near-misses of ordinary words.
-ALIAS = {'messy': 'messi', 'louise': 'luis', 'lewis': 'luis', 'luiz': 'luis', 'bayon': 'bayern', 'byron': 'bayern', 'cue': 'queue', 'favoritism': 'favouritism', 'searchy': 'sergi', 'searching': 'sergi', 'sirji': 'sergi', 'sergey': 'sergi', 'sergio': 'sergi', 'swat': 'suarez', 'swatis': 'suarez', 'swaras': 'suarez', "swara's": 'suarez', 'swarez': 'suarez', 'suarez': 'suarez', 'masquerano': 'mascherano', 'moonier': 'meunier', 'munier': 'meunier', 'zero': 'nil', 'to': 'two', 'too': 'two'}  # zero: the recogniser writes a spoken score '3-nil' as digits '3-0'
+ALIAS = {'messy': 'messi', 'messie': 'messi', 'louise': 'luis', 'lewis': 'luis', 'luiz': 'luis', 'bayon': 'bayern', 'byron': 'bayern', 'cue': 'queue', 'favoritism': 'favouritism', 'searchy': 'sergi', 'searching': 'sergi', 'sirji': 'sergi', 'sergey': 'sergi', 'sergio': 'sergi', 'swat': 'suarez', 'swatis': 'suarez', 'swaras': 'suarez', "swara's": 'suarez', 'swarez': 'suarez', 'suarez': 'suarez', 'masquerano': 'mascherano', 'moonier': 'meunier', 'munier': 'meunier', 'zero': 'nil', 'to': 'two', 'too': 'two'}  # zero: the recogniser writes a spoken score '3-nil' as digits '3-0'
 # names Whisper splits into two English words ('Neymar' -> 'name are'): joined back before matching
 PHRASE = {'name are': 'neymar', 'name all': 'neymar', 'nay mar': 'neymar', 'nae mar': 'neymar'}
 def _ph(x):

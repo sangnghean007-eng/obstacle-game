@@ -1,0 +1,215 @@
+{
+ "version": "v1",
+ "logline": "The man who engraves the World Cup winner's name starts carving ARGENTINA at 2-0 with ten minutes left, and every goal makes him rub it out, until Montiel's penalty lets him finish.",
+ "format": "match told by a running gag: 24 painted keyframes under a film camera, drawn in-between frames for the volley and the save, live scoreboard and a code-engraved plaque",
+ "set": "Lusail stadium painted into every keyframe; code adds sparks, bloom, phone flashes, confetti, letterbox",
+ "gag": "the plaque: ARGENTINA done, sanded off, engraved again, FRANCE just in case, ?????, ARGENTINA finished",
+ "cast": {
+  "lead": "engraver (original character)",
+  "support": [
+   "Lionel Messi (caricature)",
+   "Kylian Mbappé (caricature)",
+   "Emiliano Martínez (caricature)"
+  ]
+ },
+ "moment": "Argentina 3-3 France, 4-2 on penalties, World Cup final, 18 December 2022",
+ "duration": 33.1,
+ "beats": [
+  {
+   "shot": "cu",
+   "idea": "2-0, ten minutes left: the engraver finishes ARGENTINA and celebrates",
+   "text": "DONE!"
+  },
+  {
+   "shot": "low",
+   "idea": "Mbappé 80' and 81', 97 seconds apart: the name is sanded off",
+   "text": "97 SECONDS LATER"
+  },
+  {
+   "shot": "slowmo",
+   "idea": "Messi 3-2, Mbappé 3-3, FRANCE just in case, Martínez's save",
+   "text": "WHAT A SAVE!"
+  },
+  {
+   "shot": "wide",
+   "idea": "shoot-out, Montiel, trophy, the name is finished; who owned the final?",
+   "text": "WHO OWNED THE FINAL?"
+  }
+ ],
+ "techniques": [
+  "escalation",
+  "rule-of-3",
+  "callback",
+  "cutaway",
+  "anticlimax",
+  "sound gag"
+ ],
+ "gags": [
+  "engraving too early",
+  "97-second counter",
+  "sander panic",
+  "FRANCE just in case",
+  "?????",
+  "the plaque finally finished"
+ ],
+ "twist": "he starts carving FRANCE in the last minute, right before the save",
+ "callback": "the name from the first second is finished in the last scene",
+ "ending": "Messi's cup (A) or Mbappé's hat-trick (B)? Comment A or B",
+ "hidden_details": [
+  "scratches from every sanding stay on the plaque until the end",
+  "the shoot-out dots follow the real order of the kicks",
+  "the scoreboard jumps back to 23' and 36' for the first two goals"
+ ],
+ "meme_frame": "the engraver screaming with the sander while ARGENTINA disappears",
+ "hook_frame0": "an old engraver hammering ARG into a gold WORLD CHAMPIONS 2022 plaque at 2-0",
+ "style": "painted-keyframes-engraver-plaque-gag-hud",
+ "prev_style": "painted-keyframes-drawn-inbetweens-controversy-stamps-hud",
+ "probes": [
+  {
+   "beat": "hook",
+   "times": [
+    0.3,
+    1.2,
+    2.9
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "engraver carving the winner's name too early",
+     "scores": {
+      "funny": 9,
+      "surprise": 8,
+      "clear": 8,
+      "share": 8
+     }
+    },
+    {
+     "id": "B",
+     "idea": "Mbappé close-up at 2-0 down",
+     "scores": {
+      "funny": 5,
+      "surprise": 5,
+      "clear": 7,
+      "share": 6
+     }
+    },
+    {
+     "id": "C",
+     "idea": "a clock at 80:00 over the trophy",
+     "scores": {
+      "funny": 4,
+      "surprise": 5,
+      "clear": 7,
+      "share": 5
+     }
+    }
+   ],
+   "adopted": "A",
+   "why": "the snapshot reads with no sound: a name on a gold plaque and 10 MINUTES LEFT"
+  },
+  {
+   "beat": "peak",
+   "times": [
+    9.5,
+    12.6,
+    16.2
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "sand the name off, engrave again, then FRANCE just in case",
+     "scores": {
+      "funny": 9,
+      "surprise": 8,
+      "clear": 8,
+      "share": 8
+     }
+    },
+    {
+     "id": "B",
+     "idea": "the trophy walks between the two benches",
+     "scores": {
+      "funny": 7,
+      "surprise": 7,
+      "clear": 6,
+      "share": 7
+     }
+    },
+    {
+     "id": "C",
+     "idea": "score counter only",
+     "scores": {
+      "funny": 3,
+      "surprise": 4,
+      "clear": 9,
+      "share": 5
+     }
+    }
+   ],
+   "adopted": "A",
+   "why": "each goal changes one word on the plaque, so the gag escalates with the score"
+  },
+  {
+   "beat": "ending",
+   "times": [
+    25,
+    28.3,
+    31
+   ],
+   "variants": [
+    {
+     "id": "A",
+     "idea": "the name is finished, then Messi's cup or Mbappé's hat-trick",
+     "scores": {
+      "funny": 8,
+      "surprise": 7,
+      "clear": 9,
+      "share": 9
+     }
+    },
+    {
+     "id": "B",
+     "idea": "the engraver retires",
+     "scores": {
+      "funny": 7,
+      "surprise": 7,
+      "clear": 6,
+      "share": 6
+     }
+    },
+    {
+     "id": "C",
+     "idea": "ask which goal was best",
+     "scores": {
+      "funny": 5,
+      "surprise": 5,
+      "clear": 8,
+      "share": 7
+     }
+    }
+   ],
+   "adopted": "A",
+   "why": "two fan bases, one short question"
+  }
+ ],
+ "gate_override": "B and C variants were judged on paper, not rendered. Focus rule: the engraver leads; Messi, Mbappé and Martínez are the real scorers and saver of the moment. No sprite sets: painted keyframes only (owner 24 Dec).",
+ "viewer_score": {
+  "sheet": "release/qa/final_sheet.jpg",
+  "hook_3s": {
+   "score": 8,
+   "why": "First frame is a wild-eyed engraver carving the winner at 2-0 with ten minutes left; the mistake is clear at once."
+  },
+  "funny": {
+   "score": 8,
+   "why": "The name is sanded off, carved again, replaced by FRANCE just in case, then question marks."
+  },
+  "clear_without_sound": {
+   "score": 9,
+   "why": "Big scoreboard with minutes on every shot, shoot-out dots, plaque text and one caption at a time."
+  },
+  "share": {
+   "score": 8,
+   "why": "Ends on Messi's cup against Mbappé's hat-trick, a debate both fan bases will answer."
+  }
+ }
+}

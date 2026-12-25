@@ -189,3 +189,9 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
   lesson: when the owner lifts the limits, spend on what the eye sees first: high-res painted keyframes (2K sheets + Topaz upscale) and drawn in-between frames for the key actions (free kick 4 frames, winner 4 frames), plus a score composed to the timeline.
   evidence: Ep70 v4 ElevenLabs spend 8,850
   confidence: medium
+
+## Ep72 (THE ENGRAVER, World Cup final 2022)
+- cue: a match with six goals and a shoot-out in 33 s. lesson: hang the whole match on ONE object that every goal changes (the engraver's plaque), and let the scoreboard carry the facts. evidence: the 4 fps review sheets read without sound. confidence: M (no view numbers yet)
+- cue: painted heads sat behind the scoreboard. lesson: give the camera headroom (`dy` in ep72 `view()`: the crowd mirrored above the painting) instead of zooming until the head is cut. confidence: H
+- cue: voicecheck printed PASS with no lines when NARR rows held brackets. lesson: keep NARR rows free of ( ) and put cut points in a separate dict; an empty voicecheck list is not a pass. confidence: H
+- cue: gpt-image 2x2 9:16 sheet at 4K medium costs 404 credits and each cell is already 1080x1920. lesson: ask for 4K medium, no Canva upscale. confidence: H
