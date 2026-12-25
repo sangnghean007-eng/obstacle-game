@@ -56,6 +56,6 @@ _k = np.array([0, .10, .20, .30, .42, .56, .72, .88, 1.0]); _y = [-.36, -.10, .1
 _f = CubicSpline(_k, np.c_[_y, _z, _p], bc_type='periodic')
 def run(ph, lean=13, amp=1.):
     """one moment of a sprint; ph counts strides"""
-    a = _f(ph % 1); b = _f((ph + .5) % 1); s = np.sin(2 * np.pi * (ph + .08)); bob = .795 + .035 * np.cos(4 * np.pi * (ph - .40)); u = .5 + .5 * s; h = lambda u: np.array([.10 - .10 * u, -.27 + .56 * u, -.17 + .20 * u + .05 * np.sin(np.pi * u)])
+    a = _f(ph % 1); b = _f((ph + .5) % 1); s = np.sin(2 * np.pi * (ph + .08)); bob = .795 + .035 * np.cos(4 * np.pi * (ph - .40)); u = .5 + .5 * s; h = lambda u: np.array([.12 - .12 * u + .09 * np.sin(np.pi * u), -.27 + .56 * u, -.17 + .20 * u + .05 * np.sin(np.pi * u)])
     return dict(pel=np.array([0, 0, bob]), pelR=np.array([lean, 3 * s, 11 * s]), cheR=np.array([2, -3 * s, -24 * s]), heaR=np.array([0, 0, 0.]), footL=np.array([.075, a[0] * amp, max(a[1], .083)]), footR=np.array([-.075, b[0] * amp, max(b[1], .083)]), ftL=a[2], ftR=b[2], handL=h(1 - u), handR=h(u), elL=np.array([.35, -1, -.35]), elR=np.array([.35, -1, -.35]))
 STAND.update(ftL=0., ftR=0., elL=(.4, -1, -.3), elR=(.4, -1, -.3))

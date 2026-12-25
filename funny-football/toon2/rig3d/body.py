@@ -34,7 +34,7 @@ def torso(P):
 def shirt(P, off, inner=False):
     A = [np.abs(P[0]), P[1], P[2]]; S, E = J['sho'], J['elb']; k = .010 if not inner else -.004; d = torso(P) - k; hem = .785
     flare = np.clip((1.06 - P[2]) / .25, 0, 1); d2 = np.sqrt((P[0] / 1.28) ** 2 + (P[1] / .98) ** 2) - (.130 + .012 * flare + .030 * np.clip((.97 - P[2]) / .12, 0, 1)) - k * .8; d2 = np.maximum(d2, np.abs(P[2] - .92) - .18); d = smin(d, d2, .06)
-    e = lerp3(S, E, .66); sl = cap(A, lerp3(S, E, .0), e, .078, .079) - k; d = smin(d, sl, .05)
+    e = lerp3(S, E, .66); sl = cap(A, lerp3(S, E, .0), e, .080, .087) - k; d = smin(d, sl, .05)
     u = (E - S) / np.linalg.norm(E - S); along = sum((A[i] - S[i]) * u[i] for i in range(3)); L = np.linalg.norm(E - S); return d, along - L * .60 - (.0 if not inner else -.03) * 0, hem
 def shirtf(P):
     d, sl, hem = shirt(P, 0); di, _, _ = shirt(P, 0, True); A = np.abs(P[0]); arm_ = A > .19
@@ -59,7 +59,7 @@ def weights(v, kind):
     N = len(v); W = np.zeros((N, len(BONES)), F); I = {b: i for i, b in enumerate(BONES)}; x, y, z = v.T; ax = np.abs(x); A = np.stack([ax, y, z], 1); L = x > 0
     def cut(j, a, b, w): u = (J[b] - J[a]) / np.linalg.norm(J[b] - J[a]); return ss(-w, w, (A - J[j]) @ u)
     if kind == 'arm' or kind == 'shirt':
-        ua = (J['elb'] - J['sho']) / np.linalg.norm(J['elb'] - J['sho']); al = (A - J['sho']) @ ua; ds = np.linalg.norm(A - J['sho'] - np.maximum(al, 0)[:, None] * ua, axis=1); up = ss(-.075, .065, al) * (1 - ss(.082, .135, ds)) if kind == 'shirt' else np.ones(N, F); e = cut('elb', 'sho', 'wri', .045); h = cut('wri', 'elb', 'wri', .018) if kind == 'arm' else 0 * up
+        ua = (J['elb'] - J['sho']) / np.linalg.norm(J['elb'] - J['sho']); al = (A - J['sho']) @ ua; ds = np.linalg.norm(A - J['sho'] - np.maximum(al, 0)[:, None] * ua, axis=1); up = ss(-.075, .065, al) * (1 - ss(.108, .155, ds)) if kind == 'shirt' else np.ones(N, F); e = cut('elb', 'sho', 'wri', .045); h = cut('wri', 'elb', 'wri', .018) if kind == 'arm' else 0 * up
         for s, m in (('L', L), ('R', ~L)): W[:, I['ua' + s]] = up * (1 - e) * m; W[:, I['fa' + s]] = up * e * (1 - h) * m; W[:, I['ha' + s]] = up * e * h * m
         r = 1 - up; c = ss(.98, 1.18, z); p = 1 - ss(.86, 1.04, z); W[:, I['che']] = r * c; W[:, I['bel']] = r * (1 - c) * (1 - p); W[:, I['pel']] = r * (1 - c) * p
     else:
@@ -74,9 +74,9 @@ def build(glove=False):
     out = {}
     def put(n, m, kind): out[n + '_v'], out[n + '_t'] = m; out[n + '_w'] = weights(m[0], kind)
     S = J['sho']; u = (J['elb'] - S) / np.linalg.norm(J['elb'] - S)
-    m = mesh(lambda P: np.maximum(arm(P, glove), .06 - sum((([np.abs(P[0]), P[1], P[2]])[i] - S[i]) * u[i] for i in range(3))), (.15, -.16, .72), (.80, .16, 1.42), .0052); m2 = (m[0] * np.array([-1, 1, 1], F), m[1][:, ::-1]); put('arm', (np.concatenate([m[0], m2[0]]), np.concatenate([m[1], m2[1] + len(m[0])])), 'arm')
+    m = mesh(lambda P: np.maximum(arm(P, glove), .135 - sum((([np.abs(P[0]), P[1], P[2]])[i] - S[i]) * u[i] for i in range(3))), (.15, -.16, .72), (.80, .16, 1.42), .0052); m2 = (m[0] * np.array([-1, 1, 1], F), m[1][:, ::-1]); put('arm', (np.concatenate([m[0], m2[0]]), np.concatenate([m[1], m2[1] + len(m[0])])), 'arm')
     def both(f, lo, hi, h): m = mesh(f, lo, hi, h); return np.concatenate([m[0], m[0] * np.array([-1, 1, 1], F)]), np.concatenate([m[1], m[1][:, ::-1] + len(m[0])])
-    put('leg', both(lambda P: np.maximum(np.maximum(leg(P), P[2] - .70), .36 - P[2]), (-.02, -.15, .34), (.26, .16, .74), .006), 'leg'); put('sock', both(sockf, (.02, -.1, .04), (.24, .12, .42), .0055), 'leg'); put('boot', both(bootf, (.08, -.20, -.01), (.22, .12, .13), .0042), 'boot')
+    put('leg', both(lambda P: np.maximum(np.maximum(leg(P), P[2] - .665), .36 - P[2]), (-.02, -.15, .34), (.26, .16, .74), .006), 'leg'); put('sock', both(sockf, (.02, -.1, .04), (.24, .12, .42), .0055), 'leg'); put('boot', both(bootf, (.08, -.20, -.01), (.22, .12, .13), .0042), 'boot')
     def grad(f, v): e = .002; q = np.stack([f([v[:, k] + (e if k == i else 0) for k in range(3)]) - f([v[:, k] - (e if k == i else 0) for k in range(3)]) for i in range(3)], 1); return q / np.maximum(np.linalg.norm(q, axis=1, keepdims=True), 1e-9)
     # folds push both sides of the cloth the same way, so the cloth keeps its thickness
     m = mesh(shirtf, (-.40, -.23, .76), (.40, .23, 1.47), .0056); v = m[0]; n = grad(lambda P: shirt(P, 0)[0], v); amp = .0052 * (1 - ss(1.33, 1.37, v[:, 2])) * (.35 + .65 * np.clip((1.22 - v[:, 2]) / .25 + ss(.17, .25, np.abs(v[:, 0])), 0, 1))

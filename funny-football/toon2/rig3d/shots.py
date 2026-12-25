@@ -80,6 +80,19 @@ S = {f: state(f) for f in range(f0 - 1, min(f1, N) + 1)}
 for f, s in S.items():       # moving objects are keyed first so that motion blur knows where they come from
     ball.rotation_mode = 'QUATERNION'; objkey(ball, Matrix.Translation(s['ball']) @ Euler((s['spin'] * 2.2, s['spin'] * .7, 0)).to_matrix().to_4x4(), f); c, g, lens, fs, _ = s['cam']; d = Vector(g - c); objkey(cam, Matrix.Translation(c) @ d.to_track_quat('-Z', 'Y').to_matrix().to_4x4(), f); cam.data.lens = lens; cam.data.keyframe_insert('lens', frame=f); cam.data.dof.focus_distance = (Vector(s['focus']) - Vector(c)).dot(d.normalized()); cam.data.dof.keyframe_insert('focus_distance', frame=f); cam.data.dof.aperture_fstop = fs
     for n, (p, h, lk) in s['pl'].items(): PL[n].cur = h; _, M = PL[n].verts(p); objkey(PL[n].heads[h][0], M, f)
+if os.environ.get('DRY'):      # no pictures: how far is each fist and elbow from his own chest, and each fist from his head (metres, below 0 = inside)
+    from body import torso
+    for n in cast:
+        low = {}
+        for f, s in S.items():
+            D = pose.solve(s['pl'][n][0]); Rc, tc = D['che']; Rh, th = D['hea']
+            for k in 'LR':
+                m = np.array([1 if k == 'L' else -1, 1, 1])
+                for nm, b, j, r in (('fist', 'ha', pose.J['wri'] + .055 * pose.nz(pose.J['wri'] - pose.J['elb']), .038), ('elbow', 'ua', pose.J['elb'], .045)):
+                    q = D[b + k][0] @ (j * m) + D[b + k][1]; c = Rc.T @ (q - tc); d = float(torso([np.float32([v]) for v in c])[0]) - r - .012; low.setdefault(nm + k + ' chest', []).append((round(d, 3), f))
+                    if nm == 'fist': h = (Rh.T @ (q - th) - HEAD0) / HS; low.setdefault(nm + k + ' head', []).append((round((float(np.linalg.norm(h / [.85, 1.0, 1.05])) - 1) * .22 - r, 3), f))
+        for k, v in low.items(): b = sorted(v)[0]; print(shot, n, k, 'closest', b[0], 'at frame', b[1], '| frames inside:', [f for d, f in v if d < -.004])
+    sys.exit()
 bits = None
 if shot == 's2':         # torn grass and drops of water off the boot
     r = np.random.default_rng(2); nb = 170; bv = FWD * 3.2 + r.normal(0, 1.3, (nb, 3)) + [0, 0, 1.6]; bs = r.uniform(.006, .018, nb); bo = r.normal(size=(nb, 3, 3)); bits = [add_mesh('bits', np.zeros((nb * 3, 3)), np.arange(nb * 3).reshape(-1, 3), simple('blade', (.10, .30, .05), .7), smooth=False), add_mesh('drops', np.zeros((nb * 3, 3)), np.arange(nb * 3).reshape(-1, 3), simple('drop', (.9, .95, 1), .1, emit=.6), smooth=False)]; bc = np.r_[np.tile(C, (nb // 2, 1)), np.tile(loc(.14, .15, .04), (nb - nb // 2, 1))]
