@@ -49,7 +49,11 @@ fl=[(0,1490),(95,1370),(103,1200),(125,1140),(170,1095),(260,1072),(340,1082),(3
 fr=[(752,1380),(778,1300),(783,1263),(860,1228),(880,1202),(960,1202),(1040,1237),(1070,1290),(1052,1400),(1036,1500),(1048,1620),(1070,1700),(1079,1919),(795,1919),(800,1880),(860,1740),(865,1640),(818,1560),(798,1470),(758,1430)]
 neck=[(0,0),(1079,0),(1079,880),(700,880),(640,872),(560,835),(440,745),(330,690),(250,640),(0,640)]; hm=cv2.GaussianBlur(mask(r.shape,neck).astype(np.float32),(0,0),9); bm=cv2.GaussianBlur(mask(r.shape,[(0,600),(230,600),(330,600),(450,700),(560,790),(650,830),(690,872),(1079,872),(1079,1919),(0,1919)]).astype(np.float32),(0,0),6)
 under=cloth(r,fl,(480,1100,690,1380)); under=cloth(under,fr,(480,1100,690,1380))
-save('roar_body',under,sil*bm); save('roar_head',r,sil*hm,1,(270,60,920,900))
+save('roar_body',under,sil*bm); JAW=[(655,668),(672,697),(700,712),(740,722),(775,716),(792,700),(806,705),(826,690),(850,640),(866,650),(850,700),(806,800),(764,868),(700,882),(640,868),(585,812),(548,752),(560,712),(600,690),(630,672)]
+jm=cv2.GaussianBlur(mask(r.shape,JAW).astype(np.float32),(0,0),4); jm=np.where(mask(r.shape,[(500,640),(640,640),(640,900),(500,900)])>0,cv2.GaussianBlur(mask(r.shape,JAW).astype(np.float32),(0,0),11),jm)
+# mouth without lower teeth and lip: the tongue and the dark throat run on behind the moving jaw
+rh=r.copy(); lipm=mask(r.shape,[(662,690),(690,703),(740,714),(786,704),(806,690),(812,712),(790,766),(740,772),(700,756),(672,722)]); back=np.zeros_like(r); back[:]=(28,20,52); f_=cv2.GaussianBlur(lipm.astype(np.float32),(0,0),3)[...,None]; rh=(rh*(1-f_)+back*f_).astype(np.uint8)
+save('roar_head',rh,sil*hm,1,(270,60,920,900)); save('roar_jaw',r,sil*np.clip(jm,0,1),1,(480,620,920,900))
 f=lambda p:cv2.GaussianBlur(mask(r.shape,p).astype(np.float32),(0,0),1.2)
 save('roar_fl',r,f(fl),1,(0,1060,480,1870)); save('roar_fr',r,f(fr),1,(745,1195,1080,1920))
 s_=cloth(I2:=cv2.imread(K+'sit.jpg'),[(455,945),(530,945),(530,992),(455,992)],(340,985,455,1008))
