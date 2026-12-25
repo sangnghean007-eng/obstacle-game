@@ -41,7 +41,20 @@ Status: CONFIRMED = 2+ sources, or 1 source plus the owner's photos. ONE SOURCE 
 | Ball | Nike Ordem V Hi-Vis: mostly yellow, dark blue and orange accents | CONFIRMED: Footy Headlines; photo shows white, yellow and blue |
 | Navas | Home kit was light "Trace Green", away kit bright red | OPEN which one he wore this day |
 
+## Third goal, added after the owner's "not true to the match" (26 Dec local)
+| Step | Fact | Status |
+|---|---|---|
+| Start | Messi comes for a short corner to run the clock down; Busquets plays it back, Messi dives to keep it in | ONE SOURCE: Infobae |
+| Pass | Busquets plays it long down the RIGHT side for Messi | Infobae; UPI also names Busquets |
+| Duel | Marcelo tries to push him, bounces off and falls; right boot left behind | Infobae; La Nacion (right boot) |
+| Pass 2 | Near the byline, pulled back with the LEFT foot; Vidal arrives at speed | Infobae, La Nacion, The42 |
+| Finish | Squeezes through Navas | BeSoccer live text, ESPN |
+| Stands | Hardly anyone was left to watch it | ONE SOURCE: La Nacion |
+| Direction | Film attacks LEFT, so Messi runs on the far touchline and we see his left side and armband, as in the owner's photos | our choice; the real end of the pitch is not checked |
+Exact spots of the other Real defenders are NOT sourced: keep them unnamed. When exactly the boot came off is unclear (Goal.com).
+
 ## Not true, exaggerated on purpose
+The whole stadium freezing while Messi runs (approved idea, 26 Dec local).
 Talking boot; Kovacic glued to Messi; giant gloves on Carvajal; Marcelo lifting the boot like a cup (he was on the ground); silent stadium.
 
 ## Not used

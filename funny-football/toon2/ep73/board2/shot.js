@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage();p.on('pageerror',e=>console.log(e.message));await p.goto('file://'+__dirname+'/storyboard.html');await p.evaluate(()=>document.fonts.load('40px B'));
+for(const[n,ix,c]of[['1',[0,1,2,3,4,5],3],['2',[6,7,8,9],2]]){const d=await p.evaluate(([i,c])=>{sheet(i,c);return cv.toDataURL('image/jpeg',.9)},[ix,c]);fs.writeFileSync(process.argv[2]+'/phan-canh-'+n+'.jpg',Buffer.from(d.split(',')[1],'base64'))}await b.close()})()
