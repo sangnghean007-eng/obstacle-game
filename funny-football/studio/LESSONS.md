@@ -216,3 +216,7 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - Owner on test 3: "HÌNH MẶT NHỎ QUÁ VÀ QUÁ ĐƠN GIẢN", "CODE THÂN HÌNH QUÁ NHÀM CHÁN ĐƠN GIẢN LẠC HẬU". Never draw bodies as code shapes again. `make_body.py` cuts torso, arms, shorts, legs and boots from our painted keyframes; `fig({paint: 1})` pins each part to two joints.
 - Faces fill the screen at least at the start, the save and the end (`CLOSE_UPS` layers: head, chest and fists move separately).
 - Scale a figure from where the body is (`hip`), not from its anchor: it runs many metres from the anchor, and the parts came apart.
+
+## Rig test 5 (25 Dec 2026)
+- cue: owner "sao không lấy hình thực tế rồi mô phỏng lại cho giống theo phong cách biếm họa phóng đại hài hước", then "vẽ kiểu này thì tệ quá" on a local ComfyUI (Animagine) redraw of the rig.
+- lesson: use the channel's existing likeness caricature heads (`cast/<name>/caric_full`) before drawing anything new; `rigtest/make_caric.py` matches skin to the painted body, recolours the collar and makes 3x close-up copies. Scene: `rigtest/scene5.html`. Do not redraw bodies or faces with Animagine.
