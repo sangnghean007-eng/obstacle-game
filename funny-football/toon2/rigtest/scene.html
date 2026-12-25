@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Rig test: Mbappé scores</title><style>@font-face{font-family:Bangers;src:url(../fonts/bangers.woff2)}html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../chibi.js"></script><script src="../chibi_cast.js"></script><script src="../rig2.js"></script><script src="../castimg.js"></script><script src="../cast/skins.js"></script>
+<script>
+// Owner's method (25 Dec 2026): painted faces + painted plates, every movement made by code. World = the side plate (4800x2400).
+const W = 1080, H = 1920, ctx = document.getElementById('c').getContext('2d');
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, sm = k => { k = clamp(k); return k * k * (3 - 2 * k); };
+const eOut = k => 1 - (1 - clamp(k)) ** 3, eIn = k => clamp(k) ** 3, seg = (t, a, b) => clamp((t - a) / (b - a));
+// keyed track: [[t, v], ...] with smooth easing between keys; v may be a number or an array
+function key(t, K) { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) { const a = K[i - 1], b = K[i], k = (b[2] || sm)((t - a[0]) / (b[0] - a[0])); return Array.isArray(a[1]) ? a[1].map((v, j) => lerp(v, b[1][j], k)) : lerp(a[1], b[1], k); } return K[K.length - 1][1]; }
+CASTIMG.preload(['mbappe', 'messi', 'keeper']);
+const img = s => { const i = new Image(); i.src = s; return i; }, BG = img('../cast/r68/bg/side.jpg');
+window.CAST_READY = Promise.all([window.CAST_READY, BG.decode(), document.fonts.load('80px Bangers')]);
+const kit = (shirt, trim, shorts, sock, num, boot, x = {}) => Object.assign({ shirt, sleeve: shirt, cuff: trim, collar: trim, shorts, sock, sockShade: sock, sockBand: trim, boot, num }, x);
+const body = { shoulderW: 78, waistW: 56, torsoH: 132, leg: 150, legW: 36, arm: 142, armW: 32, blinkSeed: 1 };
+const C = {
+  mb: Object.assign({}, CH.mate2, body, { skin: CAST_SKIN.mbappe, num: '10', numSize: 54, name: '', kit: kit('#1d2f6f', '#e2b64a', '#1d2f6f', '#1d2f6f', '#f0c65a', '#ff8a1f') }),
+  me: Object.assign({}, CH.messi, body, { skin: CAST_SKIN.messi, num: '10', numSize: 54, name: '', kit: kit('#ffffff', '#111', '#ffffff', '#ffffff', '#ffffff', '#ffd21f', { stripes: '#7cc4ee' }) }),
+  gk: Object.assign({}, CH.mate1, body, { skin: '#efb184', num: '', name: '', kit: kit('#1faa3c', '#0c5a20', '#20242c', '#1faa3c', '#fff', '#111', { gloves: '#ffd21f' }) }),
+};
+C.mb.head = { R: 104 }; C.me.head = { R: 104 }; C.gk.head = { R: 104 };
+const HS = { mb: ['mbappe', 2.75], me: ['messi', 3.05], gk: ['keeper', 2.85] }, S = 1.62, GY = 2085;   // GY = grass line the feet stand on
+const D = Math.PI / 180;
+// feet: lowest boot point of a pose, with the body lean applied → the body is lifted/lowered so a planted foot never slides through the grass
+function footLow(P, lean) { let m = -1e9; for (const [r, s] of [[P.bLeg, -1], [P.fLeg, 1]]) { const hy = -150 * 0.95, x = s * 28 + Math.sin(r[0] * D) * 75 + Math.sin(r[1] * D) * 75, y = hy + Math.cos(r[0] * D) * 75 + Math.cos(r[1] * D) * 75 + 16; m = Math.max(m, Math.sin(lean) * x + Math.cos(lean) * y); } return m * S; }
+function shadow(x, w, a = 0.33) { ctx.fillStyle = `rgba(8,40,10,${a})`; ctx.beginPath(); ctx.ellipse(x, GY + 6, Math.max(10, w), 20, 0, 0, 7); ctx.fill(); }
+function actor(who, x, P, o = {}) { const lean = o.lean || 0, hop = o.hop || 0, y = o.y != null ? o.y : GY - footLow(P, lean * (o.f || 1)) - hop;
+  if (!o.noShadow) shadow(x + (o.sx || 0), 125 * (1 - clamp(hop / 700) * 0.55), 0.34 * (1 - clamp(hop / 800)));
+  const h = HS[who]; chibi.draw(ctx, C[who], P, 'neutral', x, y, S, { f: o.f || 1, lean, sq: o.sq || 0, headTilt: o.tilt || 0, hands: o.hands, t: o.t || 0, headFn: CASTIMG.head(ctx, h[0], o.e || 'smug', { size: h[1] * (o.big || 1), collar: C[who].kit.collar }) }); return y; }
+// run cycle as a function of phase: thigh swing, knee folds on the way forward, arms opposite, body rises twice per stride
+function run(ph, amp = 1) { const L = p => { const th = 10 + 48 * amp * Math.sin(p), fold = 10 + 88 * amp * Math.max(0, Math.cos(p - 0.25)) ** 1.2; return [th, th - fold]; };
+  const A = p => { const u = -58 * amp * Math.sin(p); return [u, u + 62 + 18 * Math.sin(p)]; }; return { fLeg: L(ph), bLeg: L(ph + Math.PI), fArm: A(ph), bArm: A(ph + Math.PI) }; }
+const mix = (a, b, k) => chibi.mix(a, b, clamp(k));
+function poseKeys(t, K) { if (t <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (t < K[i][0]) return mix(K[i - 1][1], K[i][1], (K[i][2] || sm)((t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]))); return K[K.length - 1][1]; }
+// ---- timeline (story seconds). warp() slows the wind-up and freezes for a beat on the two impacts
+const T_HOP = 1.15, T_KICK = 2.75, T_HIT = 3.18, END = 6.6;
+const MAP = [[0, 0], [2.35, 2.35], [3.25, 2.75], [3.37, 2.751], [3.80, 3.18], [3.94, 3.181], [7.36, 6.6]];
+const warp = t => { for (let i = 1; i < MAP.length; i++) if (t < MAP[i][0]) return lerp(MAP[i - 1][1], MAP[i][1], (t - MAP[i - 1][0]) / (MAP[i][0] - MAP[i - 1][0])); return END; };
+window.DUR = 6.7;
+const XK = 2700, GX = 3560, V = 900;                                     // strike spot, keeper line
+const mbX = t => t < 2.45 ? XK - 120 - (2.45 - t) * V : key(t, [[2.45, XK - 120], [T_KICK, XK - 45, k => 1 - (1 - k) ** 2], [3.3, XK + 30], [4.0, XK + 60], [5.3, XK + 560, eOut]]);
+const TOUCH = 0.52;                                                        // one touch per stride
+function ball(t) { if (t < T_KICK) { const hopK = seg(t, T_HOP - 0.28, T_HOP + 0.42); const n = Math.floor(t / TOUCH), q = (t - n * TOUCH) / TOUCH; let x = mbX(t) + 105 + 95 * Math.sin(q * Math.PI), y = GY - 38;
+    if (t > 2.2) x = lerp(x, XK + 62, sm(seg(t, 2.2, 2.45))); if (hopK > 0 && hopK < 1) y -= Math.sin(hopK * Math.PI) * 330; return [x, y, x / 40]; }
+  const hy = GY - 545; if (t < T_HIT) { const k = seg(t, T_KICK, T_HIT); return [lerp(XK + 62, GX - 95, k), lerp(GY - 38, hy, k) - Math.sin(k * Math.PI) * 120, t * 34]; }
+  const k = seg(t, T_HIT, 3.62); if (k < 1) return [lerp(GX - 95, GX + 290, eOut(k)), lerp(hy, GY - 560, k), t * 20];
+  const q = t - 3.62, y = Math.min(GY - 38, GY - 560 + 1500 * q * q), b = q > 0.59 ? Math.abs(Math.sin((q - 0.59) * 7)) * 90 * Math.exp(-(q - 0.59) * 3) : 0; const rl = eOut(clamp((q - 0.45) / 1.5)); return [GX + 290 - rl * 420, y - b, -rl * 9]; }
+function drawBall(x, y, r, a) { ctx.save(); ctx.translate(x, y); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#22140c'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill(); ctx.save(); ctx.clip(); ctx.rotate(a); ctx.fillStyle = '#22140c'; const pent = (cx, cy, q) => { ctx.beginPath(); for (let i = 0; i < 5; i++) ctx.lineTo(cx + Math.cos(i * 1.2566) * q, cy + Math.sin(i * 1.2566) * q); ctx.fill(); };
+  pent(0, 0, r * 0.36); for (let i = 0; i < 5; i++) pent(Math.cos(i * 1.2566 + 0.63) * r * 0.95, Math.sin(i * 1.2566 + 0.63) * r * 0.95, r * 0.3); ctx.restore(); ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.stroke(); ctx.fillStyle = 'rgba(0,0,0,.16)'; ctx.beginPath(); ctx.arc(0, 0, r, 0.3, 2.4); ctx.fill(); ctx.restore(); }
+// goal seen from the side/front: near post, far post, bar, net that bulges where the ball and keeper hit it
+const G = { x0: GX + 120, x1: GX + 560, top: GY - 860, d: 130 };
+function net(t) { const b = t > 3.3 ? 150 * Math.exp(-(t - 3.3) * 1.5) * (0.75 + 0.25 * Math.cos((t - 3.3) * 16)) * eOut(seg(t, 3.3, 3.46)) : 0; const N = 13, M = 15, p = (i, j) => { const u = i / N, v = j / M, x = lerp(G.x0 + 40, G.x1, u), y = lerp(G.top + 14 + u * 70, GY - 24 * u, v), d = Math.exp(-(((u - 0.62) / 0.33) ** 2) - ((v - 0.42) / 0.3) ** 2); return [x + b * d, y - b * 0.12 * d]; };
+  ctx.strokeStyle = 'rgba(255,255,255,.82)'; ctx.lineWidth = 3.5; for (let i = 0; i <= N; i++) { ctx.beginPath(); for (let j = 0; j <= M; j++) ctx.lineTo(...p(i, j)); ctx.stroke(); } for (let j = 0; j <= M; j++) { ctx.beginPath(); for (let i = 0; i <= N; i++) ctx.lineTo(...p(i, j)); ctx.stroke(); } }
+function post(x, y0, y1, w = 26) { ctx.lineCap = 'round'; for (const [q, c] of [[w + 12, '#22140c'], [w, '#fff']]) { ctx.strokeStyle = c; ctx.lineWidth = q; ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y1); ctx.stroke(); } ctx.strokeStyle = 'rgba(60,90,120,.35)'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(x + 7, y0 + 10); ctx.lineTo(x + 7, y1); ctx.stroke(); }
+function stars(x, y, t, n = 5) { for (let i = 0; i < n; i++) { const a = t * 5 + i * 6.283 / n, px = x + Math.cos(a) * 165, py = y + Math.sin(a) * 42; ctx.save(); ctx.translate(px, py); ctx.rotate(a); ctx.fillStyle = '#ffd93b'; ctx.strokeStyle = '#22140c'; ctx.lineWidth = 5; ctx.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 11 : 26; ctx.lineTo(Math.cos(k * 0.6283) * r, Math.sin(k * 0.6283) * r); } ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore(); } }
+function puff(x, t, t0, n = 7, s = 1) { const k = (t - t0) / 0.45; if (k <= 0 || k >= 1) return; for (let i = 0; i < n; i++) { const a = -Math.PI * (0.1 + 0.8 * i / (n - 1)), r = 150 * eOut(k) * s * (0.6 + (i * 37 % 10) / 20); ctx.fillStyle = `rgba(${i % 2 ? '92,170,60' : '235,245,220'},${0.85 * (1 - k)})`; ctx.beginPath(); ctx.arc(x + Math.cos(a) * r, GY + Math.sin(a) * r * 0.7 - 6, (26 - 14 * k) * s, 0, 7); ctx.fill(); } }
+// ---- the three performances
+const POS = { back: { bArm: [70, 110], fArm: [-95, -60], bLeg: [22, 8], fLeg: [-72, -150] }, hit: { bArm: [95, 120], fArm: [-60, -30], bLeg: [-6, -14], fLeg: [48, 40] }, thru: { bArm: [60, 90], fArm: [-105, -80], bLeg: [-20, -30], fLeg: [102, 92] }, land: { bArm: [-40, 10], fArm: [45, 80], bLeg: [-18, -28], fLeg: [30, 4] },
+  win: { bArm: [-150, -165], fArm: [150, 165], bLeg: [-12, -8], fLeg: [16, 6] }, knees: { bArm: [-125, -150], fArm: [125, 150], bLeg: [14, -84], fLeg: [34, -78] }, jump: { bArm: [120, 150], fArm: [-70, -20], bLeg: [-62, -118], fLeg: [82, 20] } };
+function mbappe(t) { const x = mbX(t); let P, o = { t }; const ph = t / (TOUCH) * Math.PI * 2 - 0.4;
+  if (t < 2.45) { P = run(ph); o.lean = 0.17; o.hop = 26 * Math.abs(Math.sin(ph)) ; const h = seg(t, T_HOP - 0.2, T_HOP + 0.4); if (h > 0 && h < 1) { const w = Math.sin(h * Math.PI); P = mix(P, POS.jump, w * 1.3); o.hop = lerp(o.hop, 300, w); o.lean = 0.05; }
+    o.e = t < 0.55 ? 'deadpan' : t < T_HOP + 0.5 ? 'smug' : 'angry'; o.tilt = 0.05 * Math.sin(ph * 2); P = mix(P, POS.back, sm(seg(t, 2.25, 2.45))); o.hands = { f: 'relax', b: 'relax' }; }
+  else if (t < 3.6) { P = poseKeys(t, [[2.45, POS.back], [2.62, POS.back], [T_KICK, POS.hit, eIn], [2.9, POS.thru, eOut], [3.15, POS.thru], [3.45, POS.land], [3.6, POS.land]]); o.lean = key(t, [[2.45, 0], [2.6, -0.24], [T_KICK, 0.02, eIn], [2.95, -0.2], [3.45, 0.04]]); o.e = 'angry'; o.tilt = t < T_KICK ? 0.03 * Math.sin(t * 160) : 0; o.hop = t > 2.8 && t < 3.3 ? 60 * Math.sin(seg(t, 2.8, 3.3) * Math.PI) : 0; o.hands = { f: 'fist', b: 'fist' }; }
+  else { const k = sm(seg(t, 4.15, 4.45)); P = poseKeys(t, [[3.6, POS.land], [3.95, POS.win], [4.15, POS.win], [4.45, POS.knees], [6.6, POS.knees]]); const j = Math.sin(t * 15) * 9; P = mix(P, P, 0); P.fArm = [P.fArm[0] + j, P.fArm[1] + j]; P.bArm = [P.bArm[0] - j, P.bArm[1] - j]; o.e = t < 3.75 ? 'shock' : 'laugh'; o.lean = -0.2 * k * (1 - 0.55 * seg(t, 5.2, 5.7)); o.hop = t < 4.45 ? 210 * Math.sin(seg(t, 3.85, 4.45) * Math.PI) : 0; o.tilt = 0.07 * Math.sin(t * 13); o.hands = { f: 'fist', b: 'fist' }; o.sq = 0.14 * Math.exp(-Math.max(0, t - 4.45) * 9) * (t > 4.45); 
+    if (t > 4.45) { o.y = GY - 58 + 62 * 0; o.y = GY + 12; const low = Math.max(...[P.bLeg, P.fLeg].map(r => -142 + Math.cos(r[0] * D) * 75 + 20)) * S; o.y = GY - low; } else if (t > 4.2) { const low = lerp(footLow(P, o.lean), (-142 + 34 + 20) * S, seg(t, 4.2, 4.45)); o.y = GY - low - o.hop; } }
+  actor('mb', x, P, o); if (t > 4.45 && t < 5.3) for (let i = 0; i < 3; i++) puff(x - 40 - i * 60, t, 4.45 + ((t - 4.45) - ((t - 4.45 + i * 0.15) % 0.45)), 5, 0.6); }
+const MX = 2 * 0 + XK - 120 - (2.45 - T_HOP) * V + 130;                   // where the tackle meets him
+function messi(t) { const x = key(t, [[0, MX + 560], [0.75, MX + 290, k => k], [1.2, MX + 20, eOut], [1.75, MX - 90, eOut], [9, MX - 90]]), slide = { bArm: [-70, -40], fArm: [-120, -140], bLeg: [62, -20], fLeg: [88, 84] }, down = { bArm: [120, 150], fArm: [140, 165], bLeg: [70, 60], fLeg: [86, 70] };
+  if (t < 0.72) { const ph = t / 0.5 * 6.283; actor('me', x, run(ph, 0.85), { f: -1, lean: -0.14, e: 'angry', hop: 20 * Math.abs(Math.sin(ph)), t }); return; }
+  const k = sm(seg(t, 0.72, 0.98)), P = poseKeys(t, [[0.72, run(9.05, 0.85)], [0.98, slide], [1.5, slide], [1.8, down]]); if (t > 1.7) { const j = Math.sin(t * 22) * 14; P.fArm = [P.fArm[0] + j, P.fArm[1] + j]; }
+  const y = lerp(GY - footLow(P, 0), GY + 150 * S * 0.95 - 74, k); actor('me', x, P, { f: -1, lean: lerp(-0.14, 0.62, k), y: y - 210 * k * 0.0, e: t < 1.2 ? 'angry' : t < 1.75 ? 'shock' : 'cry', t, hands: { f: 'open', b: 'open' }, tilt: 0.05 * Math.sin(t * 9) }); if (t < 1.6) for (const q of [0.95, 1.1, 1.25]) puff(x - 220, t, q, 6, 0.8); }
+function keeper(t) { if (t < T_HIT) { const j = Math.abs(Math.sin(t * 7.5)), up = seg(t, 2.86, 3.1), ready = { bArm: [-62, -95 - 8 * j], fArm: [62, 95 + 8 * j], bLeg: [-34 - 8 * j, 6], fLeg: [34 + 8 * j, -6] }, panic = { bArm: [-118, -150], fArm: [118, 150], bLeg: [-30, -10], fLeg: [30, 10] };
+    actor('gk', GX, mix(ready, panic, sm(up)), { f: -1, e: t < 2.8 ? 'angry' : 'shock', hop: t < 2.8 ? 26 * j : 0, hands: { f: 'open', b: 'open' }, t, sq: t < 2.8 ? 0.03 * (1 - j) : 0, tilt: 0.04 * Math.sin(t * 7) + (up > 0 ? 0.05 * Math.sin(t * 90) : 0) }); return; }
+  const k = seg(t, T_HIT, 3.6), fall = seg(t, 3.75, 4.12), x = lerp(GX, GX + 270, eOut(k)), fl = Math.sin(t * 34) * 16 * (1 - fall), P = poseKeys(t, [[T_HIT, { bArm: [-150, -170], fArm: [70, 90], bLeg: [-30, -10], fLeg: [30, 10] }], [3.32, { bArm: [100, 120], fArm: [120, 100], bLeg: [70, 60], fLeg: [95, 80] }], [3.75, { bArm: [-120, -150], fArm: [130, 150], bLeg: [40, 10], fLeg: [62, 30] }], [4.12, { bArm: [-38, -12], fArm: [42, 16], bLeg: [84, 78], fLeg: [96, 88] }]]); P.fArm = P.fArm.map(v => v + fl); P.bLeg = P.bLeg.map(v => v - fl); 
+  const sit = GY + (142 - 34) * S, y0 = GY - 128 * 0 - footLow({ bLeg: [-30, -10], fLeg: [30, 10] }, 0), y = t < 3.75 ? y0 - 250 * eOut(k) : lerp(y0 - 250, sit, eIn(fall)); const b = t > 4.12 ? Math.abs(Math.sin((t - 4.12) * 9)) * 40 * Math.exp(-(t - 4.12) * 5) : 0;
+  actor('gk', x, P, { f: -1, y: y - b, lean: key(t, [[T_HIT, 0], [3.4, 0.55, eOut], [3.75, 0.35], [4.12, 0.12]]), e: t < 3.95 ? 'shock' : 'dizzy', t, hands: { f: 'open', b: 'open' }, tilt: t > 4.2 ? 0.16 * Math.sin(t * 5) : 0.35 * Math.exp(-(t - T_HIT) * 6), sq: t > 4.12 ? 0.18 * Math.exp(-(t - 4.12) * 9) : 0, sx: 0 });
+  if (t > 4.25) stars(x - 20, GY - 640, t); }
+// ---- text
+function word(s, x, y, size, k, col = '#ffe23b', rot = -0.08) { if (k <= 0) return; const c = 1 + 0.5 * Math.exp(-k * 10) * Math.cos(k * 18); ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(c, c); ctx.font = `${size}px Bangers`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = size * 0.2; ctx.strokeStyle = '#22140c'; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); }
+// ---- camera: follows the lead, pushes in on the wind-up, whips with the ball, then widens for the ending
+function cam(t) { const lead = mbX(t); let cx = t < 2.45 ? lead + 190 : key(t, [[2.45, XK + 70], [T_KICK, XK + 10], [T_HIT, GX - 60, k => k * k * (3 - 2 * k)], [3.38, GX + 230, eOut], [4.25, GX + 170], [4.75, GX - 40], [5.4, GX - 60], [6.6, GX - 45]]);
+  const z = key(t, [[0, 1.02], [0.9, 0.98], [1.6, 1.0], [2.35, 1.0], [T_KICK, 1.42], [2.95, 1.02], [T_HIT, 1.12], [3.7, 1.0], [4.3, 1.02], [4.9, 0.86], [6.6, 0.9]]); const sh = (t0, a) => t > t0 ? a * Math.exp(-(t - t0) * 9) : 0, q = sh(T_KICK, 26) + sh(T_HIT, 34) + sh(4.45, 14) + sh(1.55, 8);
+  return { x: cx + Math.sin(t * 97) * q, y: key(t, [[0, 1440], [2.35, 1440], [T_KICK, 1610], [T_HIT, 1480], [6.6, 1420]]) + Math.cos(t * 83) * q, z }; }
+function world(t) { ctx.drawImage(BG, 0, 0); net(t); }
+function render(rt) { const t = warp(rt); window.T2T = t; const c = cam(t); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#04113a'; ctx.fillRect(0, 0, W, H); ctx.save(); const z = Math.max(c.z, 0.86), hw = W / 2 / z, hh = H / 2 / z, x = clamp(c.x, hw, 4800 - hw), y = clamp(c.y, hh, 2400 - hh); ctx.translate(W / 2, H / 2); ctx.scale(z, z); ctx.translate(-x, -y);
+  // painted plate: slight depth blur is faked by a soft dark veil on the stands so the cast pops
+  ctx.drawImage(BG, 0, 0); ctx.fillStyle = 'rgba(6,14,46,.30)'; ctx.fillRect(0, 0, 4800, 1755);
+  if (t > T_KICK && t < T_HIT + 0.05 || t < 2.35) { ctx.strokeStyle = 'rgba(255,255,255,.34)'; ctx.lineCap = 'round'; const n = t > T_KICK ? 26 : 10; for (let i = 0; i < n; i++) { const yy = 700 + (i * 263) % 1050, xx = x - hw + (((i * 397 - t * (t > T_KICK ? 5200 : 2400)) % 1500) + 1500) % 1500 - 200; ctx.lineWidth = 4 + i % 3 * 3; ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx + 170 + i % 4 * 60, yy); ctx.stroke(); } }
+  net(t); post(G.x1, G.top + 84, GY - 24, 18); ctx.lineCap = 'round'; for (const [w, k] of [[32, '#22140c'], [22, '#fff']]) { ctx.strokeStyle = k; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(G.x0, G.top); ctx.lineTo(G.x1, G.top + 84); ctx.stroke(); }
+  messi(t); const [bx, by, ba] = ball(t); if (t > T_HIT) { if (t < 4.2) drawBall(bx, by, 40, ba); keeper(t); if (t >= 4.2) { shadow(bx, 44, 0.3); drawBall(bx, by, 40, ba); } } else keeper(t); mbappe(t); post(G.x0, G.top, GY + 4);
+  if (t <= T_HIT) { if (t > T_KICK) { for (let i = 9; i >= 1; i--) { const [px, py] = ball(Math.max(T_KICK, t - i * 0.012)); ctx.globalAlpha = 0.5 * (1 - i / 10); ctx.fillStyle = i % 2 ? '#ff7a1a' : '#ffd93b'; ctx.beginPath(); ctx.arc(px, py, 40 * (1 - i / 14), 0, 7); ctx.fill(); } ctx.globalAlpha = 1; } else shadow(bx, 44, 0.3); drawBall(bx, by, 40, ba); }
+  puff(XK + 40, t, T_KICK, 9, 1.4); 
+  if (t > T_KICK && t < 2.9) { const k = seg(t, T_KICK, 2.9); ctx.save(); ctx.translate(XK + 62, GY - 50); ctx.strokeStyle = `rgba(255,240,140,${1 - k})`; ctx.lineWidth = 16; for (let i = 0; i < 12; i++) { const a = i * 0.5236; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 90 * (1 + k), Math.sin(a) * 90 * (1 + k)); ctx.lineTo(Math.cos(a) * 230 * (1 + k), Math.sin(a) * 230 * (1 + k)); ctx.stroke(); } ctx.restore(); }
+  ctx.restore();
+  // confetti + words, in screen space
+  if (t > 3.9) for (let i = 0; i < 70; i++) { const a = t - 3.9, px = (i * 173) % W + Math.sin(a * 3 + i) * 30, py = ((i * 317) % 900) - 900 + a * (420 + i % 5 * 70); if (py > H) continue; ctx.save(); ctx.translate(px, py); ctx.rotate(a * 4 + i); ctx.fillStyle = ['#ffd93b', '#3b6bff', '#ffffff', '#ff4a4a'][i % 4]; ctx.fillRect(-9, -9 * Math.abs(Math.cos(a * 6 + i)), 18, 18 * Math.abs(Math.cos(a * 6 + i))); ctx.restore(); }
+  if (t > T_KICK && t < 3.0) word('BOOM!', 540, 430, 230, (rt - 3.25) * 1.0 + 0.01); if (t >= T_HIT && t < 3.75) word('BONK!', 470, 420, 230, rt - 3.80 + 0.01, '#ffffff', 0.07); if (t > 4.5) word('GOAAAL!', 540, 400, 240, rt - 5.26 + 0.01);
+  const fl = Math.max(rt > 3.25 ? 0.75 * Math.exp(-(rt - 3.25) * 22) : 0, rt > 3.80 ? 0.6 * Math.exp(-(rt - 3.80) * 22) : 0); if (fl > 0.01) { ctx.fillStyle = `rgba(255,255,255,${fl})`; ctx.fillRect(0, 0, W, H); } }
+</script></body></html>

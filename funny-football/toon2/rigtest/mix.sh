@@ -1,0 +1,7 @@
+#!/bin/bash
+# mix.sh <framesdir> <out.mp4> : sound cues (seconds of finished video) over the rendered frames; library sounds only, 0 credits
+cd "$(dirname "$0")/.."; E=sfx/el
+ffmpeg -v error -y -framerate 60 -i "$1/f%05d.jpg" -stream_loop -1 -i $E/ep70/crowd_tense.mp3 -ss 6 -i $E/ep72/tango_chase_34s.mp3 -i $E/bellyflop_grass.mp3 -i sfx/ooh_crowd.wav -i $E/heartbeat_hush.mp3 -i $E/penalty_kick_net.mp3 -i $E/fire_ball_whoosh.mp3 -i $E/ep70/cork_cake.mp3 -i $E/goal_roar.mp3 -i sfx/laugh_m.wav -filter_complex "
+[1:a]volume=0.35[a1];[2:a]volume='if(between(t,2.4,3.25),0.12,0.4)':eval=frame[a2];[3:a]asplit[b1][b2];[b1]volume=0.7,adelay=950:all=1[a3];[4:a]volume=0.6,adelay=1150:all=1[a4];[5:a]volume=1.1,atrim=0:0.95,adelay=2350:all=1[a5];[6:a]volume=1.5,atrim=0:0.5,adelay=3220:all=1[a6];[7:a]volume=0.5,atrim=0:0.7,adelay=3300:all=1[a7];[8:a]volume=0.01[a8];[b2]volume=1.2,adelay=4600:all=1[a9];[9:a]volume=1.0,adelay=3950:all=1[a10];[10:a]volume=0.9,adelay=5350:all=1[a11];
+sine=f=520:d=0.35,volume=0.9,vibrato=f=14:d=0.9,afade=t=out:st=0.03:d=0.3,adelay=3800:all=1[a12];
+[a1][a2][a3][a4][a5][a6][a7][a8][a9][a10][a11][a12]amix=inputs=12:normalize=0:duration=longest,atrim=0:6.7,afade=t=out:st=6.4:d=0.3,loudnorm=I=-14:TP=-1.5,volume=-1.8dB,aresample=48000[a];[0:v]eq=contrast=1.04:saturation=1.08[v]" -map "[v]" -map "[a]" -t 6.7 -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$2"

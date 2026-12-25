@@ -195,3 +195,6 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - cue: painted heads sat behind the scoreboard. lesson: give the camera headroom (`dy` in ep72 `view()`: the crowd mirrored above the painting) instead of zooming until the head is cut. confidence: H
 - cue: voicecheck printed PASS with no lines when NARR rows held brackets. lesson: keep NARR rows free of ( ) and put cut points in a separate dict; an empty voicecheck list is not a pass. confidence: H
 - cue: gpt-image 2x2 9:16 sheet at 4K medium costs 404 credits and each cell is already 1080x1920. lesson: ask for 4K medium, no Canva upscale. confidence: H
+
+## Rig test (25 Dec 2026): painted faces + painted plate, code does the acting
+- cue: owner: "Dùng các công cụ để vẽ khuôn mặt mà khung cảnh, còn code để làm hành động này kia" (after finding AI video too costly). lesson: `toon2/rigtest/scene.html` = caricature heads (CASTIMG) on chibi bodies over a 4800 px side plate, one continuous camera; run cycle from phase functions, the body is lifted so the planted boot stays on the grass line (footLow), poses keyed with poseKeys, story time warped for wind-up slow-mo and hit-stops. 0 credits, about 10 s to render 6.7 s at 60 fps. evidence: rigtest contact sheets. confidence: M (owner has not judged it yet)
