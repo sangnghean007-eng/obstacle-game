@@ -6,7 +6,8 @@ from scipy import ndimage
 OUT = 'cast/r72/caric/'
 # name: source, skin gain (RGB), share of the head's width taken off the back of the neck, height where the neck starts (below the ear)
 H = {**{'mb_' + n: ('cast/mbappe_side/caric/' + n + '.png', (.80, .74, .82), c, y) for n, c, y in [('ahead', .13, .70), ('up', .16, .72), ('down', .12, .70), ('strike', .14, .69), ('hope', .14, .70), ('joy', .13, .70)]},
-     **{n: ('cast/side72/caric/' + n + '.png', g, c, y) for n, g, c, y in [('messi_ball', (.98, .90, .82), .02, .72), ('messi_shock', (.98, .90, .82), .02, .72), ('coman', (.84, .80, .86), .04, .72), ('rabiot', (1, .97, .95), .02, .80), ('thuram', (.86, .82, .86), .03, .72), ('romero', (.98, .95, .93), .04, .74)]}}
+     **{n: ('cast/side72/caric/' + n + '.png', g, c, y) for n, g, c, y in [('messi_ball', (.98, .90, .82), .02, .72), ('messi_shock', (.98, .90, .82), .02, .72), ('coman', (.84, .80, .86), .04, .72), ('rabiot', (1, .97, .95), .02, .80), ('thuram', (.86, .82, .86), .03, .72), ('romero', (.98, .95, .93), .04, .74)]},
+     **{n: ('cast/final72/caric/' + n + '.png', g, c, y) for n, g, c, y in [('dimaria', (.98, .95, .93), .02, .74), ('kolo', (.82, .78, .84), .03, .74), ('lloris', (.98, .95, .93), .03, .74), ('montiel', (.98, .95, .93), .03, .76), ('messi_joy', (.98, .92, .86), .02, .74), ('tchou', (.70, .66, .74), .03, .74)]}}
 INK = np.array([12, 16, 23], np.float32); META = {}
 ss = lambda k: np.clip(k, 0, 1) ** 2 * (3 - 2 * np.clip(k, 0, 1))
 def head(name, z):
@@ -29,7 +30,7 @@ def head(name, z):
         r = q[int(h * .86):int(h * .93)]; m = (r[..., 3] > 200) & (r[..., :3].max(2) > 80); m &= (np.arange(w)[None] < w * (.8 if name == 'rabiot' else .62)); xs = np.where(m.any(0))[0]; col = np.percentile(r[..., :3][m], 55, axis=0)
         META['sd_' + name] = dict(px=round(float((xs[0] + min(xs[-1], xs[0] + w * .5)) / 2 / w), 3), nw=round(float((min(xs[-1], xs[0] + w * .5) - xs[0]) / h), 3), nk='#%02x%02x%02x' % tuple(int(v) for v in col[::-1]))
 for n in H: head(n, 1)
-for n in ('mb_ahead', 'mb_up', 'mb_down', 'mb_joy'): head(n, 3)
+for n in ('mb_ahead', 'mb_up', 'mb_down', 'mb_joy', 'mb_strike', 'messi_joy', 'kolo'): head(n, 3)
 open(OUT + 'side.js', 'w').write('window.SIDE = ' + json.dumps(META) + ';\nfor (const k in SIDE) { CARIC_NECK[k] = SIDE[k].nk; }\n'); print(META)
 # ---- shirt: seams of the old patches out, clean round opening (same ellipse as COLLAR in rig3.js)
 B = 'cast/r72/body/'; C = dict(x=478, y=165, rx=262, ry=92, a=27)

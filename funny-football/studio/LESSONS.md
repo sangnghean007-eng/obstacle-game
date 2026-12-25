@@ -233,3 +233,10 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - lesson: a neck goes INTO a shirt: opening cut out of the torso, back of the collar behind the neck, front band over it (`collar` in rig3.js, `closeHead` in scene7.html), jaw drawn over the band.
 - lesson: before sending, look at 1:1 crops of every shot (neck, shoulder, elbow, knee, eyes, text, ball), not only the contact sheet.
 - lesson: every cut needs the live commentator, even a test scene; music and crowd duck under him (`rigtest/mix7.sh`).
+
+## Ep72 full match, moving version (25 Dec 2026): `toon2/ep72/scene4.html` + `full.js` + `audio4.py` + `mux4.sh`
+- Owner approved the 81' scene, then: "hãy xem những kênh và video nổi bật và học hỏi làm". Learned from hits (Sadz7's 2022 final short, 29 s, 2.5M views; B/R The Champions; 442oons): open on a face, about 1.6 s a shot, a face reaction after every play, one running gag, end on the trophy. 30 s, because this channel keeps 86% under 28 s and 56% over 35 s. Rhythm only, nothing copied.
+- cue: a drawing helper called inside a clipped card changed the current path, so the card frame was stroked onto the trophy. lesson: call beginPath + roundRect again before the stroke. confidence: H
+- cue: the thrown ball floated away from the glove. lesson: a held ball reads its position from the rig (`man(...).AR[0][2]`), and the throw starts from the hand's real position. confidence: H
+- cue: the front-facing `em_angry` head stared at the camera again. lesson: in match shots use only side heads. confidence: H
+- cue: recorded lines ran long at 1.3x. lesson: trim silence at both ends of each kept piece before speeding up (audio4.py `el_line`). confidence: H

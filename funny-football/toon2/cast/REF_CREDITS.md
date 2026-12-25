@@ -26,3 +26,6 @@ Caricature sheets by vidIQ image generation (12 credits each), text description 
 
 ## mbappe_side, side72 (Messi, Coman, Rabiot, Thuram, Romero) (25 Dec 2026)
 Side-view sheets by vidIQ image generation (12 credits each); references are only our own caricature sheets. No photo was used.
+## final72 (Di María, Kolo Muani, Lloris, Montiel, Messi joy, Tchouaméni) (25 Dec 2026)
+Side-view sheet by vidIQ image generation (12 credits); references are only our own caricature sheets. No photo was used.
+
