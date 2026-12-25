@@ -1,0 +1,206 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE ENGRAVER'S WORST NIGHT</title><style>html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../cta2.js"></script>
+<script src="vox_env.js"></script>
+<script src="anim/index.js"></script>
+<script src="../goal.js"></script><script src="../rig3.js"></script><script src="play.js"></script>
+<script>
+// Ep72 "THE ENGRAVER" (owner 25 Dec 2026: "LẤY MỘT TRẬN ĐẤU HẤP DẪN VÀ LÀM LẠI"): Argentina 3-3 France (4-2 pens), World Cup final, Lusail, Sun 18 Dec 2022.
+// The final is told by the man who engraves the winner's name: every goal makes him rub it out and start again.
+// REAL (facts.md): every goal, minute and scorer, the 97 seconds, Martínez's save at 120+3, Coman's saved penalty, the ball thrown away before Tchouaméni, Montiel's winner, 36 years. INVENTED: the engraver.
+// v3 (owner: tools draw faces and scenery, code does the movement): every football shot is acted by code (play.js on rig3.js, true size); the engraver is painted (e1/e3 motion clips, e2/e4 two-layer puppets). The plaque text and the trophy are drawn in code.
+// ?clean = no captions, stickers or end card (scoreboard and plaque stay): the version for editing in CapCut.
+const W = 1080, H = 1920, cv = document.getElementById('c'), ctx = cv.getContext('2d'); window.ctx = ctx; const CLEAN = /[?&]clean/.test(location.search);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k, eOut = k => 1 - (1 - clamp(k)) ** 3;
+const eIO = k => { k = clamp(k); return k * k * (3 - 2 * k); }, eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; };
+const k01 = (t, a, b) => clamp((t - a) / (b - a)), decay = (t, a, f = 9, d = 6) => t >= a ? Math.exp(-(t - a) * d) * Math.sin((t - a) * f * 6.2832) : 0;
+const spring = (t, t0, f = 3, d = 6) => t < t0 ? 0 : 1 - Math.exp(-(t - t0) * d) * Math.cos((t - t0) * f * 6.2832);
+const FONT = '"Bangers","Impact",sans-serif', INK = '#15110d', GOLD = '#ffcf3a', SKY = '#3f8fd0', NAVY = '#0f1f4d', RED = '#e0322a', DARK = '#0b0f1e';
+function rnd(i) { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+let GRAIN = null; function grade(t) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const L = window.__L, tint = { night: 'rgba(90,130,255,.30)', dusk: 'rgba(255,140,60,.30)', gold: 'rgba(255,200,90,.32)' }[L]; ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = tint; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over'; const v = ctx.createRadialGradient(540, 900, 420, 540, 960, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.5)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  if (!GRAIN) { GRAIN = document.createElement('canvas'); GRAIN.width = GRAIN.height = 256; const g = GRAIN.getContext('2d'), d = g.createImageData(256, 256); for (let i = 0; i < d.data.length; i += 4) { const n = 128 + (rnd(i * .37) - .5) * 120; d.data[i] = d.data[i + 1] = d.data[i + 2] = n; d.data[i + 3] = 255; } g.putImageData(d, 0, 0); }
+  const f = Math.floor(t * 24); ctx.globalAlpha = .05; ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = ctx.createPattern(GRAIN, 'repeat'); ctx.translate(-(rnd(f) * 256), -(rnd(f + 1) * 256)); ctx.fillRect(0, 0, W + 256, H + 256); ctx.restore(); }
+function confetti(t, t0, n = 70) { if (t < t0) return; for (let i = 0; i < n; i++) { const q = (t - t0) * (.25 + .2 * rnd(i)) + rnd(i + 3), y = (q % 1) * (H + 100) - 50, x = rnd(i + 7) * W + 40 * Math.sin(t * 2 + i);
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * 4 + i); ctx.fillStyle = ['#75aadb', '#ffffff', '#ffd23f'][i % 3]; ctx.fillRect(-8, -4, 16, 8); ctx.restore(); } }
+function word(s, x, y, k, col, size, rot = -.05) { if (k <= 0) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.lineWidth = size / 6; ctx.strokeStyle = '#fff'; ctx.strokeText(s, 0, 0); ctx.lineWidth = size / 16; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); }
+function band(s, y, k, col = GOLD, size = 92) { if (k <= 0) return; ctx.save(); ctx.globalAlpha = clamp(k * 2); ctx.fillStyle = 'rgba(8,10,22,.78)'; ctx.fillRect(0, y - size * .85, W, size * 1.7); ctx.restore(); word(s, 540, y, k, col, size, -.025); }
+function tag(s, x, y, k, col, size = 54, fg = '#fff') { if (k <= 0) return; ctx.save(); ctx.translate(x, y); const e = eBack(k); ctx.scale(e, e); ctx.font = `400 ${size}px ${FONT}`;
+  const tw = ctx.measureText(s).width + 44; ctx.fillStyle = col; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-tw / 2, -size * .7, tw, size * 1.4, 18); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 4); ctx.restore(); }
+function flash(t, t0, d = .18, col = '255,255,255') { const q = t - t0; if (q < 0 || q > d) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(${col},${1 - q / d})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function whip(t, t0, d = .22) { const q = (t - t0) / d; if (q < -1 || q > 1) return; const a = 1 - Math.abs(q); ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = 0; i < 40; i++) { ctx.fillStyle = `rgba(255,255,255,${.5 * a * rnd(i)})`; ctx.fillRect(0, rnd(i + 3) * H, W, 3 + rnd(i + 1) * 26); } ctx.fillStyle = `rgba(10,14,30,${.5 * a})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+function fireworks(t, t0) { if (t < t0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let b = 0; b < 7; b++) { const st = t0 + b * .45 + rnd(b) * .3, q = t - st; if (q < 0 || q > 1.4) continue;
+  const cx = 140 + rnd(b + 3) * 800, cy = 230 + rnd(b + 7) * 380, col = ['255,210,80', '120,190,255', '255,255,255', '255,120,120'][b % 4], R = 220 * eOut(q / .8);
+  for (let i = 0; i < 26; i++) { const a = i / 26 * 6.283, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R + 60 * q * q; ctx.fillStyle = `rgba(${col},${clamp(1.2 - q)})`; ctx.beginPath(); ctx.arc(x, y, 7 * (1 - q / 1.6), 0, 7); ctx.fill(); } } ctx.restore(); }
+function grassBurst(t, t0, x, y) { if (t < t0 || t > t0 + .8) return; for (let i = 0; i < 18; i++) { const q = t - t0, vx = (rnd(i) - .3) * 700, vy = -300 - 300 * rnd(i + 1); ctx.fillStyle = `rgba(90,170,60,${1 - q / .8})`;
+  ctx.save(); ctx.translate(x + vx * q, y + vy * q + 1200 * q * q); ctx.rotate(i); ctx.fillRect(-8, -3, 16, 6); ctx.restore(); } }
+function stamp(s, x, y, t, t0, col = '#e0322a', size = 130, rot = -.12) { const q = t - t0; if (q < 0) return; const k = q < .12 ? 2.4 - 1.4 * q / .12 : 1 + .04 * decay(t, t0 + .12, 4, 6); ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(k, k);
+  ctx.globalAlpha = clamp(q / .08); ctx.font = `400 ${size}px ${FONT}`; const tw = ctx.measureText(s).width + 60; ctx.strokeStyle = col; ctx.lineWidth = 12; ctx.fillStyle = 'rgba(8,10,22,.72)'; ctx.fillRect(-tw / 2, -size * .62, tw, size * 1.24); ctx.strokeRect(-tw / 2, -size * .62, tw, size * 1.24);
+  ctx.fillStyle = col; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(s, 0, 6); ctx.restore(); }
+function camFlashes(t, a = 1) { for (let i = 0; i < 14; i++) { const ph = Math.floor(t * 9 + rnd(i) * 9); if (rnd(i * 13 + ph) > .78) { const x = rnd(i * 7 + 1) < .5 ? 40 + rnd(i + ph) * 170 : 870 + rnd(i + ph) * 170, y = 520 + rnd(i * 3 + ph) * 560;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, 70); g.addColorStop(0, `rgba(255,255,255,${.95 * a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - 70, y - 70, 140, 140); } } }
+function stars(t, x, y, r = 70) { for (let i = 0; i < 4; i++) { const a = t * 5 + i * 1.57; ctx.save(); ctx.translate(x + Math.cos(a) * r, y + Math.sin(a) * r * .35); ctx.rotate(t * 6); ctx.fillStyle = GOLD; ctx.strokeStyle = INK; ctx.lineWidth = 3;
+  ctx.beginPath(); for (let k = 0; k < 10; k++) { const rr = k % 2 ? 9 : 22; ctx.lineTo(Math.cos(k * .628) * rr, Math.sin(k * .628) * rr); } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); } }
+function glare(t, x, y, a) { if (a <= 0) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; const R = 900 * a; const g = ctx.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(255,240,170,${.95 * a})`); g.addColorStop(.25, `rgba(255,210,90,${.45 * a})`); g.addColorStop(1, 'rgba(255,200,80,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.translate(x, y); ctx.rotate(t * .8); for (let i = 0; i < 12; i++) { ctx.rotate(Math.PI / 6); ctx.fillStyle = `rgba(255,235,150,${.22 * a})`; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(1400, -60); ctx.lineTo(1400, 60); ctx.fill(); } ctx.restore(); }
+function smear(fn, a, dx, dy) { if (a <= .01) { fn(0, 0); return; } for (let i = 0; i < 6; i++) { ctx.save(); ctx.globalAlpha = i ? .22 : 1; ctx.translate(dx * a * (i - 2.5) / 2.5, dy * a * (i - 2.5) / 2.5); fn(); ctx.restore(); } }
+function punch(t, tg, amt = .12) { return t < tg ? 0 : amt * Math.exp(-(t - tg) * 7); }
+function hitShake(t, tg, a = 22) { if (t < tg || t > tg + .6) return; const d = a * Math.exp(-(t - tg) * 8); ctx.translate(d * Math.sin(t * 90), d * .6 * Math.cos(t * 77)); }
+function bloom(t, pts, a = .5) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (const [x, y, r] of pts) { const f = a * (.8 + .2 * Math.sin(t * 7 + x)); const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,250,230,${f})`); g.addColorStop(1, 'rgba(255,250,230,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+    ctx.fillStyle = `rgba(160,200,255,${f * .35})`; ctx.fillRect(x - r * 3, y - 2, r * 6, 4); } ctx.restore(); }
+function fog(t, a = .12) { ctx.save(); ctx.globalCompositeOperation = 'screen'; for (let i = 0; i < 7; i++) { const x = ((rnd(i) * 1600 + t * (25 + 20 * rnd(i + 2))) % 1700) - 300, y = 700 + rnd(i + 4) * 900, r = 380 + rnd(i + 6) * 300;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(150,170,230,${a})`); g.addColorStop(1, 'rgba(150,170,230,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); } ctx.restore(); }
+function phones(t, y0, y1, n = 26, rate = 1) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let i = 0; i < n; i++) { const ph = Math.floor(t * 8 * rate + rnd(i) * 8); if (rnd(i * 7 + ph) > .8) { const x = rnd(i + 11) * W, y = lerp(y0, y1, rnd(i + 23)), g = ctx.createRadialGradient(x, y, 0, x, y, 40);
+      g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - 40, y - 40, 80, 80); } } ctx.restore(); }
+function spray(t, t0, x, y, n = 50) { if (t < t0 || t > t0 + 1.4) return; ctx.save(); for (let i = 0; i < n; i++) { const q = (t - t0) * (.6 + .6 * rnd(i)), a = -Math.PI * (.15 + .7 * rnd(i + 1)), v = 500 + 700 * rnd(i + 2);
+    ctx.fillStyle = i % 3 ? `rgba(220,240,255,${clamp(1 - q)})` : `rgba(90,150,60,${clamp(1 - q)})`; ctx.beginPath(); ctx.arc(x + Math.cos(a) * v * q, y + Math.sin(a) * v * q + 700 * q * q, 3 + 5 * rnd(i + 4), 0, 7); ctx.fill(); } ctx.restore(); }
+function letterbox(a) { if (a <= 0) return; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 120 * a); ctx.fillRect(0, H - 120 * a, W, 120 * a); }
+function slowmo(t, t0, t1) { const a = k01(t, t0, t0 + .25) * (1 - k01(t, t1 - .2, t1)); if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.font = `400 40px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'right'; ctx.fillText('SUPER SLOW-MO', 1040, 1650); ctx.fillStyle = '#e0322a'; ctx.beginPath(); ctx.arc(780, 1636, 10, 0, 7); ctx.fill(); ctx.restore(); }
+function goldGrad(g, x0, x1) { const gr = g.createLinearGradient(x0, 0, x1, 0); gr.addColorStop(0, '#7a4a00'); gr.addColorStop(.28, '#e0a21a'); gr.addColorStop(.48, '#fff0a0'); gr.addColorStop(.62, '#ffd23a'); gr.addColorStop(1, '#8a5600'); return gr; }
+// ---------------------------------------------------------------- timeline (copy in audio.py) · video seconds
+const T = { HOOK: 0, G23: 0.9, G36: 1.42, BACK: 1.95, SMUG: 2.65, PEN: 3.3, G80: 5.18, LATER: 5.8, VOL: 6.75, HIT: 7.4, G81: 7.85, RUB: 9.1, EXT: 10.2, G108: 10.35, AGAIN: 11.15, NO: 12.3, G118: 12.9, HAT: 13.85,
+  RUN: 14.75, FRA: 15.75, SPREAD: 16.45, SAVE: 17.35, ROAR: 17.75, PENS: 18.75, THROW: 20.75, BEG: 22.05, MONT: 23.0, CHAMP: 23.8, KISS: 25.9, DONE: 27.2, Q: 28.9, END: 32.9 };
+window.T = T; window.DURATION = T.END;
+const IM = {}; const load = k => new Promise(r => { const i = new Image(); i.onload = () => { IM[k] = i; r(); }; i.onerror = () => { console.error('missing', k); r(); }; i.src = `../cast/r72/k/${k}.jpg`; });
+const jobs = ['e1', 'e2', 'e3', 'e4'].map(load);
+{ const f = new FontFace('Bangers', 'url(../fonts/bangers.woff2)'); document.fonts.add(f); jobs.push(f.load().catch(() => null)); }
+const RG = RIG3(ctx, '../'), PL = PLAY72(ctx, RG, T); jobs.push(RG.ready); for (const k of ['e2', 'e4']) for (const [n, x] of [['man', 'png'], ['bg', 'jpg']]) jobs.push(new Promise(r => { const i = new Image(); i.onload = () => { IM[`${k}_${n}`] = i; r(); }; i.onerror = () => { console.error('missing', k, n); r(); }; i.src = `../cast/r72/rig/${k}_${n}.${x}`; }));
+window.CAST_READY = Promise.all(jobs).then(() => document.fonts.load('40px Bangers'));
+
+// ---------------------------------------------------------------- motion clips: our own paintings animated (cast/r72/anim), played frame by frame; a painting without a clip stays a painting
+// PLAY[key] = list of [video second, clip second at that moment, speed]; the last entry that has started is used
+const ANIM = window.ANIM_N || {}, FC = new Map(), NEED = new Set();
+// e1: hammer blows land at .52, 1.24, 2.0 and 2.84 s of the clip (audio.py plays its hammer sounds from the same table)
+const PLAY = { e3: [[T.RUB, .4, 1.5], [T.NO, 2.6, 1.6]], e1: [[T.HOOK, .13, 1.6], [T.BACK, .95, 1.6], [T.AGAIN, .2, 1.6], [T.FRA, .95, 1.6], [T.DONE, 1.75, 1.6]] };
+function clipFrame(k, t) { const n = ANIM[k]; if (!n || t == null) return null; let e = [0, 0, 1], found = false; for (const p of PLAY[k] || []) if (!found || t >= p[0] - .01) { e = p; found = true; }
+  const i = clamp(Math.floor((e[1] + (t - e[0]) * e[2]) * 24), 0, n - 1), id = `${k}/f${String(i + 1).padStart(3, '0')}`, im = FC.get(id); if (im) return im; NEED.add(id); return null; }
+window.prep = async t => { NEED.clear(); render(t); await Promise.all([...NEED].map(id => new Promise(r => { const i = new Image(); i.onload = () => { FC.set(id, i); r(); }; i.onerror = () => { console.error('missing', id); r(); }; i.src = `anim/${id}.jpg`; })));
+  while (FC.size > 60) FC.delete(FC.keys().next().value); };
+// ---------------------------------------------------------------- film camera over one painted keyframe: a move = [cx, cy, zoom] in keyframe pixels
+// o.dy lets the camera rise that many px above the painting (headroom for the scoreboard)
+// 14 px of every painting's border stay outside the frame (sheet gutters); `over` draws in the painting's own coordinates, so it moves with it
+function view(k, cx, cy, z, rot = 0, blur = 0, over = null, dy = 0, t = null) { const im = clipFrame(k, t) || IM[k]; if (!im) return; z = Math.max(1.04, z); const hw = 540 / z + 14, hh = 960 / z + 14; cx = clamp(cx, hw, 1080 - hw); cy = clamp(cy, dy ? hh - dy : hh, 1920 - hh);
+  ctx.save(); ctx.translate(540, 960); ctx.rotate(rot); ctx.scale(z, z); ctx.translate(-cx, -cy); if (blur) ctx.filter = `blur(${blur}px)`; ctx.drawImage(im, 0, 0, 1080, 1920);
+  if (dy) { ctx.save(); ctx.translate(0, 28); ctx.scale(1, -1); const f = im.width / 1080; ctx.drawImage(im, 0, 14 * f, im.width, 340 * f, 0, 0, 1080, 340); ctx.restore(); }   // headroom for the scoreboard: the crowd mirrored above the painting
+  if (over) over(); ctx.restore(); }
+function move(k, t, t0, t1, A, B, ease = eIO, o = {}) { const q = ease(k01(t, t0, t1)), z = lerp(A[2], B[2], q) * (1 + (o.punch || 0)), br = .6 * Math.sin(t * 1.3);
+  view(k, lerp(A[0], B[0], q) + br, lerp(A[1], B[1], q) + br * .6, z, 0, o.blur || 0, o.over, o.dy || 0, t); }
+// drawn in-between frames: each holds until the next, with a two-frame dissolve
+function seqv(F, t, t0, t1, A, B, ease = eIO, o = {}) { F = F.filter(f => !(ANIM.v1 && /^v[23]$/.test(f[1])) && !(ANIM.s2 && f[1] === 's3')); let i = 0; for (let j = 0; j < F.length; j++) if (t >= F[j][0]) i = j;
+  move(F[i][1], t, t0, t1, A, B, ease, o); const d = .05, q = t - F[i][0]; if (i > 0 && q < d) { ctx.save(); ctx.globalAlpha = 1 - q / d; move(F[i - 1][1], t, t0, t1, A, B, ease, o); ctx.restore(); } }
+// ---------------------------------------------------------------- the plaque: chiselled letters (dark cut, light lower lip) in the painting's coordinates
+const PX = 540, PY = 1352;
+function chisel(s, x, y, size, a = 1, col = '#4a2c05') { ctx.save(); ctx.globalAlpha *= a; ctx.font = `700 ${size}px "Liberation Serif","Times New Roman",serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = 'rgba(255,246,190,.95)'; ctx.fillText(s, x + 3, y + 4); ctx.fillStyle = 'rgba(60,30,0,.9)'; ctx.fillText(s, x - 2, y - 2); ctx.fillStyle = col; ctx.fillText(s, x, y); ctx.restore(); }
+// o.n letters cut so far · o.rub 0..1 how much is already sanded off (left to right) · o.scars old marks left on the gold
+function plaque(t, s, o = {}) { const n = Math.floor(o.n ?? s.length), size = o.size || 116; chisel('WORLD CHAMPIONS 2022', PX, PY - 110, 46, .85);
+  ctx.save(); ctx.font = `700 ${size}px "Liberation Serif","Times New Roman",serif`; const full = ctx.measureText(s).width, x0 = PX - full / 2;
+  for (let i = 0; i < (o.scars || 0); i++) { ctx.strokeStyle = `rgba(${i % 2 ? '255,250,210' : '90,50,5'},.4)`; ctx.lineWidth = 2 + 2 * rnd(i); const x = 200 + rnd(i + 3) * 640, y = PY - 60 + rnd(i + 8) * 130; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 40, y - 18, x + 90 + 60 * rnd(i + 5), y + 12); ctx.stroke(); }
+  if (o.rub !== undefined) { ctx.beginPath(); ctx.rect(x0 + full * o.rub, PY - 100, full + 40, 220); ctx.clip(); }
+  for (let i = 0; i < n; i++) { const w0 = ctx.measureText(s.slice(0, i)).width, w1 = ctx.measureText(s.slice(0, i + 1)).width; chisel(s[i], x0 + (w0 + w1) / 2, PY + 12, size); } ctx.restore();
+  return x0 + ctx.measureText(s.slice(0, n)).width; }
+// the engraver as a puppet: painted man rocking behind his painted bench. a(t) = [dx, dy, degrees]
+function puppet(k, t, t0, t1, A, B, act, over, o = {}) { const L = { e2: [26, 394], e4: [26, 557] }[k], keep = IM[k]; const [dx, dy, an] = act; const cvs = puppet.c || (puppet.c = Object.assign(document.createElement('canvas'), { width: 1080, height: 1920 })), g = cvs.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(IM[k + '_bg'], 0, 0, 1080, 1920);
+  g.save(); g.translate(540 + dx, 1250 + dy); g.rotate(an * Math.PI / 180); g.translate(-540, -1250); g.drawImage(IM[k + '_man'], L[0], L[1]); g.restore(); g.save(); g.beginPath(); g.moveTo(0, 1100); g.lineTo(166, 1100); g.lineTo(166, 1146); g.lineTo(938, 1146); g.lineTo(955, 1112); g.lineTo(1080, 1112); g.lineTo(1080, 1920); g.lineTo(0, 1920); g.clip(); g.drawImage(keep, 0, 0, 1080, 1920); g.restore();
+  IM[k] = cvs; try { move(k, t, t0, t1, A, B, o.ease || eIO, { over, punch: o.punch }); } finally { IM[k] = keep; } }
+function sparks(t, x, y, a = 1, n = 26) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round'; for (let i = 0; i < n; i++) { const q = (t * (2.2 + rnd(i)) + rnd(i + 4)) % 1, an = -.3 - 2.5 * rnd(i + 7 + Math.floor(t * 3)), v = 160 + 330 * rnd(i + 2), px = x + Math.cos(an) * v * q, py = y + Math.sin(an) * v * q + 260 * q * q;
+  ctx.strokeStyle = `rgba(255,${190 + 60 * rnd(i)},90,${a * (1 - q)})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - Math.cos(an) * 24, py - Math.sin(an) * 24 - 10 * q); ctx.stroke(); } ctx.restore(); }
+// a hammer blow each time a new letter lands
+function engrave(t, t0, t1, s, from, to, o = {}) { const n = lerp(from, to, k01(t, t0, t1)), f = n % 1, hit = t < t1 ? Math.exp(-f * 7) : 0; ctx.save(); if (!ANIM.e1) ctx.translate(0, 9 * hit);
+  move('e1', t, o.c0 ?? t0, o.c1 ?? t1, (o.A || [540, 980, 1.05]), o.B || [540, 1000, 1.14], eIO, { over: () => { const x = plaque(t, s, { n: Math.floor(n) + (t < t1 ? 1 : 0), scars: o.scars }); if (t < t1) sparks(t, Math.min(x, 900), 1250, hit + .25); } }); ctx.restore(); }
+// ---------------------------------------------------------------- the trophy (Ep67's code-drawn World Cup, no face, no legs)
+const cshadow = () => {};
+function trophy(x, y, h, t) { const s = h / 104; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; const LW = 1.3;
+  // base: gold drum with two malachite bands
+  ctx.fillStyle = goldGrad(ctx, -20, 20); ctx.strokeStyle = INK; ctx.lineWidth = LW; ctx.beginPath(); ctx.moveTo(-20, 0); ctx.quadraticCurveTo(-21, -10, -16, -20); ctx.quadraticCurveTo(0, -23, 16, -20); ctx.quadraticCurveTo(21, -10, 20, 0); ctx.quadraticCurveTo(0, 2, -20, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+  for (const [y0, y1] of [[-3, -7.5], [-11.5, -16]]) { const gg = ctx.createLinearGradient(-18, 0, 18, 0); gg.addColorStop(0, '#06361d'); gg.addColorStop(.45, '#1d8a4c'); gg.addColorStop(.55, '#3fb36e'); gg.addColorStop(1, '#06361d'); ctx.fillStyle = gg; ctx.fillRect(-19.4 + (-y1) * .12, y1, 38.8 - (-y1) * .24, y0 - y1);
+    ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.lineWidth = 1; ctx.strokeRect(-19.4 + (-y1) * .12, y1, 38.8 - (-y1) * .24, y0 - y1); ctx.strokeStyle = 'rgba(120,230,160,.45)'; ctx.beginPath(); for (let i = 0; i < 5; i++) { ctx.moveTo(-15 + i * 7, y1 + 1); ctx.quadraticCurveTo(-12 + i * 7, (y0 + y1) / 2, -15 + i * 7 + 3, y0 - 1); } ctx.stroke(); }
+  // spiral body: narrow waist flaring up into the hands that hold the globe
+  const body = new Path2D(); body.moveTo(-14, -20); body.bezierCurveTo(-5, -28, -4, -38, -9, -48); body.bezierCurveTo(-15, -58, -27, -64, -23, -78); body.quadraticCurveTo(-20, -88, -12, -93); body.quadraticCurveTo(-8, -84, -4, -83);
+  body.lineTo(4, -83); body.quadraticCurveTo(8, -84, 12, -93); body.quadraticCurveTo(20, -88, 23, -78); body.bezierCurveTo(27, -64, 15, -58, 9, -48); body.bezierCurveTo(4, -38, 5, -28, 14, -20); body.closePath();
+  ctx.fillStyle = goldGrad(ctx, -26, 26); ctx.fill(body); ctx.strokeStyle = INK; ctx.lineWidth = LW; ctx.stroke(body);
+  ctx.save(); ctx.clip(body); ctx.strokeStyle = 'rgba(120,70,0,.75)'; ctx.lineWidth = 2.2;      // the two spiralling figures
+  ctx.beginPath(); ctx.moveTo(-12, -24); ctx.bezierCurveTo(10, -34, -10, -50, 6, -62); ctx.bezierCurveTo(16, -70, 4, -78, 14, -84); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(12, -24); ctx.bezierCurveTo(-10, -34, 10, -50, -6, -62); ctx.bezierCurveTo(-16, -70, -4, -78, -14, -84); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,255,220,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-3, -26); ctx.bezierCurveTo(1, -40, -4, -55, -1, -66); ctx.stroke(); ctx.restore();
+  // globe
+  const gy = -97, gr = 15; const gg = ctx.createRadialGradient(-5, gy - 6, 2, 0, gy, gr); gg.addColorStop(0, '#fff6c0'); gg.addColorStop(.5, '#f2c02a'); gg.addColorStop(1, '#8a5600');
+  ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(0, gy, gr, 0, 7); ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = LW; ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.arc(0, gy, gr - 1, 0, 7); ctx.clip(); const sp = (t * .6) % 1;           // continents turn slowly
+  ctx.fillStyle = 'rgba(140,85,0,.65)'; for (let i = 0; i < 4; i++) { const cx = -gr + ((i * .5 + sp) % 2) * gr * 1.4 - 4, cy = gy - 6 + (i % 2) * 9; ctx.beginPath(); ctx.ellipse(cx, cy, 5 + i, 3 + (i % 2) * 2, i, 0, 7); ctx.fill(); }
+  ctx.strokeStyle = 'rgba(120,70,0,.5)'; ctx.lineWidth = .8; ctx.beginPath(); ctx.ellipse(0, gy, gr, 4, 0, 0, 7); ctx.moveTo(0, gy - gr); ctx.ellipse(0, gy, 6, gr, 0, 0, 7); ctx.stroke(); ctx.restore();
+  ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.beginPath(); ctx.ellipse(-6, gy - 7, 4, 2.4, -.6, 0, 7); ctx.fill();
+  for (const sd of [-1, 1]) { ctx.fillStyle = goldGrad(ctx, -26, 26); ctx.strokeStyle = INK; ctx.lineWidth = LW; ctx.beginPath(); ctx.moveTo(sd * 23, -78); ctx.quadraticCurveTo(sd * 20, -88, sd * 12, -93); ctx.quadraticCurveTo(sd * 9, -90, sd * 13, -84); ctx.quadraticCurveTo(sd * 17, -80, sd * 18, -76); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+  ctx.restore(); }
+// ---------------------------------------------------------------- HUD: score, clock, shoot-out dots
+const SC = [[T.G80, 2, 1], [T.G81, 2, 2], [T.G108, 3, 2], [T.G118, 3, 3]];
+function score(t) { let s = [2, 0, null]; for (const [ts, a, f] of SC) if (t >= ts) s = [a, f, ts]; return s; }
+const CLK = [[0, "80'"], [T.G23, "23'"], [T.G36, "36'"], [T.BACK, "80'"], [T.LATER, "81'"], [T.EXT, "108'"], [T.NO, "118'"], [T.RUN, "120+3'"], [T.PENS, 'PENALTIES']];
+// real order: Mbappé ✓ Messi ✓ · Coman ✗ Dybala ✓ · Tchouaméni ✗ Paredes ✓ · Kolo Muani ✓ Montiel ✓
+const DOTS = () => ({ F: [[T.PENS, 1], [T.PENS + 1.05, 0], [T.THROW + .75, 0], [T.BEG, 1]], A: [[T.PENS, 1], [T.PENS + 1.45, 1], [T.BEG, 1], [T.MONT, 1]] });
+function hud(t) { if (t >= T.CHAMP + .1) return; const early = t >= T.G23 && t < T.BACK, [a, f, tl] = early ? [t < T.G36 ? 1 : 2, 0, t < T.G36 ? T.G23 : T.G36] : score(t), pk = tl !== null ? 1 + .5 * Math.exp(-(t - tl) * 5) * Math.abs(Math.cos((t - tl) * 14)) : 1;
+  ctx.save(); ctx.translate(540, 196); ctx.scale(.86, .86); ctx.fillStyle = 'rgba(8,10,22,.9)'; ctx.strokeStyle = GOLD; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-440, -74, 880, 148, 28); ctx.fill(); ctx.stroke();
+  for (const [x, cs] of [[-385, ['#75aadb', '#fff', '#75aadb']], [385, ['#1d2f8f', '#fff', '#e0322a']]]) { ctx.save(); ctx.translate(x, 0); ctx.beginPath(); ctx.roundRect(-36, -36, 72, 72, 12); ctx.clip(); cs.forEach((c, i) => { ctx.fillStyle = c; if (x < 0) ctx.fillRect(-36, -36 + i * 24, 72, 24); else ctx.fillRect(-36 + i * 24, -36, 24, 72); }); ctx.restore(); }
+  ctx.textBaseline = 'middle'; ctx.font = `400 84px ${FONT}`; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('ARG', -332, 4); ctx.textAlign = 'right'; ctx.fillText('FRA', 332, 4);
+  ctx.save(); ctx.scale(pk, pk); ctx.font = `400 128px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = GOLD; ctx.shadowColor = GOLD; ctx.shadowBlur = 18; ctx.fillText(`${a} - ${f}`, 0, 8); ctx.restore();
+  let cs = CLK[0][1]; for (const [ts, s] of CLK) if (t >= ts) cs = s; ctx.font = `400 52px ${FONT}`; ctx.textAlign = 'center';
+  if (t >= T.PENS) { const D = DOTS(); ctx.fillStyle = 'rgba(8,10,22,.9)'; ctx.beginPath(); ctx.roundRect(-330, 84, 660, 66, 20); ctx.fill(); ctx.fillStyle = '#fff'; ctx.font = `400 44px ${FONT}`; ctx.fillText('PENS', 0, 119);
+    for (const [k, sx] of [['A', -290], ['F', 128]]) for (let i = 0; i < 4; i++) { const d = D[k][i], on = d && t >= d[0], x = sx + i * 54; ctx.fillStyle = !on ? 'rgba(255,255,255,.22)' : d[1] ? '#35d46a' : RED; const r = on ? 19 * (1 + .6 * Math.exp(-(t - d[0]) * 7)) : 17; ctx.beginPath(); ctx.arc(x, 117, r, 0, 7); ctx.fill();
+      if (on && !d[1]) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x - 8, 109); ctx.lineTo(x + 8, 125); ctx.moveTo(x + 8, 109); ctx.lineTo(x - 8, 125); ctx.stroke(); } } }
+  else { const cw = ctx.measureText(cs).width + 48; ctx.fillStyle = t >= T.EXT ? RED : '#20283f'; ctx.beginPath(); ctx.roundRect(-cw / 2, 84, cw, 66, 16); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(cs, 0, 119); }
+  ctx.restore(); }
+// ---------------------------------------------------------------- captions and stickers (all skipped in ?clean)
+const cap = fn => { if (!CLEAN) fn(); };
+const goalTag = (t, t0, big, small, col, y = 1330) => cap(() => { word(big, 540, y, spring(t, t0, 2, 5), GOLD, 150); tag(small, 540, y + 150, k01(t, t0 + .12, t0 + .3), col, 60); });
+function vignetteDark(a) { ctx.fillStyle = `rgba(0,0,0,${a})`; ctx.fillRect(0, 0, W, H); }
+// ---------------------------------------------------------------- shots
+const SH = [
+ [T.HOOK, t => { window.__L = 'gold'; engrave(t, -.3, T.G23 + .1, 'ARGENTINA', 1, 4.99, { c0: 0, c1: T.G23, B: [540, 980, 1.12] }); cap(() => tag('10 MINUTES LEFT', 540, 1660, k01(t, -.2, .1), RED, 76)); }],
+ [T.G23, t => { window.__L = 'night'; ctx.save(); hitShake(t, T.G23 + .06, 10); PL.g23(t); ctx.restore(); cap(() => tag("MESSI 23'", 540, 1560, k01(t, T.G23, T.G23 + .12), SKY, 84)); }],
+ [T.G36, t => { window.__L = 'night'; ctx.save(); hitShake(t, T.G36 + .07, 10); PL.g36(t); ctx.restore(); cap(() => tag("DI MARÍA 36'", 540, 1560, k01(t, T.G36, T.G36 + .12), SKY, 84)); }],
+ [T.BACK, t => { window.__L = 'gold'; engrave(t, T.BACK, T.SMUG, 'ARGENTINA', 5, 8.99, { A: [540, 980, 1.12], B: [540, 1000, 1.17] }); }],
+ [T.SMUG, t => { window.__L = 'gold'; const q = t - T.SMUG; puppet('e2', t, T.SMUG, T.PEN, [540, 1000, 1.06], [540, 900, 1.12], [0, 26 * (1 - eBack(q / .3)) - 7 * Math.abs(Math.sin(q * 9)), 2.6 * Math.sin(q * 9)], () => plaque(t, 'ARGENTINA'), { ease: eOut, punch: punch(t, T.SMUG, .06) }); cap(() => stamp('DONE!', 800, 1640, t, T.SMUG + .05, '#35d46a', 120, -.1)); }],
+ [T.PEN, t => { window.__L = 'night'; ctx.save(); hitShake(t, T.G80, 20); PL.pen80(t); ctx.restore();
+    if (t < T.G80) cap(() => tag('PENALTY!', 540, 1600, k01(t, T.PEN + .05, T.PEN + .2), RED, 90)); else goalTag(t, T.G80, '2-1!', "MBAPPÉ 80'", NAVY, 1500); }],
+ [T.LATER, t => { window.__L = 'gold'; const q = k01(t, T.LATER, T.LATER + .6), n = Math.floor(97 * eIO(q)); puppet('e2', t, T.LATER, T.VOL, [540, 900, 1.1], [540, 800, 1.32], [2 * Math.sin(t * 60) * q, 34 * eIO(q), 3 * Math.sin(t * 5) * (1 - q)], () => plaque(t, 'ARGENTINA')); vignetteDark(.25 * q);
+    cap(() => { word(`${n} SECONDS`, 540, 1290, 1, '#fff', 150); tag('LATER...', 540, 1430, k01(t, T.LATER + .55, T.LATER + .7), RED, 70); }); }],
+ [T.VOL, t => { window.__L = 'night'; const tg = T.G81, cut = tg + .42; ctx.save(); hitShake(t, T.HIT, 22); hitShake(t, tg, 22); if (t < cut) PL.vol(t); else PL.cele(t - cut + .18); ctx.restore(); letterbox(1 - k01(t, T.HIT, T.HIT + .2)); if (t > tg) goalTag(t, tg + .05, '2-2!!', "MBAPPÉ 81'", NAVY, 1500); }],
+ [T.RUB, t => { window.__L = 'gold'; const j = 5 * Math.sin(t * 70); ctx.save(); ctx.translate(j, j * .5); move('e3', t, T.RUB, T.EXT, [540, 900, 1.35], [540, 1010, 1.06], eOut, { over: () => { const r = eIO(k01(t, T.RUB + .1, T.EXT - .1)); plaque(t, 'ARGENTINA', { rub: r, scars: Math.floor(20 * r) }); sparks(t, 150 + 780 * r, 1330, 1, 40); } }); ctx.restore();
+    cap(() => word('RUB IT OUT!', 540, 1660, spring(t, T.RUB, 2, 5), '#fff', 116)); }],
+ [T.EXT, t => { window.__L = 'night'; const tg = T.G108; ctx.save(); hitShake(t, tg, 18); PL.g108(t); ctx.restore(); if (t > tg) goalTag(t, tg, '3-2!', "MESSI 108'", SKY, 1520); }],
+ [T.AGAIN, t => { window.__L = 'gold'; engrave(t, T.AGAIN, T.NO, 'ARGENTINA', 0, 7.99, { scars: 24, A: [540, 960, 1.05], B: [540, 1000, 1.16] }); cap(() => word('ENGRAVE IT AGAIN!', 540, 1700, spring(t, T.AGAIN + .1, 2, 5), '#fff', 104)); }],
+ [T.NO, t => { window.__L = 'gold'; move('e3', t, T.NO, T.G118, [520, 700, 1.5], [540, 640, 1.9], eOut, { over: () => plaque(t, 'ARGENTIN', { scars: 24 }) }); cap(() => word('NOOO!', 540, 1480, spring(t, T.NO, 2, 5), RED, 190)); }],
+ [T.G118, t => { window.__L = 'night'; const cut = T.G118 + .36; ctx.save(); hitShake(t, T.G118, 18); if (t < cut) PL.g118(t); else PL.cele(t - cut + .25); ctx.restore(); goalTag(t, T.G118, '3-3!!!', "MBAPPÉ 118'", NAVY, 1500); }],
+ [T.HAT, t => { window.__L = 'night'; PL.hat(t); cap(() => { word('HAT-TRICK!', 540, 1520, spring(t, T.HAT, 2, 5), GOLD, 160); tag('FIRST IN A MEN\'S FINAL SINCE 1966', 540, 1660, k01(t, T.HAT + .25, T.HAT + .4), DARK, 50, GOLD); }); }],
+ [T.RUN, t => { window.__L = 'night'; PL.run123(t); letterbox(eOut(k01(t, T.RUN, T.RUN + .2))); cap(() => tag('LAST MINUTE: 1 ON 1', 540, 1600, k01(t, T.RUN + .1, T.RUN + .25), RED, 70)); }],
+ [T.FRA, t => { window.__L = 'gold'; engrave(t, T.FRA, T.SPREAD + .1, 'FRANCE', 0, 3.6, { scars: 30, A: [540, 960, 1.05], B: [540, 1010, 1.18] }); cap(() => tag('JUST IN CASE...', 540, 1680, k01(t, T.FRA, T.FRA + .12), NAVY, 76)); }],
+ [T.SPREAD, t => { window.__L = 'night'; const tg = T.SAVE; ctx.save(); hitShake(t, tg, 26); PL.save(t); ctx.restore();
+    letterbox(1 - k01(t, tg, tg + .25)); cap(() => slowmo(t, T.SPREAD, tg)); if (t > tg) { flash(t, tg, .12, '255,245,210'); cap(() => { word('WHAT A SAVE!', 540, 1520, spring(t, T.ROAR - .1, 2, 5), GOLD, 144); tag('MARTÍNEZ, LEFT LEG', 540, 1660, k01(t, T.ROAR + .15, T.ROAR + .3), '#1c8a4a', 56); }); } }],
+ [T.PENS, t => { window.__L = 'night'; const tg = T.PENS + 1.05; ctx.save(); hitShake(t, tg, 20); PL.coman(t); ctx.restore(); if (t > tg) cap(() => { stamp('SAVED!', 540, 1500, t, tg, RED, 170, -.08); tag('COMAN', 540, 1670, k01(t, tg + .1, tg + .25), NAVY, 60); }); else cap(() => word('PENALTIES', 540, 1580, spring(t, T.PENS, 2, 5), '#fff', 140)); }],
+ [T.THROW, t => { window.__L = 'night'; const tg = T.THROW + .75 + .28; PL.thr(t); cap(() => { if (t < T.THROW + .66) tag('HE THREW THE BALL AWAY', 540, 1600, k01(t, T.THROW + .05, T.THROW + .2), '#1c8a4a', 62); if (t > tg) stamp('MISSED!', 540, 1540, t, tg, RED, 150, .06); }); }],
+ [T.BEG, t => { window.__L = 'gold'; const q = t - T.BEG, sob = Math.sin(q * 26); puppet('e4', t, T.BEG, T.MONT, [540, 1000, 1.08], [540, 940, 1.2], [3 * sob, 8 * Math.abs(Math.sin(q * 13)), 1.4 * Math.sin(q * 6.5)], () => { plaque(t, '?????', { scars: 34 }); for (let i = 0; i < 10; i++) { const p = (q * 1.5 + i / 10) % 1, L = i % 2, x = (L ? 770 : 610) + (L ? 90 : -120) * p, y = (L ? 880 : 830) - 60 * Math.sin(p * 3.1) + 330 * p * p; ctx.fillStyle = `rgba(150,215,255,${.95 - p * .5})`; ctx.strokeStyle = 'rgba(20,60,110,.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, y, 9, 14, L ? -.4 : .4, 0, 7); ctx.fill(); ctx.stroke(); } }); cap(() => tag('SCORE THIS AND IT IS OVER', 540, 1690, k01(t, T.BEG + .05, T.BEG + .2), DARK, 58, GOLD)); }],
+ [T.MONT, t => { window.__L = 'gold'; const tg = T.MONT + .24; ctx.save(); hitShake(t, tg, 24); PL.montiel(t); ctx.restore(); flash(t, tg, .14, '255,245,210'); confetti(t, tg, 60); goalTag(t, tg - .1, 'MONTIEL!!!', 'ARGENTINA WIN 4-2 ON PENS', SKY, 1540); }],
+ [T.CHAMP, t => { window.__L = 'gold'; PL.champ(t, trophy); fireworks(t, T.CHAMP + .2); confetti(t, T.CHAMP - 1, 90); 
+    cap(() => band('WORLD CHAMPIONS', 1600, k01(t, T.CHAMP + .5, T.CHAMP + .65), GOLD, 128)); }],
+ [T.KISS, t => { window.__L = 'gold'; PL.kiss(t, trophy); confetti(t, T.KISS - 2, 60); cap(() => word('36 YEARS LATER', 540, 1600, spring(t, T.KISS, 2, 5), GOLD, 124)); }],
+ [T.DONE, t => { window.__L = 'gold'; const tb = T.DONE + .55; if (t < tb) engrave(t, T.DONE, tb, 'ARGENTINA', 2, 8.99, { scars: 34, A: [540, 1000, 1.05], B: [540, 1040, 1.16] });
+    else puppet('e2', t, tb, T.Q, [540, 1000, 1.08], [540, 1040, 1.16], [0, -8 * Math.abs(Math.sin((t - tb) * 7)), 2.4 * Math.sin((t - tb) * 7)], (() => { plaque(t, 'ARGENTINA', { scars: 34 }); const gx = lerp(60, 1050, k01(t, tb + .1, tb + .7)); ctx.save(); ctx.beginPath(); ctx.rect(130, 1165, 820, 360); ctx.clip(); ctx.globalCompositeOperation = 'lighter'; const g = ctx.createLinearGradient(gx - 120, 0, gx + 120, 60); g.addColorStop(0, 'rgba(255,240,180,0)'); g.addColorStop(.5, 'rgba(255,245,200,.75)'); g.addColorStop(1, 'rgba(255,240,180,0)'); ctx.fillStyle = g; ctx.fillRect(130, 1165, 820, 360); ctx.restore(); })); confetti(t, T.DONE - 2, 70); }],
+ [T.Q, t => { window.__L = 'gold'; ctx.save(); PL.champ(T.CHAMP + 1 + (t - T.Q), trophy); ctx.restore(); vignetteDark(.66); confetti(t, T.Q - 3, 50); if (CLEAN) return;
+    band('WHO OWNED THE FINAL?', 330, k01(t, T.Q, T.Q + .15), GOLD, 118);
+    const card = (k0, x, key, sx, sy, ss, col, l0, l1) => { const k = eBack(k01(t, k0, k0 + .28)); if (k <= 0) return; ctx.save(); ctx.translate(x, 860); ctx.scale(k, k); ctx.rotate((x < 540 ? -.02 : .02) + .01 * Math.sin(t * 4 + x)); ctx.beginPath(); ctx.roundRect(-235, -330, 470, 660, 34); ctx.save(); ctx.clip(); ctx.scale(660 / ss, 660 / ss); ctx.translate(-sx, -sy); key(); ctx.restore(); ctx.strokeStyle = col; ctx.lineWidth = 12; ctx.stroke(); ctx.restore(); tag(l0, x, 500, k, col, 92); tag(l1, x, 1230, k, col, 64); };
+    card(T.Q + .1, 280, () => PL.champ(T.CHAMP + .6 + (t - T.Q) % 2, trophy, { dist: 4 }), 540, 830, 1250, SKY, 'A', "MESSI'S CUP"); card(T.Q + .85, 800, () => PL.cele(1.0 + (t - T.Q) * .5), 480, 960, 1050, NAVY, 'B', "MBAPPÉ'S 3 GOALS"); word('COMMENT A OR B', 540, 1440, spring(t, T.Q + 1.7, 2, 5), '#fff', 110); }],
+];
+window.render = function (t) { window.__T = t; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  let i = 0; for (let j = 0; j < SH.length; j++) if (t >= SH[j][0]) i = j;
+  // cuts: a short directional smear into the new shot
+  const q = t - SH[i][0], wa = i > 0 && q < .12 ? 1 - q / .12 : 0; smear(() => SH[i][1](t), wa, (i % 2 ? 1 : -1) * 80, 0);
+  { const g = ctx.createLinearGradient(0, 0, 0, 380); g.addColorStop(0, 'rgba(4,6,16,.75)'); g.addColorStop(1, 'rgba(4,6,16,0)'); if (t < T.CHAMP) { ctx.fillStyle = g; ctx.fillRect(0, 0, W, 380); } }
+  grade(t); hud(t); for (const [c] of SH.slice(1)) whip(t, c, .08);
+  if (CLEAN) return;
+  ctx.save(); ctx.font = '600 26px Inter, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.65)'; ctx.textAlign = 'left'; ctx.fillText('Cartoon parody', 28, 1900); ctx.restore();
+  CTA2.draw(ctx, t - (DURATION - CTA2.DUR), { y: 1700, line: 'Follow for more finals' }); };
+if (!location.search.includes('render')) { const t0 = performance.now(); window.CAST_READY.then(() => (function loop() { render(((performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(loop); })()); }
+</script></body></html>

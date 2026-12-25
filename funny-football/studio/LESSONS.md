@@ -204,3 +204,10 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - Every joint is projected from the world, so feet, ball and goal always agree. The run uses a fixed stance foot plus IK, which removes foot sliding. Match the run phase so the kicking leg trails when the strike pose starts.
 - Heads are cut from the painted keyframes (`rigtest/make_assets.py`), the body skin tone is sampled from them, and the stadium is `r70/bg/wide.jpg` recoloured.
 - `range_render.js` takes frame numbers, not seconds.
+
+## Rig test 3 (`toon2/rig3.js`, `rigtest/scene3.html`)
+- Owner on test 2: 7/10, "làm cho đạt trước rồi mới làm đầy đủ", "cần đầy đủ chi tiết logo này kia". Get one scene approved before building a whole episode, and finish kits: maker's logo, crest with stars, sleeve patch, name, chest/back/shorts numbers, the right ball for that match.
+- Painted heads need a painted world: `make_plate.py` builds the stadium and grass from our own keyframes; bodies get rim light, core shadow, hatching and cloth creases (`shade`, `crease`).
+- Draw the stands on a half-size layer and blur once. A blur filter on every small `drawImage` made one frame take seconds.
+- With a yawed camera a ball deep in the net can look wide of the post: check the ball's place on screen, not only in metres.
+- `range_render.js` end frame is exclusive.
