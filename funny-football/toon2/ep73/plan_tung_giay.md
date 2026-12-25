@@ -11,10 +11,10 @@ Câu chuyện trong một câu: họ lấy mất giày của Messi, anh ấy v�
 | 10,0-13,4 | Chiếc giày bị giẫm văng ra | Bóng đế giày Marcelo, dây đứt, bay chậm | "Plan three... me?!" "NO!" "Leo?" |
 | 13,4-16,6 | Messi vẫn chạy, một tất một giày | Góc nhìn của giày, rồi Messi chạy to cả người | "Oh, his boot's come off!" |
 | 16,6-17,2 | Chân trái VẪN còn giày | Cận giày, nhãn LEFT BOOT | "My turn." |
-| 17,2-18,4 | Đứng trụ bằng tất, chuyền bằng chân trái | CHẬM, tất cắm xuống cỏ, chân trái chuyền | lặng |
-| 18,4-20,0 | Kiến tạo thành bàn | Bóng vào lưới, 0-3. Chữ 1 BOOT. 1 ASSIST. | "GOAL!" |
-| 20,0-21,2 | Thở, cười | Im. Ngón chân ngọ nguậy trong tất | |
-| 21,2-23,5 | Vì sao: họ lấy nhầm chiếc | Đôi tay áo trắng cầm giày phải. Hai nhãn: RIGHT BOOT: OFF, LEFT BOOT: ON | "Sir... he's left-footed." |
+| 17,2-18,7 | Đứng trụ bằng tất, chuyền bằng chân trái | CHẬM, tất cắm xuống cỏ, chân trái chuyền | lặng |
+| 18,7-20,2 | Kiến tạo thành bàn | Bóng vào lưới, 0-3. Chữ 1 BOOT. 1 ASSIST. | "GOAL!" |
+| 20,2-21,2 | Thở, cười | Im. Ngón chân ngọ nguậy trong tất | |
+| 21,2-23,5 | Vì sao: họ lấy nhầm chiếc | Đôi tay áo trắng cầm giày phải. Hai nhãn: RIGHT BOOT: OFF, LEFT BOOT: ON. Dấu "WRONG BOOT!" sau chữ left-footed | "Sir... he's left-footed." |
 | 23,5-25,8 | Giày phải buồn | Giày phải xịu xuống | "I was just... decoration." |
 | 25,8-27,0 | Câu đáp, mời trả lời | Giày trái cười nửa miệng, bảng hiện PLAN 4: ? Nối về giây 0,1 | "Speak for yourself." |
 

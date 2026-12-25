@@ -2,7 +2,7 @@
  "ep": 73,
  "title": "ONE BOOT. ONE ASSIST.",
  "dur": 27.0,
- "status": "v9.2 LOCKED; audio/v9/lens.json has the real times and wins",
+ "status": "v9.3; test scene 10.6 s, film still 27 s; audio/v9/lens.json has the real times",
  "lines": [
   {
    "id": "c0",
@@ -81,7 +81,7 @@
    "id": "c1b",
    "who": "commentator",
    "text": "GOAL!",
-   "t": 18.45,
+   "t": 19.1,
    "max": 0.8,
    "caption": "1 BOOT. 1 ASSIST."
   },
@@ -91,7 +91,8 @@
    "text": "Sir... he's left-footed.",
    "t": 21.3,
    "max": 2.1,
-   "caption": "SIR... HE'S LEFT-FOOTED."
+   "caption": "SIR... HE'S LEFT-FOOTED.",
+   "caption_extra": "WRONG BOOT! stamp right after left-footed"
   },
   {
    "id": "b6",
@@ -108,7 +109,8 @@
    "t": 25.5,
    "max": 1.45,
    "caption": "SPEAK FOR YOURSELF.",
-   "style": "recorded; last word of the film"
+   "style": "recorded; last word of the film",
+   "caption_extra": "LEFT BOOT tag again"
   }
  ],
  "cues": [
@@ -145,16 +147,21 @@
   {
    "id": "test_scene",
    "t": 10.0,
-   "what": "10 s"
+   "what": "10.6 s"
+  },
+  {
+   "id": "touch",
+   "t": 17.9,
+   "what": "left-foot pass; near silence 17.1-17.9"
   },
   {
    "id": "goal3",
-   "t": 18.45,
+   "t": 19.05,
    "what": "0-3"
   },
   {
    "id": "silence",
-   "t": 20.0,
+   "t": 20.6,
    "what": "toes wiggle in the sock"
   },
   {
@@ -181,7 +188,7 @@
  },
  "test_scene": {
   "offset_in_film": 10.0,
-  "dur": 10.0
+  "dur": 10.6
  },
  "dropped": [
   "fan",
