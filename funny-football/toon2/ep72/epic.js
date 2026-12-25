@@ -64,13 +64,13 @@ const VCAM = u => vol.draw(3.095 + u * .75, makeCam({ ax: 2.45, az: 0, dist: ler
 const flyCam = u => { const w = vol.warp(slow(u, [[0, 3.13], [.08, 3.22], [.75, 3.80]])), q = clamp((w - 2.6) / .48); return makeCam({ ax: lerp(-5.1, 2.9, q), az: lerp(-11, -.6, q), dist: lerp(6.2, 5.2, q), y: 1.0, cy: 1130, wild: .5 }); };
 const CLOCKU = u => { const q = k01(u, .15, 1.5); eng('e2', u, 1.9, [540, 900, 1.08], [540, 790, 1.36], [1.6 * Math.sin(u * 55) * q, 18 * eIO(q), 0], () => plaque(u, 'ARGENTINA')); { const y = 640 + 260 * ((u * .8) % 1) ** 2; if (u > .3) { ctx.save(); drop(320, y, 15, 0, 1); ctx.restore(); } } };
 // ---- thumbnail (first 0.1 s, also exported as the cover): his face, and the leg that stopped him
-const wedge = (up, fn) => { ctx.save(); ctx.beginPath(); if (up) { ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, 960); ctx.lineTo(0, 1160); } else { ctx.moveTo(0, 1160); ctx.lineTo(W, 960); ctx.lineTo(W, H); ctx.lineTo(0, H); } ctx.clip(); fn(); ctx.restore(); };
+const wedge = (up, fn) => { ctx.save(); ctx.beginPath(); if (up) { ctx.moveTo(0, 0); ctx.lineTo(W, 0); ctx.lineTo(W, 1045); ctx.lineTo(0, 1245); } else { ctx.moveTo(0, 1245); ctx.lineTo(W, 1045); ctx.lineTo(W, H); ctx.lineTo(0, H); } ctx.clip(); fn(); ctx.restore(); };
 const big = (s, x, y, z, col, rot = -.06) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = z + 'px Bangers'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = z * .24; ctx.strokeStyle = INK; ctx.strokeText(s, 0, 0); ctx.lineWidth = z * .10; ctx.strokeStyle = '#fff'; ctx.strokeText(s, 0, 0); ctx.fillStyle = col; ctx.fillText(s, 0, 0); ctx.restore(); };
 function thumb() { NOW.t = 1.3;
-  photoInit(); wedge(1, () => { ctx.save(); ctx.translate(-30, -590); ctx.scale(1.12, 1.12); kface(.2); ctx.restore(); const g = ctx.createLinearGradient(0, 500, 0, 1060); g.addColorStop(0, 'rgba(255,90,10,0)'); g.addColorStop(1, 'rgba(255,90,10,.45)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 1060); embers(1.3, 1, 80); });
-  wedge(0, () => { ctx.save(); ctx.translate(0, 370); view('s3', 640, 1190, 1.42); ctx.restore(); blast(800, 1560, .16); });
-  ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 34; ctx.beginPath(); ctx.moveTo(-40, 1167); ctx.lineTo(W + 40, 953); ctx.stroke(); ctx.strokeStyle = '#ffd95e'; ctx.lineWidth = 16; ctx.stroke(); ctx.restore();
-  big('ONE KICK', 540, 955, 230, '#ffd95e', -.1835); big('NO CUP', 540, 1225, 290, '#ff3b30', -.1835); }
+  photoInit(); wedge(1, () => { ctx.save(); ctx.translate(0, -470); ctx.scale(.92, .92); kface(.2); ctx.restore(); ctx.drawImage(ctx.canvas, 936, 0, 54, 1300, 936, 0, 146, 1300); const g = ctx.createLinearGradient(0, 500, 0, 1300); g.addColorStop(0, 'rgba(255,90,10,0)'); g.addColorStop(1, 'rgba(255,90,10,.45)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, 1300); embers(1.3, 1, 80); });
+  wedge(0, () => { ctx.save(); ctx.translate(0, 440); view('s3', 640, 1190, 1.42); ctx.restore(); blast(800, 1560, .16); });
+  ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 34; ctx.beginPath(); ctx.moveTo(-40, 1252); ctx.lineTo(W + 40, 1038); ctx.stroke(); ctx.strokeStyle = '#ffd95e'; ctx.lineWidth = 16; ctx.stroke(); ctx.restore();
+  big('ONE KICK', 540, 1050, 215, '#ffd95e', -.1835); big('NO CUP', 540, 1300, 270, '#ff3b30', -.1835); }
 const SHOTS = [
  at('THUMB', () => thumb()),
  at('RUNH', u => { run123(u * .62); hush(.3); }),

@@ -9,7 +9,11 @@ from mix import Desk
 from fx2 import Mix2
 # ---------- timeline: read from tl5.js, the file the picture uses
 import json, re
-_tl = json.loads(re.search(r'TL = (\[.*?\]);', open(os.path.join(H, 'tl5.js')).read(), re.S).group(1)); T, _t = {}, 0
+SHORT = os.environ.get('CUT') == 'short'; TLF = 'tl5s.js' if SHORT else 'tl5.js'   # CUT=short: the 50 s cut; shots it leaves out sit at FAR and stay silent
+FAR = 1e6
+class Shots(dict):
+    def __missing__(self, k): return FAR
+_tl = json.loads(re.search(r'TL = (\[.*?\]);', open(os.path.join(H, TLF)).read(), re.S).group(1)); T, _t = Shots(), 0
 for _k, _d in _tl: T[_k] = round(_t, 3); _t += _d
 IN = T['NETM'] + .46   # Montiel's ball hits the net
 D = T['END']; N = int(D * SR); k_ = np.arange(N) / SR
@@ -19,20 +23,26 @@ def el(name, tempo=1.0):
     af = ['-af', f'atempo={tempo:.3f}'] if abs(tempo - 1) > .005 else []
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(EL, name), *af, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).astype(float)
-NAR = json.loads(re.search(r'NAR = (\[.*?\]);', open(os.path.join(H, 'tl5.js')).read(), re.S).group(1)); NARD = json.loads(re.search(r'NARD = (\{.*\});', open(os.path.join(H, 'nar.js')).read()).group(1))
+NAR = json.loads(re.search(r'NAR = (\[.*?\]);', open(os.path.join(H, TLF)).read(), re.S).group(1)); NARD = json.loads(re.search(r'NARD = (\{.*\});', open(os.path.join(H, 'nar.js')).read()).group(1))
 # ---------- music: dark score under the hook, tango for the recap, a false choir for the dream, silence for the leg, the real anthem for the winner
 beat, score = el('ep72/tango_chase_34s.mp3'), el('ep70/score_70s.mp3'); stems = {k: np.zeros(N) for k in ('lead', 'drums', 'bass')}
 def lay(x, src, t0, t1, g, fi=.02, fo=.12):
+    if t0 >= D: return
     n = int((t1 - t0) * SR); y = x[int(src * SR): int(src * SR) + n].copy(); n = len(y); e = np.minimum(1, np.arange(n) / (fi * SR)) * np.minimum(1, (n - np.arange(n)) / (fo * SR)); stems['lead'][int(t0 * SR): int(t0 * SR) + n] += y * e * g
 ant = el('ep70/anthem_35s.mp3')
-lay(score, 10.0, 0, T['HANG'] + 1.2, .55, .01, .03); lay(beat, 0, T['G23'], T['PEN'] + .1, .62); lay(beat, T['PEN'] - T['G23'], T['PEN'] + .1, T['CLOCK'], .55); lay(beat, T['NOD'] - T['G23'], T['NOD'], T['WIND'], .8, .05, .25)
-lay(beat, 15.0, T['ROAR'], T['WEEP'], .75, .02, .3); lay(beat, 15.0 + T['WEEP'] - T['ROAR'], T['WEEP'], T['RUN'] + .1, .5, .3, .2)
+lay(score, 10.0, 0, T['HANG'] + 1.2, .55, .01, .03)
+if SHORT: lay(beat, 0, T['G23'], T['CLOCK'], .62); lay(beat, 15.0, T['NET81'] + .1, T['RUN'] + .1, .75, .02, .3)
+else:
+    lay(beat, 0, T['G23'], T['PEN'] + .1, .62); lay(beat, T['PEN'] - T['G23'], T['PEN'] + .1, T['CLOCK'], .55); lay(beat, T['NOD'] - T['G23'], T['NOD'], T['WIND'], .8, .05, .25)
+    lay(beat, 15.0, T['ROAR'], T['WEEP'], .75, .02, .3); lay(beat, 15.0 + T['WEEP'] - T['ROAR'], T['WEEP'], T['RUN'] + .1, .5, .3, .2)
 lay(score, 47.2 - (T['DNET'] + .3 - T['PHOTO']), T['PHOTO'], T['GLITCH'] + .1, .75, .5, .02)   # builds under the run and bursts on the goal that never was
-lay(score, 2.0, T['LEG'], T['PENS'], .8, .2, .3); lay(beat, 5.0, T['PENS'], T['MONT'], .6, .05, .3)
-lay(ant, 20.9, IN, T['LAST'] + .4, 1.1, .02, .8); lay(score, 58.0, T['Q'], D, .7, .05, .5)
+lay(score, 2.0, T['LEG'], T['MONT'] if SHORT else T['PENS'], .8, .2, .3)
+if not SHORT: lay(beat, 5.0, T['PENS'], T['MONT'], .6, .05, .3)
+lay(ant, 20.9, IN, (T['Q'] if SHORT else T['LAST']) + .4, 1.1, .02, .8); lay(score, 58.0, T['Q'], D, .7, .05, .5)
 G = [(0, 1), (D, 1)]
 stems['lead'] *= np.interp(k_, [g[0] for g in G], [g[1] for g in G])
-def F(x, t, pan=0, g=1.0, rev=.1): m.put(m.fx, np.asarray(x, float), t, g, pan, rev)
+def F(x, t, pan=0, g=1.0, rev=.1):
+    if t < D and len(x): m.put(m.fx, np.asarray(x, float), t, g, pan, rev)
 def tt(d): return np.arange(max(1, int(d * SR))) / SR
 def noise(d): return r.standard_normal(len(tt(d)))
 def cut(name, a, b, fade=.15): x = el(name)[int(a * SR): int(b * SR)].copy(); n = int(fade * SR); x[-n:] *= np.linspace(1, 0, n); return x
@@ -51,19 +61,20 @@ def lub(t, g=.8):   # lub-dub: low thumps with enough 110-220 Hz to be heard on 
 def hb(t0, t1, per, g=.8):   # heartbeat, slowing or not
     t = t0
     while t < t1 - .25: lub(t, g); t += per
-def bed(t0, t1, g=.26): F(cut('ep70/crowd_tense.mp3', t0 % 5, t0 % 5 + (t1 - t0), min(.4, (t1 - t0) / 3)), t0, 0, g, .2)
+def bed(t0, t1, g=.26):
+    if t0 < D: F(cut('ep70/crowd_tense.mp3', t0 % 5, t0 % 5 + (t1 - t0), min(.4, (t1 - t0) / 3)), t0, 0, g, .2)
 def fire(t, d, g=.35): F(cut('fire_ball_whoosh.mp3', .45, .45 + d, d * .4), t, 0, g, .15)
 def blast(t, big=1.0): m.sub_boom(t, .5 * big); m.boom(t + .01, .35 * big); F(cut('ep70/trailer_boom.mp3', 0, 1.8, .9), t, 0, .42 * big, .25); F(cut('goal_roar.mp3', 0, 3.0, 1.2), t + .05, 0, .62 * big, .3); F(cut('fireworks_stadium.mp3', 0, 1.6, .7), t + .1, 0, .25 * big, .3)
 CUES = [
  (0.0, 'hook: hit', lambda t: [m.sub_boom(t, .4), F(cut('ep70/trailer_boom.mp3', 0, 1.6, .8), t, 0, .35, .2), bed(0, T['HANG'] + 1.2, .22)]),
- (T['OVER'], 'hook: heartbeat', lambda t: hb(t, T['HANG'] + 1.0, .8, .75)),
+ (min(T['OVER'], T['HANG']) if not SHORT else T['RUNH'] + .3, 'hook: heartbeat', lambda t: hb(t, T['HANG'] + 1.0, .8, .75)),
  (T['HANG'] + .14, 'hook: strike', lambda t: m.smack(t, .5)),
  (T['HANG'] + 1.2, 'shutter click: the frame', lambda t: [m.smack(t, .5), F(bp(noise(.05), 2000, 9000) * np.exp(-tt(.05) * 60), t, 0, .5, .1), F(bp(noise(.05), 1500, 7000) * np.exp(-tt(.05) * 70), t + .09, 0, .4, .1), m.sub_boom(t, .3)]),
  (T['REW'], 'rewind: scratch', lambda t: [F(cut('record_scratch_stop.mp3', 0, .8, .1), t, 0, .45, .05), m.whoosh(t + .1, .6, .25, True, 0)]),
  (T['G23'], 'stadium bed', lambda t: [bed(T['G23'], T['DONE']), bed(T['NOD'], T['WIND'])]),
  (T['G23'] + .35, 'messi 23: strike', lambda t: [m.smack(t, .55), F(cut('goal_roar.mp3', 0, 1.3, .5), t + .1, 0, .34, .3)]),
  (T['G36'] + .3, 'di maria 36: strike', lambda t: [m.smack(t, .7), F(cut('goal_roar.mp3', .2, 1.5, .5), t + .1, 0, .34, .3)]),
- (T['DONE'], 'hammer: engraving', lambda t: HAM(t, T['PEN'] - .1)),
+ (T['DONE'], 'hammer: engraving', lambda t: HAM(t, min(T['PEN'], T['NET80']) - .1)),
  (T['PEN'], 'penalty whistle', lambda t: F(cut('ref_whistle_long.mp3', 0, .7), t, 0, .35, .3)),
  (T['PEN'] + .98, 'penalty strike', lambda t: m.smack(t, .65)),
  (T['NET80'] + .34, 'GOAL 2-1', lambda t: goal(t, .85)),
@@ -132,15 +143,15 @@ NARR = [
  (at('NET81', .12), at('ROAR', .2), "Goal!", RG + '/b', [(2.37, 3.48)], 1.0),
  (at('ROAR', .25), at('RUB', .1), "Mbappé has broken Argentina!", RG + '/b', [(6.3, 8.45)], 1.3),
  (at('RUB', .12), at('EXT', .05), "Rub it out!", W + '/w05', [(1.0, 2.06)], 1.1),
- (at('NET118', -.12), at('NET118', .6), "No!", W + '/w07', [(.05, .8)], 1.0),
- (at('NET118', .6), at('WEEP', .3), "Mbappé! A hat-trick!", W + '/w07', [(.84, 2.76)], 1.15),
+ (at('NET118', .16 if SHORT else -.12), at('NET118', .82 if SHORT else .6), "No!", W + '/w07', [(.05, .8)], 1.0),
+ (at('NET118', .6) if not SHORT else FAR, at('WEEP', .3), "Mbappé! A hat-trick!", W + '/w07', [(.84, 2.76)], 1.15),
  (at('WEEP', .15), at('RUN', .03), "Somebody get that keeper a towel!", RG + '/b', [(8.55, 11.05)], 1.25),
  (at('SAVE', .3), at('LEG', .1), "What a save!", W + '/w08', [(2.75, 4.24)], 1.0),
  (at('COS', .1), at('THROW', .15), "The keeper saves one,", W + '/w09', [(1.02, 2.34)], 1.15),
  (at('THROW', .18), at('MONT', .1), "then throws the ball away!", W + '/w09', [(2.36, 4.18)], 1.25),
- (at('MONT', .3), at('MONT', 1.6), "Montiel...", W + '/w10', [(0, 1.04)], 1.0),
+ (at('MONT', .3) if not SHORT else FAR, at('MONT', 1.6), "Montiel...", W + '/w10', [(0, 1.04)], 1.0),
  (at('NETM', .55), at('SHIRT', .28), "scores!", W + '/w10', [(1.03, 2.0)], 1.0),
- (at('SHIRT', .28), at('LIFT', 1.7), "Argentina are world champions!", W + '/w10', [(2.1, 4.6)], 1.0),
+ (at('SHIRT', .28), at('LIFT', 1.62), "Argentina are world champions!", W + '/w10', [(2.1, 4.6)], 1.0),
  (at('KISS', .25), at('CUT', .05), "After thirty-six years...", W + '/w11', [(.05, 2.05)], 1.0),
  (at('CUT', .06), at('LAST', .1), "you can engrave it now.", W + '/w11', [(2.4, 3.75)], 1.0),
 ]
@@ -156,9 +167,10 @@ NARX = []   # the narrator: low, close and calm against the shouting commentator
 for n_, k0, d0 in NAR:
     x = el(f'ep72/nar/{n_}.mp3'); x = hp(x, 70) if 'hp' in globals() else x; NARX.append((T[k0] + d0, x / np.abs(x).max() * .9)); CUES.append((T[k0] + d0, 'narrator ' + n_, None))
 for t0, tmax, line, take, parts, sp in NARR:
+    if t0 >= D: continue
     NX.append((t0, el_line(t0, tmax, line, take, parts, sp))); CUES.append((t0, 'commentator ' + ' '.join(line.lower().split()[:2]), None))
 for t0, kind, fn in sorted(CUES, key=lambda c: c[0]):
-    if fn: fn(t0)
+    if fn and t0 < D: fn(t0)
 m.cta(D - 2.4)
 assert not LATE, LATE
 # =====================================================================  DESK

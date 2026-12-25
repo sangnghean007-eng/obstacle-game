@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>THE ENGRAVER, full match</title><style>@font-face{font-family:Bangers;src:url(../fonts/bangers.woff2)}html,body{margin:0;background:#000}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../cta2.js"></script><script src="anim/index.js"></script><script src="../goal.js"></script><script src="../cast/r72/body/parts.js"></script>
+<script>window.BODY_SETS = ["s_", "r_", "a_", "g_", "y_"]; window.CARIC = {}; for (const n of ["mb_deadpan", "mb_laugh", "em_cry", "em_smug", "em_scream", "em_angry", "em_shock", "big_em_cry", "big_em_scream", "sd_mb_ahead", "sd_mb_up", "sd_mb_down", "sd_mb_strike", "sd_mb_hope", "sd_mb_joy", "sd_messi_ball", "sd_messi_shock", "sd_messi_joy", "sd_coman", "sd_rabiot", "sd_thuram", "sd_romero", "sd_dimaria", "sd_kolo", "sd_lloris", "sd_montiel", "sd_tchou", "big_sd_mb_ahead", "big_sd_mb_up", "big_sd_mb_down", "big_sd_mb_joy", "big_sd_mb_strike", "big_sd_kolo"]) CARIC[n] = "cast/r72/caric/" + n + ".png";</script>
+<script src="../cast/r72/caric/nsk.js"></script><script src="../cast/r72/caric/side.js"></script><script src="../cast/r72/body/skins.js"></script><script src="../rig3.js"></script>
+<script src="tl5.js"></script><script src="nar.js"></script><script>NAR.find(n => n[0] === "n12")[1] = "MONT";</script>
+<script>
+// v4 (owner on v3: the last-second miss is what is worth watching, told by a gripping voice; never a flat retelling). v3 (owner on v2: too fast, only recounting, not enough stillness, explosion and variety): fewer beats, three big moments with silence before each blast. Shots in epic.js.
+// Ep72 full match (owner on the 81' scene, 25 Dec 2026: "cũng ổn rồi đấy"; then "hãy xem những kênh và video nổi bật và học hỏi làm").
+// Argentina 3-3 France (4-2 pens), Lusail, 18 Dec 2022. REAL (facts.md): goals, minutes, scorers, sides of the penalties, Martinez's leg save at 120+3, the ball thrown away. INVENTED: the engraver.
+// Learned from the hits: open on a face, about 1.6 s per shot, a reaction after every play, one running gag (the engraver), end on the trophy; 30 s because this channel loses viewers after 28.
+const ctx = document.getElementById('c').getContext('2d'), R = RIG3(ctx, '../'), W = 1080, H = 1920; window.ctx = ctx;
+const { IM, HEAD, SK, HAIR, clamp, lerp, sm, seg, eOut, eIn, key, mixv, rnd, D, makeCam, stadium: stadium0, fig, ik, runPose, toA, blend, swap, kick, behind, dive, fly, netDrop, ballDraw, drawBall, turf, order, fore, LEG1, LEG2 } = R, INK = '#17100c';
+const FONT = '"Bangers","Impact",sans-serif', GOLD = '#ffcf3a', SKY = '#3f8fd0', NAVY = '#0f1f4d', RED = '#e0322a';
+const eIO = sm, eBack = k => { k = clamp(k); const c = 1.7; return 1 + (c + 1) * (k - 1) ** 3 + c * (k - 1) ** 2; }, k01 = (t, a, b) => clamp((t - a) / (b - a)), decay = (t, a, f = 9, d = 6) => t >= a ? Math.exp(-(t - a) * d) * Math.sin((t - a) * f * 6.2832) : 0;
+const stadium = (cam, t, b) => { stadium0(cam, t, b); if (window.STANDS) window.STANDS(cam, t); };
+// anything epic.js wants burning in the stands is drawn behind the players
+window.T = T; window.DURATION = T.END;
+</script><script src="acts.js"></script><script src="engraver.js"></script><script src="full.js"></script><script src="epic.js"></script><script>CAP.splice(CAP.findIndex(c => c[2] === "SCORE = CHAMPIONS"), 1);</script>
+</body></html>

@@ -261,3 +261,4 @@ Owner on v3: nothing holds the viewer; first 0.1 s must be the thumbnail; the mi
 - **Fake-out:** show what would have happened (France win, the engraver carves FRANCE), then tear it away. Label it "WHAT IF" and say "That's the dream" at once, so nobody takes it as fact.
 - **Two voices:** a low, calm narrator who asks and promises, against the shouting commentator. Narrator is free: Kokoro multi-lang v1.0 (Apache 2.0, voice bm_george) through sherpa_onnx, `ep72/narrate.py`; names and contractions need FIX entries, and every line goes through speech recognition.
 - Subtitles of the narrator are the only text on screen while he speaks; no caption or number on top.
+- **Short cut from finished frames** (25 Dec 2026): `ep72/tl5s.js` lists the shots kept, `short.py` picks their v4 frames, `CUT=short python3 audio5.py` rebuilds the sound; only changed shots are rendered again (`scene5s.html`). The thumbnail text must never cover the mouth.
