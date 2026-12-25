@@ -40,7 +40,7 @@ CUES = [
  (0.0, 'hook: trailer boom', lambda t: F(cut('ep70/trailer_boom.mp3', 0, .9, .4), t, 0, .32, .15)),
  (0.0, 'stadium bed', lambda t: [F(cut('ep70/crowd_tense.mp3', 0, 6, .5), t + a, 0, .28, .2) for a in (0, 5.6, 11.2)]),
  (T['G23'] + .2, 'messi 23: strike', lambda t: [m.smack(t, .5), F(cut('goal_roar.mp3', 0, .9, .4), t + .1, 0, .3, .3)]),
- (T['G36'] + .2, 'di maria 36: strike', lambda t: [m.smack(t, .5), F(cut('goal_roar.mp3', .2, 1.1, .4), t + .1, 0, .3, .3)]),
+ (T['G36'] + .2, 'di maria 36: strike', lambda t: [m.smack(t, .7), F(cut('goal_roar.mp3', .2, 1.1, .4), t + .1, 0, .3, .3)]),
  (T['DONE'] + .05, 'DONE: coin', lambda t: m.xylo_rise(t, .14)),
  (T['PEN'], 'penalty whistle', lambda t: F(cut('ref_whistle_long.mp3', 0, .6), t, 0, .38, .2)),
  (T['PEN'] + .98, 'penalty strike', lambda t: m.smack(t, .6)),
@@ -56,7 +56,7 @@ CUES = [
  (T['EXT'] + .28, '108: poke', lambda t: m.smack(t, .5)),
  (T['EXT'] + .5, 'GOAL 3-2', lambda t: goal(t, .6)),
  (T['AGAIN'], 'hammer: engraving again', lambda t: HAM(t, T['G118'])),
- (T['G118'] + .52, '118 strike', lambda t: m.smack(t, .6)),
+ (T['G118'] + .52, '118 strike', lambda t: [m.smack(t, .85), m.thump(t, .4)]),
  (T['NET118'] + .24, 'GOAL 3-3', lambda t: goal(t, 1.0)),
  (T['WEEP'], 'keeper cries', lambda t: m.crowd(t, 'cry', .65, .08, 0)),
  (T['RUN'], 'one on one: crowd gasp', lambda t: m.crowd(t, 'gasp', .8, .04, 0)),
@@ -81,6 +81,7 @@ CUES = [
  (T['Q'], 'question: whoosh', lambda t: m.whoosh(t, .3, .12, False, 0)),
  (T['Q'] + .1, 'card A pop', lambda t: m.pop(t, .16)),
  (T['Q'] + .97, 'card B pop', lambda t: m.pop(t, .16)),
+ (T['Q'] + 1.25, 'three goals pop in', lambda t: [m.pop(t + i * .2, .15) for i in range(3)]),
 ]
 VOICE_LINES = []
 # which file, which pieces of it are kept (seconds), speed (pitch kept, never above 1.3)

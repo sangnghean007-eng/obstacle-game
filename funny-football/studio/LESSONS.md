@@ -240,3 +240,6 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - cue: the thrown ball floated away from the glove. lesson: a held ball reads its position from the rig (`man(...).AR[0][2]`), and the throw starts from the hand's real position. confidence: H
 - cue: the front-facing `em_angry` head stared at the camera again. lesson: in match shots use only side heads. confidence: H
 - cue: recorded lines ran long at 1.3x. lesson: trim silence at both ends of each kept piece before speeding up (audio4.py `el_line`). confidence: H
+- cue: owner on the first full cut: "bạn thật sự thấy đạt chưa". lesson: say the weak points when sending, not after being asked; seven kicks from one side camera look like one clip repeated. Give each kick its own camera (`FARS`, `LOWC`, `LOWF`, `BOOTC`, behind the net with `yaw: 180` in full.js). confidence: H
+- cue: every shake ended with a 1.2% zoom snap. lesson: tie the shake zoom to its decay; run `toon2/jumpcheck.py` on the frames before sending. confidence: H
+- cue: things held in a fist look glued on. lesson: draw the object, then redraw the same hand on top through a small round clip (trophy in `lift`). confidence: H
