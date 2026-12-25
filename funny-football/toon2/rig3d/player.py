@@ -1,4 +1,4 @@
-import bpy, numpy as np, math
+import bpy, numpy as np, math, os
 from mathutils import Matrix, Vector
 from look import *; from body import HS, HEAD0, BONES, J; import pose
 from sdf import ss, noise
@@ -9,7 +9,7 @@ def cloth(name, img, rough=.62):
     uv = N.new('ShaderNodeUVMap'); w = N.new('ShaderNodeTexNoise'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (420, 210, 1); L.new(uv.outputs[0], mp.inputs[0]); L.new(mp.outputs[0], w.inputs['Vector']); w.inputs['Scale'].default_value = 1; bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = .12; bp.inputs['Distance'].default_value = .002; L.new(w.outputs[0], bp.inputs['Height']); L.new(bp.outputs[0], b.inputs['Normal']); return m
 class Player:
     def __init__(s, name, head, team, keeper=False, sweat=.35):
-        d = np.load(f'{A}/{"gk" if keeper else "body"}.npz'); s.d = {k: d[k] for k in d.files}; s.team = team; c = COL[team]; s.o = {}; s.name = name; s.v0 = {}
+        d = np.load(os.environ.get('BODY') or f'{A}/{"gk" if keeper else "body"}.npz'); s.d = {k: d[k] for k in d.files}; s.team = team; c = COL[team]; s.o = {}; s.name = name; s.v0 = {}
         hd = np.load(f'{A}/h/{head}.npz'); sk = hd['c'][hd['v'][:, 2] < -1.3].mean(0)
         def col(n):
             v = s.d[n + '_v']

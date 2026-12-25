@@ -2,8 +2,8 @@
 import sys, os, math, subprocess, numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont
 D, OUT = sys.argv[1:3]; ST = [float(x) for x in sys.argv[3:]]; HERE = os.path.dirname(os.path.abspath(__file__)); W, H, FPS = 1080, 1920, 30
-SEQ = [('s4', 78)] * 3 + [('s1', f) for f in range(50)] + [('s2', f) for f in range(89)] + [('s3', f) for f in range(58)] + [('s4', f) for f in range(84)]
-at = lambda s, f: (3 + sum(n for k, n in (('s1', 50), ('s2', 89), ('s3', 58), ('s4', 84)) if k < s) + f) / FPS
+SEQ = [('s4', 72)] * 3 + [('s1', f) for f in range(50)] + [('s2', f) for f in range(87)] + [('s3', f) for f in range(58)] + [('s4', f) for f in range(84)]
+at = lambda s, f: (3 + sum(n for k, n in (('s1', 50), ('s2', 87), ('s3', 58), ('s4', 84)) if k < s) + f) / FPS
 HIT, HAND, NET, END = at('s2', 70), at('s3', 31), at('s3', 40), len(SEQ) / FPS
 font = lambda z: ImageFont.truetype(HERE + '/../fonts/bangers.woff2', z)
 def layer(f): im = Image.new('RGBA', (W, H)); f(ImageDraw.Draw(im)); a = np.asarray(im).copy(); ys = np.where(a[..., 3].any(1))[0]; return a[ys[0]:ys[-1] + 1], ys[0]

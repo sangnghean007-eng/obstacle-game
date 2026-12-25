@@ -5,6 +5,7 @@ from sdf import *
 J = dict(pel=(0, 0, .86), bel=(0, 0, .98), che=(0, .0, 1.12), nec=(0, .025, 1.40), sho=(.185, .015, 1.325), elb=(.40, .035, 1.13), wri=(.585, .0, .945), hip=(.095, 0, .84), kne=(.125, -.012, .465), ank=(.145, .025, .085), toe=(.155, -.12, .03))
 J = {k: np.array(v, F) for k, v in J.items()}
 BONES = ['pel', 'bel', 'che', 'hea'] + [b + s for s in 'LR' for b in ('ua', 'fa', 'ha', 'th', 'sh', 'fo')]
+LO, HI = map(float, __import__("os").environ.get("SLEEVE", ".108 .155").split())   # how far from the arm the cloth still follows it
 HS = .245                                    # head units -> metres
 HEAD0 = np.array([0, -.012, 1.40 + 1.20 * HS], F)   # head origin in the rest pose
 def lerp3(a, b, t): return tuple(a[i] + (b[i] - a[i]) * t for i in range(3))
@@ -59,7 +60,7 @@ def weights(v, kind):
     N = len(v); W = np.zeros((N, len(BONES)), F); I = {b: i for i, b in enumerate(BONES)}; x, y, z = v.T; ax = np.abs(x); A = np.stack([ax, y, z], 1); L = x > 0
     def cut(j, a, b, w): u = (J[b] - J[a]) / np.linalg.norm(J[b] - J[a]); return ss(-w, w, (A - J[j]) @ u)
     if kind == 'arm' or kind == 'shirt':
-        ua = (J['elb'] - J['sho']) / np.linalg.norm(J['elb'] - J['sho']); al = (A - J['sho']) @ ua; ds = np.linalg.norm(A - J['sho'] - np.maximum(al, 0)[:, None] * ua, axis=1); up = ss(-.075, .065, al) * (1 - ss(.108, .155, ds)) if kind == 'shirt' else np.ones(N, F); e = cut('elb', 'sho', 'wri', .045); h = cut('wri', 'elb', 'wri', .018) if kind == 'arm' else 0 * up
+        ua = (J['elb'] - J['sho']) / np.linalg.norm(J['elb'] - J['sho']); al = (A - J['sho']) @ ua; ds = np.linalg.norm(A - J['sho'] - np.maximum(al, 0)[:, None] * ua, axis=1); up = ss(-.075, .065, al) * (1 - ss(LO, HI, ds)) if kind == 'shirt' else np.ones(N, F); e = cut('elb', 'sho', 'wri', .045); h = cut('wri', 'elb', 'wri', .018) if kind == 'arm' else 0 * up
         for s, m in (('L', L), ('R', ~L)): W[:, I['ua' + s]] = up * (1 - e) * m; W[:, I['fa' + s]] = up * e * (1 - h) * m; W[:, I['ha' + s]] = up * e * h * m
         r = 1 - up; c = ss(.98, 1.18, z); p = 1 - ss(.86, 1.04, z); W[:, I['che']] = r * c; W[:, I['bel']] = r * (1 - c) * (1 - p); W[:, I['pel']] = r * (1 - c) * p
     else:

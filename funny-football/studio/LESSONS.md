@@ -262,3 +262,9 @@ Owner on v3: nothing holds the viewer; first 0.1 s must be the thumbnail; the mi
 - **Two voices:** a low, calm narrator who asks and promises, against the shouting commentator. Narrator is free: Kokoro multi-lang v1.0 (Apache 2.0, voice bm_george) through sherpa_onnx, `ep72/narrate.py`; names and contractions need FIX entries, and every line goes through speech recognition.
 - Subtitles of the narrator are the only text on screen while he speaks; no caption or number on top.
 - **Short cut from finished frames** (25 Dec 2026): `ep72/tl5s.js` lists the shots kept, `short.py` picks their v4 frames, `CUT=short python3 audio5.py` rebuilds the sound; only changed shots are rendered again (`scene5s.html`). The thumbnail text must never cover the mouth.
+
+## Real 3D test (toon2/rig3d, the 81' volley, 9.4 s)
+- Everything is made by code (sculpted heads, one-piece bodies, Blender Cycles), 0 credits. About 25 s a frame, so about 2 hours for 9.4 s.
+- Settle movement on small previews, run `DRY=1` (fists/elbows inside the body), then look at full-size stills for skin through the sleeves BEFORE the long render. One late sleeve fault cost a full restart.
+- `shots.py` resumes: it skips frames already on disk. Run two shots at once at most (memory).
+- Weak points: cloth is loose under the armpit with arms wide; crowd is simple; each new player needs a new head in `head.py`.
