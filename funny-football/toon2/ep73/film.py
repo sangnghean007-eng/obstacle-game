@@ -33,8 +33,8 @@ for k in B: B[k][:, int(Z * S):] = 0        # not a fade: a cut
 # ---- the freeze. First nothing (.45 s), then a ring in the ears, then only him
 t = tt(L - 1.); p = 2 * np.pi * np.cumsum(2900 * 2 ** (-t * .05)) / S; put('fx', np.sin(p) * np.interp(t, [0, .3, 1.6, t[-1]], [0, 1, .25, .12]), Z + .45, .016)
 say('leo', filt(nrm(piece('leo'), .13), 3200), Z + .6, .4)            # a boot hanging in the air, only its eyes can move
-t0, k, STEPS = RUN, 0, []
-while t0 < PLANT - .12: STEPS.append([round(t0, 3), 'sock' if k % 2 else 'boot']); (stud if k % 2 == 0 else sock)(t0, .5 + .025 * k); boom(t0, 80, 44, .05, .14); t0 += (.27 if k % 2 == 0 else .36) * (1 - .012 * k); k += 1               # it limps: the sock side is always late
+g_ = np.cumsum([0] + [(.36 if k % 2 else .27) * (1 - .012 * k) for k in range(11)]); STEPS = [[round(float(RUN + (PLANT - RUN) * x / g_[-1]), 3), 'sock' if k % 2 else 'boot'] for k, x in enumerate(g_)]      # it limps, quickens, and its 12th step is the sock that plants
+for k, (t0, f) in enumerate(STEPS[:-1]): (sock if f == 'sock' else stud)(t0, .5 + .025 * k); boom(t0, 80, 44, .05, .14)
 i, b0 = 0, RUN - .5
 while b0 < PLANT + .5: breath(b0, .3, .13, i % 2); b0 += .46; i += 1
 sl = filt(nrm(crowd[int(2 * S):int(2.6 * S)], .1), 200, 2500); st = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(S), '-ac', '1', '-i', '-', '-af', 'rubberband=tempo=.3:pitch=.62,highpass=f=120', '-f', 'f32le', '-'], input=np.concatenate([sl, nrm(tk[int(4.85 * S):int(5.4 * S)], .16)]).astype(np.float32).tobytes(), capture_output=True, check=True).stdout, np.float32).astype(float)
@@ -67,7 +67,7 @@ q2 = piece('q2'); say('q2', q2, D - .05 - len(q2) / S); t = tt(D - 21.9); put('f
 vv = np.zeros(N)
 for l in LEN.values(): vv = np.maximum(vv, np.interp(T, [l['t'] - .1, l['t'], l['t'] + l['len'], l['t'] + l['len'] + .15], [0, 1, 1, 0], left=0, right=0))
 y = B['voice'] + B['fx'] * (1 - .35 * vv) + B['crowd'] * (1 - .6 * vv); n = int(.012 * S); y[:, -n:] *= np.linspace(1, 0, n)
-os.makedirs(OUT, exist_ok=True); json.dump({'dur': D, 'lines': LEN, 'cues': {k: (np.round(v, 3).tolist()) for k, v in dict(cut=CUT, long_ball=FLY, ball_control=4.72, race=RACE, stamp=STAMP, boot_off=POP, freeze=Z, first_step=RUN, statues=STATUES, sock_plant=PLANT, silence=HIT - .2, touch=HIT, vidal=VID, net=NET, still=STILL).items()} | {'steps': STEPS + [[round(PLANT, 3), 'sock']], 'race_steps': [round(RACE + .02 + i * .172, 3) for i in range(11)]}}, open(OUT + '/lens.json', 'w'), indent=1)
+os.makedirs(OUT, exist_ok=True); json.dump({'dur': D, 'lines': LEN, 'cues': {k: (np.round(v, 3).tolist()) for k, v in dict(cut=CUT, long_ball=FLY, ball_control=4.72, race=RACE, stamp=STAMP, boot_off=POP, freeze=Z, first_step=RUN, statues=STATUES, sock_plant=PLANT, silence=HIT - .2, touch=HIT, vidal=VID, net=NET, still=STILL).items()} | {'steps': STEPS, 'race_steps': [round(RACE + .02 + i * .172, 3) for i in range(11)]}}, open(OUT + '/lens.json', 'w'), indent=1)
 raw = y.T.astype(np.float32).tobytes(); I = ['-f', 'f32le', '-ar', str(S), '-ac', '2', '-i', '-']
 o = subprocess.run(['ffmpeg', '-hide_banner', *I, '-af', 'highpass=f=38,ebur128', '-f', 'null', '-'], input=raw, capture_output=True).stderr.decode(errors='ignore'); lu = float(o.rsplit('I:', 1)[1].split()[0])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', *I, '-af', f'highpass=f=38,volume={-13.6 - lu:.2f}dB,alimiter=limit=.84:level=0:release=60', '-ar', str(S), '-c:a', 'pcm_s16le', OUT + '/mix.wav'], input=raw, check=True); print('LUFS before gain', lu)
