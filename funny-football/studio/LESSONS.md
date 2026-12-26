@@ -131,3 +131,9 @@ Honest re-read of release/qa/final_sheet.jpg — what held it back:
 - Found by looking: Bale floating 80 px (sprite bottom padding), panels covering captions/faces, a 4.5 s frozen Bartra pose, and a callback caption ("HEADED IN THE 1-1") shown over a hands-on-head pose that contradicted it.
 - Callbacks must SHOW the remembered action (flashback leap + header + ball off the head), then cut to the present reaction.
 - A caption must never sit over a different moment ("NOW:" + "HEADED IN THE 1-1" read as one sentence) — fade one before the next.
+
+## Ep73 "ONE BOOT" (26 Dec 2026)
+- cue: before ordering any drawing of a real player | lesson: open photos taken AT that match (Getty detail pages and si.com open from the cloud) and list hair, sleeves, boots, names, numbers, crests and sponsors in facts.md first | evidence: Aleix Vidal was drawn with a big quiff although he was shaved bald; Real's numbers were drawn black although they were teal | confidence: high
+- cue: placing captions | lesson: keep every word inside y 215-1515, and x under 925 below y 980; run toon2/qa.py on the first joined cut, not on the last | evidence: nine captions sat under the Shorts/TikTok interface until the final check | confidence: high
+- cue: a hero moment with a stolen or lost object | lesson: freeze the world and leave one thing moving; cut the sound to near silence, then bring everything back on one touch | evidence: owner approved the idea ("Oke", "Làm thật đi") after rejecting a side-view run | confidence: medium until the video has view data
+- cue: the key kick | lesson: zoom into every frame of the key action; the kicking leg was an unfinished flat shape for 0.7 s | evidence: review sheet of joined cut 1 | confidence: high

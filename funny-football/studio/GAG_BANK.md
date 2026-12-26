@@ -370,3 +370,6 @@ Columns: id | gag | technique (rule-of-3, misdirection, escalation, cutaway, dea
 | U293 | The keeper's spread legs become a shop door: OPEN sign, the ball goes through, it flips to COME AGAIN with a doorbell ding (Ep64 v2) | visual pun / sound gag | XL |
 | U294 | Callback: the rule-following defender copies the winger's off-pitch run ('MY TURN.') and splats on the same invisible wall from outside: locked out (Ep64 v3) | callback / reversal | XL |
 | U295 | Bullet time 0.25x with a heartbeat on the keeper's spread legs: 'LEGS OPEN…' becomes 'SHOP'S OPEN.' (Ep64 v3) | visual pun / suspense | M |
+| U73a | The commentator is cut off mid-sentence by the frozen world ("Oh, his boot's...") and finishes it ("...come off!") only after the pass is made (Ep73) | misdirection / sound gag | XL |
+| U73b | Everyone and everything freezes, the boot too, and only the hero in one sock runs between the statues (Ep73) | escalation | XL |
+| U73c | The boot left behind tells the defender who took it: "Sir... he's left-footed." Wrong boot! (Ep73) | deadpan / twist | L |

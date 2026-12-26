@@ -86,7 +86,7 @@ OPEN: Marcelo's boot colour; Navas's shirt; how Marcelo's and Vidal's names were
 Sources: gettyimages.com detail pages with the ids above; si.com/soccer/2017/12/24 photo-barca-superstar..., /12/23 real-madrid-barcelona-clasico-messi-suarez-la-liga, 1x1-de-los-jugadores..., el-clasico-...-live-highlights, los-mejores-memes...; footyheadlines.com 2017/07 and 2016/11; elespanol.com 20171216 escalapela; wikipedia FIFA_Champions_Badge.
 
 ## Not true, exaggerated on purpose
-The whole stadium freezing while Messi runs (approved idea, 26 Dec local).
+The whole stadium freezing while Messi runs (approved idea, 26 Dec local). Asensio (20, on since 72') as one of the frozen players: he was on the pitch, his exact spot is invented.
 Talking boot; Kovacic glued to Messi; giant gloves on Carvajal; Marcelo lifting the boot like a cup (he was on the ground); silent stadium.
 
 ## Not used
