@@ -1,0 +1,324 @@
+{
+ "dur": 68.4,
+ "shots": {
+  "door": {
+   "from": 0.0,
+   "to": 3.5,
+   "len": 3.5,
+   "points": {
+    "knock": 1.31
+   }
+  },
+  "bench": {
+   "from": 3.5,
+   "to": 6.9,
+   "len": 3.4,
+   "points": {
+    "rewind": 3.42,
+    "picture_lands": 4.05,
+    "gulp_1": 4.5,
+    "gulp_2": 4.8,
+    "gulp_3": 5.1,
+    "gulp_4": 5.4,
+    "gulp_5": 5.7,
+    "bottle_empty": 6.12,
+    "knees_press": 6.42,
+    "knees_press_again": 6.68
+   }
+  },
+  "g1": {
+   "from": 6.9,
+   "to": 12.3,
+   "len": 5.4,
+   "points": {
+    "he_gets_up": 6.9,
+    "whistle": 7.02,
+    "corner": 7.77,
+    "muller_side_foot": 8.77,
+    "net": 8.97,
+    "voice": 9.14,
+    "cut_bench_he_jumps": 10.55,
+    "he_freezes": 11.35,
+    "sits": 11.85
+   }
+  },
+  "g2": {
+   "from": 12.3,
+   "to": 16.9,
+   "len": 4.6,
+   "points": {
+    "he_gets_up": 12.3,
+    "whistle": 12.42,
+    "klose_shot": 13.688,
+    "cesar_saves": 13.908,
+    "rebound": 14.308,
+    "net": 14.488,
+    "voice": 14.638,
+    "cut_bench_he_sits_AFTER_THIS_ONE": 15.65
+   }
+  },
+  "g3": {
+   "from": 16.9,
+   "to": 20.1,
+   "len": 3.2,
+   "points": {
+    "he_gets_up": 16.9,
+    "whistle": 17.02,
+    "kroos_left_foot": 18.17,
+    "net": 18.4,
+    "voice": 18.62,
+    "cut_bench_sits": 19.55
+   }
+  },
+  "g4": {
+   "from": 20.1,
+   "to": 22.8,
+   "len": 2.7,
+   "points": {
+    "he_gets_up": 20.1,
+    "whistle": 20.22,
+    "khedira_robs_fernandinho": 21.03,
+    "kroos_taps_in": 21.38,
+    "net": 21.55,
+    "voice": 21.73,
+    "drum_falls_over": 21.83
+   }
+  },
+  "g5": {
+   "from": 22.8,
+   "to": 25.8,
+   "len": 3.0,
+   "points": {
+    "he_gets_up": 22.8,
+    "whistle": 22.92,
+    "khedira": 23.971,
+    "net_tick": 24.171,
+    "voice": 24.441
+   }
+  },
+  "quiet": {
+   "from": 25.8,
+   "to": 29.2,
+   "len": 3.4,
+   "points": {
+    "sniff": 27.25,
+    "cut_his_knees_knock": 27.85,
+    "knees_go_on": 28.89
+   }
+  },
+  "sprint": {
+   "from": 29.2,
+   "to": 32.2,
+   "len": 3.0,
+   "points": {
+    "referee": 29.32,
+    "referee_goes_on": 29.76,
+    "he_runs_with_whole_tune": 30.2,
+    "toilet_door_slams": 32.04
+   }
+  },
+  "deal": {
+   "from": 32.2,
+   "to": 37.0,
+   "len": 4.8,
+   "points": {
+    "line_the_deal": 32.65,
+    "line_dont": 33.5,
+    "pen_signs_1": 33.15,
+    "pen_flies_1": 33.6,
+    "pen_signs_2": 33.95,
+    "pen_flies_2": 34.4,
+    "pen_signs_3": 34.65,
+    "pen_flies_3": 35.1,
+    "stamp": 35.65,
+    "empty_line_alone": 35.95
+   }
+  },
+  "sub": {
+   "from": 37.0,
+   "to": 42.0,
+   "len": 5.0,
+   "points": {
+    "flush": 37.0,
+    "door_bursts": 37.55,
+    "paper_sticks": 37.9,
+    "cut_to_pitch_58": 38.25,
+    "cut_to_sleepers_lullaby": 39.15,
+    "he_rushes_past": 40.55
+   }
+  },
+  "g6": {
+   "from": 42.0,
+   "to": 47.4,
+   "len": 5.4,
+   "points": {
+    "schurrle_kick": 42.95,
+    "lahm_soft_pass": 42.42,
+    "net": 43.17,
+    "voice": 43.25,
+    "brass": 43.4,
+    "knee_slide": 43.75,
+    "lahm_sinks": 45.05,
+    "muller_sinks": 45.6,
+    "loew_sinks": 46.25,
+    "hummels_sinks": 46.75
+   }
+  },
+  "mirror": {
+   "from": 47.4,
+   "to": 50.4,
+   "len": 3.0,
+   "points": {
+    "joke_1": 47.4,
+    "he_answers_1": 47.96,
+    "joke_2": 48.4,
+    "he_answers_2": 48.96,
+    "joke_3": 49.4,
+    "he_answers_3": 49.96
+   }
+  },
+  "bar": {
+   "from": 50.4,
+   "to": 56.8,
+   "len": 6.4,
+   "points": {
+    "he_waves": 50.55,
+    "muller_hides_ball": 51.15,
+    "squirts_out": 51.95,
+    "touch": 52.7,
+    "shot_total_stop": 53.15,
+    "DING": 53.5,
+    "ball_drops_in": 55.3,
+    "mullers_knees": 55.7,
+    "grin": 56.25
+   }
+  },
+  "claps": {
+   "from": 56.8,
+   "to": 60.6,
+   "len": 3.8,
+   "points": {
+    "clap_1": 56.9,
+    "clap_2": 57.42,
+    "clap_3": 57.75,
+    "clap_4": 57.95,
+    "clap_5": 58.25,
+    "all_clap": 58.4
+   }
+  },
+  "oscar": {
+   "from": 60.6,
+   "to": 64.2,
+   "len": 3.6,
+   "points": {
+    "oscar_shot": 61.35,
+    "net": 61.55,
+    "voice": 61.6,
+    "voice_small": 63.25,
+    "loew_breathes_out_THANK_YOU": 62.8
+   }
+  },
+  "paper": {
+   "from": 64.2,
+   "to": 68.4,
+   "len": 4.2,
+   "points": {
+    "finds_paper": 64.4,
+    "cut_to_empty_line": 64.85,
+    "smile_dies": 65.35,
+    "line": 65.55,
+    "slow_step": 66.88,
+    "door_shuts": 67.12,
+    "lock": 67.24,
+    "note_G": 67.55,
+    "note_B": 67.97
+   }
+  }
+ },
+ "lines": {
+  "door_0": {
+   "text": "Legend says...",
+   "t": 0.06,
+   "end": 1.19,
+   "temp": false
+  },
+  "door_1": {
+   "text": "this man missed a meeting.",
+   "t": 1.55,
+   "end": 2.9,
+   "temp": false
+  },
+  "g1_2": {
+   "text": "Müller! One-nil!",
+   "t": 9.14,
+   "end": 10.069,
+   "temp": true
+  },
+  "g2_3": {
+   "text": "Klose! Two!",
+   "t": 14.638,
+   "end": 15.427,
+   "temp": true
+  },
+  "g3_4": {
+   "text": "Kroos. Three.",
+   "t": 18.62,
+   "end": 19.406,
+   "temp": true
+  },
+  "g4_5": {
+   "text": "Kroos. Again.",
+   "t": 21.73,
+   "end": 22.677,
+   "temp": true
+  },
+  "g5_6": {
+   "text": "Khedira... five.",
+   "t": 24.441,
+   "end": 25.601,
+   "temp": true
+  },
+  "deal_7": {
+   "text": "The deal?",
+   "t": 32.65,
+   "end": 33.18,
+   "temp": false
+  },
+  "deal_8": {
+   "text": "Don't humiliate Brazil.",
+   "t": 33.5,
+   "end": 35.04,
+   "temp": false
+  },
+  "g6_9": {
+   "text": "Schürrle!",
+   "t": 43.25,
+   "end": 44.05,
+   "temp": false
+  },
+  "g6_10": {
+   "text": "Six!",
+   "t": 44.1,
+   "end": 45.01,
+   "temp": false
+  },
+  "oscar_11": {
+   "text": "GOAL! BRAZIL!",
+   "t": 61.6,
+   "end": 62.463,
+   "temp": true
+  },
+  "oscar_12": {
+   "text": "...one.",
+   "t": 63.25,
+   "end": 63.821,
+   "temp": true
+  },
+  "paper_13": {
+   "text": "Would you tell him?",
+   "t": 65.55,
+   "end": 66.32,
+   "temp": false
+  }
+ }
+}
