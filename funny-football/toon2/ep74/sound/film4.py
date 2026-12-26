@@ -141,7 +141,7 @@ squeak(X, P(k, 'kiss', 3.15), .22, True, .09); whoosh(X, P(k, 'kiss_blown', 3.37
 # 16 Oscar
 k = 'oscar'; crowd(AT[k], AT[k] + LEN[k], .5, .5); kick(X, P(k, 'oscar_shot', .75), .9); net(X, P(k, 'net', .95), .5); com(k, P(k, 'voice', 1.0), 'GOAL! BRAZIL!', .22); com(k, P(k, 'voice_small', 2.98), '...one.', .10); whoosh(X, P(k, 'loew_breathes_out_THANK_YOU', 2.62), .5, .10)
 # 17 paper, door, loop
-k = 'paper'; flap(X, P(k, 'finds_paper', .20), 3, .4); P(k, 'cut_to_empty_line', .65); pr = nar + 1.1 * filt(nar, 1100, 5000); P(k, 'smile_dies', 1.15); say(k, P(k, 'line', 1.00), 'Would you tell him?', cut(pr, 8.03, 8.8), .21)
+k = 'paper'; flap(X, P(k, 'finds_paper', .20), 3, .4); P(k, 'cut_to_empty_line', .65); n2 = rd('ep74/nar_take2.mp3'); pr = n2 + 1.1 * filt(n2, 1100, 5000); P(k, 'smile_dies', 1.15); say(k, P(k, 'line', .80), 'Would YOU have told him?', cut(pr, .13, 1.17), .21)
 for q, (h, l) in enumerate(((1.83, .12), (1.98, .14))): t = tt(l); X.put((filt(R.normal(size=len(t)), 1300, 4800) + .5 * filt(R.normal(size=len(t)), 1000, 1150)) * np.sin(np.pi * t / l) ** .5, P(k, 'dry_whistle_only_air', h), .30 - .06 * q)
 t = tt(.13); X.put(np.sin(2 * np.pi * np.cumsum(330 - 190 * np.sin(np.pi * t / .13)) / S) * np.sin(np.pi * t / .13), P(k, 'gulp', 2.10), .30)
 for h in (2.61, 2.87): X.boom(P(k, 'slow_steps_back', h), 140, 70, .035, .3); X.hiss(AT[k] + h, .008, 900, 4000, .3)

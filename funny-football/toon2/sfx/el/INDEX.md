@@ -102,6 +102,7 @@ In a scene: `spr(name, pose, x, feetY, standingHeight, {flip, rot, sq, hop, mid,
 | ep73/rb_take1, lb_take1, tr_take1 | 19 / 7 / 10 s | Ep73 cast takes: right boot (Álfwyn o7bn7T3k6h58H9hn9j3y), left boot (Posh Josh NXaTw4ifg0LAguvKuIwZ), trailer + stadium speaker (Atlas zfWx5IjUaWGWTId9hv9t); cut points in toon2/ep73/pieces.py | Ep73 |
 | ep73/c_take2.mp3 | 10.4 s | Ep73 commentator: "Remember when Messi lost his boot... and did THIS?! / Who else does this... in ONE boot?" (British Football Announcer) | question openings |
 | ep74/nar_take1.mp3 | 8.8 s | Ep74 narrator, dry (Drew lCfIptVKzlPoj4vLmTLz): "Legend says... this man missed a meeting. / Five-nil up. The deal? Don't humiliate Brazil. / Would you tell him?" | Ep74 |
+| ep74/nar_take2.mp3 | 3.3 s | Ep74 narrator (Drew): "Would YOU have told him?" twice, 0.13-1.17 (used) and 2.03-3.05 (quieter) | Ep74 |
 | ep74/com_take1-4.mp3 | 2-5 s | Ep74 stadium speaker (Stadium Stefan jAAA0nLBuXh6ITsREfNl): "SIX!" from take 1 (0.87-1.78), "Schürrle!" said the German way from take 3 (2.5-3.3); ask for foreign names inside a sentence of that language | Ep74 |
 | ep74/com_take5-6.mp3 | 13 s each | Ep74 commentator (Stadium Stefan): "Müller! One-nil! / Klose! Two! / Kroos. Three. / Kroos. Again. / Khedira... five. / GOAL! BRAZIL! / ...one."; cut points in toon2/ep74/sound/film4.py | Ep74 |
 | ep74/com_take7.mp3 | 4.5 s | the same voice, "Müller!" said the German way (3.37-4.13) | Ep74 |
