@@ -33,3 +33,5 @@ Side-view sheet by vidIQ image generation (12 credits); references are only our 
 ElevenLabs image generation. Getty Images 451867968, 451867704 and 451907688 were looked at for likeness and kit only; the photos are not stored here and appear in no video. Müller wore black/white/orange adidas Battle Pack boots, not red.
 
 Sheets C and E (Lahm, Hummels, Löw, more Müller): Getty Images 451866536, 451880870, 1037329926, 451863354 and 451871938 were looked at for likeness and kit only; not stored here, in no video. Sheet F: four invented fans, no photo used.
+
+Long cut tests (Klose, Kroos, Khedira, Özil, Fernandinho, Oscar, German substitutes): Getty Images 451864602, 451866278, 451864592, 451864892, 451868724, 451866612, 451864452, 451864960, 451868690, 451868706, 451872184 were looked at for kit, boots and hair only; not stored here, in no video.
