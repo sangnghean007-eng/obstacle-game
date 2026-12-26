@@ -24,7 +24,9 @@ say('q1', piece('q1'), .04); whoosh(2.45, .55, 500, 5000, .16, .6, -.6)
 # ---- 3-8 real time: the long ball, the race, the stamp. Louder every second
 put('fx', nrm(kick, .3), FLY - .02); boom(CUT, 130, 45, .12, .8); whoosh(FLY + .08, 1.45, 500, 3500, .16, .7, -.5); put('fx', nrm(rd('ep73/ball_touch.wav'), .22), 4.7)
 e = np.interp(T, [0, CUT - .02, CUT, RACE, 7., Z, Z + .004, D], [.35, .5, 3.6, 3.8, 4.6, 5.4, 0, 0]); B['crowd'][0] += bed * e; B['crowd'][1] += np.roll(bed, 900) * e; n = int((Z - CUT) * S); x = np.concatenate([rr] * 2)[:n]; put('crowd', x * np.linspace(.75, 1.7, n), CUT)
-for i in range(11): put('fx', nrm(bs, .2), RACE + .02 + i * .172, .4 + .02 * i, (-.35, .35)[i % 2])                       # two men, flat out
+MESSI = [round(5.02 + .22 * i, 3) for i in range(7)]; MARC = [round(5.14 + .22 * i, 3) for i in range(7)]                       # two men, flat out; Marcelo's feet fall .1 s ahead of the next of Messi's
+for i, (h, m) in enumerate(zip(MESSI, MARC)): stud(h, .42 + .03 * i); put('fx', filt(nrm(bs, .2), 1500), m - .012, .5 + .03 * i, .55); boom(m, 95, 55, .04, .12)
+stud(6.63, .7); boom(6.63, 100, 50, .06, .35)      # the boot is set down, just before the stamp
 i = 0
 while CUT + .1 + i * .165 < Z - .03: t = tt(.13); put('fx', filt(2 * (hz((38, 50, 45, 50, 41, 53, 48, 53)[i % 8]) * t % 1) - 1, 700 + 45 * i) * np.exp(-t / .055), CUT + .1 + i * .165, .10 + .004 * i, (-.3, .3)[i % 2]); i += 1
 boom(STAMP, 130, 50, .1, .9); hiss(STAMP, .03, 200, 3000, .8); put('fx', nrm(rd('ep73/boot_pop.wav')[int(.1 * S):int(.6 * S)], .16), POP)
@@ -60,8 +62,13 @@ v = piece('c_vidal'); g = piece('c_goal'); say('c_vidal', v, VID - .02); say('c_
 net = kn[int(.3 * S):int(1.1 * S)]; put('fx', nrm(net, .16) * np.linspace(1, 0, len(net)), NET); boom(NET, 110, 45, .12, .8); oo = nrm(rd('../ooh_crowd.wav'), .08); put('crowd', oo[:int(1.2 * S)] * np.linspace(1, 0, min(len(oo), int(1.2 * S))), NET + .1)        # it is an away goal: the home crowd groans
 for k, p in ((1, -.7), (2, .7), (3, -.4)): put('voice', filt(g, 2400 - 500 * k), NET + .04 + .23 * k, .22 / k, p)
 n = int(2.1 * S); x = rr[:n] * np.interp(np.arange(n) / n, [0, .15, .4, 1], [0, .9, .6, 0]); put('crowd', filt(x, 300, 2600), NET + .3, 1., -.8); put('crowd', nrm(oo, .1)[:int(1.2 * S)], NET + .55, 1., .5)      # one corner of the ground is going mad, the rest groans
-for i, h in enumerate((17.17, 17.37, 17.57)): put('fx', nrm(bs, .2), h - .012, .45, -.4 + .3 * i); hiss(h, .02, 400, 3000, .3, -.4 + .3 * i)      # Vidal runs in behind the net
-boom(17.58, 110, 60, .05, .3)                 # the ball drops out of the net
+G = dict(ball_grass=17.2, vidal_run=[16.95, 17.1, 17.25, 17.4], skid=17.5, turn=17.7, slap_left=17.86, jump=17.92, land=18.36, slap_right=18.7)
+for i, h in enumerate(G['vidal_run']): put('fx', nrm(bs, .2), h - .012, .75, -.5 + .15 * i); hiss(h, .02, 400, 3500, .5, -.5 + .15 * i)
+boom(17.2, 110, 60, .05, .35); t = tt(.5); put('fx', filt(R.normal(size=len(t)), 200, 900) * (1 + .6 * np.sin(2 * np.pi * 9 * t)) * np.exp(-t / .2), 17.24, .05, .1)      # the ball drops and rolls off
+t = tt(.2); put('fx', filt(R.normal(size=len(t)), 500, 4500) * np.interp(t, [0, .015, .1, .2], [0, 1, .6, 0]) * (.7 + .3 * np.sign(np.sin(2 * np.pi * 47 * t))), 17.5, .42, .05)      # studs tearing grass
+whoosh(17.7, .15, 700, 5000, .2, -.3, .5); whoosh(17.92, .3, 300, 2200, .1, .1, .2)
+boom(18.36, 120, 46, .1, .5); hiss(18.36, .035, 300, 2600, .75, .15); put('fx', nrm(bs, .2), 18.348, .8, .15)
+for h, g, pn in ((17.86, 1.05, -.45), (18.7, .85, .1)): hiss(h, .012, 700, 5200, .9 * g, pn); hiss(h, .04, 200, 900, .8 * g, pn); boom(h, 150, 85, .045, .45 * g)      # a glove slapped on the turf
 for h, f in ((17.65, 60), (17.92, 67)): t = tt(.35); put('fx', sum(np.sin(2 * np.pi * hz(f + o) * t) * a for o, a in ((0, 1), (12, .4), (19, .2))) * np.exp(-t / .07), h, .09)      # two captions, two notes: one boot, one assist
 # ---- 19-25 a hush: the man on the grass, the sad boot, then the question on its own. The held note comes back and runs into second 0
 from waltz import creak
@@ -80,7 +87,7 @@ for i, h in enumerate(BOOT_HOPS): put('fx', np.sin(2 * np.pi * np.cumsum(520 + 3
 vv = np.zeros(N)
 for l in LEN.values(): vv = np.maximum(vv, np.interp(T, [l['t'] - .1, l['t'], l['t'] + l['len'], l['t'] + l['len'] + .15], [0, 1, 1, 0], left=0, right=0))
 y = B['voice'] + B['fx'] * (1 - .35 * vv) + B['crowd'] * (1 - .6 * vv) * np.interp(T, [16.48, 16.56, 17.4, 17.6], [1, .72, .72, 1]); n = int(.012 * S); y[:, -n:] *= np.linspace(1, 0, n)
-os.makedirs(OUT, exist_ok=True); json.dump({'dur': D, 'lines': LEN, 'cues': {k: (np.round(v, 3).tolist()) for k, v in dict(cut=CUT, long_ball=FLY, ball_control=4.72, race=RACE, stamp=STAMP, boot_off=POP, freeze=Z, first_step=RUN, statues=STATUES, sock_plant=PLANT, silence=HIT - .2, touch=HIT, vidal=VID, net=NET, still=STILL).items()} | {'steps': STEPS, 'open_hops': HOPS, 'end_jog': JOG, 'boot_hops': BOOT_HOPS, 'race_steps': [round(RACE + .02 + i * .172, 3) for i in range(11)]}}, open(OUT + '/lens.json', 'w'), indent=1)
+os.makedirs(OUT, exist_ok=True); json.dump({'dur': D, 'lines': LEN, 'cues': {k: (np.round(v, 3).tolist()) for k, v in dict(cut=CUT, long_ball=FLY, ball_control=4.72, race=RACE, stamp=STAMP, boot_off=POP, freeze=Z, first_step=RUN, statues=STATUES, sock_plant=PLANT, silence=HIT - .2, touch=HIT, vidal=VID, net=NET, still=STILL).items()} | {'steps': STEPS, 'open_hops': HOPS, 'end_jog': JOG, 'boot_hops': BOOT_HOPS, 'race_messi': MESSI, 'race_marcelo': MARC, 'boot_down': 6.63, **G}}, open(OUT + '/lens.json', 'w'), indent=1)
 raw = y.T.astype(np.float32).tobytes(); I = ['-f', 'f32le', '-ar', str(S), '-ac', '2', '-i', '-']
 o = subprocess.run(['ffmpeg', '-hide_banner', *I, '-af', 'highpass=f=38,ebur128', '-f', 'null', '-'], input=raw, capture_output=True).stderr.decode(errors='ignore'); lu = float(o.rsplit('I:', 1)[1].split()[0])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', *I, '-af', f'highpass=f=38,volume={-13.6 - lu:.2f}dB,alimiter=limit=.84:level=0:release=60', '-ar', str(S), '-c:a', 'pcm_s16le', OUT + '/mix.wav'], input=raw, check=True); print('LUFS before gain', lu)
