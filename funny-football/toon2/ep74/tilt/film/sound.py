@@ -1,8 +1,8 @@
-# every sound of the opening, made by code except the narrator (vo.py) and three crowd voices from toon2/sfx.
+# every sound of the opening and goal 1, made by code except the narrator (vo.py) and three crowd voices from toon2/sfx.
 # python3 sound.py <vo dir> <out.wav>      times = the ones in open.js
 import sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, resample
-R = 44100; END = 7.0; CL2 = 7.0; N = int(R * END); g = np.random.default_rng(7); VO, OUT = sys.argv[1:3]
+R = 44100; END = 11.4; G1 = 6.7; HIT = G1 + .95; NETT = HIT + .42; ASK = G1 + 2.35; NOT = ASK + 1.05; N = int(R * END); g = np.random.default_rng(7); VO, OUT = sys.argv[1:3]
 t_ = lambda d: np.arange(int(R * d)) / R
 def bp(x, lo, hi, o=2): return sosfilt(butter(o, [lo, hi], 'band', fs=R, output='sos'), x)
 def lp(x, f, o=2): return sosfilt(butter(o, f, fs=R, output='sos'), x)
@@ -29,39 +29,45 @@ def whistle(d, f0, f1): t = t_(d); f = f0 * (f1 / f0) ** ((t / d) ** 1.3) * (1 +
 S = lambda n: norm(sf.read(f'../../../sfx/{n}.wav')[0].astype(float))
 def vo(n): x, r = sf.read(f'{VO}/{n}_bm_george.wav'); return norm(resample(x, int(len(x) * R / r)))
 M = np.zeros((N, 2))
-# ---- 0-3: the slope
-A = np.zeros((int(3.05 * R), 2)); t = t_(3.05)
-add(A, crowd(3.05, .3) * (.55 + .35 * np.clip(t / 3, 0, 1)), 0, .13); add(A, crowd(3.05, .3), 0, .05, -.6)
-add(A, norm(sum(np.sin(6.283 * f * t + i) * (1 + .3 * np.sin(t * (2 + i))) for i, f in enumerate((55, 58.3, 82.4, 110.6)))) * np.clip(t / .4, 0, 1), 0, .13)
-for a, d, f0, f1 in ((.02, .7, 60, 44), (1.0, .5, 48, 66), (1.75, .8, 70, 40), (2.55, .45, 50, 90)): add(A, creak(d, f0, f1, a), a, .17, -.3)
-for h, p in ((.45, -.3), (1.25, -.4)): add(A, whoosh(.42, 500, 1700), h - .38, .20, .3); add(A, thump(74), h, .55, p); add(A, swish(), h + .01, .30, p)
-add(A, S('ooh_crowd'), .50, .16); add(A, S('ooh_crowd')[::1], 1.32, .20, .2)
-for a in (.52, 1.32, 2.02): add(A, scrape(.38), a, .24, .3)
-add(A, whistle(1.05, 1500, 520), 1.12, .085, .2); add(A, thump(58, .4), 2.14, .6, -.4); add(A, swish(.55), 2.15, .40, -.4); add(A, S('laugh_m'), 2.2, .10, -.5); add(A, S('gasp'), 2.44, .22)
-v = np.zeros((len(A), 2)); add(v, vo('a'), .22, .62)
-duck = 1 - .35 * np.clip(lp(np.abs(v[:, 0]), 6) * 9, 0, 1); M[:len(A)] += A * duck[:, None] + v
-M[int(3.0 * R):] = 0
-# ---- the clack, then everything we just heard runs backwards
-add(M, clack(), 3.0, .85); back = (A + .5 * v)[::-1]; k = resample(back, int(1.18 * R)); k = np.stack([bp(k[:, i], 250, 7000) for i in (0, 1)], 1); u = np.linspace(0, 1, len(k)); k *= (np.sin(np.pi * u) ** .5)[:, None] * 1.25; i = int(3.13 * R); M[i:i + len(k)] += k
-add(M, whoosh(1.2, 2600, 420), 3.12, .20)
-for j, b in enumerate((1.25, .45, -1.5, -2.3, -3.1)):                     # one tick as each goal is taken back: solve TA(t) = b
-    q = np.linspace(0, 1, 4000); s = q * q * (3 - 2 * q); x = q[np.searchsorted(s, (3.0 - b) / 7.4)]; T = 3.12 + 1.2 * x; tt = t_(.09); add(M, np.sin(6.283 * (1300 - 130 * j) * tt) * np.exp(-tt * 55) + .4 * thump(120, .09), T, .22)
-add(M, thump(52, .5), 4.26, .8); add(M, .5 * clack(), 4.26, .5)
-# ---- 4.4-7: flat, everybody happy: crowd, a small samba that knows nothing yet
-B = np.zeros((int(2.7 * R), 2)); t = t_(2.7); add(B, crowd(2.7, .8) * np.clip(t / .35, 0, 1), 0, .11); add(B, S('cheer_crowd'), .02, .16); add(B, S('cheer_crowd'), 1.3, .10, .4)
+# ---- 0-2.9: five goals, five balls
+A = np.zeros((int(2.95 * R), 2)); t = t_(2.95)
+add(A, crowd(2.95, .3) * (.55 + .35 * np.clip(t / 3, 0, 1)), 0, .13); add(A, crowd(2.95, .3), 0, .05, -.6)
+for h, p in ((.32, -.3), (.84, -.4), (1.24, -.2), (1.60, -.45)): add(A, thump(120, .12), h - .36, .22, .5); add(A, whoosh(.34, 500, 1900), h - .32, .24, .3); add(A, thump(74), h, .55, p); add(A, swish(), h + .01, .34, p); add(A, fade(bp(nz(.16), 700, 2600)), h + .10, .06, -.2)
+add(A, S('ooh_crowd'), .36, .15); add(A, S('ooh_crowd'), 1.62, .22, .2); add(A, S('laugh_m'), 1.0, .07, .5); add(A, S('gasp'), 2.0, .24)
+add(A, whistle(.7, 1100, 420), 1.95, .07, -.2)
+v = np.zeros((len(A), 2)); add(v, vo('a'), .10, .62)
+duck = 1 - .35 * np.clip(lp(np.abs(v[:, 0]), 6) * 9, 0, 1); M[:len(A)] += A * duck[:, None] + v; M[int(2.9 * R):] = 0
+# ---- everything we just heard runs backwards
+back = (A + .5 * v)[::-1]; k = resample(back, int(1.18 * R)); k = np.stack([bp(k[:, i], 250, 7000) for i in (0, 1)], 1); u = np.linspace(0, 1, len(k)); k *= (np.sin(np.pi * u) ** .5)[:, None] * 1.25; i = int(2.99 * R); M[i:i + len(k)] += k
+add(M, whoosh(1.2, 2600, 420), 2.98, .22); add(M, thump(120, .09), 2.92, .4)
+for j, b in enumerate((1.60, 1.24, .84, .32, -.5)):                       # one tick as each goal is taken back: solve TA(t) = b
+    q = np.linspace(0, 1, 4000); s = q * q * (3 - 2 * q); x = q[np.searchsorted(s, (2.9 - b) / 4.6)]; T = 2.98 + 1.2 * x; tt = t_(.09); add(M, np.sin(6.283 * (1300 - 130 * j) * tt) * np.exp(-tt * 55) + .4 * thump(120, .09), T, .22)
+add(M, thump(60, .4), 4.14, .6)
+# ---- 4.2-6.7: everybody happy: a small samba that knows nothing yet
+B = np.zeros((int(2.5 * R), 2)); t = t_(2.5); add(B, crowd(2.5, .8) * np.clip(t / .35, 0, 1), 0, .11); add(B, S('cheer_crowd'), .02, .16); add(B, S('cheer_crowd'), 1.3, .10, .4)
 s16 = 60 / 104 / 4; prog = [(146.8, 220, 277.2, 370), (164.8, 246.9, 293.7, 392)]
-for n in range(18):
+for n in range(17):
     a = .05 + n * s16; add(B, bp(nz(.05), 5000, 11000) * np.exp(-t_(.05) * 70), a, .05 * (1.6 if n % 4 == 2 else 1), .4)
     if n % 8 == 0: add(B, thump(82, .22), a, .16)
     if n % 8 == 4: add(B, thump(62, .34), a, .26)
-    if n % 8 in (0, 3, 6): 
+    if n % 8 in (0, 3, 6):
         d = t_(.32)
         for f in prog[(n // 8) % 2]: add(B, (np.sin(6.283 * f * d) + .5 * np.sin(12.566 * f * d) + .2 * np.sin(18.85 * f * d)) * np.exp(-d * 11), a, .055, -.3)
-v = np.zeros((len(B), 2)); add(v, vo('b'), .02, .66); duck = 1 - .45 * np.clip(lp(np.abs(v[:, 0]), 6) * 9, 0, 1); B = B * duck[:, None] + v; B[int((CL2 - .03 - 4.38) * R):] = 0; i = int(4.38 * R); B = B[:len(M) - i]; M[i:i + len(B)] += B
-add(M, thump(95, .16), 4.5, .25, .5); add(M, swish(.2), 4.85, .10)
-# ---- a ball rolls in over the grass and stops
+v = np.zeros((len(B), 2)); add(v, vo('b'), .0, .66); duck = 1 - .45 * np.clip(lp(np.abs(v[:, 0]), 6) * 9, 0, 1); B = B * duck[:, None] + v; e = np.clip((2.5 - t_(2.5)) / .35, 0, 1); B *= e[:len(B), None]; i = int(4.24 * R); M[i:i + len(B)] += B
+add(M, thump(95, .16), 4.36, .25, .5); add(M, swish(.2), 4.80, .10)
 add(M, fade(bp(nz(.95), 300, 1400) * np.linspace(1, 0, int(R * .95)) ** 1.4, .05, .1), 5.0, .10, .3); add(M, thump(95, .12), 5.0, .16, .5)
-# ---- Cesar whistles along with the samba
-for j, (a, f0, f1) in enumerate(((4.80, 1175, 1480), (5.38, 1480, 1319), (5.95, 1319, 1760), (6.48, 1760, 1568))): add(M, whistle(.34, f0, f1), a, .075, -.15)
+for a, f0, f1 in ((4.80, 1175, 1480), (5.38, 1480, 1319), (5.90, 1319, 1760)): add(M, whistle(.34, f0, f1), a, .075, -.15)
+# ---- goal 1: the crowd rises with the corner, almost nothing at the back-swing, then the strike
+add(M, thump(105, .16), G1 - .55, .40, .5); add(M, whoosh(.95, 380, 900), G1 - .45, .12, .4)
+C = crowd(1.45, .5) * np.linspace(.25, 1, int(1.45 * R)) ** 2; C[int((HIT - .30 - G1 + .5) * R):] *= .18; add(M, C, G1 - .5, .20)
+for n in range(5): add(M, thump(88, .10), G1 - .1 + n * .13, .13, .3)
+add(M, whoosh(.26, 300, 1500), HIT - .27, .20, .3); add(M, thump(66, .34), HIT, .85, .2); add(M, fade(bp(nz(.05), 900, 5000)), HIT, .30, .2); add(M, whoosh(.40, 1500, 500), HIT + .02, .22)
+add(M, thump(84), NETT, .45, -.2); add(M, swish(.6), NETT, .42, -.2); add(M, S('gasp'), NETT + .05, .30)
+D = crowd(END - NETT, .15); add(M, D * np.exp(-t_(END - NETT)[:len(D)] * .5), NETT, .14); add(M, S('ooh_crowd'), NETT + .10, .22); add(M, S('cheer_crowd'), NETT + .35, .06, .8)     # one small German corner cheers
+add(M, thump(70, .22), HIT + .13 + .95, .28, -.3); add(M, thump(74, .2), HIT + .13 + 1.45, .20, .1)          # Cesar, then Luiz, drop to their knees
+add(M, thump(48, .5), ASK, .30)
+add(M, thump(44, .7), NOT, .85); add(M, whoosh(.3, 400, 2400), NOT - .28, .18)
+for n in range(11): tt = t_(.05); add(M, np.sin(6.283 * (1500 + 40 * n) * tt) * np.exp(-tt * 90), NOT + .06 + n / 16, .16, .1)       # the clock runs on to 22'
+for n, a, k in (('c', G1 - .44, .66), ('d', ASK - .62, .70), ('e', NOT + .02, .80)): add(M, vo(n), a, k)
 M = np.tanh(M * 1.35) / np.tanh(1.35); M *= .89 / np.abs(M).max(); M[-300:] *= np.linspace(1, 0, 300)[:, None]; sf.write(OUT, M, R, subtype='PCM_16')
 for a in np.arange(0, END - .5, .6): x = M[int(a * R):int((a + .6) * R)]; print(f'{a:.1f}s {20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9):.1f} dB')

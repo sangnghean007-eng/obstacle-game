@@ -4,13 +4,13 @@ Screen left / right are as seen in the picture. "Back" = we see his back. Photo 
 
 | Goal | Camera | Player | Side we see, facing | Foot, action | Ball path | Checked with |
 |---|---|---|---|---|---|---|
-| 1, Müller 11' | Low, on Brazil's left side of the box, goal at the left | Müller 13 | Back, body to the far touchline, eyes left at the goal | RIGHT foot, leg points left at the ball, unmarked | Corner by Kroos comes from the upper right; ball leaves to the left, near post | Photo Getty 451863094 (Müller's back, ball to the left) |
-| | | César 12 | Front | Dives left, along the line, hands towards the ball | Ball passes in front of him, inside the near post | Photo 451863072 (after the goal he lies on that side) |
+| 1, Müller 11' | Low, on Brazil's left side of the box, goal at the left | Müller 13 | Back, body to the far touchline, eyes left at the goal | RIGHT foot, leg points left at the ball, unmarked | Corner by Kroos comes from the upper right; right-foot volley from six metres to the far side of the goal, behind César (t-online: "rechts ins Tor"; Malay Mail: free at the back post) | Photo Getty 451863094 (Müller's back, ball to the left) |
+| | | César 12 | Front | Runs across his line after the corner, wrong-footed, looks back right at the ball, then drops to his knees (no dive) | | Ball passes behind his back into the far side | Photo 451863072 for his place after the goal; the run is logic |
 | | | David Luiz 4 | Front, running left | A step late, chases the ball | | Reports: Müller lost him. In the photo he jumps beside Müller |
 | 2, Klose 23' | Raised, on the pitch, goal at the left | Klose 11 | Back, facing the goal | RIGHT foot, rebound | White trail: ball came back off César; leaves left into the open side | Photo 451864098 (right foot, low, Marcelo beside him) |
 | | | César 12 | Front, on the ground | Already down from the first save | | Reports (ESPN, Malay Mail) |
 | | | Marcelo 6 | Front, low, eyes right on Klose | Too late to block | | Photo 451864098 |
-| 3, Kroos 24' | High behind the goal | Kroos 18 | Front, facing the goal and us | LEFT foot, edge of the box | Lahm's cross comes from the left of the picture; shot goes down to the left corner | Reports (Sky, ESPN); logic |
+| 3, Kroos 24' | High behind the goal | Kroos 18 | Front, facing the goal and us | LEFT foot, edge of the box | Lahm's cross comes from the left of the picture; shot goes down to the left corner | Reports (Sky, ESPN; corner: kicker "linke Eck", t-online "links ins Tor"); logic |
 | | | David Luiz 4 | Back, running at Kroos | Arrives late | | Logic |
 | | | César 12 | Back, facing the play | Dives left, short of the ball | | Logic |
 | 4, Kroos 26' | Very high behind the goal | Khedira 6 | Front, turned left | Has just passed left to Kroos | White trail from Khedira to Kroos | Reports (one-two) |
