@@ -27,9 +27,9 @@ Subs: Paulinho for Fernandinho 46', 16 Ramires for Hulk 46', Willian for Fred 69
 - Hummels was off from 46', so he can hold up the paper from the bench. Khedira and Klose are on the bench by 79'.
 
 ## Look on the day (Getty photos opened and looked at; reference only, not for use in the film)
-- Germany: red and black hoops, black sleeves with white adidas stripes, white numbers, DFB crest, green FIFA patch, black shorts, black socks with red hoops (451880870 team, 451867928 seventh goal).
+- Germany: red and black hoops, black sleeves with white adidas stripes, white numbers, DFB crest with 3 stars, green FIFA patch, black shorts, black socks with red hoops (451880870 team, 451867928 seventh goal).
 - Schürrle: short blond hair swept up, black band on left wrist, adidas Battle Pack boots, black and white with orange soles (photo; Predator Instinct per complex.com).
-- Neuer: green shirt, shorts and socks. Müller: red boots. Lahm: white boots with black pattern.
+- Neuer: green shirt, shorts and socks. Müller: black, white and orange boots (checked again on the photo by the picture thread; the red pair belongs to someone else). Lahm: white boots with black pattern.
 - Löw: dark navy shirt with sleeves rolled up, brown belt, charcoal trousers, black mop of hair, no jacket (1037329926, before kick-off).
 - Brazil: yellow shirt, blue shorts, white socks. Júlio César: grey shirt, shorts and socks, black number (451871330). David Luiz: long brown curls, yellow-green boots. Luiz Gustavo: red boots. Dante: big afro.
 - In the photo of the seventh goal: David Luiz is right behind Schürrle, Luiz Gustavo to the right.
