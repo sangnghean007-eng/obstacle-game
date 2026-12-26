@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><script src="../../paint2d/engine.js"></script><script src="../../paint2d/flesh.js"></script><script src="figs.js"></script><script>
+async function boot(sc){init(sc);await loadFigs()}
+function shot(k,i){to(F.s);gl.clearColor(.35,.6,.35,1);gl.clear(gl.COLOR_BUFFER_BIT);const C=cam({g:1});
+if(k==='a'){man(C,'w',280,900,.55);man(C,'w',810,900,.55,{aR:20,eR:-25,hR:20,aL:-20,eL:25,hL:-20,spine:5,lR:-15,kR:30,lL:10,kL:-30},{head:'s_grin',hr:6});man(C,'h',280,1850,.55,{},{head:'m_fake'});man(C,'h',810,1850,.55,{aR:-25,aL:25,spine:-6,k:10,l:-6},{head:'m_scream',flip:1})}
+if(k==='b'){man(C,'l',300,850,.5,{},{});man(C,'l',800,850,.5,{aR:30,aL:-30,eL:-20,spine:-6,lR:12,kR:-20,lL:-12,kL:20},{head:'l_horror'});man(C,'c',270,1500,.5);man(C,'c',800,1500,.5,{aR:14,aL:-14,eR:-20,eL:16,lR:14,kR:-24,lL:-10,kL:10},{head:'c_horror',hr:5})}
+if(k==='c'){man(C,'p',250,850,.55);man(C,'p',700,850,.55,{},{head:'m_shut'});const q=(x,o)=>man(C,'q',x,1500,.55,{},{...o,legs:()=>{}, mid:0});for(const [x,h] of [[250,'m_shut'],[750,'m_scream']]){D_('q_l',C,{},{p:[545,825],x:x-545,y:1500-825-6,s:.55},NIGHT);q(x,{head:h})}}
+if(k==='d'){const S=[[[0,8,0],[-20,60,0]],[[-45,85,-10],[10,15,0]],[[20,30,-10],[-5,12,0]],[[70,10,-30],[-25,20,20]]];S.forEach((q,i)=>striker(C,300+(i%2)*520,620+Math.floor(i/2)*930,.55,...q,{},{head:['s_grin',0,0,'s_laugh'][i],r:[0,8,-4,-12][i]}))}
+to(F.a);gl.disable(gl.BLEND);gl.useProgram(CP.p);bindT(CP.u.t,F.s.t,0);gl.uniform1f(CP.u.k,1);quad();to(null);gl.useProgram(CP.p);bindT(CP.u.t,F.a.t,0);quad();return cv.toDataURL('image/jpeg',.93)}
+</script>

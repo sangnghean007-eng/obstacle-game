@@ -29,3 +29,5 @@ Side-view sheets by vidIQ image generation (12 credits each); references are onl
 ## final72 (Di María, Kolo Muani, Lloris, Montiel, Messi joy, Tchouaméni) (25 Dec 2026)
 Side-view sheet by vidIQ image generation (12 credits); references are only our own caricature sheets. No photo was used.
 
+## r74 (Schürrle, Müller, David Luiz, Júlio César, Brazil 1-7 Germany) (26 Dec 2026)
+ElevenLabs image generation. Getty Images 451867968, 451867704 and 451907688 were looked at for likeness and kit only; the photos are not stored here and appear in no video. Müller wore black/white/orange adidas Battle Pack boots, not red.
