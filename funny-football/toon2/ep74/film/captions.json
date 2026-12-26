@@ -11,7 +11,7 @@
  {"id": "six", "t": 11.83, "end": 12.45, "text": "SIX!", "y": 1400, "size": 210, "c": "#ffe14a"},
  {"id": "ohno", "t": 13.04, "end": 13.9, "text": "OH NO.", "y": 1400, "size": 165, "c": "#ffffff"},
  {"id": "more", "t": 14.5, "end": 15.47, "text": "“ONE|MORE?”", "x": 272, "y": 1380, "size": 134, "c": "#ffe14a"},
- {"id": "real", "t": 21.5, "end": 22.97, "text": "THIS PART IS REAL", "y": 1440, "size": 120, "c": "#ffffff", "bg": "#d4202c"},
+ {"id": "real", "t": 21.5, "end": 22.97, "text": "THIS PART IS REAL", "y": 1490, "size": 120, "c": "#ffffff", "bg": "#d4202c"},
  {"id": "tell", "t": 24.03, "end": 25.75, "text": "WOULD YOU|TELL HIM?", "y": 1400, "size": 150, "c": "#ffe14a"},
  {"id": "ft", "t": 23.0, "end": 23.5, "text": "BRA 1 - 7 GER &nbsp; FULL-TIME", "y": 247, "size": 46, "c": "#ffffff", "bg": "#111", "still": 1},
  {"id": "ft2", "t": 24.03, "end": 24.6, "text": "BRA 1 - 7 GER &nbsp; FULL-TIME", "y": 247, "size": 46, "c": "#ffffff", "bg": "#111", "still": 1}
