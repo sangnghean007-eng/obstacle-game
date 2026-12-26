@@ -64,10 +64,16 @@ n = int(2.1 * S); x = rr[:n] * np.interp(np.arange(n) / n, [0, .15, .4, 1], [0, 
 from waltz import creak
 put('fx', nrm(creak(.35, 300, 520, 34), .03), STILL + .15); put('crowd', nrm(rd('cough_single.mp3'), .022), STILL + .02, 1., .6); say('b5', piece('b5'), 19.55)
 q2 = piece('q2'); say('q2', q2, D - .05 - len(q2) / S); t = tt(D - 21.9); put('fx', sum(np.sin(2 * np.pi * f * t) * a for f, a in ((hz(38), 1), (hz(45), .5), (hz(50) * 1.003, .4))) * np.interp(t, [0, 1.5, t[-1]], [0, .6, 1.3]), 21.9, .03)
+# the feet in the picture, under both questions: four one-legged hops; then he jogs off, boot and sock in turn, with the empty boot hopping after him
+HOPS = [.64, 1.38, 2.12, 2.86]; JOG = [[round(22.17 + .31 * i, 3), 'sock' if i % 2 else 'boot'] for i in range(9)]; BOOT_HOPS = [round(22.29 + .62 * i, 3) for i in range(5)]
+for h in HOPS: stud(h, .5); boom(h, 85, 45, .05, .2)
+for h, f in JOG: (sock if f == 'sock' else stud)(h, .32)
+t = tt(.09)
+for i, h in enumerate(BOOT_HOPS): put('fx', np.sin(2 * np.pi * np.cumsum(520 + 380 * t / .09) / S) * np.exp(-t / .03), h, .07, .5); hiss(h, .008, 900, 4000, .16, .5)      # small, light, hollow
 vv = np.zeros(N)
 for l in LEN.values(): vv = np.maximum(vv, np.interp(T, [l['t'] - .1, l['t'], l['t'] + l['len'], l['t'] + l['len'] + .15], [0, 1, 1, 0], left=0, right=0))
 y = B['voice'] + B['fx'] * (1 - .35 * vv) + B['crowd'] * (1 - .6 * vv); n = int(.012 * S); y[:, -n:] *= np.linspace(1, 0, n)
-os.makedirs(OUT, exist_ok=True); json.dump({'dur': D, 'lines': LEN, 'cues': {k: (np.round(v, 3).tolist()) for k, v in dict(cut=CUT, long_ball=FLY, ball_control=4.72, race=RACE, stamp=STAMP, boot_off=POP, freeze=Z, first_step=RUN, statues=STATUES, sock_plant=PLANT, silence=HIT - .2, touch=HIT, vidal=VID, net=NET, still=STILL).items()} | {'steps': STEPS, 'race_steps': [round(RACE + .02 + i * .172, 3) for i in range(11)]}}, open(OUT + '/lens.json', 'w'), indent=1)
+os.makedirs(OUT, exist_ok=True); json.dump({'dur': D, 'lines': LEN, 'cues': {k: (np.round(v, 3).tolist()) for k, v in dict(cut=CUT, long_ball=FLY, ball_control=4.72, race=RACE, stamp=STAMP, boot_off=POP, freeze=Z, first_step=RUN, statues=STATUES, sock_plant=PLANT, silence=HIT - .2, touch=HIT, vidal=VID, net=NET, still=STILL).items()} | {'steps': STEPS, 'open_hops': HOPS, 'end_jog': JOG, 'boot_hops': BOOT_HOPS, 'race_steps': [round(RACE + .02 + i * .172, 3) for i in range(11)]}}, open(OUT + '/lens.json', 'w'), indent=1)
 raw = y.T.astype(np.float32).tobytes(); I = ['-f', 'f32le', '-ar', str(S), '-ac', '2', '-i', '-']
 o = subprocess.run(['ffmpeg', '-hide_banner', *I, '-af', 'highpass=f=38,ebur128', '-f', 'null', '-'], input=raw, capture_output=True).stderr.decode(errors='ignore'); lu = float(o.rsplit('I:', 1)[1].split()[0])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', *I, '-af', f'highpass=f=38,volume={-13.6 - lu:.2f}dB,alimiter=limit=.84:level=0:release=60', '-ar', str(S), '-c:a', 'pcm_s16le', OUT + '/mix.wav'], input=raw, check=True); print('LUFS before gain', lu)
