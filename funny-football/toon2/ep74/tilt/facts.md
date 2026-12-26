@@ -58,3 +58,8 @@ Still to check: where Müller crossed from, and the end of the ground for each g
 - Full time: Brazil's players left in tears to boos and jeers (Wikipedia, Terra). Löw said the Brazilian people applauded his team (Wikipedia, citing Yahoo).
 - Sources disagree: 1st goal, corner by Kroos (Sky, Wikipedia) but Terra says Lahm's cross; 3rd goal, cut-back by Lahm (Sky) but Terra says Müller; "olé" from 0-6 (Superesportes) or 0-7 (Terra).
 - Pages: sports.yahoo.com "Julio Cesar, David Luiz hold up Neymar shirt"; si.com/soccer/2014/07/08/ap-soc-wcup-brazil-neymars-number; espn.co.uk report 383242; skysports.com report 319160; en.wikipedia.org/wiki/Mineirazo; malaymail.com 702935; mg.superesportes.com.br 288197; trivela.com.br/copa-do-mundo/brasil-1x7-alemanha; terra.com.br "Alemanha dá maior surra no Brasil".
+
+## Added 26 Dec 2026: which foot, and boots (for drawing the goals)
+- Müller right, Klose right, Kroos left (24') and right (26'), Khedira right, Schürrle right (69') and left (79'), Oscar right (worldfootball.net match report; one source for the feet. Sky calls the 26' goal left-footed, so hide or avoid the foot there).
+- Oscar's assist: Marcelo (worldfootball.net, Terra). Khedira's: Özil. Kroos's second: Khedira.
+- Photos looked at (Getty 451866378, 451865420, 451866278): Klose bright coral-pink boots; Khedira neon-yellow boots and a white band on the left wrist; Kroos white boots with blue. Short sleeves on all.
