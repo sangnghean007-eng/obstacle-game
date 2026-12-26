@@ -158,21 +158,23 @@ Causes, all in how the shots were built:
 2. **One job each, then stop.** Positions were one straight move with an end (`clamp`), 1 to 3 m long; after the end the man waits. Goal 5: Özil never moves his feet in 2.4 s,
    Marcelo stands on the line for 3.5 s, Maicon slides 3 m and lies there. Goal 4: Fernandinho kneels for the whole shot.
 3. **One drawing per helper.** Fernandinho, Marcelo, Maicon, Özil, Dante, Boateng have a single drawing in a shot, so bending it is all that can move. Scorers have 3 or 4.
-4. **Only 3 to 6 figures in a goal shot, nobody passing through.** Real pictures have 8 to 14 players, all adjusting; ours show empty grass round four men.
+4. **Players left out.** Goal shots had 3 to 6 figures, chosen for the drawings we had, not counted from the real goal. The rest of the pitch was empty grass.
 5. **A camera that hardly travels, with sprints played in place.** Without grass or players streaming past, even the real runs look slow.
 6. **Talking shots with one figure in one drawing:** "No." (2.1 s, still 97%), referee's watch (2.1 s, 98%), César praying (1.3 s, 88%), "It's over" (3.1 s, Luiz 100%). About 27 of the 61 s have no football at all.
 7. **The old check could not see it:** strips were read for frozen poses, and a wiggling man on one spot passes that. Nobody measured metres.
 Build rules:
-- [ ] Before drawing, write a path table for EVERY player in the shot: start, end, metres, m/s, what he does before, at and after the ball. Nobody has an empty cell.
+- [ ] Before drawing, write a path table for EVERY player in the shot, taken from the photos or footage: start, end, metres, m/s, what he does before, at and after the ball. Nobody has an empty cell. A man who really stood still may stand still, but he watches, turns or points.
 - [ ] Play starts already at speed and is still going at the cut. Men in open play move at 3 to 8 m/s; a defender tracks his man, a passer follows his pass, a keeper shuffles, sets, dives, gets up.
 - [ ] The scorer keeps travelling 1 to 2 m through wind-up, strike and follow-through, then runs away; only his standing foot stops, for about 0.15 s.
 - [ ] No position with one ease and a stop: chain at least three stretches (approach, reaction, next move), with a change of direction or a stumble in one.
-- [ ] Goal shots have at least 8 players; 2 or 3 of them cross the picture near the camera or behind the play. Reuse the run drawings we own (klRun, krRun, khRun, sRun, luizRun, l_back, sprint, o_run) before buying.
+- [ ] **Who is in the shot comes from the real goal, never from a fixed number** (owner, 27 Dec: "Số người thì nên bám sát thực tế chứ sao cố định bao nhiêu người"). Look at photos or footage of that goal
+  and write in facts.md, for the moment of the pass, the strike and the ball in the net: how many players the camera angle would show, who they are, where they stand, which way they run. Draw those, no more and no fewer.
+  Anyone the sources do not show clearly is marked "not confirmed", not invented. Reuse the run drawings we own (klRun, krRun, khRun, sRun, luizRun, l_back, sprint, o_run) before buying.
 - [ ] Every named player has at least a run, an action and a reaction drawing. A helper with one drawing stays small and keeps running.
 - [ ] The camera follows a runner for at least one shot in three, as a touchline camera does, so grass and players stream past. No shake or extra cuts to fake movement.
 - [ ] In a talking shot the speaker walks, turns or handles something, and something else moves behind him.
 Check, BEFORE the full render and again on any changed shot (targets are Claude's own, chosen from the numbers above; correct them after the owner's next verdict):
-- [ ] `node motion.js s01 s02 ...`: in play shots every upright player has median travel of 2 m/s or more, longest hold 0.4 s or less, still 15% or less. Kneeling, lying or shocked men: at most one per shot and never for the whole shot.
+- [ ] `node motion.js s01 s02 ...`: count and names match the real goal in facts.md. In play shots every upright player who really ran has median travel of 2 m/s or more, longest hold 0.4 s or less, still 15% or less. Kneeling, lying or shocked men only where the real goal had them, and never one unbroken pose for the whole shot.
 - [ ] Talking and reaction shots: limbs 0.35 or more, longest hold 0.6 s or less.
 - [ ] Then the eye: a strip at 8 frames a second, cover all but one player, and name what he does in each half second. If the answer is "stands", rebuild his path. Do this for each player off the ball too.
 - [ ] Show the owner one goal shot that passes this before building the others.
