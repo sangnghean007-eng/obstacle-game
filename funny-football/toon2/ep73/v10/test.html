@@ -1,8 +1,8 @@
-<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><script src="../../paint2d/engine.js"></script><script src="figs.js"></script><script>
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#000"><script src="../../paint2d/engine.js"></script><script src="../../paint2d/flesh.js"></script><script src="figs.js"></script><script>
 async function boot(sc){init(sc);await loadFigs()}
 function shot(k,i){const t=i;to(F.s);gl.clearColor(.45,.7,.42,1);gl.clear(gl.COLOR_BUFFER_BIT);const C=cam({g:1});
 if(k==='run'){for(let j=0;j<12;j++)side(C,j/12,190+(j%4)*245,600+Math.floor(j/4)*620,.36)}
-if(k==='big'){for(let j=0;j<4;j++)side(C,(j+(i?4:0))/8+.04,290+(j%2)*530,900+Math.floor(j/2)*940,.60)}
+if(k==='big'){for(let j=0;j<4;j++)side(C,(j+(i?4:0))/8+.04,290+(j%2)*530,900+Math.floor(j/2)*940,.60,{jaw:j/3,look:['calm','wide','shut','wide'][j],t:j*.1})}
 if(k==='away'){for(let j=0;j<12;j++)away(C,i?'k_':'b_',j/12,150+(j%4)*260,600+Math.floor(j/4)*630,.33,{sock:i?0:1})}
 if(k==='hop'){hop(C,280,900,.5,{});hop(C,800,900,.5,{up:40,lean:-6,sock:[-12,30,-10],bh:-18,bk:20,armL:-30,armR:35,elL:-10,hair:8});side(C,.0,280,1800,.5);side(C,.17,800,1800,.5)}
 to(F.a);gl.disable(gl.BLEND);gl.useProgram(CP.p);bindT(CP.u.t,F.s.t,0);gl.uniform1f(CP.u.k,1);quad();to(null);gl.useProgram(CP.p);bindT(CP.u.t,F.a.t,0);quad();return cv.toDataURL('image/jpeg',.93)}

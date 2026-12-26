@@ -129,3 +129,23 @@ def looks():
         return o
     save('m_dn', eyes([(224, 389), (336, 420)], 0)); save('m_bl', eyes([(224, 389), (336, 420)], .86)); save('m_sh', eyes([(224, 391), (338, 422)], .50))
 looks()
+
+# ---- Messi in profile: eyelid, wide eye, open mouth. Small pieces that ride on the head
+def face():
+    a = cv2.imread('m/s_body.png', -1); sk = A([112, 152, 228]); q = blank(a)
+    cv2.fillPoly(q, [curve([(933, 322), (942, 309), (958, 304), (974, 309), (977, 322), (968, 331), (950, 332), (933, 322)])], (*map(int, sk), 255), cv2.LINE_AA); q[..., 3] = cv2.GaussianBlur(q[..., 3], (0, 0), 1.6); line(q, curve([(936, 321), (948, 328), (962, 329), (974, 322)]), 4); line(q, curve([(942, 311), (957, 306), (971, 310)]), 2); save('s_lid', q)
+    q = blank(a); E = curve([(934, 321), (944, 308), (958, 303), (972, 308), (977, 320), (966, 332), (949, 332), (934, 321)]); m = np.zeros(a.shape[:2], np.uint8); cv2.fillPoly(m, [E], 255, cv2.LINE_AA); z = blank(a); z[..., :3] = (238, 244, 247)
+    for r, c in ((10, (18, 34, 60)), (8, (34, 82, 128)), (5, (8, 8, 10))): cv2.circle(z, (965, 320), r, c, -1, cv2.LINE_AA)
+    cv2.circle(z, (962, 316), 2, (255, 255, 255), -1, cv2.LINE_AA); z[..., 3] = m; line(z, E[:len(E) * 2 // 3], 4); line(z, E, 3); z[..., 3] = np.maximum(z[..., 3], cv2.dilate(m, np.ones((3, 3)))); q = z; save('s_eye', q)
+    q = blank(a); M = curve([(946, 432), (960, 434), (979, 439), (980, 455), (974, 470), (960, 470), (950, 452), (946, 432)]); m = np.zeros(a.shape[:2], np.uint8); cv2.fillPoly(m, [M], 255, cv2.LINE_AA); q[..., :3] = (22, 14, 60)
+    cv2.ellipse(q, (964, 470), (16, 11), 0, 0, 360, (78, 74, 190), -1, cv2.LINE_AA); cv2.fillPoly(q, [A([(946, 428), (984, 436), (982, 447), (968, 445), (950, 440)])], (236, 242, 244), cv2.LINE_AA)
+    for x in (956, 965, 974): cv2.line(q, (x, 430), (x, 446), (150, 160, 170), 1, cv2.LINE_AA)
+    q[..., 3] = m; save('s_mouth', q)
+face()
+
+# ---- skin that shows between the shorts and the knee: the clean row above the knee is carried up, so no painted hem line is left on the leg
+def thigh(n, r):
+    a = cv2.imread(f'm/{n}.png', -1); row = a[r:r + 6].astype(np.float32).mean(0); y0 = np.nonzero(a[..., 3].max(1) > 40)[0][0]; k = np.clip((r - np.arange(y0, r)) / 60., 0, 1)[:, None, None]
+    new = np.repeat(row[None], r - y0, 0); new[..., :3] *= 1 - .30 * k; a[y0:r] = new.clip(0, 255).astype(np.uint8); save(n, a)
+for n in ('b_leg', 'b_legS', 'b_shin'): thigh(n, 1148)
+for n in ('k_leg', 'k_shin'): thigh(n, 1112)
