@@ -12,20 +12,22 @@ const rays = (x, y, k, n = 16) => { if (k <= 0 || k >= 1) return; for (let i = 0
 const boot = (x, y, s, r, P, sx = 1, sy = 1) => { c2.save(); c2.translate(x, y); c2.rotate(r * D2R); c2.scale(-s * sx, s * sy); c2.translate(-560, -400); drawBoot(c2, P); c2.restore(); };
 const T = { stamp: 7.02, pop: 7.12, end: 8.0, net: 16.5 };
 // painted sock leg inside the boot: only down to the ankle
-const legIn = c => { c.save(); c.beginPath(); c.rect(-900, -2400, 3000, 2790); c.clip(); c.translate(282, 330); c.rotate(-.05); c.scale(2.45, 2.45); c.drawImage(IMG.sock, -680, -1625); c.restore(); };
+let LEGR = -.05;
+const legIn = c => { c.save(); c.beginPath(); c.rect(-900, -2400, 3000, 2790); c.clip(); c.translate(282, 330); c.rotate(LEGR); c.scale(2.45, 2.45); c.drawImage(IMG.sock, -680, -1625); c.restore(); };
 function stomp(t) {
   const u = t - 6.5, a = t - T.stamp, b = t - T.pop, sk = shake(t, (a >= 0 ? 60 * Math.exp(-a * 9) : 0) + (b >= 0 ? 36 * Math.exp(-b * 8) : 0)), z = lerp(1, 1.10, sm(u / 1.5)) + (a >= 0 ? .05 * Math.exp(-a * 8) : 0);
   c2.save(); c2.translate(540 + sk[0], 1180 + sk[1]); c2.scale(z, z); c2.rotate(.035); c2.translate(-540, -1180);
   c2.drawImage(IMG.dayb, 300 - 40 * u, 60, 330, 330, -300, -420, 1700, 1900); c2.fillStyle = '#4d9a26'; c2.fillRect(-300, 1330, 1700, 900); c2.drawImage(GR.b1, -260 + 40 * u, 1010, 1560, 700); c2.fillStyle = 'rgba(20,50,5,.25)'; c2.fillRect(-300, 1480, 1700, 900);
   // the foot lands, rolls and starts to leave; the studs hold it back; the sock slides out
   const land = eOut(u / .16), pull = sm(a / .1), S = .88, bx = lerp(700, 560, land) - 34 * pull, by = lerp(930, 1170, land), rot = lerp(24, 0, land) - (a > 0 ? 12 * pull : 0), jit = a > 0 && b < 0 ? 5 * Math.sin(t * 160) : 0;
+  LEGR = lerp(-.26, .16, sm(u / .52)) + .10 * pull;                       // the body passes over the planted foot
   shade(bx, 1420, 560, 70, .7 * land); clods(u - .13, bx - 60, 1440, 14, 520, 5, -.2);
   const fear = sm((u - .20) / .14), stX = lerp(1620, 985, eIn(clamp((u - .2) / .32))) , stY = lerp(-120, 1150, eIn(clamp((u - .2) / .32)));
   const marcelo = () => { if (u < .15) return; const back = b > 0 ? eOut(b / .45) : 0; c2.save(); c2.translate(stX + 260 * back, stY + 90 * back + (a > 0 ? 14 * Math.sin(Math.min(1, a / .1) * 3.14) : 0)); c2.rotate(lerp(-.42, -.24, clamp(u / .5)) + .12 * back); c2.scale(-2.25, 2.25); c2.drawImage(IMG.rm, -905, -1556); c2.restore(); };
   if (b < 0) { boot(bx + jit, by, S, rot, { leg: legIn, t, cut: a > .02 ? clamp((a - .02) / .08) * 4 : 0, laceUp: .1 + .3 * pull, look: [lerp(.2, -.95, fear), lerp(0, -.7, fear)], lid: lerp(.25, 0, fear), brow: lerp(.1, -1, fear), jaw: a > 0 ? .55 + .3 * pull : .1 + .15 * fear, lift: a > 0 ? .3 : 0, big: 1 + .2 * fear, pup: lerp(1, .5, fear), sweat: fear, tremble: a > 0 ? 1 : 0 }, a > 0 ? 1 + .07 * pull : 1, a > 0 ? 1 - .12 * Math.exp(-a * 12) : 1); marcelo(); }
   else { // the sock tears free to the left, the boot is flicked up towards us
-    marcelo(); const e = eOut(b / .7), sx = lerp(800, 330, e), sy = lerp(1330, 1235, e); c2.save(); c2.translate(sx, sy); c2.rotate(lerp(.10, .42, e)); c2.scale(-2.1, 2.1); c2.drawImage(IMG.sock, -690, -1690); c2.restore();
-    const k = b / .86; boot(lerp(bx, 700, eOut(k)), lerp(by, 560, eOut(k)), lerp(S, .80, eOut(k)), lerp(-12, 395, eOut(k)), { t, cut: 4, laceUp: 1, jaw: 1, lift: 1, look: [-.2, -.3], lid: 0, brow: -1, big: 1.25, pup: .42 }); }
+    marcelo(); const e = eOut(b / .7), sx = lerp(800, 330, e), sy = lerp(1330, 1235, e); c2.save(); c2.translate(sx, sy); c2.rotate(lerp(.10, .42, e) + .035 * Math.sin(b * 22) * Math.exp(-b * 2)); c2.scale(-2.1, 2.1 * (1 + .05 * Math.sin(b * 20) * Math.exp(-b * 3))); c2.drawImage(IMG.sock, -690, -1690); c2.restore();
+    const k = b / .86, hang = sm((b - .34) / .16); boot(lerp(bx, 700, eOut(k)) + 16 * hang * Math.sin(b * 31), lerp(by, 560, eOut(k)) + 26 * hang * Math.sin(b * 15), lerp(S, .80, eOut(k)), lerp(-12, 395, eOut(k)) + 13 * hang * Math.sin(b * 17), { t, cut: 4, laceUp: 1, jaw: 1 - .45 * hang * (.5 + .5 * Math.sin(b * 38)), lift: 1, look: [lerp(-.2, -.75, hang), lerp(-.3, .85, hang)], lid: 0, brow: -1, big: 1.25, pup: .42 }); }
   clods(a, 830, 1400, 46, 1150, 21, .15, 1.5); clods(b, 760, 1380, 34, 1000, 63, -.35, 1.3); c2.drawImage(GR.f1, -260, 1330, 1620, 700); rays(860, 1290, a / .22); rays(690, 1180, b / .26, 20); c2.restore();
   type("OH, HIS BOOT'S...", 540, 1500, 165, '#ffffff', t - 7.12, -3); }
 // a keeper's glove, seen from behind the net against the light
