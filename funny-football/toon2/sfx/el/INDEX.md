@@ -16,6 +16,10 @@ All made with `eleven_text_to_sound_v3`, 1 take, **16 credits each** (6 Dec 2026
 | paper_flutter_wind.mp3 | 3.0 s | Wind gust, one sheet of paper flutters | Tumbleweed beat, sign blown away |
 | fire_ball_whoosh.mp3 | 2.0 s | Fiery ball whooshing past the camera | Rocket shot, player "on fire" |
 | phone_rec_beep.mp3 | 1.0 s | Phone camera starts recording | Fan films the moment |
+| toilet_flush.mp3 | 3.0 s | Loud flush behind a door in a tiled corridor (Ep74, 8 credits) | Half-time gags |
+| ovation_grow.mp3 | 5.0 s | One clap grows into a warm standing ovation, no cheering (Ep74, 8 credits) | Respect for the other team |
+| fans_bawling.mp3 | 3.0 s | Four fans bawling comically (Ep74, 8 credits) | Heavy defeat |
+| crossbar_clang.mp3 | 2.0 s | Ball on a metal crossbar, hit at 0.32 s (Ep74, 8 credits) | Any shot off the bar |
 
 ## Fixed voice per role (library/premade voices only; never a cloned or imitated real voice)
 | Role | Voice (ElevenLabs library) | voice_id |
