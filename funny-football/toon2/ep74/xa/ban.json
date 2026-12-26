@@ -1,0 +1,14 @@
+{
+ "fps": 30,
+ "unit": "seconds of nhap-nhip-5.json (69.7 s)",
+ "note": "silent, 1080x1920. All kicks and nets are on the times of nhap-nhip-5, nothing to move. Score plate in every shot; it flashes at the net. Words already in the picture are listed, so do not caption them twice. Players checked against the line-up of that minute.",
+ "shots": {
+  "ban-01-muller.mp4": {"from": 8.067, "to": 10.867, "frames": 84, "what": "corner by Kroos 8.09; David Luiz follows the ball and runs off from 8.50, Müller alone in a yellow ring, words NOBODY ON HIM 8.72-9.12; side-foot 9.07; net 9.27; Müller jumps, David Luiz looks round for him to the end; closer from 9.86"},
+  "ban-02-klose.mp4": {"from": 14.0, "to": 16.567, "frames": 77, "what": "seen from behind the goal. Klose shoots 14.59 TRY 1; César saves 14.81 SAVED!; ball comes back to Klose 15.21 TRY 2; net 15.39; cut 15.72: he jumps beside a golden 16, WORLD CUP GOALS 15.94, RECORD! 16.14"},
+  "ban-03-kroos.mp4": {"from": 18.6, "to": 20.467, "frames": 56, "what": "Lahm's cross rolls in from the right; Kroos left foot 19.07; net 19.30; César dives only 19.46 and lands 19.70, TOO LATE! 19.50; cut 19.84: Müller and Khedira go wild, Kroos stands with his hands on his hips and looks aside 20.02-20.24"},
+  "ban-04-cuop-bong.mp4": {"from": 21.8, "to": 23.7, "frames": 57, "what": "Khedira pokes the ball away from Fernandinho 21.93 STOLEN!; Kroos taps 22.28; net 22.45; Fernandinho goes on dribbling a dotted ball, question marks 22.72-22.96, understands with an open mouth 23.28"},
+  "ban-05-qua-tang.mp4": {"from": 24.9, "to": 27.1, "frames": 66, "what": "the ball wears a red bow; Özil rolls it to Khedira and bows, FOR YOU! 24.97; Khedira shoots 25.27, the bow flies off; net 25.47; ball drops to the grass 25.89-26.05; César kneels among five balls, they are counted 1-5 at 25.95, 26.14, 26.33, 26.52, 26.71"},
+  "ban-06-khan-dai-lang.mp4": {"from": 27.1, "to": 29.167, "frames": 62, "what": "silent stands, slow move along the row: old man, woman, boy; only tears; they sink a little at 27.20, 27.75, 28.00. Faces above y 1330; room for the caption over the shirts at y 1400"},
+  "ban-07-oscar.mp4": {"from": 61.9, "to": 65.5, "frames": 108, "what": "over Neuer's shoulder: long ball drops and bounces 62.28, Oscar shoots 62.65; net 62.85; one small party popper 63.02 (you may give it a tiny pop); Oscar does not celebrate, head down, looks back 63.72-64.02; cut 64.30: Löw breathes in, out 64.52 with a cloud of breath; behind him Schürrle still waves"}
+ }
+}

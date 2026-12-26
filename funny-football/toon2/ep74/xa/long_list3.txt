@@ -1,0 +1,7 @@
+ban-01-muller 242 326
+ban-02-klose 420 497
+ban-03-kroos 558 614
+ban-04-cuop-bong 654 711
+ban-05-qua-tang 747 813
+ban-06-khan-dai-lang 813 875
+ban-07-oscar 1857 1965
