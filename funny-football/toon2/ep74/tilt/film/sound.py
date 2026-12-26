@@ -2,7 +2,7 @@
 # python3 sound.py <vo dir> <out.wav>      times = the ones in open.js
 import sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, resample
-R = 44100; END = 11.4; G1 = 6.7; HIT = G1 + .95; NETT = HIT + .42; ASK = G1 + 2.35; NOT = ASK + 1.05; N = int(R * END); g = np.random.default_rng(7); VO, OUT = sys.argv[1:3]
+R = 44100; END = 11.7; G1 = 6.7; HIT = G1 + .95; NETT = HIT + .42; ASK = G1 + 2.35; NOT = ASK + 1.25; CH = ASK + .30; N = int(R * END); g = np.random.default_rng(7); VO, OUT = sys.argv[1:3]
 t_ = lambda d: np.arange(int(R * d)) / R
 def bp(x, lo, hi, o=2): return sosfilt(butter(o, [lo, hi], 'band', fs=R, output='sos'), x)
 def lp(x, f, o=2): return sosfilt(butter(o, f, fs=R, output='sos'), x)
@@ -66,6 +66,9 @@ add(M, thump(84), NETT, .45, -.2); add(M, swish(.6), NETT, .42, -.2); add(M, S('
 D = crowd(END - NETT, .15); add(M, D * np.exp(-t_(END - NETT)[:len(D)] * .5), NETT, .14); add(M, S('ooh_crowd'), NETT + .10, .22); add(M, S('cheer_crowd'), NETT + .35, .06, .8)     # one small German corner cheers
 add(M, thump(70, .22), HIT + .13 + .95, .28, -.3); add(M, thump(74, .2), HIT + .13 + 1.45, .20, .1)          # Cesar, then Luiz, drop to their knees
 add(M, thump(48, .5), ASK, .30)
+for j, f in enumerate((523, 659, 784)): d = t_(.7 - .1 * j); add(M, np.sin(6.283 * f * d) * np.exp(-d * 5) + .3 * np.sin(12.566 * f * d) * np.exp(-d * 8), CH + .02 + .11 * j, .10, -.2)      # a small hopeful chime
+add(M, thump(60, .3), NOT + .17, .55, -.3); add(M, thump(70, .25), NOT + .24, .35, .2); add(M, S('ooh_crowd'), NOT + .2, .14)
+for n in range(6): add(M, thump(92, .09), HIT + .85 + n * .17, .10 + .03 * n, .5)      # Muller runs past us
 add(M, thump(44, .7), NOT, .85); add(M, whoosh(.3, 400, 2400), NOT - .28, .18)
 for n in range(11): tt = t_(.05); add(M, np.sin(6.283 * (1500 + 40 * n) * tt) * np.exp(-tt * 90), NOT + .06 + n / 16, .16, .1)       # the clock runs on to 22'
 for n, a, k in (('c', G1 - .44, .66), ('d', ASK - .62, .70), ('e', NOT + .02, .80)): add(M, vo(n), a, k)
