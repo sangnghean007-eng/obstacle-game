@@ -1,0 +1,19 @@
+// Thickness for painted figures: a layer is no longer a flat sheet. Load after engine.js; it replaces bend().
+// Every mesh point gets a depth (0 at the outline, fullest in the middle), so a figure can really turn about its own axis.
+// root.turn: degrees, or [[y, degrees], ...] down the picture, so shoulders and hips can turn against each other.
+// root.axis: x of the body's axis, or [[y, x], ...]. root.spine: [[y, dx], ...] bends the trunk. root.puff: 1 = normal thickness.
+const along = (K, y) => { if (typeof K === 'number') return K; if (!K) return 0; if (y <= K[0][0]) return K[0][1]; for (let i = 1; i < K.length; i++) if (y <= K[i][0]) { const u = (y - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * u * u * (3 - 2 * u); } return K[K.length - 1][1]; };
+function depth(L, R = 150) {                                              // chamfer distance to the outline on an 8 px grid, rounded like a balloon
+  const g = 8, [x0, y0, w, h] = L.box, nx = Math.ceil(w / g) + 2, ny = Math.ceil(h / g) + 2, c = document.createElement('canvas'); c.width = nx; c.height = ny; const k = c.getContext('2d', { willReadFrequently: true }); k.drawImage(L.img, 1, 1, w / g, h / g); const A = k.getImageData(0, 0, nx, ny).data, D = new Float32Array(nx * ny);
+  for (let i = 0; i < D.length; i++) D[i] = A[i * 4 + 3] > 128 ? 1e6 : 0; const at = (i, j) => i < 0 || j < 0 || i >= nx || j >= ny ? 0 : D[j * nx + i];
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) D[j * nx + i] = Math.min(at(i, j), at(i - 1, j) + 1, at(i, j - 1) + 1, at(i - 1, j - 1) + 1.414, at(i + 1, j - 1) + 1.414);
+  for (let j = ny - 1; j >= 0; j--) for (let i = nx - 1; i >= 0; i--) D[j * nx + i] = Math.min(at(i, j), at(i + 1, j) + 1, at(i, j + 1) + 1, at(i + 1, j + 1) + 1.414, at(i - 1, j + 1) + 1.414);
+  for (let i = 0; i < D.length; i++) { const d = Math.min(R, D[i] * g); D[i] = Math.sqrt(d * (2 * R - d)); }
+  for (let n = 0; n < 3; n++) { const S = D.slice(), s = (i, j) => i < 0 || j < 0 || i >= nx || j >= ny ? 0 : S[j * nx + i]; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) D[j * nx + i] = (s(i, j) * 4 + 2 * (s(i - 1, j) + s(i + 1, j) + s(i, j - 1) + s(i, j + 1)) + s(i - 1, j - 1) + s(i + 1, j - 1) + s(i - 1, j + 1) + s(i + 1, j + 1)) / 16; }
+  return L.V.map(([x, y]) => at(Math.round((x - x0) / g) + 1, Math.round((y - y0) / g) + 1)); }
+const LENSD = 3200;                                                       // how far the eye stands from the figure, in picture pixels
+bend = function (L, pose, R) { const o = new Array(L.V.length), rp = R.p || [L.box[0] + L.box[2] / 2, L.box[1] + L.box[3]], rc = Math.cos((R.r || 0) * D2R), rs = Math.sin((R.r || 0) * D2R), S = R.s || 1, SX = S * (R.sx || 1), SY = S * (R.sy || 1), full = R.turn !== undefined || R.spine; if (full && !L.dep) L.dep = depth(L);
+  for (let i = 0; i < o.length; i++) { let x = L.V[i][0], y = L.V[i][1], rot = 0; const y0 = y;
+    for (let b = 0; b < L.bones.length; b++) { const w = L.w[b][i], P = pose[L.bones[b].n]; if (!w || !P) continue; const th = (P.length ? P[0] : P) * w * D2R, k = P.length ? 1 + (P[1] - 1) * w : 1, c = Math.cos(th) * k, s = Math.sin(th) * k, dx = x - L.bones[b].p[0], dy = y - L.bones[b].p[1]; x = L.bones[b].p[0] + dx * c - dy * s; y = L.bones[b].p[1] + dx * s + dy * c; rot += th; }
+    if (full) { const a = along(R.turn, y0) * D2R, ax = R.axis === undefined ? rp[0] : along(R.axis, y0), d = L.dep[i] * (R.puff ?? 1) + (R.z || 0), dx = x - ax, X = dx * Math.cos(a) + d * Math.sin(a), Z = d * Math.cos(a) - dx * Math.sin(a), k = LENSD / (LENSD - Z), yc = R.yc ?? 700; x = ax + X * k + along(R.spine, y0); y = yc + (y - yc) * k; }
+    const dx = (x - rp[0]) * SX, dy = (y - rp[1]) * SY; o[i] = [rp[0] + dx * rc - dy * rs + (R.x || 0), rp[1] + dx * rs + dy * rc + (R.y || 0), rot + (R.r || 0) * D2R]; } return o; };
