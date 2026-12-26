@@ -10,7 +10,7 @@ async function boot(){await document.fonts.load('80px Bangers');await document.f
  for(const[n,f]of[['p',['calm','calm_shut','horror','shh']],['h',['calm','calm_shut','horror']],['k',['calm','calm_shut','fake']],['s',['calm','calm_shut']],['w',['calm','calm_shut','grin','dead']],['r',['calm','grin']],['l',['calm','no']],['lx',['calm','calm_shut']]])F[n]=await Fig.load(n,FIG[n],f);
  T.bg=tex(await img(SET.bg));T.leaf=tex(await img(SET.leaf));T.in=tex(await img(SET.inside));T.board=document.createElement('canvas');T.board.width=900;T.board.height=SET.boardH||620;T.bt=null;tools()}
 // ---- the sheet on the wall is a roller blind: it comes down because Loew pulls its cord
-const BLIND={cord:500,top:372,shut:398};
+const BLIND={cord:500,top:392,shut:418};
 function sheet(){const c=document.createElement('canvas');c.width=900;c.height=560;const x=c.getContext('2d'),q=x.createLinearGradient(0,0,900,560);q.addColorStop(0,'#fffdf6');q.addColorStop(.6,'#f3efe4');q.addColorStop(1,'#ddd7c8');x.fillStyle='#14161c';x.fillRect(0,0,900,560);x.fillStyle=q;x.fillRect(7,0,886,553);x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.moveTo(150,0);x.lineTo(300,0);x.lineTo(130,553);x.lineTo(7,553);x.lineTo(7,440);x.fill();
  x.textAlign='center';x.textBaseline='middle';x.font='150px Bangers';x.fillStyle='#1c2030';x.fillText("DON'T",450,108);x.fillText('HUMILIATE',450,252);x.font='205px Bangers';x.fillStyle='#c4182a';x.fillText('BRAZIL',450,418);x.strokeStyle='#c4182a';x.lineWidth=13;x.lineCap='round';x.beginPath();x.moveTo(190,520);x.quadraticCurveTo(450,494,712,516);x.stroke();return c}
 function board(t,hand){const S=SET,B=BLIND,[x0,x1]=S.sheet,w=x1-x0,k=w/900,full=560*k,cx=S.cord;let bar;
@@ -75,11 +75,11 @@ function draw(t){const S=SET,d=S.door;CAM=cam(t);gl.bindFramebuffer(gl.FRAMEBUFF
  const leaf=()=>{const a=open*1.22,w=d[2]*Math.cos(a),k=d[2]*Math.sin(a)*.34;const q=[d[0]+d[2]-w,d[1]-k*1.1,d[0]+d[2],d[1],d[0]+d[2],d[1]+d[3],d[0]+d[2]-w,d[1]+d[3]+k*.75],sh=dark&&open>.3?{mul:[.13,.16,.27]}:{},at=(a,b)=>[(q[0]*(1-a)+q[2]*a)*(1-b)+(q[6]*(1-a)+q[4]*a)*b,(q[1]*(1-a)+q[3]*a)*(1-b)+(q[7]*(1-a)+q[5]*a)*b];quad4(T.leaf,q,{s:d[2]/S.lw,lit:sh});
   const g=1+.03*wave(t,3.1);quad4(T.pane,[...at(PN[0],PN[1]),...at(PN[2],PN[1]),...at(PN[2],PN[3]),...at(PN[0],PN[3])],{s:.7,lit:open>.3?{mul:[.45,.42,.4]}:dark?{mul:[g,g,g]}:{mul:[.86,.88,.9]}});
   if(open<.05){const a=scr(d[0]+d[2]*PN[0]+13,d[1]+d[3]*PN[1]+13),b=scr(d[0]+d[2]*PN[2]-13,d[1]+d[3]*PN[3]-13);gl.enable(gl.SCISSOR_TEST);gl.scissor(Math.round(a[0]),Math.round(H-b[1]),Math.max(0,Math.round(b[0]-a[0])),Math.max(0,Math.round(b[1]-a[1])));
-   const bt=1/(60/138*2),busy=r01(t,10.45,10.6),v=wave(t,bt),v2=wave(t,bt/2);F.w.pose(add(idle(t,.4),{x:dcx+22+18*v2*(1-busy)-busy*30,y:d[1]+840-26*Math.abs(v)+busy*(26+8*wave(t,9)),s:.47,uaL:10+17*v-busy*80,uaR:-12-17*wave(t,bt,.12)+busy*24,faL:14*wave(t,bt,.2),faR:-14*wave(t,bt,.3),hd:4*v2,ch:4*v2-busy*7}));
-   for(const k of[4.3,3.0]){const o={tint:[...(dark?[.23,.145,.085]:[.36,.27,.17]),1],lod:k};mesh(F.w.body,F.w.pos,F.w.m.uv,F.w.m.ix,o);mesh(F.w.face.calm,F.w.hpos,F.w.m.uv,F.w.m.ix,o)}
+   const bt=1/(60/138*2),busy=r01(t,10.45,10.6),v=wave(t,bt),v2=wave(t,bt/2);F.w.pose(add(idle(t,.4),{x:dcx+22+18*v2*(1-busy)-busy*30,y:d[1]+872-26*Math.abs(v)+busy*(26+8*wave(t,9)),s:.505,uaL:-7+18*v-busy*56,uaR:6-18*wave(t,bt,.12)+busy*6,faL:14*wave(t,bt,.2),faR:-14*wave(t,bt,.3),hd:4*v2,ch:4*v2-busy*7}));
+   for(const k of[3.6,1.9]){const o={tint:[...(dark?[.23,.145,.085]:[.36,.27,.17]),1],lod:k};mesh(F.w.body,F.w.pos,F.w.m.uv,F.w.m.ix,o);mesh(F.w.face.calm,F.w.hpos,F.w.m.uv,F.w.m.ix,o)}
    quad4(T.frost,[...at(PN[0],PN[1]),...at(PN[2],PN[1]),...at(PN[2],PN[3]),...at(PN[0],PN[3])],{s:.7,a:.3});gl.disable(gl.SCISSOR_TEST)}};
 
- const dh=()=>{if(!he)return;const[n,q,f]=he;F[n].pose(q);F[n].shadow(S.floor+4,.17,dark?-.5:.3,dark?.5:.36);F[n].draw(f,{lit:{mul:mix(0,1,1)?[.44,.42,.46]:0,liteC:[.95,.80,.58]}})};
+ const dh=()=>{if(!he)return;const[n,q,f]=he;F[n].pose(q);F[n].shadow(S.floor+4,.17,dark?-.5:.3,dark?.5:.36);F[n].draw(f,{lit:{mul:t>15.6?[.78,.74,.78]:[.44,.42,.46],liteC:[.95,.80,.58]}})};
  if(open>0&&inside)dh();if(t>5.5)leaf();
  const lw=t>=1.42&&t<4.12;let hand=null;if(lw){F.l.pose(LOW0(t));const m=F.l.M[F.l.B.findIndex(b=>b.n==='faL')],h=F.l.J.aL[2];hand=F.l.map([m[0]*h[0]+m[2]*h[1]+m[4]+18,m[1]*h[0]+m[3]*h[1]+m[5]+40].map((v,i)=>v))}
  if(t>=SET.grab&&t<SET.grab+.17&&he){F.s.pose(he[1]);const m=F.s.M[F.s.B.findIndex(b=>b.n==='faL')],h=F.s.J.aL[2];hand=F.s.map([m[0]*h[0]+m[2]*h[1]+m[4]+20,m[1]*h[0]+m[3]*h[1]+m[5]])}
@@ -102,6 +102,6 @@ function shot(f){const c=O(),t0=f/FPS,K=window.FASTK||5;let i;for(let k=0;k<K;k+
  // corners a little darker, and the two small signs
  const g=c.createRadialGradient(540,900,620,540,960,1250);g.addColorStop(0,'rgba(5,6,14,0)');g.addColorStop(1,'rgba(5,6,14,.55)');c.fillStyle=g;c.fillRect(0,0,1080,1920);
  c.textAlign='center';c.textBaseline='middle';const chip=(s,x,y,z,bg,col)=>{c.font=`${z}px Bangers`;const w=c.measureText(s).width+44;c.fillStyle=bg;c.beginPath();c.roundRect(x-w/2,y-z*.68,w,z*1.36,12);c.fill();c.fillStyle=col;c.fillText(s,x,y+3)};
- chip('BRA 0 - 5 GER   HALF-TIME',540,205,54,'rgba(12,12,16,.86)','#fff');chip('LEGEND SAYS',540,122,44,'#ffd83a','#17130a');
+ chip('BRA 0 - 5 GER   HALF-TIME',540,184,52,'rgba(12,12,16,.86)','#fff');chip('LEGEND SAYS',540,106,42,'#ffd83a','#17130a');
  c.font='26px sans-serif';c.textAlign='left';c.fillStyle='rgba(255,255,255,.7)';c.fillText('Cartoon parody',28,1880);
  return document.getElementById('o').toDataURL('image/jpeg',.95)}
