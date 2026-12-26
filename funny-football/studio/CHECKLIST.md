@@ -114,3 +114,19 @@ Every item below came from an owner complaint. They are applied by default, neve
 - [ ] Keep the important object of the first shot between y 215 and y 1515, not only the words.
 - [ ] No movement sounds under a quiet spoken line; run voicecheck on every new mix, and measure the true peak after the AAC export (keep it under -1 dBTP).
 - [ ] Do not repeat the frozen-world device or a talking object in the next episode.
+
+## 26 Dec 2026: study before the next episode (owner: "không ngừng học hỏi phân tích và áp dụng để tốt hơn")
+Evidence: % viewed from vidIQ (25 Dec) for 12 of our own Shorts of 20-30 s, measured frame by frame; nine covers of strong football Shorts
+(hamid sahari, Body Animation, CarFooToon and others; covers only, the videos were not watched); public studies. Patterns in a small sample, not proof.
+- [ ] **End on the opening picture.** The four closest loops (Ep60, 46, 32, 20) averaged 96% viewed, the other eight 67% (rank correlation -0.70;
+  about -0.46 once length is allowed for). Ep60 snaps from 5-6 back to 0-0 and the sofa: 62% still watching at the last frame; Ep64 ended on a new map: 11%.
+  Ep72 and Ep73 both end on a new picture. Draw the last shot first; put the closing question on top of the opening picture.
+- [ ] **The big idea starts by second 5, and something new lands before second 7.** On 7,107 Kuaishou videos the 7-second hold tracked reach better than the
+  3-second hold (0.37 v 0.28; reelsbot.co/blog/first-three-seconds; another platform). In Ep73 the frozen stadium, its best idea, starts at 8.0 s.
+- [ ] **A face the viewer can read in every 2 seconds.** Ep73 shows mostly small players and backs from 3.0 to 6.5 s, and Messi's back again at 12-14 s.
+  All six drawn-caricature covers studied show big readable faces on a plain set. Judgement, not measured.
+- [ ] **No black bands, not even as a cinema effect.** Ep72 has them for about 16 s. On Ep15, Facebook's assistant advised removing the border.
+- [ ] More motion, more cuts or more loudness contrast alone did not go with better % viewed in the 12 (motion -0.47, cuts -0.10, loudness -0.01).
+  Movement must still be lifelike (owner's rule), but spend the effort on the actor's reaction, not on camera shake or extra cuts.
+- [ ] Run `python3 toon2/retention_check.py <final.mp4>` (length, loop match, black bands) next to voicecheck, before sending.
+- [ ] When Ep72 and Ep73 have been live for some days, compare their % viewed with these rules and correct any rule that does not hold.
