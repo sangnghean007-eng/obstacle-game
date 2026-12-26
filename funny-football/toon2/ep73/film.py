@@ -68,6 +68,8 @@ from waltz import creak
 put('fx', nrm(creak(.35, 300, 520, 34), .03), STILL + .15); put('crowd', nrm(rd('cough_single.mp3'), .022), STILL + .02, 1., .6); stud(19.47, .45); say('b5', piece('b5'), 19.55)
 boom(20.8, 70, 48, .07, .25)      # WRONG BOOT! lands under the word "left": only below the voice
 t = tt(.3); put('fx', sum(np.sin(2 * np.pi * np.cumsum(hz(57 + o) * 2 ** (-t * 1.6)) / S) * a for o, a in ((0, 1), (12, .5), (19, .25))) * np.exp(-t / .09), 21.6, .12); boom(21.6, 95, 50, .05, .35)      # the penny drops, once he has finished
+t = tt(.5); put('fx', filt(R.normal(size=len(t)), 300, 1300) * np.interp(t, [0, .12, .4, .5], [0, 1, .7, 0]), 21.5, .035)      # a breath of wind, so the pause is a pause and not a fault
+for h, f in ((21.74, 300), (21.81, 420)): t = tt(.06); put('fx', np.sin(2 * np.pi * np.cumsum(f * (1 + 6 * t)) / S) * np.sin(np.pi * t / .06) ** 2, h, .11, .3)      # Marcelo gulps
 q2 = piece('q2'); say('q2', q2, D - .05 - len(q2) / S); t = tt(D - 21.9); put('fx', sum(np.sin(2 * np.pi * f * t) * a for f, a in ((hz(38), 1), (hz(45), .5), (hz(50) * 1.003, .4))) * np.interp(t, [0, 1.5, t[-1]], [0, .6, 1.3]), 21.9, .03)
 # the feet in the picture, under both questions: four hops on the sock; then he jogs off, sock and boot in turn, with the empty boot hopping after him
 HOPS = [.64, 1.38, 2.12, 2.86]; JOG = [[round(22.17 + .31 * i, 3), 'boot' if i % 2 else 'sock'] for i in range(9)]; BOOT_HOPS = [round(22.29 + .62 * i, 3) for i in range(5)]
@@ -77,7 +79,7 @@ t = tt(.09)
 for i, h in enumerate(BOOT_HOPS): put('fx', np.sin(2 * np.pi * np.cumsum(520 + 380 * t / .09) / S) * np.exp(-t / .03), h, .07, .5); hiss(h, .008, 900, 4000, .16, .5)      # small, light, hollow
 vv = np.zeros(N)
 for l in LEN.values(): vv = np.maximum(vv, np.interp(T, [l['t'] - .1, l['t'], l['t'] + l['len'], l['t'] + l['len'] + .15], [0, 1, 1, 0], left=0, right=0))
-y = B['voice'] + B['fx'] * (1 - .35 * vv) + B['crowd'] * (1 - .6 * vv); n = int(.012 * S); y[:, -n:] *= np.linspace(1, 0, n)
+y = B['voice'] + B['fx'] * (1 - .35 * vv) + B['crowd'] * (1 - .6 * vv) * np.interp(T, [16.48, 16.56, 17.4, 17.6], [1, .72, .72, 1]); n = int(.012 * S); y[:, -n:] *= np.linspace(1, 0, n)
 os.makedirs(OUT, exist_ok=True); json.dump({'dur': D, 'lines': LEN, 'cues': {k: (np.round(v, 3).tolist()) for k, v in dict(cut=CUT, long_ball=FLY, ball_control=4.72, race=RACE, stamp=STAMP, boot_off=POP, freeze=Z, first_step=RUN, statues=STATUES, sock_plant=PLANT, silence=HIT - .2, touch=HIT, vidal=VID, net=NET, still=STILL).items()} | {'steps': STEPS, 'open_hops': HOPS, 'end_jog': JOG, 'boot_hops': BOOT_HOPS, 'race_steps': [round(RACE + .02 + i * .172, 3) for i in range(11)]}}, open(OUT + '/lens.json', 'w'), indent=1)
 raw = y.T.astype(np.float32).tobytes(); I = ['-f', 'f32le', '-ar', str(S), '-ac', '2', '-i', '-']
 o = subprocess.run(['ffmpeg', '-hide_banner', *I, '-af', 'highpass=f=38,ebur128', '-f', 'null', '-'], input=raw, capture_output=True).stderr.decode(errors='ignore'); lu = float(o.rsplit('I:', 1)[1].split()[0])
