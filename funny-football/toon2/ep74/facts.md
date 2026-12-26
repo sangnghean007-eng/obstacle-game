@@ -43,3 +43,10 @@ Subs: Paulinho for Fernandinho 46', 16 Ramires for Hulk 46', Willian for Fred 69
 - In the photo of the seventh goal: David Luiz is right behind Schürrle, Luiz Gustavo to the right.
 
 Still to check: where Müller crossed from, and the end of the ground for each goal; Löw's clothes in the second half.
+
+## Added 26 Dec 2026 for v7
+- Anthem: Júlio César and David Luiz held up Neymar's shirt (Yahoo Dirty Tackle, SI/AP, ESPN, Wikipedia). Back or front towards the camera: check a photo before the final drawing.
+- 3' Marcelo from about 25 yards, just wide (Sky, ESPN, Wikipedia for the minute).
+- Neuer: Oscar about 52', Paulinho twice about 54' (Terra; Sky, ESPN without minutes).
+- The crowd in order: kept cheering after 0-1; tears 23'-29'; boos and people leaving after 0-5; team booed back on; olé for German passes after 0-6 (Superesportes) or from 0-7 (Terra); standing ovation at 0-7; ironic "Eu acredito" at 1-7 (Superesportes), loud boos (Trivela).
+- 7th goal: Müller's cross came from the left (Wikipedia). Oscar's goal: long pass by Marcelo (Terra).
