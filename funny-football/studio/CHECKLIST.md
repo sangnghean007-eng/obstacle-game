@@ -89,3 +89,28 @@ Every item below came from an owner complaint. They are applied by default, neve
 - [ ] Run/walk cycles really alternate the legs (contact → down → passing → up, both sides): lay the cycle frames side by side before animating; no jelly/wobble on gait frames; strikes have anticipation + follow-through — owner 10 Dec: "chưa thật sự chuyển động hành động chuẩn".
 - [ ] Every main beat has a readable facial reaction (close-up or reaction panel) — owner 10 Dec: "cần thêm biểu cảm khuôn mặt này kia cho các nhân vật".
 - [ ] Before sending ANY render: `./review_sheet.sh <final mp4>` and LOOK at every review sheet (4 fps): no sprite on top of another, no panel/caption over a face or caption, feet on their shadows, nothing frozen — owner 10 Dec: "Bạn có kiểm tra trước khi xuất không vậy". Automated QA PASS is not a review.
+
+## 25 Dec 2026: every episode better than the last (owner on accepting Ep72: "vẫn yêu cầu không ngừng phát triển tối ưu chỉn chu đa dạng cho những lần sau")
+- [ ] BETTER: before starting, read the weak points of the last episode below and fix at least one of them in this one. After sending, write this episode's own weak points and the owner's words here.
+- [ ] VARIED: the story shape, the twist, the opening and the ending differ from the last three episodes in the table. A device that worked (frozen photo, dream, engraver) is not repeated in the next episode; keep the principle, change the device.
+- [ ] NEAT: first 0.1 s = thumbnail with no text on the mouth or eyes; one most valuable moment as the spine; hook, open question, twist; one painting style per character; every shot checked zoomed in; every line checked by speech recognition; every spoken number checked against facts.md.
+- [ ] After the video has been live for some days, compare its % viewed with the last ones and write one lesson.
+
+| Ep | Spine | Story shape | Twist | Ending | Weak points to fix next |
+|---|---|---|---|---|---|
+| 72 "ONE KICK" | Kolo Muani's miss, 120+3' | frozen photo, rewind, back to the photo | France win in a dream, the picture tears | "Is Messi still the greatest?" A or B | 51 s, longer than the 45 s aim; close-up paintings of Kolo Muani more realistic than his caricature; score jumps 2-2 to 3-3; crowd still in Argentina colours when France celebrate |
+| 73 "ONE BOOT" (accepted 26 Dec: "Này ổn rồi", and "Tôi vẫn yêu cầu chắt lượng sẽ luôn luôn được cải thiện cho những lần sau") | Messi's assist for Aleix Vidal without his right boot | real play, the world freezes and only Messi moves, his touch brings it back | the boot tells Marcelo he took the wrong one: Messi is left-footed | "Who else does this in one boot?" | Ronaldo has one expression; Marcelo's boot colour has no source; the yellow sock ring in the opening sits low, partly under the channel name; "GOAL!" and "Vidal!" rely on their captions; three rounds of drafts before the movement was right |
+
+### Ep73: what the owner rejected, and what fixed it
+- "Đơn điệu quá rồi và đâu có bám sát trận đấu" (Messi alone, one side view): put every real player of the moment in the frame, change the camera angle every shot, compare with photos of the match.
+- "Tên logo số áo đấu..." (kits incomplete): names, numbers, crests and sponsors added by code from photos of that match.
+- "Bước chạy kỳ quá": a real sprint cycle with push-off, flight and landing.
+- "Còn quá nhiều cảnh và nhân vật đơ như giấy dán": figures with thickness that turn, several paintings inside one action, a start, peak and end in every shot.
+
+### Do better in the next episode
+- [ ] Show ONE finished moving shot to the owner before building the other shots; Ep73 rebuilt all eight after draft 3.
+- [ ] Order at least two expressions and a closed-mouth head for EVERY player on screen, including the ones in the background.
+- [ ] Find a source for each player's boots before drawing; if none, hide them or tell the owner before the film is made.
+- [ ] Keep the important object of the first shot between y 215 and y 1515, not only the words.
+- [ ] No movement sounds under a quiet spoken line; run voicecheck on every new mix, and measure the true peak after the AAC export (keep it under -1 dBTP).
+- [ ] Do not repeat the frozen-world device or a talking object in the next episode.
