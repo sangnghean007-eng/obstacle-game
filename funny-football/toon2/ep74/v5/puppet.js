@@ -7,7 +7,7 @@ in vec2 p;in vec2 t;out vec2 uv;out vec2 sp;uniform vec4 cam;uniform vec2 off;vo
 const FS=`#version 300 es
 precision highp float;in vec2 uv;in vec2 sp;out vec4 o;uniform sampler2D tx;uniform vec4 tint;uniform vec3 mul;uniform float flat_,lod;uniform vec4 lite;uniform vec3 liteC;
 void main(){vec4 c=textureLod(tx,uv,lod);if(flat_>.5){o=vec4(tint.rgb*tint.a*c.a,tint.a*c.a);return;}
-float d=length((sp-lite.xy)/lite.z);vec3 L=mul+liteC*lite.w*exp(-d*d);o=vec4(c.rgb*L,c.a)*tint.a;}`;
+float d=length((sp-lite.xy)/lite.z);vec3 L=mul+liteC*lite.w*exp(-d*d);vec3 q=c.a>0.?c.rgb*L/c.a:vec3(0);q=mix(q,.78+.22*(1.-exp(-(q-.78)/.22)),step(.78,q)*step(1.02,max(L.r,L.g)));o=vec4(q*c.a,c.a)*tint.a;}`;
 function init(cv){gl=cv.getContext('webgl2',{alpha:false,antialias:true,premultipliedAlpha:true,preserveDrawingBuffer:true});
  const sh=(t,s)=>{const q=gl.createShader(t);gl.shaderSource(q,s);gl.compileShader(q);if(!gl.getShaderParameter(q,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(q);return q};
  const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,VS));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.bindAttribLocation(p,0,'p');gl.bindAttribLocation(p,1,'t');gl.linkProgram(p);gl.useProgram(p);
@@ -40,7 +40,7 @@ function weigh(im,B){const w=im.width,h=im.height,c=document.createElement('canv
  return{rest,uv,ix:new Uint32Array(ix),Wt,N}}
 class Fig{
  static async load(name,J,faces){const f=new Fig;const q=J=>Array.isArray(J)?Array.isArray(J[0])?J.map(q):[J[0],J[1]+PAD]:J;f.J=Object.fromEntries(Object.entries(J).map(([k,v])=>[k,q(v)]));f.B=rig(f.J);const b=await img(`../ai/who/${name}_body.png`);f.w=b.width;f.h=b.height;f.body=tex(b);f.face={};let calm;for(const n of faces){const i=await img(`../ai/who/${name}_${n}.png`);f.face[n]=tex(i);calm??=i}
-  const u=document.createElement('canvas');u.width=b.width;u.height=b.height;const x=u.getContext('2d');x.drawImage(b,0,0);x.drawImage(calm,0,0);f.m=weigh(u,f.B);f.pos=new Float32Array(f.m.N*2);f.hpos=new Float32Array(f.m.N*2);f.foot=Math.max(...['lL','lR'].filter(k=>f.J[k]).map(k=>f.J[k][3][1]));return f}
+  const u=document.createElement('canvas');u.width=b.width;u.height=b.height;const x=u.getContext('2d');x.drawImage(b,0,0);x.drawImage(calm,0,0);f.m=weigh(u,f.B);f.pos=new Float32Array(f.m.N*2);f.hpos=new Float32Array(f.m.N*2);f.foot=f.J.foot?f.J.foot[1]:Math.max(...['lL','lR'].filter(k=>f.J[k]).map(k=>f.J[k][3][1]));return f}
  // p: {x,y,s,flip, px,py (pelvis shift, feet stay), lean, ch,nk,hd (angles), uaL,faL,..., yaw,nod, sq, run:{thL..}} ; world position of the middle between the feet
  pose(p){const M=[],B=this.B,A=(o)=>o||0;
   for(const b of B){let a=A(p[b.n]);const j=b.j;const R=(m,a,c,dx=0,dy=0)=>{const C=Math.cos(a*D),S=Math.sin(a*D);const n=[C,S,-S,C,c[0]-C*c[0]+S*c[1]+dx,c[1]-S*c[0]-C*c[1]+dy];return[m[0]*n[0]+m[2]*n[1],m[1]*n[0]+m[3]*n[1],m[0]*n[2]+m[2]*n[3],m[1]*n[2]+m[3]*n[3],m[0]*n[4]+m[2]*n[5]+m[4],m[1]*n[4]+m[3]*n[5]+m[5]]};
@@ -49,18 +49,20 @@ class Fig{
   if(!p.fk)for(const s of'LR'){const g=this.J['l'+s];if(!g)continue;const it=B.findIndex(b=>b.n==='th'+s),off=(p['f'+s]||[0,0,0]);const hip=at(M[0],g[0]),tg=[g[2][0]+off[0],g[2][1]+off[1]];const l1=Math.hypot(g[1][0]-g[0][0],g[1][1]-g[0][1]),l2=Math.hypot(g[2][0]-g[1][0],g[2][1]-g[1][1]);let dx=tg[0]-hip[0],dy=tg[1]-hip[1],d=Math.min(Math.hypot(dx,dy),(l1+l2)*.9995);const side=Math.sign((g[2][0]-g[0][0])*(g[1][1]-g[0][1])-(g[2][1]-g[0][1])*(g[1][0]-g[0][0]))||1;const base=Math.atan2(dy,dx),c1=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d))));const t1=base+side*c1,k=[hip[0]+l1*Math.cos(t1),hip[1]+l1*Math.sin(t1)],an=[hip[0]+d*Math.cos(base),hip[1]+d*Math.sin(base)],t2=Math.atan2(an[1]-k[1],an[0]-k[0]);
     const mk=(a,from,to)=>{const C=Math.cos(a),S=Math.sin(a);return[C,S,-S,C,to[0]-C*from[0]+S*from[1],to[1]-S*from[0]-C*from[1]]};M[it]=mk(t1-Math.atan2(g[1][1]-g[0][1],g[1][0]-g[0][0]),g[0],hip);M[it+1]=mk(t2-Math.atan2(g[2][1]-g[1][1],g[2][0]-g[1][0]),g[1],k);M[it+2]=mk((off[2]||0)*D,g[2],an)}
   const{rest,Wt,N}=this.m,n=B.length,hx=(this.J.nk[0]*.35+this.J.top[0]*.65),hy=(this.J.nk[1]+this.J.top[1])/2,ih=B.findIndex(b=>b.n==='hd'),ic=1,yaw=A(p.yaw),nod=A(p.nod),cy=A(p.cyaw);
-  const cx=this.J.ch[0],cyy=(this.J.ch[1]+this.J.pel[1])/2;const s=p.s||1,fl=p.flip?-1:1,mid=p.mid??((this.J.lL[3][0]+this.J.lR[3][0])/2),sq=p.sq||0,sx=s*(1-sq*.6)*fl,sy=s*(1+sq);
+  const cx=this.J.ch[0],cyy=(this.J.ch[1]+this.J.pel[1])/2;const s=p.s||1,fl=p.flip?-1:1,mid=p.mid??(this.J.foot?this.J.foot[0]:(this.J.lL[3][0]+this.J.lR[3][0])/2),sq=p.sq||0,sx=s*(1-sq*.6)*fl,sy=s*(1+sq);
   const mv=(x,y,q)=>[p.x+(q[0]-mid)*sx,p.y+(q[1]-this.foot)*sy];
   for(let i=0;i<N;i++){let x=rest[2*i],y=rest[2*i+1];const k=i*n;
    const hdep=Math.sqrt(Math.max(0,1-((x-hx)/230)**2-((y-hy)/300)**2)),cdep=Math.sqrt(Math.max(0,1-((x-cx)/210)**2-((y-cyy)/420)**2));const wh=Wt[k+ih],wc=Wt[k+ic];
    const X=x+yaw*hdep*wh+cy*cdep*wc,Y=y+nod*hdep*wh;let a=0,b=0;for(let j=0;j<n;j++){const w=Wt[k+j];if(w<.002)continue;const m=M[j];a+=w*(m[0]*X+m[2]*Y+m[4]);b+=w*(m[1]*X+m[3]*Y+m[5])}
-   [this.pos[2*i],this.pos[2*i+1]]=mv(0,0,[a,b]);const hd=Math.sqrt(Math.max(0,1-((x-hx)/230)**2-((y-hy)/300)**2));const q=at(M[ih],[x+yaw*hd,y+nod*hd]);[this.hpos[2*i],this.hpos[2*i+1]]=mv(0,0,q)}
+   [this.pos[2*i],this.pos[2*i+1]]=mv(0,0,[a,b]);const hd=Math.sqrt(Math.max(0,1-((x-hx)/230)**2-((y-hy)/300)**2));const tc=p.turn?Math.cos(p.turn*Math.PI):1,ax=this.J.ax?this.J.ax[0]:hx;const q=at(M[ih],[ax+(x+yaw*hd-ax)*(Math.abs(tc)<.3?.3*(tc<0?-1:1):tc),y+nod*hd]);[this.hpos[2*i],this.hpos[2*i+1]]=mv(0,0,q)}
   this.M=M;this.map=q=>mv(0,0,q);this.s=s;return this}
  draw(face,o={}){const m=this.m;o={s:this.s,...o};mesh(this.body,this.pos,m.uv,m.ix,o);mesh(this.face[face]||this.face.calm,this.hpos,m.uv,m.ix,o)}
  // shadow thrown on the floor: the same figure, squashed flat and leaning away from the lamp
  shadow(yf,k=.16,sh=.35,a=.38){const n=this.m.N,q=new Float32Array(n*2);for(let i=0;i<n;i++){const d=yf-this.pos[2*i+1];q[2*i]=this.pos[2*i]+d*sh;q[2*i+1]=yf-d*k*-1}mesh(this.body,q,this.m.uv,this.m.ix,{tint:[.03,.04,.07,a],lod:3.4});for(let i=0;i<n;i++){const d=yf-this.hpos[2*i+1];q[2*i]=this.hpos[2*i]+d*sh;q[2*i+1]=yf+d*k}mesh(this.face.calm,q,this.m.uv,this.m.ix,{tint:[.03,.04,.07,a],lod:3.4})}
 }
 const FIG={
+ k:{foot:[270,1340],nk:[290,400],top:[360,30],pel:[260,1000],ch:[270,520]},
+ s:{foot:[470,1240],nk:[540,420],top:[600,40],pel:[440,950],ch:[500,500],aL:[[350,510],[240,550],[60,550]],aR:[[720,550],[860,610],[1110,650]]},
  p:{nk:[420,420],top:[380,40],pel:[480,780],ch:[450,500],aL:[[285,500],[200,640],[40,700]],aR:[[620,480],[740,590],[850,720]],lL:[[420,780],[280,830],[370,1060],[350,1180]],lR:[[570,830],[645,990],[755,1220],[700,1330]]},
  h:{nk:[610,540],top:[590,50],pel:[640,1000],ch:[640,620],aL:[[470,610],[270,690],[70,660]],aR:[[800,590],[900,690],[1080,760]],lL:[[540,1080],[405,1240],[290,1470],[180,1560]],lR:[[730,1080],[800,1230],[935,1480],[950,1590]]},
  m:{nk:[480,440],top:[400,50],pel:[560,870],ch:[540,520],aL:[[300,560],[230,700],[60,840]],aR:[[700,540],[800,740],[950,800]],lL:[[430,900],[400,1050],[455,1310],[370,1400]],lR:[[610,920],[510,1060],[590,1330],[540,1440]]},
