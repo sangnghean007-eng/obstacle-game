@@ -341,3 +341,7 @@ Code: `toon2/ep74/xa/film.js` (shots), `figs2.js` (new men), `rooms.js` (rooms),
 - When a head comes up after a bow, check that it does not cover the score plate.
 - A loop: draw the last frame with the first frame's own function, then compare the two side by side.
 - `ffmpeg` inside a shell loop needs `-nostdin`, or it eats the list and most files are never written. Count the files afterwards.
+- Two men with the same head shape need different hair: Lahm's expression heads came out as blond as Schürrle's and broke the joke. `heads.py` darkens the hair (Lab, polygon mask) and calms the blush. Look at all heads of a film side by side before animating.
+- A held paper: solve both arms so the fists meet its edges (`holder`), draw body, paper, then the fists alone on top.
+- Steps: fix each foot to the floor and bend the leg to it (`reach`); never slide a jumping pose backwards.
+- A whistle needs round lips, on the note only, with a grin between notes.
