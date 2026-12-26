@@ -41,5 +41,5 @@ for c in json.load(open(f'{D}/captions-long.json')):
 layer(still, 'still'); layer(pop, 'pop'); layer(semi, 'semi')
 f.append(f"[{last}]drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='Cartoon parody':fontsize=26:fontcolor=white@0.75:borderw=2:bordercolor=black@0.5:x=28:y=h-46[c]")
 cmd += ['-i', f'{W}/thumb.png', '-i', MIX]; f.append(f"[c][{k}:v]overlay=0:0:enable='lt(n,3)'[z]")
-cmd += ['-filter_complex', ';'.join(f), '-map', '[z]', '-map', f'{k+1}:a', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-frames:v', str(N), '-t', f'{N/30}', '-movflags', '+faststart', OUT]
+cmd += ['-filter_complex', ';'.join(f), '-map', '[z]', '-map', f'{k+1}:a', '-c:v', 'libx264', '-crf', '22', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '256k', '-frames:v', str(N), '-t', f'{N/30}', '-movflags', '+faststart', OUT]
 subprocess.run(cmd, check=True)

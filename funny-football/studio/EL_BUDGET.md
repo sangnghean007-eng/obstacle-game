@@ -70,3 +70,4 @@ Check `account_get_usage` before each episode. Keep a 10,000 reserve: when remai
 | 26 Dec 2026 | Ep74 art: sheets A, B, D (Schürrle, Müller, David Luiz, Júlio César) for the crossbar shot; files in toon2/cast/r74 on branch claude/project-thread-g9yjms; Ep74 pictures 2,387 (owner allowed more than 5,000 for this episode) | 2,387 |
 | 26 Dec 2026 | Ep74 voices: narrator 3 lines, commentator 1 shout; Ep74 total 2,601 | 214 |
 | 26 Dec 2026 | Ep74 art: sheets C and E (1,748) and Brazil fans (404); Ep74 total 4,753 | 2,152 |
+| 26 Dec 2026 | Ep74 long cut: sheet H, eight heads (874) and commentator lines (268); Ep74 total 5,895 (owner approved up to 1,674 more on a card) | 1,142 |

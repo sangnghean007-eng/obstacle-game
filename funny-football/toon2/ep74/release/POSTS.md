@@ -1,4 +1,4 @@
-# Ep74 "HE MISSED THE MEETING": posts (26 s)
+# Ep74 "HE MISSED THE MEETING": posts (long cut, 70 s)
 History: Brazil 1-7 Germany, World Cup semi-final, 8 July 2014. Real: Hummels said Germany agreed at half-time not to humiliate Brazil; Schürrle came on at 58' and scored in the 69th and 79th minutes; Brazil's fans applauded at 7-0. Legend: the toilet. Sources: ep74/facts.md.
 
 ## YouTube Shorts
@@ -9,9 +9,10 @@ Nobody Told Him to Stop 😭 Brazil 1-7 Germany #shorts #worldcup #football
 Description:
 ```
 Brazil 1-7 Germany, World Cup semi-final, 8 July 2014.
-Germany were 5-0 up at half-time and agreed not to humiliate Brazil. True story.
-Legend says one man was in the toilet 🚽 (that part is just a legend)
-Schürrle came on… and scored twice.
+All eight goals, and one man on the bench who really needed the toilet 🚽
+5-0 after 29 minutes. At half-time Germany agreed not to humiliate Brazil. True story.
+Legend says one man missed that meeting (the toilet part is just a legend)
+Then Schürrle came on… and scored twice.
 Would you tell him? 👇 Follow for the next one 🍿
 Cartoon parody
 #worldcup #germany #brazil
@@ -29,8 +30,8 @@ Upload settings: Comedy · Not made for kids · English · Comments on · Thumbn
 ## TikTok
 Caption:
 ```
-Legend says he missed the half-time meeting 🚽😭
-Germany agreed not to humiliate Brazil. Then Schürrle came on…
+Every time he gets up for the toilet, Germany score 🚽😭
+Legend says that's how he missed the half-time meeting. Then Schürrle came on…
 Would you tell him? 👇 Follow for more 🍿
 Cartoon parody
 #worldcup #germany #brazil
@@ -44,8 +45,8 @@ Settings: Sound name "He Missed the Meeting – Soccer 365" · Duet and Stitch o
 ## Instagram (Reels)
 Caption:
 ```
-Legend says he missed the half-time meeting 🚽😭
-Brazil 1-7 Germany, 8 July 2014. Germany really did agree not to humiliate Brazil, and Brazil's fans really did applaud the seventh goal.
+Every time he gets up for the toilet, Germany score 🚽😭
+Brazil 1-7 Germany, 8 July 2014, all eight goals. Germany really did agree not to humiliate Brazil, and Brazil's fans really did applaud the seventh goal.
 The toilet? That part is just a legend.
 Would you tell him? 👇 Follow for more 🍿
 Cartoon parody
@@ -53,7 +54,7 @@ Cartoon parody
 ```
 Alt text:
 ```
-Cartoon parody with big-headed caricatures. Germany's Schürrle whistles happily behind a toilet door marked Occupied while his team-mates sign a paper that says "Don't humiliate Brazil". The line for number 9 stays empty. He runs onto the pitch and scores the sixth goal while his horrified team-mates and coach Löw try to stop him. His next shot hits the crossbar and drops in for 7-0. Crying Brazil fans stand and clap. He finds the paper, sees the empty line and goes back into the toilet.
+Cartoon parody with big-headed caricatures. Substitute Schürrle needs the toilet, but every time he leaves the bench Germany score: Müller, Klose, Kroos twice, Khedira. At half-time he finally runs off and whistles behind a door marked Occupied while his team-mates sign a paper that says "Don't humiliate Brazil". The line for number 9 stays empty. He runs onto the pitch and scores the sixth goal while his horrified team-mates and coach Löw try to stop him. His next shot hits the crossbar and drops in for 7-0. Crying Brazil fans stand and clap. Oscar scores one for Brazil. He finds the paper, sees the empty line and goes back into the toilet.
 ```
 Pinned comment:
 ```
@@ -71,13 +72,13 @@ Would you tell him? 👇
 ```
 Alt text (media):
 ```
-Cartoon parody of Brazil 1-7 Germany, 2014: Schürrle is in the toilet while his team agree not to humiliate Brazil, then comes on and scores twice as his team-mates panic.
+Cartoon parody of Brazil 1-7 Germany, 2014: Schürrle waits for the toilet through five goals, misses the half-time agreement not to humiliate Brazil, then comes on and scores twice as his team-mates panic.
 ```
 
 ## Facebook (Reels)
 ```
-Legend says he missed the half-time meeting 😭
-Brazil 1-7 Germany, 2014. Nobody told him to stop.
+He just needed the toilet. Germany kept scoring 😭
+Brazil 1-7 Germany, 2014. Legend says nobody told him about the meeting.
 Would you tell him? 👇
 Cartoon parody
 #WorldCup #Germany
