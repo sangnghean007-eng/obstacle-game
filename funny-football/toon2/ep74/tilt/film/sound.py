@@ -116,7 +116,7 @@ SAY += [('again', Z + .28, VN), ('kr4', Z + 1.62, VC)]
 Z = AT['s04']; add(M, whoosh(.3, 500, 2600), Z - .1, .2); steps(Z + .05, 7, .15, .13, .2); gust(Z + .1, Z + 1.2, .22); kick(Z + .62, -.5, .7); add(M, scrape(.4), Z + .6, .10, .5); kick(Z + 1.22, 0, 1.25); netted(Z + 1.62, -.2, 1.2); add(M, thump(40, .9), Z + 1.62, .8); add(M, E('goal_roar')[int(.45 * R):int(2.1 * R)] * np.linspace(1, .1, int(2.1 * R) - int(.45 * R)), Z + 1.64, .13, .7); add(M, S('gasp'), Z + 1.66, .26)
 add(M, thump(66, .3), Z + 2.02, .5, -.2); add(M, thump(62, .35), Z + 2.6, .6, -.1); add(M, thump(74, .2), Z + 2.75, .35, .4); steps(Z + 1.95, 6, .17, .16, .1)
 SAY += [('three', Z + .36, VN), ('kh', Z + 1.62, VC)]
-Z = AT['s05']; x = E('fans_bawling'); add(M, fade(x[:int(2.0 * R)], .01, .12), Z, .27); add(M, S('wail'), Z + .45, .10, .6); add(M, thump(120, .1), Z + .12, .3); add(M, thump(100, .12), Z + 1.02, .4)
+Z = AT['s05']; x = E('fans_bawling'); add(M, fade(x[:int(2.0 * R)], .01, .12), Z, .17); add(M, S('wail'), Z + .45, .06, .6); add(M, thump(120, .1), Z + .12, .3); add(M, thump(100, .12), Z + 1.02, .4)
 SAY += [('five', Z + .04, VN * 1.05), ('eight', Z + 1.0, VN * 1.05)]
 # ---- it's over: the noise drops out; the little samba of the opening, slow, in minor, on one string
 Z = AT['s06']; add(M, fade(lp(nz(3.1), 420) * .6, .3, .3) / 3, Z, .05); add(M, thump(38, 1.2), Z, .75); add(M, E('crickets_silence')[:int(3.0 * R)], Z + .1, .035, .5)
@@ -187,5 +187,10 @@ SAY += [('fin', Z + 1.22, VN), ('sat', Z + 4.74, VN * 1.15)]
 V = np.zeros_like(M); print()
 for n, a, k in sorted(SAY, key=lambda q: q[1]): x = vo(n); print(f'{n:8s}{a:7.2f} -> {a + len(x) / R:6.2f}'); add(V, x, a, k)
 duck = 1 - .45 * np.clip(lp(np.abs(V[:, 0]), 7) * 6, 0, 1); M = M * duck[:, None] + V
-M = np.tanh(M * 1.35) / np.tanh(1.35); M *= .89 / np.abs(M).max(); M[-300:] *= np.linspace(1, 0, 300)[:, None]; sf.write(OUT, M, R, subtype='PCM_16')
+# loud and quiet: how far each stretch sits below the goals, in dB (the goals themselves stay at 0)
+A = AT; LV = [(0, 0), (2.9, 0), (4.2, -3), (6.3, -3), (7.0, -4), (HIT - .05, -5), (HIT, 0), (ASK - .3, 0), (ASK - .2, -5), (NOT - .05, -5), (NOT, -1), (G2 - .1, -3), (S1, 0), (OV2 - .1, 0), (OV2, -4), (NO2, -1), (G3, -3), (S3, 0), (OV3 - .1, 0), (OV3, -3), (NO3, 0),
+  (A['s03'], -5), (A['s03'] + 1.2, -4), (A['s03'] + 1.32, 0), (A['s04'], -1), (A['s04'] + .3, -5), (A['s04'] + 1.15, -4), (A['s04'] + 1.22, 1), (A['s05'], 0), (A['s05'] + 1.9, -1), (A['s06'], -6), (A['s07'] - .1, -8), (A['s07'], -4), (A['s07'] + SL - .02, -4), (A['s07'] + SL, -1), (A['s07'] + 1.0, -4), (A['s07'] + Q2, -6), (A['s07'] + FL - .15, -5), (A['s07'] + FL, 0), (A['s07'] + OP, -1), (A['s07'] + 6.6, -5),
+  (A['s08'], -5), (A['s08'] + 1.12, -5), (A['s08'] + 1.18, 0), (A['s09'], -4), (A['s09'] + .95, -3), (A['s09'] + 1.0, 0), (A['s10'], -4), (A['s10'] + .55, -8), (A['s10'] + 1.2, -9), (A['s10'] + 1.26, -1), (A['s10'] + 1.88, -4), (A['s10'] + 1.92, 1.5), (A['s10'] + 2.6, 0), (A['s10'] + 3.7, -5), (A['s11'], -7), (A['s11'] + 1.6, -5), (A['s11'] + 3.2, -4), (A['s12'], -5), (A['s12'] + 1.08, -4), (A['s12'] + 1.12, -1), (A['s12'] + 2.0, -5),
+  (A['s13'], -7), (A['s13'] + 1.3, -6), (A['s13'] + 1.35, -3), (A['s13'] + 3.4, -1), (A['s14'], 0), (A['s14'] + 1.1, 0), (A['s14'] + 1.15, 1), (A['s14'] + 1.6, -3), (A['s14'] + 2.8, -6), (A['s14'] + 3.7, -9), (A['s14'] + 4.69, -9), (A['s14'] + 4.72, 1.5), (END, 0)]
+M = np.tanh(M * 1.2) / np.tanh(1.2); M *= (10 ** (np.interp(np.arange(N) / R, *zip(*LV)) / 20))[:, None]; M *= .89 / np.abs(M).max(); M[-300:] *= np.linspace(1, 0, 300)[:, None]; sf.write(OUT, M, R, subtype='PCM_16')
 for a in np.arange(0, END - .5, .6): x = M[int(a * R):int((a + .6) * R)]; print(f'{a:.1f}s {20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9):.1f} dB')

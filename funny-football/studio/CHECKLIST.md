@@ -89,3 +89,10 @@ Every item below came from an owner complaint. They are applied by default, neve
 - [ ] Run/walk cycles really alternate the legs (contact → down → passing → up, both sides): lay the cycle frames side by side before animating; no jelly/wobble on gait frames; strikes have anticipation + follow-through — owner 10 Dec: "chưa thật sự chuyển động hành động chuẩn".
 - [ ] Every main beat has a readable facial reaction (close-up or reaction panel) — owner 10 Dec: "cần thêm biểu cảm khuôn mặt này kia cho các nhân vật".
 - [ ] Before sending ANY render: `./review_sheet.sh <final mp4>` and LOOK at every review sheet (4 fps): no sprite on top of another, no panel/caption over a face or caption, feet on their shadows, nothing frozen — owner 10 Dec: "Bạn có kiểm tra trước khi xuất không vậy". Automated QA PASS is not a review.
+
+## 26 Dec 2026: Ep74 "STILL NOT OVER" (Brazil 1-7 Germany, 61 s; the owner's own beat order; verdict pending)
+- Shape: one question ("Is it over?") asked after every goal, each "NOT YET" looks different and comes faster; ends on a front page, a breath, then "SATURDAY?!" on the opening picture (loops).
+- Faults found only in the 6-8 fps strips, not in single stills: a passer frozen in his follow-through for 1.5 s; key players too small at the strike (goal 7, Oscar); clapping hands that never met; a kick pose bigger than the run pose; text over a sign.
+- Bend cloth and hands with soft pushes (`_p`), not bones, when two hands must meet: bones tore the shirt.
+- Sound: after mixing, measure loudness range (LRA). The first mix was 3 LU (flat); section levels in `sound.py` (LV) brought it to 7. Goals 0 dB, sad and waiting beats 5 to 9 dB below.
+- Cost: 4,689 credits (23 picture sheets, 3 voice takes, 4 sounds).
