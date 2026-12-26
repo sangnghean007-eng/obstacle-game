@@ -1,8 +1,8 @@
 # every sound of the opening, made by code except the narrator (vo.py) and three crowd voices from toon2/sfx.
-# python3 sound.py <vo dir> <out.wav>      times = the ones in scene.js
+# python3 sound.py <vo dir> <out.wav>      times = the ones in open.js
 import sys, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, resample
-R = 44100; END = 8.0; CL2 = 6.4; N = int(R * END); g = np.random.default_rng(7); VO, OUT = sys.argv[1:3]
+R = 44100; END = 7.0; CL2 = 7.0; N = int(R * END); g = np.random.default_rng(7); VO, OUT = sys.argv[1:3]
 t_ = lambda d: np.arange(int(R * d)) / R
 def bp(x, lo, hi, o=2): return sosfilt(butter(o, [lo, hi], 'band', fs=R, output='sos'), x)
 def lp(x, f, o=2): return sosfilt(butter(o, f, fs=R, output='sos'), x)
@@ -57,9 +57,11 @@ for n in range(18):
     if n % 8 in (0, 3, 6): 
         d = t_(.32)
         for f in prog[(n // 8) % 2]: add(B, (np.sin(6.283 * f * d) + .5 * np.sin(12.566 * f * d) + .2 * np.sin(18.85 * f * d)) * np.exp(-d * 11), a, .055, -.3)
-v = np.zeros((len(B), 2)); add(v, vo('b'), .02, .66); duck = 1 - .45 * np.clip(lp(np.abs(v[:, 0]), 6) * 9, 0, 1); B = B * duck[:, None] + v; B[int((CL2 - .03 - 4.38) * R):] = 0; i = int(4.38 * R); M[i:i + len(B)] += B
+v = np.zeros((len(B), 2)); add(v, vo('b'), .02, .66); duck = 1 - .45 * np.clip(lp(np.abs(v[:, 0]), 6) * 9, 0, 1); B = B * duck[:, None] + v; B[int((CL2 - .03 - 4.38) * R):] = 0; i = int(4.38 * R); B = B[:len(M) - i]; M[i:i + len(B)] += B
 add(M, thump(95, .16), 4.5, .25, .5); add(M, swish(.2), 4.85, .10)
-# ---- 6.4: clack. The music is cut, a hush, one slow creak and a ball that begins to roll
-add(M, clack(), CL2, .95); T = END - CL2 - .1; t = t_(T); add(M, crowd(T, .0) * np.clip(t / 1.2, 0, 1), CL2 + .1, .035); add(M, creak(.9, 34, 78), CL2 + .22, .26, -.2); sp = np.clip(t / T, 0, 1) ** 1.5; r = lp(nz(T), 210) * (1 + .6 * np.sin(6.283 * np.cumsum(2 + 9 * sp) / R)); add(M, norm(r) * sp, CL2 + .1, .42, .3); add(M, S('gasp'), 7.5, .36, -.1)
+# ---- a ball rolls in over the grass and stops
+add(M, fade(bp(nz(.95), 300, 1400) * np.linspace(1, 0, int(R * .95)) ** 1.4, .05, .1), 5.0, .10, .3); add(M, thump(95, .12), 5.0, .16, .5)
+# ---- Cesar whistles along with the samba
+for j, (a, f0, f1) in enumerate(((4.80, 1175, 1480), (5.38, 1480, 1319), (5.95, 1319, 1760), (6.48, 1760, 1568))): add(M, whistle(.34, f0, f1), a, .075, -.15)
 M = np.tanh(M * 1.35) / np.tanh(1.35); M *= .89 / np.abs(M).max(); M[-300:] *= np.linspace(1, 0, 300)[:, None]; sf.write(OUT, M, R, subtype='PCM_16')
 for a in np.arange(0, END - .5, .6): x = M[int(a * R):int((a + .6) * R)]; print(f'{a:.1f}s {20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9):.1f} dB')
