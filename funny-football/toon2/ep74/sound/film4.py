@@ -2,11 +2,20 @@
 so one number in LEN moves everything after it. TEMP = a free computer voice that only holds the place of a line not yet recorded."""
 import sys, os, json; from kit import *; import kit, bar
 O = sys.argv[1] if len(sys.argv) > 1 else '/tmp/e74/long'; os.makedirs(O, exist_ok=True)
-LEN = dict(door=3.5, bench=3.4, g1=5.4, g2=4.6, g3=3.2, g4=2.7, g5=3.0, quiet=3.4, sprint=3.0, deal=4.8, sub=5.0, g6=5.4, mirror=3.0, bar=6.4, claps=3.8, oscar=3.6, paper=4.2)
+PRE = dict(g1=.867, g2=1.4, g3=.8, g4=.8, g5=1.2)      # how long we see the bench before each goal
+LEN = dict(door=3.5, bench=3.4, g1=5.4, g2=5.2, g3=3.2, g4=2.7, g5=3.4, quiet=3.4, sprint=3.0, deal=4.8, sub=5.0, g6=5.4, mirror=3.0, bar=6.4, claps=3.8, oscar=3.6, paper=4.2)
 AT, t = {}, 0.
 for k, l in LEN.items(): AT[k] = round(t, 3); t += l
 D = round(t, 3); X, V, C = Desk(D), Desk(D), Desk(D); BT = 60 / 138; LINES = {}; POINTS = {}
-def P(k, name, t): POINTS.setdefault(k, {})[name] = round(AT[k] + t, 3); return AT[k] + t
+def P(k, name, t): POINTS.setdefault(k, {}).setdefault(name, round(AT[k] + t, 3)); return AT[k] + t      # a repeated sound keeps its first time
+for _k in PRE: P(_k, 'cut_to_pitch', PRE[_k])
+def step(k, name, t, g=.3, pan=0., echo=False):
+    x = Desk(.3); x.boom(0, 170, 90, .014, g); x.hiss(0, .008, 900, 4500, g); y = x.y[0] * .7; X.put(tiles(y, .5, .2) if echo else y, P(k, name, t), 1, pan)
+def water(k, t, l, g, name='water_poured'):      # poured from high up into a cup: a hiss and a crowd of small bubbles, the cup filling
+    n = int(l * S); y = filt(R.normal(size=n), 1400, 6000) * .22
+    for _ in range(int(l * 75)):
+        i = int(R.random() * n); u = tt(.03); f = R.uniform(500, 1500) * (1 + .5 * i / n); b = np.sin(2 * np.pi * (f * u + f * 6 * u * u)) * np.exp(-u / .008) * R.uniform(.2, .6); m = min(len(b), n - i); y[i:i + m] += b[:m]
+    e = np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / (.03 * S)); X.put(y * e, P(k, name, t), g, .5)
 # ---- voices
 nar, c1, c3 = rd('ep74/nar_take1.mp3'), rd('ep74/com_take1.mp3'), rd('ep74/com_take3.mp3'); _tts = []
 def temp(text, speed):
@@ -36,25 +45,44 @@ for q in range(3): X.boom(P(k, 'knees_press' if q == 0 else 'knees_press_again',
 # 3-7 the five goals. He rises, one note more each time; the goal cuts him off
 def rise(k, n, beat, t0=.0):
     squeak(X, P(k, 'he_gets_up', t0), .10); y = tiles(whistle(TUNE[:n], beat)); m = int(sum(l for _, l in TUNE[:n]) * beat * S); X.put(y[:m], P(k, 'whistle', t0 + .12), .20); return t0 + .12 + m / S
-k = 'g1'; e = rise(k, 1, .5); crowd(AT[k], AT[k] + 2.35, .8, 1.3); kick(X, P(k, 'corner', e + .25), .35); whoosh(X, AT[k] + e + .35, .75, .07); kick(X, P(k, 'muller_side_foot', e + 1.25), 1.); net(X, P(k, 'net', e + 1.45), .55)
-C.put(roar[:int(2.0 * S)] * np.linspace(1, 0, len(roar[:int(2.0 * S)])), AT[k] + e + 1.5, 1.); com(k, P(k, 'voice', e + 1.62), 'Müller! One-nil!', 1.05); X.boom(P(k, 'cut_bench_he_jumps', 3.65), 130, 60, .04, .5); crowd(AT[k] + 2.35, AT[k] + 5.4, 1.3, .7)
-squeak(X, P(k, 'he_freezes', 4.45), .12, False, .22); X.boom(P(k, 'sits', 4.95), 120, 60, .04, .5)
-k = 'g2'; e = rise(k, 2, .46); crowd(AT[k], AT[k] + LEN[k], .7, .5); kick(X, P(k, 'klose_shot', e + .5), .9); X.boom(P(k, 'cesar_saves', e + .72), 200, 90, .03, .7); kick(X, P(k, 'rebound', e + 1.12), 1.); net(X, P(k, 'net', e + 1.30), .5)
-C.put(groan[:int(1.6 * S)], AT[k] + e + 1.35, 1.3, -.2); com(k, P(k, 'voice', e + 1.45), 'Klose! Two!', 1.0); squeak(X, P(k, 'cut_bench_he_sits_AFTER_THIS_ONE', 3.35), .12, False, .25); X.boom(AT[k] + 3.6, 120, 60, .04, .5)
-k = 'g3'; e = rise(k, 3, .40); crowd(AT[k], AT[k] + e + .5, .35, .3); kick(X, P(k, 'kroos_left_foot', e + .35), .9); net(X, P(k, 'net', e + .58), .5); com(k, P(k, 'voice', e + .80), 'Kroos. Three.', .95, .17); squeak(X, P(k, 'cut_bench_sits', 2.65), .14, False, .3)
-k = 'g4'; e = rise(k, 4, .23); X.boom(P(k, 'khedira_robs_fernandinho', e + .12), 170, 80, .03, .6); kick(X, P(k, 'kroos_taps_in', e + .47), .6); net(X, P(k, 'net', e + .64), .4); com(k, P(k, 'voice', e + .82), 'Kroos. Again.', .9, .16)
+k = 'g1'; e = rise(k, 1, .5); step(k, 'one_step_to_the_door', .52, .45); crowd(AT[k], AT[k] + .58, .8, .9); crowd(AT[k] + .58, AT[k] + 2.35, 1.5, 1.6); C.put(roar[:int(.8 * S)] * np.sin(np.pi * np.linspace(0, 1, int(.8 * S))) ** .5, P(k, 'roar_turns_his_head', .58), .5)
+kick(X, P(k, 'corner', e + .25), .35); whoosh(X, AT[k] + e + .35, .75, .07); kick(X, P(k, 'muller_side_foot', e + 1.25), 1.); net(X, P(k, 'net', e + 1.45), .55)
+C.put(roar[:int(2.0 * S)] * np.linspace(1, 0, len(roar[:int(2.0 * S)])), AT[k] + e + 1.5, 1.); com(k, P(k, 'voice', e + 1.62), 'Müller! One-nil!', 1.05); P(k, 'cut_bench', 3.667); crowd(AT[k] + 2.35, AT[k] + LEN[k], 1.3, .7)
+for q, h in enumerate((4.07, 4.45)): X.boom(P(k, f'leap_{q + 1}_lands', h), 130, 60, .04, .55); X.hiss(AT[k] + h, .015, 300, 2000, .3)
+squeak(X, P(k, 'he_freezes', 4.47), .12, False, .22); squeak(X, P(k, 'sits', 5.25), .10, False, .2); X.boom(AT[k] + 5.36, 120, 60, .04, .45)
+k = 'g2'; p = PRE[k]; squeak(X, P(k, 'he_gets_up', 0), .07)                                      # on tiptoe, so the tune tiptoes too
+for q in range(5): step(k, f'tiptoe_{q + 1}', (.55 + q * .17), .20, .25 - .12 * q)
+for q, (m, h) in enumerate(((84, .55), (88, .95))): y = tiles(whistle([(m, 1)], .24)); P(k, 'glances_back_at_loew', .15); X.put(y[:int(.34 * S)] * np.linspace(1, 0, int(.34 * S)) ** .4, P(k, ('whistle', 'whistle_note_2')[q], h), .15)
+crowd(AT[k], AT[k] + p, .30, .30); crowd(AT[k] + p, AT[k] + LEN[k], .9, .5); kick(X, P(k, 'klose_shot', p + .59), .9); X.boom(P(k, 'cesar_saves', p + .81), 200, 90, .03, .7); kick(X, P(k, 'rebound', p + 1.21), 1.); net(X, P(k, 'net', p + 1.39), .5)
+C.put(groan[:int(1.6 * S)], AT[k] + p + 1.44, 1.3, -.2); com(k, P(k, 'voice', p + 1.54), 'Klose! Two!', 1.0); P(k, 'cut_bench_caught_AFTER_THIS_ONE', 3.967)
+for q in range(4): step(k, f'tiptoes_back_{q + 1}', 4.11 + q * .17, .22, -.2 + .13 * q)
+squeak(X, P(k, 'sits', 4.85), .12, False, .22); X.boom(AT[k] + 4.95, 120, 60, .04, .45)
+k = 'g3'; e = rise(k, 3, .40); t = tt(.22); X.put(np.sin(2 * np.pi * np.cumsum(180 + 60 * np.sign(np.sin(2 * np.pi * 45 * t))) / S) * np.sin(np.pi * t / .22), P(k, 'seat_comes_off_with_him', .06), .16)
+for q in range(4): X.hiss(P(k, 'loose_seat_rattles', .22 + q * .14), .006, 700, 2600, .30, .1); X.boom(AT[k] + .22 + q * .14, 420, 300, .012, .16)
+water(k, .12, .68, .30); crowd(AT[k] + .8, AT[k] + e + .5, .35, .3); kick(X, P(k, 'kroos_left_foot', e + .35), .9); net(X, P(k, 'net', e + .58), .5); com(k, P(k, 'voice', e + .80), 'Kroos. Three.', .95, .17)
+P(k, 'cut_bench', 2.667); squeak(X, P(k, 'lands_on_seat', 2.81), .12, False, .18); X.boom(AT[k] + 2.81, 130, 65, .035, .5); water(k, 2.60, .60, .55, 'water_louder'); P(k, 'he_hears_the_water', 2.87)
+k = 'g4'; e = rise(k, 4, .23); t = tt(.70); X.put((np.sign(np.sin(2 * np.pi * np.cumsum(40 + 75 * t / .7) / S)) * filt(R.normal(size=len(t)), 700, 2600)) * np.linspace(.4, 1, len(t)), P(k, 'bib_stretches', .10), .16, .3)
+for q in range(7): step(k, 'runs_on_the_spot', .12 + q * .095, .20)
+X.boom(P(k, 'khedira_robs_fernandinho', e + .12), 170, 80, .03, .6); kick(X, P(k, 'kroos_taps_in', e + .47), .6); net(X, P(k, 'net', e + .64), .4); com(k, P(k, 'voice', e + .82), 'Kroos. Again.', .9, .16)
 for q in range(4): X.put(bdrum(), P(k, 'drum_falls_over', e + .92) + (0, .19, .31, .38)[q], (.35, .2, .12, .07)[q], .6)
-k = 'g5'; e = rise(k, 5, .21); kick(X, P(k, 'khedira', e + .28), .4); X.hiss(P(k, 'net_tick', e + .48), .006, 2500, 8000, .30); com(k, P(k, 'voice', e + .75), 'Khedira... five.', .85, .14)
+k = 'g5'; p = PRE[k]; whoosh(X, P(k, 'loew_sighs', 0), .26, .07, .4, None, 300, 1600); whoosh(X, P(k, 'loew_points_at_the_tunnel_JUST_GO', .24), .16, .15, .4); squeak(X, P(k, 'he_gets_up', .45), .10); step(k, 'runs', .47, .4)
+for q in range(5): step(k, 'runs_on', .60 + q * .12, .26, -.1 * q)
+b = .19; y = tiles(whistle(TUNE[:5], b)); X.put(y[:int(3.67 * b * S)], P(k, 'whistle', .50), .20)
+kick(X, P(k, 'khedira', p + .37), .4); X.hiss(P(k, 'net_tick', p + .57), .006, 2500, 8000, .30); com(k, P(k, 'voice', p + .84), 'Khedira... five.', .85, .14)
 # 8 nothing
 k = 'quiet'; n = tt(LEN[k]); X.put(filt(R.normal(size=len(n)), 200, 700) * (.6 + .4 * np.sin(2 * np.pi * .4 * n)) * np.sin(np.pi * n / LEN[k]) ** .5, AT[k], .035, 0, 'wind')
 for q in (0, .2): t = tt(.16); X.put(filt(R.normal(size=len(t)), 1200, 4500) * np.sin(np.pi * t / .16) ** 2, P(k, 'sniff', 1.25 + q), .10, -.3)
-for q in range(9): X.boom(P(k, 'cut_his_knees_knock' if q == 0 else 'knees_go_on', 2.05 + q * .13), 260, 170, .014, .30 + .02 * q)
+for q in range(5): X.boom(P(k, 'cut_his_knees_knock' if q == 0 else 'knees_go_on', 2.067 + q * .125), 260, 170, .014, .32)
+t = tt(.12); X.put(tiles(np.sin(2 * np.pi * np.cumsum(900 + 1500 * (t / .12) ** 2) / S) * np.exp(-t / .03), .5, .2), P(k, 'one_drop_lands', 3.01), .20)
+for q in range(3): X.boom(P(k, 'knees_again', 3.09 + q * .1), 260, 170, .014, .38)
 # 9 half-time, the tune whole at last
 k = 'sprint'
 for a, l in ((.12, .16), (.34, .16), (.56, .42)): t = tt(l); X.put((np.sin(2 * np.pi * 2350 * t + 5 * np.sin(2 * np.pi * 42 * t)) + .2 * filt(R.normal(size=len(t)), 2000, 6000)) * np.minimum(1, np.minimum(t, l - t) / .01), P(k, 'referee' if a < .2 else 'referee_goes_on', a), .10, .4)
-b = .30; X.put(whistle(A[:11], b), P(k, 'he_runs_with_whole_tune', 1.0), .20)
-for q in range(13): X.boom(AT[k] + 1.0 + q * .15, 150, 80, .02, .5 * (1 - q / 18), None, -q / 14); X.put(snare(), AT[k] + 1.0 + q * .15, .10 * (1 - q / 16), -q / 14)
-X.boom(P(k, 'toilet_door_slams', LEN[k] - .16), 130, 60, .06, .9)
+whoosh(X, P(k, 'shoots_up_bib_off', .16), .34, .14); X.hiss(P(k, 'bib_lands_on_loew', .56), .05, 300, 2200, .5, .4); X.boom(AT[k] + .56, 140, 80, .03, .35)
+for q in range(9): step(k, 'feet_spin', .58 + q * .048, .20)
+whoosh(X, P(k, 'gone', 1.0), .3, .2, -.4); X.put(whistle(A[:11], .20)[:int(1.76 * S)], P(k, 'he_runs_with_whole_tune', 1.02), .20)
+for q in range(8): step(k, 'tunnel_steps', 1.30 + q * .125, .5 - .02 * q, (-.15, .15)[q % 2], True)
+P(k, 'wc_room', 2.22); h = P(k, 'toilet_door_slams', 2.84); X.boom(h, 130, 60, .06, 1.); X.hiss(h, .03, 300, 2500, .7); X.hiss(h + .09, .004, 1500, 5500, .5)
 # 10 the deal
 k = 'deal'; far = filt(tiles(whistle(TUNE, BT)), 1500); X.put(far[:int((LEN[k] - .05) * S)], AT[k], .045, .5, 'whistle_behind_the_wall'); say(k, P(k, 'line_the_deal', .45), 'The deal?', cut(nar, 4.92, 5.45)); say(k, P(k, 'line_dont', 1.30), "Don't humiliate Brazil.", cut(nar, 5.88, 7.42))
 for q, h in enumerate((.95, 1.75, 2.45)): pen(X, P(k, f'pen_signs_{q + 1}', h), .36, (-.5, 0, .5)[q]); X.hiss(P(k, f'pen_flies_{q + 1}', h + .45), .012, 700, 3500, .35, (-.4, .1, .6)[q])
