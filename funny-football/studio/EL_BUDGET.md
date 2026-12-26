@@ -67,4 +67,5 @@ Check `account_get_usage` before each episode. Keep a 10,000 reserve: when remai
 | 10 Dec 2026 | Ep64 v6: real motion sheets (8-frame run cycle + shot for Bale; run cycle + barge/chase for Bartra), 2×209; video run-cycle quotes (1,407–8,864) rejected as over cap; Ep64 total 2,220 (cap 3,000) | 418 |
 | 10 Dec 2026 | Ep64 v6: note: the Bale motion sheet was blocked by the provider's content filter (not retried; Bale run cycle built in code instead); Bartra sheet birefnet cut (15) + Topaz 2× (234); Ep64 total ≤2,469 (cap 3,000) | 249 |
 | 10 Dec 2026 | Ep64 v7: facial-expression sheets (owner 'cần thêm biểu cảm khuôn mặt'): Bartra+Pinto 6 faces (209), Bale 6 faces (209); Ep64 total ≤2,887 (cap 3,000) | 418 |
-| 26 Dec 2026 | Ep74 art: sheets A, B, D (Schürrle, Müller, David Luiz, Júlio César) for the crossbar shot; files in toon2/cast/r74 on branch claude/project-thread-g9yjms; Ep74 total 2,387 (owner allowed more than 5,000 for this episode) | 2,387 |
+| 26 Dec 2026 | Ep74 art: sheets A, B, D (Schürrle, Müller, David Luiz, Júlio César) for the crossbar shot; files in toon2/cast/r74 on branch claude/project-thread-g9yjms; Ep74 pictures 2,387 (owner allowed more than 5,000 for this episode) | 2,387 |
+| 26 Dec 2026 | Ep74 voices: narrator 3 lines, commentator 1 shout; Ep74 total 2,601 | 214 |
