@@ -85,8 +85,12 @@ for h, f in JOG: (sock if f == 'sock' else stud)(h, .32)
 t = tt(.09)
 for i, h in enumerate(BOOT_HOPS): put('fx', np.sin(2 * np.pi * np.cumsum(520 + 380 * t / .09) / S) * np.exp(-t / .03), h, .07, .5); hiss(h, .008, 900, 4000, .16, .5)      # small, light, hollow
 # the small movements of the picture: a grab at the air, a shoulder, a leg winding up, a run-up, a head that sinks
-M = dict(marcelo_reach=[.62, 1.52], shoulder=6.02, windup=[12.98, 13.24, 13.46], vidal_runup=[15.31, 15.42], vidal_plant=15.53, head_sinks=[21.1, 21.42, 21.74])
+M = dict(marcelo_reach=[.62], stumble=1.38, lunge=1.4, grab_miss=1.67, recoil=19.42, crawl=[19.72, 19.83, 19.94], hand_up=20.2, flop=20.6, shoulder=6.02, windup=[12.98, 13.24, 13.46], vidal_runup=[15.31, 15.42], vidal_plant=15.53, head_sinks=[21.1, 21.42, 21.74])
 for h in M['marcelo_reach']: whoosh(h - .1, .28, 500, 3200, .07, .7, .2)
+hiss(1.4, .05, 300, 1500, .4, -.1); whoosh(1.4, .27, 400, 3600, .13, .7, -.2); hiss(1.67, .012, 900, 5000, .5, -.2); boom(1.69, 130, 70, .05, .25)      # he dives, and the glove-less hand shuts on air
+hiss(19.42, .06, 250, 1600, .3, .3)                                                                                                     # Marcelo starts back
+for i, h in enumerate(M['crawl']): hiss(h, .03, 250, 1500, .22, .35 - .08 * i)
+whoosh(20.12, .2, 500, 2600, .05, .3, .1); boom(20.6, 105, 52, .07, .4); hiss(20.6, .04, 200, 800, .3, .2)
 boom(6.02, 140, 62, .06, .5); hiss(6.02, .03, 250, 1800, .55, .15)
 for i, h in enumerate(M['windup']): c = creak(.13, 190 + 60 * i, 260 + 80 * i, 40); put('fx', nrm(c, .03 + .006 * i), h - .02)      # a spring pulled three clicks tighter
 for h, g in ((15.31, .4), (15.42, .45), (15.53, .7)): stud(h, g)
