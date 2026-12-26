@@ -106,6 +106,8 @@ for q in range(int((END - T0) / BT)):
 def yawn(name, t, l, m, pan):      # a sleepy trombone, no real voice
     u = tt(l); f = hz(m) * np.interp(u / l, [0, .35, 1], [1, 1.35, .62]); p = 2 * np.pi * np.cumsum(f) / S; e = np.sin(np.pi * u / l) ** .8; X.put(sum(np.sin(n * p) / n ** (2.1 - .9 * e) for n in range(1, 9)) * e, P('sub', name, t), .13, pan)
 yawn('hummels_yawns', 2.27, .63, 53, .4); yawn('lahm_yawns', 2.99, .50, 57, -.4); h = P(k, 'hummels_blown_over_lands', 3.80); X.boom(h, 120, 55, .05, .8, None, .4); X.hiss(h, .03, 250, 2000, .5, .4)
+for m, pan in ((77, -.3), (83, .3), (84, 0)): X.put(horn(m, .15, 1.4), P(k, 'they_jump_with_fright', 4.03), .13, pan); t = tt(.26); X.put(np.sin(2 * np.pi * np.cumsum(hz(m) * (1 + .5 * np.sin(np.pi * t / .26))) / S) * np.sin(np.pi * t / .26) * .5, AT[k] + 4.12, .10, pan)
+X.boom(P(k, 'they_land', 4.40), 130, 60, .035, .5); X.hiss(AT[k] + 4.40, .015, 300, 2000, .3)
 for q in range(6): step(k, 'they_run_after_him', 4.37 + q * .10, .28, -.1 * q)
 X.put(whistle(TUNE, BT)[:int((LU - T0) * S)], T0, .22); whoosh(X, RUSH - .29, .5, .14)
 L = Desk(D); h = LU
