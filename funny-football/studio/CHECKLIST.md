@@ -96,3 +96,4 @@ Every item below came from an owner complaint. They are applied by default, neve
 - Bend cloth and hands with soft pushes (`_p`), not bones, when two hands must meet: bones tore the shirt.
 - Sound: after mixing, measure loudness range (LRA). The first mix was 3 LU (flat); section levels in `sound.py` (LV) brought it to 7. Goals 0 dB, sad and waiting beats 5 to 9 dB below.
 - Cost: 4,689 credits (23 picture sheets, 3 voice takes, 4 sounds).
+- Voice: the owner turned down the deadpan narrator on the finished film. Send 2-3 narrators on one real scene BEFORE recording a whole film (about 80 credits a sample). Narrator now: "Nathaniel - Live Football Commentator" (9rR45HW0vcBmpCbkc4m9). If only the sound changes, copy the picture stream (`-c:v copy`) instead of encoding again.

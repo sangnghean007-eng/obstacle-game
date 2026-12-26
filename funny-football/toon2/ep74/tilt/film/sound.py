@@ -1,4 +1,4 @@
-# every sound of the film. Code-made, except the voices (vo/A,B = narrator, vo/C = commentator) and the crowd and prop takes in toon2/sfx.
+# every sound of the film. Code-made, except the voices (vo/D,E,H = narrator Nathaniel, vo/C = commentator; vo/A,B = the first narrator, not used) and the crowd and prop takes in toon2/sfx.
 # python3 sound.py <out.wav>      times = the ones in open.js, goals.js, rest.js, end.js
 import sys, re, subprocess, numpy as np, soundfile as sf
 from scipy.signal import butter, sosfilt, resample
@@ -35,9 +35,9 @@ def cut(f, *ab, tempo=1.0):                                              # piece
     x = load(f'vo/{f}.mp3'); x = np.concatenate([fade(x[int(a * R):int(b * R)], .008, .02) for a, b in ab])
     if tempo != 1: x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(R), '-ac', '1', '-i', '-', '-af', f'atempo={tempo}', '-f', 'f32le', '-'], input=x.astype('f4').tobytes(), capture_output=True).stdout, 'f4').astype(float)
     x = bp(x, 85, 14000); a = np.abs(x); x = np.tanh(x / (np.sqrt((x[a > a.max() * .1] ** 2).mean()) * 3.0)); return x
-LN = dict(a=cut('A', (.16, 2.42)), b=cut('A', (3.04, 4.02), (4.22, 5.84), tempo=1.17), c=cut('A', (6.4, 7.32), (7.5, 8.1), tempo=1.12), d=cut('A', (8.48, 9.2)), e=cut('A', (9.56, 10.45)), g=cut('A', (10.86, 11.46)), h=cut('A', (11.86, 12.92)), i=cut('A', (13.24, 14.1)), j=cut('A', (14.32, 14.72)), k=cut('A', (15.04, 15.7)),
-  again=cut('A', (16.70, 17.66)), three=cut('A', (17.94, 18.88)), five=cut('A', (19.12, 20.3)), eight=cut('A', (20.46, 21.6), tempo=1.15), over=cut('A', (21.98, 22.84)), brazil=cut('A', (23.24, 24.06)),
-  half=cut('B', (.12, 1.0)), promise=cut('B', (1.28, 2.78)), legend=cut('B', (3.2, 4.9), tempo=1.2), toilet=cut('B', (5.08, 7.32), tempo=1.18), ask=cut('B', (7.84, 8.36), (8.48, 9.32), tempo=1.1), no=cut('B', (9.68, 10.44)), ten=cut('B', (10.84, 11.7)), him=cut('B', (12.08, 12.58), (12.8, 13.58), tempo=1.05), stood=cut('B', (14.16, 15.84)), appl=cut('B', (16.1, 17.44)), last=cut('B', (17.8, 18.42)), ask2=cut('B', (18.8, 20.32), tempo=1.08), still=cut('B', (20.70, 21.52), tempo=1.2), nott=cut('B', (21.58, 22.32), tempo=1.1), yet=cut('B', (22.34, 23.06)), fin=cut('B', (23.46, 25.52)), sat=cut('B', (25.9, 26.8), tempo=1.08),
+LN = dict(a=cut('D', (0.17, 2.42)), b=cut('D', (2.98, 3.91), (4.01, 5.6), tempo=1.13), c=cut('D', (6.13, 7.32), (7.56, 8.26), tempo=1.22), d=cut('D', (8.73, 9.42)), e=cut('D', (9.78, 10.7)), g=cut('D', (11.12, 11.7)), h=cut('D', (12.1, 13.17), tempo=1.08), i=cut('D', (13.54, 14.44)), j=cut('D', (14.75, 15.22), tempo=1.12), k=cut('D', (15.44, 16.0)),
+  again=cut('D', (16.45, 17.51)), three=cut('D', (17.79, 18.97)), five=cut('D', (19.36, 20.68), tempo=1.2), eight=cut('D', (21.07, 22.19), tempo=1.1), over=cut('D', (22.71, 23.46)), brazil=cut('D', (23.89, 24.62)),
+  half=cut('H', (0.12, 0.88)), promise=cut('H', (1.34, 2.76)), legend=cut('H', (3.22, 4.37)), toilet=cut('H', (4.65, 6.43), tempo=1.1), ask=cut('H', (6.92, 7.43), (7.58, 8.26), tempo=1.04), no=cut('H', (8.62, 9.24)), ten=cut('E', (0.08, 1.12), tempo=1.12), him=cut('E', (1.4, 1.89), (2.1, 2.87), tempo=1.05), stood=cut('E', (3.38, 5.3), tempo=1.17), appl=cut('E', (5.72, 7.14)), last=cut('E', (7.65, 8.57)), ask2=cut('E', (8.82, 9.47), (9.66, 10.37)), still=cut('E', (10.79, 11.5), tempo=1.16), nott=cut('E', (12.14, 12.82), tempo=1.18), yet=cut('E', (13.2, 13.91)), fin=cut('E', (14.14, 16.22)), sat=cut('E', (16.55, 17.45), tempo=1.06),
   mu=cut('C', (0, .80)), saved=cut('C', (2.16, 3.0)), kl=cut('C', (3.6, 4.34)), kr=cut('C', (5.82, 6.56)), kr4=cut('C', (7.88, 9.14)), kh=cut('C', (10.54, 12.24)), s6=cut('C', (12.96, 14.62), tempo=1.1), s7=cut('C', (15.2, 15.88)), seven=cut('C', (16.3, 17.12)), osc=cut('C', (17.82, 18.4)), one=cut('C', (18.8, 19.24)))
 vo = LN.get; VN = .62; VC = .60
 M = np.zeros((N, 2))
@@ -117,7 +117,7 @@ Z = AT['s04']; add(M, whoosh(.3, 500, 2600), Z - .1, .2); steps(Z + .05, 7, .15,
 add(M, thump(66, .3), Z + 2.02, .5, -.2); add(M, thump(62, .35), Z + 2.6, .6, -.1); add(M, thump(74, .2), Z + 2.75, .35, .4); steps(Z + 1.95, 6, .17, .16, .1)
 SAY += [('three', Z + .36, VN), ('kh', Z + 1.62, VC)]
 Z = AT['s05']; x = E('fans_bawling'); add(M, fade(x[:int(2.0 * R)], .01, .12), Z, .17); add(M, S('wail'), Z + .45, .06, .6); add(M, thump(120, .1), Z + .12, .3); add(M, thump(100, .12), Z + 1.02, .4)
-SAY += [('five', Z + .04, VN * 1.05), ('eight', Z + 1.0, VN * 1.05)]
+SAY += [('five', Z + .04, VN * 1.05), ('eight', Z + 1.16, VN * 1.05)]
 # ---- it's over: the noise drops out; the little samba of the opening, slow, in minor, on one string
 Z = AT['s06']; add(M, fade(lp(nz(3.1), 420) * .6, .3, .3) / 3, Z, .05); add(M, thump(38, 1.2), Z, .75); add(M, E('crickets_silence')[:int(3.0 * R)], Z + .1, .035, .5)
 for a, f in ((.10, 220.0), (.62, 261.6), (1.02, 246.9), (1.55, 174.6), (2.05, 220.0), (2.45, 164.8)): bell(Z + a, f, .15, 1.6, -.2)
