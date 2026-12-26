@@ -13,7 +13,7 @@ def say(k, parts, t0, words, pan=0.):
     LINES[k] = {'t': round(t0, 3), 'end': ws[-1][2], 'parts': ws}
 say('n1', [(nar, .19, 1.32, .17, .36), (nar, 1.73, 3.08, .17, 0)], .12, ['Legend says...', 'this man missed a meeting.'])
 say('n2', [(nar, 3.84, 4.47, .17, .2), (nar, 4.92, 5.45, .17, .28), (nar, 5.88, 7.42, .17, 0)], 3.1, ['Five-nil up.', 'The deal?', "Don't humiliate Brazil."])
-pa = lambda x: x + np.pad(filt(x, 400, 3000), (int(.11 * S), 0))[:len(x)] * .25            # the ground's loudspeaker, one slap of echo
+pa = lambda x: x + np.pad(filt(x, 400, 3000), (int(.11 * S), 0))[:len(x)] * .12            # the ground's loudspeaker, one slap of echo
 say('c1', [(pa(c3), 2.5, 3.3, .21, .05), (pa(c1), .87, 1.78, .21, 0)], 10.98, ['Schürrle!', 'Six!'])
 pres = nar + 1.1 * filt(nar, 1100, 5000)            # said quietly: lift what a phone can play
 say('n3', [(pres, 8.03, 8.8, .21, 0)], 23.42, ['Would you tell him?'])
@@ -48,7 +48,7 @@ def net(t0, g): t = tt(.34); X.put(filt(R.normal(size=len(t)), 1300, 6500) * (np
 net(T['net'], .55)
 # ---- 10.9-15.5 only he is happy: brass from the pick-up; the stadium holds its breath behind it
 cr = nrm(rd('ep70/crowd_tense.mp3'), .05); cr = np.concatenate([cr] * 4); f = lambda t, tp, g: np.interp(t, tp, g); n = np.arange(int((15.5 - 7.9) * S)) / S + 7.9; C.put(cr[:len(n)] * f(n, [7.9, 8.1, 10.7, 10.95, 15.5], [0, .45, .5, 1.0, .9]), 7.9)
-oo = nrm(rd('../ooh_crowd.wav'), .09); C.put(oo[:int(1.4 * S)] * np.linspace(1, 0, len(oo[:int(1.4 * S)])), T['net'] + .1, 1, -.3, 'home_crowd_groans')
+oo = nrm(rd('../ooh_crowd.wav'), .09); C.put(oo[:int(1.4 * S)] * np.linspace(1, 0, len(oo[:int(1.4 * S)])), T['net'] + .85, 1, -.3, 'home_crowd_groans')
 beat = (T['bar_shot'] - T['brass']) / 10; X.band(T['brass'], 10, beat, .95, start=14); lay = Desk(D); lay.put(filt(np.concatenate([np.pad(horn(m or 84, l * beat * .92, 1.2) * (.5 if m else 0), (0, max(0, int(l * beat * S) - int(l * beat * .92 * S)))) for m, l in (TUNE[-2:] + TUNE[:11])]), 900, 7000), T['brass'], .26, .1); X.y += lay.y; X.cue.append(('brass_band', T['brass'])); BEATS = [round(T['brass'] + q * beat, 3) for q in range(10)]
 a, b = T['slide']; t = tt(b - a); X.put(filt(R.normal(size=len(t)), 300, 2800) * np.interp(t / (b - a), [0, .06, .5, 1], [0, 1, .6, 0]), a, .16, 0, 'knee_slide')
 for q, h in enumerate(T['knees']): X.boom(h, 105, 52, .05, .55, f'team_knees_{q + 1}', (-.6, .5, -.2, .7)[q]); X.hiss(h, .02, 250, 1600, .4, (-.6, .5, -.2, .7)[q])
@@ -71,8 +71,8 @@ for o, fr, g in ((0, 2100, .5), (.03, 1500, .7)): X.hiss(T['lock'] + o, .004, fr
 a, b2 = T['slow_notes']; e = tiles(whistle([(79, b2 - a - .06), (0, .06), (83, D - b2)], 1., .03, .012)); i = int((D - a) * S); X.put(e[:i], a, .22); X.cue += [('slow_note_G', a), ('slow_note_B', b2)]; tail = e[int((D - a + .3) * S):]; X.put(tail, 0, .22)      # what is left of the B rings on into second 0
 # ---- desk
 n = np.arange(V.N) / S; duck = np.zeros(V.N)
-for l in LINES.values():
-    for _, p, q in l['parts']: duck = np.maximum(duck, np.interp(n, [p - .06, p, q, q + .12], [0, 1, 1, 0], left=0, right=0))
+for k, l in LINES.items():
+    for _, p, q in l['parts']: duck = np.maximum(duck, (1.6 if k == 'c1' else 1) * np.interp(n, [p - .06, p, q, q + .12], [0, 1, 1, 0], left=0, right=0))
 def lufs(y): r = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(S), '-ac', '2', '-i', '-', '-af', 'highpass=f=38,ebur128', '-f', 'null', '-'], input=y.T.astype(np.float32).tobytes(), capture_output=True).stderr.decode(errors='ignore'); return float(r.rsplit('I:', 1)[1].split()[0])
 M = Desk(D); M.y = V.y + X.y * (1 - .42 * duck) + C.y * (1 - .55 * duck); M.save(O + '/mix.wav', -13.4 - lufs(M.y), .8); M.y = X.y + C.y; M.save(O + '/mix-no-voice.mp3', -13.8 - lufs(M.y), .8)
 json.dump({'dur': D, 'lines': LINES, 'sounds': sorted([[h, k] for k, h in X.cue + C.cue]), 'brass_beats': BEATS, 'opening_beat': round(BT, 4), 'times_used': T}, open(O + '/lens.json', 'w'), indent=1, ensure_ascii=False)
