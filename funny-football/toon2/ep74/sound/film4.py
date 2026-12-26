@@ -32,8 +32,12 @@ def com(k, t0, text, speed=1., lv=.19): say(k, t0, text, temp(SPELL[text], speed
 cr = nrm(rd('ep70/crowd_tense.mp3'), .05); cr = np.concatenate([cr] * 8); groan = nrm(rd('../ooh_crowd.wav'), .09); roar = nrm(rd('../cheer_crowd.wav'), .10)
 def crowd(a, b, g0, g1): n = int((b - a) * S); C.put(cr[int(a * S) % (10 * S):][:n] * np.linspace(g0, g1, n) * np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / 400), a)
 # 1 door
-k = 'door'; w = tiles(whistle(TUNE, BT)); X.put(w[:int(3.42 * S)], 0, .17, 0, 'whistle')
-say(k, .06, 'Legend says...', cut(nar, .19, 1.32)); say(k, 1.55, 'this man missed a meeting.', cut(nar, 1.73, 3.08))
+def tin(k, name, t, g, f=1., tau=.05):      # a bucket with a foot in it: loud, and choked at once
+    u = tt(.5); y = sum(a * np.sin(2 * np.pi * 520 * f * m * u) * np.exp(-u / (tau * q)) for m, a, q in ((1, .7, 1.2), (1.52, .8, 1.), (2.31, .6, .9), (3.17, .5, .7), (4.42, .4, .5), (6.1, .3, .3))); X.put(y, P(k, name, t), g); X.hiss(AT[k] + t, .006, 1500, 9000, g * 1.6)
+k = 'door'; w = tiles(whistle(TUNE, BT)); a, b = int(2.68 * S), int(3.14 * S); f = np.ones(a); f[-int(.01 * S):] = np.linspace(1, 0, int(.01 * S)); X.put(w[:a] * f, 0, .17, 0, 'whistle')
+tin(k, 'lahm_steps_into_the_bucket', 2.64, .62); P(k, 'silence_everybody_holds_his_breath', 2.68); X.put(w[a:a + int(LEN[k] * S) - b], P(k, 'whistle_goes_on', 3.14), .17)
+for q, h in enumerate((3.10, 3.21, 3.31, 3.42)): tin(k, 'bucket_runs_off', h, .16 - .025 * q, (1.1, 1.0)[q % 2], .03)
+say(k, .04, 'Legend says...', cut(nar, .19, 1.24)); say(k, 1.24, 'this man missed a meeting.', cut(nar, 1.73, 3.06))      # over before the bucket
 for h in (1.31, 1.47): X.boom(h, 330, 170, .022, .45, None, -.2); X.hiss(h, .006, 800, 3500, .5, -.2)
 P(k, 'knock', 1.31)
 # 2 rewind, bench, bottle
@@ -84,9 +88,12 @@ whoosh(X, P(k, 'gone', 1.0), .3, .2, -.4); X.put(whistle(A[:11], .20)[:int(1.76 
 for q in range(8): step(k, 'tunnel_steps', 1.30 + q * .125, .5 - .02 * q, (-.15, .15)[q % 2], True)
 P(k, 'wc_room', 2.22); h = P(k, 'toilet_door_slams', 2.84); X.boom(h, 130, 60, .06, 1.); X.hiss(h, .03, 300, 2500, .7); X.hiss(h + .09, .004, 1500, 5500, .5)
 # 10 the deal
-k = 'deal'; far = filt(tiles(whistle(TUNE, BT)), 1500); X.put(far[:int((LEN[k] - .05) * S)], AT[k], .045, .5, 'whistle_behind_the_wall'); say(k, P(k, 'line_the_deal', .45), 'The deal?', cut(nar, 4.92, 5.45)); say(k, P(k, 'line_dont', 1.30), "Don't humiliate Brazil.", cut(nar, 5.88, 7.42))
+k = 'deal'; far = filt(tiles(whistle(TUNE, BT)), 1500); X.put(far[:int(3.45 * S)], AT[k], .045, .5, 'whistle_behind_the_wall'); h = P(k, 'paper_slammed_down', .20); X.boom(h, 160, 80, .035, .7); X.hiss(h, .012, 700, 4500, .6); say(k, P(k, 'line_the_deal', .45), 'The deal?', cut(nar, 4.92, 5.45)); say(k, P(k, 'line_dont', 1.30), "Don't humiliate Brazil.", cut(nar, 5.88, 7.42))
 for q, h in enumerate((.95, 1.75, 2.45)): pen(X, P(k, f'pen_signs_{q + 1}', h), .36, (-.5, 0, .5)[q]); X.hiss(P(k, f'pen_flies_{q + 1}', h + .45), .012, 700, 3500, .35, (-.4, .1, .6)[q])
 h = P(k, 'stamp', 3.45); X.boom(h, 150, 50, .09, 1.1); X.hiss(h, .012, 400, 3000, .9); P(k, 'empty_line_alone', 3.75)
+h = 3.75
+for q in range(9): X.hiss(P(k, 'pen_rolls', h), .003, 1800, 6000, .20 - .012 * q, -.3 + .06 * q); X.boom(AT[k] + h, 620, 420, .006, .10); h += .045 + .006 * q
+for q, (m, h) in enumerate(((84, 4.01), (88, 4.33))): X.put(filt(tiles(whistle([(m, 1)], .26)), 1900), P(k, f'faint_whistle_{q + 1}', h), .10, .5)
 # 11 out, 58', the sleepers
 k = 'sub'; t = tt(1.0); X.put(tiles(filt(R.normal(size=len(t)), 250, 2600) * np.interp(t, [0, .06, .45, 1.], [0, 1, .7, 0]) * (1 + .5 * np.sin(2 * np.pi * (7 + 9 * t) * t))), P(k, 'flush', 0), .30); h = P(k, 'door_bursts', .55); X.boom(h, 170, 60, .07, 1.); X.hiss(h, .03, 300, 4000, .9); flap(X, P(k, 'paper_sticks', .90), 3, .4)
 P(k, 'cut_to_pitch_58', 1.25); LU = P(k, 'cut_to_sleepers_lullaby', 2.15); crowd(AT[k] + 1.25, AT['g6'] + .9, .5, .5); T0 = h + .02; END = P('g6', 'schurrle_kick', .95); RUSH = P(k, 'he_rushes_past', 3.55)
@@ -94,6 +101,10 @@ for q in range(int((END - T0) / BT)):
     u = T0 + q * BT; g = np.interp(u, [T0, LU - .1, LU, RUSH - .35, RUSH, RUSH + .4, END], [1, 1, .10, .16, .9, .2, .5])
     for f, a in ((0, .22), (.333, .08), (.667, .11)): X.put(snare(), u + f * BT, a * g)
     X.put(bdrum(), u, .6 * g); X.put(tuba((48, 43)[q % 2], .3), u, .22 * g)
+def yawn(name, t, l, m, pan):      # a sleepy trombone, no real voice
+    u = tt(l); f = hz(m) * np.interp(u / l, [0, .35, 1], [1, 1.35, .62]); p = 2 * np.pi * np.cumsum(f) / S; e = np.sin(np.pi * u / l) ** .8; X.put(sum(np.sin(n * p) / n ** (2.1 - .9 * e) for n in range(1, 9)) * e, P('sub', name, t), .13, pan)
+yawn('hummels_yawns', 2.27, .63, 53, .4); yawn('lahm_yawns', 2.99, .50, 57, -.4); h = P(k, 'hummels_blown_over_lands', 3.80); X.boom(h, 120, 55, .05, .8, None, .4); X.hiss(h, .03, 250, 2000, .5, .4)
+for q in range(6): step(k, 'they_run_after_him', 4.37 + q * .10, .28, -.1 * q)
 X.put(whistle(TUNE, BT)[:int((LU - T0) * S)], T0, .22); whoosh(X, RUSH - .29, .5, .14)
 L = Desk(D); h = LU
 for m, l in [(88, .5), (84, .25), (86, .5), (79, .25), (81, .5), (84, .25), (79, .5), (76, .25), (77, .5)] * 2: L.put(box(m, 1.4), h, .17, .1); L.put(box(m - 12, 1.4), h, .06, -.2); h += l * 1.04
@@ -102,7 +113,8 @@ L.cut(END, 3); X.y += L.y
 k = 'g6'; X.put(nrm(rd('ep73/ball_touch.wav'), .08), P(k, 'lahm_soft_pass', .42)); kick(X, END); net(X, P(k, 'net', 1.17), .55); say(k, P(k, 'voice', 1.25), 'Schürrle!', cut(c3, 2.5, 3.3), .21, False, True); say(k, AT[k] + 2.10, 'Six!', cut(c1, .87, 1.78), .21, False, True)
 BR = P(k, 'brass', 1.40); BE = AT['mirror']; nb = round((BE - BR) / .44); X.band(BR, nb, (BE - BR) / nb, .95, start=(16 - 0 - nb) % 16); crowd(AT[k] + .9, AT['bar'], 1., .8); C.put(groan[:int(1.4 * S)], AT[k] + 2.0, 1, -.3)
 whoosh(X, P(k, 'knee_slide', 1.75), .9, .16, 0, None, 300, 2800)
-for q, h in enumerate((3.05, 3.60, 4.25, 4.75)): X.boom(P(k, ('lahm', 'muller', 'loew', 'hummels')[q] + '_sinks', h), 105, 52, .05, .55); X.hiss(AT[k] + h, .02, 250, 1600, .4)
+for q, h in enumerate((3.20, 3.75, 4.64, 4.93)): X.boom(P(k, ('lahm', 'muller', 'loew', 'hummels')[q] + '_sinks', h), 105, 52, .05, .55); X.hiss(AT[k] + h, .02, 250, 1600, .4)
+t = tt(.34); X.put(np.sin(2 * np.pi * np.cumsum(np.linspace(620, 300, len(t)) + 25 * np.sin(2 * np.pi * 31 * t)) / S) * np.sin(np.pi * t / .34) ** .5, P(k, 'loew_slides_down', 4.30), .10, -.2)
 # 13 mirror
 k = 'mirror'
 for q in range(3):
@@ -110,19 +122,22 @@ for q in range(3):
     X.put(whistle([(84 + 3 * q, .35), (88 + 3 * q, .65)], .36), P(k, f'he_answers_{q + 1}', q + .56), .17, -.4); X.boom(h, 100, 50, .06, .6)
     for e in range(3): X.boom(h + .08 + e * .15, 240, 125, .03, .55, None, (.6, -.6)[e % 2]); X.hiss(h + .08 + e * .15, .012, 500, 2600, .45, (.6, -.6)[e % 2])
 # 14 the bar, with a longer hang: the last part of the accepted sound comes HANG later
-k = 'bar'; HANG = LEN[k] - 5.5; b = bar.build(True); i, a, m = int(AT[k] * S), int(3.75 * S), int(HANG * S); X.y[:, i:] = 0; C.y[:, i:] = 0; X.y[:, i:i + a] += b.y[:, :a]; X.y[:, i + a + m:i + b.N + m] += b.y[:, a:][:, :X.N - i - a - m]
-for n, h in (('he_waves', .15), ('muller_hides_ball', .75), ('squirts_out', 1.55), ('touch', 2.3), ('shot_total_stop', 2.75), ('DING', 3.1), ('ball_drops_in', 4.0 + HANG), ('mullers_knees', 4.4 + HANG), ('grin', 4.95 + HANG)): P(k, n, h)
+k = 'bar'; HANG = LEN[k] - 5.5; bar.NET = 3.95; b = bar.build(True); i, a, m = int(AT[k] * S), int(3.75 * S), int(HANG * S); X.y[:, i:] = 0; C.y[:, i:] = 0; X.y[:, i:i + a] += b.y[:, :a]; X.y[:, i + a + m:i + b.N + m] += b.y[:, a:][:, :X.N - i - a - m]
+X.put(whistle([(84, .5), (91, .5)], .50), P(k, 'time_stops_only_his_whistle', 3.30), .13)
+for n, h in (('he_waves', .15), ('muller_hides_ball', .75), ('squirts_out', 1.55), ('touch', 2.3), ('shot_total_stop', 2.75), ('DING', 3.1), ('PLEASE', 3.86), ('STAY', 4.19), ('OUT', 4.52), ('ball_drops_in', 3.95 + HANG), ('mullers_knees', 4.4 + HANG), ('grin', 4.95 + HANG)): P(k, n, h)
 # 15 applause
 k = 'claps'
-for q, h in enumerate((.10, .62, .95, 1.15, 1.45)): X.put(hall(clap((.95, .92, 1.12, .93, 1.25)[q])), P(k, f'clap_{q + 1}', h), .55, (0, 0, -.5, .1, .5)[q])
-cl = [clap(R.uniform(.8, 1.3)) for _ in range(40)]; K = Desk(D); a, b2 = P(k, 'all_clap', 1.6), AT[k] + LEN[k]
+for q, h in enumerate((.10, .50, .62, .95, 1.15)): X.put(hall(clap((.95, .92, 1.12, 1.25, .88)[q])), P(k, f'clap_{q + 1}', h), .55, (0, 0, -.5, .1, .5)[q])
+cl = [clap(R.uniform(.8, 1.3)) for _ in range(40)]; K = Desk(D); a, b2 = P(k, 'all_clap', 1.38), AT[k] + LEN[k]
 for r in R.random(4200): K.put(cl[R.integers(40)], a + (b2 - a) * r ** .5, R.uniform(.05, .22) * .72, R.uniform(-1, 1))
-K.cut(b2, 300); X.y += K.y
+squeak(X, P(k, 'kiss', 3.15), .22, True, .09); whoosh(X, P(k, 'kiss_blown', 3.37), .3, .16, .3, None, 900, 5000); K.cut(b2, 300); X.y += K.y
 # 16 Oscar
 k = 'oscar'; crowd(AT[k], AT[k] + LEN[k], .5, .5); kick(X, P(k, 'oscar_shot', .75), .9); net(X, P(k, 'net', .95), .5); com(k, P(k, 'voice', 1.0), 'GOAL! BRAZIL!', .95, .22); com(k, P(k, 'voice_small', 2.65), '...one.', .85, .10); whoosh(X, P(k, 'loew_breathes_out_THANK_YOU', 2.2), .5, .05)
 # 17 paper, door, loop
-k = 'paper'; flap(X, P(k, 'finds_paper', .20), 3, .4); P(k, 'cut_to_empty_line', .65); pr = nar + 1.1 * filt(nar, 1100, 5000); P(k, 'smile_dies', 1.15); say(k, P(k, 'line', 1.35), 'Would you tell him?', cut(pr, 8.03, 8.8), .21)
-for h in (2.35, 2.68): X.boom(P(k, 'slow_step', h), 140, 70, .035, .3); X.hiss(AT[k] + h, .008, 900, 4000, .3)
+k = 'paper'; flap(X, P(k, 'finds_paper', .20), 3, .4); P(k, 'cut_to_empty_line', .65); pr = nar + 1.1 * filt(nar, 1100, 5000); P(k, 'smile_dies', 1.15); say(k, P(k, 'line', 1.00), 'Would you tell him?', cut(pr, 8.03, 8.8), .21)
+for q, (h, l) in enumerate(((1.83, .12), (1.98, .14))): t = tt(l); X.put((filt(R.normal(size=len(t)), 1300, 4800) + .5 * filt(R.normal(size=len(t)), 1000, 1150)) * np.sin(np.pi * t / l) ** .5, P(k, 'dry_whistle_only_air', h), .30 - .06 * q)
+t = tt(.13); X.put(np.sin(2 * np.pi * np.cumsum(330 - 190 * np.sin(np.pi * t / .13)) / S) * np.sin(np.pi * t / .13), P(k, 'gulp', 2.10), .30)
+for h in (2.61, 2.87): X.boom(P(k, 'slow_steps_back', h), 140, 70, .035, .3); X.hiss(AT[k] + h, .008, 900, 4000, .3)
 h = P(k, 'door_shuts', 2.92); X.boom(h, 130, 60, .07, .8); X.hiss(h, .03, 200, 1500, .55)
 h = P(k, 'lock', 3.04); X.hiss(h, .004, 1500, 5500, .5); X.hiss(h + .03, .004, 1000, 3900, .7)
 a, b2 = P(k, 'note_G', LEN[k] - .85), P(k, 'note_B', LEN[k] - .43); y = tiles(whistle([(79, b2 - a - .06), (0, .06), (83, D - b2)], 1., .03, .012)); X.put(y, a, .22); X.put(y[int((D - a + .3) * S):], 0, .22)
@@ -130,7 +145,7 @@ a, b2 = P(k, 'note_G', LEN[k] - .85), P(k, 'note_B', LEN[k] - .43); y = tiles(wh
 n = np.arange(V.N) / S; duck = np.zeros(V.N)
 for l in LINES.values(): u = 1.9 if l['t'] < 3 else 1.4; duck = np.maximum(duck, np.interp(n, [l['t'] - .06, l['t'], l['end'], l['end'] + .12], [0, u, u, 0], left=0, right=0))
 def lufs(y): r = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(S), '-ac', '2', '-i', '-', '-af', 'highpass=f=38,ebur128', '-f', 'null', '-'], input=y.T.astype(np.float32).tobytes(), capture_output=True).stderr.decode(errors='ignore'); return float(r.rsplit('I:', 1)[1].split()[0])
-M = Desk(D); tone = filt(R.normal(size=V.N), 120, 900); tone *= .0016 / tone.std(); tone[int((POINTS['bar']['DING'] + .4) * S):int(POINTS['bar']['ball_drops_in'] * S)] = 0      # a little air everywhere except in the long hang
+M = Desk(D); tone = filt(R.normal(size=V.N), 120, 900); tone *= .0016 / tone.std(); tone[int((POINTS['bar']['DING'] + .8) * S):int(POINTS['bar']['ball_drops_in'] * S)] = 0; tone[int(2.70 * S):int(3.07 * S)] = 0      # a little air everywhere except in the long hang
 M.y = tone + V.y + X.y * (1 - .42 * duck) + C.y * (1 - .55 * duck); M.save(O + '/mix.wav', -13.6 - lufs(M.y), .8)
 json.dump({'dur': D, 'shots': {k: {'from': AT[k], 'to': round(AT[k] + LEN[k], 3), 'len': LEN[k], 'points': POINTS.get(k, {})} for k in LEN}, 'lines': LINES}, open(O + '/lens.json', 'w'), indent=1, ensure_ascii=False)
 print(D); [print(v['t'], v['end'], v['text'], 'TEMP' if v['temp'] else '') for v in LINES.values()]

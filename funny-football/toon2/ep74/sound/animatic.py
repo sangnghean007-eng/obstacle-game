@@ -20,9 +20,9 @@ add(S['quiet']['points']['cut_his_knees_knock'], pan(1, 0, 0, 'bench'), 'ONLY HI
 ev = [(v, n) for s in S.values() for n, v in s['points'].items()]
 # finished bench shots: file, shot, seconds inside the shot (from, to); a shot shorter than its place is slowed to fill it
 import numpy as np
-BV = [('01-uong-nuoc', 'bench', 0, 4.267), ('02-ban-1', 'g1', 3.667, 5.4), ('03-ron-ren', 'g2', 0, 1.4), ('04-after-this-one', 'g2', 3.967, 5.2), ('05-dinh-ghe', 'g3', 0, .8), ('06-rot-nuoc', 'g3', 2.667, 3.2), ('07-giu-ao', 'g4', 0, .8), ('08-day-di', 'g5', 0, 1.2), ('09-dau-goi', 'quiet', 2.067, 3.4), ('10-phong-di', 'sprint', 0, 3.0)]; VID = []
+BV = [(f'ghe-{n}', *z) for n, *z in [('01-uong-nuoc', 'bench', 0, 4.267), ('02-ban-1', 'g1', 3.667, 5.4), ('03-ron-ren', 'g2', 0, 1.4), ('04-after-this-one', 'g2', 3.967, 5.2), ('05-dinh-ghe', 'g3', 0, .8), ('06-rot-nuoc', 'g3', 2.667, 3.2), ('07-giu-ao', 'g4', 0, .8), ('08-day-di', 'g5', 0, 1.2), ('09-dau-goi', 'quiet', 2.067, 3.4), ('10-phong-di', 'sprint', 0, 3.0)]] + [(n, k, 0, S[k]['len']) for n, k in (('dai-01-cua', 'door'), ('dai-02-giao-keo', 'deal'), ('dai-03-lao-ra-san', 'sub'), ('dai-04-ban-6', 'g6'), ('dai-05-treu', 'mirror'), ('dai-06-xa-ngang', 'bar'), ('dai-07-vo-tay', 'claps'), ('dai-08-to-giay', 'paper'))]; VID = []
 for n, k, a, b in BV:
-    f = f'{B}/canh/ghe-{n}.mp4'
+    f = f'{B}/canh/{n}.mp4'
     if os.path.exists(f): VID.append((S[k]['from'] + a, S[k]['from'] + b, np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-vf', 'scale=428:760', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], capture_output=True).stdout, np.uint8).reshape(-1, 760, 428, 3)))
 FP = 30; p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x960', '-r', str(FP), '-i', '-', '-i', O + '/mix.wav', '-c:v', 'libx264', '-crf', '24', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', OUT], stdin=subprocess.PIPE)
 base = []
