@@ -52,3 +52,14 @@ class Desk:
             if m and lead and 0 <= t < beats - .01: s.put(horn(m - 12, l * beat * .92), t0 + t * beat, .17 * g, -.25); s.put(horn(m - (16 if (m % 12) in (4, 11, 9) else 15), l * beat * .92, .7), t0 + t * beat, .07 * g, .3)
             t += l
     def save(s, p, db=0., lim=.84): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(S), '-ac', '2', '-i', '-', '-af', f'highpass=f=38,volume={db}dB,alimiter=limit={lim}:level=0:release=60', '-ar', str(S), *(['-c:a', 'pcm_s16le'] if p.endswith('wav') else ['-c:a', 'libmp3lame', '-q:a', '2']), p], input=s.y.T.astype(np.float32).tobytes(), check=True)
+# ---- objects heard in more than one version of the film
+def flap(d, t0, n, g, pan=0., name=None):          # paper
+    for q in range(n): d.hiss(t0 + q * .055, .018, 1500, 7000, g * (1 - .1 * q), pan, name if q == 0 else None)
+def pen(d, t0, l, pan=0., name=None): t = tt(l); d.put(filt(R.normal(size=len(t)), 2200, 7000) * np.maximum(0, np.sin(2 * np.pi * 11 * t)) ** .5 * np.sin(np.pi * t / l) ** .5, t0, .16, pan, name)
+def net(d, t0, g, name='net'): t = tt(.34); d.put(filt(R.normal(size=len(t)), 1300, 6500) * (np.exp(-((t - .03) / .025) ** 2) + .55 * np.exp(-((t - .12) / .05) ** 2) + .2 * np.exp(-((t - .24) / .05) ** 2)), t0 - .01, g, .1, name)
+def kick(d, t0, g=1., name='kick'): k = rd('penalty_kick_net.mp3'); k = k[np.argmax(np.abs(k) > .12 * np.abs(k).max()):][:int(.09 * S)]; d.put(k / np.abs(k).max(), t0, .7 * g, 0, name); d.boom(t0, 150, 48, .08, g); d.hiss(t0, .014, 700, 6000, .9 * g)
+def whoosh(d, t0, l, g, pan=0., name=None, a=400, b=3500): t = tt(l); d.put(filt(R.normal(size=len(t)), a, b) * np.sin(np.pi * (t / l) ** 1.3), t0, g, pan, name)
+def box(m, l): t = tt(l); f = hz(m); return (np.sin(2 * np.pi * f * t) * np.exp(-2.6 * t) + .35 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-9 * t) + .12 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-22 * t)) * np.minimum(1, (l - t) / .05)
+def clap(br=1.): t = tt(.09); e = sum(np.exp(-np.maximum(0, t - o) / .0035) * (t >= o) for o in (0, .007, .015)) * .5 + np.exp(-t / .016) * (t > .015); y = filt(R.normal(size=len(t)), 750 * br, 3000 * br) * e; return y / np.abs(y).max()
+def hall(x): t = tt(.9); ir = filt(R.normal(size=len(t)), 300, 3500) * np.exp(-t / .22); ir /= np.sqrt((ir ** 2).sum()); return np.pad(x, (0, len(t))) + np.pad(fftconvolve(x, ir), (0, 1)) * .5
+def squeak(d, t0, g=.12, up=True, l=.16, pan=0., name=None): t = tt(l); d.put(np.sin(2 * np.pi * np.cumsum(np.linspace(700, 1050, len(t))[::1 if up else -1] + 40 * np.sin(2 * np.pi * 38 * t)) / S) * np.sin(np.pi * t / l) ** .6, t0, g, pan, name)      # bench
