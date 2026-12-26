@@ -117,7 +117,7 @@ Every item below came from an owner complaint. They are applied by default, neve
 
 ## 26 Dec 2026: study before the next episode (owner: "không ngừng học hỏi phân tích và áp dụng để tốt hơn")
 Evidence: % viewed from vidIQ (25 Dec) for 12 of our own Shorts of 20-30 s, measured frame by frame; nine covers of strong football Shorts
-(hamid sahari, Body Animation, CarFooToon and others; covers only, the videos were not watched); public studies. Patterns in a small sample, not proof.
+(hamid sahari, Body Animation, CarFooToon and others; covers only, except the two broken down below); public studies. Patterns in a small sample, not proof.
 - [ ] **End on the opening picture.** The four closest loops (Ep60, 46, 32, 20) averaged 96% viewed, the other eight 67% (rank correlation -0.70;
   about -0.46 once length is allowed for). Ep60 snaps from 5-6 back to 0-0 and the sofa: 62% still watching at the last frame; Ep64 ended on a new map: 11%.
   Ep72 and Ep73 both end on a new picture. Draw the last shot first; put the closing question on top of the opening picture.
@@ -128,5 +128,16 @@ Evidence: % viewed from vidIQ (25 Dec) for 12 of our own Shorts of 20-30 s, meas
 - [ ] **No black bands, not even as a cinema effect.** Ep72 has them for about 16 s. On Ep15, Facebook's assistant advised removing the border.
 - [ ] More motion, more cuts or more loudness contrast alone did not go with better % viewed in the 12 (motion -0.47, cuts -0.10, loudness -0.01).
   Movement must still be lifelike (owner's rule), but spend the effort on the actor's reaction, not on camera shake or extra cuts.
+- [ ] **A joke with a setup and a payoff at least every 10 s, all from ONE comic rule that escalates.** Two strong Shorts broken down shot by shot
+  (vidIQ's automatic viewing, so timings are approximate and some player names it gave are doubtful):
+  hamid sahari, youtube.com/shorts/K2UNw7VvyyQ, 1.7M views, 52 s: 5 jokes, 8 cuts, no speech, longest gap without a new event about 4 s;
+  Mismatched, youtube.com/shorts/Usa6n2-ML88, 202K views on an 8.7K-subscriber channel, 58 s: 5 jokes, 24 cuts, longest gap about 3 s.
+  In the second, a teacher treats football as a lesson: corrects one player, confiscates the ball, marks the crowd's banner, punishes the whole team, fails them.
+  By our own count Ep73 has one full joke, the wrong boot, and its payoff comes at about 20 s.
+- [ ] **Premise in the first 3 seconds, said or shown as a contest.** "Could Manchester United beat an English teacher?" / two captains, 15 trophies against none.
+- [ ] **Sound: a steady simple bed, one distinct sound per action, and a near-silent beat just before or after the punchline.** Both Shorts do this.
+  A sudden stop of the music marks a new section (hamid at 0:11).
+- Limits on the rules above: neither of these two loops, and both run over 50 s. The loop and length rules come from OUR numbers, where they went with better
+  % viewed; they are not a condition for success elsewhere. A longer film needs this joke density to earn its length.
 - [ ] Run `python3 toon2/retention_check.py <final.mp4>` (length, loop match, black bands) next to voicecheck, before sending.
 - [ ] When Ep72 and Ep73 have been live for some days, compare their % viewed with these rules and correct any rule that does not hold.
