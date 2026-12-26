@@ -315,6 +315,8 @@ Owner's verdicts: "Bước chạy kỳ quá" and "Còn quá nhiều cảnh và n
 6. Whoever stands still must be still on purpose (the frozen world), and the picture must say so.
 7. Are all paintings of that player used before turning one round for the whole shot?
 8. Is the crowd alive?
+   Also: a changing face on a locked body still reads as stiff. Give the trunk and a hand their own action (recoil, creep closer, lift a hand, sink), and never loop one move in an opening: it must build (hop, stumble, near miss, escape) with the camera answering.
+   When a hand is lifted, zoom in on its outline: a fingertip outside the bone's polygon stays behind and draws a long thread.
 9. Measure it: average change between neighbouring frames; look at the lowest stretch of each shot first. Then a sheet of every second frame there, and joints, hems, feet and mouth at full size.
 
 **Still weak, improve next time**: Ronaldo has one painted face; Marcelo's hands stay planted except one forearm; from behind there are no faces, so keep those shots short or cut to a face; order at least two expressions and a closed-mouth head with every new sheet.
