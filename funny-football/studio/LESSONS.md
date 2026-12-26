@@ -288,3 +288,33 @@ Owner on v3: nothing holds the viewer; first 0.1 s must be the thumbnail; the mi
 - Paid sheet with the kit described in full plus one match photo gave a nearly complete kit in one go (639 credits, two references). Do this from the start for new players; only small words (beko, BARÇA) need repainting.
 - Match ball: `ep73/v10/ball.png`, 48 rolling pictures.
 - Ep73 v10 text: place words inside y 215-1515 from the start, and x under 925 below y 980 (phone app buttons cover the rest). Preview with those zones shaded before the full render; moving the words later cost a second render of five shots.
+
+## Living characters: never "pasted paper" again (Ep73 v10, 26 Dec 2026)
+Owner's verdicts: "Bước chạy kỳ quá" and "Còn quá nhiều cảnh và nhân vật đơ như giấy dán" on draft 3; "Ổn hơn rồi đó" on the version made as below, with the order to keep improving in every later episode. Cost: 0 credits, same paintings.
+
+**What looked like pasted paper**
+- One flat picture per person with only the arms and legs turning round their joints. Trunk, head, face, shirt and hair never changed.
+- A run made by swinging the legs like a pendulum: no push-off, no flight, no landing weight, feet sliding.
+- Poses held for half a second or more (wind-up, follow-through, a face staring), and one single pose used for a whole shot although other paintings of the player existed.
+- A dead crowd behind moving players.
+
+**What fixed it (code: `toon2/ep73/v10/figs.js`, `scene.js`, `kit.js`; `toon2/paint2d/flesh.js`)**
+- Run: `foot(p)` is a real sprint. The foot lands, carries the weight, pushes off on the toes, folds to the seat, the knee drives up, the shin claws back. Both feet are in the air twice per stride; the hip drops on landing. `side()`, `away()` and any new view take their joints from it. Ground speed = `STEP`, so feet do not slide.
+- Thickness: `turn: [[y, degrees], ...]` lets head, shoulders and hips turn against each other (best within 25 degrees).
+- Soft body: `_p` pushes a spot (brow, lip, jaw), `_f` makes waves in shirt and hair, `spine`/`sx`/`sy` bend and squash.
+- Faces: small overlays that ride on the head (`s_lid`, `s_eye`, `s_mouth`, `f_lid`, `f_eye`; Marcelo's `m_up/dn/bl/sh`), a jaw that closes by pushing the lip up (`marcelo({shut})`).
+- Several paintings of one player in one action: Vidal runs in on V3 and V1, then plants and kicks on V2.
+- Crowd: `crowd.jpg` marks the spectators; `pitch({cl})` makes each bob in his own time and phones flash. `cl` 2 for a goal, and nobody moves where the world is frozen.
+
+**Movement checklist, before any shot is sent**
+1. Does every person do something new at least every half second: an action with a start, a peak and an end?
+2. Anticipation, action, follow-through, settle: are all four there? Does a hold keep building (deeper crouch, wider arms, a tremble)?
+3. Do eyes and head lead, then shoulders, then hips, then limbs? Do hair and shirt arrive late?
+4. Does the face change at least twice in every shot of over a second, and blink?
+5. Is weight visible: squash on landing, stretch in the air, the ground answering (clods, shake)?
+6. Whoever stands still must be still on purpose (the frozen world), and the picture must say so.
+7. Are all paintings of that player used before turning one round for the whole shot?
+8. Is the crowd alive?
+9. Measure it: average change between neighbouring frames; look at the lowest stretch of each shot first. Then a sheet of every second frame there, and joints, hems, feet and mouth at full size.
+
+**Still weak, improve next time**: Ronaldo has one painted face; Marcelo's hands stay planted except one forearm; from behind there are no faces, so keep those shots short or cut to a face; order at least two expressions and a closed-mouth head with every new sheet.

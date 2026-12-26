@@ -113,3 +113,6 @@ Every item below came from an owner complaint. They are applied by default, neve
 | Ep | Spine | Story shape | Twist | Ending | Weak points to fix next |
 |---|---|---|---|---|---|
 | 72 "ONE KICK" | Kolo Muani's miss, 120+3' | frozen photo, rewind, back to the photo | France win in a dream, the picture tears | "Is Messi still the greatest?" A or B | 51 s, longer than the 45 s aim; close-up paintings of Kolo Muani more realistic than his caricature; score jumps 2-2 to 3-3; crowd still in Argentina colours when France celebrate |
+
+## Movement (standing rule since 26 Dec 2026)
+No character or crowd may look like pasted paper. Go through the nine-point movement checklist in `LESSONS.md`, section "Living characters", for every shot before sending it, and leave the method better than you found it: write down what is still weak.

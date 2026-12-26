@@ -149,3 +149,22 @@ def thigh(n, r):
     new = np.repeat(row[None], r - y0, 0); new[..., :3] *= 1 - .30 * k; a[y0:r] = new.clip(0, 255).astype(np.uint8); save(n, a)
 for n in ('b_leg', 'b_legS', 'b_shin'): thigh(n, 1148)
 for n in ('k_leg', 'k_shin'): thigh(n, 1112)
+
+# ---- Messi in three-quarter: closed eyes and wide eyes that ride on the head
+def face34():
+    a = cv2.imread('m/f_body.png', -1); q = blank(a); sk = (112, 150, 230, 255)
+    for P, L in (([(281, 366), (290, 359), (304, 359), (315, 364), (316, 378), (304, 383), (290, 381), (282, 375)], [(284, 372), (294, 378), (305, 378), (314, 374)]), ([(362, 368), (374, 359), (394, 357), (412, 362), (416, 372), (404, 381), (384, 382), (368, 379)], [(366, 372), (380, 378), (396, 377), (412, 369)])):
+        cv2.fillPoly(q, [curve(P + [P[0]])], sk, cv2.LINE_AA); line(q, curve(L), 4)
+    save('f_lid', q); q = blank(a)
+    for (cx, cy, rx, ry), (ix, iy), r in (((299, 369, 15, 14), (294, 374), 9), ((388, 366, 27, 18), (376, 372), 11)):
+        m = np.zeros(a.shape[:2], np.uint8); cv2.ellipse(m, (cx, cy), (rx, ry), -4, 0, 360, 255, -1, cv2.LINE_AA); z = blank(a); z[..., :3] = (238, 244, 247)
+        for R, c in ((r, (18, 34, 60)), (r - 2, (34, 82, 128)), (r - 5, (8, 8, 10))): cv2.circle(z, (ix, iy), R, c, -1, cv2.LINE_AA)
+        cv2.circle(z, (ix - 3, iy - 4), 2, (255, 255, 255), -1, cv2.LINE_AA); z[..., 3] = m; cv2.ellipse(z, (cx, cy), (rx, ry), -4, 0, 360, INK, 3, cv2.LINE_AA); cv2.ellipse(z, (cx, cy), (rx, ry), -4, 180, 360, INK, 5, cv2.LINE_AA); q = over(z, q)
+    save('f_eye', q)
+face34()
+for n in ('V1', 'V3'): save(n.lower(), cv2.imread(f'../../cast/r73b/fig_kit/{n}.png', -1))      # Vidal running in
+
+# ---- where the spectators are (white = people), so only they move
+def people():
+    g = cv2.imread('day_rm.jpg'); l = cv2.cvtColor(g, cv2.COLOR_BGR2GRAY).astype(np.float32); d = cv2.absdiff(l, cv2.GaussianBlur(l, (0, 0), 7)); m = cv2.GaussianBlur(d, (0, 0), 16); m = np.clip((m - 11) / 9, 0, 1); [cv2.fillPoly(m, [np.int32([(x, y) for x, y, _ in K] + [(x, y) for x, _, y in K[::-1]])], 0) for K in ([(0, 640, 770), (1143, 820, 925), (2114, 935, 1040), (2857, 900, 1000), (3840, 735, 870)], [(0, 0, 310), (1143, 0, 590), (2114, 0, 690), (2857, 0, 675), (3840, 0, 425)])]; m[1318:] = 0; m[:210] = 0; m = cv2.erode(m, np.ones((15, 15))); m = cv2.GaussianBlur(m, (0, 0), 7); cv2.imwrite('crowd.jpg', cv2.resize((m * 255).astype(np.uint8), (1920, 960)), [1, 88])
+people()
