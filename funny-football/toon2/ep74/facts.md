@@ -15,6 +15,14 @@ Rule for screen and posts: "Legend says" goes with the toilet story. The paper r
 
 ## Goals (DFB, ESPN, Malay Mail/AFP)
 Müller 11', Klose 23', Kroos 24' and 26', Khedira 29', Schürrle 69' and 79', Oscar 90'.
+- 1st: Kroos's corner, Müller loses David Luiz and side-foots in unmarked (Sky, ESPN, Malay Mail, Wikipedia).
+- 2nd: Müller sets up Klose, Júlio César saves the first shot, Klose scores the rebound; his 16th World Cup goal, a record (ESPN, Malay Mail; Sky says the saved shot was Müller's).
+- 3rd: Lahm's cross from the right runs across, Kroos left foot from the edge of the box (Sky, ESPN, Wikipedia).
+- 4th: Fernandinho robbed, one-two between Kroos and Khedira, Kroos taps in (ESPN and Sky: Khedira robs him; Wikipedia: Kroos does).
+- 5th: Hummels carries the ball forward, Özil sets up Khedira (ESPN, Malay Mail).
+- 8th: Oscar, from a long ball (Wikipedia; 90' in DFB/ESPN).
+- Fans in tears early in the first half (ESPN, Wikipedia).
+- The bench and toilet gags of script v4 are invented: LEGEND SAYS on screen.
 - 6th: low cross from Lahm on the right, Schürrle side-foots in near the centre of the box.
 - 7th: Müller's cross, Schürrle brings it down, LEFT foot, in off the underside of the bar (Malay Mail, Sky).
 

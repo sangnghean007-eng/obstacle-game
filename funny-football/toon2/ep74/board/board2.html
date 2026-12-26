@@ -1,0 +1,82 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:Anton;src:url(../../fonts/anton.woff2)}
+body{margin:0;background:#17181c;color:#fff;font-family:Arial,sans-serif;width:1120px}
+.g{display:grid;grid-template-columns:540px 540px;gap:20px;padding:10px}
+.c svg{width:540px;height:760px;border-radius:14px;display:block}
+.t{font-size:25px;line-height:1.32;padding:10px 4px 16px}.t b{color:#ffd23c}
+</style><div class=g id=g></div><script>
+const S='#1b1b1b';
+const rad=a=>a*Math.PI/180, P=(x,y,a,l)=>[x+Math.sin(rad(a))*l,y+Math.cos(rad(a))*l];
+const T=(x,y,s,t,o={})=>`<text x="${x}" y="${y}" font-family="${o.f||'Anton'}" font-size="${s}" fill="${o.c||'#fff'}" text-anchor="${o.a||'middle'}" ${o.st===0?'':`stroke="${o.sc||'#000'}" stroke-width="${o.st||s/7}" paint-order="stroke" stroke-linejoin="round"`} ${o.r?`transform="rotate(${o.r} ${x} ${y})"`:''}>${t}</text>`;
+let uid=0;
+function face(m,k){ // head radius 50 at 0,0
+ const e={happy:[7,7],sad:[8,8],shock:[13,13],calm:[7,5],pray:[0,0]}[m];
+ const eye=x=>m=='pray'?`<path d="M${x-10} -2q10 8 20 0" fill="none" stroke="${S}" stroke-width="4"/>`:
+  `<ellipse cx="${x}" cy="-4" rx="${m=='shock'?15:12}" ry="${m=='shock'?17:12}" fill="#fff" stroke="${S}" stroke-width="3"/><circle cx="${x+3+(k.look||0)}" cy="${-3+(k.lookY||0)}" r="${m=='shock'?4:6}" fill="${S}"/>`;
+ const br={happy:['-30 -26 -10 -30','10 -30 30 -26'],sad:['-32 -20 -10 -32','10 -32 32 -20'],shock:['-32 -32 -10 -38','10 -38 32 -32'],calm:['-32 -24 -10 -24','10 -24 32 -24'],pray:['-32 -14 -10 -24','10 -24 32 -14']}[m];
+ const mo={happy:`<path d="M-24 16q24 6 48 0q-4 28-24 28t-24-28z" fill="#7a1420" stroke="${S}" stroke-width="3"/><path d="M-20 18q20 5 40 0l-2 7q-18 4-36 0z" fill="#fff"/>`,
+  sad:`<path d="M-18 32q18-18 36 0" fill="none" stroke="${S}" stroke-width="5"/>`,shock:`<ellipse cy="28" rx="13" ry="17" fill="#7a1420" stroke="${S}" stroke-width="3"/>`,
+  calm:`<path d="M-14 26h28" stroke="${S}" stroke-width="5"/>`,pray:`<path d="M-18 24l9 6 9-6 9 6 9-6" fill="none" stroke="${S}" stroke-width="4"/>`}[m];
+ const hc=k.hair||'#e8c15a',h={
+  slick:`<path d="M-50 -10q-6-46 30-54q46-16 68 14q8 18 2 40q-8-26-22-30q-40 8-62 0q-12 10-16 30z" fill="${hc}" stroke="${S}" stroke-width="4"/>`,
+  short:`<path d="M-51 -4q-8-52 51-54t51 54q-8-28-24-32q-28 8-54 0q-16 6-24 32z" fill="${hc}" stroke="${S}" stroke-width="4"/>`,
+  mop:`<path d="M-54 14q-14-74 54-76t54 76l-10-4q0-24-8-30q-36 10-72 0q-8 8-8 30z" fill="${hc}" stroke="${S}" stroke-width="4"/>`,
+  curls:[...Array(17)].map((_,i)=>{const a=(-205+i*14.4)*Math.PI/180;return `<circle cx="${Math.cos(a)*58}" cy="${Math.sin(a)*56-4}" r="21" fill="${hc}" stroke="${S}" stroke-width="3"/>`}).join('')}[k.style||'short'];
+ return `${k.style=='curls'?h:''}<circle cx="-50" cy="4" r="10" fill="${k.skin||'#f3c6a0'}" stroke="${S}" stroke-width="3"/><circle cx="50" cy="4" r="10" fill="${k.skin||'#f3c6a0'}" stroke="${S}" stroke-width="3"/><ellipse rx="50" ry="54" fill="${k.skin||'#f3c6a0'}" stroke="${S}" stroke-width="4"/>${eye(-20)}${eye(20)}<path d="${`M${br[0].split(' ').slice(0,2)}L${br[0].split(' ').slice(2)}M${br[1].split(' ').slice(0,2)}L${br[1].split(' ').slice(2)}`}" stroke="${S}" stroke-width="6" stroke-linecap="round"/><path d="M-4 8q8 8 10-1" fill="none" stroke="${S}" stroke-width="3"/>${mo}${k.style=='curls'?'':h}`;
+}
+function fig(o){ const id='k'+(uid++), G=o.kit!='bra', coat=o.kit=='low';
+ const sk=o.skin||'#f3c6a0', a=o.arms||[[-20,-10],[20,10]], l=o.legs||[[-8,0],[8,0]];
+ const limb=(x,y,[u,w],L1,L2,wd,c1,c2,foot)=>{const p=P(x,y,u,L1),q=P(...p,w,L2);const ln=(A,B,c,w)=>`<path d="M${A}L${B}" stroke="${S}" stroke-width="${w+7}" stroke-linecap="round"/><path d="M${A}L${B}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+  let r=ln(p,q,c2,wd-3)+ln([x,y],p,c1,wd);
+  if(foot){const f=P(...q,w+90*(o.ff||1),20);if(G&&!coat&&o.kit!='gk'){const m1=P(...p,w,L2*.45),m2=P(...p,w,L2*.62),m3=P(...p,w,L2*.8),m4=P(...p,w,L2*.95);r+=`<path d="M${m1}L${m2}M${m3}L${m4}" stroke="#c8202c" stroke-width="${wd-3}"/>`}
+   r+=`<path d="M${q}L${f}" stroke="${S}" stroke-width="22" stroke-linecap="round"/><path d="M${q}L${f}" stroke="${o.boot||(coat?'#222':'#f2f2f2')}" stroke-width="13" stroke-linecap="round"/>`}
+  else r+=`<circle cx="${q[0]}" cy="${q[1]}" r="11" fill="${sk}" stroke="${S}" stroke-width="3"/>`;return r};
+ const gk=o.kit=='gk';const sl=gk?'#9aa3a8':coat?'#23304a':G?'#181818':'#f7d117', sh=coat?'#3c3c40':G?'#181818':'#1f4fb0', so=coat?'#3c3c40':G?'#181818':'#fff';
+ const body=gk?`<rect x="-45" y="0" width="90" height="105" fill="#9aa3a8"/>`:coat?`<rect x="-40" y="0" width="80" height="100" fill="#23304a"/><path d="M0 0V96" stroke="#111b30" stroke-width="4"/><rect x="-40" y="94" width="80" height="10" fill="#6b4a2c"/>`:G?`<rect x="-45" y="0" width="90" height="105" fill="#181818"/>${[14,42,70].map(y=>`<rect x="-45" y="${y}" width="90" height="15" fill="#c8202c"/>`).join('')}<rect x="-17" y="26" width="34" height="42" fill="#181818" opacity=".55"/>`:`<rect x="-45" y="0" width="90" height="105" fill="#f7d117"/><path d="M-20 0Q0 18 20 0" fill="none" stroke="#1a8a3c" stroke-width="8"/>`;
+ return `<g transform="translate(${o.x} ${o.y}) scale(${(o.s||1)*(o.flip?-1:1)} ${o.s||1}) rotate(${o.lean||0})"><g>${limb(-20,100,l[0],48,54,28,sh,so,1)}${limb(20,100,l[1],48,54,28,sh,so,1)}</g>
+ ${o.behind!==false?limb(-34,14,a[0],42,40,20,sl,sk):''}
+ <clipPath id="${id}"><path d="M-38 0h76q6 50-2 104h-72q-8-54-2-104z"/></clipPath><g clip-path="url(#${id})">${body}</g><path d="M-38 0h76q6 50-2 104h-72q-8-54-2-104z" fill="none" stroke="${S}" stroke-width="4"/>
+ ${o.n?`<g transform="scale(${o.flip?-1:1} 1)">${T(0,66,40,o.n,{c:G?'#fff':'#1a8a3c',st:0})}</g>`:''}
+ ${limb(34,14,a[1],42,40,20,sl,sk)}
+ <g transform="translate(0 -46) rotate(${o.tilt||0}) scale(1.12)">${face(o.m||'calm',o)}</g></g>`}
+const SCH={style:'slick',hair:'#ecd07a',n:'9'},MUL={style:'mop',hair:'#6b4528',n:'13'},LAH={style:'short',hair:'#8a5a34',n:'16'},HUM={style:'mop',hair:'#2d2019',n:'5'},NEU={style:'short',hair:'#dcb765',n:'1'},LOW={style:'mop',hair:'#141414',kit:'low'},DL={style:'curls',hair:'#7a4a26',n:'4',kit:'bra',boot:'#c6e021'},CES={style:'short',hair:'#1c1512',n:'12',kit:'gk'};
+const ball=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${S}" stroke-width="4"/><path d="M${x-r*.8} ${y}q${r*.8} ${-r} ${r*1.6} 0M${x-r*.3} ${y+r*.9}q${r*.2} ${-r} ${r*.9} ${-r*1.2}" stroke="#e4572e" stroke-width="${r/4}" fill="none"/>`;
+const pitch=(h=330,c='#f7d117')=>`<rect width="540" height="760" fill="#16233c"/>${[...Array(150)].map((_,i)=>`<circle cx="${(i*47)%540}" cy="${60+((i*29)%(h-90))}" r="9" fill="${['#f7d117','#e8c40e','#caa80a','#2f8f46','#d9a07a'][i%5]}"/>`).join('')}<rect y="${h-30}" width="540" height="30" fill="#1b6fc2"/><rect y="${h}" width="540" height="${760-h}" fill="#3f9b3a"/>${[0,1,2].map(i=>`<rect y="${h+30+i*150}" width="540" height="70" fill="#48ab42"/>`).join('')}`;
+const room=`<rect width="540" height="760" fill="#c9d6dc"/><rect y="560" width="540" height="200" fill="#8d9aa0"/>${[0,1,2,3,4].map(i=>`<path d="M${i*135} 0V560M0 ${i*140}H540" stroke="#b4c4cb" stroke-width="3"/>`).join('')}`;
+const score=(t,m)=>`<rect x="150" y="18" width="240" height="56" rx="8" fill="#0c0c0c" stroke="#ffd23c" stroke-width="3"/>${T(270,60,34,t,{st:0})}${m?`<rect x="222" y="78" width="96" height="36" rx="6" fill="#ffd23c"/>${T(270,106,26,m,{c:'#000',st:0})}`:''}`;
+const cap=(t,y=700,c='#fff',s=46)=>t.split('|').map((l,i)=>T(270,y+i*(s+8),s,l,{c})).join('');
+const door=(sign,x=130)=>`<rect x="${x-14}" y="140" width="308" height="470" fill="#6e7d85"/><rect x="${x}" y="150" width="280" height="390" fill="#2f7fb8" stroke="${S}" stroke-width="5"/><rect x="${x+170}" y="300" width="88" height="34" rx="6" fill="${sign?'#d4202c':'#2a9d4a'}" stroke="${S}" stroke-width="3"/>${T(x+214,325,20,sign?'OCCUPIED':'FREE',{st:0})}<text x="${x+80}" y="270" font-size="74">🚽</text><rect x="${x}" y="540" width="280" height="70" fill="#39444a"/>`;
+const feet=x=>[0,1].map(i=>`<rect x="${x+i*70}" y="535" width="28" height="55" fill="#181818" stroke="${S}" stroke-width="3"/><rect x="${x+i*70}" y="548" width="28" height="12" fill="#c8202c"/><path d="M${x+i*70+2} 598h48" stroke="${S}" stroke-width="28" stroke-linecap="round"/><path d="M${x+i*70+2} 598h48" stroke="#f2f2f2" stroke-width="19" stroke-linecap="round"/><path d="M${x+i*70+8} 594l10 8m4-8l10 8m4-8l10 8" stroke="#111" stroke-width="4"/>`).join('');
+const deal=(x,y,s,sig)=>`<g transform="translate(${x} ${y}) scale(${s})"><rect width="240" height="300" fill="#fffbe9" stroke="${S}" stroke-width="5"/>${T(120,48,38,'THE DEAL',{c:'#c8202c',st:0})}${T(120,90,25,"DON'T HUMILIATE",{c:'#111',st:0})}${T(120,120,25,'BRAZIL',{c:'#111',st:0})}${['16 LAHM','13 MÜLLER','5 HUMMELS','9 SCHÜRRLE'].map((n,i)=>T(16,164+i*36,20,n,{a:'start',c:i==3?'#c8202c':'#333',st:0})+(i<3?`<path d="M136 ${160+i*36}q12-22 20-4t22-6t26 4" fill="none" stroke="#1f4fb0" stroke-width="4"/>`:`<path d="M136 ${164+i*36}h86" stroke="#c8202c" stroke-width="4"/>${sig?T(180,160+i*36,34,'?',{c:'#c8202c',st:0}):''}`)).join('')}</g>`;
+const tp=(x,y,k=1)=>`<path d="M${x} ${y}q${-60*k} -24 ${-100*k} 6t${-90*k} -4" fill="none" stroke="${S}" stroke-width="25"/><path d="M${x} ${y}q${-60*k} -24 ${-100*k} 6t${-90*k} -4" fill="none" stroke="#fff" stroke-width="18"/>`;
+const goal=(x,y,w,h)=>`<path d="M${x} ${y+h}V${y}H${x+w}V${y+h}" fill="none" stroke="#fff" stroke-width="13"/>${[...Array(9)].map((_,i)=>`<path d="M${x+i*w/8} ${y}V${y+h}M${x} ${y+i*h/8}H${x+w}" stroke="#ffffff88" stroke-width="2"/>`).join('')}`;
+const KLO={style:'short',hair:'#5b3b22',n:'11'},KRO={style:'slick',hair:'#e6c66c',n:'18'},KHE={style:'mop',hair:'#17110d',n:'6',skin:'#e0ab80'},OZI={style:'short',hair:'#1a1512',n:'8',skin:'#ecbd95'},FER={style:'short',hair:'#1a1512',n:'5',kit:'bra',skin:'#7a4a2e',boot:'#e4572e'},OSC={style:'short',hair:'#3a2415',n:'11',kit:'bra',boot:'#e4572e'};
+const pic=f=>`<image href="f/${f}.jpg" x="0" y="-60" width="540" height="960" preserveAspectRatio="xMidYMid slice"/>`;
+const bench=`<rect width="540" height="760" fill="#24303a"/><path d="M0 120Q270 40 540 120V430H0Z" fill="#5b7686"/><path d="M0 120Q270 40 540 120" stroke="#dfe7ea" stroke-width="14" fill="none"/><rect y="600" width="540" height="160" fill="#3f9b3a"/><rect x="40" y="470" width="460" height="34" rx="8" fill="#1b6fc2" stroke="${S}" stroke-width="4"/>`;
+const sit=(x,y,s,m,o={})=>fig({...SCH,x,y,s,m,arms:[[30,60],[-30,-60]],legs:[[62,-22],[-52,18]],...o});
+const inset=(m,up)=>`<svg x="0" y="482" width="540" height="278" viewBox="0 0 540 278"><rect width="540" height="278" fill="#5b7686"/><rect y="236" width="540" height="26" fill="#1b6fc2" stroke="${S}" stroke-width="4"/><g>${fig({...LOW,x:455,y:120,s:1,m:'calm'})}${up?fig({...SCH,x:235,y:110,s:1.35,m,arms:[[-150,-190],[150,190]]}):fig({...SCH,x:235,y:up===undefined?125:110,s:1.35,m,arms:[[-60,20],[60,-20]]})}</g></svg><rect y="474" width="540" height="10" fill="#ffd23c"/><rect x="14" y="494" width="118" height="36" rx="6" fill="#ffd23c"/>${T(73,521,23,'RỒI CẮT →'.replace(' →',''),{c:'#111',st:0,f:'Arial'})}`;
+const leg=T(270,150,30,'LEGEND SAYS',{c:'#ffe14a'});
+const note=n=>T(347,510,24,'♪'.repeat(n),{c:'#ffd23c'});
+const clock=t=>`<g transform="translate(420 640) rotate(8)"><circle r="62" fill="#ffd23c" stroke="${S}" stroke-width="6"/>${T(0,18,46,t,{c:'#111',st:0})}</g>`;
+const panels=[
+[pic('door'),`<b>1 · 0–3,5 giây.</b> Giữ cảnh mở đầu: anh huýt sáo trong nhà vệ sinh. "Legend says this man missed a meeting."`],
+[bench+fig({...LOW,x:440,y:300,s:1.15,m:'calm',arms:[[-20,-10],[20,10]]})+sit(200,340,1.35,'happy',{look:3})+`<g transform="translate(262 330) rotate(-24)"><rect x="-22" y="-60" width="44" height="100" rx="10" fill="#8fd3ff" stroke="${S}" stroke-width="5"/><rect x="-10" y="-80" width="20" height="20" fill="#fff" stroke="${S}" stroke-width="4"/></g>`+score('BRA 0-0 GER',"1'")+leg+cap('WORLD CUP SEMI-FINAL',676,'#fff',34)+cap('45 MINUTES EARLIER',728,'#ffd23c',50),`<b>2 · 3,5–6 giây. MỚI.</b> Tua ngược về đầu trận. Schürrle ngồi dự bị, uống hết một bình nước to.`],
+[pitch(350)+goal(20,150,250,200)+score('BRA 1-7'.slice(0,0)+'BRA 0-1 GER',"11'")+ball(150,300,18)+fig({...DL,x:455,y:350,s:.85,m:'shock',flip:1,lean:14,arms:[[-120,-150],[70,40]]})+fig({...MUL,x:300,y:380,s:1.1,m:'happy',flip:1,ff:1,arms:[[-80,-60],[80,60]],legs:[[-12,-20],[62,70]]})+inset('happy',1)+note(1),`<b>3 · 6–10,5 giây. MỚI.</b> Bàn 1: Müller thoát David Luiz sau quả phạt góc, đệm vào. Schürrle nhảy lên mừng rồi khựng lại: buồn đi vệ sinh.`],
+[pitch(350)+goal(270,150,250,200)+score('BRA 0-2 GER',"23'")+fig({...CES,x:420,y:400,s:.8,m:'shock',lean:70,arms:[[-150,-160],[-170,-175]]})+ball(300,470,20)+fig({...KLO,x:150,y:330,s:1.05,m:'happy',arms:[[-80,-60],[80,60]],legs:[[-12,-20],[62,70]]})+inset('sad')+note(2)+T(270,738,42,'“AFTER THIS ONE.”',{c:'#ffd23c'}),`<b>4 · 10,5–14,5 giây. MỚI.</b> Anh vừa đứng dậy, huýt được hai nốt thì bàn 2: Klose sút bị cản, đá bồi vào. Anh đành ngồi xuống.`],
+[pitch(350)+goal(300,150,220,200)+score('BRA 0-3 GER',"24'")+ball(330,300,16)+`<path d="M200 520Q260 380 322 306" stroke="#fff" stroke-width="10" stroke-dasharray="4 18" fill="none"/>`+fig({...KRO,x:190,y:350,s:1.1,m:'calm',arms:[[-80,-60],[80,60]],legs:[[-20,-30],[70,78]]})+fig({...LAH,x:475,y:430,s:.7,m:'happy'})+inset('shock')+note(3),`<b>5 · 14,5–17,5 giây. MỚI.</b> Lại nhổm dậy: Kroos sút chân trái từ rìa vòng cấm. Bàn 3.`],
+[pitch(350)+goal(20,150,220,200)+score('BRA 0-4 GER',"26'")+fig({...FER,x:440,y:420,s:.95,m:'shock',lean:35,arms:[[-120,-150],[120,150]],legs:[[-40,-70],[50,20]]})+fig({...KHE,x:310,y:350,s:.95,m:'happy',flip:1,arms:[[-60,40],[70,140]],legs:[[-45,-80],[45,10]]})+ball(215,585,20)+fig({...KRO,x:120,y:290,s:.7,m:'happy',arms:[[-150,-190],[20,10]]})+inset('shock')+note(4),`<b>6 · 17,5–20 giây. MỚI.</b> Mông chưa chạm ghế: Khedira cướp bóng của Fernandinho, Kroos đệm vào. Bàn 4.`],
+[pitch(350)+goal(300,150,220,200)+score('BRA 0-5 GER',"29'")+ball(400,290,17)+fig({...OZI,x:75,y:330,s:.7,m:'calm',arms:[[-20,-10],[100,95]]})+fig({...KHE,x:270,y:350,s:1.1,m:'happy',arms:[[-80,-60],[80,60]],legs:[[-12,-20],[62,70]]})+inset('pray')+note(5),`<b>7 · 20–22,5 giây. MỚI.</b> Özil chuyền, Khedira ghi bàn 5. Bình luận viên mệt tới mức chỉ còn thở dài.`],
+[pic('fans')+`<rect width="540" height="760" fill="#0a1428" opacity=".45"/>`+score('BRA 0-5 GER',"29'")+cap('29 MINUTES.',690,'#fff',70),`<b>8 · 22,5–25,5 giây. MỚI.</b> Im bặt. Khán giả Brazil khóc, chỉ còn tiếng gió và một tiếng sụt sịt… rồi tiếng hai đầu gối anh run lập cập.`],
+[bench+fig({...LOW,x:450,y:290,s:1,m:'shock',arms:[[-120,-150],[20,10]]})+score('BRA 0-5 GER',"45'")+leg+[0,1,2,3].map(i=>`<path d="M${20+i*14} ${360+i*62}h${120-i*12}" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`).join('')+fig({...SCH,x:265,y:350,s:1.4,m:'shock',lean:22,arms:[[-60,40],[70,150]],legs:[[-55,-100],[55,10]]})+cap('FINALLY!',728,'#ffd23c',62),`<b>9 · 25,5–28 giây. MỚI.</b> Hiện phút 45, còi hết hiệp. Anh phóng như tên bắn, còn cả đội đi vào họp.`],
+[pic('deal'),`<b>10 · 28–33 giây.</b> Cả đội ký giao kèo không làm nhục Brazil, thiếu chữ ký số 9. Dài hơn bản cũ để xem kịp.`],
+[pic('flush'),`<b>11 · 33–38 giây.</b> Phút 58 anh vào sân, giấy dính ở giày. Cả đội chuyền ru ngủ, không ai báo cho anh.`],
+[pic('six'),`<b>12 · 38–44 giây.</b> Bàn 6. Anh trượt gối ăn mừng, cả đội quỵ xuống từng người.`],
+[pic('mirror'),`<b>13 · 44–47 giây.</b> Löw và Hummels ra hiệu dừng, anh tưởng họ bảo ghi thêm.`],
+[pic('bar'),`<b>14 · 47–53,5 giây.</b> Bàn 7 dội xà. Bóng treo lâu hơn, cả hai đội cùng cầu cho nó đừng vào.`],
+[pic('clap')+score('BRA 0-7 GER',"79'"),`<b>15 · 53,5–57 giây.</b> Khán giả Brazil đứng dậy vỗ tay. Chuyện này có thật.`],
+[pitch(350)+goal(20,150,230,200)+score('BRA 1-7 GER',"90'")+ball(120,270,17)+fig({...OSC,x:300,y:350,s:1.05,m:'sad',flip:1,arms:[[-80,-60],[80,60]],legs:[[-12,-20],[62,70]]})+fig({...LOW,x:460,y:400,s:.9,m:'pray',arms:[[40,150],[-40,-150]]})+cap('THANK YOU.',728,'#ffd23c',62),`<b>16 · 57–59,5 giây. MỚI.</b> Oscar gỡ một bàn phút 90. Bình luận viên bừng tỉnh hét to, còn Löw thở phào.`],
+[pic('paper'),`<b>17 · 59,5–63,5 giây.</b> Anh thấy tờ giao kèo, lùi vào nhà vệ sinh, cửa đóng. Nối lại đúng hình mở đầu.`],
+];
+const from=+(new URLSearchParams(location.search).get('p')||0);
+g.innerHTML=panels.slice(from,from+6).map(p=>`<div class=c><svg viewBox="0 0 540 760">${p[0]}</svg><div class=t>${p[1]}</div></div>`).join('');
+</script>

@@ -37,7 +37,7 @@ Every item below came from an owner complaint. They are applied by default, neve
       4–6 key SFX described for THIS gag (node 'sfx', eleven_text_to_sound_v3, 50 cr each),
       1–3 short character lines (creative_generate_speech eleven_v4, ~40 cr each, premade/library voices, never cloned; vary voices per episode).
 - [ ] fx2.py synth only for small fills (springs, whooshes); never as the main hit sounds. No shared channel sting at the end — end on the episode's own music button.
-- [ ] PACE ("diễn biến hơi nhanh", "đọc Ronaldo bị chậm"): each beat ≥1.5 s + a reaction pause; a voice line STARTS within 0.1 s of its caption popping and the caption stays until the line ends; lines never overlap (check the vox stem envelope). Shorts may run up to 30 s — use the time.
+- [ ] PACE ("diễn biến hơi nhanh", "đọc Ronaldo bị chậm"): each beat ≥1.5 s + a reaction pause; a voice line STARTS within 0.1 s of its caption popping and the caption stays until the line ends; lines never overlap (check the vox stem envelope). No length cap (owner, 26 Dec 2026, see the last section): the story decides.
 - [ ] CATCHPHRASES ("Siuuu cho rõ"): a signature shout (SIUUU, etc.) is its own take, spelled phonetically long ("Ssssiiiiuuuuuu!"), never tacked onto another line; check the S onset (hi-freq ratio) + long vowel, show it on screen too, and hold the matching pose for the whole shout.
 - [ ] Voices 5+ dB over music in their windows (check release/stems RMS), music ducked under lines; place music breaks on the big hit.
 - [ ] Hits synced to frames, qa.py PASS, export release/<name>-sound.mp3. Out of credits → new fx2 parameters + a genre not used in 6 episodes, and say so.
@@ -89,3 +89,60 @@ Every item below came from an owner complaint. They are applied by default, neve
 - [ ] Run/walk cycles really alternate the legs (contact → down → passing → up, both sides): lay the cycle frames side by side before animating; no jelly/wobble on gait frames; strikes have anticipation + follow-through — owner 10 Dec: "chưa thật sự chuyển động hành động chuẩn".
 - [ ] Every main beat has a readable facial reaction (close-up or reaction panel) — owner 10 Dec: "cần thêm biểu cảm khuôn mặt này kia cho các nhân vật".
 - [ ] Before sending ANY render: `./review_sheet.sh <final mp4>` and LOOK at every review sheet (4 fps): no sprite on top of another, no panel/caption over a face or caption, feet on their shadows, nothing frozen — owner 10 Dec: "Bạn có kiểm tra trước khi xuất không vậy". Automated QA PASS is not a review.
+
+## 25 Dec 2026: every episode better than the last (owner on accepting Ep72: "vẫn yêu cầu không ngừng phát triển tối ưu chỉn chu đa dạng cho những lần sau")
+- [ ] BETTER: before starting, read the weak points of the last episode below and fix at least one of them in this one. After sending, write this episode's own weak points and the owner's words here.
+- [ ] VARIED: the story shape, the twist, the opening and the ending differ from the last three episodes in the table. A device that worked (frozen photo, dream, engraver) is not repeated in the next episode; keep the principle, change the device.
+- [ ] NEAT: first 0.1 s = thumbnail with no text on the mouth or eyes; one most valuable moment as the spine; hook, open question, twist; one painting style per character; every shot checked zoomed in; every line checked by speech recognition; every spoken number checked against facts.md.
+- [ ] After the video has been live for some days, compare its % viewed with the last ones and write one lesson.
+
+| Ep | Spine | Story shape | Twist | Ending | Weak points to fix next |
+|---|---|---|---|---|---|
+| 72 "ONE KICK" | Kolo Muani's miss, 120+3' | frozen photo, rewind, back to the photo | France win in a dream, the picture tears | "Is Messi still the greatest?" A or B | 51 s, longer than the 45 s aim; close-up paintings of Kolo Muani more realistic than his caricature; score jumps 2-2 to 3-3; crowd still in Argentina colours when France celebrate |
+| 73 "ONE BOOT" (accepted 26 Dec: "Này ổn rồi", and "Tôi vẫn yêu cầu chắt lượng sẽ luôn luôn được cải thiện cho những lần sau") | Messi's assist for Aleix Vidal without his right boot | real play, the world freezes and only Messi moves, his touch brings it back | the boot tells Marcelo he took the wrong one: Messi is left-footed | "Who else does this in one boot?" | Ronaldo has one expression; Marcelo's boot colour has no source; the yellow sock ring in the opening sits low, partly under the channel name; "GOAL!" and "Vidal!" rely on their captions; three rounds of drafts before the movement was right |
+
+### Ep73: what the owner rejected, and what fixed it
+- "Đơn điệu quá rồi và đâu có bám sát trận đấu" (Messi alone, one side view): put every real player of the moment in the frame, change the camera angle every shot, compare with photos of the match.
+- "Tên logo số áo đấu..." (kits incomplete): names, numbers, crests and sponsors added by code from photos of that match.
+- "Bước chạy kỳ quá": a real sprint cycle with push-off, flight and landing.
+- "Còn quá nhiều cảnh và nhân vật đơ như giấy dán": figures with thickness that turn, several paintings inside one action, a start, peak and end in every shot.
+
+### Do better in the next episode
+- [ ] Show ONE finished moving shot to the owner before building the other shots; Ep73 rebuilt all eight after draft 3.
+- [ ] Order at least two expressions and a closed-mouth head for EVERY player on screen, including the ones in the background.
+- [ ] Find a source for each player's boots before drawing; if none, hide them or tell the owner before the film is made.
+- [ ] Keep the important object of the first shot between y 215 and y 1515, not only the words.
+- [ ] No movement sounds under a quiet spoken line; run voicecheck on every new mix, and measure the true peak after the AAC export (keep it under -1 dBTP).
+- [ ] Do not repeat the frozen-world device or a talking object in the next episode.
+
+## 26 Dec 2026: study before the next episode (owner: "không ngừng học hỏi phân tích và áp dụng để tốt hơn")
+Evidence: % viewed from vidIQ (25 Dec) for 12 of our own Shorts of 20-30 s, measured frame by frame; nine covers of strong football Shorts
+(hamid sahari, Body Animation, CarFooToon and others; covers only, except the two broken down below); public studies. Patterns in a small sample, not proof.
+- [ ] **End on the opening picture.** The four closest loops (Ep60, 46, 32, 20) averaged 96% viewed, the other eight 67% (rank correlation -0.70;
+  about -0.46 once length is allowed for). Ep60 snaps from 5-6 back to 0-0 and the sofa: 62% still watching at the last frame; Ep64 ended on a new map: 11%.
+  Ep72 and Ep73 both end on a new picture. Draw the last shot first; put the closing question on top of the opening picture.
+- [ ] **The big idea starts by second 5, and something new lands before second 7.** On 7,107 Kuaishou videos the 7-second hold tracked reach better than the
+  3-second hold (0.37 v 0.28; reelsbot.co/blog/first-three-seconds; another platform). In Ep73 the frozen stadium, its best idea, starts at 8.0 s.
+- [ ] **A face the viewer can read in every 2 seconds.** Ep73 shows mostly small players and backs from 3.0 to 6.5 s, and Messi's back again at 12-14 s.
+  All six drawn-caricature covers studied show big readable faces on a plain set. Judgement, not measured.
+- [ ] **No black bands, not even as a cinema effect.** Ep72 has them for about 16 s. On Ep15, Facebook's assistant advised removing the border.
+- [ ] More motion, more cuts or more loudness contrast alone did not go with better % viewed in the 12 (motion -0.47, cuts -0.10, loudness -0.01).
+  Movement must still be lifelike (owner's rule), but spend the effort on the actor's reaction, not on camera shake or extra cuts.
+- [ ] **A joke with a setup and a payoff at least every 10 s, all from ONE comic rule that escalates.** Two strong Shorts broken down shot by shot
+  (vidIQ's automatic viewing, so timings are approximate and some player names it gave are doubtful):
+  hamid sahari, youtube.com/shorts/K2UNw7VvyyQ, 1.7M views, 52 s: 5 jokes, 8 cuts, no speech, longest gap without a new event about 4 s;
+  Mismatched, youtube.com/shorts/Usa6n2-ML88, 202K views on an 8.7K-subscriber channel, 58 s: 5 jokes, 24 cuts, longest gap about 3 s.
+  In the second, a teacher treats football as a lesson: corrects one player, confiscates the ball, marks the crowd's banner, punishes the whole team, fails them.
+  By our own count Ep73 has one full joke, the wrong boot, and its payoff comes at about 20 s.
+- [ ] **Premise in the first 3 seconds, said or shown as a contest.** "Could Manchester United beat an English teacher?" / two captains, 15 trophies against none.
+- [ ] **Sound: a steady simple bed, one distinct sound per action, and a near-silent beat just before or after the punchline.** Both Shorts do this.
+  A sudden stop of the music marks a new section (hamid at 0:11).
+- [ ] **No length cap. The story decides the length** (owner, 26 Dec 2026, on the 26 s cut of Ep74: "Sao nhanh quá vậy cả trận đấu đâu"; "Đừng ép như vậy chứ. Mình làm hay
+  hấp dẫn thì mọi người sẽ xem hết mà. Những thứ không quan trọng thì làm nhanh nhưng không được hời hợt"). Replaces every under-27 s or 15-30 s target.
+  Minor parts go quickly, with full care in drawing, movement and sound. An episode about a match shows the match.
+- [ ] **Read the storyboard as a viewer who knows nothing of the match** ("Hãy đặt vị trí mình là người xem mà làm"): for each beat write what they understand, feel and want to know next.
+  Fix a beat with an empty answer before drawing it. One picture at a time: no small inset next to the action.
+- Limits on the rules above: neither of these two loops, and both run over 50 s. The loop and length rules come from OUR numbers, where they went with better
+  % viewed; they are not a condition for success elsewhere. A longer film needs this joke density to earn its length.
+- [ ] Run `python3 toon2/retention_check.py <final.mp4>` (length, loop match, black bands) next to voicecheck, before sending.
+- [ ] When Ep72 and Ep73 have been live for some days, compare their % viewed with these rules and correct any rule that does not hold.

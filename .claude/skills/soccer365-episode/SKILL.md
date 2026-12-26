@@ -47,7 +47,7 @@ node epNN/make_cover.js epNN/release/cover-9x16.jpg
 SCRATCH=/tmp/claude-0 ./render_par.sh epNN audio.py /tmp/claude-0/raw.mp4 4
 cp /tmp/claude-0/raw.mp4 /tmp/claude-0/c.mp4 && ./add_cover.sh /tmp/claude-0/c.mp4 epNN/release/cover-9x16.jpg
 ffmpeg -y -i /tmp/claude-0/c.mp4 -c:v copy -af "loudnorm=I=-14:TP=-2:LRA=11,aresample=192000,alimiter=limit=0.6:level=false,aresample=48000" -c:a aac -b:a 192k -movflags +faststart epNN/release/<name>-9x16.mp4
-python3 qa.py epNN/release/<name>-9x16.mp4      # must print QA PASS (15–30 s)
+python3 qa.py epNN/release/<name>-9x16.mp4      # must print QA PASS (no length cap: the story decides)
 ```
 
 - **Viewer self-score** (owner 10 Dec: "6/10 mà bạn vẫn làm là sao"): on a contact sheet of the FINAL mp4, score hook_3s / funny / clear_without_sound / share honestly in spec.json `viewer_score` (each ≥8 with a reason). Below 8 → fix and re-render. post_gate blocks Ep63+ otherwise.
