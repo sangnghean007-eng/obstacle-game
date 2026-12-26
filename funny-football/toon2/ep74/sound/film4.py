@@ -1,5 +1,5 @@
 """Ep74, the long film (script v4), sound by shots: python3 film4.py [out_dir]. Every time is counted from its shot's start,
-so one number in LEN moves everything after it. TEMP = a free computer voice that only holds the place of a line not yet recorded."""
+so one number in LEN moves everything after it. Commentator: one voice, thrilled at goal one and worn out by goal five (takes 5-7)."""
 import sys, os, json; from kit import *; import kit, bar
 O = sys.argv[1] if len(sys.argv) > 1 else '/tmp/e74/long'; os.makedirs(O, exist_ok=True)
 PRE = dict(g1=.867, g2=1.4, g3=.8, g4=.8, g5=1.2)      # how long we see the bench before each goal
@@ -17,18 +17,20 @@ def water(k, t, l, g, name='water_poured'):      # poured from high up into a cu
         i = int(R.random() * n); u = tt(.03); f = R.uniform(500, 1500) * (1 + .5 * i / n); b = np.sin(2 * np.pi * (f * u + f * 6 * u * u)) * np.exp(-u / .008) * R.uniform(.2, .6); m = min(len(b), n - i); y[i:i + m] += b[:m]
     e = np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / (.03 * S)); X.put(y * e, P(k, name, t), g, .5)
 # ---- voices
-nar, c1, c3 = rd('ep74/nar_take1.mp3'), rd('ep74/com_take1.mp3'), rd('ep74/com_take3.mp3'); _tts = []
-def temp(text, speed):
-    import sherpa_onnx as so
-    if not _tts: M = '/tmp/tts/kokoro-multi-lang-v1_0/'; _tts.append(so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(kokoro=so.OfflineTtsKokoroModelConfig(model=M + 'model.onnx', voices=M + 'voices.bin', tokens=M + 'tokens.txt', data_dir=M + 'espeak-ng-data', lexicon=M + 'lexicon-us-en.txt')))))
-    a = _tts[0].generate(text, sid=9, speed=speed); y = np.array(a.samples); y = np.interp(np.arange(0, len(y), a.sample_rate / S), np.arange(len(y)), y); q = np.where(np.abs(y) > .02 * np.abs(y).max())[0]; return y[q[0]:q[-1] + 1]
+nar, c1, c3 = rd('ep74/nar_take1.mp3'), rd('ep74/com_take1.mp3'), rd('ep74/com_take3.mp3')
 def say(k, t0, text, y, lv=.17, tmp=False, pa=False):
     y = y.copy(); n = int(.012 * S); y[:n] *= np.linspace(0, 1, n); y[-2 * n:] *= np.linspace(1, 0, 2 * n)
     if pa: y = filt(y, 250, 5500); y = y + np.pad(y, (int(.11 * S), 0))[:len(y)] * .12
     V.put(nrm(y, lv), t0); LINES[k + '_' + str(len(LINES))] = {'text': text, 't': round(t0, 3), 'end': round(t0 + len(y) / S, 3), 'temp': tmp}
 cut = lambda x, a, b: x[int(a * S):int(b * S)]
-SPELL = {'Müller! One-nil!': 'Miller! One nil!', 'Klose! Two!': 'Closer! Two!', 'Kroos. Three.': 'Cruise. Three.', 'Kroos. Again.': 'Cruise. Again.', 'Khedira... five.': 'Kay dear uh. Five.', 'GOAL! BRAZIL!': 'Goal! Brazil!', '...one.': 'One.'}      # how the free voice has to read them
-def com(k, t0, text, speed=1., lv=.19): say(k, t0, text, temp(SPELL[text], speed), lv, True, True)
+c5, c6, c7 = (rd(f'ep74/com_take{q}.mp3') for q in (5, 6, 7)); _k = c5.copy(); _a, _b = int(8.86 * S), int(9.22 * S); _k[_a:_b] *= 1 + 2.4 * np.sin(np.pi * np.linspace(0, 1, _b - _a)) ** .5      # his own breath out before "five", brought up: the sigh
+def parts(*p):      # (take, from, to, silence after): the pieces of a line, closed up
+    o = []
+    for x, a, b, g in p: y = cut(x, a, b).copy(); n = int(.01 * S); y[:n] *= np.linspace(0, 1, n); y[-n:] *= np.linspace(1, 0, n); o += [y, np.zeros(int(g * S))]
+    return np.concatenate(o[:-1])
+COM = {'Müller! One-nil!': parts((c7, 3.37, 4.13, .03), (c6, .75, 1.64, 0)), 'Klose! Two!': parts((c5, 2.02, 2.80, .02), (c5, 2.85, 3.41, 0)), 'Kroos. Three.': parts((c5, 3.93, 4.68, .06), (c5, 5.0, 5.42, 0)),
+       'Kroos. Again.': parts((c5, 5.96, 6.66, .05), (c5, 6.90, 7.44, 0)), 'Khedira... five.': parts((_k, 8.09, 9.76, 0)), 'GOAL! BRAZIL!': parts((c5, 10.10, 11.85, 0)), '...one.': parts((c5, 12.38, 12.93, 0))}
+def com(k, t0, text, lv=.19): say(k, t0, text, COM[text], lv, False, True)
 cr = nrm(rd('ep70/crowd_tense.mp3'), .05); cr = np.concatenate([cr] * 8); groan = nrm(rd('../ooh_crowd.wav'), .09); roar = nrm(rd('../cheer_crowd.wav'), .10)
 def crowd(a, b, g0, g1): n = int((b - a) * S); C.put(cr[int(a * S) % (10 * S):][:n] * np.linspace(g0, g1, n) * np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / 400), a)
 # 1 door
@@ -51,28 +53,28 @@ def rise(k, n, beat, t0=.0):
     squeak(X, P(k, 'he_gets_up', t0), .10); y = tiles(whistle(TUNE[:n], beat)); m = int(sum(l for _, l in TUNE[:n]) * beat * S); X.put(y[:m], P(k, 'whistle', t0 + .12), .20); return t0 + .12 + m / S
 k = 'g1'; e = rise(k, 1, .5); step(k, 'one_step_to_the_door', .52, .45); crowd(AT[k], AT[k] + .58, .8, .9); crowd(AT[k] + .58, AT[k] + 2.35, 1.5, 1.6); C.put(roar[:int(.8 * S)] * np.sin(np.pi * np.linspace(0, 1, int(.8 * S))) ** .5, P(k, 'roar_turns_his_head', .58), .5)
 kick(X, P(k, 'corner', e + .25), .35); whoosh(X, AT[k] + e + .35, .75, .07); kick(X, P(k, 'muller_side_foot', e + 1.25), 1.); net(X, P(k, 'net', e + 1.45), .55)
-C.put(roar[:int(2.0 * S)] * np.linspace(1, 0, len(roar[:int(2.0 * S)])), AT[k] + e + 1.5, 1.); com(k, P(k, 'voice', e + 1.62), 'Müller! One-nil!', 1.05); P(k, 'cut_bench', 3.667); crowd(AT[k] + 2.35, AT[k] + LEN[k], 1.3, .7)
+C.put(roar[:int(2.0 * S)] * np.linspace(1, 0, len(roar[:int(2.0 * S)])), AT[k] + e + 1.5, 1.); com(k, P(k, 'voice', e + 1.50), 'Müller! One-nil!'); P(k, 'cut_bench', 3.667); crowd(AT[k] + 2.35, AT[k] + LEN[k], 1.3, .7)
 for q, h in enumerate((4.07, 4.45)): X.boom(P(k, f'leap_{q + 1}_lands', h), 130, 60, .04, .55); X.hiss(AT[k] + h, .015, 300, 2000, .3)
 squeak(X, P(k, 'he_freezes', 4.47), .12, False, .22); squeak(X, P(k, 'sits', 5.25), .10, False, .2); X.boom(AT[k] + 5.36, 120, 60, .04, .45)
 k = 'g2'; p = PRE[k]; squeak(X, P(k, 'he_gets_up', 0), .07)                                      # on tiptoe, so the tune tiptoes too
 for q in range(5): step(k, f'tiptoe_{q + 1}', (.55 + q * .17), .20, .25 - .12 * q)
 for q, (m, h) in enumerate(((84, .55), (88, .95))): y = tiles(whistle([(m, 1)], .24)); P(k, 'glances_back_at_loew', .15); X.put(y[:int(.34 * S)] * np.linspace(1, 0, int(.34 * S)) ** .4, P(k, ('whistle', 'whistle_note_2')[q], h), .15)
 crowd(AT[k], AT[k] + p, .30, .30); crowd(AT[k] + p, AT[k] + LEN[k], .9, .5); kick(X, P(k, 'klose_shot', p + .59), .9); X.boom(P(k, 'cesar_saves', p + .81), 200, 90, .03, .7); kick(X, P(k, 'rebound', p + 1.21), 1.); net(X, P(k, 'net', p + 1.39), .5)
-C.put(groan[:int(1.6 * S)], AT[k] + p + 1.44, 1.3, -.2); com(k, P(k, 'voice', p + 1.54), 'Klose! Two!', 1.0); P(k, 'cut_bench_caught_AFTER_THIS_ONE', 3.967)
+C.put(groan[:int(1.6 * S)], AT[k] + p + 1.44, .7, -.2); com(k, P(k, 'voice', p + 1.56), 'Klose! Two!'); P(k, 'cut_bench_caught_AFTER_THIS_ONE', 3.967)
 for q in range(4): step(k, f'tiptoes_back_{q + 1}', 4.11 + q * .17, .22, -.2 + .13 * q)
 squeak(X, P(k, 'sits', 4.85), .12, False, .22); X.boom(AT[k] + 4.95, 120, 60, .04, .45)
 k = 'g3'; e = rise(k, 3, .40); t = tt(.22); X.put(np.sin(2 * np.pi * np.cumsum(180 + 60 * np.sign(np.sin(2 * np.pi * 45 * t))) / S) * np.sin(np.pi * t / .22), P(k, 'seat_comes_off_with_him', .06), .16)
 for q in range(4): X.hiss(P(k, 'loose_seat_rattles', .22 + q * .14), .006, 700, 2600, .30, .1); X.boom(AT[k] + .22 + q * .14, 420, 300, .012, .16)
-water(k, .12, .68, .30); crowd(AT[k] + .8, AT[k] + e + .5, .35, .3); kick(X, P(k, 'kroos_left_foot', e + .35), .9); net(X, P(k, 'net', e + .58), .5); com(k, P(k, 'voice', e + .80), 'Kroos. Three.', .95, .17)
+water(k, .12, .68, .30); crowd(AT[k] + .8, AT[k] + e + .5, .35, .3); kick(X, P(k, 'kroos_left_foot', e + .35), .9); net(X, P(k, 'net', e + .58), .5); com(k, P(k, 'voice', e + .66), 'Kroos. Three.', .17)
 P(k, 'cut_bench', 2.667); squeak(X, P(k, 'lands_on_seat', 2.81), .12, False, .18); X.boom(AT[k] + 2.81, 130, 65, .035, .5); water(k, 2.60, .60, .55, 'water_louder'); P(k, 'he_hears_the_water', 2.87)
 k = 'g4'; e = rise(k, 4, .23); t = tt(.70); X.put((np.sign(np.sin(2 * np.pi * np.cumsum(40 + 75 * t / .7) / S)) * filt(R.normal(size=len(t)), 700, 2600)) * np.linspace(.4, 1, len(t)), P(k, 'bib_stretches', .10), .16, .3)
 for q in range(7): step(k, 'runs_on_the_spot', .12 + q * .095, .20)
-X.boom(P(k, 'khedira_robs_fernandinho', e + .12), 170, 80, .03, .6); kick(X, P(k, 'kroos_taps_in', e + .47), .6); net(X, P(k, 'net', e + .64), .4); com(k, P(k, 'voice', e + .82), 'Kroos. Again.', .9, .16)
+X.boom(P(k, 'khedira_robs_fernandinho', e + .12), 170, 80, .03, .6); kick(X, P(k, 'kroos_taps_in', e + .47), .6); net(X, P(k, 'net', e + .64), .4); com(k, P(k, 'voice', e + .70), 'Kroos. Again.', .16)
 for q in range(4): X.put(bdrum(), P(k, 'drum_falls_over', e + .92) + (0, .19, .31, .38)[q], (.35, .2, .12, .07)[q], .6)
 k = 'g5'; p = PRE[k]; whoosh(X, P(k, 'loew_sighs', 0), .26, .07, .4, None, 300, 1600); whoosh(X, P(k, 'loew_points_at_the_tunnel_JUST_GO', .24), .16, .15, .4); squeak(X, P(k, 'he_gets_up', .45), .10); step(k, 'runs', .47, .4)
 for q in range(5): step(k, 'runs_on', .60 + q * .12, .26, -.1 * q)
 b = .19; y = tiles(whistle(TUNE[:5], b)); X.put(y[:int(3.67 * b * S)], P(k, 'whistle', .50), .20)
-kick(X, P(k, 'khedira', p + .37), .4); X.hiss(P(k, 'net_tick', p + .57), .006, 2500, 8000, .30); com(k, P(k, 'voice', p + .84), 'Khedira... five.', .85, .14)
+kick(X, P(k, 'khedira', p + .37), .4); X.hiss(P(k, 'net_tick', p + .57), .006, 2500, 8000, .30); com(k, P(k, 'voice', p + .72), 'Khedira... five.', .14)
 # 8 nothing
 k = 'quiet'; n = tt(LEN[k]); X.put(filt(R.normal(size=len(n)), 200, 700) * (.6 + .4 * np.sin(2 * np.pi * .4 * n)) * np.sin(np.pi * n / LEN[k]) ** .5, AT[k], .035, 0, 'wind')
 for q in (0, .2): t = tt(.16); X.put(filt(R.normal(size=len(t)), 1200, 4500) * np.sin(np.pi * t / .16) ** 2, P(k, 'sniff', 1.25 + q), .10, -.3)
@@ -132,7 +134,7 @@ cl = [clap(R.uniform(.8, 1.3)) for _ in range(40)]; K = Desk(D); a, b2 = P(k, 'a
 for r in R.random(4200): K.put(cl[R.integers(40)], a + (b2 - a) * r ** .5, R.uniform(.05, .22) * .72, R.uniform(-1, 1))
 squeak(X, P(k, 'kiss', 3.15), .22, True, .09); whoosh(X, P(k, 'kiss_blown', 3.37), .3, .16, .3, None, 900, 5000); K.cut(b2, 300); X.y += K.y
 # 16 Oscar
-k = 'oscar'; crowd(AT[k], AT[k] + LEN[k], .5, .5); kick(X, P(k, 'oscar_shot', .75), .9); net(X, P(k, 'net', .95), .5); com(k, P(k, 'voice', 1.0), 'GOAL! BRAZIL!', .95, .22); com(k, P(k, 'voice_small', 2.65), '...one.', .85, .10); whoosh(X, P(k, 'loew_breathes_out_THANK_YOU', 2.2), .5, .05)
+k = 'oscar'; crowd(AT[k], AT[k] + LEN[k], .5, .5); kick(X, P(k, 'oscar_shot', .75), .9); net(X, P(k, 'net', .95), .5); com(k, P(k, 'voice', 1.0), 'GOAL! BRAZIL!', .22); com(k, P(k, 'voice_small', 2.98), '...one.', .10); whoosh(X, P(k, 'loew_breathes_out_THANK_YOU', 2.62), .5, .05)
 # 17 paper, door, loop
 k = 'paper'; flap(X, P(k, 'finds_paper', .20), 3, .4); P(k, 'cut_to_empty_line', .65); pr = nar + 1.1 * filt(nar, 1100, 5000); P(k, 'smile_dies', 1.15); say(k, P(k, 'line', 1.00), 'Would you tell him?', cut(pr, 8.03, 8.8), .21)
 for q, (h, l) in enumerate(((1.83, .12), (1.98, .14))): t = tt(l); X.put((filt(R.normal(size=len(t)), 1300, 4800) + .5 * filt(R.normal(size=len(t)), 1000, 1150)) * np.sin(np.pi * t / l) ** .5, P(k, 'dry_whistle_only_air', h), .30 - .06 * q)
