@@ -20,10 +20,10 @@ Müller 11', Klose 23', Kroos 24' and 26', Khedira 29', Schürrle 69' and 79', O
 
 ## Who was on the pitch
 Germany: 1 Neuer; 16 Lahm (captain), 20 Boateng, 5 Hummels, 4 Höwedes; 7 Schweinsteiger, 6 Khedira; 13 Müller, 18 Kroos, 8 Özil; 11 Klose.
-Subs: 17 Mertesacker for Hummels 46', 9 SCHÜRRLE for Klose 58', 14 Draxler for Khedira 76'.
+Subs: Mertesacker for Hummels 46', 9 SCHÜRRLE for Klose 58', Draxler for Khedira 76'.
 Brazil: 12 Júlio César; 23 Maicon, 4 David Luiz (stand-in captain), 13 Dante, 6 Marcelo; 17 Luiz Gustavo, 5 Fernandinho; 7 Hulk, 11 Oscar, 20 Bernard; 9 Fred.
-Subs: 18 Paulinho for Fernandinho 46', 16 Ramires for Hulk 46', 19 Willian for Fred 69-70'. Neymar injured, Thiago Silva suspended.
-(Shirt numbers of substitutes other than 9 and 16 Ramires: confirm before drawing.)
+Subs: Paulinho for Fernandinho 46', 16 Ramires for Hulk 46', Willian for Fred 69-70'. Neymar injured, Thiago Silva suspended.
+(Numbers of the other substitutes not sourced yet; confirm before drawing any of them.)
 - Hummels was off from 46', so he can hold up the paper from the bench. Khedira and Klose are on the bench by 79'.
 
 ## Look on the day (Getty photos opened and looked at; reference only, not for use in the film)
