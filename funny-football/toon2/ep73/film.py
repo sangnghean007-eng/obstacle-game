@@ -58,11 +58,14 @@ say('c_rest', say2, HIT + .4)
 t = tt(VID - HIT - .5); u = t / t[-1]; put('fx', filt(R.normal(size=len(t)), 700, 5000) * u ** 2, HIT + .5, .3, -.3); put('fx', nrm(kick, .26), VID, 1., .3); hiss(VID, .02, 600, 5000, .5, .3)
 v = piece('c_vidal'); g = piece('c_goal'); say('c_vidal', v, VID - .02); say('c_goal', g, NET + .04)
 net = kn[int(.3 * S):int(1.1 * S)]; put('fx', nrm(net, .16) * np.linspace(1, 0, len(net)), NET); boom(NET, 110, 45, .12, .8); oo = nrm(rd('../ooh_crowd.wav'), .08); put('crowd', oo[:int(1.2 * S)] * np.linspace(1, 0, min(len(oo), int(1.2 * S))), NET + .1)        # it is an away goal: the home crowd groans
-for k, p in ((1, -.7), (2, .7), (3, -.4)): put('crowd', filt(g, 2400 - 500 * k), NET + .04 + .23 * k, .22 / k, p)
+for k, p in ((1, -.7), (2, .7), (3, -.4)): put('voice', filt(g, 2400 - 500 * k), NET + .04 + .23 * k, .22 / k, p)
 n = int(2.1 * S); x = rr[:n] * np.interp(np.arange(n) / n, [0, .15, .4, 1], [0, .9, .6, 0]); put('crowd', filt(x, 300, 2600), NET + .3, 1., -.8); put('crowd', nrm(oo, .1)[:int(1.2 * S)], NET + .55, 1., .5)      # one corner of the ground is going mad, the rest groans
+for i, h in enumerate((17.17, 17.37, 17.57)): put('fx', nrm(bs, .2), h - .012, .45, -.4 + .3 * i); hiss(h, .02, 400, 3000, .3, -.4 + .3 * i)      # Vidal runs in behind the net
+boom(17.58, 110, 60, .05, .3)                 # the ball drops out of the net
+for h, f in ((17.65, 60), (17.92, 67)): t = tt(.35); put('fx', sum(np.sin(2 * np.pi * hz(f + o) * t) * a for o, a in ((0, 1), (12, .4), (19, .2))) * np.exp(-t / .07), h, .09)      # two captions, two notes: one boot, one assist
 # ---- 19-25 a hush: the man on the grass, the sad boot, then the question on its own. The held note comes back and runs into second 0
 from waltz import creak
-put('fx', nrm(creak(.35, 300, 520, 34), .03), STILL + .15); put('crowd', nrm(rd('cough_single.mp3'), .022), STILL + .02, 1., .6); say('b5', piece('b5'), 19.55)
+put('fx', nrm(creak(.35, 300, 520, 34), .03), STILL + .15); put('crowd', nrm(rd('cough_single.mp3'), .022), STILL + .02, 1., .6); stud(19.47, .45); say('b5', piece('b5'), 19.55)
 q2 = piece('q2'); say('q2', q2, D - .05 - len(q2) / S); t = tt(D - 21.9); put('fx', sum(np.sin(2 * np.pi * f * t) * a for f, a in ((hz(38), 1), (hz(45), .5), (hz(50) * 1.003, .4))) * np.interp(t, [0, 1.5, t[-1]], [0, .6, 1.3]), 21.9, .03)
 # the feet in the picture, under both questions: four hops on the sock; then he jogs off, sock and boot in turn, with the empty boot hopping after him
 HOPS = [.64, 1.38, 2.12, 2.86]; JOG = [[round(22.17 + .31 * i, 3), 'boot' if i % 2 else 'sock'] for i in range(9)]; BOOT_HOPS = [round(22.29 + .62 * i, 3) for i in range(5)]
@@ -77,3 +80,6 @@ os.makedirs(OUT, exist_ok=True); json.dump({'dur': D, 'lines': LEN, 'cues': {k: 
 raw = y.T.astype(np.float32).tobytes(); I = ['-f', 'f32le', '-ar', str(S), '-ac', '2', '-i', '-']
 o = subprocess.run(['ffmpeg', '-hide_banner', *I, '-af', 'highpass=f=38,ebur128', '-f', 'null', '-'], input=raw, capture_output=True).stderr.decode(errors='ignore'); lu = float(o.rsplit('I:', 1)[1].split()[0])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', *I, '-af', f'highpass=f=38,volume={-13.6 - lu:.2f}dB,alimiter=limit=.84:level=0:release=60', '-ar', str(S), '-c:a', 'pcm_s16le', OUT + '/mix.wav'], input=raw, check=True); print('LUFS before gain', lu)
+# the same film without a word, for a post's own sound: no ducking either
+raw = (B['fx'] + B['crowd']).T; raw[-n:] *= np.linspace(1, 0, n)[:, None]; raw = raw.astype(np.float32).tobytes(); o = subprocess.run(['ffmpeg', '-hide_banner', *I, '-af', 'highpass=f=38,ebur128', '-f', 'null', '-'], input=raw, capture_output=True).stderr.decode(errors='ignore'); lu = float(o.rsplit('I:', 1)[1].split()[0])
+subprocess.run(['ffmpeg', '-v', 'error', '-y', *I, '-af', f'highpass=f=38,volume={-13.6 - lu:.2f}dB,alimiter=limit=.84:level=0:release=60', '-ar', str(S), '-c:a', 'libmp3lame', '-q:a', '2', OUT + '/one-boot-sound.mp3'], input=raw, check=True)
