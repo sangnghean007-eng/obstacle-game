@@ -64,9 +64,9 @@ n = int(2.1 * S); x = rr[:n] * np.interp(np.arange(n) / n, [0, .15, .4, 1], [0, 
 from waltz import creak
 put('fx', nrm(creak(.35, 300, 520, 34), .03), STILL + .15); put('crowd', nrm(rd('cough_single.mp3'), .022), STILL + .02, 1., .6); say('b5', piece('b5'), 19.55)
 q2 = piece('q2'); say('q2', q2, D - .05 - len(q2) / S); t = tt(D - 21.9); put('fx', sum(np.sin(2 * np.pi * f * t) * a for f, a in ((hz(38), 1), (hz(45), .5), (hz(50) * 1.003, .4))) * np.interp(t, [0, 1.5, t[-1]], [0, .6, 1.3]), 21.9, .03)
-# the feet in the picture, under both questions: four one-legged hops; then he jogs off, boot and sock in turn, with the empty boot hopping after him
-HOPS = [.64, 1.38, 2.12, 2.86]; JOG = [[round(22.17 + .31 * i, 3), 'sock' if i % 2 else 'boot'] for i in range(9)]; BOOT_HOPS = [round(22.29 + .62 * i, 3) for i in range(5)]
-for h in HOPS: stud(h, .5); boom(h, 85, 45, .05, .2)
+# the feet in the picture, under both questions: four hops on the sock; then he jogs off, sock and boot in turn, with the empty boot hopping after him
+HOPS = [.64, 1.38, 2.12, 2.86]; JOG = [[round(22.17 + .31 * i, 3), 'boot' if i % 2 else 'sock'] for i in range(9)]; BOOT_HOPS = [round(22.29 + .62 * i, 3) for i in range(5)]
+for h in HOPS: sock(h, .6); boom(h, 85, 45, .05, .2)
 for h, f in JOG: (sock if f == 'sock' else stud)(h, .32)
 t = tt(.09)
 for i, h in enumerate(BOOT_HOPS): put('fx', np.sin(2 * np.pi * np.cumsum(520 + 380 * t / .09) / S) * np.exp(-t / .03), h, .07, .5); hiss(h, .008, 900, 4000, .16, .5)      # small, light, hollow
