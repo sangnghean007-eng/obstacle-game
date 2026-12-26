@@ -75,6 +75,9 @@ k = 'g5'; p = PRE[k]; whoosh(X, P(k, 'loew_sighs', 0), .26, .07, .4, None, 300, 
 for q in range(5): step(k, 'runs_on', .60 + q * .12, .26, -.1 * q)
 b = .19; y = tiles(whistle(TUNE[:5], b)); X.put(y[:int(3.67 * b * S)], P(k, 'whistle', .50), .20)
 kick(X, P(k, 'khedira', p + .37), .4); X.hiss(P(k, 'net_tick', p + .57), .006, 2500, 8000, .30); com(k, P(k, 'voice', p + .72), 'Khedira... five.', .14)
+for q in range(5): u = tt(.05); X.put(np.sin(2 * np.pi * (1250 + 130 * q) * u) * np.exp(-u / .009), P(k, f'ball_counted_{q + 1}', 2.25 + .19 * q), .16, -.4 + .2 * q)      # five balls, one light tick each
+X.boom(P('g3', 'cesar_lands_too_late', 1.90), 115, 60, .04, .30); X.boom(P('oscar', 'long_ball_bounces', .38), 150, 80, .025, .35)
+u = tt(.35); X.boom(P('oscar', 'one_party_popper', 1.12), 600, 250, .010, .5); X.hiss(AT['oscar'] + 1.12, .008, 1200, 9000, .7); X.put(filt(R.normal(size=len(u)), 3000, 9000) * (R.random(len(u)) > .8) * np.exp(-u / .12), AT['oscar'] + 1.14, .10)
 # 8 nothing
 k = 'quiet'; n = tt(LEN[k]); X.put(filt(R.normal(size=len(n)), 200, 700) * (.6 + .4 * np.sin(2 * np.pi * .4 * n)) * np.sin(np.pi * n / LEN[k]) ** .5, AT[k], .035, 0, 'wind')
 for q in (0, .2): t = tt(.16); X.put(filt(R.normal(size=len(t)), 1200, 4500) * np.sin(np.pi * t / .16) ** 2, P(k, 'sniff', 1.25 + q), .10, -.3)
@@ -136,7 +139,7 @@ cl = [clap(R.uniform(.8, 1.3)) for _ in range(40)]; K = Desk(D); a, b2 = P(k, 'a
 for r in R.random(4200): K.put(cl[R.integers(40)], a + (b2 - a) * r ** .5, R.uniform(.05, .22) * .72, R.uniform(-1, 1))
 squeak(X, P(k, 'kiss', 3.15), .22, True, .09); whoosh(X, P(k, 'kiss_blown', 3.37), .3, .16, .3, None, 900, 5000); K.cut(b2, 300); X.y += K.y
 # 16 Oscar
-k = 'oscar'; crowd(AT[k], AT[k] + LEN[k], .5, .5); kick(X, P(k, 'oscar_shot', .75), .9); net(X, P(k, 'net', .95), .5); com(k, P(k, 'voice', 1.0), 'GOAL! BRAZIL!', .22); com(k, P(k, 'voice_small', 2.98), '...one.', .10); whoosh(X, P(k, 'loew_breathes_out_THANK_YOU', 2.62), .5, .05)
+k = 'oscar'; crowd(AT[k], AT[k] + LEN[k], .5, .5); kick(X, P(k, 'oscar_shot', .75), .9); net(X, P(k, 'net', .95), .5); com(k, P(k, 'voice', 1.0), 'GOAL! BRAZIL!', .22); com(k, P(k, 'voice_small', 2.98), '...one.', .10); whoosh(X, P(k, 'loew_breathes_out_THANK_YOU', 2.62), .5, .10)
 # 17 paper, door, loop
 k = 'paper'; flap(X, P(k, 'finds_paper', .20), 3, .4); P(k, 'cut_to_empty_line', .65); pr = nar + 1.1 * filt(nar, 1100, 5000); P(k, 'smile_dies', 1.15); say(k, P(k, 'line', 1.00), 'Would you tell him?', cut(pr, 8.03, 8.8), .21)
 for q, (h, l) in enumerate(((1.83, .12), (1.98, .14))): t = tt(l); X.put((filt(R.normal(size=len(t)), 1300, 4800) + .5 * filt(R.normal(size=len(t)), 1000, 1150)) * np.sin(np.pi * t / l) ** .5, P(k, 'dry_whistle_only_air', h), .30 - .06 * q)
