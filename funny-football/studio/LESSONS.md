@@ -287,3 +287,4 @@ Owner on v3: nothing holds the viewer; first 0.1 s must be the thumbnail; the mi
 - Mirrored figures: never dress a flipped picture; dress, then flip. Blurred extras must lose their numbers (a reversed 7 showed up).
 - Paid sheet with the kit described in full plus one match photo gave a nearly complete kit in one go (639 credits, two references). Do this from the start for new players; only small words (beko, BARÇA) need repainting.
 - Match ball: `ep73/v10/ball.png`, 48 rolling pictures.
+- Ep73 v10 text: place words inside y 215-1515 from the start, and x under 925 below y 980 (phone app buttons cover the rest). Preview with those zones shaded before the full render; moving the words later cost a second render of five shots.
