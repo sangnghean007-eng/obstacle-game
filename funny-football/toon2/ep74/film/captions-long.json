@@ -1,0 +1,342 @@
+[
+{
+"id": "ht",
+"t": 0.1,
+"end": 3.8,
+"text": "BRA 0 - 5 GER &nbsp; HALF-TIME",
+"y": 247,
+"size": 46,
+"c": "#ffffff",
+"bg": "#111",
+"still": 1
+},
+{
+"id": "legend",
+"t": 0.1,
+"end": 1.5,
+"text": "LEGEND SAYS…",
+"y": 1400,
+"size": 150,
+"c": "#ffe14a"
+},
+{
+"id": "missed",
+"t": 1.58,
+"end": 3.1,
+"text": "THIS MAN MISSED|A MEETING",
+"y": 1400,
+"size": 124,
+"c": "#ffffff"
+},
+{
+"id": "semi",
+"t": 4.0,
+"end": 6.6,
+"text": "WORLD CUP SEMI-FINAL",
+"y": 1290,
+"size": 64,
+"c": "#ffffff",
+"still": 1
+},
+{
+"id": "early",
+"t": 4.0,
+"end": 6.6,
+"text": "45 MINUTES EARLIER",
+"y": 1400,
+"size": 124,
+"c": "#ffe14a"
+},
+{
+"id": "tag0",
+"t": 4.5,
+"end": 8.067,
+"text": "LEGEND SAYS",
+"y": 150,
+"size": 54,
+"c": "#ffe14a",
+"still": 1
+},
+{
+"id": "tag1",
+"t": 10.867,
+"end": 14.0,
+"text": "LEGEND SAYS",
+"y": 150,
+"size": 54,
+"c": "#ffe14a",
+"still": 1
+},
+{
+"id": "tag2",
+"t": 16.567,
+"end": 18.6,
+"text": "LEGEND SAYS",
+"y": 150,
+"size": 54,
+"c": "#ffe14a",
+"still": 1
+},
+{
+"id": "tag3",
+"t": 20.467,
+"end": 21.8,
+"text": "LEGEND SAYS",
+"y": 150,
+"size": 54,
+"c": "#ffe14a",
+"still": 1
+},
+{
+"id": "tag4",
+"t": 23.7,
+"end": 24.9,
+"text": "LEGEND SAYS",
+"y": 150,
+"size": 54,
+"c": "#ffe14a",
+"still": 1
+},
+{
+"id": "tag5",
+"t": 29.167,
+"end": 33.5,
+"text": "LEGEND SAYS",
+"y": 150,
+"size": 54,
+"c": "#ffe14a",
+"still": 1
+},
+{
+"id": "tag6",
+"t": 37.3,
+"end": 38.3,
+"text": "LEGEND SAYS",
+"y": 1600,
+"size": 54,
+"c": "#ffe14a",
+"still": 1
+},
+{
+"id": "g1a",
+"t": 9.32,
+"end": 10.05,
+"text": "MÜLLER!",
+"y": 1400,
+"size": 165,
+"c": "#ffffff"
+},
+{
+"id": "g1b",
+"t": 10.08,
+"end": 10.86,
+"text": "ONE-NIL!",
+"y": 1400,
+"size": 165,
+"c": "#ffe14a"
+},
+{
+"id": "g2a",
+"t": 15.56,
+"end": 16.1,
+"text": "KLOSE!",
+"y": 1400,
+"size": 165,
+"c": "#ffffff"
+},
+{
+"id": "g2b",
+"t": 16.13,
+"end": 16.56,
+"text": "TWO!",
+"y": 1400,
+"size": 190,
+"c": "#ffe14a"
+},
+{
+"id": "after",
+"t": 16.7,
+"end": 17.7,
+"text": "“AFTER THIS ONE.”",
+"y": 1400,
+"size": 116,
+"c": "#ffe14a"
+},
+{
+"id": "g3",
+"t": 19.38,
+"end": 20.46,
+"text": "KROOS. THREE.",
+"y": 1400,
+"size": 140,
+"c": "#ffffff"
+},
+{
+"id": "g4",
+"t": 22.51,
+"end": 23.69,
+"text": "KROOS. AGAIN.",
+"y": 1400,
+"size": 120,
+"c": "#ffffff"
+},
+{
+"id": "go",
+"t": 23.94,
+"end": 24.85,
+"text": "JUST GO!",
+"y": 1400,
+"size": 165,
+"c": "#ffe14a"
+},
+{
+"id": "g5",
+"t": 25.62,
+"end": 27.09,
+"text": "KHEDIRA… FIVE.",
+"y": 1400,
+"size": 96,
+"c": "#ffffff"
+},
+{
+"id": "min",
+"t": 27.5,
+"end": 29.1,
+"text": "5-0 IN 29 MINUTES",
+"y": 1400,
+"size": 120,
+"c": "#ffffff"
+},
+{
+"id": "fin",
+"t": 30.95,
+"end": 32.2,
+"text": "FINALLY!",
+"y": 1400,
+"size": 170,
+"c": "#ffe14a"
+},
+{
+"id": "deal",
+"t": 33.95,
+"end": 34.72,
+"text": "THE DEAL?",
+"y": 345,
+"size": 140,
+"c": "#ffe14a"
+},
+{
+"id": "dont",
+"t": 34.8,
+"end": 36.9,
+"text": "DON'T HUMILIATE BRAZIL",
+"y": 345,
+"size": 104,
+"c": "#ffffff"
+},
+{
+"id": "nobody",
+"t": 40.45,
+"end": 41.8,
+"text": "NOBODY TOLD HIM",
+"y": 1400,
+"size": 138,
+"c": "#ffe14a"
+},
+{
+"id": "name",
+"t": 44.55,
+"end": 45.36,
+"text": "SCHÜRRLE!",
+"y": 1400,
+"size": 165,
+"c": "#ffffff"
+},
+{
+"id": "six",
+"t": 45.4,
+"end": 46.3,
+"text": "SIX!",
+"y": 1400,
+"size": 210,
+"c": "#ffe14a"
+},
+{
+"id": "ohno",
+"t": 47.05,
+"end": 48.6,
+"text": "OH NO.",
+"y": 1400,
+"size": 165,
+"c": "#ffffff"
+},
+{
+"id": "more",
+"t": 50.2,
+"end": 51.65,
+"text": "“ONE|MORE?”",
+"y": 1380,
+"size": 134,
+"c": "#ffe14a",
+"x": 272
+},
+{
+"id": "real",
+"t": 58.95,
+"end": 60.42,
+"text": "THIS PART IS REAL",
+"y": 1490,
+"size": 120,
+"c": "#ffffff",
+"bg": "#d4202c"
+},
+{
+"id": "osc",
+"t": 62.9,
+"end": 64.6,
+"text": "GOAL! BRAZIL!",
+"y": 1400,
+"size": 150,
+"c": "#ffe14a"
+},
+{
+"id": "one",
+"t": 64.88,
+"end": 65.45,
+"text": "…one.",
+"y": 1400,
+"size": 90,
+"c": "#ffffff"
+},
+{
+"id": "ft",
+"t": 65.5,
+"end": 66.1,
+"text": "BRA 1 - 7 GER &nbsp; FULL-TIME",
+"y": 247,
+"size": 46,
+"c": "#ffffff",
+"bg": "#111",
+"still": 1
+},
+{
+"id": "ft2",
+"t": 68.1,
+"end": 68.9,
+"text": "BRA 1 - 7 GER &nbsp; FULL-TIME",
+"y": 247,
+"size": 46,
+"c": "#ffffff",
+"bg": "#111",
+"still": 1
+},
+{
+"id": "tell",
+"t": 68.1,
+"end": 69.45,
+"text": "WOULD YOU|TELL HIM?",
+"y": 1400,
+"size": 150,
+"c": "#ffe14a"
+}
+]

@@ -1,6 +1,6 @@
-// Draws every caption (3 sizes for a short pop) and the thumbnail. node cards.js <workdir with shot1.png>
+// Draws every caption (3 sizes for a short pop) and the thumbnail. node cards.js <workdir with shot1.png> [captions-long.json]
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
-const W=process.argv[2],caps=JSON.parse(fs.readFileSync(path.join(__dirname,'captions.json')));
+const W=process.argv[2],caps=JSON.parse(fs.readFileSync(path.join(__dirname,process.argv[3]||'captions.json')));
 const font='data:font/woff2;base64,'+fs.readFileSync(path.join(__dirname,'../../fonts/bangers.woff2')).toString('base64');
 const css=`<style>@font-face{font-family:B;src:url(${font})}*{margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:B}
 .c{position:absolute;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;line-height:1.02;letter-spacing:.02em;paint-order:stroke;-webkit-text-stroke:.17em #111;filter:drop-shadow(0 8px 0 rgba(0,0,0,.45))}
