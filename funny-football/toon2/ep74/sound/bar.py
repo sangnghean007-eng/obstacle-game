@@ -1,7 +1,7 @@
 """Ep74, the crossbar (film 15.5-21.0 s), 5.5 s: python3 bar.py [out_dir]
 The band is one note from the end of its phrase when he shoots. It stops dead. The bar itself rings that missing note (C)."""
 import sys, json, os; from kit import *
-O = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/duc-brazil-7-1/audio'; os.makedirs(O, exist_ok=True); F0 = 15.5
+O = sys.argv[1] if len(sys.argv) > 1 else '/mnt/project-files/duc-brazil-7-1/audio'; F0 = 15.5
 WAVE, HIDE, SQUIRT, TOUCH, SHOT, DING, NET, KNEES, GRIN = .15, .75, 1.55, 2.3, 2.75, 3.1, 4.0, 4.4, 4.95
 def build(chirp):
     d = Desk(5.5); beat = (SHOT) / 7        # 7 beats of the last 8: bar 3-4 of the tune, the 8th beat never comes
@@ -19,6 +19,8 @@ def build(chirp):
     t = tt(.34); n = filt(R.normal(size=len(t)), 1300, 6500) * (np.exp(-((t - .03) / .025) ** 2) + .55 * np.exp(-((t - .12) / .05) ** 2) + .2 * np.exp(-((t - .24) / .05) ** 2)); d.put(n, NET - .01, .075, 0, 'ball_drops_in_tiny_net'); d.boom(NET + .13, 90, 55, .03, .16, 'ball_on_grass')
     for i, h in enumerate((KNEES, KNEES + .09)): d.boom(h, 105, 52, .05, .28 - .08 * i, 'mullers_knees' if i == 0 else None, .3); d.hiss(h, .02, 250, 1600, .22, .3)
     if chirp: d.put(tiles(whistle([(91, .5), (96, 1.1)], .2), .2), GRIN, .11, 0, 'his_grin_rises_two_note_whistle')
+    for i, h in enumerate((4.65, 4.80, 4.94)): d.boom(h, 95, 58, .035, .13 - .02 * i, 'julio_cesar_beats_the_grass' if i == 0 else None, -.4); d.hiss(h, .012, 300, 1500, .07, -.4)      # small, and far off
     return d
-d = build(True); d.save(O + '/xa-ngang.wav', 1.5); d.save(O + '/xa-ngang.mp3', 1.5); build(False).save(O + '/xa-ngang-khong-huyt-cuoi.wav', 1.5)
-json.dump({'file': 'xa-ngang.wav', 'dur': 5.5, 'film_start': F0, 'cues': [{'t': t, 'film': round(F0 + t, 3), 'sound': n} for n, t in sorted(d.cue, key=lambda a: a[1])], 'silence': [round(DING + .5, 2), NET], 'music_beats': [round(i * SHOT / 7, 3) for i in range(7)]}, open(O + '/xa-ngang.json', 'w'), indent=1)
+if __name__ == '__main__':
+    d = build(True); d.save(O + '/xa-ngang.wav', 1.5); d.save(O + '/xa-ngang.mp3', 1.5); build(False).save(O + '/xa-ngang-khong-huyt-cuoi.wav', 1.5)
+    json.dump({'file': 'xa-ngang.wav', 'dur': 5.5, 'film_start': F0, 'cues': [{'t': t, 'film': round(F0 + t, 3), 'sound': n} for n, t in sorted(d.cue, key=lambda a: a[1])], 'silence': [round(DING + .5, 2), NET], 'music_beats': [round(i * SHOT / 7, 3) for i in range(7)]}, open(O + '/xa-ngang.json', 'w'), indent=1)
