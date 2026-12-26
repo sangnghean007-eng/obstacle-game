@@ -3,7 +3,7 @@ so one number in LEN moves everything after it. TEMP = a free computer voice tha
 import sys, os, json; from kit import *; import kit, bar
 O = sys.argv[1] if len(sys.argv) > 1 else '/tmp/e74/long'; os.makedirs(O, exist_ok=True)
 PRE = dict(g1=.867, g2=1.4, g3=.8, g4=.8, g5=1.2)      # how long we see the bench before each goal
-LEN = dict(door=3.5, bench=3.4, g1=5.4, g2=5.2, g3=3.2, g4=2.7, g5=3.4, quiet=3.4, sprint=3.0, deal=4.8, sub=5.0, g6=5.4, mirror=3.0, bar=6.4, claps=3.8, oscar=3.6, paper=4.2)
+LEN = dict(door=3.8, bench=3.4, g1=5.4, g2=5.2, g3=3.2, g4=2.7, g5=3.4, quiet=3.4, sprint=3.0, deal=4.8, sub=5.0, g6=5.4, mirror=3.0, bar=6.4, claps=3.8, oscar=3.6, paper=4.2)
 AT, t = {}, 0.
 for k, l in LEN.items(): AT[k] = round(t, 3); t += l
 D = round(t, 3); X, V, C = Desk(D), Desk(D), Desk(D); BT = 60 / 138; LINES = {}; POINTS = {}
@@ -34,10 +34,10 @@ def crowd(a, b, g0, g1): n = int((b - a) * S); C.put(cr[int(a * S) % (10 * S):][
 # 1 door
 def tin(k, name, t, g, f=1., tau=.05):      # a bucket with a foot in it: loud, and choked at once
     u = tt(.5); y = sum(a * np.sin(2 * np.pi * 520 * f * m * u) * np.exp(-u / (tau * q)) for m, a, q in ((1, .7, 1.2), (1.52, .8, 1.), (2.31, .6, .9), (3.17, .5, .7), (4.42, .4, .5), (6.1, .3, .3))); X.put(y, P(k, name, t), g); X.hiss(AT[k] + t, .006, 1500, 9000, g * 1.6)
-k = 'door'; w = tiles(whistle(TUNE, BT)); a, b = int(2.68 * S), int(3.14 * S); f = np.ones(a); f[-int(.01 * S):] = np.linspace(1, 0, int(.01 * S)); X.put(w[:a] * f, 0, .17, 0, 'whistle')
-tin(k, 'lahm_steps_into_the_bucket', 2.64, .62); P(k, 'silence_everybody_holds_his_breath', 2.68); X.put(w[a:a + int(LEN[k] * S) - b], P(k, 'whistle_goes_on', 3.14), .17)
-for q, h in enumerate((3.10, 3.21, 3.31, 3.42)): tin(k, 'bucket_runs_off', h, .16 - .025 * q, (1.1, 1.0)[q % 2], .03)
-say(k, .04, 'Legend says...', cut(nar, .19, 1.24)); say(k, 1.24, 'this man missed a meeting.', cut(nar, 1.73, 3.06))      # over before the bucket
+k = 'door'; w = tiles(whistle(TUNE, BT)); a, b = int(3.02 * S), int(3.48 * S); f = np.ones(a); f[-int(.01 * S):] = np.linspace(1, 0, int(.01 * S)); X.put(w[:a] * f, 0, .17, 0, 'whistle')
+tin(k, 'lahm_steps_into_the_bucket', 2.98, .62); P(k, 'silence_everybody_holds_his_breath', 3.02); X.put(w[a:a + int(LEN[k] * S) - b], P(k, 'whistle_goes_on', 3.48), .17)
+for q, h in enumerate((3.44, 3.55, 3.65, 3.75)): tin(k, 'bucket_runs_off', h, .16 - .025 * q, (1.1, 1.0)[q % 2], .03)
+say(k, .06, 'Legend says...', cut(nar, .19, 1.32)); say(k, 1.58, 'this man missed a meeting.', cut(nar, 1.73, 3.08))      # the two knocks sit in the pause      # over before the bucket
 for h in (1.31, 1.47): X.boom(h, 330, 170, .022, .45, None, -.2); X.hiss(h, .006, 800, 3500, .5, -.2)
 P(k, 'knock', 1.31)
 # 2 rewind, bench, bottle
@@ -143,9 +143,9 @@ h = P(k, 'lock', 3.04); X.hiss(h, .004, 1500, 5500, .5); X.hiss(h + .03, .004, 1
 a, b2 = P(k, 'note_G', LEN[k] - .85), P(k, 'note_B', LEN[k] - .43); y = tiles(whistle([(79, b2 - a - .06), (0, .06), (83, D - b2)], 1., .03, .012)); X.put(y, a, .22); X.put(y[int((D - a + .3) * S):], 0, .22)
 # ---- desk
 n = np.arange(V.N) / S; duck = np.zeros(V.N)
-for l in LINES.values(): u = 1.9 if l['t'] < 3 else 1.4; duck = np.maximum(duck, np.interp(n, [l['t'] - .06, l['t'], l['end'], l['end'] + .12], [0, u, u, 0], left=0, right=0))
+for l in LINES.values(): u = 1.9 if l['t'] < 1 else 2.05 if l['t'] < 3 else 1.4; duck = np.maximum(duck, np.interp(n, [l['t'] - .06, l['t'], l['end'], l['end'] + .12], [0, u, u, 0], left=0, right=0))
 def lufs(y): r = subprocess.run(['ffmpeg', '-hide_banner', '-f', 'f32le', '-ar', str(S), '-ac', '2', '-i', '-', '-af', 'highpass=f=38,ebur128', '-f', 'null', '-'], input=y.T.astype(np.float32).tobytes(), capture_output=True).stderr.decode(errors='ignore'); return float(r.rsplit('I:', 1)[1].split()[0])
-M = Desk(D); tone = filt(R.normal(size=V.N), 120, 900); tone *= .0016 / tone.std(); tone[int((POINTS['bar']['DING'] + .8) * S):int(POINTS['bar']['ball_drops_in'] * S)] = 0; tone[int(2.70 * S):int(3.07 * S)] = 0      # a little air everywhere except in the long hang
+M = Desk(D); tone = filt(R.normal(size=V.N), 120, 900); tone *= .0016 / tone.std(); tone[int((POINTS['bar']['DING'] + .8) * S):int(POINTS['bar']['ball_drops_in'] * S)] = 0; tone[int(3.04 * S):int(3.41 * S)] = 0      # a little air everywhere except in the long hang
 M.y = tone + V.y + X.y * (1 - .42 * duck) + C.y * (1 - .55 * duck); M.save(O + '/mix.wav', -13.6 - lufs(M.y), .8)
 json.dump({'dur': D, 'shots': {k: {'from': AT[k], 'to': round(AT[k] + LEN[k], 3), 'len': LEN[k], 'points': POINTS.get(k, {})} for k in LEN}, 'lines': LINES}, open(O + '/lens.json', 'w'), indent=1, ensure_ascii=False)
 print(D); [print(v['t'], v['end'], v['text'], 'TEMP' if v['temp'] else '') for v in LINES.values()]
