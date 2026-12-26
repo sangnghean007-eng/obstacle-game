@@ -1,0 +1,12 @@
+{
+ "note": "Seconds of the whole film. Every file is silent, 1080x1920, 30 fps, no captions; only the OCCUPIED sign, the paper and the score plate are in the picture. The crossbar shot 15.5-21.0 is canh-xa/xa-ngang-2.mp4.",
+ "files": {
+  "canh-1-cua-nha-ve-sinh.mp4": {"from": 0.0, "to": 3.0, "actions": {"whistle_notes": [0.0, 0.37, 0.80, 1.24, 1.67, 2.11, 2.54], "lahm_and_muller_creep_in": [0.45, 1.15], "knock": [1.31, 1.47], "shrug": [1.72, 2.02], "shh_and_creep_away": [2.10, 2.95]}},
+  "canh-2-ky-giay.mp4": {"from": 3.0, "to": 6.5, "actions": {"lahm_shh": [3.0, 3.42], "pen_signs": [3.42, 4.14, 4.70], "pen_flies": [3.91, 4.63, 5.19], "stamp_lifted": [5.42, 5.72], "loew_shouts": 5.86, "stamp_lands": 6.06, "empty_line_fills_the_picture": [6.17, 6.5]}},
+  "canh-3-lao-ra-san.mp4": {"from": 6.5, "to": 10.0, "actions": {"flush_door_rattles": 6.5, "sign_turns_to_vacant": 6.86, "door_bursts": 7.0, "paper_sticks_to_boot": 7.30, "cut_to_pitch_board_9_on_11_off": 7.62, "cut_to_sleepy_team": 8.2, "lahm_yawns": [8.40, 8.84], "he_rushes_past": 8.90, "they_see": 9.10, "they_run_after_him": 9.55}},
+  "canh-4-ban-thu-6.mp4": {"from": 10.0, "to": 14.0, "actions": {"lahm_pass": 10.20, "right_foot": 10.72, "net": 10.94, "knee_slide": [11.35, 12.10], "team_down": {"lahm": 12.50, "muller_knees": 13.04, "loew_slides_down": [13.37, 13.70], "hummels_falls": 13.94}}},
+  "canh-5-treu-qua-lai.mp4": {"from": 14.0, "to": 15.5, "actions": {"loew_no_he_folds_his_arms": 14.0, "loew_waves_he_waves_back": 14.5, "hummels_shakes_the_paper_he_runs_on_the_spot": 15.0}},
+  "canh-6-khan-gia-vo-tay.mp4": {"from": 21.0, "to": 23.0, "actions": {"old_man_claps": [21.05, 21.45], "woman_claps": 21.55, "boy_claps": 21.85, "all_clap": 21.95, "cut_to_him": 22.2, "bow": [22.30, 22.72], "arms_up": 22.80}},
+  "canh-7-to-giay.mp4": {"from": 23.0, "to": 26.0, "actions": {"sees_paper_on_boot": 23.16, "cut_to_paper": 23.5, "red_ring_on_the_empty_line": [23.62, 23.74], "smile_dies": 23.80, "slow_steps_back": [24.05, 24.33], "door_shuts": 24.60, "occupied": 24.72, "face_comes_up": 25.02, "whistle_notes": [25.15, 25.57], "last_frame_meets_first_frame": 26.0}}
+ }
+}

@@ -31,3 +31,5 @@ Side-view sheet by vidIQ image generation (12 credits); references are only our 
 
 ## r74 (Schürrle, Müller, David Luiz, Júlio César, Brazil 1-7 Germany) (26 Dec 2026)
 ElevenLabs image generation. Getty Images 451867968, 451867704 and 451907688 were looked at for likeness and kit only; the photos are not stored here and appear in no video. Müller wore black/white/orange adidas Battle Pack boots, not red.
+
+Sheets C and E (Lahm, Hummels, Löw, more Müller): Getty Images 451866536, 451880870, 1037329926, 451863354 and 451871938 were looked at for likeness and kit only; not stored here, in no video. Sheet F: four invented fans, no photo used.

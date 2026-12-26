@@ -330,3 +330,14 @@ Code: `toon2/ep74/xa` (`cut.py`, `skin.py`, `night.py`, `ball.py`, then `build.s
 - A strike with the other foot than the painted one: use the near leg twice, the far copy darker and without a number.
 - When someone rises into the foreground, check that the man behind keeps his face visible, and that the shirt hem stays out of the picture.
 - Count the stars on the crest and read every letter of the maker's name: the image tool drew four stars and a wrong word.
+
+## Whole film from swapped faces (Ep74, 26 Dec 2026)
+Code: `toon2/ep74/xa/film.js` (shots), `figs2.js` (new men), `rooms.js` (rooms), `film.sh` then `film_out.sh`; real action times in `canh.json`.
+- Rooms cost nothing: tiles, door, lockers, bench, paper and stamp are drawn by code with the same ink line and hatching as the players.
+- An arm in front of a table or folded over a chest needs its own layer, drawn last; otherwise it goes behind the body.
+- Clapping needs two paintings (hands apart, hands together), swapped only between frames.
+- Leave out the thumbs-up: small and blurred it reads as a rude gesture. Running on the spot is clearer and funnier.
+- After cutting a head, look under the chin: a patch of the old shirt often stays there.
+- When a head comes up after a bow, check that it does not cover the score plate.
+- A loop: draw the last frame with the first frame's own function, then compare the two side by side.
+- `ffmpeg` inside a shell loop needs `-nostdin`, or it eats the list and most files are never written. Count the files afterwards.
