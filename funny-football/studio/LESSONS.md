@@ -354,3 +354,17 @@ Code: `toon2/ep74/xa/film.js` (shots), `figs2.js` (new men), `rooms.js` (rooms),
 - The sound file may give a cue name a new meaning. Keep the cue names of the drawing code in one own table (ep74/xa/times.py).
 - A man who lies down is 1.5 times as wide as the picture: pull the camera back while he falls.
 - A closed hand can be borrowed from another painted figure and set on the wrist (bib.py, `j_fist`): free, and no join at that size.
+
+## Match goals from swapped faces (Ep74 long cut, 2026-12-26)
+
+Six goals and a quiet crowd, 17 s, drawn by `toon2/ep74/xa/goals.js` from one new sheet of eight heads. Bodies, numbers, boots and keepers came from paintings we already had (0 credits).
+
+- One goal, one angle, one joke. The picture alone must say who scores and why it was easy (free header, open goal, ball stolen, gift).
+- Check who was on the pitch at that minute. Hummels was off at 46', so Khedira stands in the 58' shot.
+- Motion blur averages eight moments of a frame. If a face or a run painting changes inside one frame, two heads show. Lock the choice once per frame (`FACE.l ??=`, `FACE.run ??=`).
+- After a kick the leg must come down and the body must settle; before it, the player sways. A pose held there reads as paper.
+- The kicking or stealing foot must touch the ball on the exact frame of the sound. Look at that frame zoomed in.
+- A ball that changes from one path to another needs a blend, or it jumps.
+- A keeper seen from behind needs a painted back. `neuer.py` recolours Julio Cesar's back into Neuer's kit of that night, checked against match photos.
+- Never run stills beside a full render: the machine runs out of memory.
+- Weak points to beat next time: crowds behind the goals repeat, and most scorers have only two or three expressions.
