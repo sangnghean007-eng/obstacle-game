@@ -1,5 +1,5 @@
 # Ep74 v7: the match in its real order (owner, 26 Dec: "bám sát diễn biến trận đấu và câu chuyện")
-State: rough animatic v7/ (71.6 s, 0 credits). Waiting for the owner's verdict. v6 (fan at home) is dropped.
+State: REJECTED by the owner on 26 Dec 2026; kept only as a record.
 We follow Júlio César, and one cardboard sign in the stands: I BELIEVE.
 1. Anthem: César and David Luiz hold Neymar's shirt. "Do you remember this match?" (REAL: Yahoo, SI/AP, ESPN)
 2. 3' Marcelo just wide. 11' Müller, nobody on him. The stands keep singing. (REAL: Superesportes)

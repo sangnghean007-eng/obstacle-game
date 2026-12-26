@@ -1,5 +1,5 @@
 # Ep74 v6: "HE WAS IN THE TOILET" (Brazil 1-7 Germany, seen from a Brazilian sofa)
-State: rough animatic (v6/, 57.8 s, 0 credits, free Kokoro voices). Waiting for the owner's verdict on the STORY.
+State: REJECTED by the owner on 26 Dec 2026; kept only as a record.
 One rule: every time Grandpa goes to the toilet, Germany score. The viewer sees the goals; he only hears the roar.
 1. "Do you remember this match?" TV: 11' 0-1. Grandpa: "Relax! It is only one. I'll be right back."
 2. 23', 24', 26', 29'. Through the door he counts them for Brazil. He bursts out: "Five! We scored five!" Silence.

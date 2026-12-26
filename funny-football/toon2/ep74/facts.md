@@ -50,3 +50,11 @@ Still to check: where Müller crossed from, and the end of the ground for each g
 - Neuer: Oscar about 52', Paulinho twice about 54' (Terra; Sky, ESPN without minutes).
 - The crowd in order: kept cheering after 0-1; tears 23'-29'; boos and people leaving after 0-5; team booed back on; olé for German passes after 0-6 (Superesportes) or from 0-7 (Terra); standing ovation at 0-7; ironic "Eu acredito" at 1-7 (Superesportes), loud boos (Trivela).
 - 7th goal: Müller's cross came from the left (Wikipedia). Oscar's goal: long pass by Marcelo (Terra).
+- Early on, also: Khedira's shot at about 7' was blocked by his own team-mate Kroos, after a pass by Özil (Sky, ESPN; minute from Wikipedia). Lahm stopped Marcelo with a sliding tackle (ESPN).
+- Fans chanted for the injured Neymar at kick-off (Malay Mail/AFP). Players arrived in #ForcaNeymar caps and fans wore Neymar masks (Yahoo).
+- People leaving after 0-5 chanted "vergonha", shame (Trivela). Fights in the stands in the first half (Wikipedia, citing UOL).
+- Fred was booed; jeered again when Willian replaced him at about 70' (Terra, Wikipedia).
+- Second half, more: César tipped a Müller shot over the bar, about 61' (Sky, ESPN; minute from Terra). Late on, Özil was clean through and missed, just before Oscar's goal (ESPN, Wikipedia).
+- Full time: Brazil's players left in tears to boos and jeers (Wikipedia, Terra). Löw said the Brazilian people applauded his team (Wikipedia, citing Yahoo).
+- Sources disagree: 1st goal, corner by Kroos (Sky, Wikipedia) but Terra says Lahm's cross; 3rd goal, cut-back by Lahm (Sky) but Terra says Müller; "olé" from 0-6 (Superesportes) or 0-7 (Terra).
+- Pages: sports.yahoo.com "Julio Cesar, David Luiz hold up Neymar shirt"; si.com/soccer/2014/07/08/ap-soc-wcup-brazil-neymars-number; espn.co.uk report 383242; skysports.com report 319160; en.wikipedia.org/wiki/Mineirazo; malaymail.com 702935; mg.superesportes.com.br 288197; trivela.com.br/copa-do-mundo/brasil-1x7-alemanha; terra.com.br "Alemanha dá maior surra no Brasil".
