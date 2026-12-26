@@ -1,0 +1,8 @@
+dai-01-cua 0 114
+dai-02-giao-keo 1005 1149
+dai-03-lao-ra-san 1149 1299
+dai-04-ban-6 1299 1461
+dai-05-treu 1461 1551
+dai-06-xa-ngang 1551 1743
+dai-07-vo-tay 1743 1857
+dai-08-to-giay 1965 2091

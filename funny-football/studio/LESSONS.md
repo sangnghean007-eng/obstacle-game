@@ -345,3 +345,12 @@ Code: `toon2/ep74/xa/film.js` (shots), `figs2.js` (new men), `rooms.js` (rooms),
 - A held paper: solve both arms so the fists meet its edges (`holder`), draw body, paper, then the fists alone on top.
 - Steps: fix each foot to the floor and bend the leg to it (`reach`); never slide a jumping pose backwards.
 - A whistle needs round lips, on the note only, with a grin between notes.
+
+## Making a shot longer (Ep74 long cut, 26 Dec 2026)
+- More seconds need a new action, never slower motion. Every added second got its own small story: a boot in the bucket and three men holding their breath, a pen that rolls to the empty line, a sleepwalker blown over, a ball that hangs in the air, a kiss to the crowd, a whistle that only gives air.
+- Best kind of addition: something that nearly gives the secret away. Silence for half a second does more than another move.
+- A joke in two pictures side by side needs an order: first what one side means, then the other side looks and thinks (question mark), then the wrong answer. All at once in half a second nobody can read it.
+- Old shots keep their own clock; `at(shot, [[new seconds, old clock], ...])` in ep74/xa/bench2.js puts them on the new one, so a new times file moves everything.
+- The sound file may give a cue name a new meaning. Keep the cue names of the drawing code in one own table (ep74/xa/times.py).
+- A man who lies down is 1.5 times as wide as the picture: pull the camera back while he falls.
+- A closed hand can be borrowed from another painted figure and set on the wrist (bib.py, `j_fist`): free, and no join at that size.
