@@ -1,5 +1,5 @@
 {
- "dur": 68.4,
+ "dur": 69.4,
  "shots": {
   "door": {
    "from": 0.0,
@@ -31,207 +31,251 @@
    "to": 12.3,
    "len": 5.4,
    "points": {
+    "cut_to_pitch": 7.767,
     "he_gets_up": 6.9,
     "whistle": 7.02,
+    "one_step_to_the_door": 7.42,
+    "roar_turns_his_head": 7.48,
     "corner": 7.77,
     "muller_side_foot": 8.77,
     "net": 8.97,
     "voice": 9.14,
-    "cut_bench_he_jumps": 10.55,
+    "cut_bench": 10.567,
+    "leap_1_lands": 10.97,
+    "leap_2_lands": 11.35,
     "he_freezes": 11.35,
-    "sits": 11.85
+    "sits": 11.85,
+    "cut_bench_he_jumps": 10.55
    }
   },
   "g2": {
    "from": 12.3,
-   "to": 16.9,
-   "len": 4.6,
+   "to": 17.5,
+   "len": 5.2,
    "points": {
+    "cut_to_pitch": 13.7,
     "he_gets_up": 12.3,
-    "whistle": 12.42,
-    "klose_shot": 13.688,
-    "cesar_saves": 13.908,
-    "rebound": 14.308,
-    "net": 14.488,
-    "voice": 14.638,
-    "cut_bench_he_sits_AFTER_THIS_ONE": 15.65
+    "tiptoe_1": 12.85,
+    "tiptoe_2": 13.02,
+    "tiptoe_3": 13.19,
+    "tiptoe_4": 13.36,
+    "tiptoe_5": 13.53,
+    "glances_back_at_loew": 12.45,
+    "whistle": 12.85,
+    "whistle_note_2": 13.25,
+    "klose_shot": 14.29,
+    "cesar_saves": 14.51,
+    "rebound": 14.91,
+    "net": 15.09,
+    "voice": 15.24,
+    "cut_bench_caught_AFTER_THIS_ONE": 16.267,
+    "tiptoes_back_1": 16.41,
+    "tiptoes_back_2": 16.58,
+    "tiptoes_back_3": 16.75,
+    "tiptoes_back_4": 16.92,
+    "sits": 17.15,
+    "cut_bench_he_sits_AFTER_THIS_ONE": 16.25
    }
   },
   "g3": {
-   "from": 16.9,
-   "to": 20.1,
+   "from": 17.5,
+   "to": 20.7,
    "len": 3.2,
    "points": {
-    "he_gets_up": 16.9,
-    "whistle": 17.02,
-    "kroos_left_foot": 18.17,
-    "net": 18.4,
-    "voice": 18.62,
-    "cut_bench_sits": 19.55
+    "cut_to_pitch": 18.3,
+    "he_gets_up": 17.5,
+    "whistle": 17.62,
+    "seat_comes_off_with_him": 17.56,
+    "loose_seat_rattles": 17.72,
+    "water_poured": 17.62,
+    "kroos_left_foot": 18.77,
+    "net": 19.0,
+    "voice": 19.22,
+    "cut_bench": 20.167,
+    "lands_on_seat": 20.31,
+    "water_louder": 20.1,
+    "he_hears_the_water": 20.37,
+    "cut_bench_sits": 20.15
    }
   },
   "g4": {
-   "from": 20.1,
-   "to": 22.8,
+   "from": 20.7,
+   "to": 23.4,
    "len": 2.7,
    "points": {
-    "he_gets_up": 20.1,
-    "whistle": 20.22,
-    "khedira_robs_fernandinho": 21.03,
-    "kroos_taps_in": 21.38,
-    "net": 21.55,
-    "voice": 21.73,
-    "drum_falls_over": 21.83
+    "cut_to_pitch": 21.5,
+    "he_gets_up": 20.7,
+    "whistle": 20.82,
+    "bib_stretches": 20.8,
+    "runs_on_the_spot": 20.82,
+    "khedira_robs_fernandinho": 21.63,
+    "kroos_taps_in": 21.98,
+    "net": 22.15,
+    "voice": 22.33,
+    "drum_falls_over": 22.43
    }
   },
   "g5": {
-   "from": 22.8,
-   "to": 25.8,
-   "len": 3.0,
+   "from": 23.4,
+   "to": 26.8,
+   "len": 3.4,
    "points": {
-    "he_gets_up": 22.8,
-    "whistle": 22.92,
-    "khedira": 23.971,
-    "net_tick": 24.171,
-    "voice": 24.441
+    "cut_to_pitch": 24.6,
+    "loew_sighs": 23.4,
+    "loew_points_at_the_tunnel_JUST_GO": 23.64,
+    "he_gets_up": 23.85,
+    "runs": 23.87,
+    "runs_on": 24.0,
+    "whistle": 23.9,
+    "khedira": 24.97,
+    "net_tick": 25.17,
+    "voice": 25.44
    }
   },
   "quiet": {
-   "from": 25.8,
-   "to": 29.2,
+   "from": 26.8,
+   "to": 30.2,
    "len": 3.4,
    "points": {
-    "sniff": 27.25,
-    "cut_his_knees_knock": 27.85,
-    "knees_go_on": 28.89
+    "sniff": 28.05,
+    "cut_his_knees_knock": 28.85,
+    "knees_go_on": 29.89,
+    "one_drop_lands": 29.81,
+    "knees_again": 29.89
    }
   },
   "sprint": {
-   "from": 29.2,
-   "to": 32.2,
+   "from": 30.2,
+   "to": 33.2,
    "len": 3.0,
    "points": {
-    "referee": 29.32,
-    "referee_goes_on": 29.76,
-    "he_runs_with_whole_tune": 30.2,
-    "toilet_door_slams": 32.04
+    "referee": 30.32,
+    "referee_goes_on": 30.76,
+    "shoots_up_bib_off": 30.36,
+    "bib_lands_on_loew": 30.76,
+    "feet_spin": 30.78,
+    "gone": 31.2,
+    "he_runs_with_whole_tune": 31.2,
+    "tunnel_steps": 31.5,
+    "wc_room": 32.42,
+    "toilet_door_slams": 33.04
    }
   },
   "deal": {
-   "from": 32.2,
-   "to": 37.0,
+   "from": 33.2,
+   "to": 38.0,
    "len": 4.8,
    "points": {
-    "line_the_deal": 32.65,
-    "line_dont": 33.5,
-    "pen_signs_1": 33.15,
-    "pen_flies_1": 33.6,
-    "pen_signs_2": 33.95,
-    "pen_flies_2": 34.4,
-    "pen_signs_3": 34.65,
-    "pen_flies_3": 35.1,
-    "stamp": 35.65,
-    "empty_line_alone": 35.95
+    "line_the_deal": 33.65,
+    "line_dont": 34.5,
+    "pen_signs_1": 34.15,
+    "pen_flies_1": 34.6,
+    "pen_signs_2": 34.95,
+    "pen_flies_2": 35.4,
+    "pen_signs_3": 35.65,
+    "pen_flies_3": 36.1,
+    "stamp": 36.65,
+    "empty_line_alone": 36.95
    }
   },
   "sub": {
-   "from": 37.0,
-   "to": 42.0,
+   "from": 38.0,
+   "to": 43.0,
    "len": 5.0,
    "points": {
-    "flush": 37.0,
-    "door_bursts": 37.55,
-    "paper_sticks": 37.9,
-    "cut_to_pitch_58": 38.25,
-    "cut_to_sleepers_lullaby": 39.15,
-    "he_rushes_past": 40.55
+    "flush": 38.0,
+    "door_bursts": 38.55,
+    "paper_sticks": 38.9,
+    "cut_to_pitch_58": 39.25,
+    "cut_to_sleepers_lullaby": 40.15,
+    "he_rushes_past": 41.55
    }
   },
   "g6": {
-   "from": 42.0,
-   "to": 47.4,
+   "from": 43.0,
+   "to": 48.4,
    "len": 5.4,
    "points": {
-    "schurrle_kick": 42.95,
-    "lahm_soft_pass": 42.42,
-    "net": 43.17,
-    "voice": 43.25,
-    "brass": 43.4,
-    "knee_slide": 43.75,
-    "lahm_sinks": 45.05,
-    "muller_sinks": 45.6,
-    "loew_sinks": 46.25,
-    "hummels_sinks": 46.75
+    "schurrle_kick": 43.95,
+    "lahm_soft_pass": 43.42,
+    "net": 44.17,
+    "voice": 44.25,
+    "brass": 44.4,
+    "knee_slide": 44.75,
+    "lahm_sinks": 46.05,
+    "muller_sinks": 46.6,
+    "loew_sinks": 47.25,
+    "hummels_sinks": 47.75
    }
   },
   "mirror": {
-   "from": 47.4,
-   "to": 50.4,
+   "from": 48.4,
+   "to": 51.4,
    "len": 3.0,
    "points": {
-    "joke_1": 47.4,
-    "he_answers_1": 47.96,
-    "joke_2": 48.4,
-    "he_answers_2": 48.96,
-    "joke_3": 49.4,
-    "he_answers_3": 49.96
+    "joke_1": 48.4,
+    "he_answers_1": 48.96,
+    "joke_2": 49.4,
+    "he_answers_2": 49.96,
+    "joke_3": 50.4,
+    "he_answers_3": 50.96
    }
   },
   "bar": {
-   "from": 50.4,
-   "to": 56.8,
+   "from": 51.4,
+   "to": 57.8,
    "len": 6.4,
    "points": {
-    "he_waves": 50.55,
-    "muller_hides_ball": 51.15,
-    "squirts_out": 51.95,
-    "touch": 52.7,
-    "shot_total_stop": 53.15,
-    "DING": 53.5,
-    "ball_drops_in": 55.3,
-    "mullers_knees": 55.7,
-    "grin": 56.25
+    "he_waves": 51.55,
+    "muller_hides_ball": 52.15,
+    "squirts_out": 52.95,
+    "touch": 53.7,
+    "shot_total_stop": 54.15,
+    "DING": 54.5,
+    "ball_drops_in": 56.3,
+    "mullers_knees": 56.7,
+    "grin": 57.25
    }
   },
   "claps": {
-   "from": 56.8,
-   "to": 60.6,
+   "from": 57.8,
+   "to": 61.6,
    "len": 3.8,
    "points": {
-    "clap_1": 56.9,
-    "clap_2": 57.42,
-    "clap_3": 57.75,
-    "clap_4": 57.95,
-    "clap_5": 58.25,
-    "all_clap": 58.4
+    "clap_1": 57.9,
+    "clap_2": 58.42,
+    "clap_3": 58.75,
+    "clap_4": 58.95,
+    "clap_5": 59.25,
+    "all_clap": 59.4
    }
   },
   "oscar": {
-   "from": 60.6,
-   "to": 64.2,
+   "from": 61.6,
+   "to": 65.2,
    "len": 3.6,
    "points": {
-    "oscar_shot": 61.35,
-    "net": 61.55,
-    "voice": 61.6,
-    "voice_small": 63.25,
-    "loew_breathes_out_THANK_YOU": 62.8
+    "oscar_shot": 62.35,
+    "net": 62.55,
+    "voice": 62.6,
+    "voice_small": 64.25,
+    "loew_breathes_out_THANK_YOU": 63.8
    }
   },
   "paper": {
-   "from": 64.2,
-   "to": 68.4,
+   "from": 65.2,
+   "to": 69.4,
    "len": 4.2,
    "points": {
-    "finds_paper": 64.4,
-    "cut_to_empty_line": 64.85,
-    "smile_dies": 65.35,
-    "line": 65.55,
-    "slow_step": 66.88,
-    "door_shuts": 67.12,
-    "lock": 67.24,
-    "note_G": 67.55,
-    "note_B": 67.97
+    "finds_paper": 65.4,
+    "cut_to_empty_line": 65.85,
+    "smile_dies": 66.35,
+    "line": 66.55,
+    "slow_step": 67.55,
+    "door_shuts": 68.12,
+    "lock": 68.24,
+    "note_G": 68.55,
+    "note_B": 68.97
    }
   }
  },
@@ -249,75 +293,75 @@
    "temp": false
   },
   "g1_2": {
-   "text": "Müller! One-nil!",
+   "text": "M\u00fcller! One-nil!",
    "t": 9.14,
    "end": 10.069,
    "temp": true
   },
   "g2_3": {
    "text": "Klose! Two!",
-   "t": 14.638,
-   "end": 15.427,
+   "t": 15.24,
+   "end": 16.036,
    "temp": true
   },
   "g3_4": {
    "text": "Kroos. Three.",
-   "t": 18.62,
-   "end": 19.406,
+   "t": 19.22,
+   "end": 20.007,
    "temp": true
   },
   "g4_5": {
    "text": "Kroos. Again.",
-   "t": 21.73,
-   "end": 22.677,
+   "t": 22.33,
+   "end": 23.278,
    "temp": true
   },
   "g5_6": {
    "text": "Khedira... five.",
-   "t": 24.441,
-   "end": 25.601,
+   "t": 25.44,
+   "end": 26.603,
    "temp": true
   },
   "deal_7": {
    "text": "The deal?",
-   "t": 32.65,
-   "end": 33.18,
+   "t": 33.65,
+   "end": 34.18,
    "temp": false
   },
   "deal_8": {
    "text": "Don't humiliate Brazil.",
-   "t": 33.5,
-   "end": 35.04,
+   "t": 34.5,
+   "end": 36.04,
    "temp": false
   },
   "g6_9": {
-   "text": "Schürrle!",
-   "t": 43.25,
-   "end": 44.05,
+   "text": "Sch\u00fcrrle!",
+   "t": 44.25,
+   "end": 45.05,
    "temp": false
   },
   "g6_10": {
    "text": "Six!",
-   "t": 44.1,
-   "end": 45.01,
+   "t": 45.1,
+   "end": 46.01,
    "temp": false
   },
   "oscar_11": {
    "text": "GOAL! BRAZIL!",
-   "t": 61.6,
-   "end": 62.463,
+   "t": 62.6,
+   "end": 63.463,
    "temp": true
   },
   "oscar_12": {
    "text": "...one.",
-   "t": 63.25,
-   "end": 63.821,
+   "t": 64.25,
+   "end": 64.82,
    "temp": true
   },
   "paper_13": {
    "text": "Would you tell him?",
-   "t": 65.55,
-   "end": 66.32,
+   "t": 66.55,
+   "end": 67.32,
    "temp": false
   }
  }

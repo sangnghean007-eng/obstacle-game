@@ -12,3 +12,6 @@ M = cv2.getPerspectiveTransform(np.float32([[0, 0], [260 * S, 0], [260 * S, 110 
 for s in (L, NECK, R): line(b, s, 6)
 al = cv2.imread('m/k_b.png', -1)[..., 3]; b[..., 3] = np.minimum(b[..., 3], al); save('k_bib', b)
 AL = [(604, 318), (1200, 340), (1200, 640), (760, 520), (640, 486), (612, 440)]; save('k_armL', keep(cv2.imread('m/k_b.png', -1), AL, 1)); q = drop(b, [(630, 300), (1200, 300), (1200, 640), (700, 520), (636, 486)], 1); line(q, [(630, 318), (634, 400), (638, 484)], 6); q[..., 3] = np.minimum(q[..., 3], al); save('k_bibt', q)
+# Löw's near hand shut round the bib: Schürrle's bare fist on Löw's wrist
+j = cv2.imread('m/j_b.png', -1); H, W = j.shape[:2]; g = cv2.imread('m/k_b.png', -1); g = keep(g, [(-9, 300), (122, 300), (122, 520), (-9, 520)], 1); M = cv2.getRotationMatrix2D((113, 406), -66, 1.52); M[:, 2] += (131 - 113, 250 - 406)
+f = cv2.warpAffine(g.astype(np.float32) * np.dstack([g[..., 3:] / 255.] * 3 + [np.ones(g.shape[:2])]), M, (W, H), flags=cv2.INTER_CUBIC); q = drop(j, [(-9, -9), (260, -9), (260, 150), (186, 226), (108, 262), (-9, 262)], 1).astype(np.float32); fa = np.clip(f[..., 3:] / 255., 0, 1); qa = q[..., 3:] / 255.; oa = fa + qa * (1 - fa); rgb = (np.clip(f[..., :3], 0, 255) + q[..., :3] * qa * (1 - fa)) / np.maximum(oa, 1e-3); save('j_fist', np.dstack([np.clip(rgb, 0, 255), oa * 255]).astype(np.uint8))
