@@ -66,8 +66,8 @@ for h, f in ((17.65, 60), (17.92, 67)): t = tt(.35); put('fx', sum(np.sin(2 * np
 # ---- 19-25 a hush: the man on the grass, the sad boot, then the question on its own. The held note comes back and runs into second 0
 from waltz import creak
 put('fx', nrm(creak(.35, 300, 520, 34), .03), STILL + .15); put('crowd', nrm(rd('cough_single.mp3'), .022), STILL + .02, 1., .6); stud(19.47, .45); say('b5', piece('b5'), 19.55)
-boom(20.8, 70, 48, .07, .45)      # WRONG BOOT! lands under the word "left": only below the voice
-t = tt(.3); put('fx', sum(np.sin(2 * np.pi * np.cumsum(hz(57 + o) * 2 ** (-t * 1.6)) / S) * a for o, a in ((0, 1), (12, .5), (19, .25))) * np.exp(-t / .09), 21.53, .12); boom(21.53, 95, 50, .05, .35)      # the penny drops, once he has finished
+boom(20.8, 70, 48, .07, .25)      # WRONG BOOT! lands under the word "left": only below the voice
+t = tt(.3); put('fx', sum(np.sin(2 * np.pi * np.cumsum(hz(57 + o) * 2 ** (-t * 1.6)) / S) * a for o, a in ((0, 1), (12, .5), (19, .25))) * np.exp(-t / .09), 21.6, .12); boom(21.6, 95, 50, .05, .35)      # the penny drops, once he has finished
 q2 = piece('q2'); say('q2', q2, D - .05 - len(q2) / S); t = tt(D - 21.9); put('fx', sum(np.sin(2 * np.pi * f * t) * a for f, a in ((hz(38), 1), (hz(45), .5), (hz(50) * 1.003, .4))) * np.interp(t, [0, 1.5, t[-1]], [0, .6, 1.3]), 21.9, .03)
 # the feet in the picture, under both questions: four hops on the sock; then he jogs off, sock and boot in turn, with the empty boot hopping after him
 HOPS = [.64, 1.38, 2.12, 2.86]; JOG = [[round(22.17 + .31 * i, 3), 'boot' if i % 2 else 'sock'] for i in range(9)]; BOOT_HOPS = [round(22.29 + .62 * i, 3) for i in range(5)]
