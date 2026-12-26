@@ -1,6 +1,6 @@
 # The two sheets (cast/r73b/fig/*.png, one figure each) -> puppet layers in m/. Coordinates are pixels of each figure picture.
-import cv2, numpy as np, onnxruntime as ort, os
-F = lambda k: cv2.imread(f'../../cast/r73b/fig/{k}.png', -1)
+import cv2, numpy as np, onnxruntime as ort, os, sys
+sys.path.insert(0, '../../cast/r73b/kit'); import kit; F = kit.plain
 INK = (13, 10, 11, 255); A = np.array; SESS = ort.InferenceSession('/tmp/w2/m/lama.onnx')
 def poly(s, P, f=0.):
     m = np.zeros(s[:2], np.uint8); cv2.fillPoly(m, [A(P)], 255); return cv2.GaussianBlur(m, (0, 0), f) if f else m
@@ -70,7 +70,8 @@ behind('B2', 'k_', sole2, leg2, 390, 'L', 940, (62, 128, 214), {'armL': [(214, 5
 # ---- A3 the pass from behind; the kicking leg goes in behind
 a = F('A3'); boot = [(864, 1196), (900, 1226), (948, 1254), (1150, 1245), (1150, 1500), (1050, 1492), (960, 1442), (895, 1362), (882, 1262)]; p = cut(a, boot); b = blank(a); cv2.fillPoly(b, [A([(742, 1030), (846, 1010), (905, 1250), (920, 1340), (872, 1340)])], (*BLUE, 255), cv2.LINE_AA); save('p_boot', over(b, p)); s = big(drop(drop(a, boot), [(852, 1158), (868, 1205), (880, 1260), (886, 1345), (892, 1366), (1150, 1366), (1150, 1200), (900, 1160)])); save('p_body', s)
 # ---- Vidal
-a = F('B4'); leg = [(30, 730), (100, 730), (220, 800), (430, 740), (560, 735), (606, 748), (596, 800), (594, 935), (530, 945), (490, 900), (250, 910), (180, 965), (100, 965), (30, 870)]; save('v_leg', disc(cut(a, leg), (610, 835), (75, 78), BLUE)); save('v_body', big(drop(a, leg)))
+a = kit.full('V2'); leg = [(30, 740), (140, 752), (225, 825), (440, 818), (470, 823), (520, 819), (560, 820), (640, 832), (692, 848), (716, 915), (692, 988), (640, 1002), (530, 1004), (496, 952), (400, 970), (240, 950), (190, 990), (100, 990), (30, 880)]; save('v_leg', cut(a, leg, 1.6))
+b = drop(a, leg); q = blank(a); P = curve([(478, 816), (496, 860), (514, 930), (518, 1012)]); cv2.fillPoly(q, [np.vstack([P, [(600, 1006), (716, 1012), (735, 990), (735, 846), (640, 826), (540, 812)]])], (112, 44, 15, 255), cv2.LINE_AA); Y, X = np.mgrid[:q.shape[0], :q.shape[1]]; q[..., :3] = (q[..., :3] * (1.04 - .34 * np.clip((X - 600) / 140., 0, 1) - .22 * np.clip((Y - 940) / 70., 0, 1) + .05 * np.sin(X * .05 + Y * .11))[..., None]).clip(0, 255); line(q, P); line(q, curve([(452, 812), (490, 822), (560, 822), (640, 832), (735, 852)]), 7); save('v_body', big(over(b, q)))
 save('m_all', F('B1')); save('r_all', F('B3'))
 
 # arms from behind in the opposite half of the stride: the other arm mirrored, the captain's band only ever on the left
@@ -95,6 +96,10 @@ sock_leg()
 # ---- frozen white shirts that sweep past the lens: nobody we know, cold, out of focus
 def cold(a, bl):
     l = a[..., :3].astype(np.float32) @ A([.11, .59, .3], np.float32); c = np.dstack([l * 1.06, l * .86, l * .70]); z = np.dstack([c * (a[..., 3:] / 255.), a[..., 3]]).astype(np.float32); z = cv2.copyMakeBorder(z, 60, 60, 60, 60, cv2.BORDER_CONSTANT); z = cv2.GaussianBlur(z, (0, 0), bl); al = z[..., 3:]; return np.dstack([z[..., :3] / np.maximum(al / 255., 1e-3), al]).clip(0, 255).astype(np.uint8)
-k = F('B2'); num = (k[..., :3].max(2) < 120) & (k[..., 3] > 200); num[:605] = False; num[780:] = False; num[:, :285] = False; num[:, 480:] = False; k = lama(k, cv2.dilate(num.astype(np.uint8), np.ones((15, 15))) > 0); k = drop(k, [(0, 0), (791, 0), (791, 545), (520, 548), (300, 556), (0, 560)])
+k = kit.fig('B2'); num = (k[..., :3].max(2) < 120) & (k[..., 3] > 200); num[:605] = False; num[780:] = False; num[:, :285] = False; num[:, 480:] = False; k = lama(k, cv2.dilate(num.astype(np.uint8), np.ones((15, 15))) > 0); k = drop(k, [(0, 0), (791, 0), (791, 545), (520, 548), (300, 556), (0, 560)])
 h = F('A4'); h = cut(h, [(0, 0), (816, 0), (816, 440), (600, 452), (520, 462), (330, 462), (250, 452), (0, 440)]); M = np.float32([[1.12, 0, 392 - 431 * 1.12], [0, 1.12, 566 - 462 * 1.12]]); h = cv2.warpAffine(h, M, (k.shape[1], k.shape[0])); hair = (h[..., 2].astype(int) - h[..., 0] < 105) & (h[..., 2] < 170); h[hair, :3] = h[hair, :3] * .35
-g = over(k, h); save('st1', cold(g, 3)); save('st3', cold(g, 14)); b = F('B3'); b[960:1140, 380:560][(b[960:1140, 380:560, :3].max(2) < 90)] = (225, 232, 236, 255); b = drop(b, [(0, 0), (1088, 0), (1088, 640), (700, 640), (560, 700), (480, 560), (0, 560)]); save('st2', cold(b, 8))
+g = over(k, h); save('st1', cold(g, 3)); save('st3', cold(g, 14)); b = kit.fig('B3'); b[960:1140, 380:560][(b[960:1140, 380:560, :3].max(2) < 90)] = (225, 232, 236, 255); b = drop(b, [(0, 0), (1088, 0), (1088, 640), (700, 640), (560, 700), (480, 560), (0, 560)]); save('st2', cold(b, 8))
+
+# ---- names, numbers' neighbours, badges, sponsors, thin stripes: painted on the finished pieces, so an arm that moves away uncovers a whole shirt
+for n, k, part in [('s_body', 'A1', 'torso'), ('s_arm', 'A1', 'arm'), ('s_near', 'A1', 'near'), ('s_far', 'A1', 'far'), ('f_body', 'A2', 'torso'), ('f_arm', 'A2', 'arm'), ('f_sock', 'A2', 'sock'), ('f_boot', 'A2', 'boot'), ('b_body', 'A4', 'torso'), ('b_armL', 'A4', 'armL'), ('b_armR', 'A4', 'armR'), ('b_armR2', 'A4', 'armR2'), ('b_leg', 'A4', 'calf'), ('b_shin', 'A4', 'calf'), ('b_legS', 'A4', 'calf'), ('k_body', 'B2', 'torso'), ('k_armR', 'B2', 'armR'), ('k_armR2', 'B2', 'armR2'), ('k_leg', 'B2', 'calf'), ('k_shin', 'B2', 'calf'), ('p_body', 'A3', 'all'), ('m_all', 'B1', 'all'), ('r_all', 'B3', 'all')]:
+    a = cv2.imread(f'm/{n}.png', -1); f = n[:2] == 's_'; a = a[:, ::-1].copy() if f else a; a = kit.dress(k, a, {part}); cv2.imwrite(f'm/{n}.png', a[:, ::-1] if f else a)

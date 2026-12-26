@@ -280,3 +280,10 @@ Owner on v3: nothing holds the viewer; first 0.1 s must be the thumbnail; the mi
 - lesson: hair, shirt hem, empty sock toe and grass get their own small late movement; without it the figure looks like cut paper.
 - lesson: a test shown to the owner is a staged scene with sound, never a bare movement test.
 - lesson: read voice times from the lens json at build time (`env.py`), one caption at a time, one colour per speaker; hold silence as very quiet heartbeats, not digital zero.
+
+## Ep73 v10: full kits (owner: "Hình ảnh luôn cần phải đầy đủ và chính xác chứ. Tên logo số áo đấu...")
+- Before drawing a player, look up photos of THAT match and list hair, sleeves, tattoos, boots, badges. Aleix Vidal was first drawn with hair and long sleeves; he had a shaved head, tattooed arms, short sleeves and red boots that day. A likeness check needs a match photo, not memory.
+- Kits: `cast/r73b/kit/kit.py`. `plain(k)` puts the painted colours right, `dress(k, a, parts)` adds stripes, names, crests and sponsors following the cloth's folds. `decals.js` draws the flat badges. In a puppet the shirt is dressed AFTER the arms are cut off (end of `ep73/v10/cut.py`), so a moving arm uncovers a whole shirt.
+- Mirrored figures: never dress a flipped picture; dress, then flip. Blurred extras must lose their numbers (a reversed 7 showed up).
+- Paid sheet with the kit described in full plus one match photo gave a nearly complete kit in one go (639 credits, two references). Do this from the start for new players; only small words (beko, BARÇA) need repainting.
+- Match ball: `ep73/v10/ball.png`, 48 rolling pictures.
