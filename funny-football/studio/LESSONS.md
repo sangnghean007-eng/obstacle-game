@@ -325,6 +325,7 @@ Owner's verdicts: "Bước chạy kỳ quá" and "Còn quá nhiều cảnh và n
 Code: `toon2/ep74/xa` (`cut.py`, `skin.py`, `night.py`, `ball.py`, then `build.sh`), sheets in `toon2/cast/r74` (`cut_sheet.py`, then `fix_kit.py`). 5.5 s, 165 frames, about 2.5 minutes to render.
 - Order bodies with a closed mouth plus ONE sheet of eight big expression heads (874 credits). One match photo per man. Any head then fits any body: the head is drawn twice, whole with its neck under the shirt, then the face alone over the collar. It can also be mirrored, so a man looks both ways.
 - A face, a mirror or a head size must change between frames, never inside one: the motion blur (8 samples) prints both faces over each other. `man()` locks them per frame (`FACE`); every size or shake that starts at a moment needs a ramp, not a step.
+- No beat may repeat: begging for the ball is a leap, a jabbing finger, then a star jump. Nobody lies dead after his moment: César looks at the ball, then beats the grass.
 - Heads from two sheets differ in skin colour: match them (`skin.py`) before looking at anything else.
 - A strike with the other foot than the painted one: use the near leg twice, the far copy darker and without a number.
 - When someone rises into the foreground, check that the man behind keeps his face visible, and that the shirt hem stays out of the picture.
