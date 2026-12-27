@@ -67,3 +67,4 @@ Check `account_get_usage` before each episode. Keep a 10,000 reserve: when remai
 | 10 Dec 2026 | Ep64 v6: real motion sheets (8-frame run cycle + shot for Bale; run cycle + barge/chase for Bartra), 2×209; video run-cycle quotes (1,407–8,864) rejected as over cap; Ep64 total 2,220 (cap 3,000) | 418 |
 | 10 Dec 2026 | Ep64 v6: note: the Bale motion sheet was blocked by the provider's content filter (not retried; Bale run cycle built in code instead); Bartra sheet birefnet cut (15) + Topaz 2× (234); Ep64 total ≤2,469 (cap 3,000) | 249 |
 | 10 Dec 2026 | Ep64 v7: facial-expression sheets (owner 'cần thêm biểu cảm khuôn mặt'): Bartra+Pinto 6 faces (209), Bale 6 faces (209); Ep64 total ≤2,887 (cap 3,000) | 418 |
+| 27 Dec 2026 | Ep75 Kepa (stopped by owner before the sample was sent): 7 character sheets (7×175 = 1,225) + 3 voice takes (170); Ep75 total ≈1,395 (cap 5,000) | 1395 |
