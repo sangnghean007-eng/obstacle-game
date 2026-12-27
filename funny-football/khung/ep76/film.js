@@ -52,7 +52,7 @@ SCENE('s3', { dur: 1.25, goal: null,
   cam: t => side(Q.s + key(t, [[0, .42], [.6, .38], [1.25, 1.1]]), key(t, [[0, 330], [.6, 312], [1.25, 392]]), { yaw: lerp(-1.6, .2, sm(t / 1.25)), h: 1.35, sy: key(t, [[0, 160], [1.25, 110]]) }),
   men: {
     materazzi: { path: PW([[0, Q.s + 1.55, -.1], [1.25, Q.s + 1.7, -.1]]), anchor: 'feet', seq: [[0, 'keys', [[0, 'E_1'], [.62, 'E_1'], [.80, 'E_2'], [1.25, 'E_2']]]], more: s => { const k = S01(s.t, .68, .8); return { H: lerp(6 * sn(s.t * 9), 5 * sn(s.t * 40), k), T: lerp(3 * sn(s.t * 6), 4 + 2 * sn(s.t * 34), k), u1: k * 14 * sn(s.t * 38), u2: -k * 14 * sn(s.t * 38), sy: 1 + .02 * sn(s.t * 9) - .05 * pulse(s.t, .68, .06, .12) }; } },
-    zidane: { path: PW([[0, Q.s - .62, .15], [.46, Q.s - .66, .15], [.70, Q.s - .82, .15], [.88, Q.s - .62, .15], [1.05, Q.s - .15, .1], [1.25, Q.s + .42, .05]]), seq: [[0, 'keys', [[0, 'C_1'], [.16, 'C_2'], [.32, 'C_3'], [.46, 'C_3'], [.66, 'C2_1'], [.80, 'C_4'], [.92, 'C2_2'], [1.02, 'C2_3'], [1.13, 'C2_4'], [1.25, 'D_3']]]], more: s => ({ T: 13 * S01(s.t, .95, 1.2), H: 3 * sn(s.t * 11) - 8 * pulse(s.t, .55, .1, .15) + 12 * S01(s.t, .95, 1.2), sy: 1 - .05 * pulse(s.t, .70, .08, .12) + .015 * sn(s.t * 12) }) },
+    zidane: { path: PW([[0, Q.s - .62, .15], [.46, Q.s - .66, .15], [.70, Q.s - .82, .15], [.88, Q.s - .80, .15], [1.05, Q.s - .68, .1], [1.25, Q.s - .42, .05]]), seq: [[0, 'keys', [[0, 'C_1'], [.16, 'C_2'], [.32, 'C_3'], [.46, 'C_3'], [.66, 'C2_1'], [.80, 'C_4'], [.92, 'C2_2'], [1.02, 'C2_3'], [1.13, 'C2_4'], [1.25, 'D_3']]]], more: s => ({ T: 13 * S01(s.t, .95, 1.2), H: 3 * sn(s.t * 11) - 8 * pulse(s.t, .55, .1, .15) + 12 * S01(s.t, .95, 1.2), sy: 1 - .05 * pulse(s.t, .70, .08, .12) + .015 * sn(s.t * 12) }) },
   },
   extra: (t, S) => { if (t > .84) { const h = spot(S.men[1], 'P'); clods(t - .84, h[0] - 60, 1560, 12, 620, 3, -.5); c2.save(); c2.globalAlpha = .5 * S01(t, .9, 1.1); for (let i = 0; i < 12; i++) { const y = h[1] - 330 + i * 52, l = 160 + 260 * rnd(i + Math.floor(t * 30)); c2.fillStyle = WH; c2.fillRect(h[0] - 210 - l, y, l, 5); } c2.restore(); } SCORE(); },
   post: t => ({ zb: .06 * S01(t, 1.0, 1.25) }) });
@@ -65,7 +65,7 @@ SCENE('s4', { dur: 1.2, goal: null,
   cam: t => { const n = t - HT, sh = n > 0 ? shake(t, .10 * Math.exp(-n * 7)) : [0, 0], c = lerp(HB - .05, HB + .40, S01(t, 0, HT)) + 1.15 * S01(t, HT + .26, 1.15); return side(c + sh[0], zoomHit(t), { yaw: .3 - .5 * t, h: 1.5, sy: lerp(150, 110, S01(t, HT - .1, HT)) + 500 * sh[1], r: n > 0 ? -4 * Math.exp(-n * 6) : 0 }); },
   men: {
     materazzi: { path: PW([[0, HB + .80, -.05], [1.2, HB + .80, -.05]]), anchor: 'feet', to: HT, seq: [[0, 'keys', [[0, 'E_2'], [1.2, 'E_2']]]], more: s => ({ H: 5 * sn(s.t * 40), T: 4 + 2 * sn(s.t * 34), u1: 14 * sn(s.t * 38), u2: -14 * sn(s.t * 38) }) },
-    zidane: { path: PW([[0, HB - 1.75, .05], [HT, HB - .72, .05]]), to: HT, seq: [[0, 'keys', [[0, 'C2_4'], [.12, 'D_3'], [HT, 'D_3']]]], more: s => ({ T: 20 + 18 * s.t / HT, H: 8 + 14 * s.t / HT }) },
+    zidane: { path: PW([[0, HB - 1.42, .05], [HT, HB - .72, .05]]), to: HT, seq: [[0, 'keys', [[0, 'C2_4'], [.12, 'D_3'], [HT, 'D_3']]]], more: s => ({ T: 20 + 18 * s.t / HT, H: 8 + 14 * s.t / HT }) },
   },
   extra: t => {
     const n = t - HT; if (n < 0) { SCORE(); return; }
