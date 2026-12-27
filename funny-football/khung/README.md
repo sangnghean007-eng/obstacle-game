@@ -52,3 +52,10 @@ Best movement so far. Order sheets of 4 successive poses per action (contact, do
 In `film.js` a man gets `seq`: `[t, 'cyc', [4 run poses], { step: metres per step }]` or `[t, 'keys', [[t, pose, easing, { cw: 1 }], ...]]`; the code turns every limb from one pose to the next, so each of the 30 pictures a second is new. `more: s => ({ T, H, u1, a1, l1, c1 ... })` adds turns in degrees, `air` is height in metres, `~` after a name swaps the legs.
 Limbs may bend about 40 degrees away from their drawing; beyond that draw another pose or put another head on the right body (`ep76/heads.py`).
 `ep76/m` (cut drawings, 70 MB) is not in git: copy it from `/mnt/project-files/zidane/m/`.
+
+## Words, narrator, cover: the export stops without them
+- `say.json` in the episode folder holds every spoken line and its words: `{scene, at, file, a, b, tempo, k, who, words: [["WHO", 2.32], ["*TOLD", 2.52], ["\nTHE", 2.76]], y, size, hold}`. A word pops at its own second of the voice take (ElevenLabs returns these times); `*` = yellow, `\n` = new line. `sound.py` plays the same file, so voice and words can't drift.
+- `tools/words.js` lays the words over the finished frames: a new line or narrator needs no new render. `SAY=other.json ../tools/build.sh ...` makes a second version in a minute.
+- `build.sh` stops when `cover.jpg` is missing, when no narrator speaks in the first 0.5 s, when no question comes in the first 3 s, when the film does not end on a question, or when 4 s pass without words. `NOGATE=1` is for drafts nobody else sees.
+- Never speed a voice up to fit (over 1.1 it sounds rushed): make the shot longer.
+- Check kits on match photos BEFORE animating: `ep76/kit06/` had to repaint 41 drawings (wrong crest, wrong stars). After changing a png, its `_n.jpg` light map must be made again, or the old crest stays as a relief.
