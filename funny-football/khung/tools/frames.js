@@ -7,8 +7,8 @@ const { chromium } = require('playwright'), path = require('path'); (async () =>
   if (process.argv[2] === 'keys') {   // "scene frames key": the key changes when anything that draws that scene changes
     const fs = require('fs'), crypto = require('crypto'), F = path.resolve(process.env.FILM || '.'), core = path.join(__dirname, '../core');
     const list = d => fs.readdirSync(d).sort().map(n => path.join(d, n)).filter(f => fs.statSync(f).isFile());
-    // film.js outside the SCENE({...}); blocks is shared by all scenes; a block that does not close that way makes the whole file shared
-    let rest = [], inside = false; const film = fs.readFileSync(path.join(F, 'film.js'), 'utf8'); for (const l of film.split('\n')) { if (!inside && l.startsWith('SCENE(')) inside = true; if (!inside) rest.push(l); else if (/^.*\}\);\s*(\/\/.*)?$/.test(l) && (l.startsWith('}') || l.startsWith('SCENE('))) inside = false; }
+    // film.js outside the SCENE({...}); blocks is shared by all scenes; a block ends at '});' followed by a line that is not indented; one that never closes makes the whole file shared
+    let rest = [], inside = false; const film = fs.readFileSync(path.join(F, 'film.js'), 'utf8'); for (const [i, l] of film.split('\n').entries()) { if (!inside && l.startsWith('SCENE(')) inside = true; if (!inside) rest.push(l); else if (/^.*\}\);\s*(\/\/.*)?$/.test(l) && !/^\s/.test(film.split('\n')[i + 1] || '')) inside = false; }
     const all = crypto.createHash('sha1').update(inside ? film : rest.join('\n'));
     const back = await p.evaluate(() => BACK); for (const f of [...list(core), ...list(path.join(F, 'm')), ...['rig.js', 'cast.js', 'scene.html'].map(n => path.join(F, n)), path.join(__dirname, 'render.js'), ...(back === 'night.jpg' ? [] : [path.resolve(F, back)])]) all.update(path.basename(f)).update(fs.readFileSync(f));
     const base = all.digest('hex'), src = await p.evaluate(() => Object.fromEntries(Object.entries(SCENES).map(([k, S]) => [k, JSON.stringify(S.src, (n, v) => typeof v === 'function' ? String(v) : v)])));
