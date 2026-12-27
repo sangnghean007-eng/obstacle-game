@@ -139,5 +139,48 @@ Evidence: % viewed from vidIQ (25 Dec) for 12 of our own Shorts of 20-30 s, meas
   A sudden stop of the music marks a new section (hamid at 0:11).
 - Limits on the rules above: neither of these two loops, and both run over 50 s. The loop and length rules come from OUR numbers, where they went with better
   % viewed; they are not a condition for success elsewhere. A longer film needs this joke density to earn its length.
-- [ ] Run `python3 toon2/retention_check.py <final.mp4>` (length, loop match, black bands) next to voicecheck, before sending.
-- [ ] When Ep72 and Ep73 have been live for some days, compare their % viewed with these rules and correct any rule that does not hold.
+- [ ] Run `python3 toon2/retention_check.py <final.mp4>` (length and loop match for information, black bands as a fault) next to voicecheck, before sending.
+- **First result, 27 Dec 2026: Ep73 "ONE BOOT" is the channel's biggest Short.** 29,222 views in 24.5 h (vidIQ); the older record was Ep60, 16.6K in 18 days.
+  Five other uploads had 6 to 1,140 views at the same age. It breaks two rules above: it does not loop, and its big idea starts at 8 s. So those two are worth trying, not required.
+  What it had and Ep72 (1,140) did not, in Claude's reading: a strange real moment everyone can grasp in a second (Messi in a sock), shown in the first picture and put as a question;
+  one man to follow; no other match events. % viewed is not out yet, so why it spread is still a guess.
+- Third strong Short, hamid sahari, youtube.com/shorts/d_VdpkPrxfA, 1.2M views, 41 s: 4 jokes, 8 cuts, no real speech, longest gap about 2.5 s, no loop.
+  It opens in mid-action on a penalty; the miss flies out of the stadium and hits the animator at his desk. Each result becomes a small human scene, not a replay of the goals. Same joke density as the other two.
+- [ ] About 29 Dec 2026: read % viewed and the retention curves of Ep72 and Ep73, and correct any rule that does not hold.
+
+## 26 Dec 2026: Ep74 "STILL NOT OVER" (Brazil 1-7 Germany, 61 s; the owner's own beat order; feedback for next time: too little movement, see the MOVEMENT section)
+- Shape: one question ("Is it over?") asked after every goal, each "NOT YET" looks different and comes faster; ends on a front page, a breath, then "SATURDAY?!" on the opening picture (loops).
+- Faults found only in the 6-8 fps strips, not in single stills: a passer frozen in his follow-through for 1.5 s; key players too small at the strike (goal 7, Oscar); clapping hands that never met; a kick pose bigger than the run pose; text over a sign.
+- Bend cloth and hands with soft pushes (`_p`), not bones, when two hands must meet: bones tore the shirt.
+- Sound: after mixing, measure loudness range (LRA). The first mix was 3 LU (flat); section levels in `sound.py` (LV) brought it to 7. Goals 0 dB, sad and waiting beats 5 to 9 dB below.
+- Cost: 4,689 credits (23 picture sheets, 3 voice takes, 4 sounds).
+- Voice: the owner turned down the deadpan narrator on the finished film. Send 2-3 narrators on one real scene BEFORE recording a whole film (about 80 credits a sample). Narrator now: "Nathaniel - Live Football Commentator" (9rR45HW0vcBmpCbkc4m9). If only the sound changes, copy the picture stream (`-c:v copy`) instead of encoding again.
+
+## 27 Dec 2026: MOVEMENT, read before the next episode (owner on Ep74: "Còn ít chuyển động quá các cầu thủ gần như đứng yên")
+Measured with `node motion.js` in toon2/ep74/tilt/film (every figure, 30 times a second, no rendering). In goals 2 to 7 and Oscar's goal, 21 of the 28 figures
+did not move over the grass for more than half of their shot; a real sprint is 7 to 9 m/s. The scorers averaged 1.7 to 4.1 m/s. The owner is right: arms and hair wiggle, feet stay.
+Causes, all in how the shots were built:
+1. **Planted scorer.** Wind-up, strike and follow-through all sat on one fixed spot (kx, kz), about 1 s of a 2.5 s shot. A real scorer runs through the ball.
+2. **One job each, then stop.** Positions were one straight move with an end (`clamp`), 1 to 3 m long; after the end the man waits. Goal 5: Özil never moves his feet in 2.4 s,
+   Marcelo stands on the line for 3.5 s, Maicon slides 3 m and lies there. Goal 4: Fernandinho kneels for the whole shot.
+3. **One drawing per helper.** Fernandinho, Marcelo, Maicon, Özil, Dante, Boateng have a single drawing in a shot, so bending it is all that can move. Scorers have 3 or 4.
+4. **Players left out.** Goal shots had 3 to 6 figures, chosen for the drawings we had, not counted from the real goal. The rest of the pitch was empty grass.
+5. **A camera that hardly travels, with sprints played in place.** Without grass or players streaming past, even the real runs look slow.
+6. **Talking shots with one figure in one drawing:** "No." (2.1 s, still 97%), referee's watch (2.1 s, 98%), César praying (1.3 s, 88%), "It's over" (3.1 s, Luiz 100%). About 27 of the 61 s have no football at all.
+7. **The old check could not see it:** strips were read for frozen poses, and a wiggling man on one spot passes that. Nobody measured metres.
+Build rules:
+- [ ] Before drawing, write a path table for EVERY player in the shot, taken from the photos or footage: start, end, metres, m/s, what he does before, at and after the ball. Nobody has an empty cell. A man who really stood still may stand still, but he watches, turns or points.
+- [ ] Play starts already at speed and is still going at the cut. Men in open play move at 3 to 8 m/s; a defender tracks his man, a passer follows his pass, a keeper shuffles, sets, dives, gets up.
+- [ ] The scorer keeps travelling 1 to 2 m through wind-up, strike and follow-through, then runs away; only his standing foot stops, for about 0.15 s.
+- [ ] No position with one ease and a stop: chain at least three stretches (approach, reaction, next move), with a change of direction or a stumble in one.
+- [ ] **Who is in the shot comes from the real goal, never from a fixed number** (owner, 27 Dec: "Số người thì nên bám sát thực tế chứ sao cố định bao nhiêu người"). Look at photos or footage of that goal
+  and write in facts.md, for the moment of the pass, the strike and the ball in the net: how many players the camera angle would show, who they are, where they stand, which way they run. Draw those, no more and no fewer.
+  Anyone the sources do not show clearly is marked "not confirmed", not invented. Reuse the run drawings we own (klRun, krRun, khRun, sRun, luizRun, l_back, sprint, o_run) before buying.
+- [ ] Every named player has at least a run, an action and a reaction drawing. A helper with one drawing stays small and keeps running.
+- [ ] The camera follows a runner for at least one shot in three, as a touchline camera does, so grass and players stream past. No shake or extra cuts to fake movement.
+- [ ] In a talking shot the speaker walks, turns or handles something, and something else moves behind him.
+Check, BEFORE the full render and again on any changed shot (targets are Claude's own, chosen from the numbers above; correct them after the owner's next verdict):
+- [ ] `node motion.js s01 s02 ...`: count and names match the real goal in facts.md. In play shots every upright player who really ran has median travel of 2 m/s or more, longest hold 0.4 s or less, still 15% or less. Kneeling, lying or shocked men only where the real goal had them, and never one unbroken pose for the whole shot.
+- [ ] Talking and reaction shots: limbs 0.35 or more, longest hold 0.6 s or less.
+- [ ] Then the eye: a strip at 8 frames a second, cover all but one player, and name what he does in each half second. If the answer is "stands", rebuild his path. Do this for each player off the ball too.
+- [ ] Show the owner one goal shot that passes this before building the others.

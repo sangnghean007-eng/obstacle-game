@@ -6,7 +6,7 @@ Usage: python3 toon2/retention_check.py <final.mp4>     (needs ffmpeg + numpy)
 Loop match = mean grey difference (0-255) between the opening picture and the last one.
 On 12 of our Shorts (Dec 2026) the four closest loops (16-36) averaged 96% viewed, the other
 eight (49-78) 67%. A pattern in a small sample, not proof: see studio/CHECKLIST.md, 26 Dec 2026.
-Exit code 1 only for black bands, which are always a defect. The rest are warnings.
+Exit code 1 only for black bands, which are always a defect. The rest is information.
 """
 import subprocess
 import sys
@@ -15,7 +15,6 @@ import numpy as np
 
 FPS, W, H = 10, 108, 192
 LOOP_MAX = 36
-LENGTH_MAX = 30
 BAND_ROWS = 4      # rows of 192 at the top or bottom edge
 BAND_LEVEL = 8     # an edge whose brightest pixel is this dark is a band
 
@@ -30,8 +29,8 @@ def main(path):
 
     # Frame 0 is the thumbnail, so the picture just after it counts as the opening too.
     loop = min(np.abs(f[i] - f[-1]).mean() for i in (0, min(2, len(f) - 1)))
-    print(f"length {length:.1f} s: {'ok' if length <= LENGTH_MAX else f'WARN over {LENGTH_MAX} s'}")
-    print(f"loop match {loop:.0f}: {'ok' if loop <= LOOP_MAX else f'WARN over {LOOP_MAX}, end nearer the opening picture'}")
+    print(f"length {length:.1f} s")     # information only: the story decides the length (owner, 26 Dec 2026)
+    print(f"loop match {loop:.0f}: {'ends near the opening picture' if loop <= LOOP_MAX else 'does not loop (optional)'}")
 
     # A dark scene is not a band: the middle of the frame has to be brighter than the edge.
     middle = f[:, H // 4: 3 * H // 4].mean((1, 2)) > 20
