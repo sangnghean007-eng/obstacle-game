@@ -59,3 +59,9 @@ Limbs may bend about 40 degrees away from their drawing; beyond that draw anothe
 - `build.sh` stops when `cover.jpg` is missing, when no narrator speaks in the first 0.5 s, when no question comes in the first 3 s, when the film does not end on a question, or when 4 s pass without words. `NOGATE=1` is for drafts nobody else sees.
 - Never speed a voice up to fit (over 1.1 it sounds rushed): make the shot longer.
 - Check kits on match photos BEFORE animating: `ep76/kit06/` had to repaint 41 drawings (wrong crest, wrong stars). After changing a png, its `_n.jpg` light map must be made again, or the old crest stays as a relief.
+
+## Running: one drawing, separate legs and arms (core/run.js, Ep76)
+Why: "Chạy nhìn kỳ vậy / Hình cứ bị nhòe thế". The old run swapped the whole painting four times a stride and averaged eight moments per picture, so faces blinked and doubled.
+- One painting for head and trunk, one for both legs. `tools/runparts.py runs.json` cuts them (hem of the shirt, crotch, shoulder-armpit lines by hand, once per man); best source is a pose with both legs bent and free of each other and both arms away from the shirt.
+- `seq: [[0, 'run', 'zid', { step: .86, duty: .36 }]]`: step = metres a boot stays on one spot, duty = share of the cycle it is down. The boot on the grass does not slide (measured 0.00 cm), the knee follows from hip and ankle, arms swing against the legs, the hips make one low curve.
+- One sharp picture per frame: no motion blur, no zoom blur, no cross-fade. A frame now takes 1.5 s instead of 10 s.
