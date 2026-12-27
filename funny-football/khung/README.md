@@ -46,3 +46,9 @@ In film.js write each scene as `SCENE(...` at the start of a line, closed by `})
 - The sample's positions are estimated to test the engine. They are not checked against footage.
 - Not carried over from Ep74: swapped faces (`toon2/ep74/xa`), the front page, the clinging goalkeeper. Take them from there when a story needs them.
 - The stadium is Brazil's night crowd (`core/night.jpg`, `crowd.jpg`). Another match needs its own crowd picture (set `BACK` in film.js).
+
+## Puppets: many drawn poses joined by code (core/puppet.js, Ep76)
+Best movement so far. Order sheets of 4 successive poses per action (contact, down, passing, up for a run), cut them with `cut.py`, then `python3 ../tools/skel.py` finds the joints of every drawing by itself and writes `skel.js`.
+In `film.js` a man gets `seq`: `[t, 'cyc', [4 run poses], { step: metres per step }]` or `[t, 'keys', [[t, pose, easing, { cw: 1 }], ...]]`; the code turns every limb from one pose to the next, so each of the 30 pictures a second is new. `more: s => ({ T, H, u1, a1, l1, c1 ... })` adds turns in degrees, `air` is height in metres, `~` after a name swaps the legs.
+Limbs may bend about 40 degrees away from their drawing; beyond that draw another pose or put another head on the right body (`ep76/heads.py`).
+`ep76/m` (cut drawings, 70 MB) is not in git: copy it from `/mnt/project-files/zidane/m/`.
