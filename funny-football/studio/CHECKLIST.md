@@ -183,3 +183,11 @@ Check, BEFORE the full render and again on any changed shot (targets are Claude'
 - [ ] Follow the nine steps in `khung/QUY_TRINH.md`; the owner approves after step 4 (script and camera), 6 (one scene where everyone moves) and 8 (final cut).
 - [ ] `khung/tools/new.sh NN`, then write data, not a new engine. Run `khung/tools/qa.sh` before any full render.
 - [ ] Gemini draws and researches (`khung/GEMINI.md`); Claude checks every fact and picture before using it.
+
+## Ep77 "17TH PLACE?!" (Man United 2-0 Nottingham Forest, 27 Dec 2026), khung/ep77
+- Drawings (m/) are in the project files, mu-forest/m, not in git. Order: cut, prep.py, skel (then OL_4 and DF_1 by hand), runparts, prep2.py.
+- Better than Ep76: the strike comes out of the run with the right foot (`kick` in core/run.js), no drawing swap.
+- Hands near a jacket or hair stretched: a hand now takes only points nearer to it than to the body (core/puppet.js), and `window.SOLID` boxes for fists by the head.
+- Far leg of a runner: `twin` in RUNS plus prep2.py, a whole thigh and shorts without number, so no gap shows at the hip.
+- Changing only the words: run `python3 story.py x.wav` first. build.sh draws the words from say.json before sound.py writes it, so otherwise the old ones are used.
+- Captions: 215 px letters need y >= 400 under the score bar; in rooms without a bar use y about 245.
