@@ -17,19 +17,19 @@ N('n1', .06, 2.62, [('THE', .15), ('REFEREE', .24), ('\n*NEVER', 1.36), ('SAW', 
 N('n1b', 3.18, 5.36, [('SO', 3.2), ('*WHY', 3.6), ('DID', 3.92), ('HE', 4.08), ('\nSEND', 4.24), ('ZIDANE', 4.48), ('*OFF?!', 5.04)], gap=.16)
 N('n2', 6.46, 8.36, [('*TEN', 6.69), ('MINUTES', 6.8), ('LEFT', 7.12), ('\nIN', 7.4), ('HIS', 7.52), ('CAREER...', 7.96)], .88, .14)
 N('n2b', 9.02, 10.98, [('AND', 9.04), ('SOMEONE', 9.36), ('\nWANTS', 9.84), ('HIS', 10.24), ('*SHIRT.', 10.48)], .95, .04, hold=.3); T['tug1'] = [T['n2b'][-1]]
-T['swat'] = [t + .22]; t += .42; say('zid2', .08, 3.56, .85, .08, 'zid', 1.1, .16, [('OHHH,', .16), ('MY', .8), ('*SHIRT?', 1.04), ('\nAFTER', 2.08), ('THE', 2.44), ('*MATCH...', 2.56)], who='zidane', size=150); T['ding'] = [t - .06]; t += .22
+T['swat'] = [t + .22]; t += .42; say('zid2', .08, 3.56, .85, .08, 'zid', 1.1, .16, [('OHHH,', .16), ('MY', .8), ('*SHIRT?', 1.04), ('\nAFTER', 2.08), ('THE', 2.44), ('*MATCH...', 2.56), ('\nMONSIEUR.', 3.12)], who='zidane', size=128, y=335); T['ding'] = [t - .06]; t += .22
 N('n3b', 12.98, 14.74, [('MATERAZZI', 13.01), ('\nPULLS', 13.68), ('*HARDER!', 14.08)], 1.1, .10); T['tug2'] = [T['n3b'][0]]; T['tug3'] = [T['n3b'][-1]]
 # three insults: the first one costs him a shrug, the second hurts, the third never ends. The swearing is only ever a beep
 def curse(i, a, b, c, d, k, tempo=1., gap=.10):
     global t; s = t; say('mat3', a, b, k, gap, f'm{i}', tempo); q = [s + (c - a) / tempo, s + (d - a) / tempo]; T[f'b{i}'] = [round(v, 2) for v in q]
     x, at, kk = S[-1]; i0, i1 = [int((v - at) * R) for v in q]; x[max(0, i0):i1] *= .12
-N('i1', 15.84, 16.92, [('INSULT', 15.92), ('*ONE.', 16.64)], .8, .05, size=190); curse(1, .98, 1.92, 1.34, 1.62, .72, 1.05, .12)
-N('i2', 19.12, 20.62, [('OOOH...', 19.2), ('*TWO.', 20.16)], .95, .04, size=200); curse(2, 3.42, 4.86, 4.14, 4.80, .88, 1.05, .12)
-N('i3', 21.74, 22.44, [('*THREE?!', 21.76)], 1.1, .0, size=260, hold=.5); curse(3, 6.14, 9.0, 6.98, 8.62, 1.0, 1.1, .0)
-T['hush'] = [round(t, 2)]; t += .30; N('now', 23.38, 25.86, [('NOW...', 23.88), ('*WATCH', 24.32), ('\nHIS', 25.12), ('SMILE...', 25.44)], .72, .62, .24, 1.08, y=1690, size=140, hold=.3); T['hit'] = [round(t, 2)]; CAP.append(dict(scene='p1', at=round(t, 2), words=[['THUD!', 0]], y=420, size=260, hold=.8)); t += 2.0; T['land'] = [round(T['hit'][0] + 1.55, 2)]
+N('i1', 15.84, 16.92, [('INSULT', 15.92), ('*ONE.', 16.64)], .8, .05, size=190, y=390); curse(1, .98, 1.92, 1.34, 1.62, .72, 1.05, .12)
+N('i2', 19.12, 20.62, [('OOOH...', 19.2), ('*TWO.', 20.16)], .95, .04, size=200, y=400); curse(2, 3.42, 4.86, 4.14, 4.80, .88, 1.05, .12)
+N('i3', 21.74, 22.44, [('*THREE?!', 21.76)], 1.1, .0, size=250, y=450, hold=.5); curse(3, 6.14, 9.0, 6.98, 8.62, 1.0, 1.1, .0)
+T['hush'] = [round(t, 2)]; t += .30; N('now', 23.38, 25.86, [('NOW...', 23.88), ('*WATCH', 24.32), ('\nHIS', 25.12), ('SMILE...', 25.44)], .72, .62, .24, 1.08, y=1690, size=140, hold=.3); T['hit'] = [round(t, 2)]; CAP.append(dict(scene='p1', at=round(t, 2), words=[['THUD!', 0]], y=450, size=260, hold=.8)); t += 2.0; T['land'] = [round(T['hit'][0] + 1.55, 2)]
 N('buf', 27.26, 29.02, [('BUFFON', 27.49), ('SAW', 27.92), ('\nIT', 28.2), ('*ALL!', 28.48)], 1.1, .02); say('buffon', 1.44, 2.72, .95, .30, 'reef', words=[('*REEEF!!', 1.44)], who='buffon', y=440, size=215)
 N('ref', 29.86, 30.74, [('AND', 29.98), ('THE', 30.04), ('\n*REFEREE?', 30.2)], .9, .06, hold=.1); T['blow'] = [round(t, 2)]; say('buffon', 1.44, 2.72, 1.1, .30, 'reef2', words=[('*REEEEF!!!', 1.44)], who='buffon', y=430, size=235); N('ball', 31.72, 33.26, [('WATCHING...', 32.0), ('\nTHE', 32.82), ('*BALL.', 33.0)], .78, .62, .24, 1.06, hold=.5)
-N('then', 34.48, 35.96, [('THEN...', 34.6), ('A', 35.45), ('*VOICE...', 35.6)], .7, .10, .25, 1.0, hold=.4); T['radio'] = [round(t, 2)]; t += .34; N('ear', 36.56, 37.4, [('IN', 36.6), ('HIS', 36.84), ('*EAR...', 37.04)], .75, .42, tempo=1.0); CAP.append(dict(who='narrator', scene='p1', at=round(t - .34, 2), words=[['*WHOSE?!', 0]], y=370, size=230, hold=.8)); t += .42; END = t
+N('then', 34.48, 35.96, [('THEN...', 34.6), ('A', 35.45), ('*VOICE...', 35.6)], .7, .10, .25, 1.0, hold=.4); T['radio'] = [round(t, 2)]; t += .34; N('ear', 36.56, 37.4, [('IN', 36.6), ('HIS', 36.84), ('*EAR...', 37.04)], .75, .42, tempo=1.0); CAP.append(dict(who='narrator', scene='p1', at=round(t - .34, 2), words=[['*WHOSE?!', 0]], y=430, size=230, hold=.8)); t += .42; END = t
 M = np.zeros((int(R * END), 2)); g_ = lambda k, i=0: T[k][i]; hush, hit = g_('hush'), g_('hit')
 def bed(a, b, br, k): add(M, fade(crowd(b - a, br), .12, .25), a, k); add(M, fade(crowd(b - a, br), .12, .25), a, k * .5, -.6)
 bed(0, g_('i1'), .35, .15); bed(g_('i1') - .2, hush + .25, .6, .26); bed(hush, hit, .1, .03); bed(hit + .1, g_('buf'), .5, .30); bed(g_('buf') - .1, g_('ref'), .6, .30); bed(g_('ref') - .1, g_('then'), .4, .16); bed(g_('then') - .1, END, .1, .05)
