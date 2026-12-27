@@ -11,7 +11,7 @@ Câu lệnh Claude dán vào Gemini nằm ở [GEMINI.md](GEMINI.md).
 | 3 | Kịch bản | Viết kịch bản (lệnh C) | Chấm, chỉ chỗ sai hoặc chưa cuốn, bảo sửa **một lượt** | Châm biếm nhưng bám sát thật; mở bằng câu hỏi; nửa sau mạnh hơn |
 | 4 | Góc máy, hướng cầu thủ | Tả góc máy và bảng hướng (lệnh D) | Đối chiếu ảnh thật, sửa | **Người dùng duyệt kịch bản và góc máy** |
 | 5 | Vẽ hình | Vẽ tờ nhân vật, nét mặt, ảnh bìa (lệnh E đến H) | Kiểm hình, cắt bằng `tools/cut.py`, gắn khớp | Mọi hình qua phiếu kiểm trong GEMINI.md |
-| 6 | Cảnh mẫu | Vẽ lại hình nào còn lỗi | Viết `film.js`, chạy `check.js`, `motion.js`, soi khung | **Người dùng duyệt một cảnh ai cũng chuyển động** |
+| 6 | Cảnh mẫu | Vẽ lại hình nào còn lỗi | Viết `film.js`, chạy `tools/qa.sh` (một lệnh, một ảnh) | **Người dùng duyệt một cảnh ai cũng chuyển động** |
 | 7 | Giọng, âm thanh | (không) | Nhiều giọng khác nhau, có đoạn to đoạn lặng; gửi 2 đến 3 giọng thử trước khi thu cả phim | `sound.py`, độ to -14 LUFS |
 | 8 | Dựng cả phim, soi lỗi | (không) | `tools/build.sh`; soi theo `studio/CHECKLIST.md` | 0,1 giây đầu là ảnh bìa; **người dùng duyệt bản cuối** |
 | 9 | Bài đăng, học lại | Gợi ý tiêu đề (lệnh I) | Viết bài đăng, chạy `post_gate.py`; xem số liệu sau 1 và 3 ngày | Bài học ghi vào `studio/LESSONS.md` |

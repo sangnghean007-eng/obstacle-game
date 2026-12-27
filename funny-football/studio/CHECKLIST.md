@@ -181,5 +181,5 @@ Check, BEFORE the full render and again on any changed shot (targets are Claude'
 
 ## 27 Dec 2026: the film kit (`funny-football/khung`), start every new episode from it
 - [ ] Follow the nine steps in `khung/QUY_TRINH.md`; the owner approves after step 4 (script and camera), 6 (one scene where everyone moves) and 8 (final cut).
-- [ ] `khung/tools/new.sh NN`, then write data, not a new engine. Run `check.js` and `motion.js` before any full render.
+- [ ] `khung/tools/new.sh NN`, then write data, not a new engine. Run `khung/tools/qa.sh` before any full render.
 - [ ] Gemini draws and researches (`khung/GEMINI.md`); Claude checks every fact and picture before using it.

@@ -6,7 +6,7 @@ Taken from the Ep73 and Ep74 films, with the Ep75 fix of the lower stands. 0 cre
 ```
 core/    engine.js (bent drawings, motion blur), flesh.js (turning bodies), kit.js (words, ball, shadows),
          stage.js (3D stadium in metres), play.js (paths, ready-made actions, ball, camera, scenes)
-tools/   new.sh  check.js  motion.js  stills.sh  build.sh  render.js  frames.js  cut.py  grid.py
+tools/   new.sh  qa.sh  check.js  motion.js  stills.sh  build.sh  render.js  frames.js  cut.py  grid.py
 audio/   lib.py (crowd, strikes, whistles, voice levelling, ducking, loud/quiet mix)
 mau/     sample: Klose 23', 4.2 s, 5 players. rig.js (joints), cast.js (drawing per action), film.js (the scene), sound.py, m/
 ```
@@ -16,18 +16,18 @@ mau/     sample: Klose 23', 4.2 s, 5 players. rig.js (joints), cast.js (drawing 
 cd funny-football/khung
 ./tools/new.sh 75            # copies mau/ to ep75/
 cd ep75
-node ../tools/check.js       # 2 s: paths, speeds, kick meets ball, nobody running backwards
-node ../tools/motion.js      # metres per second and still stretches of every figure
-../tools/stills.sh s.jpg g1 all 8        # strip at 8 pictures a second
-../tools/build.sh /tmp/ep75 /tmp/ep75.mp4            # whole film with sound (sample: about 3 min for 4 s on 4 cores)
-../tools/build.sh /tmp/ep75 /tmp/ep75.mp4 g1         # render only scene g1 again, reuse the rest
+../tools/qa.sh s.jpg         # THE one check: paths + movement (only what needs a look) + one picture of every scene
+../tools/build.sh /tmp/ep75 /tmp/ep75.mp4    # whole film with sound. Run it again after a stop or an edit: only missing or changed scenes are drawn
 ```
-Rendering takes about 45 s per second of film. For films over 12 s build one or two scenes at a time, then the last call joins them all.
+Closer looks, only when qa.sh points at something: `check.js`, `motion.js`, `stills.sh s.jpg g1 all 8` (strip at 8 pictures a second).
+Put `cover.jpg` in the episode folder and build.sh makes it the first 0.1 s.
+Rendering takes about 45 s per second of film on 4 cores (sample: about 3 min for 4 s). A command that hits a 10 minute limit loses nothing: run the same build again until it finishes.
+In film.js write each scene as `SCENE(...` at the start of a line, closed by `});`, and keep shared constants outside those blocks: that is how build.sh knows which scene changed.
 
 ## Order of work
 1. `facts.md` and a path table for every player, from the real match.
 2. Drawings into `m/` (`cut.py`), joints into `rig.js` (`grid.py`), actions into `cast.js`.
-3. `film.js`: one `SCENE` per camera angle. Then `check.js`, `motion.js`, `stills.sh`. Show the owner one scene.
+3. `film.js`: one `SCENE` per camera angle. Then `qa.sh`. Show the owner one scene.
 4. `sound.py`, `build.sh`, then `studio/CHECKLIST.md`.
 
 ## film.js

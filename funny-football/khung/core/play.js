@@ -79,7 +79,7 @@ function camera(S, t) {
 }
 // ---------------------------------------------------------------- scenes
 function SCENE(k, d) {
-  const S = SCENES[k] = { ...d, men: Object.entries(d.men || {}).map(([id, m]) => castMan(id, m, d.dur)), hits: [] };
+  const S = SCENES[k] = { src: d, ...d, men: Object.entries(d.men || {}).map(([id, m]) => castMan(id, m, d.dur)), hits: [] };
   for (const m of S.men) for (const q of m.acts) if (q.a === 'follow') S.hits.push([m, q.hit]);
   S.ballAt = d.ball && ballTrack(d.ball);
   SH[k] = [0, d.dur, t => drawScene(S, t)]; S.cuts = [...new Set(S.men.flatMap(m => m.cuts))].sort((a, b) => a - b);
