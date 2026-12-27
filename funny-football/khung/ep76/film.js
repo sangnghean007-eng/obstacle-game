@@ -78,7 +78,7 @@ SCENE('s6', { dur: 2.1, goal: null,
   cam: t => side(B6(t) - .12, lerp(384, 366, S01(t, .3, .9)), { sy: 90, yaw: lerp(.9, -.9, t / 2.1), h: 1.6, r: 1.4 * sn(t * 9) }),
   men: {
     materazzi: { path: PW([[0, 1.9, -.9], [2.1, 1.7, -.9]]), shadow: 1.7, seq: [[0, 'keys', [[0, 'F_4'], [2.1, 'F_4']]]], more: s => ({ H: 9 * sn(s.t * 9), T: 3 * sn(s.t * 7), l1: 9 * sn(s.t * 11), l2: -8 * sn(s.t * 10) }) },
-    buffon: { path: PW(P6), air: t => t < JP ? .40 * 4 * (t / JP) * (1 - t / JP) : 0, wave: 11, seq: [[0, 'keys', [[0, 'G_2'], [.16, 'G_4'], [.34, 'G_4'], [JP + .02, 'G_1~']]], [JP, 'run', 'buf', { step: .95, duty: .28, body: 'G_2', lean: -9, near: 30, far: 24 }]], more: s => ({ T: s.t < JP ? 9 * sn(s.t * 24) : 0, H: 2 * sn(s.t * 31), sy: 1 - .10 * pulse(s.t, JP - .02, .04, .1) }) },
+    buffon: { path: PW(P6), air: t => t < JP ? .22 * 4 * (t / JP) * (1 - t / JP) : 0, wave: 11, seq: [[0, 'keys', [[0, 'G_2'], [.16, 'G_4'], [.34, 'G_4'], [JP + .02, 'G_1~']]], [JP, 'run', 'buf', { step: .95, duty: .28, body: 'G_2', lean: -9, near: 30, far: 24 }]], more: s => ({ T: s.t < JP ? 9 * sn(s.t * 24) : 0, H: 2 * sn(s.t * 31), sy: 1 - .10 * pulse(s.t, JP - .02, .04, .1) }) },
   },
   extra: (t, S) => { const M = S.men[1], h = spot(M, 'H'); spit(h[0] - 120 * M.R.s, h[1] + 110 * M.R.s, t, -1, 9, 1.1); if (t > JP) { const g = M.R; for (let i = 0; i < 3; i++) clods((t - JP + i * .1) % .32, g.x + 60, g.y, 5, 420, 11 + i + Math.floor((t + i * .1) / .32), .6); } SCORE(); } });
 // ------------------------------------------------------------ 7. the referee watches the ball
