@@ -43,7 +43,7 @@ for who, r in RUNS.items():
         hem = q['hem']; im2 = cv2.imread(f'm/{b}.png', -1); h2, w2 = im2.shape[:2]; Y2, X2 = np.mgrid[:h2, :w2]; hy2 = hem_y(hem, w2)[None, :]; bx0, bx1 = hem[0][0] - 8, hem[-1][0] + 8
         cut = (Y2 > hy2 + np.where(X2 < bx0, 24, 4)) & (X2 < bx1); keep = (im2[..., 3] > 8) & ~cut; n, lab, st, _ = cv2.connectedComponentsWithStats(keep.astype('uint8')); keep = lab == 1 + int(np.argmax(st[1:, 4]))
         body = keep.copy()
-        for k, side in (('near', 'L'), ('far', 'R')):              # each arm comes off at the line shoulder - armpit; it keeps a soft cap that lies over (near) or under (far) the shirt
+        for k, side in (('near', 'L'), ('far', 'R')) if 'near' in q else ():              # each arm comes off at the line shoulder - armpit; it keeps a soft cap that lies over (near) or under (far) the shirt
             a, c = np.float32(q[k][0]), np.float32(q[k][1]); d = (c - a) / np.linalg.norm(c - a); line = np.zeros((h2, w2), 'uint8'); cv2.line(line, tuple(int(v) for v in a - d * 24), tuple(int(v) for v in c + d * 16), 255, 3)
             core_ = cv2.erode((keep & (line == 0)).astype('uint8'), np.ones((7, 7), 'uint8')); n, lab, _, _ = cv2.connectedComponentsWithStats(core_, connectivity=4); e = SK[b]['L' + side]; w = SK[b]['W' + side]; m = [v for v in (lab[int(e[1] * (1 - u) + w[1] * u), int(e[0] * (1 - u) + w[0] * u)] for u in (.5, .3, .7, 0, 1)) if v]
             A = (lab == m[0]).astype('uint8'); da = cv2.distanceTransform(1 - A, cv2.DIST_L2, 5); db = cv2.distanceTransform(1 - ((lab > 0) & (A == 0)).astype('uint8'), cv2.DIST_L2, 5); arm = keep & (da <= db)      # the outline goes to the nearest side
