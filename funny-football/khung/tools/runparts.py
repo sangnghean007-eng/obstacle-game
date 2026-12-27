@@ -10,6 +10,8 @@ SK = json.loads('{' + re.sub(r'^\s*(\w+):', r'"\1":', open('skel.js').read().spl
 for l in open('skel_ref.js'):
     q = re.match(r'SKEL\.(\w+) = (\{.*?\});', l)
     if q: SK[q[1]] = json.loads(q[2])
+    q = re.match(r'SKEL\.(\w+) = SKEL\.(\w+);', l)
+    if q: SK[q[1]] = SK[q[2]]
 RUNS = json.load(open(sys.argv[1]))
 
 def hem_y(pts, w):
