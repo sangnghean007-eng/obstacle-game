@@ -86,7 +86,7 @@ function SCENE(k, d) {
 }
 function drawScene(S, t) {
   aim(camera(S, t)); wipe(); stage(t); const L = [], far = S.goal === 'far', zg = far ? 105 : 0, dir = far ? 1 : -1, D = (x, z) => P3(x, 0, z)[3];
-  for (const m of S.men) if (t >= m.from && t < m.to) { const [x, z] = m.at(t); L.push([D(x, z), () => drawMan(m, t)]); }
+  for (const m of S.men) if (t >= m.from && t < m.to) { const [x, z] = m.at(t); L.push([D(x, z) - (m.pup && m.pup.grip ? .8 : 0), () => drawMan(m, t)]); }
   let bulge; if (S.ballAt) { const b = S.ballAt(t); L.push([D(b.x, b.z), () => { drawBall(b, S.spin || 1); flush(); }]); if (S.net !== undefined && t >= S.net) { const n = S.ballAt(S.net), q = t - S.net; bulge = [n.x, n.y, 1.4 * Math.exp(-q * 3.5) * Math.cos(q * 13)]; } }
   if (S.goal !== null) L.push([D(0, zg + dir * GD), () => { goalNet(zg, dir, .55, bulge); goalFrame(zg); flush(); }]);
   if (S.behindNet) { const g = L.pop(); g[0] = -1; L.push(g); }                                                   // camera behind the goal: net and posts in front of everybody
