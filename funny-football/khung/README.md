@@ -65,3 +65,5 @@ Why: "Chạy nhìn kỳ vậy / Hình cứ bị nhòe thế". The old run swappe
 - One painting for head and trunk, one for both legs. `tools/runparts.py runs.json` cuts them (hem of the shirt, crotch, shoulder-armpit lines by hand, once per man); best source is a pose with both legs bent and free of each other and both arms away from the shirt.
 - `seq: [[0, 'run', 'zid', { step: .86, duty: .36 }]]`: step = metres a boot stays on one spot, duty = share of the cycle it is down. The boot on the grass does not slide (measured 0.00 cm), the knee follows from hip and ankle, arms swing against the legs, the hips make one low curve.
 - One sharp picture per frame: no motion blur, no zoom blur, no cross-fade. A frame now takes 1.5 s instead of 10 s.
+
+Check every running shot with `python3 tools/runcheck.py film.mp4 3 86`: hands or boots cut at the edge, heads that jump, soft frames, scroll speed of stands and grass.
