@@ -32,7 +32,7 @@ const _man2 = drawMan; drawMan = function (M, t) { const d = M.pup; let i = 0; i
   if (d.under) { d.under(M, t); flush(); }
   const kw = kickW(o, t), KF = kw && kickFeet(M, o, t, LL * m); const leg = (L, hip, p, dark) => { let [fx, fy, r] = cyc(p); if (kw) { const q = (o.kick.leg === 'far') === !!dark ? KF.hit : KF.stand; [fx, fy, r] = [lerp(fx, q[0], kw), lerp(fy, q[1], kw), lerp(r, q[2], kw)]; } L.at = [-fx * LL, -sole - fy * LL]; drawFig(L, ID, 7, { _leg: legBones(L, hip, L.at, FLAT + r * D2R) }, R, dark ? { ...lit, amb: (lit.amb ?? .82) * .90 } : lit); };
   const n = q.D[0][0], L = LAY[n], wv = d.wave ?? 6, A1 = LAY[n + '_near'], A2 = LAY[n + '_far']; if (A2) drawFig(A2, ID, 7, { _leg: armBones(A2, J, 2) }, R, { ...lit, amb: (lit.amb ?? .82) * .93 });
-  leg(F, J.h2, ph + .5, 1);
+  leg(F, RUNS[N].twin ? [lerp(J.h2[0], J.h1[0], .7), lerp(J.h2[1], J.h1[1], .7)] : J.h2, ph + .5, 1);   // a twin leg has the hip of the near one, a little in front
   drawFig(V, ID, 7, { _leg: [{ p: V.mid, q: [0, hipY], th: (J0.T ?? 0) }] }, R, lit);
   leg(E, J.h1, ph, 0);
   drawFig(L, ID, 7, { _J: J, _tok: n, _p: e._p, _f: [[L.box[2] * .3, L.box[2] * .62, L.box[3] * .36, L.box[3] * .52, wv, 120, t * 15], ...(e._f || [])] }, R, lit); if (A1) drawFig(A1, ID, 7, { _leg: armBones(A1, J, 1) }, R, lit); flush(); };

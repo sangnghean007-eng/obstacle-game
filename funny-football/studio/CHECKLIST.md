@@ -191,3 +191,6 @@ Check, BEFORE the full render and again on any changed shot (targets are Claude'
 - Far leg of a runner: `twin` in RUNS plus prep2.py, a whole thigh and shorts without number, so no gap shows at the hip.
 - Changing only the words: run `python3 story.py x.wav` first. build.sh draws the words from say.json before sound.py writes it, so otherwise the old ones are used.
 - Captions: 215 px letters need y >= 400 under the score bar; in rooms without a bar use y about 245.
+- Ep77 v2 (28 Dec 2026): rivals who laugh must be FAMOUS players, not invented fans ("Nhân vật càng nổi tiếng thì càng thu hút"). Search first for a true story: Haaland as Santa ("They struggle a bit, don't they?", 18 Dec 2026) replaced a made-up pub scene.
+- Every runner body needs one common shirt hem (prep2.py); a body that leans over its own thigh is closed by hand. Look at 2x stills of every kick at contact, +3 and +6 frames before the full export.
+- `creative_generate_image` with estimate_only and no aspect ratio showed 184 credits; the 3:2 picture cost 259. Estimate with the same settings that will be used.
