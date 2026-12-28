@@ -8,13 +8,15 @@ Z=1/.4655; J_={k:np.array(v)*Z for k,v in dict(pel=(268,282),neck=(268,146),sL=(
 B_=[('trunk','pel','neck'),('UL','sL','eL'),('UR','sR','eR'),('FL','eL','wL'),('FR','eR','wR'),('HL','wL','gL'),('HR','wR','gR'),('TL','hL','kL'),('TR','hR','kR'),('SL','kL','aL'),('SR','kR','aR'),('AL','aL','tL'),('AR','aR','tR')]
 R=lambda v,d:np.stack([v[...,0]*np.cos(np.radians(d))-v[...,1]*np.sin(np.radians(d)),v[...,0]*np.sin(np.radians(d))+v[...,1]*np.cos(np.radians(d))],-1)
 ang=lambda v:np.degrees(np.arctan2(v[1],v[0]))
-def one(a,e=5):
+def one(a,e=5,fill=False):
     """only the biggest piece: no crumbs of cut lines"""
-    k=np.ones((e,e),'u1'); n,lb,st,_=cv2.connectedComponentsWithStats(cv2.erode((a[...,3]>100).astype('u1'),k)); m=cv2.dilate((lb==1+int(st[1:,4].argmax())).astype('u1'),np.ones((e+4,e+4),'u1')); a=a.copy(); a[m==0]=0; return a
+    k=np.ones((e,e),'u1'); n,lb,st,_=cv2.connectedComponentsWithStats(cv2.erode((a[...,3]>100).astype('u1'),k)); m=cv2.dilate((lb==1+int(st[1:,4].argmax())).astype('u1'),np.ones((e+4,e+4),'u1')); a=a.copy(); a[m==0]=0
+    if fill: c,_=cv2.findContours((a[...,3]>100).astype('u1'),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); f=np.zeros(m.shape,'u1'); cv2.drawContours(f,c,-1,1,-1); h=(f>0)&(a[...,3]<250); h&=cv2.erode(f,np.ones((9,9),'u1'))>0; a[h]=(64,24,26,255)            # no holes: an open mouth is dark inside
+    return a
 class ThuMon:
     def __init__(s,a,heads,k=.42,g=9):
         """heads = {'L':(rgba,neck point), 'M':..., 'R':...}"""
-        s.k=k; a=one(a); heads={q:(one(h,9),p,z) for q,(h,p,z) in heads.items()}; s.H={q:(cv2.resize(h,None,fx=k*z,fy=k*z,interpolation=cv2.INTER_AREA),np.array(p)*k*z) for q,(h,p,z) in heads.items()}
+        s.k=k; a=one(a); heads={q:(one(h,9,True),p,z) for q,(h,p,z) in heads.items()}; s.H={q:(cv2.resize(h,None,fx=k*z,fy=k*z,interpolation=cv2.INTER_AREA),np.array(p)*k*z) for q,(h,p,z) in heads.items()}
         im=cv2.resize(a,None,fx=k,fy=k,interpolation=cv2.INTER_AREA); h,w=im.shape[:2]; p=8; im=cv2.copyMakeBorder(im,p,p,p,p,cv2.BORDER_CONSTANT,value=0); s.im=im.astype('u2'); s.im[...,:3]=s.im[...,:3]*s.im[...,3:]//255; s.im=s.im.astype('u1'); s.J={n:v*k+p for n,v in J_.items()}
         al=cv2.dilate(im[...,3],np.ones((5,5))); ys,xs=np.mgrid[0:h+2*p-g:g,0:w+2*p-g:g]; q=[(x,y) for x,y in zip(xs.ravel(),ys.ravel()) if al[y:y+g+1,x:x+g+1].any()]
         P=sorted({(x+dx,y+dy) for x,y in q for dx in(0,g) for dy in(0,g)}); I={v:i for i,v in enumerate(P)}; s.V=np.array(P,float)
@@ -43,6 +45,10 @@ class ThuMon:
         for t in s.T:
             P=O[t].astype('f4'); Q=V[t].astype('f4'); x0,y0=np.floor(P.min(0)).astype(int)-1; x1,y1=np.ceil(P.max(0)).astype(int)+2
             c=P.mean(0); e=P+(P-c)/np.maximum(1e-3,np.hypot(*(P-c).T))[:,None]*1.0; M=cv2.getAffineTransform(Q,P-np.float32([x0,y0])); q=cv2.warpAffine(pyr,M,(int(x1-x0),int(y1-y0)),flags=cv2.INTER_LINEAR); K=np.zeros(q.shape[:2],'u1'); cv2.fillConvexPoly(K,np.int32(np.round((e-[x0,y0])*16)),255,cv2.LINE_8,4); r=L[y0:y1,x0:x1]; k_=(K>0)&(q[...,3]>0); a=q[...,3:].astype('u2'); n=(q+(r*(255-a))//255).astype('u1'); r[k_]=np.where((r[...,3:]>250)&(a<250),r,n)[k_]
+        c=(nk-gr)*z+m; hd=.5*(bt+bt+g('h')); up=R(np.array([0.,-1.]),bt); u2=R(np.array([0.,-1.]),bt+g('h')); q=np.array([c-up*18*Z*sc,c+up*8*Z*sc,c+up*8*Z*sc+u2*34*Z*sc]); wd=68*Z*sc             # the neck: always under the head and inside the collar
+        N8=np.zeros(L.shape[:2],'u1'); N9=N8.copy(); ip=np.int32(np.round(q*16)); cv2.polylines(N8,[ip],False,255,max(2,int(round(wd))),cv2.LINE_AA,4); cv2.polylines(N9,[ip],False,255,max(1,int(round(wd-15*Z*sc*.6))),cv2.LINE_AA,4)
+        N8[(L[...,3]>200)&((np.stack(np.meshgrid(np.arange(2*m),np.arange(2*m)),-1)-c)@up<6*Z*sc)]=0; N9=np.minimum(N9,N8)                                                                            # the shirt stays in front of it
+        for K8,col in ((N8,(17,15,19)),(N9,(214,150,116))): k8=K8[...,None]/255.; L[:]=(np.dstack([np.full(K8.shape+(3,),col,'u1'),np.full(K8.shape,255,'u1')])*k8+L*(1-k8)).astype('u1')
         head(); xx,yy=int(round(x))-m,int(round(y))-m; h_,w_=F.shape[:2]; a0,b0,a1,b1=max(0,xx),max(0,yy),min(w_,xx+2*m),min(h_,yy+2*m)
         if a1>a0 and b1>b0: l=L[b0-yy:b1-yy,a0-xx:a1-xx]; r=F[b0:b1,a0:a1]; r[:]=np.minimum(255,l[...,:3]+(r*(255-l[...,3:].astype('u2'))+127)//255).astype('u1')
 def chuoi(K,t):
