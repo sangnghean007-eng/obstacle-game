@@ -56,3 +56,12 @@ Example: `pha-chay.py` (tracking camera, scrolling pitch, dribble, cross, volley
 `('toc', giây)` trong nguoi.py: nước rút theo số đo thật (nguồn ghi trong file). Mẫu: bung-toc.py. Từ 28/12, 1 mét = 1904 đơn vị vẽ (nhân vật cao đúng 1,80 m); trước đó người bị vẽ to gấp rưỡi nên chạy trông chậm. tran-fulham.py bản 6 còn theo cỡ cũ, phải dựng lại.
 
 Mẫu cảnh mới nhất: `pha-ronaldo.py` (sân đúng kích thước, máy quay góc thật, khung thành và lưới dựng trong không gian, mọi người bứt tốc; `sut=` cho cú sút toàn thân, `toc=[(giây, m/s)]` cho tốc độ từng lúc).
+
+## Kho động tác thật (dokhop/that/)
+11 động tác của 11 cầu thủ khác nhau, đo từ phim truyền hình trận Brazil - Đức 2014 (FIFA). Không ai trong số này là Rooney hay Ronaldo.
+- `python3 dokhop/that.py` liệt kê: tên, số giây, tốc độ, chân trượt, làm gì, người nào, phút nào.
+- Trong cảnh: `sys.path.append(K+'/dokhop'); from that import that; Nguoi('brown-fulham',[that('duoi-ve-1'),('toc',2,{})])`. Hai người trong một cảnh không dùng chung một động tác.
+- Thêm một người: `python3 dokhop/do.py clip.mp4 x.npz giây số-giây`, `python3 dokhop/lai.py x.npz` (xem ai rõ: ngang trên .95, diem trên .5), rồi `python3 dokhop/that.py add ten x.npz số-người từ đến "làm gì" "ai, trận, phút"`. Chân trượt trên 14 mm thì cắt bớt đầu hoặc cuối.
+- So sánh người thật và hoạt hình: muc-luc/kho-dong-tac-that.mp4 (chỉ xem nội bộ, không đưa vào phim).
+- CHƯA CÓ: tạt, sút, thủ môn bay, ăn mừng. Cận cảnh trên cỏ trơn (ít điểm bám cho máy quay) đo sai tốc độ, đừng dùng.
+- `KHONG_CHU=1 python3 pha-ronaldo.py out.mp4` dựng pha bóng không chữ.

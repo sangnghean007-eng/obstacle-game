@@ -32,6 +32,13 @@ def bang(D,i,cao=1.80):
     for a in C: C[a]=C[a]-360*np.round(np.median(C[a])/360)
     v=np.hypot(*V.T); on={s:(g[s]<np.maximum(.42*v,.7)) for s in 'RL'}; low={s:Z[:,15+o,1] for s,o in ((R,1),(L,0))}
     both=on['R']&on['L']&(v>4); on['R']&=~(both&(low['R']<low['L'])); on['L']&=~(both&(low['L']<=low['R']))
+    for q in 'RL':                                                                                     # what no leg or elbow can do is a misread joint
+        C[q+'S']=C[q+'T']-np.clip(C[q+'T']-C[q+'S'],2,148); C[q+'O']=C[q+'U']+np.clip(C[q+'O']-C[q+'U'],5,140); C[q+'T']=np.clip(C[q+'T'],-50,115); C[q+'S']=np.clip(C[q+'S'],-140,80)
+    for s in 'RL':                                                                                     # a foot can stay down only while the body passes over it, about a metre
+        e=np.flatnonzero(np.diff(np.r_[0,on[s].astype(int),0]))
+        for a,b in zip(e[::2],e[1::2]):
+            most=max(2,int(round(1.0/max(v[a:b].mean(),.1)*fps)))
+            if b-a>most: m=a+(b-a-most)//2; on[s][a:b]=False; on[s][m:m+most]=True
     from nguoi import IX; t=np.arange(len(K))/fps; T=np.arange(0,t[-1],1/60); M=np.zeros((len(T),len(IX)),'f4')
     from scipy.interpolate import CubicSpline
     for a in C: M[:,IX[a]]=CubicSpline(t,C[a])(T)

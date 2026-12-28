@@ -102,6 +102,7 @@ def B(t):
     if not inn and t>=TB-.45: ball()
     return F
 WORDS=[(.05,KR-.2,'ROONEY, FLAT OUT',118,WH),(KR-.05,CUT-.03,'HE CROSSES IT!',132,WH),(CUT+.12,KV-.06,"WHO'S GOT RONALDO?",102,YE),(NET+.02,END,'GOAL!',300,YE)]
+if os.environ.get('KHONG_CHU'): WORDS=[]                                                                # for a film with its own captions
 def film(i):
     t=i/FPS-COV
     if t<-1e-6: F=B(KV); word(F,9,"WHO'S GOT",150,WH,180); word(F,9,'RONALDO?',190,YE,345); return F.tobytes()
