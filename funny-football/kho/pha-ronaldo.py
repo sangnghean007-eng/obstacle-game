@@ -25,12 +25,12 @@ def A(t):
 # ---------- 2: the far post, a pitch in metres: x along (0 = goal line, he runs towards it), y across (30.3 and 37.7 = the posts, 68 = Rooney's touchline)
 KV0=KR+1.72                                                                    # a cross of some 38 m needs about 1.7 s
 T0=CUT-.25; ron=Nguoi('ronaldo-fulham-2006',[('toc',4.4,dict(toc=[(0,8.8),(KV0-T0-.25,8.8),(KV0-T0,7.4),(KV0-T0+.32,4.3),(KV0-T0+.65,2.3),(KV0-T0+1.0,1.6),(4.4,1.5)],sut=KV0-T0))],x0=0,seed=35,arm=[('R',[(0,0,-20,0),(KV0-T0+.44,0,40,60),(KV0-T0+.74,1,128,150),(9,1,136,160)]),('L',[(0,0,20,40),(KV0-T0+.40,0,40,60),(KV0-T0+.70,1,118,146),(9,1,124,150)])]); KV=ron.sut_+T0; NET=KV+.27; END=KV+1.45
-pea=Nguoi('pearce-fulham-19',[('toc',4.4,dict(toc=[(0,5.6),(.8,7.0),(KV-T0+.1,6.6),(KV-T0+.7,3.),(KV-T0+1.4,1.5),(4.4,1.3)],pha=.2))],x0=0,seed=71,arm=[(q,[(0,0,20,60),(KV0-T0+.62,0,30,70),(KV0-T0+.98,1,a,b),(9,1,a+4,b+3)]) for q,a,b in(('R',96,208),('L',120,192))],lung=[(0,0),(KV0-T0+.6,0),(KV0-T0+1.1,9),(9,10)]); que=Nguoi('queudrue-fulham-4',[('toc',4.4,dict(toc=[(0,6.2),(.7,7.6),(KV-T0+.1,7.),(KV-T0+.6,3.),(KV-T0+1.3,1.7),(4.4,1.6)],pha=.65))],x0=0,seed=9)
+pea=Nguoi('pearce-fulham-19',[('toc',4.4,dict(toc=[(0,5.6),(.8,7.0),(KV-T0+.1,6.6),(KV-T0+.7,3.),(KV-T0+1.4,1.5),(4.4,1.3)],pha=.2))],x0=0,seed=71,arm=[(q,[(0,0,20,60),(KV0-T0+.62,0,30,70),(KV0-T0+.98,1,a,b),(9,1,a+4,b+3)]) for q,a,b in(('R',96,208),('L',48,150))],lung=[(0,0),(KV0-T0+.6,0),(KV0-T0+1.1,9),(9,10)]); que=Nguoi('queudrue-fulham-4',[('toc',4.4,dict(toc=[(0,6.2),(.7,7.6),(KV-T0+.1,7.),(KV-T0+.6,3.),(KV-T0+1.3,1.7),(4.4,1.6)],pha=.65))],x0=0,seed=9)
 sx=-5.6; pl=lambda m,xe,ta:xe-float(m._i(m.x,ta-T0)); RX=sx-(ron.toe('R',KV-T0)[0]); PX=pl(pea,-6.9,KV); QX=pl(que,-8.3,KV)
 RY=lambda x:mix(27.6,29.4,ss(-17,-6,x))-1.3*ss(-4.6,-1.6,x); PY=lambda x:mix(31.6,33.2,ss(-16,-3,x)); QY=lambda x:mix(30.0,31.0,ss(-18,-4,x))
 CX,CY,HC=-12.2,3.,2.0
 tt=np.arange(T0-.3,END+.4,1/120); xr=np.array([RX+float(ron._i(ron.x,t-T0)) for t in tt]); xp=np.array([PX+float(pea._i(pea.x,t-T0)) for t in tt])
-tx=np.interp(tt,[CUT,KV-.75,KV-.2,KV+.25,END],[0,.35,.62,1,1]); ax=smooth(xp*(1-tx)+tx*np.interp(tt,[KV-.75,KV-.2,KV+.0,KV+.20,KV+.34,END],[-9.7,-6.1,-4.95,-2.9,-1.75,-1.5])+np.interp(tt,[CUT,KV-.5],[.35,0]),30); ay=np.interp(tt,[CUT,KV,END],[30.,30.,32.]); psi=smooth(np.arctan2(ax-CX,ay-CY),20); fo=smooth(np.interp(tt,[CUT,KV-.62,KV-.22,KV+.03,KV+.30,END],[9400,9600,14300,14600,7300,8300]),16)
+tx=np.interp(tt,[CUT,KV-.75,KV-.2,KV+.25,END],[0,.35,.62,1,1]); ax=smooth(xp*(1-tx)+tx*np.interp(tt,[KV-.75,KV-.2,KV+.0,KV+.20,KV+.34,END],[-9.7,-6.1,-4.8,-2.0,-1.55,-1.45])+np.interp(tt,[CUT,KV-.5],[.35,0]),30); ay=np.interp(tt,[CUT,KV,END],[30.,30.,32.]); psi=smooth(np.arctan2(ax-CX,ay-CY),20); fo=smooth(np.interp(tt,[CUT,KV-.62,KV-.22,KV+.03,KV+.30,END],[9400,9600,14300,14600,7300,8300]),16)
 class Cam:
     def __init__(s,t):
         s.p=float(np.interp(t,tt,psi)); s.f=float(np.interp(t,tt,fo)); s.c,s.n=np.cos(s.p),np.sin(s.p); s.hz=1490-HC*s.f/26.5         # the lens tilts so that the feet stay in place when it zooms
@@ -55,7 +55,7 @@ def goal(F,C,t,part):
     """posts, bar and net as they stand in space; the net gives where the ball hits it. part 0: net and far post, 1: near post and bar"""
     k=float(np.exp(-3.2*(t-NET))*np.sin(min(np.pi/2,(t-NET)/.05))*np.cos(max(0,t-NET-.05)*12)) if t>NET else 0.
     def pt(x,y,h,k=k):
-        x,y,h=np.broadcast_arrays(np.asarray(x,float),y,h); g=np.exp(-((x-HIT[0])**2+(y-HIT[1])**2+(h-HIT[2])**2)/.45)*k*.65; return np.stack(C(x+g*.75,y+g*.2,h+g*.55)[:2],-1)
+        x,y,h=np.broadcast_arrays(np.asarray(x,float),y,h); g=np.exp(-((x-HIT[0])**2+(y-HIT[1])**2+(h-HIT[2])**2)/.85)*k*.95; return np.stack(C(x+g*.75,y+g*.2,h+g*.55)[:2],-1)
     def ln(P,c,w): cv2.polylines(F,[np.int32(np.clip(P,-9e3,9e3)*16)],False,c,max(1,int(round(w))),cv2.LINE_AA,4)
     y0,y1,Hb=30.34,37.66,2.44; s=np.linspace(0,1,14); z=C(0,34,1)[2]
     if part==0:
@@ -70,13 +70,13 @@ def goal(F,C,t,part):
         for c,r in(((17,15,19),w*z+7),((250,250,250),w*z)): ln(p,c,r)
     if part==0: bar((0,y1,np.linspace(0,Hb,3)))
     else: bar((0,np.linspace(y0,y1,5),Hb)); bar((0,y0,np.linspace(0,Hb,3)))
-BX=RX+ron.toe('R',KV-T0)[0]+.10; hk=max(RB,ron.toe('R',KV-T0)[1]+.14); BY=float(RY(RX+float(ron._i(ron.x,KV-T0))))-.02; HIT=np.array([.75,32.6,2.36]); TB=KV-.11
+BX=RX+ron.toe('R',KV-T0)[0]+.10; hk=max(RB,ron.toe('R',KV-T0)[1]+.14); BY=float(RY(RX+float(ron._i(ron.x,KV-T0))))-.02; HIT=np.array([.70,34.5,2.36]); TB=KV-.11
 K3=np.array([kx-rx[0]-26.,65.,.3]); K3[0]=-19.
 def fly(t):
     if t<TB: q=(t-KR)/(TB-KR); T=TB-KR; return np.array([mix(K3[0],BX+.26,q),mix(K3[1],BY+.55,q),RB+4.9*T*T*q*(1-q)])
     if t<KV: q=(t-TB)/(KV-TB); return np.array([mix(BX+.26,BX,q),mix(BY+.55,BY,q),mix(RB,hk,q)])
     if t<NET: q=(t-KV)/(NET-KV); P=np.array([BX,BY,hk]); return P+(HIT-P)*q+np.array([0,0,.10*np.sin(np.pi*q)])
-    w=t-NET; g=.5*9.8*w*w*.8; h=HIT[2]-g; h=h if h>RB else RB+.22*abs(np.sin(6*(w-.7)))*np.exp(-3*(w-.7)); return np.array([HIT[0]+.35*np.sin(min(w*14,np.pi/2))*np.exp(-4*w)+.45*min(w,1),HIT[1]-1.5*ez(0,1.,w),h])
+    w=t-NET; g=.5*9.8*w*w*.8; h=HIT[2]-g; h=h if h>RB else RB+.22*abs(np.sin(6*(w-.7)))*np.exp(-3*(w-.7)); return np.array([HIT[0]+.35*np.sin(min(w*14,np.pi/2))*np.exp(-4*w)+.30*min(w,1),HIT[1]+1.15*ez(.1,1.,w),h])
 def eyes(m,x0,yf,turn):
     def f(c):
         t=c+T0; b=np.array(fly(max(t,CUT))); hx=x0+float(m._i(m.x,c)); hy=float(yf(hx)); d=np.hypot(b[0]-hx,b[1]-hy); return float(np.interp(t,*zip(*turn))),float(np.clip(np.degrees(np.arctan2(1.65-b[2],max(d,1.))),-30,28))
