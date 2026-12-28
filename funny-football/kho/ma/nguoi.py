@@ -2,7 +2,7 @@
 with his own height, pace and habits; his foot stays exactly where it touched the grass.
   A = Nguoi('rooney-mu-8', [('chay',2.8),('10_03',.2,2.2,1.2)], x0=0.)      A.at(t) -> pose, metres;  A.draw(F,cam,t)
 A piece of the plan is ('chay', seconds) = his own run, or (take, from, to, rate) = that stretch of a take, to = None: to its end."""
-import os,numpy as np; from eng import draw,ss; import roi
+import os,cv2,numpy as np; from eng import draw,ss; import roi
 from khau import khau,To,bend,kiem_khop; from roi import r2,J,UP,THI,SHR,SHL,shadow
 K=os.path.dirname(os.path.abspath(__file__)); TAKE=np.load(K+'/chay-that.npz'); FPS=60
 AN=['trunk','head','RT','RS','RF','LT','LS','LF','RU','RO','LU','LO','tw','ptw','y','v','CR','CL']; IX={k:i for i,k in enumerate(AN)}
@@ -55,7 +55,7 @@ def buoc_toc(who,sec,seed=0,pha=0.,toc=None,sut=None,**kw):
         def key(nm,K): K=CubicSpline(*zip(*K))(np.clip(d,K[0][0],K[-1][0])); M[:,ra[nm]]=M[:,ra[nm]]*(1-w)+K*w; return K
         T=key('RT',[(-.30,-24),(-.20,-36),(-.12,-33),(-.05,2),(0,27),(.06,50),(.14,70),(.24,58),(.46,20)]); K=CubicSpline([-.30,-.20,-.12,-.05,0,.06,.14,.24,.46],[60,84,116,84,24,3,6,34,60])(np.clip(d,-.3,.46)); M[:,ra['RS']]=M[:,ra['RS']]*(1-w)+(T-np.maximum(K,2))*w; M[:,ra['CR']]*=(w<.3)
         M[:,ra['RF']]=M[:,ra['RF']]*(1-w)+w*np.interp(d,[-.2,-.1,0,.1,.3],[80,70,34,8,-8])
-        for nm,K in (('LU',[(-.30,-20),(-.16,-52),(-.04,14),(.06,66),(.16,78),(.30,40),(.46,0)]),('LO',[(-.30,20),(-.16,-20),(-.04,40),(.06,92),(.16,112),(.30,92),(.46,70)]),('RU',[(-.30,20),(-.14,58),(0,-10),(.08,-66),(.18,-84),(.32,-46),(.46,0)]),('RO',[(-.30,80),(-.14,96),(0,20),(.08,-40),(.18,-58),(.32,6),(.46,60)]),('trunk',[(-.30,14),(-.14,4),(0,3),(.08,8),(.18,18),(.46,14)]),('tw',[(-.30,8),(-.14,-15),(0,2),(.10,15),(.24,12),(.46,0)]),('head',[(-.30,8),(-.1,20),(.06,18),(.2,2),(.46,0)])): key(nm,K)
+        for nm,K in (('LU',[(-.30,-20),(-.16,-52),(-.04,40),(.06,84),(.16,78),(.30,40),(.46,0)]),('LO',[(-.30,20),(-.16,-20),(-.04,58),(.06,104),(.16,112),(.30,92),(.46,70)]),('RU',[(-.30,20),(-.14,58),(0,-10),(.08,-66),(.18,-84),(.32,-46),(.46,0)]),('RO',[(-.30,80),(-.14,96),(0,20),(.08,-40),(.18,-58),(.32,6),(.46,60)]),('trunk',[(-.30,16),(-.14,9),(0,15),(.08,19),(.18,24),(.46,14)]),('tw',[(-.30,8),(-.14,-15),(0,2),(.10,15),(.24,12),(.46,0)]),('head',[(-.30,8),(-.1,20),(.06,18),(.2,2),(.46,0)])): key(nm,K)
     return M
 class Nguoi:
     def __init__(s,who,plan,x0=0.,seed=0,start=0,arm=None,nhip=None,dau=None,lung=None,sut=1.,nhin=None):
@@ -169,7 +169,14 @@ class Nguoi:
         else:
             mo=int(np.clip(round(5*(.74+.26*np.sin(T['ph']*2*np.pi*.5))),1,5)) if to and 'mo1' in P else 0; put(f'mo{mo}' if mo else 'head',o+z*r2(J['neck'],g)+(z*np.array([0,16*np.cos(4*np.pi*T['ph']-1.9)]) if to else 0),-T['head']*.9)
         put('trunk',o,g,tx,hem); L.part(); h=arm('RU','RF','R'); L.join(h,215 if not to else 215-85*float(ss(3,-9,T['tw'])))
-        if 'ten' in P and not (to and T['tw']<-3): put('ten',o,g,tx,hem)                                                          # the name on the back stays readable where the sleeve melts in
+        if 'ten' in P:
+            if not to: put('ten',o,g,tx,hem)
+            else:                                                                                     # where the sleeve melts into the back the letters go on over it; under the drawn edge of the arm they are hidden
+                B=L.L; L.L=np.zeros_like(B); put('ten',o,g,tx,hem); N=L.L; L.L=B; c=P['trunk'][0].m[2]; q=c[c.shape[0]//2-20:c.shape[0]//2+60,20:60].reshape(-1,4); q=q[q[:,3]>250][:,:3]; f=np.median(q,0) if len(q) else np.array([200,30,38])
+                yx=np.where(N[...,3]>0)
+                if len(yx[0]):
+                    y0,y1,x0,x1=yx[0].min(),yx[0].max()+1,yx[1].min(),yx[1].max()+1; b=B[y0:y1,x0:x1]; n=N[y0:y1,x0:x1]; Y_,X_=np.ogrid[y0:y1,x0:x1]; d=np.hypot(X_+L.x0-h[0],Y_+L.y0-h[1])/z; r=215-85*float(ss(3,-9,T['tw'])); ok=(np.abs(b[...,:3].astype(int)-f).sum(-1)<120)&(d<r*1.25)
+                    ok=cv2.GaussianBlur(cv2.morphologyEx(ok.astype('u1'),cv2.MORPH_OPEN,np.ones((3,3),'u1')).astype('f4'),(3,3),0)[...,None]; b[:]=np.clip(n*ok+b*(1-ok*n[...,3:]/255.),0,255).astype('u1')                                                          # the name on the back stays readable where the sleeve melts in
         L.ink()
 def giong_nhau(L,t0=0,t1=None):
     """how alike two men move, the best match over half a second earlier or later: a copied movement gives 1.00, also when the copies start at different moments"""

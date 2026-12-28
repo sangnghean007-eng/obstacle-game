@@ -24,37 +24,37 @@ def A(t):
     return F
 # ---------- 2: the far post, a pitch in metres: x along (0 = goal line, he runs towards it), y across (30.3 and 37.7 = the posts, 68 = Rooney's touchline)
 KV0=KR+1.72                                                                    # a cross of some 38 m needs about 1.7 s
-T0=CUT-.25; ron=Nguoi('ronaldo-fulham-2006',[('toc',4.4,dict(toc=[(0,8.8),(KV0-T0-.25,8.8),(KV0-T0,7.4),(KV0-T0+.45,3.9),(KV0-T0+1.0,2.2),(4.4,2.)],sut=KV0-T0))],x0=0,seed=35,arm=[('R',[(0,0,-20,0),(KV0-T0+.44,0,40,60),(KV0-T0+.74,1,128,150),(9,1,136,160)]),('L',[(0,0,20,40),(KV0-T0+.40,0,40,60),(KV0-T0+.70,1,118,146),(9,1,124,150)])]); KV=ron.sut_+T0; NET=KV+.27; END=KV+1.45
-pea=Nguoi('pearce-fulham-19',[('toc',4.4,dict(toc=[(0,5.6),(.8,7.0),(KV-T0+.1,6.6),(KV-T0+.7,3.),(KV-T0+1.4,1.5),(4.4,1.3)],pha=.2))],x0=0,seed=71,arm=[(q,[(0,0,20,60),(KV0-T0+.62,0,30,70),(KV0-T0+.98,1,a,b),(9,1,a+4,b+3)]) for q,a,b in(('R',96,208),('L',104,214))],lung=[(0,0),(KV0-T0+.6,0),(KV0-T0+1.1,9),(9,10)]); que=Nguoi('queudrue-fulham-4',[('toc',4.4,dict(toc=[(0,6.2),(.7,7.6),(KV-T0+.1,7.),(KV-T0+.6,3.),(KV-T0+1.3,1.7),(4.4,1.6)],pha=.65))],x0=0,seed=9)
-sx=-5.6; pl=lambda m,xe,ta:xe-float(m._i(m.x,ta-T0)); RX=sx-(ron.toe('R',KV-T0)[0]); PX=pl(pea,-6.5,KV); QX=pl(que,-7.9,KV)
+T0=CUT-.25; ron=Nguoi('ronaldo-fulham-2006',[('toc',4.4,dict(toc=[(0,8.8),(KV0-T0-.25,8.8),(KV0-T0,7.4),(KV0-T0+.32,4.3),(KV0-T0+.65,2.3),(KV0-T0+1.0,1.6),(4.4,1.5)],sut=KV0-T0))],x0=0,seed=35,arm=[('R',[(0,0,-20,0),(KV0-T0+.44,0,40,60),(KV0-T0+.74,1,128,150),(9,1,136,160)]),('L',[(0,0,20,40),(KV0-T0+.40,0,40,60),(KV0-T0+.70,1,118,146),(9,1,124,150)])]); KV=ron.sut_+T0; NET=KV+.27; END=KV+1.45
+pea=Nguoi('pearce-fulham-19',[('toc',4.4,dict(toc=[(0,5.6),(.8,7.0),(KV-T0+.1,6.6),(KV-T0+.7,3.),(KV-T0+1.4,1.5),(4.4,1.3)],pha=.2))],x0=0,seed=71,arm=[(q,[(0,0,20,60),(KV0-T0+.62,0,30,70),(KV0-T0+.98,1,a,b),(9,1,a+4,b+3)]) for q,a,b in(('R',96,208),('L',120,192))],lung=[(0,0),(KV0-T0+.6,0),(KV0-T0+1.1,9),(9,10)]); que=Nguoi('queudrue-fulham-4',[('toc',4.4,dict(toc=[(0,6.2),(.7,7.6),(KV-T0+.1,7.),(KV-T0+.6,3.),(KV-T0+1.3,1.7),(4.4,1.6)],pha=.65))],x0=0,seed=9)
+sx=-5.6; pl=lambda m,xe,ta:xe-float(m._i(m.x,ta-T0)); RX=sx-(ron.toe('R',KV-T0)[0]); PX=pl(pea,-6.9,KV); QX=pl(que,-8.3,KV)
 RY=lambda x:mix(27.6,29.4,ss(-17,-6,x))-1.3*ss(-4.6,-1.6,x); PY=lambda x:mix(31.6,33.2,ss(-16,-3,x)); QY=lambda x:mix(30.0,31.0,ss(-18,-4,x))
-CX,CY,HC=-12.2,3.,2.0; HZ=1010
+CX,CY,HC=-12.2,3.,2.0
 tt=np.arange(T0-.3,END+.4,1/120); xr=np.array([RX+float(ron._i(ron.x,t-T0)) for t in tt]); xp=np.array([PX+float(pea._i(pea.x,t-T0)) for t in tt])
-tx=np.interp(tt,[CUT,KV-.75,KV-.2,KV+.25,END],[0,.35,.62,1,1]); ax=smooth(xp*(1-tx)+tx*np.interp(tt,[KV-.75,KV-.2,KV+.05,KV+.38,END],[-10.6,-6.4,-4.7,-1.9,-1.75])+np.interp(tt,[CUT,KV-.5],[.35,0]),30); ay=np.interp(tt,[CUT,KV,END],[30.,30.,32.]); psi=smooth(np.arctan2(ax-CX,ay-CY),20); fo=smooth(np.interp(tt,[CUT,KV-.5,KV+.05,KV+.4,END],[8300,8300,8200,6900,7900]),40)
+tx=np.interp(tt,[CUT,KV-.75,KV-.2,KV+.25,END],[0,.35,.62,1,1]); ax=smooth(xp*(1-tx)+tx*np.interp(tt,[KV-.75,KV-.2,KV+.0,KV+.20,KV+.34,END],[-9.7,-6.1,-4.95,-2.9,-1.75,-1.5])+np.interp(tt,[CUT,KV-.5],[.35,0]),30); ay=np.interp(tt,[CUT,KV,END],[30.,30.,32.]); psi=smooth(np.arctan2(ax-CX,ay-CY),20); fo=smooth(np.interp(tt,[CUT,KV-.62,KV-.22,KV+.03,KV+.30,END],[9400,9600,14300,14600,7300,8300]),16)
 class Cam:
     def __init__(s,t):
-        s.p=float(np.interp(t,tt,psi)); s.f=float(np.interp(t,tt,fo)); s.c,s.n=np.cos(s.p),np.sin(s.p)
+        s.p=float(np.interp(t,tt,psi)); s.f=float(np.interp(t,tt,fo)); s.c,s.n=np.cos(s.p),np.sin(s.p); s.hz=1490-HC*s.f/26.5         # the lens tilts so that the feet stay in place when it zooms
     def __call__(s,x,y,h):
-        dx,dy=x-CX,y-CY; z=np.maximum(dx*s.n+dy*s.c,.3); u=dx*s.c-dy*s.n; return 540+s.f*u/z,HZ+s.f*(HC-h)/z,s.f/z
+        dx,dy=x-CX,y-CY; z=np.maximum(dx*s.n+dy*s.c,.3); u=dx*s.c-dy*s.n; return 540+s.f*u/z,s.hz+s.f*(HC-h)/z,s.f/z
 LINES=[(0,0,0,68),(-5.5,24.84,-5.5,43.16),(-5.5,24.84,0,24.84),(-5.5,43.16,0,43.16),(-16.5,13.84,-16.5,54.16),(-16.5,13.84,0,13.84),(-16.5,54.16,0,54.16),(-105,68,0,68)]
 def ground(C):
     F=np.zeros((H,W,3),'u1'); u=(np.arange(W,dtype='f4')-540)/C.f; rx,ry=C.c*u+C.n,-C.n*u+C.c                     # the ray of each column
     ds=(74.-CY)/ry; de=np.where(rx>1e-3,(6.5-CX)/np.maximum(rx,1e-3),1e9); end=de<ds; d=np.minimum(ds,de); L=np.where(end,(68-(CY+ry*d)),CX+rx*d+3)  # far boards or the boards behind the goal; L = metres along them
-    A=once('g1',B1.grass); n=A.shape[0]; y0=HZ+20; Y=np.arange(y0,H,dtype='f4')+.5; z=HC*C.f/(Y-HZ); X=CX+z[:,None]*rx[None]; Q=CY+z[:,None]*ry[None]; sc=n/11
+    A=once('g1',B1.grass); n=A.shape[0]; y0=max(0,int(C.hz+HC*C.f/80)); Y=np.arange(y0,H,dtype='f4')+.5; z=HC*C.f/(Y-C.hz); X=CX+z[:,None]*rx[None]; Q=CY+z[:,None]*ry[None]; sc=n/11
     g=cv2.remap(A,np.mod(X*sc,n).astype('f4'),np.mod(Q*sc*.9,n).astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP); st=np.where((np.mod(X,11)<5.5)[...,None],np.uint8([126,172,62]),np.uint8([110,155,50])); w=np.clip((C.f/z-95)/70,0,1)[:,None,None]; F[y0:]=(g*w+st*(1-w)).astype('u1')
     for x1,y1,x2,y2 in LINES:                                                                     # painted lines, 12 cm
         q=np.linspace(0,1,160); a=np.array([x1,y1])+(np.array([x2,y2])-[x1,y1])*q[:,None]; v=np.array([y1-y2,x2-x1])/np.hypot(x2-x1,y2-y1)*.06; dz=(a[:,0]-CX)*C.n+(a[:,1]-CY)*C.c; a=a[dz>4]
         if len(a)>1: p=[np.stack(C(b[:,0],b[:,1],0)[:2],1) for b in(a+v,a-v)]; cv2.fillPoly(F,[np.int32(np.clip(np.vstack([p[0],p[1][::-1]]),-9e3,9e3)*16)],(240,244,236),cv2.LINE_AA,4)
-    S,N,bd=once('cr',B1.crowd),None,once('bd',B1.boards); h,wS=S.shape[:2]; pm=C.f/d; yb=HZ+HC*pm; yt=HZ+(HC-.95)*pm; yy=np.arange(0,int(yb.max())+2,dtype='f4')[:,None]; hm=HC-(yy-HZ)/pm[None]        # hm = height in metres on the wall
+    S,N,bd=once('cr',B1.crowd),None,once('bd',B1.boards); h,wS=S.shape[:2]; pm=C.f/d; yb=C.hz+HC*pm; yt=C.hz+(HC-.95)*pm; yy=np.arange(0,int(yb.max())+2,dtype='f4')[:,None]; hm=HC-(yy-C.hz)/pm[None]        # hm = height in metres on the wall
     pS=100.; row=h-32*3-(hm-1.1)*pS*1.; col=np.mod(L*pS+4000,wS)[None]; t=C.t
-    def fl(): r=np.random.default_rng(4); return [cv2.resize(r.uniform(-1,1,(int(h/50),int(wS/50))).astype('f4'),(wS,h),interpolation=cv2.INTER_CUBIC) for _ in range(3)]
+    def fl(): r=np.random.default_rng(4); return [(lambda a:np.hstack([a,a[:,::-1]])[:,:wS])(q) for q in [cv2.resize(r.uniform(-1,1,(int(h/50),int(wS/100))).astype('f4'),(wS//2+1,h),interpolation=cv2.INTER_CUBIC) for _ in range(3)]]
     f=once('fl',fl); ri=np.clip(row,0,h-1).astype(int); ci=np.broadcast_to(col,row.shape).astype(int)%wS; k=ez(NET,NET+.25,t); dy=(f[0][ri,ci]*np.sin(6.2*t)+f[1][ri,ci]*np.sin(8.3*t+1)+.7*f[2][ri,ci]*np.sin(4.7*t+2))*7-k*(9*abs(np.sin(8*t))+7*f[1][ri,ci]*np.sin(11*t))*np.clip((hm-3.)/2,0,1)
     c=cv2.remap(S,np.broadcast_to(col,row.shape).astype('f4'),np.clip(row-dy,0,h-1).astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
     bh,bw=bd.shape[:2]; pb=bh/.95; bcol=np.broadcast_to(np.mod(L*pb,bw)[None],row.shape).astype('f4'); brow=(.95-hm)*pb; b=cv2.remap(bd,bcol,np.clip(brow,0,bh-1).astype('f4'),cv2.INTER_AREA if 0 else cv2.INTER_LINEAR); m=(hm<=.95)[...,None]; c=np.where(m,b,np.where((hm<1.25)[...,None],np.uint8([58,60,66]),c)); keep=(yy<yb[None])[...,None]; q=F[:len(yy)]; q[:]=np.where(keep,c,q); return F
 def goal(F,C,t,part):
     """posts, bar and net as they stand in space; the net gives where the ball hits it. part 0: net and far post, 1: near post and bar"""
     k=float(np.exp(-3.2*(t-NET))*np.sin(min(np.pi/2,(t-NET)/.05))*np.cos(max(0,t-NET-.05)*12)) if t>NET else 0.
-    def pt(x,y,h):
+    def pt(x,y,h,k=k):
         x,y,h=np.broadcast_arrays(np.asarray(x,float),y,h); g=np.exp(-((x-HIT[0])**2+(y-HIT[1])**2+(h-HIT[2])**2)/.45)*k*.65; return np.stack(C(x+g*.75,y+g*.2,h+g*.55)[:2],-1)
     def ln(P,c,w): cv2.polylines(F,[np.int32(np.clip(P,-9e3,9e3)*16)],False,c,max(1,int(round(w))),cv2.LINE_AA,4)
     y0,y1,Hb=30.34,37.66,2.44; s=np.linspace(0,1,14); z=C(0,34,1)[2]
@@ -66,17 +66,17 @@ def goal(F,C,t,part):
             for x in np.arange(.15,1.8,.24): top_=Hb if x<1.1 else Hb*(1-(x-1.1)/.7); ln(pt(x,y,np.linspace(0,top_,8)),N,1.4)
             for h in np.arange(.24,Hb,.244): x_=1.1+.7*(1-h/Hb); ln(pt(np.linspace(0,x_,8),y,h),N,1.4)
     def bar(P,w=.12):
-        p=pt(*P); 
+        p=pt(*P,0.); 
         for c,r in(((17,15,19),w*z+7),((250,250,250),w*z)): ln(p,c,r)
     if part==0: bar((0,y1,np.linspace(0,Hb,3)))
     else: bar((0,np.linspace(y0,y1,5),Hb)); bar((0,y0,np.linspace(0,Hb,3)))
 BX=RX+ron.toe('R',KV-T0)[0]+.10; hk=max(RB,ron.toe('R',KV-T0)[1]+.14); BY=float(RY(RX+float(ron._i(ron.x,KV-T0))))-.02; HIT=np.array([.75,32.6,2.36]); TB=KV-.11
 K3=np.array([kx-rx[0]-26.,65.,.3]); K3[0]=-19.
 def fly(t):
-    if t<TB: q=(t-KR)/(TB-KR); T=TB-KR; return np.array([mix(K3[0],BX-.55,q),mix(K3[1],BY,q),RB+4.9*T*T*q*(1-q)])
-    if t<KV: q=(t-TB)/(KV-TB); return np.array([mix(BX-.55,BX,q),BY,mix(RB,hk,q)])
+    if t<TB: q=(t-KR)/(TB-KR); T=TB-KR; return np.array([mix(K3[0],BX+.26,q),mix(K3[1],BY+.55,q),RB+4.9*T*T*q*(1-q)])
+    if t<KV: q=(t-TB)/(KV-TB); return np.array([mix(BX+.26,BX,q),mix(BY+.55,BY,q),mix(RB,hk,q)])
     if t<NET: q=(t-KV)/(NET-KV); P=np.array([BX,BY,hk]); return P+(HIT-P)*q+np.array([0,0,.10*np.sin(np.pi*q)])
-    w=t-NET; g=.5*9.8*w*w*.8; h=HIT[2]-g; h=h if h>RB else RB+.22*abs(np.sin(6*(w-.7)))*np.exp(-3*(w-.7)); return np.array([HIT[0]+.35*np.sin(min(w*14,np.pi/2))*np.exp(-4*w)+.1,HIT[1]+.25*min(w,1),h])
+    w=t-NET; g=.5*9.8*w*w*.8; h=HIT[2]-g; h=h if h>RB else RB+.22*abs(np.sin(6*(w-.7)))*np.exp(-3*(w-.7)); return np.array([HIT[0]+.35*np.sin(min(w*14,np.pi/2))*np.exp(-4*w)+.45*min(w,1),HIT[1]-1.5*ez(0,1.,w),h])
 def eyes(m,x0,yf,turn):
     def f(c):
         t=c+T0; b=np.array(fly(max(t,CUT))); hx=x0+float(m._i(m.x,c)); hy=float(yf(hx)); d=np.hypot(b[0]-hx,b[1]-hy); return float(np.interp(t,*zip(*turn))),float(np.clip(np.degrees(np.arctan2(1.65-b[2],max(d,1.))),-30,28))
@@ -86,8 +86,9 @@ def man(F,C,m,x0,yf,t):
     X=lambda a:x0+a; y=float(yf(x0+float(m._i(m.x,t-T0)))); xc=float(m._i(m.x,t-T0)); u0,_,p=C(X(xc),y,0); m.draw(F,lambda a,h:np.array([C(X(a),y,h)[0],C(X(xc),y,h)[1]]),t-T0,p)
 NH=1420.                                                                      # his drawing from sole to crown
 def niemi(F,C,t):
-    p=chuoi(KP,t); x,y,z=C(-.7,33.6,0); s=z*1.90/NH; up=max(0,-p['py'])/300; shadow(F,x+p['px']*s,y+3,900*s*(1-.4*min(1,up)),.36); once('nk',Z_.niemi_rig).draw(F,x,y,s,p)
-dt=KV-Z_.KV; KP=[(a+dt if a>Z_.KV-.5 else a+dt-.0,d) for a,d in Z_.KP]
+    p=chuoi(KP,t); x,y,z=C(-.35,33.3,0); s=z*1.90/NH; up=max(0,-p['py'])/300; shadow(F,x+p['px']*s*(1+.12*p.get('san',0)),y+3,(900+420*p.get('san',0))*s*(1-.4*min(1,up)),.36+.12*p.get('san',0)); once('nk',Z_.niemi_rig).draw(F,x,y,s,p)
+dt=KV-Z_.KV; KP=[(a+dt,d) for a,d in Z_.KP if a<Z_.KV+.40]+[(KV+.46,dict(san=1,px=430,py=150,b=92,t=0,h=-20,w=1,v=1,UL=104,FL=10,UR=-140,FR=-10,TL=-38,SL=14,TR=50,SR=-40)),(KV+.62,dict(px=462,b=90,t=-3,h=-24,UL=84,FL=26,UR=-138,FR=-14,TL=-48,SL=40,TR=52,SR=-44)),
+ (KV+.84,dict(px=470,b=88,t=-20,h=-12,UL=24,FL=10,UR=-80,FR=-50,TL=-54,SL=66,TR=52,SR=-30)),(KV+1.06,dict(px=468,b=88,t=-36,h=8,UL=-24,FL=-16,UR=-34,FR=-68,TL=-48,SL=78,TR=54,SR=-48)),(KV+1.28,dict(px=462,b=87,t=-42,h=26,UL=-34,FL=0,UR=-26,FR=-72,TL=-36,SL=70,TR=54,SR=-42)),(KV+1.6,dict(px=456,b=86,t=-45,h=32,UL=-28,TL=-42,SL=76))]
 def B(t):
     C=Cam(t); C.t=t; F=ground(C); b=fly(t); goal(F,C,t,0); x,y,p=C(*b); inn=t>KV+.12
     def ball():

@@ -23,7 +23,7 @@ def back(t):
     F[yb:]=cv2.remap(A,np.mod(X/11*n,n).astype('f4'),np.mod(D/11*n,n).astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP)
     y0,y1=HZ+HC*PP(DL+.06),HZ+HC*PP(DL-.06); cv2.rectangle(F,(0,int(y0)),(W,int(y1)),(240,244,236),-1)
     S=once('cr',crowd); h,w=S.shape[:2]; p=PP(DS); yt=int(HZ+(HC-.2)*p); b=S.shape[0]-int(30*3.0); xx=np.mod(np.arange(W,dtype='f4')+c*p+5000,w)
-    def fl(): r=np.random.default_rng(4); return [cv2.resize(r.uniform(-1,1,(int(h/50),int(w/50))).astype('f4'),(w,h),interpolation=cv2.INTER_CUBIC) for _ in range(3)]
+    def fl(): r=np.random.default_rng(4); return [np.hstack([a,a[:,::-1]])[:,:w] for a in [cv2.resize(r.uniform(-1,1,(int(h/50),int(w/100))).astype('f4'),(w//2+1,h),interpolation=cv2.INTER_CUBIC) for _ in range(3)]]
     N=once('fl',fl); i=xx.astype(int)%w; ys=np.arange(b-yt,b); G=[q[np.clip(ys,0,h-1)][:,i] for q in N]; dy=(G[0]*np.sin(6.2*t)+G[1]*np.sin(8.3*t+1)+.7*G[2]*np.sin(4.7*t+2))*7*(ys[:,None]>b-1150)
     F[:yt]=cv2.remap(S,np.broadcast_to(xx,(yt,W)).astype('f4'),np.clip(ys[:,None]+dy,0,h-1).astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP)
     B=once('bd',boards); p=PP(DB); y=yb-B.shape[0]; F[yt:yb]=(70,74,78); i=np.mod((np.arange(W)+c*p+9000).astype(int),B.shape[1]); F[y:yb]=B[:,i]; F[yb:yb+7]=(60,96,30); return F

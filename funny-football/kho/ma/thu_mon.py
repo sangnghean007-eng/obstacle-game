@@ -1,7 +1,7 @@
 """A goalkeeper seen from the front as ONE drawing on a skeleton: the picture bends with the bones, so he never changes drawing and has no joints to hide.
 k=ThuMon(rgba 0..1 stance drawing, heads); k.draw(F, x, y, s, pose)   (x,y) = the grass between his feet, s = pixels per drawing pixel
 pose = dict: px,py pelvis moved (drawing pixels), b body turned (degrees clockwise), t trunk on top of that, UL UR upper arms, FL FR forearms, HL HR hands (degrees added to the drawn pose, clockwise),
- lx ly rx ry feet moved, w 0 = feet stay on the grass (knees follow) .. 1 = legs free: TL TR thighs, SL SR shins; h head turned (clockwise), v head looks left -1 .. right 1"""
+ lx ly rx ry feet moved, w 0 = feet stay on the grass (knees follow) .. 1 = legs free: TL TR thighs, SL SR shins; san 1 = he lies: whatever is lowest rests on the grass; h head turned (clockwise), v head looks left -1 .. right 1"""
 import numpy as np,cv2
 from eng import ss
 Z=1/.4655; J_={k:np.array(v)*Z for k,v in dict(pel=(268,282),neck=(268,146),sL=(187,146),sR=(350,146),eL=(128,205),eR=(410,205),wL=(80,257),wR=(460,257),gL=(38,308),gR=(500,308),hL=(226,288),hR=(311,288),kL=(150,348),kR=(387,348),aL=(126,462),aR=(411,462),tL=(82,506),tR=(456,506)).items()}
@@ -38,7 +38,7 @@ class ThuMon:
             t1=(t1+180)%360-180; s1=(s1+180)%360-180; t1=t1*(1-w)+(b+g('T'+q))*w; s1=s1*(1-w)+(b+g('T'+q)+g('S'+q))*w; kn=h+R(T,t1); an=kn+R(S,s1); N['T'+q]=(J['h'+q],h,t1); N['S'+q]=(J['k'+q],kn,s1); N['A'+q]=(J['a'+q],an,s1*w)
         O=np.zeros_like(s.V)
         for i,(n,_,_) in enumerate(B_): c,o,a=N[n]; O+=s.W[:,i:i+1]*(o+R(s.V-c,a))
-        gr=np.array([J['pel'][0],s.im.shape[0]-8.]); z=sc/k; O=(O-gr)*z; m=int(np.abs(O).max()+160*sc/ .42*.42+260*sc)+6; L=np.zeros((2*m,2*m,4),'u1'); O=O+m; H,Wd=s.im.shape[:2]
+        gr=np.array([J['pel'][0],s.im.shape[0]-8.]); z=sc/k; O=O-gr; dn=g('san')*-O[:,1].max(); O[:,1]+=dn; nk=nk+np.array([0,dn]); O=O*z; m=int(np.abs(O).max()+160*sc/ .42*.42+260*sc)+6; L=np.zeros((2*m,2*m,4),'u1'); O=O+m; H,Wd=s.im.shape[:2]
         def head():
             v=g('v'); q='L' if v<-.4 else 'R' if v>.4 else 'M'; im,o=s.H[q]; a=np.radians(bt+g('h')); sx=.80+.2*min(1,abs(v)) if q!='M' else 1-.25*abs(v); C=np.array([[np.cos(a)*sx,-np.sin(a)],[np.sin(a)*sx,np.cos(a)]])*z; c=(nk-gr)*z+m; T=cv2.warpAffine(np.dstack([im[...,:3].astype('u2')*im[...,3:]//255,im[...,3]]).astype('u1'),np.hstack([C,(c-C@o)[:,None]]),(2*m,2*m),flags=cv2.INTER_AREA if z<.8 else 1); L[:]=T+(L*(255-T[...,3:].astype('u2'))//255).astype('u1')
         pyr=s.im if z>.7 else cv2.resize(s.im,None,fx=max(z,.3),fy=max(z,.3),interpolation=cv2.INTER_AREA); f=pyr.shape[1]/Wd; V=s.V*f; done=False; oT=6

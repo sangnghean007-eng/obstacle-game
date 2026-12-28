@@ -66,8 +66,8 @@ def niemi_rig():
     a=green('0'); b=green('1'); h0=a[:350].copy(); y,x=np.mgrid[:350,:a.shape[1]]; h0[(np.abs(x-575)>125+6*(y<270))|(y>350)]=0; c=h0[...,:3].astype(int); h0[(c[...,1]>c[...,0]+12)&(y>270)]=0
     body=a.copy(); yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]; sk=(yy<332)&(np.abs(xx-575)<130); g=body[...,:3].astype(int); gr=(g[...,1]>g[...,0]+12)&(yy>225)&(body[...,3]>200); line=(cv2.dilate(gr.astype('u1'),np.ones((13,13)))>0)&(g.max(2)<95)&(yy>225); body[sk&~gr&~line]=0; m=cv2.morphologyEx((body[...,3]>200).astype('u1'),cv2.MORPH_CLOSE,np.ones((9,9)))>0; m&=(body[...,3]<200)&(yy>225)&sk; body[m]=(24,70,40,255)
     f=2.071; h1=b[:int(155*f),int(22*f):int(162*f)].copy(); c=h1[...,:3].astype(int); y1,x1=np.mgrid[:h1.shape[0],:h1.shape[1]]; h1[((c[...,1]>c[...,0]+8)&(y1>95*f))|(y1>150*f)]=0; h1[(y1>112*f)&(x1<42*f)]=0
-    n1=np.array([80*f,150*f]); z=1.12
-    return ThuMon(body,{'M':(h0,(575,325),1.),'R':(h1,n1,z),'L':(h1[:,::-1].copy(),(h1.shape[1]-n1[0],n1[1]),z)})
+    n1=np.array([80*f,150*f]); z=.98
+    return ThuMon(body,{'M':(h0,(575,325),.88),'R':(h1,n1,z),'L':(h1[:,::-1].copy(),(h1.shape[1]-n1[0],n1[1]),z)})
 from thu_mon import ThuMon,chuoi
 # what he really did is not known. He follows the cross with his eyes, sets himself, is late, lies there and looks at the ball
 KP=[(CUTB,dict(v=-1,h=20,px=-6,py=10,UL=4,UR=-4,FL=36,FR=-30)),(CUTB+.22,dict(px=-34,py=-22,b=-4,h=16,UL=22,FL=62,UR=-6,FR=-24,rx=-20,ry=-34)),(CUTB+.42,dict(px=14,py=12,b=2,h=8,UL=0,FL=30,UR=-24,FR=-66,rx=26,ry=0)),
