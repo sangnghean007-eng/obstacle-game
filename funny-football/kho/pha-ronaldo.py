@@ -28,10 +28,10 @@ T0=CUT-.25; ron=Nguoi('ronaldo-fulham-2006',[('toc',4.4,dict(toc=[(0,8.8),(KV0-T
 pea=Nguoi('pearce-fulham-19',[('toc',4.4,dict(toc=[(0,5.6),(.8,7.0),(KV-T0+.1,6.6),(KV-T0+.7,3.),(KV-T0+1.4,1.5),(4.4,1.3)],pha=.2))],x0=0,seed=71,arm=[(q,[(0,0,20,60),(KV0-T0+.62,0,30,70),(KV0-T0+.98,1,a,b),(9,1,a+4,b+3)]) for q,a,b in(('R',96,208),('L',48,150))],lung=[(0,0),(KV0-T0+.6,0),(KV0-T0+1.1,9),(9,10)]); que=Nguoi('queudrue-fulham-4',[('toc',4.4,dict(toc=[(0,6.2),(.7,7.6),(KV-T0+.1,7.),(KV-T0+.6,3.),(KV-T0+1.3,1.7),(4.4,1.6)],pha=.65))],x0=0,seed=9)
 # Saha is onside at the cross: Christanval, his marker, is goal-side of him. Further in: the rest of the attack (all three started this match; where they were at this goal is not known). Christanval and Scholes run on the steps of real men, dokhop/that/
 sys.path.append(K+'/dokhop'); from that import that
-sah=Nguoi('saha-fulham-2006',[('toc',4.4,dict(toc=[(0,8.3),(KV-T0+.05,8.3),(KV-T0+.45,3.4),(KV-T0+.95,1.6),(4.4,1.4)],pha=.45))],x0=0,seed=21,arm=[(q,[(0,0,20,50),(KV0-T0+.30,0,30,60),(KV0-T0+.66,1,a,b),(9,1,a+5,b+4)]) for q,a,b in(('R',150,166),('L',128,158))])
-chr_=Nguoi('christanval-fulham-5',[that('duoi-ve-1'),('toc',2.2,dict(toc=[(0,6.),(.3,2.),(.7,1.),(2.2,1.)],pha=.1))],x0=0,seed=33); sch=Nguoi('scholes-fulham-2006',[that('xin-bong'),('toc',2.0,dict(toc=[(0,5.),(.6,2.6),(2.,1.5)],pha=.3))],x0=0,seed=44)
+sah=Nguoi('saha-fulham-2006',[('toc',4.4,dict(toc=[(0,8.3),(3.0-T0,8.3),(3.45-T0,5.2),(3.9-T0,2.4),(4.4-T0,1.1),(4.4,1.)],pha=.45))],x0=0,seed=21,arm=[('R',[(0,0,20,50),(KV0-T0+.30,0,30,60),(KV0-T0+.66,1,150,166),(9,1,155,170)])])
+chr_=Nguoi('christanval-fulham-5',[that('duoi-ve-1',1.12),('toc',3.2,dict(toc=[(0,7.),(.4,3.),(.8,1.1),(3.2,.7)],pha=.1))],x0=0,seed=33); sch=Nguoi('scholes-fulham-2006',[that('xin-bong'),('toc',2.0,dict(toc=[(0,5.),(.6,2.6),(2.,1.5)],pha=.3))],x0=0,seed=44)
 sx=-5.6; pl=lambda m,xe,ta:xe-float(m._i(m.x,ta-T0)); RX=sx-(ron.toe('R',KV-T0)[0]); PX=pl(pea,-6.9,KV); QX=pl(que,-8.3,KV)
-SHX=pl(sah,-8.2,KV-.7); CHX=pl(chr_,-6.1,KV-.7); SCX=pl(sch,-17.9,CUT+.22); XA=[(sch,SCX,lambda x:41.5),(chr_,CHX,lambda x:41.0),(sah,SHX,lambda x:mix(39.4,38.7,ss(-10,-1,x)))]
+SHX=pl(sah,-4.1,KV); CHX=pl(chr_,-1.4,KV); SCX=pl(sch,-17.9,CUT+.22); XA=[(sch,SCX,lambda x:41.5),(chr_,CHX,lambda x:44.0),(sah,SHX,lambda x:43.2)]
 RY=lambda x:mix(27.6,29.4,ss(-17,-6,x))-1.3*ss(-4.6,-1.6,x); PY=lambda x:mix(31.6,33.2,ss(-16,-3,x)); QY=lambda x:mix(30.0,31.0,ss(-18,-4,x))
 CX,CY,HC=-12.2,3.,2.0
 tt=np.arange(T0-.3,END+.4,1/120); xr=np.array([RX+float(ron._i(ron.x,t-T0)) for t in tt]); xp=np.array([PX+float(pea._i(pea.x,t-T0)) for t in tt])
@@ -81,12 +81,13 @@ def fly(t):
     if t<TB: q=(t-KR)/(TB-KR); T=TB-KR; return np.array([mix(K3[0],BX+.26,q),mix(K3[1],BY+.55,q),RB+4.9*T*T*q*(1-q)])
     if t<KV: q=(t-TB)/(KV-TB); return np.array([mix(BX+.26,BX,q),mix(BY+.55,BY,q),mix(RB,hk,q)])
     if t<NET: q=(t-KV)/(NET-KV); P=np.array([BX,BY,hk]); return P+(HIT-P)*q+np.array([0,0,.10*np.sin(np.pi*q)])
-    w=t-NET; g=.5*9.8*w*w*.8; h=HIT[2]-g; h=h if h>RB else RB+.22*abs(np.sin(6*(w-.7)))*np.exp(-3*(w-.7)); return np.array([HIT[0]+.35*np.sin(min(w*14,np.pi/2))*np.exp(-4*w)+.30*min(w,1),HIT[1]+1.15*ez(.1,1.,w),h])
+    w=t-NET; g=.5*9.8*w*w*.8; h=HIT[2]-g; h=h if h>RB else RB+.22*abs(np.sin(6*(w-.7)))*np.exp(-3*(w-.7)); return np.array([HIT[0]+.35*np.sin(min(w*14,np.pi/2))*np.exp(-4*w)+.85*ez(.03,.55,w),HIT[1]+.25*ez(.1,1.,w)+1.8*ez(.5,1.05,w),h])
 def eyes(m,x0,yf,turn):
     def f(c):
         t=c+T0; b=np.array(fly(max(t,CUT))); hx=x0+float(m._i(m.x,c)); hy=float(yf(hx)); d=np.hypot(b[0]-hx,b[1]-hy); return float(np.interp(t,*zip(*turn))),float(np.clip(np.degrees(np.arctan2(1.65-b[2],max(d,1.))),-30,28))
     m.nhin=f
 eyes(pea,PX,PY,[(CUT,-1),(KV-.55,-1),(KV-.32,1),(END,1)]); eyes(que,QX,QY,[(CUT,0),(KV-.60,0),(KV-.35,1),(END,1)])
+for q,k in((SHX,sah),(CHX,chr_),(SCX,sch)): eyes(k,q,next(y for m,_,y in XA if m is k),[(CUT,1),(END,1)])
 def man(F,C,m,x0,yf,t):
     X=lambda a:x0+a; y=float(yf(x0+float(m._i(m.x,t-T0)))); xc=float(m._i(m.x,t-T0)); u0,_,p=C(X(xc),y,0); m.draw(F,lambda a,h:np.array([C(X(a),y,h)[0],C(X(xc),y,h)[1]]),t-T0,p)
 NH=1420.                                                                      # his drawing from sole to crown

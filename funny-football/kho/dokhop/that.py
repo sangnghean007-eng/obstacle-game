@@ -4,9 +4,11 @@
 In a scene:   from that import that;   Nguoi('brown-fulham',[that('duoi-ve-1'),('toc',2,{...})])"""
 import sys,os,json,numpy as np
 K=os.path.dirname(os.path.abspath(__file__)); T=K+'/that/'; J=T+'that.json'
-def that(ten):
+def that(ten,den=None):                                                        # den: only his first `den` seconds
     f=T+ten+'.npz'
     if not os.path.exists(f): raise SystemExit(f'{ten}: not in the store; python3 that.py lists it')
+    if den:
+        g=f'/tmp/that-{ten}-{den:.2f}.npz'; np.savez_compressed(g,M=np.load(f)['M'][:int(den*60)]); return ('phim',g)
     return ('phim',f)
 def ds(): return json.load(open(J)) if os.path.exists(J) else {}
 if __name__=='__main__':
