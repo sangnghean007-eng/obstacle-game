@@ -2,7 +2,7 @@
 # The only door out:  xuat.sh <finished.mp4> <film.json> <where/it/goes.mp4>
 # Checks the finished film; copies it to its place only when there is no fault. A picture of the faults and the list are left beside the source file.
 set -e; T=$(cd "$(dirname "$0")" && pwd); [ $# = 3 ] || { sed -n 2,3p "$0"; exit 2; }
-[ -s "${KIEM_MODELS:-$HOME/.cache/kiem}/yunet.onnx" ] && python3 -c 'import cv2,sherpa_onnx' 2>/dev/null || "$T/cai.sh"
+[ -s "${KIEM_MODELS:-$HOME/.cache/kiem}/yunet.onnx" ] && python3 -c 'import cv2,sherpa_onnx' 2>/dev/null || bash "$T/cai.sh"
 python3 - "$2" <<'P' || exit 1
 import json,sys
 k=json.load(open(sys.argv[1])); m=[q for q in('cover','script') if not k.get(q)]

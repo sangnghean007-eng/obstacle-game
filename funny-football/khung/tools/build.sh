@@ -31,5 +31,5 @@ import json,sys,os,re
 W,SAY,D=sys.argv[1:]; T=json.load(open(W+'/times.json')); q=json.load(open(SAY)) if os.path.exists(SAY) else []; q=sorted((x for x in q if x.get('words')),key=lambda x:T[x['scene']]['at']+x['at'])
 json.dump(dict(cover='cover1080.jpg' if os.path.exists(D+'/cover.jpg') else None,script=' '.join(re.sub(r'[*\n]','',w[0]) for x in q for w in x['words']),cuts=[t['at'] for t in T.values()],allow=json.load(open(D+'/kiem.json')) if os.path.exists(D+'/kiem.json') else []),open(W+'/film.json','w'),ensure_ascii=False)
 P
-if [ -n "$NOGATE" ]; then cp "$W/film.mp4" "$O"; echo "NOGATE: a draft, not checked"; else "$T/../../kiem/xuat.sh" "$W/film.mp4" "$W/film.json" "$O"; fi
+if [ -n "$NOGATE" ]; then cp "$W/film.mp4" "$O"; echo "NOGATE: a draft, not checked"; else bash "$T/../../kiem/xuat.sh" "$W/film.mp4" "$W/film.json" "$O"; fi
 ls -la "$O"

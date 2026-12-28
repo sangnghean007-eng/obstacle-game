@@ -1,0 +1,2557 @@
+[
+{
+"id": "roi:ronaldo-bdn-17",
+"file": "roi/P_1.png",
+"loai": "rối",
+"nhom": "0-roi",
+"ai": "Ronaldo",
+"la": "rối 9 mảnh nhìn từ sau, quay phải",
+"tu": "Bồ Đào Nha 2006 portugal puppet mọi động tác",
+"xem": "muc-luc/_ronaldo-bdn-17.png"
+},
+{
+"id": "roi:lampard-anh-8",
+"file": "roi/S19_1.png",
+"loai": "rối",
+"nhom": "0-roi",
+"ai": "Lampard",
+"la": "rối 9 mảnh nhìn từ sau, quay phải",
+"tu": "Anh 2006 england puppet mọi động tác",
+"xem": "muc-luc/_lampard-anh-8.png"
+},
+{
+"id": "roi:gerrard-anh-4",
+"file": "roi/S20_1.png",
+"loai": "rối",
+"nhom": "0-roi",
+"ai": "Gerrard",
+"la": "rối 9 mảnh nhìn từ sau, quay phải",
+"tu": "Anh 2006 england puppet mọi động tác",
+"xem": "muc-luc/_gerrard-anh-4.png"
+},
+{
+"id": "roi:ronaldo-mu-7",
+"file": "roi/S21_1.png",
+"loai": "rối",
+"nhom": "0-roi",
+"ai": "Ronaldo",
+"la": "rối 9 mảnh nhìn từ sau, quay phải",
+"tu": "MU 2006-07 manchester united puppet mọi động tác",
+"xem": "muc-luc/_ronaldo-mu-7.png"
+},
+{
+"id": "roi:rooney-mu-8",
+"file": "roi/S22_1.png",
+"loai": "rối",
+"nhom": "0-roi",
+"ai": "Rooney",
+"la": "rối 9 mảnh nhìn từ sau, quay phải",
+"tu": "MU 2006-07 manchester united puppet mọi động tác",
+"xem": "muc-luc/_rooney-mu-8.png"
+},
+{
+"id": "roi:rooney-anh-9",
+"file": "roi/S23_1.png",
+"loai": "rối",
+"nhom": "0-roi",
+"ai": "Rooney",
+"la": "rối 9 mảnh nhìn từ sau, quay phải",
+"tu": "Anh 2006 england puppet mọi động tác",
+"xem": "muc-luc/_rooney-anh-9.png"
+},
+{
+"id": "roi:pearce-fulham-19",
+"file": "roi/S38_1.png",
+"loai": "rối",
+"nhom": "0-roi",
+"ai": "Pearce",
+"la": "rối 9 mảnh nhìn từ sau, quay phải",
+"tu": "Fulham 2006 puppet mọi động tác",
+"xem": "muc-luc/_pearce-fulham-19.png"
+},
+{
+"id": "roi:brown-fulham",
+"file": "roi/S42_1.png",
+"loai": "rối",
+"nhom": "0-roi",
+"ai": "Brown",
+"la": "rối 9 mảnh nhìn từ sau, quay phải",
+"tu": "Fulham 2006 puppet mọi động tác",
+"xem": "muc-luc/_brown-fulham.png"
+},
+{
+"id": "gelsenkirchen-mai-dong",
+"file": "san/gelsenkirchen-mai-dong.png",
+"loai": "sân",
+"nhom": "1-san",
+"ai": "gelsenkirchen mai dong",
+"la": "sân mái đóng, chính diện",
+"tu": "sân stadium gelsenkirchen anh england"
+},
+{
+"id": "gelsenkirchen-dem",
+"file": "san/gelsenkirchen-dem.png",
+"loai": "sân",
+"nhom": "1-san",
+"ai": "gelsenkirchen dem",
+"la": "sân ban đêm, chính diện",
+"tu": "sân stadium đêm"
+},
+{
+"id": "khung-thanh-chinh-dien",
+"file": "san/khung-thanh-chinh-dien.png",
+"loai": "sân",
+"nhom": "1-san",
+"ai": "khung thanh chinh dien",
+"la": "khung thành, chấm phạt đền",
+"tu": "sân stadium goal penalty phạt đền"
+},
+{
+"id": "duong-ham",
+"file": "san/duong-ham.png",
+"loai": "sân",
+"nhom": "1-san",
+"ai": "duong ham",
+"la": "đường hầm ra sân",
+"tu": "tunnel"
+},
+{
+"id": "old-trafford-ngay-goc",
+"file": "san/old-trafford-ngay-goc.png",
+"loai": "sân",
+"nhom": "1-san",
+"ai": "old trafford ngay goc",
+"la": "khung thành nhìn từ góc, ban ngày",
+"tu": "sân stadium mu goal"
+},
+{
+"id": "old-trafford-dem-mua-ngang",
+"file": "san/old-trafford-dem-mua-ngang.png",
+"loai": "sân",
+"nhom": "1-san",
+"ai": "old trafford dem mua ngang",
+"la": "khán đài ngang, đêm mưa",
+"tu": "sân stadium mu"
+},
+{
+"id": "phong-thay-do-mu-2006",
+"file": "san/phong-thay-do-mu-2006.png",
+"loai": "sân",
+"nhom": "1-san",
+"ai": "phong thay do mu 2006",
+"la": "phòng thay đồ",
+"tu": "dressing room mu"
+},
+{
+"id": "berlin-2006",
+"file": "san/berlin-2006.jpg",
+"loai": "sân",
+"nhom": "1-san",
+"ai": "berlin 2006",
+"la": "sân ngang, đêm, cờ Pháp Ý",
+"tu": "stadium chung kết final"
+},
+{
+"id": "belo-horizonte-dem",
+"file": "san/belo-horizonte-dem.jpg",
+"loai": "sân",
+"nhom": "1-san",
+"ai": "belo horizonte dem",
+"la": "sân ngang, đêm, khán giả Brazil",
+"tu": "stadium brazil"
+},
+{
+"id": "wink-S1_1",
+"file": "dang/wink-S1_1.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nháy mắt, bước 1/12",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S1_2",
+"file": "dang/wink-S1_2.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nháy mắt, bước 2/12",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S1_3",
+"file": "dang/wink-S1_3.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nháy mắt, bước 3/12",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S1_4",
+"file": "dang/wink-S1_4.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nháy mắt, bước 4/12",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S1_5",
+"file": "dang/wink-S1_5.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nháy mắt, bước 5/12",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S1_6",
+"file": "dang/wink-S1_6.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nháy mắt, bước 6/12",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S2_1",
+"file": "dang/wink-S2_1.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nháy mắt cười, bước 7/12",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S2_2",
+"file": "dang/wink-S2_2.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nháy mắt cười, bước 8/12",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S2_3",
+"file": "dang/wink-S2_3.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nháy mắt cười, bước 9/12",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S2_4",
+"file": "dang/wink-S2_4.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nháy mắt cười, bước 10/12",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S2_5",
+"file": "dang/wink-S2_5.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nháy mắt cười, bước 11/12",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S2_6",
+"file": "dang/wink-S2_6.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nháy mắt cười, bước 12/12",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S25_2",
+"file": "dang/wink-S25_2.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "chỉ tay tố cáo",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S25_5",
+"file": "dang/wink-S25_5.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "tay lên ngực, ngạc nhiên",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S25_6",
+"file": "dang/wink-S25_6.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "hét, nghiêng người",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S30_2",
+"file": "dang/wink-S30_2.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt lo, đổ mồ hôi",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S30_3",
+"file": "dang/wink-S30_3.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nhăn, nhắm mắt",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S30_6",
+"file": "dang/wink-S30_6.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt lo, liếc",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S30_9",
+"file": "dang/wink-S30_9.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt sợ, co rúm",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S30_10",
+"file": "dang/wink-S30_10.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt sốc, há miệng",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S31_0",
+"file": "dang/wink-S31_0.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt cúi, tập trung",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S31_1",
+"file": "dang/wink-S31_1.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nghiêm",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S31_2",
+"file": "dang/wink-S31_2.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt giận, chờ sút",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S31_3",
+"file": "dang/wink-S31_3.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt nhắm mắt",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S31_4",
+"file": "dang/wink-S31_4.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt thổi hơi",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S31_5",
+"file": "dang/wink-S31_5.png",
+"loai": "mặt",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "mặt cười mỉm",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S33_0",
+"file": "dang/wink-S33_0.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "giơ tay hôn gió",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S33_1",
+"file": "dang/wink-S33_1.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "chạy cười, ăn mừng",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S33_2",
+"file": "dang/wink-S33_2.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "chạy cười nắm tay",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S33_3",
+"file": "dang/wink-S33_3.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "chỉ lên trời, hét",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S33_4",
+"file": "dang/wink-S33_4.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "dang hai tay, hét vui",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S33_5",
+"file": "dang/wink-S33_5.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "hôn gió",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S34_0",
+"file": "dang/wink-S34_0.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "trượt nằm sấp",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S34_1",
+"file": "dang/wink-S34_1.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "chạy dẫn bóng",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S34_2",
+"file": "dang/wink-S34_2.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "ngã bay, dang tay",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S34_3",
+"file": "dang/wink-S34_3.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "ngồi xin phạt",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S34_4",
+"file": "dang/wink-S34_4.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "bay người ngã vờ",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S34_5",
+"file": "dang/wink-S34_5.png",
+"loai": "dáng",
+"nhom": "2-ronaldo-bdn",
+"ai": "Ronaldo",
+"la": "ngồi ôm cổ chân đau",
+"tu": "Bồ Đào Nha 2006 portugal 17"
+},
+{
+"id": "wink-S4_1",
+"file": "dang/wink-S4_1.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "cãi, dang tay",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S4_2",
+"file": "dang/wink-S4_2.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "ngơ ngác, xòe tay",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S4_3",
+"file": "dang/wink-S4_3.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "sốc nhẹ",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S4_4",
+"file": "dang/wink-S4_4.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "giơ hai tay sốc",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S4_5",
+"file": "dang/wink-S4_5.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "ôm đầu sốc",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S4_6",
+"file": "dang/wink-S4_6.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "giận đỏ mặt, nắm đấm",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S5_1",
+"file": "dang/wink-S5_1.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "đi bộ cúi đầu, nhìn từ sau, bước 1",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S5_2",
+"file": "dang/wink-S5_2.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "đi bộ cúi đầu, nhìn từ sau, bước 2",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S5_3",
+"file": "dang/wink-S5_3.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "đi bộ cúi đầu, nhìn từ sau, bước 3",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S5_4",
+"file": "dang/wink-S5_4.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "đi bộ cúi đầu, nhìn từ sau, bước 4",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S5_5",
+"file": "dang/wink-S5_5.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "đi bộ cúi đầu, nhìn từ sau, bước 5",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S5_6",
+"file": "dang/wink-S5_6.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "đi bộ cúi đầu, nhìn từ sau, bước 6",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S9_1",
+"file": "dang/wink-S9_1.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "đi bộ cúi đầu, nhìn từ sau, sải 1",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S9_2",
+"file": "dang/wink-S9_2.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "đi bộ cúi đầu, nhìn từ sau, sải 2",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S9_3",
+"file": "dang/wink-S9_3.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "đi bộ cúi đầu, nhìn từ sau, sải 3",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S6_1",
+"file": "dang/wink-S6_1.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "lưng, nhìn thẳng",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S6_2",
+"file": "dang/wink-S6_2.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "lưng, quay đầu 1",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S6_3",
+"file": "dang/wink-S6_3.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "lưng, quay đầu 2",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S6_4",
+"file": "dang/wink-S6_4.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "lưng, quay đầu lườm",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S6_5",
+"file": "dang/wink-S6_5.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "lưng, quay đầu giận",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S6_6",
+"file": "dang/wink-S6_6.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "lưng, quay đầu đỏ mặt",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S12_1",
+"file": "dang/wink-S12_1.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "lưng gần, thẳng",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S12_2",
+"file": "dang/wink-S12_2.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "lưng gần, quay nhẹ",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S12_3",
+"file": "dang/wink-S12_3.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "lưng gần, quay ngang",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S25_1",
+"file": "dang/wink-S25_1.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "đứng lườm",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S25_3",
+"file": "dang/wink-S25_3.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "đứng lườm 2",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S30_0",
+"file": "dang/wink-S30_0.png",
+"loai": "mặt",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "mặt đỏ gằm",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S30_1",
+"file": "dang/wink-S30_1.png",
+"loai": "mặt",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "mặt cười thân thiện",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S30_5",
+"file": "dang/wink-S30_5.png",
+"loai": "mặt",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "mặt lườm",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S30_7",
+"file": "dang/wink-S30_7.png",
+"loai": "mặt",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "mặt hét giận",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S35_0",
+"file": "dang/wink-S35_0.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "giơ tay đòi thẻ, hét",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S35_1",
+"file": "dang/wink-S35_1.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "đứng lo",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S35_2",
+"file": "dang/wink-S35_2.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "dang tay hét",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S35_3",
+"file": "dang/wink-S35_3.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "chỉ tay hét",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S35_4",
+"file": "dang/wink-S35_4.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "chỉ tay đỏ mặt hét",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-S35_5",
+"file": "dang/wink-S35_5.png",
+"loai": "dáng",
+"nhom": "3-rooney-anh",
+"ai": "Rooney",
+"la": "chống nạnh buồn",
+"tu": "Anh 2006 england 9"
+},
+{
+"id": "wink-A39_0",
+"file": "dang/wink-A39_0.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, khoanh tay giận nhau 1",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-A39_1",
+"file": "dang/wink-A39_1.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, khoanh tay giận nhau 2",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-A39_2",
+"file": "dang/wink-A39_2.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, khoanh tay giận nhau 3",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-A39_3",
+"file": "dang/wink-A39_3.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, khoanh tay giận nhau 4",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-A41_0",
+"file": "dang/wink-A41_0.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, chạy tới ôm vui",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-A41_1",
+"file": "dang/wink-A41_1.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, ôm mặt cười",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-A41_2",
+"file": "dang/wink-A41_2.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, khoác vai cười",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-A41_3",
+"file": "dang/wink-A41_3.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, khoác vai giơ nắm tay",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-S25_0",
+"file": "dang/wink-S25_0.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "Anh Bồ, tách nhau ra",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-S25_4",
+"file": "dang/wink-S25_4.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "Anh Bồ, đẩy tay (chỉ Rooney rõ)",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-S25_7",
+"file": "dang/wink-S25_7.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "Anh Bồ, Ronaldo gọi trọng tài",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-S25_8",
+"file": "dang/wink-S25_8.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "Anh Bồ, Rooney đẩy Ronaldo",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-S30_4",
+"file": "dang/wink-S30_4.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "Anh Bồ, vỗ vai làm hòa",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-S36_0",
+"file": "dang/wink-S36_0.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, nâng cúp cao",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-S36_1",
+"file": "dang/wink-S36_1.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, cầm cúp cười",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-S36_2",
+"file": "dang/wink-S36_2.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, cầm cúp giữa",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-S36_3",
+"file": "dang/wink-S36_3.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, cầm cúp nhìn nhau",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-S36_4",
+"file": "dang/wink-S36_4.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, nâng cúp hét",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-S36_5",
+"file": "dang/wink-S36_5.png",
+"loai": "dáng",
+"nhom": "4-hai-nguoi",
+"ai": "Ronaldo Rooney",
+"la": "MU, cầm cúp nháy mắt",
+"tu": "cùng nhau hai người"
+},
+{
+"id": "wink-S3_1",
+"file": "dang/wink-S3_1.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Elizondo",
+"la": "tay vào túi áo",
+"tu": "trọng tài referee 2006 áo vàng"
+},
+{
+"id": "wink-S3_2",
+"file": "dang/wink-S3_2.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Elizondo",
+"la": "rút thẻ đỏ",
+"tu": "trọng tài referee 2006 áo vàng"
+},
+{
+"id": "wink-S3_3",
+"file": "dang/wink-S3_3.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Elizondo",
+"la": "đưa thẻ đỏ",
+"tu": "trọng tài referee 2006 áo vàng"
+},
+{
+"id": "wink-S3_4",
+"file": "dang/wink-S3_4.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Elizondo",
+"la": "giơ thẻ đỏ ngang",
+"tu": "trọng tài referee 2006 áo vàng"
+},
+{
+"id": "wink-S3_5",
+"file": "dang/wink-S3_5.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Elizondo",
+"la": "giơ thẻ đỏ cao",
+"tu": "trọng tài referee 2006 áo vàng"
+},
+{
+"id": "wink-S3_6",
+"file": "dang/wink-S3_6.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Elizondo",
+"la": "giơ thẻ đỏ cao 2",
+"tu": "trọng tài referee 2006 áo vàng"
+},
+{
+"id": "wink-S8_1",
+"file": "dang/wink-S8_1.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Elizondo",
+"la": "cả người giơ thẻ đỏ",
+"tu": "trọng tài referee 2006 áo vàng"
+},
+{
+"id": "wink-S8_5",
+"file": "dang/wink-S8_5.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Elizondo",
+"la": "cả người thẻ đỏ, chỉ ra ngoài",
+"tu": "trọng tài referee 2006 áo vàng"
+},
+{
+"id": "wink-S8_2",
+"file": "dang/wink-S8_2.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Gerrard",
+"la": "dang tay phản đối",
+"tu": "Anh 2006 england 4"
+},
+{
+"id": "wink-S8_6",
+"file": "dang/wink-S8_6.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Gerrard",
+"la": "ôm đầu",
+"tu": "Anh 2006 england 4"
+},
+{
+"id": "wink-S8_3",
+"file": "dang/wink-S8_3.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Lampard",
+"la": "chống nạnh",
+"tu": "Anh 2006 england 8"
+},
+{
+"id": "wink-S8_7",
+"file": "dang/wink-S8_7.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Lampard",
+"la": "che miệng lo",
+"tu": "Anh 2006 england 8"
+},
+{
+"id": "wink-S8_4",
+"file": "dang/wink-S8_4.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Carvalho",
+"la": "ngồi đau",
+"tu": "Bồ Đào Nha 2006 portugal 16"
+},
+{
+"id": "wink-S8_8",
+"file": "dang/wink-S8_8.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Carvalho",
+"la": "ngồi nhăn mặt",
+"tu": "Bồ Đào Nha 2006 portugal 16"
+},
+{
+"id": "wink-S24_0",
+"file": "dang/wink-S24_0.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Carvalho",
+"la": "nằm co đau",
+"tu": "Bồ Đào Nha 2006 portugal 16"
+},
+{
+"id": "wink-S24_1",
+"file": "dang/wink-S24_1.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Carvalho",
+"la": "ngồi bật dậy đau",
+"tu": "Bồ Đào Nha 2006 portugal 16"
+},
+{
+"id": "wink-S24_2",
+"file": "dang/wink-S24_2.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Carvalho",
+"la": "nằm lăn hét",
+"tu": "Bồ Đào Nha 2006 portugal 16"
+},
+{
+"id": "wink-S24_3",
+"file": "dang/wink-S24_3.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Carvalho",
+"la": "nằm sấp đau",
+"tu": "Bồ Đào Nha 2006 portugal 16"
+},
+{
+"id": "wink-S18_0",
+"file": "dang/wink-S18_0.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Robinson",
+"la": "thủ thế",
+"tu": "thủ môn goalkeeper Anh 2006 england 1"
+},
+{
+"id": "wink-S18_1",
+"file": "dang/wink-S18_1.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Robinson",
+"la": "bước ngang",
+"tu": "thủ môn goalkeeper Anh 2006 england 1"
+},
+{
+"id": "wink-S18_2",
+"file": "dang/wink-S18_2.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Robinson",
+"la": "bay người",
+"tu": "thủ môn goalkeeper Anh 2006 england 1"
+},
+{
+"id": "wink-S18_3",
+"file": "dang/wink-S18_3.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Robinson",
+"la": "nằm đỡ",
+"tu": "thủ môn goalkeeper Anh 2006 england 1"
+},
+{
+"id": "wink-S32_0",
+"file": "dang/wink-S32_0.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Ricardo",
+"la": "thủ thế",
+"tu": "thủ môn goalkeeper Bồ Đào Nha 2006 portugal 1"
+},
+{
+"id": "wink-S32_1",
+"file": "dang/wink-S32_1.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Ricardo",
+"la": "ngã sau khi cản",
+"tu": "thủ môn goalkeeper Bồ Đào Nha 2006 portugal 1"
+},
+{
+"id": "wink-S32_2",
+"file": "dang/wink-S32_2.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Ricardo",
+"la": "chạy",
+"tu": "thủ môn goalkeeper Bồ Đào Nha 2006 portugal 1"
+},
+{
+"id": "wink-S32_3",
+"file": "dang/wink-S32_3.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Ricardo",
+"la": "quỳ hét vui",
+"tu": "thủ môn goalkeeper Bồ Đào Nha 2006 portugal 1"
+},
+{
+"id": "wink-S32_4",
+"file": "dang/wink-S32_4.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Ricardo",
+"la": "bay người",
+"tu": "thủ môn goalkeeper Bồ Đào Nha 2006 portugal 1"
+},
+{
+"id": "wink-S32_5",
+"file": "dang/wink-S32_5.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Ricardo",
+"la": "dang tay hét",
+"tu": "thủ môn goalkeeper Bồ Đào Nha 2006 portugal 1"
+},
+{
+"id": "wink-S37_0",
+"file": "dang/wink-S37_0.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Niemi",
+"la": "thủ thế",
+"tu": "thủ môn goalkeeper Fulham 2006 29"
+},
+{
+"id": "wink-S37_1",
+"file": "dang/wink-S37_1.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Niemi",
+"la": "ngã nghiêng",
+"tu": "thủ môn goalkeeper Fulham 2006 29"
+},
+{
+"id": "wink-S37_4",
+"file": "dang/wink-S37_4.png",
+"loai": "dáng",
+"nhom": "5-nguoi-khac-2006",
+"ai": "Niemi",
+"la": "bay người",
+"tu": "thủ môn goalkeeper Fulham 2006 29"
+},
+{
+"id": "wink-S28_0",
+"file": "dang/wink-S28_0.png",
+"loai": "đồ vật",
+"nhom": "6-do-vat",
+"ai": "",
+"la": "báo có bảng phi tiêu",
+"tu": "đồ vật prop"
+},
+{
+"id": "wink-S28_1",
+"file": "dang/wink-S28_1.png",
+"loai": "đồ vật",
+"nhom": "6-do-vat",
+"ai": "",
+"la": "bảng phi tiêu mặt Ronaldo",
+"tu": "đồ vật prop"
+},
+{
+"id": "wink-S28_2",
+"file": "dang/wink-S28_2.png",
+"loai": "đồ vật",
+"nhom": "6-do-vat",
+"ai": "",
+"la": "phi tiêu dart",
+"tu": "đồ vật prop"
+},
+{
+"id": "wink-S28_3",
+"file": "dang/wink-S28_3.png",
+"loai": "đồ vật",
+"nhom": "6-do-vat",
+"ai": "",
+"la": "tay cầm phi tiêu",
+"tu": "đồ vật prop"
+},
+{
+"id": "zidane-A2_4",
+"file": "dang/zidane-A2_4.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "chạy, bước 4",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-A_1",
+"file": "dang/zidane-A_1.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "chạy, bước 1",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-A_2",
+"file": "dang/zidane-A_2.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "chạy, bước 2",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-A_3",
+"file": "dang/zidane-A_3.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "chạy, bước 3",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-C2_1",
+"file": "dang/zidane-C2_1.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "lao tới 1",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-C2_2",
+"file": "dang/zidane-C2_2.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "lao tới 2",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-C2_3",
+"file": "dang/zidane-C2_3.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "cúi đầu lao tới",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-C2_4",
+"file": "dang/zidane-C2_4.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "cúi đầu lao tới 2",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-C_1",
+"file": "dang/zidane-C_1.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "đứng nhìn",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-C_2",
+"file": "dang/zidane-C_2.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "đứng quay mặt",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-C_3",
+"file": "dang/zidane-C_3.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "đứng lườm",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-C_4",
+"file": "dang/zidane-C_4.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "khom người giận",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-D_3",
+"file": "dang/zidane-D_3.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "chồm tới",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-D_4",
+"file": "dang/zidane-D_4.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "bước đi",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-HZ_1",
+"file": "dang/zidane-HZ_1.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "nửa người chạy cười",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-HZ_4",
+"file": "dang/zidane-HZ_4.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "nửa người lườm",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-K_1",
+"file": "dang/zidane-K_1.png",
+"loai": "mặt",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "mặt cười mỉm",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-K_2",
+"file": "dang/zidane-K_2.png",
+"loai": "mặt",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "mặt nghiêm",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-K_3",
+"file": "dang/zidane-K_3.png",
+"loai": "mặt",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "mặt nghiêm 2",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-K_4",
+"file": "dang/zidane-K_4.png",
+"loai": "mặt",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "mặt lườm ngang",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-S_1",
+"file": "dang/zidane-S_1.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "rời sân, cúi đầu",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-S_2",
+"file": "dang/zidane-S_2.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "rời sân, cúi đầu 2",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-S_3",
+"file": "dang/zidane-S_3.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "đứng thẳng",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-S_4",
+"file": "dang/zidane-S_4.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "lưng áo ZIDANE 10",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-X_3",
+"file": "dang/zidane-X_3.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "húc đầu, khom người",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-X_4",
+"file": "dang/zidane-X_4.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "đứng thẳng sau cú húc",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-Z_1",
+"file": "dang/zidane-Z_1.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "bị kéo áo 1",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-Z_2",
+"file": "dang/zidane-Z_2.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "gạt tay",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-Z_3",
+"file": "dang/zidane-Z_3.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "chồm, áo bị kéo",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-Z_4",
+"file": "dang/zidane-Z_4.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane",
+"la": "quay lại, áo bị kéo",
+"tu": "Pháp 2006 france 10 chung kết"
+},
+{
+"id": "zidane-X_1",
+"file": "dang/zidane-X_1.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane Materazzi",
+"la": "húc đầu vào ngực",
+"tu": "Pháp 2006 france 10 chung kết Ý 2006 italy 23 chung kết hai người"
+},
+{
+"id": "zidane-X_2",
+"file": "dang/zidane-X_2.png",
+"loai": "dáng",
+"nhom": "7-zidane-2006",
+"ai": "Zidane Materazzi",
+"la": "húc đầu, Materazzi bật ngửa",
+"tu": "Pháp 2006 france 10 chung kết Ý 2006 italy 23 chung kết hai người"
+},
+{
+"id": "zidane-B2_1",
+"file": "dang/zidane-B2_1.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "chạy hét, bước 1",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-B2_2",
+"file": "dang/zidane-B2_2.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "chạy hét, bước 2",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-B2_3",
+"file": "dang/zidane-B2_3.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "chạy hét, bước 3",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-B2_4",
+"file": "dang/zidane-B2_4.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "chạy hét, bước 4",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-E_1",
+"file": "dang/zidane-E_1.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "đứng",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-E_2",
+"file": "dang/zidane-E_2.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "hoảng, giơ tay",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-E_3",
+"file": "dang/zidane-E_3.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "hoảng, quay",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-E_4",
+"file": "dang/zidane-E_4.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "ngã ngửa",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-F_1",
+"file": "dang/zidane-F_1.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "lộn ngược",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-F_2",
+"file": "dang/zidane-F_2.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "ngã ngồi hét",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-F_3",
+"file": "dang/zidane-F_3.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "ngã, chân lên trời",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-F_4",
+"file": "dang/zidane-F_4.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "nằm ôm ngực",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-HM_1",
+"file": "dang/zidane-HM_1.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "nửa người kéo áo cười",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-HM_4",
+"file": "dang/zidane-HM_4.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "nửa người hét",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-L_1",
+"file": "dang/zidane-L_1.png",
+"loai": "mặt",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "mặt nói mỉa, xòe tay",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-L_2",
+"file": "dang/zidane-L_2.png",
+"loai": "mặt",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "mặt cười mỉa",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-L_3",
+"file": "dang/zidane-L_3.png",
+"loai": "mặt",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "mặt ngạc nhiên",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-L_4",
+"file": "dang/zidane-L_4.png",
+"loai": "mặt",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "mặt hét",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-M_1",
+"file": "dang/zidane-M_1.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "kéo áo, cười",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-M_2",
+"file": "dang/zidane-M_2.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "giơ tay hoảng",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-M_3",
+"file": "dang/zidane-M_3.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "kéo áo, ngả người",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-M_4",
+"file": "dang/zidane-M_4.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "giơ tay hét",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-Y_3",
+"file": "dang/zidane-Y_3.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "ngã ngửa hét",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-Y_4",
+"file": "dang/zidane-Y_4.png",
+"loai": "dáng",
+"nhom": "8-materazzi-2006",
+"ai": "Materazzi",
+"la": "ngã nằm hét",
+"tu": "Ý 2006 italy 23 chung kết"
+},
+{
+"id": "zidane-G_1",
+"file": "dang/zidane-G_1.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Buffon",
+"la": "chạy hét, bước 1",
+"tu": "thủ môn goalkeeper Ý 2006 italy 1 chung kết"
+},
+{
+"id": "zidane-G_2",
+"file": "dang/zidane-G_2.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Buffon",
+"la": "chạy hét, bước 2",
+"tu": "thủ môn goalkeeper Ý 2006 italy 1 chung kết"
+},
+{
+"id": "zidane-G_3",
+"file": "dang/zidane-G_3.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Buffon",
+"la": "chạy hét, bước 3",
+"tu": "thủ môn goalkeeper Ý 2006 italy 1 chung kết"
+},
+{
+"id": "zidane-G_4",
+"file": "dang/zidane-G_4.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Buffon",
+"la": "chạy hét, bước 4",
+"tu": "thủ môn goalkeeper Ý 2006 italy 1 chung kết"
+},
+{
+"id": "zidane-H_1",
+"file": "dang/zidane-H_1.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Buffon",
+"la": "bắc loa tay hét, to dần 1",
+"tu": "thủ môn goalkeeper Ý 2006 italy 1 chung kết"
+},
+{
+"id": "zidane-H_2",
+"file": "dang/zidane-H_2.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Buffon",
+"la": "bắc loa tay hét, to dần 2",
+"tu": "thủ môn goalkeeper Ý 2006 italy 1 chung kết"
+},
+{
+"id": "zidane-H_3",
+"file": "dang/zidane-H_3.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Buffon",
+"la": "bắc loa tay hét, to dần 3",
+"tu": "thủ môn goalkeeper Ý 2006 italy 1 chung kết"
+},
+{
+"id": "zidane-H_4",
+"file": "dang/zidane-H_4.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Buffon",
+"la": "bắc loa tay hét, to dần 4",
+"tu": "thủ môn goalkeeper Ý 2006 italy 1 chung kết"
+},
+{
+"id": "zidane-T_1",
+"file": "dang/zidane-T_1.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Buffon",
+"la": "đứng nhìn",
+"tu": "thủ môn goalkeeper Ý 2006 italy 1 chung kết"
+},
+{
+"id": "zidane-T_2",
+"file": "dang/zidane-T_2.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Buffon",
+"la": "chỉ tay",
+"tu": "thủ môn goalkeeper Ý 2006 italy 1 chung kết"
+},
+{
+"id": "zidane-T_3",
+"file": "dang/zidane-T_3.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Buffon",
+"la": "mặc vest",
+"tu": "thủ môn goalkeeper Ý 2006 italy 1 chung kết"
+},
+{
+"id": "zidane-T_4",
+"file": "dang/zidane-T_4.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Buffon",
+"la": "mặc vest, tay lên ngực",
+"tu": "thủ môn goalkeeper Ý 2006 italy 1 chung kết"
+},
+{
+"id": "zidane-IJ_11",
+"file": "dang/zidane-IJ_11.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "chạy, mặt thường",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-IJ_12",
+"file": "dang/zidane-IJ_12.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "chạy, tóc bay nhẹ",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-IJ_13",
+"file": "dang/zidane-IJ_13.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "chạy, tóc bay mạnh",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-IJ_14",
+"file": "dang/zidane-IJ_14.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "chạy, mặt méo gió",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-I_1",
+"file": "dang/zidane-I_1.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "chạy, bước 1",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-I_2",
+"file": "dang/zidane-I_2.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "chạy, bước 2",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-I_3",
+"file": "dang/zidane-I_3.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "chạy, bước 3",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-I_4",
+"file": "dang/zidane-I_4.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "chạy, bước 4",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-J_1",
+"file": "dang/zidane-J_1.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "chạy, tóc bay 1",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-J_2",
+"file": "dang/zidane-J_2.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "chạy, tóc bay 2",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-J_3",
+"file": "dang/zidane-J_3.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "chạy, tóc bay 3",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-J_4",
+"file": "dang/zidane-J_4.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "chạy, tóc bay 4",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-O_1",
+"file": "dang/zidane-O_1.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "đi bộ",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-O_2",
+"file": "dang/zidane-O_2.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "gãi đầu nghĩ",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-O_3",
+"file": "dang/zidane-O_3.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "đi, quay lưng nhẹ",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-O_4",
+"file": "dang/zidane-O_4.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "giơ thẻ đỏ",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-RB_1",
+"file": "dang/zidane-RB_1.png",
+"loai": "mặt",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "mặt nghe tai nghe",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-RB_2",
+"file": "dang/zidane-RB_2.png",
+"loai": "mặt",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "mặt nghe, sốc",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-RB_3",
+"file": "dang/zidane-RB_3.png",
+"loai": "mặt",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "mặt lúng túng",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-RB_4",
+"file": "dang/zidane-RB_4.png",
+"loai": "mặt",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Elizondo",
+"la": "mặt bắc tay nghe",
+"tu": "trọng tài referee 2006 áo đỏ chung kết"
+},
+{
+"id": "zidane-Q_1",
+"file": "dang/zidane-Q_1.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Trọng tài biên",
+"la": "bụng to, cầm cờ",
+"tu": "trợ lý trọng tài assistant referee"
+},
+{
+"id": "zidane-Q_2",
+"file": "dang/zidane-Q_2.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Trọng tài biên",
+"la": "bụng to, giật mình",
+"tu": "trợ lý trọng tài assistant referee"
+},
+{
+"id": "zidane-Q_3",
+"file": "dang/zidane-Q_3.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Trọng tài biên",
+"la": "gầy, phất cờ",
+"tu": "trợ lý trọng tài assistant referee"
+},
+{
+"id": "zidane-Q_4",
+"file": "dang/zidane-Q_4.png",
+"loai": "dáng",
+"nhom": "9-buffon-elizondo-2006",
+"ai": "Trọng tài biên",
+"la": "trọng tài thứ tư, chỉ tay nghe máy",
+"tu": "trợ lý trọng tài assistant referee"
+},
+{
+"id": "zidane-U_1",
+"file": "dang/zidane-U_1.png",
+"loai": "dáng",
+"nhom": "9b-cau-thu-chung-ket-2006",
+"ai": "Cannavaro",
+"la": "chạy",
+"tu": "Ý 2006 italy 5"
+},
+{
+"id": "zidane-V_1",
+"file": "dang/zidane-V_1.png",
+"loai": "dáng",
+"nhom": "9b-cau-thu-chung-ket-2006",
+"ai": "Cannavaro",
+"la": "chạy, nói 1",
+"tu": "Ý 2006 italy 5"
+},
+{
+"id": "zidane-V_2",
+"file": "dang/zidane-V_2.png",
+"loai": "dáng",
+"nhom": "9b-cau-thu-chung-ket-2006",
+"ai": "Cannavaro",
+"la": "chạy, nói 2",
+"tu": "Ý 2006 italy 5"
+},
+{
+"id": "zidane-V_3",
+"file": "dang/zidane-V_3.png",
+"loai": "dáng",
+"nhom": "9b-cau-thu-chung-ket-2006",
+"ai": "Cannavaro",
+"la": "chạy, nói 3",
+"tu": "Ý 2006 italy 5"
+},
+{
+"id": "zidane-V_4",
+"file": "dang/zidane-V_4.png",
+"loai": "dáng",
+"nhom": "9b-cau-thu-chung-ket-2006",
+"ai": "Cannavaro",
+"la": "chạy, nói 4",
+"tu": "Ý 2006 italy 5"
+},
+{
+"id": "zidane-U_9",
+"file": "dang/zidane-U_9.png",
+"loai": "dáng",
+"nhom": "9b-cau-thu-chung-ket-2006",
+"ai": "Cannavaro",
+"la": "chạy, mặt nghiêm",
+"tu": "Ý 2006 italy 5"
+},
+{
+"id": "zidane-U_2",
+"file": "dang/zidane-U_2.png",
+"loai": "dáng",
+"nhom": "9b-cau-thu-chung-ket-2006",
+"ai": "Gattuso",
+"la": "chạy",
+"tu": "Ý 2006 italy 8"
+},
+{
+"id": "zidane-U_3",
+"file": "dang/zidane-U_3.png",
+"loai": "dáng",
+"nhom": "9b-cau-thu-chung-ket-2006",
+"ai": "Makélélé",
+"la": "chạy 1",
+"tu": "Pháp 2006 france 6"
+},
+{
+"id": "zidane-U_4",
+"file": "dang/zidane-U_4.png",
+"loai": "dáng",
+"nhom": "9b-cau-thu-chung-ket-2006",
+"ai": "Makélélé",
+"la": "chạy 2",
+"tu": "Pháp 2006 france 6"
+},
+{
+"id": "mu-RB_1",
+"file": "dang/mu-RB_1.png",
+"loai": "mặt",
+"nhom": "a-mu-2026",
+"ai": "Rashford",
+"la": "mặt nửa người, nghiêm",
+"tu": "MU 2026-27 manchester united 9"
+},
+{
+"id": "mu-RC_1",
+"file": "dang/mu-RC_1.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Rashford",
+"la": "chạy tới hét vui, dang tay",
+"tu": "MU 2026-27 manchester united 9"
+},
+{
+"id": "mu-RC_2",
+"file": "dang/mu-RC_2.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Rashford",
+"la": "chạy tới, giơ nắm tay",
+"tu": "MU 2026-27 manchester united 9"
+},
+{
+"id": "mu-RC_3",
+"file": "dang/mu-RC_3.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Rashford",
+"la": "đứng dang tay",
+"tu": "MU 2026-27 manchester united 9"
+},
+{
+"id": "mu-RS_1",
+"file": "dang/mu-RS_1.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Rashford",
+"la": "chạy ngang",
+"tu": "MU 2026-27 manchester united 9"
+},
+{
+"id": "mu-RS_2",
+"file": "dang/mu-RS_2.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Rashford",
+"la": "vung chân lấy đà",
+"tu": "MU 2026-27 manchester united 9"
+},
+{
+"id": "mu-RS_3",
+"file": "dang/mu-RS_3.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Rashford",
+"la": "sút",
+"tu": "MU 2026-27 manchester united 9"
+},
+{
+"id": "mu-RS_4",
+"file": "dang/mu-RS_4.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Rashford",
+"la": "nhảy hét vui",
+"tu": "MU 2026-27 manchester united 9"
+},
+{
+"id": "mu-TI_1",
+"file": "dang/mu-TI_1.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Tielemans",
+"la": "chạy ngang",
+"tu": "MU 2026-27 manchester united 18"
+},
+{
+"id": "mu-TI_2",
+"file": "dang/mu-TI_2.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Tielemans",
+"la": "vung chân lấy đà",
+"tu": "MU 2026-27 manchester united 18"
+},
+{
+"id": "mu-TI_3",
+"file": "dang/mu-TI_3.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Tielemans",
+"la": "sút",
+"tu": "MU 2026-27 manchester united 18"
+},
+{
+"id": "mu-TI_4",
+"file": "dang/mu-TI_4.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Tielemans",
+"la": "chỉ tay vui",
+"tu": "MU 2026-27 manchester united 18"
+},
+{
+"id": "mu-FE_1",
+"file": "dang/mu-FE_1.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Bruno Fernandes",
+"la": "chuyền, đá phạt góc",
+"tu": "MU 2026-27 manchester united 8"
+},
+{
+"id": "mu-FE_2",
+"file": "dang/mu-FE_2.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Bruno Fernandes",
+"la": "giơ hai tay vui",
+"tu": "MU 2026-27 manchester united 8"
+},
+{
+"id": "mu-PO_1",
+"file": "dang/mu-PO_1.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Pochettino",
+"la": "đứng buồn, đội mũ giấy",
+"tu": "huấn luyện viên MU coach manager"
+},
+{
+"id": "mu-PO_2",
+"file": "dang/mu-PO_2.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Pochettino",
+"la": "hoảng",
+"tu": "huấn luyện viên MU coach manager"
+},
+{
+"id": "mu-PO_3",
+"file": "dang/mu-PO_3.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Pochettino",
+"la": "hét vui, nắm tay",
+"tu": "huấn luyện viên MU coach manager"
+},
+{
+"id": "mu-PO_4",
+"file": "dang/mu-PO_4.png",
+"loai": "dáng",
+"nhom": "a-mu-2026",
+"ai": "Pochettino",
+"la": "che mặt",
+"tu": "huấn luyện viên MU coach manager"
+},
+{
+"id": "mu-SE_1",
+"file": "dang/mu-SE_1.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Sels",
+"la": "thủ thế",
+"tu": "thủ môn goalkeeper 26 Nottingham Forest 2026-27"
+},
+{
+"id": "mu-SE_2",
+"file": "dang/mu-SE_2.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Sels",
+"la": "với tay",
+"tu": "thủ môn goalkeeper 26 Nottingham Forest 2026-27"
+},
+{
+"id": "mu-SE_3",
+"file": "dang/mu-SE_3.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Sels",
+"la": "bay người",
+"tu": "thủ môn goalkeeper 26 Nottingham Forest 2026-27"
+},
+{
+"id": "mu-SE_4",
+"file": "dang/mu-SE_4.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Sels",
+"la": "ngồi thua",
+"tu": "thủ môn goalkeeper 26 Nottingham Forest 2026-27"
+},
+{
+"id": "mu-SF_1",
+"file": "dang/mu-SF_1.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Sels",
+"la": "thủ thế (quay ngược lại)",
+"tu": "thủ môn goalkeeper 26 Nottingham Forest 2026-27"
+},
+{
+"id": "mu-SF_2",
+"file": "dang/mu-SF_2.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Sels",
+"la": "với tay (quay ngược lại)",
+"tu": "thủ môn goalkeeper 26 Nottingham Forest 2026-27"
+},
+{
+"id": "mu-SF_3",
+"file": "dang/mu-SF_3.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Sels",
+"la": "bay người (quay ngược lại)",
+"tu": "thủ môn goalkeeper 26 Nottingham Forest 2026-27"
+},
+{
+"id": "mu-SF_4",
+"file": "dang/mu-SF_4.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Sels",
+"la": "ngồi thua (quay ngược lại)",
+"tu": "thủ môn goalkeeper 26 Nottingham Forest 2026-27"
+},
+{
+"id": "mu-DF_1",
+"file": "dang/mu-DF_1.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Diomande",
+"la": "trượt chắn bóng",
+"tu": "hậu vệ defender 2 Nottingham Forest 2026-27"
+},
+{
+"id": "mu-DI_1",
+"file": "dang/mu-DI_1.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Diomande",
+"la": "trượt chắn bóng (quay ngược lại)",
+"tu": "hậu vệ defender 2 Nottingham Forest 2026-27"
+},
+{
+"id": "mu-MU_1",
+"file": "dang/mu-MU_1.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Murillo",
+"la": "ôm đầu",
+"tu": "hậu vệ defender 5 Nottingham Forest 2026-27"
+},
+{
+"id": "mu-HA_1",
+"file": "dang/mu-HA_1.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Haaland",
+"la": "đứng, râu trắng",
+"tu": "ông già Noel santa"
+},
+{
+"id": "mu-HA_2",
+"file": "dang/mu-HA_2.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Haaland",
+"la": "cởi râu, cười",
+"tu": "ông già Noel santa"
+},
+{
+"id": "mu-SK_1",
+"file": "dang/mu-SK_1.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Saka",
+"la": "cười gập người",
+"tu": "yêu tinh Noel elf"
+},
+{
+"id": "mu-VD_1",
+"file": "dang/mu-VD_1.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Van Dijk",
+"la": "ôm bụng cười",
+"tu": "yêu tinh Noel elf"
+},
+{
+"id": "mu-OL_1",
+"file": "dang/mu-OL_1.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Ông già 1936",
+"la": "ngủ gật",
+"tu": "người đi thang máy old man"
+},
+{
+"id": "mu-OL_2",
+"file": "dang/mu-OL_2.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Ông già 1936",
+"la": "mừng, dang tay",
+"tu": "người đi thang máy old man"
+},
+{
+"id": "mu-OL_3",
+"file": "dang/mu-OL_3.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Ông già 1936",
+"la": "vẫy khăn, khóc",
+"tu": "người đi thang máy old man"
+},
+{
+"id": "mu-OL_4",
+"file": "dang/mu-OL_4.png",
+"loai": "dáng",
+"nhom": "b-forest-va-khac-2026",
+"ai": "Ông già 1936",
+"la": "ôm đầu",
+"tu": "người đi thang máy old man"
+}
+]
