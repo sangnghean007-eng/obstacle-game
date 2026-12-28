@@ -7,7 +7,7 @@ mkdir /tmp/kho && tar xf /mnt/project-files/kho/kho.tar -C /tmp/kho     # once p
 python3 /tmp/kho/kho.py thieu "gerrard mu; rooney ôm đầu; sân wembley"   # FIRST, with the script's list: have it / must be drawn
 python3 /tmp/kho/kho.py tim rooney giận                                  # search, accents optional
 python3 /tmp/kho/kho.py xem /tmp/a.jpg wink-S4_6 roi:rooney-mu-8         # one picture of these
-python3 /tmp/kho/vi-du.py /tmp/v.mp4                                     # 4.4 s scene from the store only: copy it to start
+python3 /tmp/kho/vi-du.py /tmp/v.mp4                                     # 9 s of real play, five men, 7 angles, sound: copy it to start (cameras, crowd, ball, net, words are in it)
 ```
 Order Gemini only for the THIẾU lines.
 
@@ -27,3 +27,6 @@ Put pictures in `dang/` or `san/`, add entries to `kho.json` (id, file, loai, nh
 - Kits belong to their season. Check against photos of the new match before using an old kit.
 - The three `gelsenkirchen` / `khung-thanh` / `duong-ham` places are 756 px wide: enlarge them (Real-ESRGAN, see prep.py) before a close camera.
 - Not in the store, still usable: Messi sheets in `messi-mot-giay/hinh`, Brazil 7-1 layers in `duc-brazil-7-1/ban-dai/ban-giao/lop-hinh-m.tar`.
+
+A sample always shows a passage of play: several men of both teams moving, a change of angle, the far figures and the stands alive.
+`vi-du.py`: `Cam(t,z,cx,cy)` = the camera over the living Old Trafford; `fig(C,who,move,second,X,Y)` puts a man on a point of the grass, his size follows; `word()` = captions. Sound: `python3 tieng/tieng.py <funny-football>` (needs scipy, soundfile).
