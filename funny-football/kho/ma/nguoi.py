@@ -23,8 +23,8 @@ def _join(A,B,n):
     """last n frames of A and first n of B become one"""
     n=min(n,len(A),len(B)); w=np.linspace(0,1,n+2)[1:-1,None]; w=w*w*(3-2*w); return np.vstack([A[:-n],A[-n:]*(1-w)+B[:n]*w,B[n:]])
 class Nguoi:
-    def __init__(s,who,plan,x0=0.,seed=0,start=0,arm=None,nhip=None,dau=None):
-        s.dau_=dau; s.who=who; k=s.k=dict(KIEU[who],**({'nhip':nhip} if nhip else {})); g=np.random.default_rng(seed+7); s.S=k['cao']/1.80; M=None; X=9                # X = frames of a cross-fade
+    def __init__(s,who,plan,x0=0.,seed=0,start=0,arm=None,nhip=None,dau=None,lung=None,sut=1.):
+        s.dau_=dau; s.lung=lung; s.sut=sut; s.who=who; k=s.k=dict(KIEU[who],**({'nhip':nhip} if nhip else {})); g=np.random.default_rng(seed+7); s.S=k['cao']/1.80; M=None; X=9                # X = frames of a cross-fade
         for p in plan:
             if p[0]=='chay':
                 need=int(p[1]*FPS); clips=[_res(TAKE['m'+t],k['nhip']) for t in k['takes']]; got=0; last=-1
@@ -57,12 +57,13 @@ class Nguoi:
             for a in 'UO': m=np.convolve(np.pad(T[q+a],30,'edge'),np.ones(61)/61,'valid'); T[q+a]=m+(T[q+a]-m)*(k['tay']*(1+slow(1.7,.05)))
         if getattr(s,'kick0',None) is not None and s.kick0<n-8 :                    # a cross is hit harder than the recorded kick: a longer swing of the free leg and arms
             i=s.kick0+int(np.gradient(T['RS'])[s.kick0:].argmax()); w=np.exp(-(((t-i/FPS)/.26)**4)); 
-            for a,m in (('RT',.45),('RS',.55),('LU',.6),('RU',.4)): T[a]=T[a]+(T[a]-T[a][i]*(a[1] in 'TS'))*m*w
+            for a,m in (('RT',.45),('RS',.55),('LU',.6),('RU',.4)): T[a]=T[a]+(T[a]-T[a][i]*(a[1] in 'TS'))*m*w*s.sut
         if 'mo' in k: 
             for q in 'RL': T[q+'O']=T[q+'U']+(T[q+'O']-T[q+'U'])*(1-(1-k['mo'])*run)                     # elbows more open while he runs
+        if s.lung: T['trunk']+=np.interp(t,*zip(*s.lung))
         if s.dau_: T['head']+=np.interp(t,*zip(*s.dau_))
-        if arm:                                                                                       # [(second, weight, upper arm, forearm)]: an arm he raises himself
-            q,L=arm; ts=[a[0] for a in L]; w=np.interp(t,ts,[a[1] for a in L]); w=w*w*(3-2*w)
+        for q,L in ([arm] if arm and isinstance(arm[0],str) else arm or []):                          # [(second, weight, upper arm, forearm)]: an arm he raises himself
+            ts=[a[0] for a in L]; w=np.interp(t,ts,[a[1] for a in L]); w=w*w*(3-2*w)
             for a,j in (('U',2),('O',3)): T[q+a]=T[q+a]*(1-w)+(np.interp(t,ts,[b[j] for b in L])+4*np.sin(9*t))*w
         # --- where the hips go, then the feet are nailed down
         L=1413.; x=np.concatenate([[0],np.cumsum((T['v'][1:]+T['v'][:-1])/2/FPS)])*L; y=T['y']*L; C={'R':T['CR']>.5,'L':T['CL']>.5}; hip={q:np.array([r2(J[q+'H'],-l*.35) for l in T['trunk']]) for q in 'RL'}

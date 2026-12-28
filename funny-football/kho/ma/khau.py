@@ -55,9 +55,18 @@ def _curls(a):
     for x,y,r in P_: cv2.ellipse(o,(x+pad,y),(int(r*.55),int(r*.6)),0,150,320,(92,68,52,255),6,cv2.LINE_AA)
     for x,y,r in ((150,70,60),(230,60,56),(95,130,56),(180,140,54),(270,110,46),(110,220,52),(190,230,48)): cv2.ellipse(o,(x+pad,y),(int(r*.6),int(r*.5)),20,160,330,(92,68,52,255),6,cv2.LINE_AA)
     return o,pad
+def _rooney(a):
+    """Rooney's hair of August 2006: short, darker brown, a little fuller, high forehead kept"""
+    p=44; a=cv2.copyMakeBorder(a,p,0,p,0,cv2.BORDER_CONSTANT,value=0); h,w=a.shape[:2]; Y,X=np.mgrid[:h,:w]; c=a[...,:3].astype(float); m=(a[...,3]>127)&(c[...,0]-c[...,2]>22)&(c[...,0]<172)&(c[...,0]>78)&(c[...,1]<c[...,0]*.93)&(Y<p+385)&(X<p+345)
+    n,lb,st,_=cv2.connectedComponentsWithStats(m.astype('u1')); m=lb==1+int(st[1:,4].argmax()); m=cv2.morphologyEx(m.astype('u1'),cv2.MORPH_CLOSE,np.ones((9,9)))>0; c[m]=c[m]*np.array([.70,.60,.55]); a[...,:3]=c.astype('u1'); q=np.array([76,50,35.])
+    top=np.zeros((h,w),'u1'); g=np.random.default_rng(3); ct=max(cv2.findContours(((a[...,3]>127)&(Y<p+330)).astype('u1'),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0],key=len)[:,0]
+    M=ct.mean(0); ct=ct[(ct[:,1]<p+300)&((ct[:,0]<p+200)|(ct[:,1]<p+66))&(ct[:,0]<p+330)]
+    for i in range(0,len(ct),7):
+        x,y=ct[i]; v=ct[i]-M; v=v/np.hypot(*v); t=np.array([-v[1],v[0]]); L=g.uniform(9,21); e=ct[i]+v*L+t*g.uniform(-4,14); cv2.fillPoly(top,[np.int32([ct[i]-t*13-v*14,e,ct[i]+t*13-v*14])],255)
+    ol=cv2.dilate(top,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19))); o=np.zeros_like(a); o[ol>0]=(*INK,255); o[top>0]=(*q.astype(int),255); inside=(top>0)&(Y<p+330); f=a[...,3:]/255.; o=(np.dstack([a[...,:3]*f+o[...,:3]*(1-f),np.maximum(a[...,3],o[...,3])])).astype('u1'); o[...,:3][inside&(lum(o)<48)]=q.astype('u1'); return o,p
 def _name(a,name,num):
     from PIL import Image,ImageDraw,ImageFont
-    h,w=a.shape[:2]; Y,X=np.mgrid[:h,:w]; k=lum(a); m=(Y>290)&(Y<960)&(X>70)&(X<700)&(k<200)&~((X>640)&(Y<420)); dp=_depth(a); nn,lb,st_,_c=cv2.connectedComponentsWithStats((m&(dp>14)).astype('u1')); ok=[q for q in range(1,nn) if st_[q,4]>900 and (dp[lb==q].min()>26 or (130<_c[q][0]<600 and 470<_c[q][1]<930))]; m=np.isin(lb,ok); m=cv2.dilate(m.astype('u1'),np.ones((13,13)))>0; m&=(_depth(a)>24); a=a.copy(); a[...,:3][m]=(252,252,253); im=Image.new('L',(w,h),0); F_='/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf'; f=ImageFont.truetype(F_,int(165*min(1,6.4/len(name)))); cx,R0=350,760; adv=[f.getlength(c)+4 for c in name]; a0=-sum(adv)/2
+    h,w=a.shape[:2]; Y,X=np.mgrid[:h,:w]; k=lum(a); m=(Y>290)&(Y<960)&(X>70)&(X<700)&(k<200)&~((X>640)&(Y<420)); dp=_depth(a); nn,lb,st_,_c=cv2.connectedComponentsWithStats((m&(dp>14)).astype('u1')); ok=[q for q in range(1,nn) if st_[q,4]>900 and (dp[lb==q].min()>26 or (130<_c[q][0]<600 and 470<_c[q][1]<930))]; m=np.isin(lb,ok); m=cv2.dilate(m.astype('u1'),np.ones((13,13)))>0; m&=(_depth(a)>24); a=a.copy(); a[...,:3][m]=(252,252,253); im=Image.new('L',(w,h),0); F_='/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf'; f=ImageFont.truetype(F_,int(165*min(1,5.5/len(name)))); cx,R0=350,760; adv=[f.getlength(c)+4 for c in name]; a0=-sum(adv)/2
     for c,v in zip(name,adv): an=(a0+v/2)/R0; g=Image.new('L',(260,260),0); ImageDraw.Draw(g).text((130,130),c,255,f,anchor='mm'); g=g.rotate(-np.degrees(an),Image.BICUBIC); im.paste(255,(int(cx+R0*np.sin(an)-130),int(365+R0*(1-np.cos(an))-130)),g); a0+=v
     ImageDraw.Draw(im).text((345,690),num,255,ImageFont.truetype(F_,560),anchor='mm'); q=np.array(im)[...,None]/255.; a[...,:3]=(a[...,:3]*(1-q)+np.array([22,20,20])*q).astype('u1'); return a
 def khau(who,marks=True):
@@ -82,6 +91,8 @@ def khau(who,marks=True):
     for i,k in ((7,'RSh'),(8,'LSh')):
         a=_tidy(_smooth(fx(7 if far and i==8 else i),8,760),840)
         if k=='LSh': a[...,:3]=(a[...,:3]*(.87 if far else .90)).astype('u1')
+        if 'fulham' in who and who.split('-')[0] in('pearce','brown','queudrue'):                    # white socks with a black part (match photos): calf panel
+            y_=np.arange(a.shape[0])[:,None]; row=np.argmax(a[...,3]>127,1)[:,None]; u=np.arange(a.shape[1])[None]-row; m=(y_>335)&(y_<760)&(u>0)&(u<62*np.sin(np.pi*np.clip((y_-335)/425.,0,1))**.6)&(a[...,3]>127); a[...,:3][m]=(30,30,34)
         O[k]=_open(a,[(*pv[k],200)],[(*pv[k],120)])
     # the trunk: neck off (the head's own neck goes down behind the collar), arm hole closed, shorts without lines
     a=fx(1); h,w=a.shape[:2]; c=a[...,:3].astype(int); px,py=pv['trunk']; Y,X=np.mgrid[:h,:w]
@@ -101,6 +112,7 @@ def khau(who,marks=True):
     hd=fx(0); O['head']=hd
     if 'anh' not in who:                                                           # the letters of the name on their own
         b=O['trunk']; k=lum(b); m=((k<110) if 'fulham' in who and k[500:900,200:500].mean()>120 and shirt.mean()>150 else (b[...,1]>150))&(_depth(b)>24)&(Y>270)&(Y<480)&(X>14)&(X<640); n,lb,st,ce=cv2.connectedComponentsWithStats(m.astype('u1')); g=[q for q in range(1,n) if 900<st[q,4]<60000 and 60<st[q,3]<230 and st[q,1]>272]; e=b.copy(); e[...,3]=cv2.GaussianBlur(cv2.dilate(np.isin(lb,g).astype('u1')*255,np.ones((3,3))),(3,3),0); O['ten']=e; pv['ten']=pv['trunk']
+    if who=='rooney-fulham-2006': O['head'],p_=_rooney(hd); pv['head']=pv['head']+np.array([p_,p_])
     if who=='ronaldo-fulham-2006': O['head'],p_=_curls(hd); pv['head']=pv['head']+np.array([p_,0])
     if marks and who in('ronaldo-fulham-2006','rooney-fulham-2006'):
         for q in 'RL': O[q+'U']=_marks(O[q+'U'],(q=='L')==('ronaldo' in who))
