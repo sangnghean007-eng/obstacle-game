@@ -10,8 +10,8 @@ python3 kiem.py film.mp4 film.json --sheet loi.jpg   # look only
 ```
 Kit episodes (`khung/tools/build.sh`) go through it by themselves. `loi.jpg` is ONE picture with every fault as before | after: read that instead of frame strips.
 
-film.json: `{"cover": "cover.jpg", "script": "every spoken word in order", "cuts": [seconds of planned cuts], "allow": [[from, to, "GIAT", "why this is right"]]}`
-`cover` and `script` are required to export. `cuts` is optional: with it, a cut that keeps the same framing and is not in the list is a fault. `allow` is for faults looked at and meant (an explosion cloud, a button press); the reason stays in the report. Never allow something you have not looked at.
+film.json: `{"cover": "cover.jpg", "script": "every spoken word in order, with its . ! ?", "bang": "bang.json", "cuts": [seconds of planned cuts], "allow": [[from, to, "GIAT", "why this is right"]]}`
+`cover`, `script` and `bang` are required to export. `cuts` is optional: with it, a cut that keeps the same framing and is not in the list is a fault. `allow` is for faults looked at and meant (an explosion cloud, a button press); the reason stays in the report. Never allow something you have not looked at.
 
 | Code | What it finds | Blocks |
 |---|---|---|
@@ -24,6 +24,17 @@ film.json: `{"cover": "cover.jpg", "script": "every spoken word in order", "cuts
 | TIENG, LANG | loudness, peaks, clipping, silence, flat sound | peak over 0 dB, clipping, 0.8 s of silence, far from -14 LUFS |
 | LOI-DOC | speech recognition against the script | 3 or more words in a row lost or added |
 
+| MO-DAU | the first sentence of `script` is a question put to the viewer (has you, your, remember or guess), is the first thing heard, within 1 s, with words on screen meanwhile | yes, `allow` does not lift it |
+| BANG | the owner's 15 demands, each ticked with seconds and evidence on this exact file | yes, `allow` does not lift it |
+
+## The ticked list (bang)
+```
+python3 bang.py film.mp4 bang.json      # an empty list tied to this file; the old one is kept as bang.json.cu
+```
+Watch the finished film and fill every line: `"giay": [1.2, 40.5]` and `"bang_chung"`: what is seen or heard there. Set `"loi_da_biet": []` only when no known fault is left. Blocked: an empty line, a line with "thiếu", "chưa", "để sau"..., one text copied to two lines, seconds outside the film, a list made for another render.
+The 15 lines (MUC in bang.py) mirror must-have.md in the project memory: a line added there must be added here.
+Measured 28 Dec 2026: Ronaldo film version 7 (first words "Red card!") is stopped; a clip that opens with "Did you see that?" passes; the same clip with the question 2.6 s in, or with the words blurred away, is stopped.
+
 LANG counts below -50 dB, so a held breath with crowd under it is fine.
 
 ## Measured on 28 Dec 2026 (every flagged pair of frames was looked at)
@@ -33,6 +44,7 @@ LANG counts below -50 dB, so a held breath with crowd under it is fine.
 - Broken on purpose (loudness, 1.5 s cut out of the sound, a wrong script, a wrong cover): all found.
 
 ## What it does not see
+- Whether the words on screen are the question itself, whether the question is a good one, or whether the evidence in the list is true: the reviewer still reads those.
 - Small expression swaps (54.12, 54.48, 28.13 s in Ronaldo version 1 were missed), and players smaller than about 1/12 of the picture height: "các cầu thủ gần như đứng yên" in wide shots still needs an eye.
 - Wrong kit, wrong foot, wrong direction, bad joints, stretched limbs, a dull story, a whisper. must-have.md still counts.
 - Speech recognition spells names its own way; near spellings are accepted, so a name said wrongly can pass.

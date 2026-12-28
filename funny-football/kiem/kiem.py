@@ -4,10 +4,12 @@ Exit 0 = may be exported, 1 = faults, 2 = the check itself failed. Run cai.sh on
 film.json (every key optional, but without "cover" and "script" those two checks are reported as NOT DONE):
   cover    path of the thumbnail (relative to film.json)
   script   every spoken word in order, as one text
+           its first sentence must be a question put to the viewer, heard within the first second, with words on screen (MO-DAU)
+  bang     path of the ticked list of the owner's demands (bang.py makes it)
   allow    [[from, to, "GIAT", "reason"], ...]   a fault looked at and accepted on purpose; it is still printed, with its reason
 """
 import sys,os,json,subprocess,tempfile,re,difflib,argparse,time
-import numpy as np, cv2
+import numpy as np, cv2, bang
 from multiprocessing import Pool
 MODELS=os.environ.get('KIEM_MODELS',os.path.expanduser('~/.cache/kiem'))
 W,H=270,480; TOP=0
@@ -155,7 +157,7 @@ def sound(film,script):
     for a,t in zip(T,ts):
         if a.startswith(' ') or not W_: W_.append([a.strip(),t])
         else: W_[-1][0]+=a
-    heard=[(q,t) for a,t in W_ for q in words(a)]; info['heard']=s.result.text.strip()
+    heard=[(q,t) for a,t in W_ for q in words(a)]; info['heard']=s.result.text.strip(); info['words']=heard
     if heard and heard[0][1]>.6: out.append(('NHAC','LOI-DOC',0,heard[0][1],f'lời đầu tiên đến giây {heard[0][1]:.1f} mới có'))
     if script:
         w=words(script); hw=[a for a,_ in heard]; miss=[]; ok=0
@@ -167,6 +169,22 @@ def sound(film,script):
         info['match']=ok/max(1,len(w))
         for t,a,b in miss: out.append(('LOI' if len(a.split())>=3 else 'NHAC','LOI-DOC',t,t,(f'kịch bản "{a}", nghe ra "{b or "(không nghe thấy)"}"' if a else f'nghe thừa "{b}"')))
     return out,info
+
+# ---------- the opening: a question put to the viewer
+HOI=re.compile(r"\b(you|your|you're|you've|you'd|you'll|remember|guess)\b",re.I)
+def opening(script,heard,R,fps):
+    m=re.match(r'[^.!?…]*[.!?…]*',script.strip()); q=m[0].strip(); w=words(q); out=[]
+    if '?' not in q: out.append((0,f'câu đọc đầu tiên phải là câu hỏi cho người xem, hiện là "{q[:60]}"'))
+    elif not HOI.search(q): out.append((0,f'câu hỏi đầu "{q[:60]}" chưa hỏi thẳng người xem (cần you, your, remember hoặc guess)'))
+    if out or not w: return out
+    best=max(((difflib.SequenceMatcher(None,''.join(w),''.join(a for a,_ in heard[i:i+len(w)])).ratio(),-i) for i in range(min(len(heard),12))),default=(0,0))
+    if best[0]<.6: return [(0,f'không nghe thấy câu hỏi đầu "{q[:60]}" ở đầu phim')]
+    i=-best[1]; a=heard[i][1]; b=max(a+.5,heard[min(len(heard),i+len(w))-1][1]+.3)
+    if i>0: out.append((0,f'có lời khác trước câu hỏi đầu: "{" ".join(x for x,_ in heard[:i])}"'))
+    if a>1: out.append((a,f'câu hỏi đầu đến giây {a:.1f} mới có, cần trong 1 giây đầu'))
+    z=[bool(r['box']) for r in R if max(a,.12)<=r['i']/fps<=b]
+    if sum(z)<.6*max(1,len(z)): out.append((a,f'câu hỏi đầu không có chữ trên màn hình cùng lúc (chỉ {100*sum(z)/max(1,len(z)):.0f}% thời gian)'))
+    return out
 
 # ---------- everything together
 def check(film,data=None,sheet=None):
@@ -230,11 +248,16 @@ def check(film,data=None,sheet=None):
         else: add('CHUA','BIA',0,0,'chưa kiểm: film.json không ghi "cover"')
         z=snd.stdout.read()
         if snd.wait(): raise RuntimeError('phần kiểm tiếng bị lỗi')
-        s,info=json.loads(z); F+=s
+        s,info=json.loads(z); F+=s; heard=info.pop('words',[])
+        if K.get('script'):
+            for t,why in opening(K['script'],heard,R,fps): add('LOI','MO-DAU',t,t,why)
+        if K.get('bang'):
+            for t,why in bang.soat(film,os.path.join(base,K['bang']),T): add('LOI','BANG',t,t,why)
+        else: add('CHUA','BANG',0,0,'chưa đánh dấu các yêu cầu của chủ kênh: film.json không ghi "bang"')
         if not K.get('script'): add('CHUA','LOI-DOC',0,0,'chưa so với kịch bản: film.json không ghi "script"')
         out=[]
         for lv,k,a,b,why in F:
-            z=next((q for q in K.get('allow',[]) if q[2]==k and q[0]-.02<=a and b<=q[1]+.02),None) if lv in('LOI','NHAC') else None
+            z=next((q for q in K.get('allow',[]) if q[2]==k and k not in('MO-DAU','BANG') and q[0]-.02<=a and b<=q[1]+.02),None) if lv in('LOI','NHAC') else None
             out.append(dict(level='CHO-QUA' if z else lv,kind=k,start=round(a,2),end=round(b,2),why=why+(f' | cho qua: {z[3]}' if z else '')))
         out.sort(key=lambda q:({'LOI':0,'NHAC':1,'CHUA':2,'CHO-QUA':3}[q['level']],q['start']))
         if sheet:
