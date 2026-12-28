@@ -6,7 +6,8 @@
   "nhanh_nhat": 8.5,
   "giua": 7.0,
   "truot_mm": 4.1,
-  "cao_px": 123
+  "cao_px": 123,
+  "dung_o": "trung (tay gan dan vao lung)"
  },
  "dan-bong-vua": {
   "viec": "dẫn bóng qua giữa sân, vươn tay giữ thăng bằng",
@@ -15,7 +16,8 @@
   "nhanh_nhat": 6.5,
   "giua": 6.0,
   "truot_mm": 5.9,
-  "cao_px": 202
+  "cao_px": 202,
+  "dung_o": "can, tu giay 1.3"
  },
  "duoi-ve-1": {
   "viec": "chạy hết sức đuổi về",
@@ -24,7 +26,8 @@
   "nhanh_nhat": 9.2,
   "giua": 7.5,
   "truot_mm": 8.6,
-  "cao_px": 192
+  "cao_px": 192,
+  "dung_o": "can, bo 0-0.4"
  },
  "duoi-ve-2": {
   "viec": "chạy về giữ vị trí, tóc xoăn, dáng đứng thẳng",
@@ -33,7 +36,8 @@
   "nhanh_nhat": 5.0,
   "giua": 4.5,
   "truot_mm": 1.5,
-  "cao_px": 161
+  "cao_px": 161,
+  "dung_o": "chua duyet"
  },
  "duoi-ve-3": {
   "viec": "vừa chạy về vừa dang tay ngoái nhìn",
@@ -42,7 +46,8 @@
   "nhanh_nhat": 5.9,
   "giua": 5.5,
   "truot_mm": 3.6,
-  "cao_px": 132
+  "cao_px": 132,
+  "dung_o": "xa"
  },
  "xin-bong": {
   "viec": "chạy vào vòng cấm, giơ tay xin bóng",
@@ -51,7 +56,8 @@
   "nhanh_nhat": 5.7,
   "giua": 5.2,
   "truot_mm": 2.3,
-  "cao_px": 174
+  "cao_px": 174,
+  "dung_o": "xa (tay that duoi cao hon)"
  },
  "bang-len": {
   "viec": "băng lên hỗ trợ",
@@ -60,7 +66,8 @@
   "nhanh_nhat": 8.1,
   "giua": 7.8,
   "truot_mm": 1.2,
-  "cao_px": 176
+  "cao_px": 176,
+  "dung_o": "chua duyet"
  },
  "quay-duoi": {
   "viec": "khuỵu xuống, xoay người rồi lao theo",
@@ -69,7 +76,8 @@
   "nhanh_nhat": 6.6,
   "giua": 4.0,
   "truot_mm": 3.3,
-  "cao_px": 192
+  "cao_px": 192,
+  "dung_o": "can tu 1.6; truoc do chi xa"
  },
  "dung-roi-chay": {
   "viec": "đứng quan sát rồi bắt đầu chạy",
@@ -78,7 +86,8 @@
   "nhanh_nhat": 3.9,
   "giua": 2.5,
   "truot_mm": 1.4,
-  "cao_px": 160
+  "cao_px": 160,
+  "dung_o": "xa, chi tu 2.0; bo doan dau (nguoi that quay mat)"
  },
  "nhip-roi-chay": {
   "viec": "giảm tốc, nhìn, rồi tăng tốc lại",
@@ -87,7 +96,8 @@
   "nhanh_nhat": 5.5,
   "giua": 2.5,
   "truot_mm": 5.3,
-  "cao_px": 168
+  "cao_px": 168,
+  "dung_o": "xa, chi tu 2.6 cua ban cham; bo doan dau"
  },
  "nga-nguoi-chay": {
   "viec": "đổ người bứt đi từ cú xoay",
@@ -96,6 +106,7 @@
   "nhanh_nhat": 4.7,
   "giua": 4.2,
   "truot_mm": 7.9,
-  "cao_px": 150
+  "cao_px": 150,
+  "dung_o": "chua duyet"
  }
 }

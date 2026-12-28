@@ -30,7 +30,7 @@ sx=-5.6; pl=lambda m,xe,ta:xe-float(m._i(m.x,ta-T0)); RX=sx-(ron.toe('R',KV-T0)[
 RY=lambda x:mix(27.6,29.4,ss(-17,-6,x))-1.3*ss(-4.6,-1.6,x); PY=lambda x:mix(31.6,33.2,ss(-16,-3,x)); QY=lambda x:mix(30.0,31.0,ss(-18,-4,x))
 CX,CY,HC=-12.2,3.,2.0
 tt=np.arange(T0-.3,END+.4,1/120); xr=np.array([RX+float(ron._i(ron.x,t-T0)) for t in tt]); xp=np.array([PX+float(pea._i(pea.x,t-T0)) for t in tt])
-tx=np.interp(tt,[CUT,KV-.75,KV-.2,KV+.25,END],[0,.35,.62,1,1]); ax=smooth(xp*(1-tx)+tx*np.interp(tt,[KV-.75,KV-.2,KV+.0,KV+.20,KV+.34,END],[-9.7,-6.1,-4.8,-2.0,-1.55,-1.45])+np.interp(tt,[CUT,KV-.5],[.35,0]),30); ay=np.interp(tt,[CUT,KV,END],[30.,30.,32.]); psi=smooth(np.arctan2(ax-CX,ay-CY),20); fo=smooth(np.interp(tt,[CUT,KV-.62,KV-.22,KV+.03,KV+.30,END],[9400,9600,14300,14600,7300,8300]),16)
+tx=np.interp(tt,[CUT,KV-.75,KV-.2,KV+.25,END],[0,.35,.62,1,1]); ax=smooth(xp*(1-tx)+tx*np.interp(tt,[KV-.75,KV-.2,KV+.0,KV+.08,KV+.21,KV+.34,END],[-9.7,-6.3,-5.4,-4.8,-2.6,-1.6,-1.45])+np.interp(tt,[CUT,KV-.5],[.35,0]),30); ay=np.interp(tt,[CUT,KV,END],[30.,30.,32.]); psi=smooth(np.arctan2(ax-CX,ay-CY),20); fo=smooth(np.interp(tt,[CUT,KV-.62,KV-.22,KV+.03,KV+.23,END],[9400,9600,14300,14300,7100,8300]),16)
 class Cam:
     def __init__(s,t):
         s.p=float(np.interp(t,tt,psi)); s.f=float(np.interp(t,tt,fo)); s.c,s.n=np.cos(s.p),np.sin(s.p); s.hz=1490-HC*s.f/26.5         # the lens tilts so that the feet stay in place when it zooms

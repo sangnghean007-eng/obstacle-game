@@ -76,6 +76,44 @@ def _name(a,name,num):
     h,w=a.shape[:2]; Y,X=np.mgrid[:h,:w]; k=lum(a); m=(Y>290)&(Y<960)&(X>70)&(X<700)&(k<200)&~((X>640)&(Y<420)); dp=_depth(a); nn,lb,st_,_c=cv2.connectedComponentsWithStats((m&(dp>14)).astype('u1')); ok=[q for q in range(1,nn) if st_[q,4]>900 and (dp[lb==q].min()>26 or (130<_c[q][0]<600 and 470<_c[q][1]<930))]; m=np.isin(lb,ok); m=cv2.dilate(m.astype('u1'),np.ones((13,13)))>0; m&=(_depth(a)>24); a=a.copy(); a[...,:3][m]=(252,252,253); im=Image.new('L',(w,h),0); F_='/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf'; f=ImageFont.truetype(F_,int(165*min(1,5.5/len(name)))); cx,R0=350,760; adv=[f.getlength(c)+4 for c in name]; a0=-sum(adv)/2
     for c,v in zip(name,adv): an=(a0+v/2)/R0; g=Image.new('L',(260,260),0); ImageDraw.Draw(g).text((130,130),c,255,f,anchor='mm'); g=g.rotate(-np.degrees(an),Image.BICUBIC); im.paste(255,(int(cx+R0*np.sin(an)-130),int(365+R0*(1-np.cos(an))-130)),g); a0+=v
     ImageDraw.Draw(im).text((345,690),num,255,ImageFont.truetype(F_,560),anchor='mm'); q=np.array(im)[...,None]/255.; a[...,:3]=(a[...,:3]*(1-q)+np.array([22,20,20])*q).astype('u1'); return a
+# ---------- everybody's own body. Lengths and widths in centimetres on the real man; thighs, knees, calves and shorts were read off match photos of 20 Aug 2006 with the ball (22 cm) as the ruler
+# dui: hip to knee, cang: knee to ankle, ong: leg of the shorts, bap: bare thigh under the shorts, goi: knee, chan: calf;  vai, eo, mong: shoulders, waist, seat against the drawn trunk;  tay: arm thickness, dau: head
+VOC={'rooney':dict(cao=1.76,dui=38.5,cang=40.0,ong=26.5,bap=21.7,goi=15.0,chan=15.1,vai=1.05,eo=1.13,mong=1.10,tay=1.13,dau=.97),      # 1.76 m, 78 kg: short legs, heavy thighs, barrel trunk
+     'ronaldo':dict(cao=1.85,dui=43.5,cang=44.5,ong=25.0,bap=19.9,goi=13.7,chan=13.4,vai=1.00,eo=.95,mong=.98,tay=1.00,dau=.90),      # long legs, narrow waist
+     'brown':dict(cao=1.75,dui=40.0,cang=41.0,ong=23.5,bap=18.0,goi=12.7,chan=12.4,vai=.92,eo=.92,mong=.95,tay=.92,dau=.96),         # 1.75 m, 66 kg: slight
+     'pearce':dict(cao=1.91,dui=44.0,cang=45.0,ong=27.5,bap=22.0,goi=15.0,chan=15.1,vai=1.05,eo=1.10,mong=1.05,tay=1.10,dau=.90),     # 1.91 m, 91 kg: tall and heavy
+     'queudrue':dict(cao=1.83,dui=42.0,cang=43.0,ong=25.5,bap=20.4,goi=14.0,chan=14.0,vai=.98,eo=1.00,mong=1.00,tay=1.00,dau=.93)}   # 1.83 m, 77 kg
+from roi import SHR,SHL
+def vuc(who):
+    """the skeleton of this man in drawing units (3428 = his height): J, UP, THI, SHR, SHL and the stretch of each piece"""
+    from types import SimpleNamespace as N
+    b=VOC.get(who.split('-')[0]) if 'anh' not in who and 'bdn' not in who else None
+    if b is None: return N(J=J,THI=THI,SHR=SHR,SHL=SHL,kt=1.,kd=1.,kc=1.,b=None,vai=1.)
+    u=19.044/(b['cao']/1.80); kd=b['dui']*u/THI[1]; kc=b['cang']*u/773; kt=(3428-215-(b['dui']+b['cang'])*u-500*b['dau'])/1290
+    j={k:np.array([v[0]*(b['vai'] if k in('RS','LS') else b['mong'] if k in('RH','LH') else 1),v[1]*kt]) for k,v in J.items()}
+    return N(J=j,THI=THI*[1,kd],SHR=SHR*[1,kc],SHL=SHL*[1,kc],kt=kt,kd=kd,kc=kc,b=b,vai=b['vai'],u=u)
+def _nan(a,pv,ys,ks,yk,bone):
+    """stretch one piece: rows move by the table yk [(old y, new y)] measured from the pivot, widths grow by ks at the old rows ys, about the bone line"""
+    h,w=a.shape[:2]; px,py=pv; o_=np.array([q[0] for q in yk],float); n_=np.array([q[1] for q in yk],float); f=lambda v:np.interp(v,o_,n_)+np.minimum(v-o_[0],0)+np.maximum(v-o_[-1],0)
+    ty,by=f(-py),f(h-py); r=np.arange(int(np.floor(ty)),int(np.ceil(by))).astype(float); src=np.interp(r,n_,o_)+np.minimum(r-n_[0],0)+np.maximum(r-n_[-1],0)
+    from scipy.interpolate import PchipInterpolator as Pc
+    k=Pc(ys,ks)(np.clip(src,ys[0],ys[-1])); m=int(max(0,(max(ks)-1)*w))+4; X=np.arange(w+2*m)-m-px; c=bone*np.clip(src,0,None)
+    U=((X[None]-c[:,None])/k[:,None]+c[:,None]+px).astype('f4'); V=np.repeat((src+py)[:,None],w+2*m,1).astype('f4'); f_=a[...,3:]/255.; b=np.dstack([a[...,:3]*f_,a[...,3]]).astype('f4')
+    b=cv2.remap(b,U,V,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=0); q=b[...,3:]; b[...,:3]=np.where(q>0,b[...,:3]*255/np.maximum(q,1),0); return np.clip(b+.5,0,255).astype('u1'),np.array([px+m,-r[0]],float)
+def _than(O,pv,who):
+    """O: the sewn pieces of the common drawing -> the same pieces with this man's body"""
+    g=vuc(who); b=g.b
+    if b is None: return
+    w=lambda cm,now:cm/now*g.u/19.044
+    kn=w(b['goi'],11.9)
+    for k in('th','thF'): O[k],pv[k]=_nan(O[k],pv[k],[-180,-20,380,470,560,640,760],[1.,w(b['ong'],22.),w(b['ong'],20.2),w(b['bap'],15.3),w(.45*b['bap']+.55*b['goi'],13.0),kn,kn],[(0,0),(640,640*g.kd)],-12/640)
+    for k in('RSh','LSh'): O[k],pv[k]=_nan(O[k],pv[k],[-110,60,250,420,640,740,800],[kn,kn,w(b['chan'],12.6),w(b['chan'],12.4),1+.5*(w(b['chan'],12.6)-1),1.,1.],[(0,0),(720,720+773*(g.kc-1))],(-27 if k=='RSh' else -15)/773)
+    for k in('trunk','ten'):
+        if k in O: O[k],pv[k]=_nan(O[k],pv[k],[-1290,-1010,-620,-330,0,200],[1+.4*(b['vai']-1),b['vai'],b['eo'],b['eo'],b['mong'],b['mong']],[(-1290,-1290*g.kt),(0,0)],0.)
+    for k in('RU','LU'): O[k],pv[k]=_nan(O[k],pv[k],[-90,600],[b['tay']]*2,[(0,0),(1,1)],0.)
+    for k in('RF','LF'): O[k],pv[k]=_nan(O[k],pv[k],[-60,300,480,700],[b['tay'],b['tay'],1+.4*(b['tay']-1),1.],[(0,0),(1,1)],0.)
+    for k in list(O):
+        if k in('head','gay') or k[:2]=='mo': z=b['dau']; a=O[k]; f=a[...,3:]/255.; q=cv2.resize(np.dstack([a[...,:3]*f,a[...,3]]).astype('f4'),None,fx=z,fy=z,interpolation=cv2.INTER_AREA); q[...,:3]=q[...,:3]*255/np.maximum(q[...,3:],1); O[k]=np.clip(q+.5,0,255).astype('u1'); pv[k]=np.array(pv[k],float)*z
 def khau(who,marks=True):
     if (who,marks) in _S: return _S[who,marks]
     import hashlib,pickle,tempfile; cp_=os.path.join(tempfile.gettempdir(),'khau-%s-%d-%s.pkl'%(who,marks,hashlib.md5(open(os.path.abspath(__file__),'rb').read()).hexdigest()[:10]))                     # sewing takes seconds: kept until this file changes
@@ -114,6 +152,7 @@ def khau(who,marks=True):
         v=np.where(~run[y0:int(py)+40,x]&(d1[y0:int(py)+40,x]<150))[0]; hem[x]=y0+(v.max() if len(v) else 0)
     ok=(a[int(py)-40,:,3]>127); hem=np.interp(col,col[ok],cv2.medianBlur(hem[ok].astype('f4')[None],5)[0]); hem=np.convolve(np.pad(hem,12,'edge'),np.ones(25)/25,'valid')
     st_=(Y>hem[None]+(26 if short.mean()>120 else 4))&(a[...,3]>0); a[...,:3][st_]=short.astype('u1')
+    if shirt[0]-shirt[1]>90: m=(Y>py-112)&(X>px+150)&(c[...,0]-c[...,1]>40)&(a[...,3]>0); a[...,:3][cv2.dilate(m.astype('u1'),np.ones((9,9)))>0]=short.astype('u1')      # the shirt's red seam does not run on into the shorts
     rnd=((X-px)/330)**2+((np.maximum(Y,py-60)-(py-60))/205)**2>1; a[rnd&(Y>py-60),3]=0; a[int(py)+150:,:,3]=0; O['trunk']=a
     if shirt.mean()>150: m=(_depth(a)<22)&(a[...,3]>0)&(X<w/2)&(Y>480)&(Y<1010); a[...,:3][m]=INK                      # crumbs in the outline of the white shirt
     hd=fx(0); O['head']=hd
@@ -127,6 +166,7 @@ def khau(who,marks=True):
         a=O['head']; h,w=a.shape[:2]; cx=205; b=np.zeros((h,2*cx,4),'u1'); b[:,:cx]=a[:,:cx]; b[:,cx:]=a[:,:cx][:,::-1]; O['gay']=b; pv['gay']=np.array([cx,pv['head'][1]])
     if marks and who in('ronaldo-fulham-2006','rooney-fulham-2006'):
         for q in 'RL': O[q+'U']=_marks(O[q+'U'],(q=='L')==('ronaldo' in who))
+    _than(O,pv,who)
     pickle.dump({k:(v,(0,0),pv[k]) for k,v in O.items()},open(cp_+str(os.getpid()),'wb')); os.replace(cp_+str(os.getpid()),cp_)
     _S[who,marks]={k:(Sp(v),pv[k]) for k,v in O.items()}; return _S[who,marks]
 class To:
@@ -173,7 +213,7 @@ def kiem_khop(who,P=None):
     -> {joint: worst per cent of the joint covered by lines}; over 1.5 is a visible seam"""
     from roi import r2,SHR,SHL
     P=P or khau(who,who not in BIEN)                                      # armband and badge are drawn on purpose: measured without them
-    R={}; z=.5
+    R={}; z=.5; g_=vuc(who); THI=g_.THI; J=g_.J
     def look(ps,c,r):
         L=To(np.zeros((1700,1700,3),'u1'),850,850,1.); L.z=z; L.x0=L.y0=0; L.L=np.zeros((1700,1700,4),'u1')
         for n,q,a in ps: sp,pv=P[n][:2]; w=q-z*r2(pv,a); L.put(sp,z,w[0],w[1],rot=-np.radians(a))

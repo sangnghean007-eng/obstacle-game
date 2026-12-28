@@ -65,3 +65,6 @@ Mẫu cảnh mới nhất: `pha-ronaldo.py` (sân đúng kích thước, máy qu
 - So sánh người thật và hoạt hình: muc-luc/kho-dong-tac-that.mp4 (chỉ xem nội bộ, không đưa vào phim).
 - CHƯA CÓ: tạt, sút, thủ môn bay, ăn mừng. Cận cảnh trên cỏ trơn (ít điểm bám cho máy quay) đo sai tốc độ, đừng dùng.
 - `KHONG_CHU=1 python3 pha-ronaldo.py out.mp4` dựng pha bóng không chữ.
+
+## Vóc dáng từng người (bảng VOC trong ma/khau.py)
+Mỗi người có chiều cao, dài đùi, dài cẳng, bề ngang ống quần / đùi / gối / bắp chân (cm), vai, eo, mông, tay, đầu riêng. Thêm cầu thủ: đo trên ảnh toàn thân, lấy quả bóng 22 cm làm thước, thêm một dòng vào VOC; khớp xương, bước chạy và bộ kiểm mối nối tự theo. Ảnh so: muc-luc/voc-dang-truoc-sau.png. Pearce và Queudrue: chỉ có chiều cao, cân nặng, bề ngang là ước chừng. Bộ áo Anh / Bồ Đào Nha chưa dùng bảng này (đi cùng cảnh cũ).

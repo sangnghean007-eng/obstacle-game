@@ -3,7 +3,7 @@ with his own height, pace and habits; his foot stays exactly where it touched th
   A = Nguoi('rooney-mu-8', [('chay',2.8),('10_03',.2,2.2,1.2)], x0=0.)      A.at(t) -> pose, metres;  A.draw(F,cam,t)
 A piece of the plan is ('chay', seconds) = his own run, or (take, from, to, rate) = that stretch of a take, to = None: to its end."""
 import os,cv2,numpy as np; from eng import draw,ss; import roi
-from khau import khau,To,bend,kiem_khop; from roi import r2,J,UP,THI,SHR,SHL,shadow
+from khau import khau,To,bend,kiem_khop,vuc,VOC; from roi import r2,J,UP,THI,SHR,SHL,shadow
 K=os.path.dirname(os.path.abspath(__file__)); TAKE=np.load(K+'/chay-that.npz'); FPS=60
 AN=['trunk','head','RT','RS','RF','LT','LS','LF','RU','RO','LU','LO','tw','ptw','y','v','CR','CL']; IX={k:i for i,k in enumerate(AN)}
 U=3428/1.80; LEG=1413/U                                                         # drawing units in a metre: from sole to crown a puppet is 3428 units, and that is 1.80 m (LEG = hip to ankle)
@@ -14,6 +14,7 @@ KIEU={'rooney-mu-8':dict(cao=1.76,takes=('16_46','16_45'),nhip=1.24,nga=7,dau=9,
       'brown-fulham':dict(cao=1.80,takes=('09_06','09_03'),nhip=1.36,nga=2,dau=0,tay=1.,dui=1.,ngang=1.)}
 KIEU['rooney-fulham-2006']=dict(KIEU['rooney-mu-8']); KIEU['ronaldo-fulham-2006']=dict(KIEU['ronaldo-mu-7'],mo=.62,tay=1.25)            # match photos: Ronaldo runs with his arms spread wide
 KIEU['queudrue-fulham-4']=dict(cao=1.82,takes=('127_06','127_04'),nhip=1.30,nga=0,dau=0,tay=.95,dui=1.,ngang=1.)
+for a_ in KIEU: KIEU[a_]['cao']=VOC[a_.split('-')[0]]['cao']
 KIEU['rooney-anh-9']=KIEU['rooney-mu-8']; KIEU['ronaldo-bdn-17']=KIEU['ronaldo-mu-7']
 def _res(M,rate):
     n=int(len(M)/rate); i=np.arange(n)*rate; a=np.minimum(i.astype(int),len(M)-2); f=np.minimum(i-a,1)[:,None]; R=M[a]*(1-f)+M[a+1]*f; R[:,IX['v']]*=rate; return R
@@ -104,6 +105,7 @@ class Nguoi:
             ts=[a[0] for a in L]; w=np.interp(t,ts,[a[1] for a in L]); w=w*w*(3-2*w)
             for a,j in (('U',2),('O',3)): T[q+a]=T[q+a]*(1-w)+(np.interp(t,ts,[b[j] for b in L])+4*np.sin(9*t))*w
         # --- where the hips go, then the feet are nailed down
+        G=vuc(who); J,THI,SHR,SHL=G.J,G.THI,G.SHR,G.SHL                                                # his own bones
         L=1413.; x=np.concatenate([[0],np.cumsum((T['v'][1:]+T['v'][:-1])/2/FPS)])*L; y=T['y']*L; C={'R':T['CR']>.5,'L':T['CL']>.5}; hip={q:np.array([r2(J[q+'H'],-l*.35) for l in T['trunk']]) for q in 'RL'}
         for q in 'RL':                                                                                # pelvis turns with the stride
             hip[q][:,0]+=(1 if q=='R' else -1)*160*np.sin(np.radians(T['ptw']))
@@ -150,20 +152,20 @@ class Nguoi:
         """at(x metres, height metres) -> screen; ppm = pixels in a metre where he runs"""
         T={k:float(s._i(v,t)) for k,v in s.T.items() if v.ndim==1}; X=float(s._i(s.x,t)); Y=float(s._i(s.y,t)); z=ppm*s.S/U; o=np.array(at(X,Y),float); g_=at(X,0)
         if sh: lift=max(0,Y-1.02*s.S); shadow(F,g_[0]+10,g_[1]+5,z*(1150-400*min(1,lift*4)),.42)
-        P=khau(s.who); k=s.k; g=-T['trunk']; tw=np.radians(T['tw']); to=getattr(s,'toc',0); wx=k['ngang']*(.965+.075*T['tw']/15 if to else 1-.10*abs(np.sin(tw))); L=To(F,o[0],o[1],z)
+        G=vuc(s.who); J,THI,SHR,SHL=G.J,G.THI,G.SHR,G.SHL; P=khau(s.who); k=s.k; g=-T['trunk']; tw=np.radians(T['tw']); to=getattr(s,'toc',0); wx=k['ngang']*(.965+.075*T['tw']/15 if to else 1-.10*abs(np.sin(tw))); L=To(F,o[0],o[1],z)
         def put(n,q,a,sx=1.,pose=None): sp,pv=P[n]; w=q-z*r2((pv[0]*sx,pv[1]),a); L.put(sp,z,w[0],w[1],rot=-np.radians(a),pose=pose,sx=sx)
         sh_=lambda q:o+z*r2((J[q+'S'][0]*wx+(-140*float(ss(0,-14,T['tw'])) if to and q=='R' else 0)+(150 if q=='R' else -150)*np.sin(tw)*.8,J[q+'S'][1]+(18 if q=='R' else -18)*np.sin(tw*2)),g)
         def arm(U_,O_,q): a=T[q+'U']; e=float(np.clip(T[q+'O']-a,8,138)); p=sh_(q); put(O_,p+z*r2(UP[0] if q=='R' else UP[1],a),a+e); put(U_,p,a); return p
         def lg(q,th):
-            h=o+z*(r2(J[q+'H'],-T['trunk']*.35)+np.array([(1 if q=='R' else -1)*160*np.sin(np.radians(T['ptw'])),0])); n=h+z*r2(THI,T[q+'T']); pv=P[q+'Sh'][1]; an=pv+(SHR if q=='R' else SHL); put(q+'Sh',n,T[q+'S'],pose=bend(pv,an,T[q+'A']-T[q+'S'])); put(th,h,T[q+'T'],pose=(lambda A,B:(-np.clip(T['w'+q]*.055,-34,34)*np.exp(-((B-400)/150.)**2)*(1+.4*np.sign(T['w'+q])*np.tanh((A-204)/120.)),0*B)) if to else None); return h
+            h=o+z*(r2(J[q+'H'],-T['trunk']*.35)+np.array([(1 if q=='R' else -1)*160*np.sin(np.radians(T['ptw'])),0])); n=h+z*r2(THI,T[q+'T']); pv=P[q+'Sh'][1]; an=pv+(SHR if q=='R' else SHL); put(q+'Sh',n,T[q+'S'],pose=bend(pv,an,T[q+'A']-T[q+'S'])); put(th,h,T[q+'T'],pose=(lambda A,B:(-np.clip(T['w'+q]*.055,-34,34)*np.exp(-((B/G.kd-400)/150.)**2)*(1+.4*np.sign(T['w'+q])*np.tanh((A-204)/120.)),0*B)) if to else None); return h
         fl=14*np.sin(2*np.pi*2.9*t+sum(map(ord,s.who))%7); hem=lambda A,B:(ss(-420,0,B)*fl,0*B)                 # the shirt tail
         
         if to:                                                                                        # at a sprint the back turns (narrow while the near elbow is behind), the shirt fills with wind, its tail and the shorts drag behind
             ph=T['ph']*2*np.pi; px_,py_=P['trunk'][1]; fl=26*np.sin(2*ph-1.1)+7*np.sin(5.3*ph)
-            def hem(A,B): kx=wx+(1-wx)*ss(720,1180,B); u=A-px_; tail=ss(560,1090,B)*(1-ss(1125,1240,B)); rear=1-ss(-330,60,u); return u*(1-1/kx)+fl*tail-(34+16*np.sin(3.1*ph+B/170.))*rear*tail,-20*np.sin(2*ph-.6)*tail
+            def hem(A,B): B=B/G.kt; kx=wx+(1-wx)*ss(720,1180,B); u=A-px_; tail=ss(560,1090,B)*(1-ss(1125,1240,B)); rear=1-ss(-330,60,u); return u*(1-1/kx)+fl*tail-(34+16*np.sin(3.1*ph+B/170.))*rear*tail,-20*np.sin(2*ph-.6)*tail
             tx=1.
         else: tx=wx
-        arm('LU','LF','L'); lg('L','thF'); L.part(); h=lg('R','th'); L.join(h,235); 
+        arm('LU','LF','L'); lg('L','thF'); L.part(); h=lg('R','th'); L.join(h,235*(G.b['mong']*1.1 if G.b else 1)); 
         if s.nhin:                                                                                    # nhin(t) -> (turn: 1 looks ahead .. 0 back of the head .. -1 looks back, degrees down)
             v,d=s.nhin(t); b_=abs(v)<.45; put('gay' if b_ else 'head',o+z*r2(J['neck'],g),-np.sign(v)*d if not b_ else 0,(1. if b_ else .72+.28*(abs(v)-.45)/.55)*(1 if v>=0 else -1))
         else:
