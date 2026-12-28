@@ -24,5 +24,12 @@ WORDS=(); V='[0:v]null[v]'
 if [ -f "$SAY" ]; then node "$T/words.js" check "$W/times.json" "$SAY" || stop "fix the words in $SAY"; node "$T/words.js" "$W/times.json" "$W/words" "$SAY"; WORDS=(-framerate 30 -i "$W/words/%05d.png"); V="[0:v][2:v]overlay=enable='gte(n,3)':format=auto[v]"; else stop "no $SAY: no narrator, no words, no question"; fi
 python3 sound.py "$W/times.json" "$W/sound.wav"
 G=$(ffmpeg -hide_banner -i "$W/sound.wav" -af ebur128 -f null - 2>&1 | awk '/I:/{v=$2} END{printf "%.1f", -14-v}'); echo "sound gain $G dB"
-ffmpeg -v error -y -framerate 30 -i "$W/all/%05d.jpg" -i "$W/sound.wav" "${WORDS[@]}" -filter_complex "$V" -map '[v]' -map 1:a -af "volume=${G}dB,alimiter=limit=0.84:level=false,aresample=48000" -c:v libx264 -crf 20 -maxrate 14M -bufsize 28M -preset slow -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -movflags +faststart -t "$(awk "BEGIN{print $i/30}")" "$O"
-ffmpeg -hide_banner -i "$O" -af ebur128 -f null - 2>&1 | awk '/^ +(I|LRA):/{a[$1]=$2" "$3} END{print "loudness", a["I:"], " range", a["LRA:"]}'; ls -la "$O"
+ffmpeg -v error -y -framerate 30 -i "$W/all/%05d.jpg" -i "$W/sound.wav" "${WORDS[@]}" -filter_complex "$V" -map '[v]' -map 1:a -af "volume=${G}dB,alimiter=limit=0.84:level=false,aresample=48000" -c:v libx264 -crf 20 -maxrate 14M -bufsize 28M -preset slow -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -movflags +faststart -t "$(awk "BEGIN{print $i/30}")" "$W/film.mp4"
+# the film is looked at and listened to by ../../kiem; with a fault it stays in the work folder (faults meant on purpose: kiem.json in the episode folder, [[from, to, "GIAT", "reason"], ...])
+python3 - "$W" "$SAY" "$PWD" <<'P'
+import json,sys,os,re
+W,SAY,D=sys.argv[1:]; T=json.load(open(W+'/times.json')); q=json.load(open(SAY)) if os.path.exists(SAY) else []; q=sorted((x for x in q if x.get('words')),key=lambda x:T[x['scene']]['at']+x['at'])
+json.dump(dict(cover='cover1080.jpg' if os.path.exists(D+'/cover.jpg') else None,script=' '.join(re.sub(r'[*\n]','',w[0]) for x in q for w in x['words']),cuts=[t['at'] for t in T.values()],allow=json.load(open(D+'/kiem.json')) if os.path.exists(D+'/kiem.json') else []),open(W+'/film.json','w'),ensure_ascii=False)
+P
+if [ -n "$NOGATE" ]; then cp "$W/film.mp4" "$O"; echo "NOGATE: a draft, not checked"; else "$T/../../kiem/xuat.sh" "$W/film.mp4" "$W/film.json" "$O"; fi
+ls -la "$O"
