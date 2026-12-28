@@ -26,7 +26,12 @@ def A(t):
 KV0=KR+1.72                                                                    # a cross of some 38 m needs about 1.7 s
 T0=CUT-.25; ron=Nguoi('ronaldo-fulham-2006',[('toc',4.4,dict(toc=[(0,8.8),(KV0-T0-.25,8.8),(KV0-T0,7.4),(KV0-T0+.32,4.3),(KV0-T0+.65,2.3),(KV0-T0+1.0,1.6),(4.4,1.5)],sut=KV0-T0))],x0=0,seed=35,arm=[('R',[(0,0,-20,0),(KV0-T0+.44,0,40,60),(KV0-T0+.74,1,128,150),(9,1,136,160)]),('L',[(0,0,20,40),(KV0-T0+.40,0,40,60),(KV0-T0+.70,1,118,146),(9,1,124,150)])]); KV=ron.sut_+T0; NET=KV+.27; END=KV+1.45
 pea=Nguoi('pearce-fulham-19',[('toc',4.4,dict(toc=[(0,5.6),(.8,7.0),(KV-T0+.1,6.6),(KV-T0+.7,3.),(KV-T0+1.4,1.5),(4.4,1.3)],pha=.2))],x0=0,seed=71,arm=[(q,[(0,0,20,60),(KV0-T0+.62,0,30,70),(KV0-T0+.98,1,a,b),(9,1,a+4,b+3)]) for q,a,b in(('R',96,208),('L',48,150))],lung=[(0,0),(KV0-T0+.6,0),(KV0-T0+1.1,9),(9,10)]); que=Nguoi('queudrue-fulham-4',[('toc',4.4,dict(toc=[(0,6.2),(.7,7.6),(KV-T0+.1,7.),(KV-T0+.6,3.),(KV-T0+1.3,1.7),(4.4,1.6)],pha=.65))],x0=0,seed=9)
+# Saha is onside at the cross: Christanval, his marker, is goal-side of him. Further in: the rest of the attack (all three started this match; where they were at this goal is not known). Christanval and Scholes run on the steps of real men, dokhop/that/
+sys.path.append(K+'/dokhop'); from that import that
+sah=Nguoi('saha-fulham-2006',[('toc',4.4,dict(toc=[(0,8.3),(KV-T0+.05,8.3),(KV-T0+.45,3.4),(KV-T0+.95,1.6),(4.4,1.4)],pha=.45))],x0=0,seed=21,arm=[(q,[(0,0,20,50),(KV0-T0+.30,0,30,60),(KV0-T0+.66,1,a,b),(9,1,a+5,b+4)]) for q,a,b in(('R',150,166),('L',128,158))])
+chr_=Nguoi('christanval-fulham-5',[that('duoi-ve-1'),('toc',2.2,dict(toc=[(0,6.),(.3,2.),(.7,1.),(2.2,1.)],pha=.1))],x0=0,seed=33); sch=Nguoi('scholes-fulham-2006',[that('xin-bong'),('toc',2.0,dict(toc=[(0,5.),(.6,2.6),(2.,1.5)],pha=.3))],x0=0,seed=44)
 sx=-5.6; pl=lambda m,xe,ta:xe-float(m._i(m.x,ta-T0)); RX=sx-(ron.toe('R',KV-T0)[0]); PX=pl(pea,-6.9,KV); QX=pl(que,-8.3,KV)
+SHX=pl(sah,-8.2,KV-.7); CHX=pl(chr_,-6.1,KV-.7); SCX=pl(sch,-17.9,CUT+.22); XA=[(sch,SCX,lambda x:41.5),(chr_,CHX,lambda x:41.0),(sah,SHX,lambda x:mix(39.4,38.7,ss(-10,-1,x)))]
 RY=lambda x:mix(27.6,29.4,ss(-17,-6,x))-1.3*ss(-4.6,-1.6,x); PY=lambda x:mix(31.6,33.2,ss(-16,-3,x)); QY=lambda x:mix(30.0,31.0,ss(-18,-4,x))
 CX,CY,HC=-12.2,3.,2.0
 tt=np.arange(T0-.3,END+.4,1/120); xr=np.array([RX+float(ron._i(ron.x,t-T0)) for t in tt]); xp=np.array([PX+float(pea._i(pea.x,t-T0)) for t in tt])
@@ -90,7 +95,7 @@ def niemi(F,C,t):
 dt=KV-Z_.KV; KP=[(a+dt,d) for a,d in Z_.KP if a<Z_.KV+.40]+[(KV+.46,dict(san=1,px=430,py=150,b=92,t=0,h=-20,w=1,v=1,UL=104,FL=10,UR=-140,FR=-10,TL=-38,SL=14,TR=50,SR=-40)),(KV+.62,dict(px=462,b=90,t=-3,h=-24,UL=84,FL=26,UR=-138,FR=-14,TL=-48,SL=40,TR=52,SR=-44)),
  (KV+.84,dict(px=470,b=88,t=-20,h=-12,UL=24,FL=10,UR=-80,FR=-50,TL=-54,SL=66,TR=52,SR=-30)),(KV+1.06,dict(px=468,b=88,t=-36,h=8,UL=-24,FL=-16,UR=-34,FR=-68,TL=-48,SL=78,TR=54,SR=-48)),(KV+1.28,dict(px=462,b=87,t=-42,h=26,UL=-34,FL=0,UR=-26,FR=-72,TL=-36,SL=70,TR=54,SR=-42)),(KV+1.6,dict(px=456,b=86,t=-45,h=32,UL=-28,TL=-42,SL=76))]
 def B(t):
-    C=Cam(t); C.t=t; F=ground(C); b=fly(t); goal(F,C,t,0); x,y,p=C(*b); inn=t>KV+.12
+    C=Cam(t); C.t=t; F=ground(C); b=fly(t); [man(F,C,*q,t) for q in XA]; goal(F,C,t,0); x,y,p=C(*b); inn=t>KV+.12
     def ball():
         gx,gy,_=C(b[0],b[1],0)
         if b[2]<1.6: shadow(F,gx,gy+2,RB*p*3,.36)
@@ -111,9 +116,9 @@ def film(i):
         if a<=t<b: word(F,t,s,z,c,250,a)
     return F.tobytes()
 if __name__=='__main__':
-    from khau import khau; [khau(l.who) for l in (roo,bro,pea,que,ron)]
-    cv2.setNumThreads(1); kiem([roo,bro],0,CUT,mm=27); kiem([pea,que,ron],CUT-T0,KV-T0,mm=27); n=int((END+COV)*FPS); print('cross %.2f cut %.2f strike %.2f net %.2f end %.2f'%(KR,CUT,KV,NET,END))
-    for m,a,b in((roo,0,1.),(bro,0,1.4),(ron,CUT-T0,KV-T0-.2),(pea,CUT-T0,KV-T0),(que,CUT-T0,KV-T0)): print(m.who,'%.1f m/s'%((m._i(m.x,b)-m._i(m.x,a))/(b-a)),'%.1f buoc/giay'%(sum(a<=x<b for x in m.steps('R')+m.steps('L'))/(b-a)))
+    from khau import khau; [khau(l.who) for l in (roo,bro,pea,que,ron,sah,chr_,sch)]
+    cv2.setNumThreads(1); kiem([roo,bro],0,CUT,mm=27); kiem([pea,que,ron,sah,chr_,sch],CUT-T0,KV-T0,mm=27); n=int((END+COV)*FPS); print('cross %.2f cut %.2f strike %.2f net %.2f end %.2f'%(KR,CUT,KV,NET,END))
+    for m,a,b in((roo,0,1.),(bro,0,1.4),(ron,CUT-T0,KV-T0-.2),(pea,CUT-T0,KV-T0),(que,CUT-T0,KV-T0),(sah,CUT-T0,KV-T0),(chr_,CUT-T0,KV-T0),(sch,CUT-T0,KV-T0)): print(m.who,'%.1f m/s'%((m._i(m.x,b)-m._i(m.x,a))/(b-a)),'%.1f buoc/giay'%(sum(a<=x<b for x in m.steps('R')+m.steps('L'))/(b-a)))
     print('cu sut %.0f km/h'%(np.linalg.norm(HIT-[BX,BY,hk])/(NET-KV)*3.6))
     if sys.argv[1].endswith('.jpg'):
         with Pool(4) as p: S=[cv2.resize(np.frombuffer(b,'u1').reshape(H,W,3),(300,533),interpolation=cv2.INTER_AREA) for b in p.map(film,map(int,sys.argv[2:]),chunksize=1)]

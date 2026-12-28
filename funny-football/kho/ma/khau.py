@@ -29,7 +29,10 @@ def _tidy(a,y0):
     """loose ends of laces"""
     k=cv2.morphologyEx(a[...,3],cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(27,27))); o=a.copy(); o[y0:,:,3]=np.minimum(a[y0:,:,3],k[y0:]); return o
 # ---------- the same man in the shirt of one match: name -> (sheet of, what changes)
-BIEN={'ronaldo-fulham-2006':'ronaldo-mu-7','rooney-fulham-2006':'rooney-mu-8','queudrue-fulham-4':'pearce-fulham-19'}
+BIEN={'ronaldo-fulham-2006':'ronaldo-mu-7','rooney-fulham-2006':'rooney-mu-8','queudrue-fulham-4':'pearce-fulham-19',
+      'christanval-fulham-5':'pearce-fulham-19','saha-fulham-2006':'rooney-mu-8','scholes-fulham-2006':'rooney-mu-8'}
+MU06=('ronaldo-fulham-2006','rooney-fulham-2006','saha-fulham-2006','scholes-fulham-2006')
+DA={'christanval':(124,82,60),'saha':(134,88,64)}; TOC_={'christanval':(34,28,27),'saha':(30,25,24),'scholes':(176,92,44)}          # skin and hair where they differ from the sheet
 for a_,b_ in BIEN.items(): SHEET[a_]=SHEET[b_]
 WHITE=(244,244,242); YB=466                                                      # height of the armband on the upper arm
 def _long(a,i,who):
@@ -64,13 +67,23 @@ def _rooney(a):
     for i in range(0,len(ct),7):
         x,y=ct[i]; v=ct[i]-M; v=v/np.hypot(*v); t=np.array([-v[1],v[0]]); L=g.uniform(9,21); e=ct[i]+v*L+t*g.uniform(-4,14); cv2.fillPoly(top,[np.int32([ct[i]-t*13-v*14,e,ct[i]+t*13-v*14])],255)
     ol=cv2.dilate(top,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19))); o=np.zeros_like(a); o[ol>0]=(*INK,255); o[top>0]=(*q.astype(int),255); inside=(top>0)&(Y<p+330); f=a[...,3:]/255.; o=(np.dstack([a[...,:3]*f+o[...,:3]*(1-f),np.maximum(a[...,3],o[...,3])])).astype('u1'); o[...,:3][inside&(lum(o)<48)]=q.astype('u1'); return o,p
-MIENG={'rooney-fulham-2006':(394,431,434),'rooney-mu-8':(350,387,390),'brown-fulham':(344,410,386),'pearce-fulham-19':(344,410,386),'queudrue-fulham-4':(344,410,386)}   # corner of the mouth, its line, the lips
+MIENG={'rooney-fulham-2006':(394,431,434),'rooney-mu-8':(350,387,390),'brown-fulham':(344,410,386),'pearce-fulham-19':(344,410,386),'queudrue-fulham-4':(344,410,386),'christanval-fulham-5':(344,410,386),'saha-fulham-2006':(394,431,434),'scholes-fulham-2006':(394,431,434)}   # corner of the mouth, its line, the lips
 def _mieng(a,o,m):
     """the same face breathing hard: the jaw swings down o (0..1) and back, the mouth opens (dark, upper teeth), the cheek stretches softly"""
     xc,ym,xl=m; h,w=a.shape[:2]; a=cv2.copyMakeBorder(a,0,60,0,0,cv2.BORDER_CONSTANT,value=0); Y,X=np.mgrid[:h+60,:w].astype('f4'); jx=ss(xc-95,xl,X)*(X>xc-95); D=46*o*jx; front=X>=xc
     neck=1-ss(xc-60,xc-120,X)*0; vy=np.where(front,D,D*ss(ym-60,ym+60,Y)); low=Y-vy>=ym; U=X+10*o*jx*np.where(front,low,ss(ym-60,ym+40,Y)); src=np.where(front&~low,np.minimum(Y,ym),Y-vy); b=cv2.remap(a,U,src.astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=0)
     d=lambda x:46*o*float(ss(xc-95,xl,x)); P=np.array([(xc,ym+d(xc)*.5),(xc+12,ym-3),(xl-2,ym-5),(xl-4,ym+4),(xl-12,ym+d(xl)*.55),(xl-10*o-2,ym+d(xl)-2),(xc+14,ym+d(xc+14)+3)],float)
     gap=(front&(Y>=ym)&(Y<ym+D+1)); b[gap]=0; pt=np.int32(P*16); cv2.fillPoly(b,[pt],(92,22,26,255),cv2.LINE_AA,4); t=np.array([(xc+14,ym-2),(xl-6,ym-3),(xl-8,ym+3+10*o),(xc+16,ym+2+6*o)]); cv2.fillPoly(b,[np.int32(t*16)],(250,248,240,255),cv2.LINE_AA,4); hole=(b[...,3]<128)&gap&(X<xl-14); b[hole]=(92,22,26,255); cv2.polylines(b,[pt],True,(17,15,19,255),7,cv2.LINE_AA,4); return b
+def _name_do(a,name,num):
+    """another name and number on the red shirt"""
+    from PIL import Image,ImageDraw,ImageFont
+    h,w=a.shape[:2]; Y,X=np.mgrid[:h,:w]; dp=_depth(a); m=(a[...,1]>95)&(dp>24)&(Y>270)&(Y<1010)&(X>90)&(X<640); n,lb,st,_=cv2.connectedComponentsWithStats(m.astype('u1')); m=np.isin(lb,[q for q in range(1,n) if st[q,4]>700 and st[q,3]<520 and not (st[q,3]>330 and st[q,2]<60)]); a=_near(a,cv2.dilate(m.astype('u1'),np.ones((19,19)))>0,6)
+    im=Image.new('L',(w,h),0); F_='/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf'; f=ImageFont.truetype(F_,int(165*min(1,6/len(name)))); cx,R0=345,760; adv=[f.getlength(c)+4 for c in name]; a0=-sum(adv)/2
+    for c,v in zip(name,adv): an=(a0+v/2)/R0; g=Image.new('L',(260,260),0); ImageDraw.Draw(g).text((130,130),c,255,f,anchor='mm'); g=g.rotate(-np.degrees(an),Image.BICUBIC); im.paste(255,(int(cx+R0*np.sin(an)-130),int(365+R0*(1-np.cos(an))-130)),g); a0+=v
+    ImageDraw.Draw(im).text((345,690),num,255,ImageFont.truetype(F_,560 if len(num)<2 else 470),anchor='mm'); q=np.array(im)[...,None]/255.; a=a.copy(); a[...,:3]=(a[...,:3]*(1-q)+np.array([250,250,248])*q).astype('u1'); return a
+def _da(a,to):
+    """another colour of skin, light and shade kept"""
+    c=a[...,:3].astype(float); r,g,b=c[...,0],c[...,1],c[...,2]; m=(r-g>22)&(r-g<92)&(r-b>32)&(r-b<122)&(r>92)&(a[...,3]>0); m=cv2.GaussianBlur(cv2.morphologyEx(m.astype('u1'),cv2.MORPH_CLOSE,np.ones((5,5),'u1')).astype('f4'),(0,0),1.2)[...,None]; t=(lum(a)/188.)[...,None]; n=np.clip(np.array(to)*np.clip(t,.35,1.25),0,255); o=a.copy(); o[...,:3]=(c*(1-m)+n*m).astype('u1'); return o
 def _name(a,name,num):
     from PIL import Image,ImageDraw,ImageFont
     h,w=a.shape[:2]; Y,X=np.mgrid[:h,:w]; k=lum(a); m=(Y>290)&(Y<960)&(X>70)&(X<700)&(k<200)&~((X>640)&(Y<420)); dp=_depth(a); nn,lb,st_,_c=cv2.connectedComponentsWithStats((m&(dp>14)).astype('u1')); ok=[q for q in range(1,nn) if st_[q,4]>900 and (dp[lb==q].min()>26 or (130<_c[q][0]<600 and 470<_c[q][1]<930))]; m=np.isin(lb,ok); m=cv2.dilate(m.astype('u1'),np.ones((13,13)))>0; m&=(_depth(a)>24); a=a.copy(); a[...,:3][m]=(252,252,253); im=Image.new('L',(w,h),0); F_='/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf'; f=ImageFont.truetype(F_,int(165*min(1,5.5/len(name)))); cx,R0=350,760; adv=[f.getlength(c)+4 for c in name]; a0=-sum(adv)/2
@@ -82,7 +95,10 @@ VOC={'rooney':dict(cao=1.76,dui=38.5,cang=40.0,ong=26.5,bap=21.7,goi=15.0,chan=1
      'ronaldo':dict(cao=1.85,dui=43.5,cang=44.5,ong=25.0,bap=19.9,goi=13.7,chan=13.4,vai=1.00,eo=.95,mong=.98,tay=1.00,dau=.90),      # long legs, narrow waist
      'brown':dict(cao=1.75,dui=40.0,cang=41.0,ong=23.5,bap=18.0,goi=12.7,chan=12.4,vai=.92,eo=.92,mong=.95,tay=.92,dau=.96),         # 1.75 m, 66 kg: slight
      'pearce':dict(cao=1.91,dui=44.0,cang=45.0,ong=27.5,bap=22.0,goi=15.0,chan=15.1,vai=1.05,eo=1.10,mong=1.05,tay=1.10,dau=.90),     # 1.91 m, 91 kg: tall and heavy
-     'queudrue':dict(cao=1.83,dui=42.0,cang=43.0,ong=25.5,bap=20.4,goi=14.0,chan=14.0,vai=.98,eo=1.00,mong=1.00,tay=1.00,dau=.93)}   # 1.83 m, 77 kg
+     'queudrue':dict(cao=1.83,dui=42.0,cang=43.0,ong=25.5,bap=20.4,goi=14.0,chan=14.0,vai=.98,eo=1.00,mong=1.00,tay=1.00,dau=.93),   # 1.83 m, 77 kg
+     'christanval':dict(cao=1.85,dui=43.5,cang=45.0,ong=24.5,bap=18.4,goi=13.2,chan=12.4,vai=.96,eo=.93,mong=.97,tay=.94,dau=.90),   # 1.85 m, 73 kg: long and lean (widths estimated from the weight)
+     'saha':dict(cao=1.83,dui=43.0,cang=44.0,ong=25.0,bap=19.4,goi=13.6,chan=13.0,vai=1.00,eo=.98,mong=1.02,tay=1.02,dau=.92),       # 1.83 m, 75 kg (estimated the same way)
+     'scholes':dict(cao=1.70,dui=38.0,cang=39.0,ong=24.0,bap=18.6,goi=13.4,chan=12.8,vai=.95,eo=1.00,mong=1.00,tay=.98,dau=.98)}     # 1.70 m, 72 kg (estimated the same way)
 from roi import SHR,SHL
 def vuc(who):
     """the skeleton of this man in drawing units (3428 = his height): J, UP, THI, SHR, SHL and the stretch of each piece"""
@@ -118,17 +134,19 @@ def khau(who,marks=True):
     if (who,marks) in _S: return _S[who,marks]
     import hashlib,pickle,tempfile; cp_=os.path.join(tempfile.gettempdir(),'khau-%s-%d-%s.pkl'%(who,marks,hashlib.md5(open(os.path.abspath(__file__),'rb').read()).hexdigest()[:10]))                     # sewing takes seconds: kept until this file changes
     if os.path.exists(cp_): _S[who,marks]={k:(Sp(a,o),p) for k,(a,o,p) in pickle.load(open(cp_,'rb')).items()}; return _S[who,marks]
-    P=cast(who); raw=lambda i:_l(SHEET[who],i); pv={k:v[1] for k,v in P.items()}; far=who.split('-')[0] in('lampard','gerrard','pearce','brown') or who=='rooney-anh-9'; O={}
+    P=cast(who); raw=lambda i:_l(SHEET[who],i); pv={k:v[1] for k,v in P.items()}; far=who.split('-')[0] in('lampard','gerrard','pearce','brown','christanval') or who=='rooney-anh-9'; O={}
     fx=lambda i:_fringe(raw(i))
     ua=lambda i,k,u:_open(_smooth(_cap(fx(i),(111,600),62,False) if i==2 else fx(i)),[(*pv[k],265),(*(pv[k]+u),165)],[(*(pv[k]+u),150)])
     def fx(i,fx0=fx):                                                              # Fulham: the black of the shoulder belongs to the shirt's back, on a turning sleeve it reads as a ball
         a=fx0(i)
         if 'fulham' in who and i in(2,4): d=_depth(a); y=np.arange(a.shape[0])[:,None]; k=lum(a); m=(y<430)&(k<150)&(d>0); c=a[...,:3].astype(int); m&=(c.max(2)-c.min(2)<45); a=_near(a,cv2.dilate(m.astype('u1'),np.ones((9,9)))>0,5,(k>205)&(c.max(2)-c.min(2)<30)&(d>BAND))
         return a
-    if who in('ronaldo-fulham-2006','rooney-fulham-2006'): fx=(lambda fx1:lambda i:_long(fx1(i),i,who) if i in(2,3,4,5) else fx1(i))(fx)
+    if who in MU06: fx=(lambda fx1:lambda i:_long(fx1(i),i,who) if i in(2,3,4,5) else fx1(i))(fx)
+    if who=='christanval-fulham-5': fx=(lambda fx1:lambda i:_name(fx1(i),'CHRISTANVAL','5') if i==1 else fx1(i))(fx)
+    if who in('saha-fulham-2006','scholes-fulham-2006'): fx=(lambda fx1:lambda i:_name_do(fx1(i),*(('SAHA','9') if 'saha' in who else ('SCHOLES','18'))) if i==1 else fx1(i))(fx)
     if who=='queudrue-fulham-4': fx=(lambda fx1:lambda i:_name(fx1(i),'QUEUDRUE','4') if i==1 else fx1(i))(fx)
     O['RU']=ua(2,'RU',UP[0]); O['LU']=ua(4,'LU',UP[1])
-    if 'fulham' in who and who.split('-')[0] in('pearce','brown','queudrue'):       # the end of the short sleeve: one clean line
+    if 'fulham' in who and who.split('-')[0] in('pearce','brown','queudrue','christanval'):       # the end of the short sleeve: one clean line
         for k in('RU','LU'):
             b=O[k]; c=b[...,:3].astype(int); sk=(c[...,0]-c[...,2]>35)&(c[...,0]>170)&(b[...,3]>127); yy=np.arange(b.shape[0])[:,None]; sk&=(yy>330)&(yy<600); xs=np.where(sk.sum(0)>40)[0]; e=np.polyval(np.polyfit(xs,[np.where(sk[:,x])[0].min() for x in xs],1),np.arange(b.shape[1]))-6; sh=(b[...,3]>0)&(yy>e-60)&(yy<e+40)&((lum(b)<150)|(np.abs(yy-e)<20)); b=_near(b,sh&(yy<e),2,(yy<e)&(lum(b)>200)&(c.max(2)-c.min(2)<30)&(b[...,3]>200)); b=_near(b,sh&(yy>=e),2,sk&(yy>e+20)); m=(np.abs(yy-e)<7)&(b[...,3]>0); b[...,:3][m]=INK; O[k]=b
     for i,k in ((3,'RF'),(5,'LF')): O[k]=_open(_smooth(fx(i),8,300),[(*pv[k],165)],[(*pv[k],120)])
@@ -136,7 +154,7 @@ def khau(who,marks=True):
     for i,k in ((7,'RSh'),(8,'LSh')):
         a=_tidy(_smooth(fx(7 if far and i==8 else i),8,760),840)
         if k=='LSh': a[...,:3]=(a[...,:3]*(.87 if far else .90)).astype('u1')
-        if 'fulham' in who and who.split('-')[0] in('pearce','brown','queudrue'):                    # white socks with a black part (match photos): calf panel
+        if 'fulham' in who and who.split('-')[0] in('pearce','brown','queudrue','christanval'):                    # white socks with a black part (match photos): calf panel
             y_=np.arange(a.shape[0])[:,None]; row=np.argmax(a[...,3]>127,1)[:,None]; u=np.arange(a.shape[1])[None]-row; m=(y_>335)&(y_<760)&(u>0)&(u<62*np.sin(np.pi*np.clip((y_-335)/425.,0,1))**.6)&(a[...,3]>127); a[...,:3][m]=(30,30,34)
         O[k]=_open(a,[(*pv[k],200)],[(*pv[k],120)])
     # the trunk: neck off (the head's own neck goes down behind the collar), arm hole closed, shorts without lines
@@ -158,13 +176,21 @@ def khau(who,marks=True):
     hd=fx(0); O['head']=hd
     if 'anh' not in who:                                                           # the letters of the name on their own
         b=O['trunk']; k=lum(b); m=((k<110) if 'fulham' in who and k[500:900,200:500].mean()>120 and shirt.mean()>150 else (b[...,1]>150))&(_depth(b)>24)&(Y>270)&(Y<480)&(X>14)&(X<640); n,lb,st,ce=cv2.connectedComponentsWithStats(m.astype('u1')); g=[q for q in range(1,n) if 900<st[q,4]<60000 and 60<st[q,3]<230 and st[q,1]>272]; e=b.copy(); e[...,3]=cv2.GaussianBlur(cv2.dilate(np.isin(lb,g).astype('u1')*255,np.ones((3,3))),(3,3),0); O['ten']=e; pv['ten']=pv['trunk']
-    if who=='rooney-fulham-2006': O['head'],p_=_rooney(hd); pv['head']=pv['head']+np.array([p_,p_])
+    if who in('rooney-fulham-2006','saha-fulham-2006','scholes-fulham-2006'): O['head'],p_=_rooney(hd); pv['head']=pv['head']+np.array([p_,p_])
     if who=='ronaldo-fulham-2006': O['head'],p_=_curls(hd); pv['head']=pv['head']+np.array([p_,0])
+    q_=who.split('-')[0]
+    if q_ in TOC_:                                                                 # hair: the dark brown patch at the top and back of the head
+        a=O['head']; c=a[...,:3].astype(int); h,w=a.shape[:2]; Y_,X_=np.mgrid[:h,:w]; k=lum(a); m=(a[...,3]>0)&(k>26)&(k<(112 if q_!='christanval' else 95))&(c[...,0]-c[...,2]>10)&(c[...,0]<150)&(Y_<h*.62)&(X_<w*.80); m=cv2.morphologyEx(m.astype('u1'),cv2.MORPH_OPEN,np.ones((5,5),'u1'))
+        n,lb,st,_=cv2.connectedComponentsWithStats(m); m=(lb==1+int(st[1:,4].argmax())); t=np.clip(k/max(1,np.median(k[m])),.6,1.5)[...,None]; a=a.copy(); a[...,:3]=np.where(m[...,None],np.clip(np.array(TOC_[q_])*t,0,255),a[...,:3]).astype('u1')
+        if q_=='christanval': al=a[...,3].copy(); al[:int(h*.55)]=cv2.morphologyEx(al,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(75,75)))[:int(h*.55)]; a[...,3]=np.minimum(al,a[...,3])      # cropped short: no spikes
+        O['head']=a
+    if q_ in DA:
+        for k in('head','RU','LU','RF','LF','th','thF','RSh','LSh'): O[k]=_da(O[k],DA[q_])
     if who in MIENG:
         for q in range(1,6): O[f'mo{q}']=_mieng(O['head'],q/5,MIENG[who]); pv[f'mo{q}']=pv['head']
-    if who.split('-')[0] in('pearce','brown','queudrue'):                              # the back of the head, for the moment he turns it: the back half twice
+    if who.split('-')[0] in('pearce','brown','queudrue','christanval'):                              # the back of the head, for the moment he turns it: the back half twice
         a=O['head']; h,w=a.shape[:2]; cx=205; b=np.zeros((h,2*cx,4),'u1'); b[:,:cx]=a[:,:cx]; b[:,cx:]=a[:,:cx][:,::-1]; O['gay']=b; pv['gay']=np.array([cx,pv['head'][1]])
-    if marks and who in('ronaldo-fulham-2006','rooney-fulham-2006'):
+    if marks and who in MU06:
         for q in 'RL': O[q+'U']=_marks(O[q+'U'],(q=='L')==('ronaldo' in who))
     _than(O,pv,who)
     pickle.dump({k:(v,(0,0),pv[k]) for k,v in O.items()},open(cp_+str(os.getpid()),'wb')); os.replace(cp_+str(os.getpid()),cp_)

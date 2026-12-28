@@ -61,12 +61,20 @@ def green(n):
     """Niemi's green shirt and socks (photos of the match) over the store's yellow ones"""
     a=hinh('wink-S37_'+n).copy(); h=cv2.cvtColor(a[...,:3],cv2.COLOR_RGB2HSV); y,x=np.mgrid[:a.shape[0],:a.shape[1]]; hair={'0':y<235,'1':(y<200)&(x<330),'4':(y<170)&(x>1000)&(x<1290)}[n]; m=(h[...,0]>17)&(h[...,0]<33)&(h[...,1]>120)&~hair
     h[...,0][m]=66; h[...,1][m]=(h[...,1][m]*.80).astype('u1'); h[...,2][m]=(h[...,2][m]*.62).astype('u1'); a[...,:3]=cv2.cvtColor(h,cv2.COLOR_HSV2RGB); return a
+def _chan(a):
+    """fuller thighs and calves (1.85 m, 83 kg): the drawing is pushed out sideways from the bones of the legs, boots and hips stay"""
+    from thu_mon import J_; h,w=a.shape[:2]; X,Y=np.meshgrid(np.arange(w,dtype='f4'),np.arange(h,dtype='f4')); U,V=X.copy(),Y.copy(); best=np.full((h,w),1e9,'f4'); dX=np.zeros((h,w),'f4'); dY=dX.copy()
+    for q in 'LR':
+        for c,d,ks in(('h'+q,'k'+q,((0,1.),(.35,1.26),(.8,1.30),(1,1.20))),('k'+q,'a'+q,((0,1.20),(.35,1.28),(.75,1.08),(1,1.)))):
+            A,E=J_[c],J_[d]; e=E-A; t=np.clip(((X-A[0])*e[0]+(Y-A[1])*e[1])/(e@e),0,1); vx,vy=X-A[0]-t*e[0],Y-A[1]-t*e[1]; r=np.hypot(vx,vy); k=np.interp(t,*zip(*ks)).astype('f4'); g=(1-1/k)*np.exp(-(r/115)**4); m=r<best; best=np.where(m,r,best); dX=np.where(m,vx*g,dX); dY=np.where(m,vy*g,dY)
+    dX,dY=cv2.GaussianBlur(dX,(0,0),6),cv2.GaussianBlur(dY,(0,0),6); f=a[...,3:]/255.; b=np.dstack([a[...,:3]*f,a[...,3]]).astype('f4'); b=cv2.remap(b,(X-dX).astype('f4'),(Y-dY).astype('f4'),cv2.INTER_LINEAR); n=b[...,3:]; b[...,:3]=b[...,:3]*255/np.maximum(n,1); return np.clip(b+.5,0,255).astype('u1')
 def niemi_rig():
     """his front drawing on bones; three heads: the front one, and the one of the fall for left and right"""
     a=green('0'); b=green('1'); h0=a[:350].copy(); y,x=np.mgrid[:350,:a.shape[1]]; h0[(np.abs(x-575)>125+6*(y<270))|(y>350)]=0; c=h0[...,:3].astype(int); h0[(c[...,1]>c[...,0]+12)&(y>270)]=0
     body=a.copy(); yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]; sk=(yy<332)&(np.abs(xx-575)<130); g=body[...,:3].astype(int); gr=(g[...,1]>g[...,0]+12)&(yy>225)&(body[...,3]>200); line=(cv2.dilate(gr.astype('u1'),np.ones((13,13)))>0)&(g.max(2)<95)&(yy>225); body[sk&~gr&~line]=0; m=cv2.morphologyEx((body[...,3]>200).astype('u1'),cv2.MORPH_CLOSE,np.ones((9,9)))>0; m&=(body[...,3]<200)&(yy>225)&sk; body[m]=(24,70,40,255)
     f=2.071; h1=b[:int(155*f),int(22*f):int(162*f)].copy(); c=h1[...,:3].astype(int); y1,x1=np.mgrid[:h1.shape[0],:h1.shape[1]]; h1[((c[...,1]>c[...,0]+8)&(y1>95*f))|(y1>150*f)]=0; h1[(y1>112*f)&(x1<42*f)]=0
     n1=np.array([80*f,150*f]); z=.98
+    body=_chan(body)
     return ThuMon(body,{'M':(h0,(575,325),.88),'R':(h1,n1,z),'L':(h1[:,::-1].copy(),(h1.shape[1]-n1[0],n1[1]),z)})
 from thu_mon import ThuMon,chuoi
 # what he really did is not known. He follows the cross with his eyes, sets himself, is late, lies there and looks at the ball

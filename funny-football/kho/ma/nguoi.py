@@ -15,6 +15,7 @@ KIEU={'rooney-mu-8':dict(cao=1.76,takes=('16_46','16_45'),nhip=1.24,nga=7,dau=9,
 KIEU['rooney-fulham-2006']=dict(KIEU['rooney-mu-8']); KIEU['ronaldo-fulham-2006']=dict(KIEU['ronaldo-mu-7'],mo=.62,tay=1.25)            # match photos: Ronaldo runs with his arms spread wide
 KIEU['queudrue-fulham-4']=dict(cao=1.82,takes=('127_06','127_04'),nhip=1.30,nga=0,dau=0,tay=.95,dui=1.,ngang=1.)
 for a_ in KIEU: KIEU[a_]['cao']=VOC[a_.split('-')[0]]['cao']
+KIEU['christanval-fulham-5']=dict(cao=1.85,takes=('35_24','35_22'),nhip=1.3,nga=1,dau=0,tay=.95,dui=1.05,ngang=1.); KIEU['saha-fulham-2006']=dict(KIEU['ronaldo-mu-7'],nga=3,dau=0); KIEU['scholes-fulham-2006']=dict(KIEU['rooney-mu-8'],nga=4)
 KIEU['rooney-anh-9']=KIEU['rooney-mu-8']; KIEU['ronaldo-bdn-17']=KIEU['ronaldo-mu-7']
 def _res(M,rate):
     n=int(len(M)/rate); i=np.arange(n)*rate; a=np.minimum(i.astype(int),len(M)-2); f=np.minimum(i-a,1)[:,None]; R=M[a]*(1-f)+M[a+1]*f; R[:,IX['v']]*=rate; return R
@@ -28,7 +29,7 @@ def _join(A,B,n):
 #  thigh +33 at landing, -29 at push-off, +70 at the top of the swing; knee 152 at landing, 155 at push-off, folded to 32 in the swing (79 sprinters, PMC7739839)
 #  arms, trunk and ankle: read off the one real sprint start of the recordings (78_12)
 TOC={'rooney':dict(hz=4.70,v=8.1,lean=24,dui=66,gap=146,tay=(-101,46,66,90),dau=6),'ronaldo':dict(hz=4.45,v=9.1,lean=16,dui=72,gap=150,tay=(-98,50,58,72),dau=-2),
-     'brown':dict(hz=4.45,v=8.0,lean=27,dui=58,gap=128,tay=(-88,58,84,104),dau=9),'pearce':dict(hz=4.20,v=7.9,lean=18,dui=58,gap=128,tay=(-92,38,64,78),dau=3),'queudrue':dict(hz=4.95,v=8.3,lean=20,dui=52,gap=110,tay=(-62,66,112,120),dau=2)}
+     'brown':dict(hz=4.45,v=8.0,lean=27,dui=58,gap=128,tay=(-88,58,84,104),dau=9),'pearce':dict(hz=4.20,v=7.9,lean=18,dui=58,gap=128,tay=(-92,38,64,78),dau=3),'christanval':dict(hz=4.30,v=8.4,lean=14,dui=68,gap=138,tay=(-80,40,74,92),dau=0),'saha':dict(hz=4.80,v=8.6,lean=22,dui=60,gap=122,tay=(-120,75,60,76),dau=5),'scholes':dict(hz=4.60,v=7.6,lean=19,dui=56,gap=118,tay=(-78,48,90,108),dau=7),'queudrue':dict(hz=4.95,v=8.3,lean=20,dui=52,gap=110,tay=(-62,66,112,120),dau=2)}
 def buoc_toc(who,sec,seed=0,pha=0.,toc=None,sut=None,**kw):
     """frames of a sprint for this man; pha = where in the stride he starts (0 = right foot lands);
     toc = [(second, m/s)]: his speed, he shortens and slows his steps with it;  sut = second at which his right boot strikes a ball (moved to the nearest good moment, see buoc_toc.sut)"""
