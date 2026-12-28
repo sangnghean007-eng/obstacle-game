@@ -23,8 +23,8 @@ def _join(A,B,n):
     """last n frames of A and first n of B become one"""
     n=min(n,len(A),len(B)); w=np.linspace(0,1,n+2)[1:-1,None]; w=w*w*(3-2*w); return np.vstack([A[:-n],A[-n:]*(1-w)+B[:n]*w,B[n:]])
 class Nguoi:
-    def __init__(s,who,plan,x0=0.,seed=0,start=0,arm=None,nhip=None,dau=None,lung=None,sut=1.):
-        s.dau_=dau; s.lung=lung; s.sut=sut; s.who=who; k=s.k=dict(KIEU[who],**({'nhip':nhip} if nhip else {})); g=np.random.default_rng(seed+7); s.S=k['cao']/1.80; M=None; X=9                # X = frames of a cross-fade
+    def __init__(s,who,plan,x0=0.,seed=0,start=0,arm=None,nhip=None,dau=None,lung=None,sut=1.,nhin=None):
+        s.dau_=dau; s.lung=lung; s.sut=sut; s.nhin=nhin; s.who=who; k=s.k=dict(KIEU[who],**({'nhip':nhip} if nhip else {})); g=np.random.default_rng(seed+7); s.S=k['cao']/1.80; M=None; X=9                # X = frames of a cross-fade
         for p in plan:
             if p[0]=='chay':
                 need=int(p[1]*FPS); clips=[_res(TAKE['m'+t],k['nhip']) for t in k['takes']]; got=0; last=-1
@@ -119,7 +119,11 @@ class Nguoi:
         def lg(q,th):
             h=o+z*(r2(J[q+'H'],-T['trunk']*.35)+np.array([(1 if q=='R' else -1)*160*np.sin(np.radians(T['ptw'])),0])); n=h+z*r2(THI,T[q+'T']); pv=P[q+'Sh'][1]; an=pv+(SHR if q=='R' else SHL); put(q+'Sh',n,T[q+'S'],pose=bend(pv,an,T[q+'A']-T[q+'S'])); put(th,h,T[q+'T']); return h
         fl=14*np.sin(2*np.pi*2.9*t+sum(map(ord,s.who))%7); hem=lambda A,B:(ss(-420,0,B)*fl,0*B)                 # the shirt tail
-        arm('LU','LF','L'); lg('L','thF'); L.part(); h=lg('R','th'); L.join(h,235); put('head',o+z*r2(J['neck'],g),-T['head']*.9); put('trunk',o,g,wx,hem); L.part(); h=arm('RU','RF','R'); L.join(h,215)
+        arm('LU','LF','L'); lg('L','thF'); L.part(); h=lg('R','th'); L.join(h,235); 
+        if s.nhin:                                                                                    # nhin(t) -> (turn: 1 looks ahead .. 0 back of the head .. -1 looks back, degrees down)
+            v,d=s.nhin(t); b_=abs(v)<.45; put('gay' if b_ else 'head',o+z*r2(J['neck'],g),-np.sign(v)*d if not b_ else 0,(1. if b_ else .72+.28*(abs(v)-.45)/.55)*(1 if v>=0 else -1))
+        else: put('head',o+z*r2(J['neck'],g),-T['head']*.9)
+        put('trunk',o,g,wx,hem); L.part(); h=arm('RU','RF','R'); L.join(h,215)
         if 'ten' in P: put('ten',o,g,wx,hem)                                                          # the name on the back stays readable where the sleeve melts in
         L.ink()
 def giong_nhau(L,t0=0,t1=None):

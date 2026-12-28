@@ -114,6 +114,8 @@ def khau(who,marks=True):
         b=O['trunk']; k=lum(b); m=((k<110) if 'fulham' in who and k[500:900,200:500].mean()>120 and shirt.mean()>150 else (b[...,1]>150))&(_depth(b)>24)&(Y>270)&(Y<480)&(X>14)&(X<640); n,lb,st,ce=cv2.connectedComponentsWithStats(m.astype('u1')); g=[q for q in range(1,n) if 900<st[q,4]<60000 and 60<st[q,3]<230 and st[q,1]>272]; e=b.copy(); e[...,3]=cv2.GaussianBlur(cv2.dilate(np.isin(lb,g).astype('u1')*255,np.ones((3,3))),(3,3),0); O['ten']=e; pv['ten']=pv['trunk']
     if who=='rooney-fulham-2006': O['head'],p_=_rooney(hd); pv['head']=pv['head']+np.array([p_,p_])
     if who=='ronaldo-fulham-2006': O['head'],p_=_curls(hd); pv['head']=pv['head']+np.array([p_,0])
+    if who.split('-')[0] in('pearce','brown','queudrue'):                              # the back of the head, for the moment he turns it: the back half twice
+        a=O['head']; h,w=a.shape[:2]; cx=205; b=np.zeros((h,2*cx,4),'u1'); b[:,:cx]=a[:,:cx]; b[:,cx:]=a[:,:cx][:,::-1]; O['gay']=b; pv['gay']=np.array([cx,pv['head'][1]])
     if marks and who in('ronaldo-fulham-2006','rooney-fulham-2006'):
         for q in 'RL': O[q+'U']=_marks(O[q+'U'],(q=='L')==('ronaldo' in who))
     pickle.dump({k:(v,(0,0),pv[k]) for k,v in O.items()},open(cp_+str(os.getpid()),'wb')); os.replace(cp_+str(os.getpid()),cp_)

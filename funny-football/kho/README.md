@@ -40,4 +40,6 @@ Example: `pha-chay.py` (tracking camera, scrolling pitch, dribble, cross, volley
 ## Người liền khối và áo đúng trận (28/12/2026)
 - `ma/khau.py`: khâu các mảnh thành một người liền, chỉ có một nét viền chung. `nguoi.kiem()` dừng cảnh khi còn đường nối (`kiem_khop`), chân trượt, hoặc hai người cử động giống nhau.
 - `BIEN` trong khau.py: cùng một người, áo của một trận cụ thể (`ronaldo-fulham-2006`, `rooney-fulham-2006`, `queudrue-fulham-4`): áo dài tay, băng đen, huy hiệu, tóc. Thêm trận mới ở đây sau khi đã xem ảnh trận đó.
-- `tran-fulham.py`: bàn của Ronaldo trong trận MU 5-1 Fulham 2006 theo hồ sơ ảnh thật (`muc-luc/tran-fulham-ban-4.mp4`). `python3 tran-fulham.py ra.jpg 40 100` xem vài khung, `... ra.mp4` dựng phim (khoảng 70 giây). Tiếng: `tieng/tieng-tran.py`.
+- `tran-fulham.py`: bàn của Ronaldo trong trận MU 5-1 Fulham 2006 theo hồ sơ ảnh thật (`muc-luc/tran-fulham-ban-5.mp4`). `python3 tran-fulham.py ra.jpg 40 100` xem vài khung, `... ra.mp4` dựng phim (khoảng 70 giây). Tiếng: `tieng/tieng-tran.py`.
+- `ma/thu_mon.py`: thủ môn nhìn từ trước, một hình vẽ duy nhất uốn theo khung xương, đổi dáng liền mạch từ đứng, bay tới nằm, không nhảy hình. Bảng dáng là `KP` trong `tran-fulham.py`.
+- `Nguoi(..., nhin=...)`: đầu ngoái và mắt theo bóng (hàm `look` trong `tran-fulham.py`); `lung`, `dau`, `arm` để khom lưng, cúi đầu, vung tay sau bàn thắng. Không ai được giữ nguyên một dáng.

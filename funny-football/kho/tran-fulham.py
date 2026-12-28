@@ -50,25 +50,35 @@ def A(t):
 # ---------- 2: the far post. The drawing is 755 x 1343 units; the six-yard line on it says how far out he is
 M=lambda Y:.21*(Y-600)/630*2217/1.8*.80                                         # units in a metre for a man who stands at height Y
 Y_R,Y_P,Y_Q=1052,905,965; X_K=236                                              # Ronaldo, Pearce, Queudrue; the ball is struck at the six-yard line
-ron=Nguoi('ronaldo-fulham-2006',[('chay',.80),('11_01',2.72,4.12,1.30),('35_18','khop',1.3,.90)],x0=0,seed=35,start=22,sut=.3,arm=[('L',[(0,0,60,80),(1.36,0,60,80),(1.72,1,98,112),(9,1,102,116)]),('R',[(0,0,-20,0),(1.40,0,-20,0),(1.78,1,-58,-36),(9,1,-62,-40)])]); K0=kick(ron); KV=3.98; NET=KV+.24; END=KV+1.24
+ron=Nguoi('ronaldo-fulham-2006',[('chay',.80),('11_01',2.72,4.12,1.30),('35_18','khop',1.3,.90)],x0=0,seed=35,start=22,sut=.3,arm=[('L',[(0,0,60,80),(1.36,0,-20,0),(1.72,1,-72,-60),(9,1,-76,-64)]),('R',[(0,0,-20,0),(1.40,0,50,70),(1.78,1,74,86),(9,1,78,90)])]); K0=kick(ron); KV=3.98; NET=KV+.24; END=KV+1.24
 S0=KV-K0; toe=ron.toe('R',K0); XR=X_K/M(Y_R)-toe[0]                             # his own clock and place, so that the boot meets the ball at X_K at second KV
-pea=Nguoi('pearce-fulham-19',[('chay',.9),('16_57',.5,2.0,1.1),('35_28','khop',2.4,.72)],x0=0,seed=71,start=1,dau=[(0,0),(2.65,0),(3.1,-8),(3.4,18),(9,22)],lung=[(0,0),(3.0,0),(3.5,9),(9,10)],arm=[('L',[(0,0,60,80),(2.62,0,60,80),(2.85,1,72,98),(3.1,1,66,92),(3.45,0,10,20),(9,0,0,0)]),('R',[(0,0,30,50),(2.66,0,30,50),(2.9,1,48,80),(3.15,1,40,70),(3.5,0,5,15),(9,0,0,0)])]); que=Nguoi('queudrue-fulham-4',[('chay',.75),('104_57',.45,2.1,1.15),('12_01','khop',2.4,1.)],x0=0,seed=9,dau=[(0,0),(2.5,0),(3.0,24),(9,28)],lung=[(0,0),(2.6,0),(3.1,11),(9,13)])
-PX=316-float(pea._i(pea.x,KV-CUTB+1.0))*M(Y_P); QX=128-float(que._i(que.x,KV-CUTB+1.08))*M(Y_Q)      # they back off towards their goal and look at the ball, nobody looks behind
+pea=Nguoi('pearce-fulham-19',[('chay',.9),('16_57',.5,2.0,1.1),('35_28','khop',2.4,.72)],x0=0,seed=71,start=1,lung=[(0,0),(3.0,0),(3.5,9),(9,10)],arm=[('L',[(0,0,60,80),(2.62,0,60,80),(2.85,1,72,98),(3.1,1,66,92),(3.45,0,10,20),(9,0,0,0)]),('R',[(0,0,30,50),(2.66,0,30,50),(2.9,1,48,80),(3.15,1,40,70),(3.5,0,5,15),(9,0,0,0)])]); que=Nguoi('queudrue-fulham-4',[('chay',.75),('104_57',.45,2.1,1.15),('12_01','khop',2.4,1.)],x0=0,seed=9,lung=[(0,0),(2.6,0),(3.1,11),(9,13)])
+PX=290-float(pea._i(pea.x,KV-CUTB+1.0))*M(Y_P); QX=128-float(que._i(que.x,KV-CUTB+1.08))*M(Y_Q)      # they back off towards their goal and look at the ball, nobody looks behind
 def man(C,m,t,X,Y,p=0.):
     """X = his place (drawing units) when his own clock is 0"""
     u=M(Y); m.draw(C.F,lambda x,h:C(X+(x-p)*u,Y-h*u),t,u*C.z)
 def green(n):
     """Niemi's green shirt and socks (photos of the match) over the store's yellow ones"""
     a=hinh('wink-S37_'+n).copy(); h=cv2.cvtColor(a[...,:3],cv2.COLOR_RGB2HSV); y,x=np.mgrid[:a.shape[0],:a.shape[1]]; hair={'0':y<235,'1':(y<200)&(x<330),'4':(y<170)&(x>1000)&(x<1290)}[n]; m=(h[...,0]>17)&(h[...,0]<33)&(h[...,1]>120)&~hair
-    h[...,0][m]=66; h[...,1][m]=(h[...,1][m]*.80).astype('u1'); h[...,2][m]=(h[...,2][m]*.62).astype('u1'); a[...,:3]=cv2.cvtColor(h,cv2.COLOR_HSV2RGB); return Sp(a,(-a.shape[1]/2,-a.shape[0] if n!='4' else -a.shape[0]/2))
-TD,TL=KV+.09,KV+.50                                                             # he leaves the ground late, and lands
+    h[...,0][m]=66; h[...,1][m]=(h[...,1][m]*.80).astype('u1'); h[...,2][m]=(h[...,2][m]*.62).astype('u1'); a[...,:3]=cv2.cvtColor(h,cv2.COLOR_HSV2RGB); return a
+def niemi_rig():
+    """his front drawing on bones; three heads: the front one, and the one of the fall for left and right"""
+    a=green('0'); b=green('1'); h0=a[:350].copy(); y,x=np.mgrid[:350,:a.shape[1]]; h0[(np.abs(x-575)>125+6*(y<270))|(y>350)]=0; c=h0[...,:3].astype(int); h0[(c[...,1]>c[...,0]+12)&(y>270)]=0
+    body=a.copy(); yy,xx=np.mgrid[:a.shape[0],:a.shape[1]]; sk=(yy<332)&(np.abs(xx-575)<130); g=body[...,:3].astype(int); body[sk&~((g[...,1]>g[...,0]+12)&(yy>225))]=0
+    f=2.071; h1=b[:int(155*f),int(22*f):int(162*f)].copy(); c=h1[...,:3].astype(int); y1,x1=np.mgrid[:h1.shape[0],:h1.shape[1]]; h1[((c[...,1]>c[...,0]+8)&(y1>95*f))|(y1>150*f)]=0; h1[(y1>112*f)&(x1<42*f)]=0
+    n1=np.array([80*f,150*f]); z=1.12
+    return ThuMon(body,{'M':(h0,(575,325),1.),'R':(h1,n1,z),'L':(h1[:,::-1].copy(),(h1.shape[1]-n1[0],n1[1]),z)})
+from thu_mon import ThuMon,chuoi
+# what he really did is not known. He follows the cross with his eyes, sets himself, is late, lies there and looks at the ball
+KP=[(CUTB,dict(v=-1,h=20,px=-6,py=10,UL=4,UR=-4,FL=36,FR=-30)),(CUTB+.22,dict(px=-34,py=-22,b=-4,h=16,UL=22,FL=62,UR=-6,FR=-24,rx=-20,ry=-34)),(CUTB+.42,dict(px=14,py=12,b=2,h=8,UL=0,FL=30,UR=-24,FR=-66,rx=26,ry=0)),
+ (CUTB+.60,dict(px=52,py=-20,b=4,h=2,UL=24,FL=70,UR=0,FR=-20,lx=44,ly=-38)),(CUTB+.80,dict(px=44,py=20,b=0,h=-6,UL=2,FL=34,UR=-18,FR=-60,lx=56,ly=0)),(KV-.38,dict(px=52,py=-10,b=-3,h=-10,UL=18,FL=70,UR=-18,FR=-70,rx=60,ry=-26)),
+ (KV-.16,dict(px=60,py=34,b=-2,t=4,h=-14,UL=4,FL=50,UR=-4,FR=-50,rx=74,ry=0)),(KV+.02,dict(px=70,py=52,b=3,t=6,h=-12,v=-1,UL=-14,FL=24,UR=10,FR=-24)),
+ (KV+.12,dict(px=150,py=40,b=26,t=12,h=0,v=.2,w=0,UL=60,FL=50,UR=-52,FR=-22,rx=96,lx=56)),(KV+.21,dict(px=250,py=-150,b=50,t=12,h=-14,v=1,w=.75,UL=112,FL=30,UR=-74,FR=-10,TL=-12,SL=16,TR=18,SR=22,rx=140,lx=120)),
+ (KV+.33,dict(px=370,py=-170,b=70,t=8,h=-26,v=1,w=1,UL=128,FL=16,UR=-86,FR=-4,TL=-20,SL=24,TR=30,SR=34)),(KV+.48,dict(px=440,py=196,b=92,t=0,h=-34,UL=110,FL=24,UR=-92,FR=-6,TL=2,SL=16,TR=22,SR=22)),
+ (KV+.62,dict(px=462,py=236,b=93,t=-10,h=-30,UL=70,FL=48,UR=-70,FR=-34,TL=10,SL=14,TR=26,SR=30)),(KV+.82,dict(px=458,py=236,b=88,t=-26,h=-16,v=1,UL=34,FL=30,UR=-34,FR=-52,TL=6,SL=30,TR=36,SR=36)),
+ (KV+1.02,dict(px=452,py=232,b=82,t=-40,h=6,v=1,UL=6,FL=20,UR=-10,FR=-34,TL=-6,SL=50,TR=44,SR=30)),(KV+1.30,dict(px=446,py=228,b=78,t=-46,h=26,UL=-6,FL=8,UR=-4,FR=-28,TL=2,SL=40,TR=38,SR=40))]
 def niemi(C,t):
-    """follows the ball on his toes, dives late, lies there and looks at the net (what he really did is not known)"""
-    Y=912; k=1.80/2217*1.18*C.z; s=M(Y)*k; g=lambda X:shadow(C.F,*[v+d for v,d in zip(C(X,Y),(0,3))],900*s,.36)
-    if t<TD:
-        X=mix(438,470,ez(KV-.95,KV-.1,t)); c=ez(TD-.10,TD,t); b=abs(np.sin(7*t))*(1-c); g(X); x,y=C(X+10*c,Y); draw(C.F,once('n0',lambda:green('0')),s,x,y-22*s*b*1.8,rot=.04*np.sin(7*t)+.42*c,pose=lambda A,B:(np.sign(A)*ss(230,520,abs(A))*16*np.sin(7*t),ss(230,520,abs(A))*34*np.sin(6.1*t)-70*c*ss(200,520,abs(A))))
-    elif t<TL: q=(t-TD)/(TL-TD); X=mix(482,528,1-(1-q)**1.6); h=mix(.62,.34,q)+.75*np.sin(np.pi*q**.8); g(X); x,y=C(X,Y-h*M(Y)); draw(C.F,once('n4',lambda:green('4')),s*.95,x,y,rot=mix(-.62,.30,q**1.3))
-    else: w=t-TL; X=528+10*(1-np.exp(-7*w)); g(X); x,y=C(X,Y+4); a=ez(.22,.62,w); draw(C.F,once('n1',lambda:green('1')),s,x,y-26*s*abs(np.sin(9*w))*np.exp(-7*w),rot=.03*np.sin(5*w)*np.exp(-2*w),pose=lambda A,B:(-40*a*ss(180,420,A)*ss(-420,-560,B),150*a*ss(120,330,A)*ss(-420,-560,B)+18*a*ss(-460,-640,B)*ss(-60,-240,A)))
+    Y=912; s=M(Y)*1.80/2217*1.18*C.z; p=chuoi(KP,t); x,y=C(438,Y); up=max(0,-p['py'])/300; shadow(C.F,x+p['px']*s,y+3,900*s*(1-.4*min(1,up)),.36); once('nk',niemi_rig).draw(C.F,x,y,s,p)
 HX,HY=X_K+.17*M(Y_R),Y_R-max(RB,toe[1]+.12)*M(Y_R)                              # where boot and ball meet
 TB=KV-.15; BX,BY=HX-7,Y_R-RB*M(Y_R)                                            # the bounce, just before
 def flight(t):
@@ -77,6 +87,12 @@ def flight(t):
     q=min(1,(t-KV)/(NET-KV)); q=1-(1-q)**1.9; X,Y=mix(HX,556,q),mix(HY,642,q)-14*np.sin(np.pi*q)
     if t>NET: w=t-NET; X=556+9*(1-np.exp(-6*w)); Y=642-6*np.sin(min(w,.24)*13)+560*max(0,w-.22)**2; f=918; Y=Y if Y<f else f-26*abs(np.sin(5*(w-.92)))*np.exp(-2.5*(w-.92))
     return X,Y,mix(Y_R,930,q)
+def look(m,clock,X,Y,turn):
+    """his eyes stay on the ball; turn = [(second, 1 ahead .. -1 behind him)]"""
+    def f(c):
+        t=c-clock+CUTB; T=[a for a,_ in turn]; v=float(np.interp(t,T,[b for _,b in turn])); h=np.array([X+float(m._i(m.x,c))*M(Y),Y-1.66*M(Y)]); b=np.array(flight(max(t,CUTB))[:2]); d=b-h; g=np.degrees(np.arctan2(d[1],max(60,abs(d[0])))); k=ez(NET+.45,NET+.85,t); return v,float(np.clip(g*.75,-34,30))*(1-k)+30*k
+    m.nhin=f
+look(pea,1.0,PX,Y_P,[(0,-1),(KV+.02,-1),(KV+.20,1),(END+1,1)]); look(que,1.08,QX,Y_Q,[(0,1),(NET+.42,1),(NET+.62,-1),(END+1,-1)])           # Queudrue looks away from the goal in the end
 def B(t,low=0):
     w=t-NET; k=np.exp(-3*w)*np.cos(13*w) if w>0 else 0; p=ez(KV-.05,KV+.40,t); C=G.Cam(t,mix(2.34,2.08,p),mix(238,430,p)+58*ez(KV+.5,END+.1,t),mix(868,840,p)-low,(556,640,-k)); s=t-S0
     niemi(C,t); man(C,pea,t-CUTB+1.0,PX,Y_P)
