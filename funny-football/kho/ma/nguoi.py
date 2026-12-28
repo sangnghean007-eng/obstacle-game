@@ -3,7 +3,7 @@ with his own height, pace and habits; his foot stays exactly where it touched th
   A = Nguoi('rooney-mu-8', [('chay',2.8),('10_03',.2,2.2,1.2)], x0=0.)      A.at(t) -> pose, metres;  A.draw(F,cam,t)
 A piece of the plan is ('chay', seconds) = his own run, or (take, from, to, rate) = that stretch of a take, to = None: to its end."""
 import os,numpy as np; from eng import draw,ss; import roi
-from roi import cast,r2,J,UP,THI,SHR,SHL,shadow
+from khau import khau,To,bend,kiem_khop; from roi import r2,J,UP,THI,SHR,SHL,shadow
 K=os.path.dirname(os.path.abspath(__file__)); TAKE=np.load(K+'/chay-that.npz'); FPS=60
 AN=['trunk','head','RT','RS','RF','LT','LS','LF','RU','RO','LU','LO','tw','ptw','y','v','CR','CL']; IX={k:i for i,k in enumerate(AN)}
 U=2217/1.80                                                                     # drawing units in a metre, for a man of 1.80 m
@@ -12,6 +12,8 @@ KIEU={'rooney-mu-8':dict(cao=1.76,takes=('16_46','16_45'),nhip=1.24,nga=7,dau=9,
       'ronaldo-mu-7':dict(cao=1.85,takes=('104_48','104_37'),nhip=1.34,nga=-5,dau=-7,tay=1.05,dui=1.12,ngang=.98),         # upright, chest out, high knees, mostly in the air
       'pearce-fulham-19':dict(cao=1.91,takes=('35_24','35_22','35_26'),nhip=1.27,nga=4,dau=2,tay=.85,dui=1.0,ngang=1.05),   # 1.91 m, 32 years old: slow heavy strides, low knees
       'brown-fulham':dict(cao=1.80,takes=('09_06','09_03'),nhip=1.36,nga=2,dau=0,tay=1.,dui=1.,ngang=1.)}
+KIEU['rooney-fulham-2006']=dict(KIEU['rooney-mu-8']); KIEU['ronaldo-fulham-2006']=dict(KIEU['ronaldo-mu-7'],mo=.62,tay=1.25)            # match photos: Ronaldo runs with his arms spread wide
+KIEU['queudrue-fulham-4']=dict(cao=1.82,takes=('127_06','127_04'),nhip=1.30,nga=0,dau=0,tay=.95,dui=1.,ngang=1.)
 KIEU['rooney-anh-9']=KIEU['rooney-mu-8']; KIEU['ronaldo-bdn-17']=KIEU['ronaldo-mu-7']
 def _res(M,rate):
     n=int(len(M)/rate); i=np.arange(n)*rate; a=np.minimum(i.astype(int),len(M)-2); f=np.minimum(i-a,1)[:,None]; R=M[a]*(1-f)+M[a+1]*f; R[:,IX['v']]*=rate; return R
@@ -53,6 +55,8 @@ class Nguoi:
         if getattr(s,'kick0',None) is not None and s.kick0<n-8 and plan[-1][0][:2] in ('10','11'):                    # a cross is hit harder than the recorded kick: a longer swing of the free leg and arms
             i=s.kick0+int(np.gradient(T['RS'])[s.kick0:].argmax()); w=np.exp(-(((t-i/FPS)/.26)**4)); 
             for a,m in (('RT',.45),('RS',.55),('LU',.6),('RU',.4)): T[a]=T[a]+(T[a]-T[a][i]*(a[1] in 'TS'))*m*w
+        if 'mo' in k: 
+            for q in 'RL': T[q+'O']=T[q+'U']+(T[q+'O']-T[q+'U'])*(1-(1-k['mo'])*run)                     # elbows more open while he runs
         if arm:                                                                                       # [(second, weight, upper arm, forearm)]: an arm he raises himself
             q,L=arm; ts=[a[0] for a in L]; w=np.interp(t,ts,[a[1] for a in L]); w=w*w*(3-2*w)
             for a,j in (('U',2),('O',3)): T[q+a]=T[q+a]*(1-w)+(np.interp(t,ts,[b[j] for b in L])+4*np.sin(9*t))*w
@@ -103,15 +107,14 @@ class Nguoi:
         """at(x metres, height metres) -> screen; ppm = pixels in a metre where he runs"""
         T={k:float(s._i(v,t)) for k,v in s.T.items() if v.ndim==1}; X=float(s._i(s.x,t)); Y=float(s._i(s.y,t)); z=ppm*s.S/U; o=np.array(at(X,Y),float); g_=at(X,0)
         if sh: lift=max(0,Y-1.02*s.S); shadow(F,g_[0]+10,g_[1]+5,z*(1150-400*min(1,lift*4)),.42)
-        P=cast(s.who); k=s.k; g=-T['trunk']; tw=np.radians(T['tw']); wx=k['ngang']*(1-.10*abs(np.sin(tw)))
-        def put(n,q,a,sx=1.,pose=None): sp,pv=P[n]; w=q-z*r2((pv[0]*sx,pv[1]),a); draw(F,sp,z,w[0],w[1],rot=-np.radians(a),pose=pose,sx=sx)
-        sh_=lambda q:o+z*r2((J[q+'S'][0]*wx*(1-.0*tw)+(150 if q=='R' else -150)*np.sin(tw),J[q+'S'][1]+(18 if q=='R' else -18)*np.sin(tw*2)),g)
-        def arm(U_,O_,q):
-            a=T[q+'U']; e=float(np.clip(T[q+'O']-a,8,138)); p=sh_(q); put(O_,p+z*r2(UP[0] if q=='R' else UP[1],a),a+e); put(U_,p,a)
+        P=khau(s.who); k=s.k; g=-T['trunk']; tw=np.radians(T['tw']); wx=k['ngang']*(1-.10*abs(np.sin(tw))); L=To(F,o[0],o[1],z)
+        def put(n,q,a,sx=1.,pose=None): sp,pv=P[n]; w=q-z*r2((pv[0]*sx,pv[1]),a); L.put(sp,z,w[0],w[1],rot=-np.radians(a),pose=pose,sx=sx)
+        sh_=lambda q:o+z*r2((J[q+'S'][0]*wx+(150 if q=='R' else -150)*np.sin(tw)*.8,J[q+'S'][1]+(18 if q=='R' else -18)*np.sin(tw*2)),g)
+        def arm(U_,O_,q): a=T[q+'U']; e=float(np.clip(T[q+'O']-a,8,138)); p=sh_(q); put(O_,p+z*r2(UP[0] if q=='R' else UP[1],a),a+e); put(U_,p,a); return p
         def lg(q,th):
-            h=o+z*(r2(J[q+'H'],-T['trunk']*.35)+np.array([(1 if q=='R' else -1)*160*np.sin(np.radians(T['ptw'])),0])); n=h+z*r2(THI,T[q+'T']); an=n+z*r2(SHR if q=='R' else SHL,T[q+'S']); put(q+'Sh',n,T[q+'S']); put(q+'Ft',an,T[q+'A']); put(th,h,T[q+'T'])
+            h=o+z*(r2(J[q+'H'],-T['trunk']*.35)+np.array([(1 if q=='R' else -1)*160*np.sin(np.radians(T['ptw'])),0])); n=h+z*r2(THI,T[q+'T']); pv=P[q+'Sh'][1]; an=pv+(SHR if q=='R' else SHL); put(q+'Sh',n,T[q+'S'],pose=bend(pv,an,T[q+'A']-T[q+'S'])); put(th,h,T[q+'T']); return h
         fl=14*np.sin(2*np.pi*2.9*t+hash(s.who)%7); hem=lambda A,B:(ss(-420,0,B)*fl,0*B)                 # the shirt tail
-        arm('LU','LF','L'); lg('L','thF'); lg('R','th'); put('trunk',o,g,wx,hem); put('head',o+z*r2(J['neck'],g),-T['head']*.9); arm('RU','RF','R')
+        arm('LU','LF','L'); lg('L','thF'); L.part(); h=lg('R','th'); L.join(h,300); put('head',o+z*r2(J['neck'],g),-T['head']*.9); put('trunk',o,g,wx,hem); L.part(); h=arm('RU','RF','R'); L.join(h,215); L.ink()
 def giong_nhau(L,t0=0,t1=None):
     """how alike two men move, the best match over half a second earlier or later: a copied movement gives 1.00, also when the copies start at different moments"""
     R=[]; K_=['RT','RS','LT','LS','RU','RO','LU','LO']; te=min([l.end for l in L]+([t1] if t1 else [])); tt=np.arange(t0,te,1/30); n=len(tt); Z=[np.stack([l._i(l.T[k],tt) for k in K_],1) for l in L]
@@ -119,8 +122,9 @@ def giong_nhau(L,t0=0,t1=None):
     for i in range(len(L)):
         for j in range(i): R.append((L[j].who,L[i].who,round(max(c(Z[j][max(0,d):n+min(0,d)],Z[i][max(0,-d):n-max(0,d)]) for d in range(-18,19)),2)))
     return R
-def kiem(L,t0=0,t1=None,most=.96,mm=20):
-    """before drawing a scene: stop if two men move alike, or if a foot slides on the grass (mm in one frame)"""
+def kiem(L,t0=0,t1=None,most=.96,mm=20,seam=3.5):
+    """before drawing a scene: stop if two men move alike, if a joint line shows, or if a foot slides on the grass (mm in one frame)"""
     e=[f'{a} va {b}: cu dong giong nhau {c}' for a,b,c in giong_nhau(L,t0,t1) if c>most]+[f'{l.who}: ban chan truot {l.slip*l.S/U*1000:.0f} mm moi khung' for l in L if l.slip*l.S/U*1000>mm]
+    for w in {l.who for l in L}: e+=[f'{w}: lo duong noi o {k} ({v})' for k,v in kiem_khop(w).items() if v>seam]
     if e: raise SystemExit('KHONG DUNG CANH: '+'; '.join(e))
     print('ca nhan: dat;',', '.join(f'{a[:6]}/{b[:6]} {c}' for a,b,c in giong_nhau(L,t0,t1)))

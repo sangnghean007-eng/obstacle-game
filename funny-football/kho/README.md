@@ -36,3 +36,8 @@ Every man runs on the recorded steps of a DIFFERENT real person (CMU motion capt
 `KIEU` holds each player's own height, tempo, lean, head and arm swing: a new player = one line with takes nobody else in the scene uses. His feet stay where they touched the grass and he really covers the ground.
 `kiem(men)` before drawing stops the scene when two men move alike (over .96; copies give .99-1.00, different people .32-.92) or a foot slides over 20 mm a frame. The film checker cannot see this.
 Example: `pha-chay.py` (tracking camera, scrolling pitch, dribble, cross, volley, sound from their own steps in `tieng/tieng-chay.py`).
+
+## Người liền khối và áo đúng trận (28/12/2026)
+- `ma/khau.py`: khâu các mảnh thành một người liền, chỉ có một nét viền chung. `nguoi.kiem()` dừng cảnh khi còn đường nối (`kiem_khop`), chân trượt, hoặc hai người cử động giống nhau.
+- `BIEN` trong khau.py: cùng một người, áo của một trận cụ thể (`ronaldo-fulham-2006`, `rooney-fulham-2006`, `queudrue-fulham-4`): áo dài tay, băng đen, huy hiệu, tóc. Thêm trận mới ở đây sau khi đã xem ảnh trận đó.
+- `tran-fulham.py`: bàn của Ronaldo trong trận MU 5-1 Fulham 2006 theo hồ sơ ảnh thật (`muc-luc/tran-fulham.mp4`). `python3 tran-fulham.py ra.jpg 40 100` xem vài khung, `... ra.mp4` dựng phim (khoảng 70 giây). Tiếng: `tieng/tieng-tran.py`.

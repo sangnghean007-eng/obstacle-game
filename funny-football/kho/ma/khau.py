@@ -1,0 +1,156 @@
+"""Sewing the puppets: no joint line may show. The outline is taken off every piece round its joints, all pieces are laid down together, and ONE new outline is drawn round the whole man.
+  P = khau('rooney-mu-8')    pieces without joint outlines;    L = To(F,x,y,size) -> L.put(piece...) ... L.ink(width) puts the finished man on F"""
+import os,numpy as np,cv2
+from eng import Sp,ss
+from roi import cast,J,UP,THI,_l,SHEET,_C
+from roi import K,_cap
+INK=np.array([17,15,19]); INKF=INK.astype('f4'); BAND=27; _S={}
+lum=lambda a:a[...,:3].astype('f4')@np.float32([.3,.59,.11])
+def _near(a,bad,soft=5,src=None):
+    """every bad pixel takes the colour of the nearest good one (src = where colours may be taken from)"""
+    g=~bad if src is None else src&~bad
+    if not bad.any() or not g.any(): return a
+    _,lb=cv2.distanceTransformWithLabels((~g).astype('u1'),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL); t=np.zeros((lb.max()+1,3),'u1'); t[lb[g]]=a[...,:3][g]; f=t[lb]; f=cv2.GaussianBlur(f,(0,0),soft); o=a.copy(); o[...,:3][bad]=f[bad]; return o
+def _depth(a): return cv2.distanceTransform(cv2.copyMakeBorder((a[...,3]>127).astype('u1'),1,1,1,1,cv2.BORDER_CONSTANT,value=0),cv2.DIST_L2,5)[1:-1,1:-1]
+def _open(a,cs,lines=()):
+    """take the outline off inside circles cs [(x,y,r)]; it thins out over the next third. lines: circles where drawn creases go too"""
+    d=_depth(a); Y,X=np.mgrid[:a.shape[0],:a.shape[1]]; q=np.full(d.shape,-1.,'f4')
+    for x,y,r in cs: q=np.maximum(q,1-np.clip((np.hypot(X-x,Y-y)-r)/(.34*r),0,1))
+    bad=(d<BAND)&(d>=BAND*(1-q))&(q>0); bad|=(d<BAND)&(q>=1)
+    for x,y,r in lines: m=(np.hypot(X-x,Y-y)<r)&(d>0); k=lum(a); med=np.median(k[m&(d>BAND)]); e=cv2.dilate(((k<med-38)&m).astype('u1'),np.ones((9,9)))>0; bad|=e&m
+    al=a[...,3].copy(); o=a.copy(); o[al<128,:3]=0; bad|=(al<128); o=_near(o,bad,5,(d>=BAND)&(lum(a)>(75 if np.median(lum(a)[d>BAND])>75 else -1))); o[...,3]=al; return o
+def _fringe(a):
+    """bits of the pale blue drawing paper left on the edge"""
+    d=_depth(a); c=a[...,:3].astype(int); m=(d<13)&(a[...,3]>0)&(c[...,2]>c[...,0]+9)&(lum(a)>120); o=a.copy(); o[...,:3][m]=INK; return o
+def _smooth(a,s=8,y1=10**6):
+    """an edge without steps"""
+    p=cv2.copyMakeBorder(a[...,3],30,30,30,30,cv2.BORDER_CONSTANT,value=0).astype('f4'); b=np.clip((cv2.GaussianBlur(p,(0,0),s)-127)*s/1.8+127,0,255)[30:-30,30:-30]; o=_near(a,a[...,3]<200,1); y=np.arange(a.shape[0])[:,None]; o[...,3]=np.where(y<y1,b,a[...,3]).astype('u1'); return o
+def _tidy(a,y0):
+    """loose ends of laces"""
+    k=cv2.morphologyEx(a[...,3],cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(27,27))); o=a.copy(); o[y0:,:,3]=np.minimum(a[y0:,:,3],k[y0:]); return o
+# ---------- the same man in the shirt of one match: name -> (sheet of, what changes)
+BIEN={'ronaldo-fulham-2006':'ronaldo-mu-7','rooney-fulham-2006':'rooney-mu-8','queudrue-fulham-4':'pearce-fulham-19'}
+for a_,b_ in BIEN.items(): SHEET[a_]=SHEET[b_]
+WHITE=(244,244,242); YB=380                                                      # height of the armband on the upper arm
+def _long(a,i,who):
+    """long sleeve: skin and short cuff become shirt, white cuff at the wrist; black armband (match photos of 20 Aug 2006: Ronaldo left arm, Rooney right arm)"""
+    h,w=a.shape[:2]; Y,X=np.mgrid[:h,:w]; d=_depth(a); red=np.array([206,30,38.]); o=a.copy(); y0,y1=dict([(2,(300,9999)),(4,(290,9999)),(3,(-1,560)),(5,(-1,600))])[i]; m=(Y>y0)&(Y<y1)&(d>17); f=np.clip((Y-y0)/70.,0,1)[...,None] if y0>0 else 1.
+    row=np.array([np.where(a[y,:,3]>127)[0][[0,-1]] if (a[y,:,3]>127).any() else (0,w) for y in range(h)]); u=(X-row[:,:1])/np.maximum(1,row[:,1:]-row[:,:1]); sh=1-.24*ss(.32,.12,u)-.0*u; c=red*sh[...,None]
+    if i in(2,4): keep=a[...,:3].astype(float); isred=(keep[...,0]-keep[...,1]>95)&(keep[...,1]<85); f=np.where(isred[...,None],f,1.); c=keep*(1-f)+c*f
+    o[...,:3]=np.where(m[...,None],c,o[...,:3]).astype('u1')
+    if i in(3,5):
+        k=(Y>=y1)&(Y<y1+44)&(d>17); o[...,:3][k]=WHITE; k=((np.abs(Y-y1)<5)|(np.abs(Y-y1-46)<6))&(d>0); o[...,:3][k]=INK
+    else:
+        q=(Y<430)&(d>17)&((a[...,1]>75)|(lum(a)<34)); o=_near(o,cv2.dilate(q.astype('u1'),np.ones((15,15)))>0,4,(d>30)&(np.abs(o[...,0].astype(int)-200)<30)&(o[...,1]<60))      # the maker's logo and seams near the joint
+    o[...,3]=a[...,3]; return o
+def _marks(a,band):
+    """the league's sleeve badge and the black armband, put on last so that no clean-up of the joints eats them"""
+    h,w=a.shape[:2]; o=a.copy(); X=np.where(a[270,:,3]>127)[0]; x_=int(X.mean())
+    if band: o[YB:YB+74,:,:3]=(24,24,28)
+    cv2.rectangle(o,(x_-34,232),(x_+34,312),(*WHITE,255),-1); cv2.circle(o,(x_,264),20,(28,36,92,255),-1,cv2.LINE_AA); cv2.line(o,(x_-24,298),(x_+24,298),(28,36,92,255),8); o[...,3]=a[...,3]; return o
+def _curls(a):
+    """Ronaldo's hair of August 2006: dark wet curls down over the neck"""
+    P_=[(38,300,52),(30,360,46),(52,408,48),(98,424,46),(142,412,42),(170,376,34),(64,462,40),(112,474,36),(150,456,30),(40,430,34)]; pad=40; o=cv2.copyMakeBorder(a,0,0,pad,0,cv2.BORDER_CONSTANT,value=0)
+    for g,c in ((13,(17,15,19,255)),(0,(44,33,28,255))): [cv2.circle(o,(x+pad,y),r+g-4,c,-1,cv2.LINE_AA) for x,y,r in P_]
+    for x,y,r in P_: cv2.ellipse(o,(x+pad,y),(int(r*.55),int(r*.6)),0,150,320,(92,68,52,255),6,cv2.LINE_AA)
+    for x,y,r in ((150,70,60),(230,60,56),(95,130,56),(180,140,54),(270,110,46),(110,220,52),(190,230,48)): cv2.ellipse(o,(x+pad,y),(int(r*.6),int(r*.5)),20,160,330,(92,68,52,255),6,cv2.LINE_AA)
+    return o,pad
+def _name(a,name,num):
+    from PIL import Image,ImageDraw,ImageFont
+    h,w=a.shape[:2]; Y,X=np.mgrid[:h,:w]; k=lum(a); m=(Y>290)&(Y<960)&(X>70)&(X<700)&(k<200)&~((X>640)&(Y<420)); dp=_depth(a); nn,lb,st_,_c=cv2.connectedComponentsWithStats((m&(dp>14)).astype('u1')); ok=[q for q in range(1,nn) if st_[q,4]>900 and (dp[lb==q].min()>26 or (130<_c[q][0]<600 and 470<_c[q][1]<930))]; m=np.isin(lb,ok); m=cv2.dilate(m.astype('u1'),np.ones((13,13)))>0; m&=(_depth(a)>24); a=a.copy(); a[...,:3][m]=(252,252,253); im=Image.new('L',(w,h),0); F_='/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf'; f=ImageFont.truetype(F_,int(165*min(1,6.4/len(name)))); cx,R0=350,760; adv=[f.getlength(c)+4 for c in name]; a0=-sum(adv)/2
+    for c,v in zip(name,adv): an=(a0+v/2)/R0; g=Image.new('L',(260,260),0); ImageDraw.Draw(g).text((130,130),c,255,f,anchor='mm'); g=g.rotate(-np.degrees(an),Image.BICUBIC); im.paste(255,(int(cx+R0*np.sin(an)-130),int(365+R0*(1-np.cos(an))-130)),g); a0+=v
+    ImageDraw.Draw(im).text((345,690),num,255,ImageFont.truetype(F_,560),anchor='mm'); q=np.array(im)[...,None]/255.; a[...,:3]=(a[...,:3]*(1-q)+np.array([22,20,20])*q).astype('u1'); return a
+def khau(who,marks=True):
+    if (who,marks) in _S: return _S[who,marks]
+    import hashlib,pickle,tempfile; cp_=os.path.join(tempfile.gettempdir(),'khau-%s-%d-%s.pkl'%(who,marks,hashlib.md5(open(os.path.abspath(__file__),'rb').read()).hexdigest()[:10]))                     # sewing takes seconds: kept until this file changes
+    if os.path.exists(cp_): _S[who,marks]={k:(Sp(a,o),p) for k,(a,o,p) in pickle.load(open(cp_,'rb')).items()}; return _S[who,marks]
+    P=cast(who); raw=lambda i:_l(SHEET[who],i); pv={k:v[1] for k,v in P.items()}; far=who.split('-')[0] in('lampard','gerrard','pearce','brown') or who=='rooney-anh-9'; O={}
+    fx=lambda i:_fringe(raw(i))
+    ua=lambda i,k,u:_open(_smooth(_cap(fx(i),(111,600),62,False) if i==2 else fx(i)),[(*pv[k],265),(*(pv[k]+u),165)],[(*(pv[k]+u),150)])
+    def fx(i,fx0=fx):                                                              # Fulham: the black of the shoulder belongs to the shirt's back, on a turning sleeve it reads as a ball
+        a=fx0(i)
+        if 'fulham' in who and i in(2,4): d=_depth(a); y=np.arange(a.shape[0])[:,None]; k=lum(a); m=(y<430)&(k<150)&(d>0); c=a[...,:3].astype(int); m&=(c.max(2)-c.min(2)<45); a=_near(a,cv2.dilate(m.astype('u1'),np.ones((9,9)))>0,5,(k>205)&(c.max(2)-c.min(2)<30)&(d>BAND))
+        return a
+    if who in('ronaldo-fulham-2006','rooney-fulham-2006'): fx=(lambda fx1:lambda i:_long(fx1(i),i,who) if i in(2,3,4,5) else fx1(i))(fx)
+    if who=='queudrue-fulham-4': fx=(lambda fx1:lambda i:_name(fx1(i),'QUEUDRUE','4') if i==1 else fx1(i))(fx)
+    O['RU']=ua(2,'RU',UP[0]); O['LU']=ua(4,'LU',UP[1])
+    for i,k in ((3,'RF'),(5,'LF')): O[k]=_open(_smooth(fx(i),8,300),[(*pv[k],165)],[(*pv[k],120)])
+    t=_open(_smooth(fx(6)),[(*pv['th'],330),(*(pv['th']+THI),185)]); O['th']=t; g=t.copy(); y=np.arange(t.shape[0])[:,None,None]; g[...,:3]=(t[...,:3]*(1-.14*ss(pv['th'][1]+60,pv['th'][1]+430,y))).astype('u1'); O['thF']=g
+    for i,k in ((7,'RSh'),(8,'LSh')):
+        a=_tidy(_smooth(fx(7 if far and i==8 else i),8,760),840)
+        if k=='LSh': a[...,:3]=(a[...,:3]*(.87 if far else .90)).astype('u1')
+        O[k]=_open(a,[(*pv[k],200)],[(*pv[k],120)])
+    # the trunk: neck off (the head's own neck goes down behind the collar), arm hole closed, shorts without lines
+    a=fx(1); h,w=a.shape[:2]; c=a[...,:3].astype(int); px,py=pv['trunk']; Y,X=np.mgrid[:h,:w]
+    a=_smooth(a); skin=(c[...,0]>185)&(c[...,0]-c[...,2]>45)&(c[...,1]>110)&(c[...,1]<205)&(Y<230)&(a[...,3]>0); n,lb,st,_=cv2.connectedComponentsWithStats(skin.astype('u1')); lb_=1+int(st[1:,4].argmax()); xs=np.where((lb==lb_).any(0))[0]; lo=np.array([np.where(lb[:,x]==lb_)[0].max() for x in xs])
+    x0,x1=xs.min(),xs.max(); cut=np.interp(np.arange(w),xs,lo); m=(X>=x0-26)&(X<=x1+26)&(Y<=cut[None]+1); a[m,3]=0
+    rs=np.array([px,py])+J['RS']; ls=np.array([px,py])+J['LS']; ar=((X-(rs[0]+52))/112)**2+((Y-(rs[1]+36))/182)**2<1; a[...,:3][ar]=_near(np.where(a[...,3:]>127,a,0),ar,7,(_depth(a)>=BAND)&(X<rs[0]-52)&(np.abs(lum(a)-lum(cv2.medianBlur(a[...,:3],31)))<40))[...,:3][ar]
+    a=_open(a,[(rs[0]+20,rs[1],215),(ls[0]-10,ls[1],205)])
+    k=lum(a); hem=np.full(w,-1.); shirt=np.median(a[int(py)-160:int(py)-120,int(px)-100:int(px)+100,:3].reshape(-1,3),0); short=np.median(_l(SHEET[who],6)[260:420,150:260,:3].reshape(-1,3),0)
+    d1=np.abs(c-shirt).sum(-1); d2=np.abs(c-short).sum(-1); below=(d2<d1)&(k>-1)
+    y0=int(py)-330; run=np.zeros((h,w),bool); run[y0:]=below[y0:]; col=np.arange(w)                       # first row from which it is all shorts
+    for x in range(w):
+        v=np.where(~run[y0:int(py)+40,x]&(d1[y0:int(py)+40,x]<150))[0]; hem[x]=y0+(v.max() if len(v) else 0)
+    ok=(a[int(py)-40,:,3]>127); hem=np.interp(col,col[ok],cv2.medianBlur(hem[ok].astype('f4')[None],5)[0]); hem=np.convolve(np.pad(hem,12,'edge'),np.ones(25)/25,'valid')
+    st_=(Y>hem[None]+(26 if short.mean()>120 else 4))&(a[...,3]>0); a[...,:3][st_]=short.astype('u1')
+    rnd=((X-px)/330)**2+((np.maximum(Y,py-60)-(py-60))/205)**2>1; a[rnd&(Y>py-60),3]=0; a[int(py)+150:,:,3]=0; O['trunk']=a
+    hd=fx(0); O['head']=hd
+    if who=='ronaldo-fulham-2006': O['head'],p_=_curls(hd); pv['head']=pv['head']+np.array([p_,0])
+    if marks and who in('ronaldo-fulham-2006','rooney-fulham-2006'):
+        for q in 'RL': O[q+'U']=_marks(O[q+'U'],(q=='L')==('ronaldo' in who))
+    pickle.dump({k:(v,(0,0),pv[k]) for k,v in O.items()},open(cp_+str(os.getpid()),'wb')); os.replace(cp_+str(os.getpid()),cp_)
+    _S[who,marks]={k:(Sp(v),pv[k]) for k,v in O.items()}; return _S[who,marks]
+class To:
+    """a clear sheet over the picture F where one man is put together"""
+    def __init__(s,F,x,y,z): s.F=F; s.z=z; H,W=F.shape[:2]; s.x0,s.x1=int(max(0,x-1500*z)),int(min(W,x+1500*z)); s.y0,s.y1=int(max(0,y-2300*z)),int(min(H,y+2100*z)); s.L=np.zeros((max(0,s.y1-s.y0),max(0,s.x1-s.x0),4),'u1')
+    def put(s,sp,sc,x,y,rot=0,pose=None,sx=1.):
+        lv=0; x-=s.x0; y-=s.y0; H,W=s.L.shape[:2]
+        while lv<3 and sc*(2**(lv+1))<=1.02: lv+=1
+        m=sp.m[lv]; k=2**lv; c,n=np.cos(rot),np.sin(rot); A=np.array([[c*sc*k*sx,-n*sc*k,0],[n*sc*k*sx,c*sc*k,0]]); o=sp.o; A[:,2]=[x+(c*o[0]*sx-n*o[1])*sc,y+(n*o[0]*sx+c*o[1])*sc]
+        h,w=m.shape[:2]; q=A@np.array([[0,w,0,w],[0,0,h,h],[1,1,1,1]]); g=30 if pose is None else int(150*sc)+30; x0,y0=np.maximum(np.floor(q.min(1)).astype(int)-g,0); x1=min(W,int(q[0].max())+g); y1=min(H,int(q[1].max())+g)
+        if x1<=x0 or y1<=y0: return
+        if pose is None: B=A.copy(); B[:,2]-=[x0,y0]; T=cv2.warpAffine(m,B,(x1-x0,y1-y0),flags=cv2.INTER_LINEAR)
+        else:
+            I=np.linalg.inv(np.vstack([A,[0,0,1]]))[:2]; X,Y=np.meshgrid(np.arange(x0,x1,dtype='f4'),np.arange(y0,y1,dtype='f4')); U=(I[0,0]*X+I[0,1]*Y+I[0,2])*k+o[0]; V=(I[1,0]*X+I[1,1]*Y+I[1,2])*k+o[1]; dx,dy=pose(U,V); T=cv2.remap(m,((U-dx-o[0])/k).astype('f4'),((V-dy-o[1])/k).astype('f4'),cv2.INTER_LINEAR)
+        R=s.L[y0:y1,x0:x1]
+        R[:]=np.minimum(T+((R*(255-T[...,3:].astype('u2'))+127)//255),255).astype('u1')
+    def _box(s):
+        """only the part of the sheet that holds something"""
+        x,y,w,h=cv2.boundingRect((s.L[...,3]>0).astype('u1')); return slice(y,y+h),slice(x,x+w)
+    def _ring(s,A,w):
+        """(outline-free part 0..255 of the sheet) = everything further than w from the edge"""
+        r=max(1.,w*s.z); n=int(r); f=r-n; e=lambda n:cv2.erode(A,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*n+1,2*n+1)),borderValue=255); A=np.ascontiguousarray(A); return np.minimum(e(n)*(1-f)+e(n+1)*f,A).astype('f4')
+    def part(s): s.back=s.L; s.L=np.zeros_like(s.L)
+    def join(s,c,r,w=20.,soft=80):
+        """a limb put together on its own (part) comes over the body: outlined everywhere except round the joint c, where it melts into what is below"""
+        if not s.L.size: s.L=s.back; return
+        by,bx=s._box(); T=s.L[by,bx]; B=s.back[by,bx]; s.L=s.back
+        if not T.size: return
+        A=T[...,3].astype('f4'); E=s._ring(T[...,3],w); under=B[...,3].astype('f4')/255; h,w_=A.shape; Y,X=np.ogrid[:h,:w_]; Y=Y.astype('f4'); X=X.astype('f4'); q=1-np.clip((np.hypot(X-(c[0]-s.x0-bx.start),Y-(c[1]-s.y0-by.start))/s.z-r)/(.38*r),0,1)
+        q=q*q*(3-2*q); d=cv2.distanceTransform((A>127).astype('u1'),cv2.DIST_L2,5)/s.z; k=1-q*under*(1-ss(0,soft,d)); E=E+(A-E)*q*under                      # q: near the joint
+        a=(A*k)[...,None]; C=(T[...,:3]*(E/255)[...,None]+INKF*((A-E)/255)[...,None])*k[...,None]; o=np.dstack([C,a])+B*(1-a/255); B[:]=np.clip(o+.5,0,255).astype('u1')
+    def ink(s,w=20.):
+        if not s.L.size: return
+        by,bx=s._box(); T=s.L[by,bx]
+        if not T.size: return
+        a=T[...,3:].astype('f4'); E=s._ring(T[...,3],w)[...,None]; C=T[...,:3]*(E/255)+INKF*(a-E)/255; R=s.F[s.y0:s.y1,s.x0:s.x1][by,bx]; R[:]=np.clip(C+R*(1-a/255)+.5,0,255).astype('u1')
+def bend(piv,at_,ang,soft=75):
+    """one drawing bent at a joint: below at_ it turns by ang degrees (ankle), the skin follows softly"""
+    b=np.radians(-ang); c,n=np.cos(b),np.sin(b); hx,hy=-np.sin(b/2),np.cos(b/2)
+    def f(U,V): u,v=U-at_[0],V-at_[1]; w=ss(-soft,soft,u*hx+v*hy); q=w*b; c_,s_=np.cos(q),np.sin(q); return u-(c_*u+s_*v),v-(-s_*u+c_*v)
+    return f
+def kiem_khop(who,P=None):
+    """looks for joint lines: puts the two pieces of every joint together at many angles and measures the thin dark lines left inside, away from the edge.
+    -> {joint: worst per cent of the joint covered by lines}; over 1.5 is a visible seam"""
+    from roi import r2,SHR,SHL
+    P=P or khau(who,who not in BIEN)                                      # armband and badge are drawn on purpose: measured without them
+    R={}; z=.5
+    def look(ps,c,r):
+        L=To(np.zeros((1700,1700,3),'u1'),850,850,1.); L.z=z; L.x0=L.y0=0; L.L=np.zeros((1700,1700,4),'u1')
+        for n,q,a in ps: sp,pv=P[n][:2]; w=q-z*r2(pv,a); L.put(sp,z,w[0],w[1],rot=-np.radians(a))
+        A=L.L[...,3]; g=(L.L[...,:3].astype('f4')@np.float32([.3,.59,.11])+(255-A.astype('f4'))).clip(0,255).astype('u1'); bh=cv2.morphologyEx(g,cv2.MORPH_CLOSE,np.ones((25,25),'u1')).astype(int)-g; d=cv2.distanceTransform((A>127).astype('u1'),cv2.DIST_L2,5); Y,X=np.ogrid[:1700,:1700]; m=(np.hypot(X-c[0],Y-c[1])<r*z)&(d>34*z); return 100.*float(((bh>70)&m).sum())/max(1,m.sum())
+    o=np.array([850.,850.])
+    for k,lo,up,u in (('khuỷu gần','RF','RU',UP[0]),('khuỷu xa','LF','LU',UP[1])): R[k]=max(look([(lo,o,e),(up,o-z*u,0.)],o,140) for e in range(15,136,20))
+    for k,lo,up in (('gối gần','RSh','th'),('gối xa','LSh','thF')): R[k]=max(look([(lo,o,-e),(up,o-z*THI,0.)],o,120) for e in range(5,126,20))
+    R['háng']=max(look([('thF',o+z*J['LH'],-a),('th',o+z*J['RH'],a),('trunk',o,-8.)],o+np.array([0,75*z]),210) for a in range(-40,61,20))
+    R['vai']=max(look([('trunk',o+[0,400],0.),('RU',o+[0,400]+z*J['RS'],a)],o+[0,400]+z*J['RS'],110) for a in range(-60,61,30)); return {k:round(v,1) for k,v in R.items()}
