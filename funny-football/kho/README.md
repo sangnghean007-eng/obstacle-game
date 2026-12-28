@@ -30,3 +30,9 @@ Put pictures in `dang/` or `san/`, add entries to `kho.json` (id, file, loai, nh
 
 A sample always shows a passage of play: several men of both teams moving, a change of angle, the far figures and the stands alive.
 `vi-du.py`: `Cam(t,z,cx,cy)` = the camera over the living Old Trafford; `fig(C,who,move,second,X,Y)` puts a man on a point of the grass, his size follows; `word()` = captions. Sound: `python3 tieng/tieng.py <funny-football>` (needs scipy, soundfile).
+
+## Running, kicking, stopping: `ma/nguoi.py` (use this, not the old 'chay' of dongtac.py)
+Every man runs on the recorded steps of a DIFFERENT real person (CMU motion capture, 30 takes in `ma/chay-that.npz`, free for commercial use; source github.com/sfd158/cmu-mocap; made by `mau/cmu-bang.py`).
+`KIEU` holds each player's own height, tempo, lean, head and arm swing: a new player = one line with takes nobody else in the scene uses. His feet stay where they touched the grass and he really covers the ground.
+`kiem(men)` before drawing stops the scene when two men move alike (over .96; copies give .99-1.00, different people .32-.92) or a foot slides over 20 mm a frame. The film checker cannot see this.
+Example: `pha-chay.py` (tracking camera, scrolling pitch, dribble, cross, volley, sound from their own steps in `tieng/tieng-chay.py`).
