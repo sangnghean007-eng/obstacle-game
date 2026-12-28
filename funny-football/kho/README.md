@@ -54,3 +54,5 @@ Example: `pha-chay.py` (tracking camera, scrolling pitch, dribble, cross, volley
 
 ## Bứt tốc
 `('toc', giây)` trong nguoi.py: nước rút theo số đo thật (nguồn ghi trong file). Mẫu: bung-toc.py. Từ 28/12, 1 mét = 1904 đơn vị vẽ (nhân vật cao đúng 1,80 m); trước đó người bị vẽ to gấp rưỡi nên chạy trông chậm. tran-fulham.py bản 6 còn theo cỡ cũ, phải dựng lại.
+
+Mẫu cảnh mới nhất: `pha-ronaldo.py` (sân đúng kích thước, máy quay góc thật, khung thành và lưới dựng trong không gian, mọi người bứt tốc; `sut=` cho cú sút toàn thân, `toc=[(giây, m/s)]` cho tốc độ từng lúc).
