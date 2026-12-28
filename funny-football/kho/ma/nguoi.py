@@ -165,7 +165,7 @@ class Nguoi:
             def hem(A,B): B=B/G.kt; kx=wx+(1-wx)*ss(720,1180,B); u=A-px_; tail=ss(560,1090,B)*(1-ss(1125,1240,B)); rear=1-ss(-330,60,u); return u*(1-1/kx)+fl*tail-(34+16*np.sin(3.1*ph+B/170.))*rear*tail,-20*np.sin(2*ph-.6)*tail
             tx=1.
         else: tx=wx
-        arm('LU','LF','L'); lg('L','thF'); L.part(); h=lg('R','th'); L.join(h,235*(G.b['mong']*1.1 if G.b else 1)); 
+        arm('LU','LF','L'); lg('L','thF'); L.part(); h=lg('R','th'); L.join(h,120 if G.b else 235,mau=bool(G.b)); 
         if s.nhin:                                                                                    # nhin(t) -> (turn: 1 looks ahead .. 0 back of the head .. -1 looks back, degrees down)
             v,d=s.nhin(t); b_=abs(v)<.45; put('gay' if b_ else 'head',o+z*r2(J['neck'],g),-np.sign(v)*d if not b_ else 0,(1. if b_ else .72+.28*(abs(v)-.45)/.55)*(1 if v>=0 else -1))
         else:

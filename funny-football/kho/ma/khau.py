@@ -106,7 +106,7 @@ def _than(O,pv,who):
     if b is None: return
     w=lambda cm,now:cm/now*g.u/19.044
     kn=w(b['goi'],11.9)
-    for k in('th','thF'): O[k],pv[k]=_nan(O[k],pv[k],[-180,-20,380,470,560,640,760],[1.,w(b['ong'],22.),w(b['ong'],20.2),w(b['bap'],15.3),w(.45*b['bap']+.55*b['goi'],13.0),kn,kn],[(0,0),(640,640*g.kd)],-12/640)
+    for k,f,hem in(('th',1.,1.),('thF',1.07,1.10)): O[k],pv[k]=_nan(O[k],pv[k],[-180,-20,380,470,560,640,760],[1.,f*w(b['ong'],22.),f*w(b['ong'],20.2),w(b['bap'],15.3),w(.45*b['bap']+.55*b['goi'],13.0),kn,kn],[(0,0),(430,430*g.kd*hem),(640,640*g.kd)],-12/640)      # the far leg of the shorts a little longer and wider: it shows as soon as that thigh comes forward
     for k in('RSh','LSh'): O[k],pv[k]=_nan(O[k],pv[k],[-110,60,250,420,640,740,800],[kn,kn,w(b['chan'],12.6),w(b['chan'],12.4),1+.5*(w(b['chan'],12.6)-1),1.,1.],[(0,0),(720,720+773*(g.kc-1))],(-27 if k=='RSh' else -15)/773)
     for k in('trunk','ten'):
         if k in O: O[k],pv[k]=_nan(O[k],pv[k],[-1290,-1010,-620,-330,0,200],[1+.4*(b['vai']-1),b['vai'],b['eo'],b['eo'],b['mong'],b['mong']],[(-1290,-1290*g.kt),(0,0)],0.)
@@ -190,12 +190,13 @@ class To:
         """(outline-free part 0..255 of the sheet) = everything further than w from the edge"""
         r=max(1.,w*s.z); n=int(r); f=r-n; e=lambda n:cv2.erode(A,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*n+1,2*n+1)),borderValue=255); A=np.ascontiguousarray(A); return np.minimum(e(n)*(1-f)+e(n+1)*f,A).astype('f4')
     def part(s): s.back=s.L; s.L=np.zeros_like(s.L)
-    def join(s,c,r,w=20.,soft=80):
+    def join(s,c,r,w=20.,soft=80,mau=False):
         """a limb put together on its own (part) comes over the body: outlined everywhere except round the joint c, where it melts into what is below"""
         if not s.L.size: s.L=s.back; return
         by,bx=s._box(); T=s.L[by,bx]; B=s.back[by,bx]; s.L=s.back
         if not T.size: return
         A=T[...,3].astype('f4'); E=s._ring(T[...,3],w); under=B[...,3].astype('f4')/255; h,w_=A.shape; Y,X=np.ogrid[:h,:w_]; Y=Y.astype('f4'); X=X.astype('f4'); q=1-np.clip((np.hypot(X-(c[0]-s.x0-bx.start),Y-(c[1]-s.y0-by.start))/s.z-r)/(.38*r),0,1)
+        if mau: e=np.abs(T[...,:3].astype('f4')-B[...,:3]).sum(-1); under=under*np.clip(2.2-e/40,0,1)                       # cloth melts into cloth of its own colour only, never into skin
         q=q*q*(3-2*q); d=cv2.distanceTransform((A>127).astype('u1'),cv2.DIST_L2,5)/s.z; k=1-q*under*(1-ss(0,soft,d)); E=E+(A-E)*q*under                      # q: near the joint
         a=(A*k)[...,None]; C=(T[...,:3]*(E/255)[...,None]+INKF*((A-E)/255)[...,None])*k[...,None]; o=np.dstack([C,a])+B*(1-a/255); B[:]=np.clip(o+.5,0,255).astype('u1')
     def ink(s,w=20.):
