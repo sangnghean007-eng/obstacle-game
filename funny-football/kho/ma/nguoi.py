@@ -23,8 +23,8 @@ def _join(A,B,n):
     """last n frames of A and first n of B become one"""
     n=min(n,len(A),len(B)); w=np.linspace(0,1,n+2)[1:-1,None]; w=w*w*(3-2*w); return np.vstack([A[:-n],A[-n:]*(1-w)+B[:n]*w,B[n:]])
 class Nguoi:
-    def __init__(s,who,plan,x0=0.,seed=0,start=0,arm=None,nhip=None):
-        s.who=who; k=s.k=dict(KIEU[who],**({'nhip':nhip} if nhip else {})); g=np.random.default_rng(seed+7); s.S=k['cao']/1.80; M=None; X=9                # X = frames of a cross-fade
+    def __init__(s,who,plan,x0=0.,seed=0,start=0,arm=None,nhip=None,dau=None):
+        s.dau_=dau; s.who=who; k=s.k=dict(KIEU[who],**({'nhip':nhip} if nhip else {})); g=np.random.default_rng(seed+7); s.S=k['cao']/1.80; M=None; X=9                # X = frames of a cross-fade
         for p in plan:
             if p[0]=='chay':
                 need=int(p[1]*FPS); clips=[_res(TAKE['m'+t],k['nhip']) for t in k['takes']]; got=0; last=-1
@@ -41,22 +41,26 @@ class Nguoi:
                     m=B.copy(); f=1+.05*g.standard_normal(); m[:,IX['v']]*=1+.02*g.standard_normal(); n0=0 if M is None else len(M); M=m if M is None else _join(M,m,X); got+=len(M)-n0; last=j
                 M=M[:len(M)-(got-need)] if got>need else M
             else:
-                t,a,b,r=p; c=TAKE['m'+t]; c=_res(c[int(a*60):int(b*60) if b else None],r); 
-                if M is not None:
+                t,a,b,r=p; c=TAKE['m'+t]; w=a=='khop'                                                    # (take,'khop',seconds,tempo): from the moment of the take that follows best
+                if w: c=_res(c,r); i=int(_dist(M[-1-X//2],c[:max(1,len(c)-int(b*60)-X)]).argmin()); c=c[max(0,i-X//2):][:int(b*60)+X]
+                else: c=_res(c[int(a*60):int(b*60) if b else None],r)
+                if w: M=_join(M,c,X)
+                elif M is not None:
                     d=np.array([_dist(M[-1-X//2],c[:14])[i] for i in range(14)]); c=c[max(0,int(d.argmin())-X//2):]; s.mark=len(M); M=_join(M,c,12)
                 else: M=c
-                s.kick0=len(M)-len(c)
+                if t[:2] in('10','11'): s.kick0=len(M)-len(c)
         s.M=M.copy(); n=s.n=len(M); s.end=(n-1)/FPS; t=np.arange(n)/FPS; T={a:M[:,i].astype(float) for a,i in IX.items()}; run=np.clip(T['v']/3.5,0,1)
         slow=lambda per,am:am*(np.sin(2*np.pi*t/per+g.uniform(0,6))+.6*np.sin(2*np.pi*t/(per*.61)+g.uniform(0,6)))   # nobody repeats a stride exactly
         T['trunk']+=k['nga']*run+slow(1.9,1.2); T['head']=T['head']*.55+k['dau']*run+slow(1.4,1.6)
         for q in 'RL':
             m=np.convolve(np.pad(T[q+'T'],30,'edge'),np.ones(61)/61,'valid'); T[q+'T']=m+(T[q+'T']-m)*(1+(k['dui']-1)*run)
             for a in 'UO': m=np.convolve(np.pad(T[q+a],30,'edge'),np.ones(61)/61,'valid'); T[q+a]=m+(T[q+a]-m)*(k['tay']*(1+slow(1.7,.05)))
-        if getattr(s,'kick0',None) is not None and s.kick0<n-8 and plan[-1][0][:2] in ('10','11'):                    # a cross is hit harder than the recorded kick: a longer swing of the free leg and arms
+        if getattr(s,'kick0',None) is not None and s.kick0<n-8 :                    # a cross is hit harder than the recorded kick: a longer swing of the free leg and arms
             i=s.kick0+int(np.gradient(T['RS'])[s.kick0:].argmax()); w=np.exp(-(((t-i/FPS)/.26)**4)); 
             for a,m in (('RT',.45),('RS',.55),('LU',.6),('RU',.4)): T[a]=T[a]+(T[a]-T[a][i]*(a[1] in 'TS'))*m*w
         if 'mo' in k: 
             for q in 'RL': T[q+'O']=T[q+'U']+(T[q+'O']-T[q+'U'])*(1-(1-k['mo'])*run)                     # elbows more open while he runs
+        if s.dau_: T['head']+=np.interp(t,*zip(*s.dau_))
         if arm:                                                                                       # [(second, weight, upper arm, forearm)]: an arm he raises himself
             q,L=arm; ts=[a[0] for a in L]; w=np.interp(t,ts,[a[1] for a in L]); w=w*w*(3-2*w)
             for a,j in (('U',2),('O',3)): T[q+a]=T[q+a]*(1-w)+(np.interp(t,ts,[b[j] for b in L])+4*np.sin(9*t))*w
@@ -113,8 +117,10 @@ class Nguoi:
         def arm(U_,O_,q): a=T[q+'U']; e=float(np.clip(T[q+'O']-a,8,138)); p=sh_(q); put(O_,p+z*r2(UP[0] if q=='R' else UP[1],a),a+e); put(U_,p,a); return p
         def lg(q,th):
             h=o+z*(r2(J[q+'H'],-T['trunk']*.35)+np.array([(1 if q=='R' else -1)*160*np.sin(np.radians(T['ptw'])),0])); n=h+z*r2(THI,T[q+'T']); pv=P[q+'Sh'][1]; an=pv+(SHR if q=='R' else SHL); put(q+'Sh',n,T[q+'S'],pose=bend(pv,an,T[q+'A']-T[q+'S'])); put(th,h,T[q+'T']); return h
-        fl=14*np.sin(2*np.pi*2.9*t+hash(s.who)%7); hem=lambda A,B:(ss(-420,0,B)*fl,0*B)                 # the shirt tail
-        arm('LU','LF','L'); lg('L','thF'); L.part(); h=lg('R','th'); L.join(h,300); put('head',o+z*r2(J['neck'],g),-T['head']*.9); put('trunk',o,g,wx,hem); L.part(); h=arm('RU','RF','R'); L.join(h,215); L.ink()
+        fl=14*np.sin(2*np.pi*2.9*t+sum(map(ord,s.who))%7); hem=lambda A,B:(ss(-420,0,B)*fl,0*B)                 # the shirt tail
+        arm('LU','LF','L'); lg('L','thF'); L.part(); h=lg('R','th'); L.join(h,235); put('head',o+z*r2(J['neck'],g),-T['head']*.9); put('trunk',o,g,wx,hem); L.part(); h=arm('RU','RF','R'); L.join(h,215)
+        if 'ten' in P: put('ten',o,g,wx,hem)                                                          # the name on the back stays readable where the sleeve melts in
+        L.ink()
 def giong_nhau(L,t0=0,t1=None):
     """how alike two men move, the best match over half a second earlier or later: a copied movement gives 1.00, also when the copies start at different moments"""
     R=[]; K_=['RT','RS','LT','LS','RU','RO','LU','LO']; te=min([l.end for l in L]+([t1] if t1 else [])); tt=np.arange(t0,te,1/30); n=len(tt); Z=[np.stack([l._i(l.T[k],tt) for k in K_],1) for l in L]

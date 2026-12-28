@@ -31,7 +31,7 @@ def _tidy(a,y0):
 # ---------- the same man in the shirt of one match: name -> (sheet of, what changes)
 BIEN={'ronaldo-fulham-2006':'ronaldo-mu-7','rooney-fulham-2006':'rooney-mu-8','queudrue-fulham-4':'pearce-fulham-19'}
 for a_,b_ in BIEN.items(): SHEET[a_]=SHEET[b_]
-WHITE=(244,244,242); YB=380                                                      # height of the armband on the upper arm
+WHITE=(244,244,242); YB=466                                                      # height of the armband on the upper arm
 def _long(a,i,who):
     """long sleeve: skin and short cuff become shirt, white cuff at the wrist; black armband (match photos of 20 Aug 2006: Ronaldo left arm, Rooney right arm)"""
     h,w=a.shape[:2]; Y,X=np.mgrid[:h,:w]; d=_depth(a); red=np.array([206,30,38.]); o=a.copy(); y0,y1=dict([(2,(300,9999)),(4,(290,9999)),(3,(-1,560)),(5,(-1,600))])[i]; m=(Y>y0)&(Y<y1)&(d>17); f=np.clip((Y-y0)/70.,0,1)[...,None] if y0>0 else 1.
@@ -46,7 +46,7 @@ def _long(a,i,who):
 def _marks(a,band):
     """the league's sleeve badge and the black armband, put on last so that no clean-up of the joints eats them"""
     h,w=a.shape[:2]; o=a.copy(); X=np.where(a[270,:,3]>127)[0]; x_=int(X.mean())
-    if band: o[YB:YB+74,:,:3]=(24,24,28)
+    if band: o[YB:YB+64,:,:3]=(24,24,28)
     cv2.rectangle(o,(x_-34,232),(x_+34,312),(*WHITE,255),-1); cv2.circle(o,(x_,264),20,(28,36,92,255),-1,cv2.LINE_AA); cv2.line(o,(x_-24,298),(x_+24,298),(28,36,92,255),8); o[...,3]=a[...,3]; return o
 def _curls(a):
     """Ronaldo's hair of August 2006: dark wet curls down over the neck"""
@@ -74,6 +74,9 @@ def khau(who,marks=True):
     if who in('ronaldo-fulham-2006','rooney-fulham-2006'): fx=(lambda fx1:lambda i:_long(fx1(i),i,who) if i in(2,3,4,5) else fx1(i))(fx)
     if who=='queudrue-fulham-4': fx=(lambda fx1:lambda i:_name(fx1(i),'QUEUDRUE','4') if i==1 else fx1(i))(fx)
     O['RU']=ua(2,'RU',UP[0]); O['LU']=ua(4,'LU',UP[1])
+    if 'fulham' in who and who.split('-')[0] in('pearce','brown','queudrue'):       # the end of the short sleeve: one clean line
+        for k in('RU','LU'):
+            b=O[k]; c=b[...,:3].astype(int); sk=(c[...,0]-c[...,2]>35)&(c[...,0]>170)&(b[...,3]>127); yy=np.arange(b.shape[0])[:,None]; sk&=(yy>330)&(yy<600); xs=np.where(sk.sum(0)>40)[0]; e=np.polyval(np.polyfit(xs,[np.where(sk[:,x])[0].min() for x in xs],1),np.arange(b.shape[1]))-6; sh=(b[...,3]>0)&(yy>e-60)&(yy<e+40)&((lum(b)<150)|(np.abs(yy-e)<20)); b=_near(b,sh&(yy<e),2,(yy<e)&(lum(b)>200)&(c.max(2)-c.min(2)<30)&(b[...,3]>200)); b=_near(b,sh&(yy>=e),2,sk&(yy>e+20)); m=(np.abs(yy-e)<7)&(b[...,3]>0); b[...,:3][m]=INK; O[k]=b
     for i,k in ((3,'RF'),(5,'LF')): O[k]=_open(_smooth(fx(i),8,300),[(*pv[k],165)],[(*pv[k],120)])
     t=_open(_smooth(fx(6)),[(*pv['th'],330),(*(pv['th']+THI),185)]); O['th']=t; g=t.copy(); y=np.arange(t.shape[0])[:,None,None]; g[...,:3]=(t[...,:3]*(1-.14*ss(pv['th'][1]+60,pv['th'][1]+430,y))).astype('u1'); O['thF']=g
     for i,k in ((7,'RSh'),(8,'LSh')):
@@ -94,7 +97,10 @@ def khau(who,marks=True):
     ok=(a[int(py)-40,:,3]>127); hem=np.interp(col,col[ok],cv2.medianBlur(hem[ok].astype('f4')[None],5)[0]); hem=np.convolve(np.pad(hem,12,'edge'),np.ones(25)/25,'valid')
     st_=(Y>hem[None]+(26 if short.mean()>120 else 4))&(a[...,3]>0); a[...,:3][st_]=short.astype('u1')
     rnd=((X-px)/330)**2+((np.maximum(Y,py-60)-(py-60))/205)**2>1; a[rnd&(Y>py-60),3]=0; a[int(py)+150:,:,3]=0; O['trunk']=a
+    if shirt.mean()>150: m=(_depth(a)<22)&(a[...,3]>0)&(X<w/2)&(Y>480)&(Y<1010); a[...,:3][m]=INK                      # crumbs in the outline of the white shirt
     hd=fx(0); O['head']=hd
+    if 'anh' not in who:                                                           # the letters of the name on their own
+        b=O['trunk']; k=lum(b); m=((k<110) if 'fulham' in who and k[500:900,200:500].mean()>120 and shirt.mean()>150 else (b[...,1]>150))&(_depth(b)>24)&(Y>270)&(Y<480)&(X>14)&(X<640); n,lb,st,ce=cv2.connectedComponentsWithStats(m.astype('u1')); g=[q for q in range(1,n) if 900<st[q,4]<60000 and 60<st[q,3]<230 and st[q,1]>272]; e=b.copy(); e[...,3]=cv2.GaussianBlur(cv2.dilate(np.isin(lb,g).astype('u1')*255,np.ones((3,3))),(3,3),0); O['ten']=e; pv['ten']=pv['trunk']
     if who=='ronaldo-fulham-2006': O['head'],p_=_curls(hd); pv['head']=pv['head']+np.array([p_,0])
     if marks and who in('ronaldo-fulham-2006','rooney-fulham-2006'):
         for q in 'RL': O[q+'U']=_marks(O[q+'U'],(q=='L')==('ronaldo' in who))
@@ -102,7 +108,7 @@ def khau(who,marks=True):
     _S[who,marks]={k:(Sp(v),pv[k]) for k,v in O.items()}; return _S[who,marks]
 class To:
     """a clear sheet over the picture F where one man is put together"""
-    def __init__(s,F,x,y,z): s.F=F; s.z=z; H,W=F.shape[:2]; s.x0,s.x1=int(max(0,x-1500*z)),int(min(W,x+1500*z)); s.y0,s.y1=int(max(0,y-2300*z)),int(min(H,y+2100*z)); s.L=np.zeros((max(0,s.y1-s.y0),max(0,s.x1-s.x0),4),'u1')
+    def __init__(s,F,x,y,z): s.F=F; s.z=z; H,W=F.shape[:2]; s.x0,s.x1=int(max(0,x-2300*z)),int(min(W,x+2300*z)); s.y0,s.y1=int(max(0,y-2300*z)),int(min(H,y+2100*z)); s.L=np.zeros((max(0,s.y1-s.y0),max(0,s.x1-s.x0),4),'u1')
     def put(s,sp,sc,x,y,rot=0,pose=None,sx=1.):
         lv=0; x-=s.x0; y-=s.y0; H,W=s.L.shape[:2]
         while lv<3 and sc*(2**(lv+1))<=1.02: lv+=1
