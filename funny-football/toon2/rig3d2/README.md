@@ -26,3 +26,11 @@ Everything runs from `/root/w/r3`, downloads in `/root/w/dl`, face drawings as `
 - The shirt must not take weights from the thighs, and is pushed outside the shorts after the simulation.
 - Eyeballs use the smaller extent of the eye socket; the largest one bulges through the lids.
 - Crowd instances hang upside down if their little faces point down.
+
+## State (28 Dec 2026): paused by the owner, "tính sau"
+The scene is ready to render; only the final frames are missing. Cloth, textures, code and sound are packed in the project folder:
+`ronaldo-nhay-mat/thu-3d/canh-3d.tar`. Unpack to /root/w/r3, clone the three free repositories into /root/w/dl, then do steps 3 and 4
+(`snd.py` needs `funny-football/khung/audio/lib.py` from branch claude/project-thread-yt28oz in /root/w/au). `film.py` skips frames already in its output folder.
+
+Why slow: 213 frames at 1080x1920, traced on 4 CPU cores with no graphics card, about 40 s a frame in each of two processes; 21,500 fans and blur cost the most.
+Faster, not yet tried for the whole scene: 720x1280 (small tests suggest well under half the time) and enlarge; render the stand once per camera move or thin the crowd; keep scenes to 3-4 s.
