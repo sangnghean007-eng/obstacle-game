@@ -64,6 +64,13 @@ def _rooney(a):
     for i in range(0,len(ct),7):
         x,y=ct[i]; v=ct[i]-M; v=v/np.hypot(*v); t=np.array([-v[1],v[0]]); L=g.uniform(9,21); e=ct[i]+v*L+t*g.uniform(-4,14); cv2.fillPoly(top,[np.int32([ct[i]-t*13-v*14,e,ct[i]+t*13-v*14])],255)
     ol=cv2.dilate(top,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19))); o=np.zeros_like(a); o[ol>0]=(*INK,255); o[top>0]=(*q.astype(int),255); inside=(top>0)&(Y<p+330); f=a[...,3:]/255.; o=(np.dstack([a[...,:3]*f+o[...,:3]*(1-f),np.maximum(a[...,3],o[...,3])])).astype('u1'); o[...,:3][inside&(lum(o)<48)]=q.astype('u1'); return o,p
+MIENG={'rooney-fulham-2006':(394,431,434),'rooney-mu-8':(350,387,390),'brown-fulham':(344,410,386),'pearce-fulham-19':(344,410,386),'queudrue-fulham-4':(344,410,386)}   # corner of the mouth, its line, the lips
+def _mieng(a,o,m):
+    """the same face breathing hard: the jaw swings down o (0..1) and back, the mouth opens (dark, upper teeth), the cheek stretches softly"""
+    xc,ym,xl=m; h,w=a.shape[:2]; a=cv2.copyMakeBorder(a,0,60,0,0,cv2.BORDER_CONSTANT,value=0); Y,X=np.mgrid[:h+60,:w].astype('f4'); jx=ss(xc-95,xl,X)*(X>xc-95); D=46*o*jx; front=X>=xc
+    neck=1-ss(xc-60,xc-120,X)*0; vy=np.where(front,D,D*ss(ym-60,ym+60,Y)); low=Y-vy>=ym; U=X+10*o*jx*np.where(front,low,ss(ym-60,ym+40,Y)); src=np.where(front&~low,np.minimum(Y,ym),Y-vy); b=cv2.remap(a,U,src.astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=0)
+    d=lambda x:46*o*float(ss(xc-95,xl,x)); P=np.array([(xc,ym+d(xc)*.5),(xc+12,ym-3),(xl-2,ym-5),(xl-4,ym+4),(xl-12,ym+d(xl)*.55),(xl-10*o-2,ym+d(xl)-2),(xc+14,ym+d(xc+14)+3)],float)
+    gap=(front&(Y>=ym)&(Y<ym+D+1)); b[gap]=0; pt=np.int32(P*16); cv2.fillPoly(b,[pt],(92,22,26,255),cv2.LINE_AA,4); t=np.array([(xc+14,ym-2),(xl-6,ym-3),(xl-8,ym+3+10*o),(xc+16,ym+2+6*o)]); cv2.fillPoly(b,[np.int32(t*16)],(250,248,240,255),cv2.LINE_AA,4); hole=(b[...,3]<128)&gap&(X<xl-14); b[hole]=(92,22,26,255); cv2.polylines(b,[pt],True,(17,15,19,255),7,cv2.LINE_AA,4); return b
 def _name(a,name,num):
     from PIL import Image,ImageDraw,ImageFont
     h,w=a.shape[:2]; Y,X=np.mgrid[:h,:w]; k=lum(a); m=(Y>290)&(Y<960)&(X>70)&(X<700)&(k<200)&~((X>640)&(Y<420)); dp=_depth(a); nn,lb,st_,_c=cv2.connectedComponentsWithStats((m&(dp>14)).astype('u1')); ok=[q for q in range(1,nn) if st_[q,4]>900 and (dp[lb==q].min()>26 or (130<_c[q][0]<600 and 470<_c[q][1]<930))]; m=np.isin(lb,ok); m=cv2.dilate(m.astype('u1'),np.ones((13,13)))>0; m&=(_depth(a)>24); a=a.copy(); a[...,:3][m]=(252,252,253); im=Image.new('L',(w,h),0); F_='/usr/share/fonts/truetype/crosextra/Carlito-Bold.ttf'; f=ImageFont.truetype(F_,int(165*min(1,5.5/len(name)))); cx,R0=350,760; adv=[f.getlength(c)+4 for c in name]; a0=-sum(adv)/2
@@ -114,6 +121,8 @@ def khau(who,marks=True):
         b=O['trunk']; k=lum(b); m=((k<110) if 'fulham' in who and k[500:900,200:500].mean()>120 and shirt.mean()>150 else (b[...,1]>150))&(_depth(b)>24)&(Y>270)&(Y<480)&(X>14)&(X<640); n,lb,st,ce=cv2.connectedComponentsWithStats(m.astype('u1')); g=[q for q in range(1,n) if 900<st[q,4]<60000 and 60<st[q,3]<230 and st[q,1]>272]; e=b.copy(); e[...,3]=cv2.GaussianBlur(cv2.dilate(np.isin(lb,g).astype('u1')*255,np.ones((3,3))),(3,3),0); O['ten']=e; pv['ten']=pv['trunk']
     if who=='rooney-fulham-2006': O['head'],p_=_rooney(hd); pv['head']=pv['head']+np.array([p_,p_])
     if who=='ronaldo-fulham-2006': O['head'],p_=_curls(hd); pv['head']=pv['head']+np.array([p_,0])
+    if who in MIENG:
+        for q in range(1,6): O[f'mo{q}']=_mieng(O['head'],q/5,MIENG[who]); pv[f'mo{q}']=pv['head']
     if who.split('-')[0] in('pearce','brown','queudrue'):                              # the back of the head, for the moment he turns it: the back half twice
         a=O['head']; h,w=a.shape[:2]; cx=205; b=np.zeros((h,2*cx,4),'u1'); b[:,:cx]=a[:,:cx]; b[:,cx:]=a[:,:cx][:,::-1]; O['gay']=b; pv['gay']=np.array([cx,pv['head'][1]])
     if marks and who in('ronaldo-fulham-2006','rooney-fulham-2006'):

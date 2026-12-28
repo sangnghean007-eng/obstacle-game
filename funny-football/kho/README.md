@@ -43,3 +43,14 @@ Example: `pha-chay.py` (tracking camera, scrolling pitch, dribble, cross, volley
 - `tran-fulham.py`: bàn của Ronaldo trong trận MU 5-1 Fulham 2006 theo hồ sơ ảnh thật (`muc-luc/tran-fulham-ban-6.mp4`). `python3 tran-fulham.py ra.jpg 40 100` xem vài khung, `... ra.mp4` dựng phim (khoảng 70 giây). Tiếng: `tieng/tieng-tran.py`.
 - `ma/thu_mon.py`: thủ môn nhìn từ trước, một hình vẽ duy nhất uốn theo khung xương, đổi dáng liền mạch từ đứng, bay tới nằm, không nhảy hình. Bảng dáng là `KP` trong `tran-fulham.py`.
 - `Nguoi(..., nhin=...)`: đầu ngoái và mắt theo bóng (hàm `look` trong `tran-fulham.py`); `lung`, `dau`, `arm` để khom lưng, cúi đầu, vung tay sau bàn thắng. Không ai được giữ nguyên một dáng.
+
+## Chuyển động lấy từ video thật (dokhop/)
+- `pip install onnxruntime scipy; python3 dokhop/do.py --tai` một lần cho mỗi máy (tải 150 MB).
+- `python3 dokhop/do.py clip.mp4 do.npz <giây bắt đầu> <số giây>`: dò mọi cầu thủ trên cỏ, 26 khớp mỗi người, khử chuyển động máy quay. Khoảng 35 giây máy cho 1 giây phim 720p.
+- `python3 dokhop/lai.py do.npz`: liệt kê từng người, tốc độ m/s. `python3 dokhop/xem.py do.npz x.jpg 40`: vẽ khớp lên khung 40 để biết số của từng người.
+- `python3 dokhop/lai.py do.npz 13 nguoi13.npz`, rồi trong cảnh: `Nguoi('brown-fulham',[('phim','nguoi13.npz')])`. `dokhop/so.py`: hình thật trên, nhân vật dưới.
+- Đúng nhất khi cầu thủ chạy ngang màn hình (ngang > .8) và cao trên 70 điểm ảnh. Chưa có: đường bóng, người chạy thẳng về máy quay, người bị che lâu.
+- Video thật chỉ dùng để đo, không bao giờ đưa vào phim.
+
+## Bứt tốc
+`('toc', giây)` trong nguoi.py: nước rút theo số đo thật (nguồn ghi trong file). Mẫu: bung-toc.py. Từ 28/12, 1 mét = 1904 đơn vị vẽ (nhân vật cao đúng 1,80 m); trước đó người bị vẽ to gấp rưỡi nên chạy trông chậm. tran-fulham.py bản 6 còn theo cỡ cũ, phải dựng lại.

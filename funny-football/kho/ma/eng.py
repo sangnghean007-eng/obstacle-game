@@ -5,7 +5,7 @@ class Sp:
     """premultiplied RGBA sprite with mips; ox,oy = where the anchor (0,0 of a shared frame) sits"""
     def __init__(s,a,o=(0,0)):
         a=a.astype('u2'); a[...,:3]=a[...,:3]*a[...,3:]//255; a=np.pad(a.astype('u1'),((3,3),(3,3),(0,0))) ; s.o=np.array(o,float)-3; s.m=[a]
-        for _ in range(3): s.m.append(cv2.pyrDown(s.m[-1]) if min(s.m[-1].shape[:2])>60 else s.m[-1])
+        for _ in range(3): s.m.append(cv2.pyrDown(s.m[-1]))
 def load(n,o=None):
     a=cv2.imread(f'cut/{n}.png',-1)[...,[2,1,0,3]]; return a,(np.load(f'cut/{n}.npy') if o is None else o)
 def draw(F,sp,sc,x,y,rot=0,pose=None,sx=1.,dark=1.):
