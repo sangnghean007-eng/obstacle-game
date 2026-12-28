@@ -175,7 +175,7 @@ class Nguoi:
                 B=L.L; L.L=np.zeros_like(B); put('ten',o,g,tx,hem); N=L.L; L.L=B; c=P['trunk'][0].m[2]; q=c[c.shape[0]//2-20:c.shape[0]//2+60,20:60].reshape(-1,4); q=q[q[:,3]>250][:,:3]; f=np.median(q,0) if len(q) else np.array([200,30,38])
                 yx=np.where(N[...,3]>0)
                 if len(yx[0]):
-                    y0,y1,x0,x1=yx[0].min(),yx[0].max()+1,yx[1].min(),yx[1].max()+1; b=B[y0:y1,x0:x1]; n=N[y0:y1,x0:x1]; Y_,X_=np.ogrid[y0:y1,x0:x1]; d=np.hypot(X_+L.x0-h[0],Y_+L.y0-h[1])/z; r=215-85*float(ss(3,-9,T['tw'])); ok=(np.abs(b[...,:3].astype(int)-f).sum(-1)<120)&(d<r*1.25)
+                    y0,y1,x0,x1=yx[0].min(),yx[0].max()+1,yx[1].min(),yx[1].max()+1; b=B[y0:y1,x0:x1]; n=N[y0:y1,x0:x1]; Y_,X_=np.ogrid[y0:y1,x0:x1]; d=np.hypot(X_+L.x0-h[0],Y_+L.y0-h[1])/z; r=215-85*float(ss(3,-9,T['tw'])); ok=(np.abs(b[...,:3].astype(int)-f).sum(-1)<120)&(d<r*1.25*float(ss(-62,-44,T['RU'])))
                     ok=cv2.GaussianBlur(cv2.morphologyEx(ok.astype('u1'),cv2.MORPH_OPEN,np.ones((3,3),'u1')).astype('f4'),(3,3),0)[...,None]; b[:]=np.clip(n*ok+b*(1-ok*n[...,3:]/255.),0,255).astype('u1')                                                          # the name on the back stays readable where the sleeve melts in
         L.ink()
 def giong_nhau(L,t0=0,t1=None):
