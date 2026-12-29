@@ -125,8 +125,13 @@ def ve_ron(F,t):
         n,q,J=khop_ron(t); O=ron_at(t)+np.array([troi(t,1.),0]);  h=max(0,(GY-O[1])/PPM-.25); bongdo(F,O[0]-10,GY+6,170+60*h,26,.60*np.exp(-h*.55)); bong_chan(F,J,O,S0,GY+4); RO[n].ve(F,J,O,S0*q); return
     hx=CX+110; im,a,o=L['K7']; p=t-3.3; br=np.sin(t*5.2); rot=ek(p,((0,-9),(.22,3),(.4,0),(.8,1.5)))+.8*br; bongdo(F,hx+30,2196,340,36,.72); sh=6*np.sin(t*1.9*6.283); dat(F,im,a,o,1.12,HIP['K7'],(hx,2096+ek(p,((0,-14),(.2,6),(.35,0),(1,0)))),xoay('K7',rot,lambda u,v:quay(u,v,(1425*f,540*f),sh*.5+ek(p,((0,8),(.35,-3),(.8,2))),st(560*f,500*f,v))))
 CX=float(PR[-1,0])
+def nga_koul(t,J):
+    """ngả người ra sau né giày (1,85-2,40): xoay nửa trên quanh hông, chân giữ nguyên"""
+    g=np.deg2rad(ek(t,((0,0),(1.80,0),(2.05,16),(2.14,16),(2.40,0),(9,0))))
+    if abs(g)<1e-4: return J
+    R=np.array([[np.cos(g),-np.sin(g)],[np.sin(g),np.cos(g)]]); return {k:(R@v if k in('co_','dau') or k[1:] in('v','k','t') else v) for k,v in J.items()}
 def ve_koul(F,t): 
-    O=tai(PK,t)+np.array([troi(t,1.)+(1500 if t>3.3 else 0),0]); J=kh_koul(t); bongdo(F,O[0],2146,190,22,.6); bong_chan(F,J,O,SK,2144); KO.ve(F,J,O,SK)
+    O=tai(PK,t)+np.array([troi(t,1.)+(1500 if t>3.3 else 0),0]); J=nga_koul(t,kh_koul(t)); bongdo(F,O[0],2146,190,22,.6); bong_chan(F,J,O,SK,2144); KO.ve(F,J,O,SK)
 def ve_bou(F,t):
     O=tai(PB,t)+np.array([troi(t,PG),0]); b=bong(t); g=float(np.clip(((b[0]-O[0])/330) if b else 1.6,-2.2,2.2)); BO.bo=BO.mat[int(round((g+2.2)/4.4*6))]; J=BO.khop(g_bou(t),SB); bong_chan(F,J,O,.62,2014,55); BO.ve(F,J,O,SB)
 def dong2(w,t,k=None):

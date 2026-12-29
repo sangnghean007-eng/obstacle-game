@@ -1,0 +1,108 @@
+{
+ "phim": "moc-bong-ban8.mp4",
+ "ma": "2f657721363333c348bae2b5e9c03e6e",
+ "canh": [
+  {
+   "tu": 0,
+   "den": 2.7,
+   "nguoi": [
+    {
+     "ten": "Ronaldo",
+     "lam": "chạy, khuỵu, móc bóng, ngã",
+     "nguon": "mocap",
+     "ly_do": "Mixamo Running_4 rồi Scissor_Kick (diễn viên, không phải Ronaldo); nối 1,34-1,56 và độ lệch tay trái là ước chừng"
+    },
+    {
+     "ten": "Koulibaly",
+     "lam": "chạy lùi kèm, giơ tay né",
+     "nguon": "mocap",
+     "ly_do": "Mixamo Run_Backward_3 rồi Reaction; nối 1,32-1,58, tay xa, hướng đầu, độ ngả 1,8-2,4 là ước chừng"
+    },
+    {
+     "ten": "Đồng đội",
+     "lam": "đi lên ngước theo bóng",
+     "nguon": "mocap",
+     "ly_do": "Mixamo Walking; hướng đầu là ước chừng"
+    },
+    {
+     "ten": "Bounou",
+     "lam": "nhún chờ rồi bước ngang",
+     "nguon": "mocap",
+     "ly_do": "Mixamo Goalkeeper_Idle_2, Goalkeeper_Sidestep_2"
+    }
+   ]
+  },
+  {
+   "tu": 2.7,
+   "den": 3.36,
+   "nguoi": [
+    {
+     "ten": "Bounou",
+     "lam": "cận mặt, nhìn bóng dội cột",
+     "nguon": "chưa có nguồn",
+     "ly_do": "cận mặt, không thấy chân; vẽ tay"
+    }
+   ]
+  },
+  {
+   "tu": 3.36,
+   "den": 3.8,
+   "nguoi": [
+    {
+     "ten": "Ronaldo",
+     "lam": "ngồi ôm đầu",
+     "nguon": "chưa có nguồn",
+     "ly_do": "tư thế ngồi yên nửa giây, vẽ tay theo tranh"
+    },
+    {
+     "ten": "Đồng đội",
+     "lam": "đưa tay ôm đầu",
+     "nguon": "mocap",
+     "ly_do": "Mixamo Agony; chỗ đặt tay ước chừng"
+    },
+    {
+     "ten": "Bounou",
+     "lam": "đứng chờ",
+     "nguon": "mocap",
+     "ly_do": "Mixamo Goalkeeper_Idle_2"
+    }
+   ]
+  },
+  {
+   "tu": 3.8,
+   "den": 4.43,
+   "nguoi": [
+    {
+     "ten": "cờ góc",
+     "lam": "cờ việt vị phất",
+     "nguon": "chưa có nguồn",
+     "ly_do": "đồ vật, không có người"
+    }
+   ]
+  },
+  {
+   "tu": 4.43,
+   "den": 5.1,
+   "nguoi": [
+    {
+     "ten": "Ronaldo",
+     "lam": "ngồi ôm đầu, thở",
+     "nguon": "chưa có nguồn",
+     "ly_do": "tư thế ngồi, vẽ tay theo tranh"
+    }
+   ]
+  },
+  {
+   "tu": 5.1,
+   "den": 6.9,
+   "nguoi": [
+    {
+     "ten": "Bounou",
+     "lam": "cận nửa người, liếc cột",
+     "nguon": "chưa có nguồn",
+     "ly_do": "không di chuyển chân; sẽ cắt trong phim"
+    }
+   ]
+  }
+ ]
+}
