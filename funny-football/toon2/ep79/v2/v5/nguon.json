@@ -1,0 +1,120 @@
+{
+ "phim": "moc-bong-ban14.mp4",
+ "ma": "av:11635834e16cd5755e6612b46b2052a9",
+ "canh": [
+  {
+   "tu": 0,
+   "den": 0.8,
+   "nguoi": [
+    {
+     "ten": "bóng",
+     "lam": "quả tạt bay",
+     "nguon": "chưa có nguồn",
+     "ly_do": "đồ vật, không có người; đường bay ước chừng"
+    }
+   ]
+  },
+  {
+   "tu": 0.8,
+   "den": 2.7,
+   "nguoi": [
+    {
+     "ten": "Ronaldo",
+     "lam": "chạy hai bước, đặt chân trụ, móc bóng, ngã",
+     "nguon": "mocap",
+     "ly_do": "Tranh liền cả người, uốn nhẹ. Nhịp bật, chạm bóng, tiếp đất theo Mixamo Scissor_Kick (diễn viên, không phải Ronaldo); hông trên không theo rơi tự do; thứ tự dáng chạy và góc tay là ước chừng"
+    },
+    {
+     "ten": "Koulibaly",
+     "lam": "đứng đón, ngả người né, che mặt",
+     "nguon": "chưa có nguồn",
+     "ly_do": "Tranh liền cả người, uốn nhẹ. bàn chân đứng yên, độ ngả và quay đầu theo bóng là ước chừng"
+    },
+    {
+     "ten": "Đồng đội",
+     "lam": "chắp tay, ngước theo bóng",
+     "nguon": "chưa có nguồn",
+     "ly_do": "Tranh liền cả người, uốn nhẹ. đứng tại chỗ, đổi trọng tâm ước chừng"
+    },
+    {
+     "ten": "Bounou",
+     "lam": "nhún chờ rồi bước sang trái",
+     "nguon": "chưa có nguồn",
+     "ly_do": "Tranh liền cả người, uốn nhẹ. nhịp nhún theo số đo cũ Goalkeeper_Idle_2, độ lớn ước chừng"
+    }
+   ]
+  },
+  {
+   "tu": 2.7,
+   "den": 3.36,
+   "nguoi": [
+    {
+     "ten": "Bounou",
+     "lam": "cận mặt, nhìn bóng dội cột",
+     "nguon": "chưa có nguồn",
+     "ly_do": "cận mặt, không thấy chân; vẽ tay"
+    }
+   ]
+  },
+  {
+   "tu": 3.36,
+   "den": 3.8,
+   "nguoi": [
+    {
+     "ten": "Ronaldo",
+     "lam": "ngồi ôm đầu",
+     "nguon": "chưa có nguồn",
+     "ly_do": "tư thế ngồi yên nửa giây, vẽ tay theo tranh"
+    },
+    {
+     "ten": "Đồng đội",
+     "lam": "đứng chắp tay, mặt nhăn",
+     "nguon": "chưa có nguồn",
+     "ly_do": "Tranh liền cả người, uốn nhẹ. đứng tại chỗ, ước chừng"
+    },
+    {
+     "ten": "Bounou",
+     "lam": "đứng chờ",
+     "nguon": "chưa có nguồn",
+     "ly_do": "Tranh liền cả người, uốn nhẹ. đứng tại chỗ, ước chừng"
+    }
+   ]
+  },
+  {
+   "tu": 3.8,
+   "den": 4.43,
+   "nguoi": [
+    {
+     "ten": "cờ góc",
+     "lam": "cờ việt vị phất",
+     "nguon": "chưa có nguồn",
+     "ly_do": "đồ vật, không có người"
+    }
+   ]
+  },
+  {
+   "tu": 4.43,
+   "den": 5.1,
+   "nguoi": [
+    {
+     "ten": "Ronaldo",
+     "lam": "ngồi ôm đầu, thở",
+     "nguon": "chưa có nguồn",
+     "ly_do": "tư thế ngồi, vẽ tay theo tranh"
+    }
+   ]
+  },
+  {
+   "tu": 5.1,
+   "den": 6.9,
+   "nguoi": [
+    {
+     "ten": "Bounou",
+     "lam": "cận nửa người, liếc cột",
+     "nguon": "chưa có nguồn",
+     "ly_do": "không di chuyển chân; sẽ cắt trong phim"
+    }
+   ]
+  }
+ ]
+}
