@@ -1,0 +1,72 @@
+{
+ "phim": "mo-dau-ban5.mp4",
+ "ma": "av:8ca0488d185b91e301ec395f95560118",
+ "canh": [
+  {
+   "tu": 0,
+   "den": 2.3,
+   "nguoi": [
+    {
+     "ten": "Ronaldo",
+     "lam": "đứng chờ, đổi chân, nhấc chân",
+     "nguon": "mocap",
+     "ly_do": "Mixamo Offensive_Idle cho hông và bàn chân, bề ngang thu nhỏ (0,76 0,50 0,18); mặt, tay, đầu, khuỵu gối, đưa tay ôm đầu là ước chừng"
+    },
+    {
+     "ten": "Đồng đội 2",
+     "lam": "đứng chờ, đổi chân, nhấc chân",
+     "nguon": "mocap",
+     "ly_do": "Mixamo Offensive_Idle cho hông và bàn chân, bề ngang thu nhỏ (0,76 0,50 0,18); mặt, tay, đầu, khuỵu gối, đưa tay ôm đầu là ước chừng"
+    },
+    {
+     "ten": "Đồng đội",
+     "lam": "đứng chờ, đổi chân, nhấc chân",
+     "nguon": "mocap",
+     "ly_do": "Mixamo Offensive_Idle cho hông và bàn chân, bề ngang thu nhỏ (0,76 0,50 0,18); mặt, tay, đầu, khuỵu gối, đưa tay ôm đầu là ước chừng"
+    },
+    {
+     "ten": "Số 19",
+     "lam": "đi bộ tới chấm",
+     "nguon": "mocap",
+     "ly_do": "Mixamo Standard_Walk chiếu phối cảnh"
+    },
+    {
+     "ten": "Bounou nhỏ ở khung thành",
+     "lam": "đứng chờ rất xa",
+     "nguon": "chưa có nguồn",
+     "ly_do": "cao chừng 90 điểm ảnh, hình nền"
+    }
+   ]
+  },
+  {
+   "tu": 2.3,
+   "den": 4.72,
+   "nguoi": [
+    {
+     "ten": "Bounou",
+     "lam": "nhún, bước ngang hai bên, vỗ găng",
+     "nguon": "mocap",
+     "ly_do": "Mixamo Goalkeeper_Idle_2, Sidestep_2, Idle, Sidestep; vỗ găng là ước chừng"
+    }
+   ]
+  },
+  {
+   "tu": 4.72,
+   "den": 6.45,
+   "nguoi": [
+    {
+     "ten": "Ronaldo",
+     "lam": "cận mặt",
+     "nguon": "chưa có nguồn",
+     "ly_do": "cận mặt, không thấy chân"
+    },
+    {
+     "ten": "Đồng đội 2",
+     "lam": "cận mặt, răng va",
+     "nguon": "chưa có nguồn",
+     "ly_do": "cận mặt, không thấy chân"
+    }
+   ]
+  }
+ ]
+}

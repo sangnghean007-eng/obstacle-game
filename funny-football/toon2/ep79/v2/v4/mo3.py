@@ -1,0 +1,215 @@
+"""khung mở bản 5: chân và hông của ba người, bước đi của số 19, thủ môn theo số đo người thật"""
+import sys,subprocess
+from multiprocessing import Pool
+from ch import *
+from ghep1 import GX,GY,bong
+from chu import ghi,W_,Y_
+from xuong import Do,Khuc,tron,MX; from ron import bo_bounou; from thu3 import mm
+C1,C2,T=2.30,4.72,6.45
+N=cv2.imread('/tmp/v4/nen1.png'); LR,LM,LP,L9,LB,LO,LBa=[lop(n) for n in ('R','M','P','19','B','O','ball')]
+BG=(1-.62*bong()[...,None]).astype('f4'); rg=np.random.default_rng(3)
+dots=[(int(x),int(y),float(p)) for x,y,p in zip(rg.integers(0,1440,240),rg.integers(900,1390,240),rg.random(240)*6.28)]
+def nen(F,t,z,c=(720,1200)):
+    """nền có khán giả lấp lánh; z phóng, về khung 1080"""
+    A=np.float32([[.75*z,0,.75*c[0]*(1-z)],[0,.75*z,.75*c[1]*(1-z)]]); return cv2.warpAffine(F,A,(W,H),flags=cv2.INTER_AREA if z<1.2 else cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+def dan(I,t):
+    I=I.copy()
+    for x,y,p in dots:
+        k=np.sin(t*7+p)
+        if k>.55: cv2.circle(I,(x,y+int(3*np.sin(t*9+p))),3,(200,170,130) if p<4.5 else (110,190,230),-1,cv2.LINE_AA)
+    for i in range(3):
+        j=(int(t*5)*7+i*31)%240; x,y,p=dots[j]
+        if (t*5)%1<.35 and y<1230: cv2.circle(I,(x,y),5,(255,250,240),-1,cv2.LINE_AA)
+    return I
+def den(F,t):
+    k=.05*np.sin(t*2.3); b=cv2.resize(np.maximum(F-215,0),(W//8,H//8),interpolation=cv2.INTER_AREA); b=cv2.resize(cv2.GaussianBlur(b,(0,0),7),(W,H)); return F+b*(1.2+k*6)*np.array([1.2,1.,.85])
+# ---- chân ba người: đùi, ống, giày cắt rời; hông và bàn chân lệch theo số đo Offensive_Idle (nhìn thẳng)
+OI=np.load(MX+'Offensive_Idle.npz'); ON=[str(x).split(':')[1] for x in OI['N']]; OP=OI['P'].astype(float); oi=lambda k,f:OP[int(f)%318,ON.index(k)]*(1-f%1)+OP[(int(f)+1)%318,ON.index(k)]*(f%1)
+class Chan:
+    def __init__(s,lop_,h0,h1,giua,goi,co,f0,nhip,rong=.45,lech=0.):
+        im,a,o=lop_; ox,oy=int(o[0]),int(o[1]); s.o=o; s.rong=rong; s.lech=lech/700./rong; s.f0=f0; s.nhip=nhip; s.goi=goi; s.co=co; s.h0=h0; big=im.copy(); al=a.copy(); y0,y1=h0-120,h1; S0=im[h0-oy:h1-oy]; A0=a[h0-oy:h1-oy]
+        big[y0-oy:y1-oy]=cv2.resize(S0,(S0.shape[1],y1-y0),interpolation=cv2.INTER_CUBIC); al[y0-oy:y1-oy]=cv2.resize(A0,(S0.shape[1],y1-y0)); D=(big,al,o); P=(im,a,o); s.p={}
+        gx=lambda y:float(np.interp(y,[q[1] for q in giua],[q[0] for q in giua])); ys=lambda a_,b_:[y for y in range(a_,b_,12)]+[b_]
+        for c in 'PT':
+            X0,X1=(ox-5,None) if c=='P' else (None,ox+a.shape[1]+5); K,C=goi[c],co[c]
+            def pol(a_,b_):
+                m=[(gx(y),y) for y in ys(a_,b_)]; x=X0 if c=='P' else X1; return m+[(x,b_),(x,a_)]
+            s.p[c]=dict(dui=Khuc(D,(K[0],K[1]-150),K,[(x+(14 if c=='P' else -14)*(y<h0-20)*0,y) for x,y in pol(h0-14,K[1]+14)]),cang=Khuc(P,K,C,pol(h1-4,C[1]+6)),giay=Khuc(P,C,(C[0],C[1]+80),pol(C[1]-10,2110)))
+        s.L1=150.; s.ong={}; s.giua=giua[1][0]; s.up=a*np.clip((h0+3-np.arange(oy,oy+a.shape[0]))/3.,0,1)[:,None]                      # phần trên: áo quần, đầu, tay
+    def tt(s,t):
+        f=s.f0+t*30*s.nhip; k=700.; kx=k*s.rong; b=np.mean([oi('Hips',q)[0]-oi('Hips',0)[0] for q in range(int(s.f0),int(s.f0+70*s.nhip),5)])-s.lech; R=dict(hong=((oi('Hips',f)[0]-oi('Hips',0)[0]-b)*kx,-(oi('Hips',f)[2]-oi('Hips',0)[2])*k))
+        for c,n in(('P','Right'),('T','Left')): R[c]=((oi(n+'Foot',f)[0]-oi(n+'Foot',0)[0]-b)*kx,-max(0,oi(n+'Foot',f)[2]-.112)*k*.8)
+        return R
+    def quan(s,u,v,d):
+        """ống quần đi theo đùi"""
+        w=st(s.h0-150,s.h0,v); q=st(s.giua-25,s.giua+25,u); return d[0]-w*(s.ong['T']*q+s.ong['P']*(1-q)),d[1]
+    def ve(s,F,t,S,at,nhun=0.):
+        """at(x,y): điểm nguồn -> điểm hình"""
+        R=s.tt(t); hx,hy=R['hong']; hy=hy+nhun
+        for c in 'PT':
+            fx,fy=R[c]; q=np.array(at(s.co[c][0]+fx,2045 if c=='T' else 2010)); e=np.zeros(F.shape[:2],'f4'); n=float(np.exp(fy/60)); cv2.ellipse(e,(int(q[0]-20*S),int(q[1])),(int(78*S),int(13*S)),0,0,360,.62*n,-1,cv2.LINE_AA); x0,x1,y0,y1=int(q[0]-130*S),int(q[0]+110*S),int(q[1]-45*S),int(q[1]+45*S); x0,y0=max(x0,0),max(y0,0); F[y0:y1,x0:x1]*=1-cv2.GaussianBlur(e[y0:y1,x0:x1],(0,0),7*S)[...,None]
+        for c in 'PT':
+            fx,fy=R[c]; K,C=np.array(s.goi[c],float),np.array(s.co[c],float); H_=np.array([K[0]+hx,K[1]-s.L1+hy]); A=C+np.array([fx,fy]); l1,l2=s.L1,np.hypot(*(C-K)); d=A-H_; q=np.hypot(*d); mx=l1+l2-.5
+            d0=C-np.array([K[0],K[1]-s.L1]); q0=np.hypot(*d0); u=d/q
+            if q<mx-1: g=min(q,mx); co_=(l1*l1+g*g-l2*l2)/(2*l1*g); sn=np.sqrt(max(0,1-co_*co_)); n=np.array([-u[1],u[0]]); ben=1 if c=='P' else -1; n=n if n[0]*ben<0 else -n; w=.22 if nhun<1 else .22+.12*min(1,nhun/60); G_=H_+u*l1*co_+n*l1*sn*w       # gối gập về phía trước nên nhìn thẳng chỉ lệch ít
+            else: G_=H_+u*q*l1/(l1+l2)
+            s.ong[c]=float((G_-H_)[0])*.92
+            r=np.deg2rad(fy*.16*(1 if c=='P' else -1)); toe=A+np.array([-np.sin(r),np.cos(r)])*80; p=s.p[c]; Z=lambda v:np.array(at(*v)); p['dui'].ve(F,Z(H_-np.array([10. if c=='T' else -10.,0])),Z(G_),S); p['giay'].ve(F,Z(A),Z(toe),S); p['cang'].ve(F,Z(G_),Z(A),S)
+        return hx,hy
+from ron import bo_dong,bo_dong2
+_DG=bo_dong(dict(P=LP)); D2=bo_dong2(dict(P=LP),_DG)
+def tay_P(F,t,S,O,hx,w):
+    """thân đã vá áo + hai tay rời; w: 0 chắp trước ngực, 1 ôm đầu (chỗ đặt tay ước chừng)"""
+    lac=3.2*np.sin(t*2.6); J=D2.khop(dict(than=np.array([.02,-1.]),dau=np.array([-.14,-.99]),**{a+b:np.array([0,1.]) for a in'TP' for b in('dui','cang','ban','tay','khuyu')}),S,dict(than=lac,dau=-6*w+5*np.sin(t*5.2)))
+    e=J['co_']/np.hypot(*J['co_']); a=np.array([-e[1],e[0]]); hd=J['dau']-J['co_']; k=S
+    p1,p2=float(ss(0,.5,w)),float(ss(.5,1,w)); l1,l2=(205-35*p1)*k,(262-27*p1)*k
+    for s_,x in (('T',1),('P',-1)):
+        v=J[s_+'v']; o_=a*x; dn=-e; po=lambda q:(np.hypot(*q),np.degrees(np.arctan2(q@dn,q@o_)))
+        r1,f1=po(J['co_']+(a*(-58+x*7)-e*14)*k-v); f1=f1%360 if s_=='T' or f1<0 else f1; r3,f3=po(J['co_']+hd*.80+a*(x*72+20)*k-v); f3=f3-360 if f3>60 else f3; r2,f2=.996*(l1+l2),24.
+        r,f=(r1+(r2-r1)*p1,f1+(f2-f1)*p1) if w<.5 else (r2+(r3-r2)*p2,f2+(f3-f2)*p2); r=np.clip(r,abs(l1-l2)+2,(l1+l2)*.997); f=np.deg2rad(f); u=o_*np.cos(f)+dn*np.sin(f); n=o_*np.sin(f)-dn*np.cos(f)
+        if w>=.5: n=-n
+        c=(l1*l1+r*r-l2*l2)/(2*l1*r); J[s_+'k']=v+(u*c+n*np.sqrt(max(0,1-c*c)))*l1; J[s_+'t']=v+u*r
+    tt=D2.tt; D2.tt=[q for q in tt if q[0][1:] not in('dui','cang','ban')]; D2.ve(F,J,O,S); D2.tt=tt
+CR=Chan(LR,1616,1650,[(783,1480),(781,1600),(783,1700),(820,1800),(830,1930),(822,2110)],dict(P=(728,1655),T=(848,1650)),dict(P=(748,1945),T=(921,1968)),52,1.1,.76,-22)
+CM=Chan(LM,1636,1668,[(1092,1480),(1090,1600),(1092,1690),(1114,1780),(1114,1960),(1112,2010),(1100,2024),(1096,2110)],dict(P=(1038,1665),T=(1143,1665)),dict(P=(1068,1942),T=(1178,1958)),30,1.15,.50,-42)
+CP=Chan(LP,1614,1650,[(1356,1480),(1358,1600),(1362,1690),(1378,1780),(1380,1950),(1380,2000),(1348,2022),(1340,2110)],dict(P=(1312,1660),T=(1406,1660)),dict(P=(1342,1938),T=(1430,1955)),248,.95,.18,-30)
+# ---- số 19: đi bộ đo từ người thật (Standard_Walk), chiếu phối cảnh, đi xa dần tới chấm
+SW=np.load(MX+'Standard_Walk.npz'); SN=[str(x).split(':')[1] for x in SW['N']]; SP=SW['P'].astype(float)
+def buoc(f):
+    n=len(SP)-1; v,k=divmod(f,n); i=int(k); w=k-i; q=SP[i]*(1-w)+SP[i+1]*w; return q+(SP[-1,0]-SP[0,0])*np.array([0,1,0])*v
+_y9=np.arange(L9[1].shape[0])+L9[2][1]; _x9=np.arange(L9[1].shape[1])+L9[2][0]
+def c9():
+    im,a,o=L9; big=im.copy(); al=a.copy(); oy=int(o[1]); S0=im[1413-oy:1427-oy]; A0=a[1413-oy:1427-oy]; big[1360-oy:1427-oy]=cv2.resize(S0,(S0.shape[1],67)); al[1360-oy:1427-oy]=cv2.resize(A0,(S0.shape[1],67)); D=(big,al,o); P=(im,a,o); m=106
+    f=lambda L_,a_,b_,x0,x1,y0,y1:Khuc(L_,a_,b_,[(x0,y0),(x1,y0),(x1,y1),(x0,y1)],mem=.6)
+    return dict(P=dict(dui=f(D,(130,1366),(129,1424),m+3,152,1362,1429),cang=f(P,(129,1424),(118,1478),m,150,1419,1482),giay=f(P,(118,1478),(122,1503),103.5,142,1475,1506)),T=dict(dui=f(D,(94,1366),(95,1424),70,m+2,1362,1429),cang=f(P,(95,1424),(92,1476),76,m,1419,1480),giay=f(P,(92,1476),(94,1503),76,109,1473,1506)))
+C9=c9()
+def ve19(F,t,X):
+    f=4+t*30; Q=buoc(f); Q0=buoc(4.); hz=971.; fo=2160.; cam=.953; d0=10.; x_=lambda P_:(P_[0],)      # hình sau lưng: người đi ra xa, trục y đo âm
+    di=lambda P_:d0-(P_[1]-Q0[0,1]); a0,a1=88.,150.; p=t/2.3; cx=a0+(a1-a0)*p; R={}
+    pt=lambda k:(lambda P_:np.array([cx+(-(P_[0]-Q[0,0]))*fo/di(P_),hz+fo*(cam-P_[2])/di(P_)]))(Q[SN.index(k)])
+    s=fo/di(Q[0])/178.; ph=float(np.interp(t,[0,.001],[1,1])); Hq=pt('Hips'); g=hz+fo*cam/di(Q[0])
+    e=np.zeros(F.shape[:2],'f4'); cv2.ellipse(e,(int(cx),int(g)),(int(46*s),int(7*s)),0,0,360,.6,-1,cv2.LINE_AA); F*=1-cv2.GaussianBlur(e,(0,0),4)[...,None]
+    thu=sorted((('T','Left'),('P','Right')),key=lambda c:Q[SN.index(c[1]+'Foot')][1])                  # chân ở xa vẽ trước
+    for c,n in thu:
+        A,B,C_,T_=pt(n+'UpLeg'),pt(n+'Leg'),pt(n+'Foot'),pt(n+'ToeBase'); u=C_-B; u=u/np.hypot(*u); q=C9[c]; toe=C_+np.array([(T_-C_)[0]*.5,max(9.,(T_-C_)[1]*1.+12)*1.]); q['dui'].ve(F,A+np.array([0,-10*s]),B,s); q['giay'].ve(F,C_,toe,s); q['cang'].ve(F,B,C_,s)
+    im,a,o=L9; up=a*np.clip((1412.5-_y9)/2.,0,1)[:,None].astype('f4'); vx=lambda k:(Q[SN.index(k)][1]-Q[0,1]); tl,tr=-vx('LeftHand'),-vx('RightHand'); sw=(pt('LeftShoulder')[1]-pt('RightShoulder')[1])
+    def b(u,v): L_,R_=st(84,74,u)*st(1290,1350,v),st(136,146,u)*st(1290,1350,v); return 0*u,(tl*L_+tr*R_)*34+st(1330,1250,v)*(u-112)*sw*.004
+    lac=(pt('Neck')[0]-Hq[0]); dat(F,im,up,o,s,(112,1372),(Hq[0]+lac*.2,Hq[1]),lambda u,v:(lambda q:(q[0]-lac/s*st(1370,1270,v),q[1]))(b(u,v)))
+# ---- góc 1
+MR=dict(U=[(755,803),(765,796),(778,794),(787,798),(792,806)],L=[(757,806),(767,811),(780,811),(792,808)]); MR2=dict(U=[(701,800),(709,796),(717,797),(723,803)],L=[(702,806),(709,811),(717,810),(723,804)])
+MM=dict(U=[(1042,902),(1048,889),(1060,885),(1072,891),(1078,904)],L=[(1043,908),(1052,918),(1064,921),(1078,907)]); MM2=dict(U=[(1002,900),(1007,890),(1015,889),(1021,897)],L=[(1003,908),(1011,914),(1021,906)])
+def g1(t):
+    p=t/2.3; I=dan(N,t).astype('f4')*BG; F=nen(I,t,1.02+.03*p).astype('f4')
+    z=1.0+.055*p; S=1.225*.75*z; X=lambda x,y:(800+(x*.75-800)*z,1000+(y*.75-1000)*z)
+    bx=X(262,1500); dat(F,*LBa,.085*z,(0,0),(bx[0],bx[1]-6)); ve19(F,t,X); at=lambda x,y:(lambda c:(c[0]+(x-GX)*S,c[1]+(y-GY)*S))(X(850,2140))
+    # P: chắp tay lắc, gập ra trước ngửa ra sau
+    im,a,o=LP; pr=20*np.sin(t*2.2*6.283); hd=ek(t,((0,0),(.3,13),(.75,-12),(1.2,14),(1.65,-11),(2.05,12),(2.3,4))); sw=ek(t,((0,0),(.35,30),(.8,-24),(1.25,32),(1.7,-22),(2.1,28),(2.3,10)))
+    def bP(u,v):
+        d1=quay(u,v,(1385,1000),hd,st(1010,945,v)*(1-G(u,v,1300,1000,62,75)*.55)); w=G(u,v,1300,1050,75,95); return -sw*st(1600,1000,v)+d1[0],w*pr+d1[1]-10*abs(sw)/30*st(1600,1200,v)
+    hx,hy=CP.ve(F,t,S,at); q=X(850,2140); wP=float(np.clip((t-.55)/.55,0,1)); O_=at(1330+hx,1460+hy)
+    if t<.55: dat(F,im,CP.up,o,S,(GX,GY),(q[0]+hx*S,q[1]+hy*S),lambda u,v:CP.quan(u,v,(lambda d:(d[0]-hx*.8*st(1560,1050,v),d[1]))(bP(u,v))))
+    else: tay_P(F,t,S,O_,hx,wP)
+    # M: run bần bật, mắt đảo
+    im,a,o=LM; im=im.copy(); g=ek(t,((0,0),(.35,0),(.5,1),(.85,1),(1.0,0),(1.5,0),(1.62,1),(1.9,1),(2.02,0),(2.3,0))); mat(im,o,**MM,c=(1050+17*g,903),r=8.5,da=(75,125,185)); mat(im,o,**MM2,c=(1006+8*g,902),r=6.5,da=(75,125,185)); j=5.5*np.sin(t*9*6.283)*(.6+.4*np.sin(t*5)); du=30*ek(t,((0,0),(.35,0),(.6,1),(.95,1),(1.15,.1),(1.5,.1),(1.7,1.15),(2.0,1.15),(2.3,.4))); hm=ek(t,((0,-3),(.35,-3),(.55,14),(.9,14),(1.1,-7),(1.5,-7),(1.65,15),(1.95,15),(2.1,-2),(2.3,-2)))
+    def bM(u,v):
+        d1=quay(u,v,(1125,1050),hm,st(1060,975,v)*(1-.7*G(u,v,1020,1030,50,60))); w=st(1290,1000,v); kn=0; return j*w+d1[0]+kn,4*np.cos(t*9*6.283)*G(u,v,1010,1040,70,90)+d1[1]-du*.45*st(1610,1300,v)
+    hx,hy=CM.ve(F,t,S,at,du*1.15); q=X(850,2140); dat(F,im,CM.up,o,S,(GX,GY),(q[0]+hx*S,q[1]+hy*S),lambda u,v:CM.quan(u,v,(lambda d:(d[0]-hx*.8*st(1560,1050,v),d[1]))(bM(u,v))))
+    # R: liếc người xem, rồi quay sang số 19, rồi liếc lại
+    im,a,o=LR; im=im.copy(); g=ek(t,((0,1),(.45,1),(.62,0),(1.45,0),(1.62,1),(2.3,1))); n=ek(t,((0,.12),(1.42,.12),(1.5,.8),(1.6,.12),(2.3,.2))) if 1.42<t<1.6 else .10
+    mat(im,o,**MR,c=(765+19*g,804),r=8,nham=n,da=(80,130,195)); mat(im,o,**MR2,c=(706+12*g,805),r=6.5,nham=n,da=(80,130,195)); hd=ek(t,((0,6),(.4,6),(.72,-9),(1.35,-9),(1.62,8),(2.3,7))); br=7*np.sin(t*4.2); nh=ek(t,((0,0),(.35,0),(.5,-16),(.72,0),(1.38,0),(1.55,-20),(1.85,-14),(2.05,0),(2.3,0))); lg=ek(t,((0,0),(.5,-14),(1.2,-14),(1.6,16),(2.3,14)))
+    def bR(u,v):
+        d1=quay(u,v,(812,985),hd,st(1010,925,v)); w=st(1420,1250,v)*st(1000,1060,v); return d1[0]-lg*st(1600,1000,v),d1[1]+br*st(1450,1150,v)-nh*st(1330,1080,v)-5*G(u,v,790,785,60,14)*(1-g)
+    hx,hy=CR.ve(F,t,S,at); q=X(850,2140); dat(F,im,CR.up,o,S,(GX,GY),(q[0]+hx*S,q[1]+hy*S),lambda u,v:CR.quan(u,v,(lambda d:(d[0]-hx*.8*st(1560,1050,v),d[1]))(bR(u,v))))
+    F=den(F,t); ghi(F,(('WOULD YOU BET',W_),('AGAINST THEM?',Y_)),104,44,1.); return F
+# ---- góc 2: sau bóng, thủ môn chờ. Goalkeeper_Idle_2 (nhún), Goalkeeper_Sidestep (bước ngang), Goalkeeper_Idle (đổi trọng tâm)
+BO=bo_bounou(dict(B=LB),mm); G1,G2,G3,G4=Do('Goalkeeper_Idle_2',0,True),Do('Goalkeeper_Sidestep_2',0),Do('Goalkeeper_Sidestep',0),Do('Goalkeeper_Idle',0,True); SB=.745; TA,TB=.50,1.32
+def g_b(t):
+    A=lambda t:G1.at(6+t*30*1.25)
+    B=lambda t:G2.at((t-TA)*26); C=lambda t:G3.at((t-TB)*26); I=lambda t:G4.at(20+t*30)
+    D_=[(0,A),(TA,B),(TA+.58,I),(TB,C),(TB+.62,I)]; k=max(i for i,(a,_) in enumerate(D_) if t>=a); w=float(ss(D_[k][0],D_[k][0]+.16,t)) if k else 1.; return D_[k][1](t) if w>=1 else tron(D_[k-1][1](t),D_[k][1](t),w)
+def vo(t):
+    """vỗ găng hai cái: tay ước chừng"""
+    return ek(t,((0,0),(.10,0),(.22,1),(.30,.35),(.38,1),(.50,0),(1.98,0),(2.12,1),(2.20,.35),(2.28,1),(2.42,.3)))
+def kh_b(t):
+    J=BO.khop(g_b(t),SB,dict(dau=5*np.sin(t*2.2))); w=vo(t)
+    if w>.01:
+        th=J['co_']; e=th/np.hypot(*th); a=np.array([-e[1],e[0]])
+        for c,x in(('T',1),('P',-1)):
+            v=J[c+'v']; d=th-e*95*SB+a*x*(10+26*(1-w))*SB; g=J[c+'t']*(1-min(1,w*1.6))+d*min(1,w*1.6); l1=l2=110*SB; q=g-v; r=np.clip(np.hypot(*q),12,l1+l2-1); u=q/np.hypot(*q); n=np.array([-u[1],u[0]]); n=n if n@a*x>0 else -n; J[c+'k']=v+u*r/2+n*np.sqrt(max(0,l1*l1-r*r/4)); J[c+'t']=v+u*r
+    return J
+def duong_b():
+    X=0.; cu=None; R=[]
+    for i in range(80):
+        J=kh_b(i/30); b={c:J[c+'c'] for c in 'TP'}; c=max('TP',key=lambda q:b[q][1])
+        if cu: X+=cu[0][c][0]-b[c][0]
+        R.append([X,1356-max(b[q][1] for q in 'TP')-34*SB]); cu=(b,c)
+    R=np.array(R); k=np.array([.25,.5,.25]); R[1:-1]=np.stack([np.convolve(R[:,j],k,'valid') for j in(0,1)],1); return R
+BT=list(BO.tt); RB=duong_b(); RB[:,0]+=750-RB[:,0].mean()
+KL=cv2.imread('/tmp/v4/KL.png'); CO=N[1990:2559,30:900]; CO=cv2.resize(np.hstack([CO,CO[:,::-1]]),None,fx=1.15,fy=1.15)
+def khung():
+    Hh,Ww=2400,1500; B=np.zeros((Hh,Ww,3),'f4')  # mặt phẳng khung thành, đơn vị hình 1500 rộng
+    c=N[430:1410].copy(); c[:,:720]=c[:,:719:-1]; c=cv2.resize(c,(1500,1312)); B[:1312]=cv2.GaussianBlur(c,(0,0),2.2); B[:1312]*=np.linspace(.8,1,1312)[:,None,None]
+    g=N[1420:1900,300:540]; g=cv2.resize(np.hstack([g[:,::-1],g,g[:,::-1]]),(1500,1090)); B[1310:2400]=g; return B
+NEN2=khung(); GL,GR,GT,GB=60,1440,770,1345
+for i in range(41): x=GL+(GR-GL)*i/40; xx2=GL+70+(GR-GL-140)*i/40; cv2.line(NEN2,(int(xx2),GT+30),(int(xx2),GB-34),(196,186,176),1,cv2.LINE_AA); cv2.line(NEN2,(int(x),GT),(int(xx2),GT+30),(196,186,176),1,cv2.LINE_AA)
+for i in range(18): y=GT+30+(GB-64-GT)*i/17; cv2.line(NEN2,(GL+70,int(y)),(GR-70,int(y)),(196,186,176),1,cv2.LINE_AA)
+for i in range(18): y=GT+(GB-GT)*i/17; y2=GT+30+(GB-64-GT)*i/17; [cv2.line(NEN2,(int(a),int(y)),(int(b),int(y2)),(170,160,150),1,cv2.LINE_AA) for a,b in ((GL,GL+70),(GR,GR-70))]
+NEN2[GT+20:GB-20,GL:GR]*=.82
+for (a,b) in (((GL,GT),(GR,GT)),((GL,GT),(GL,GB)),((GR,GT),(GR,GB))): cv2.line(NEN2,a,b,(150,140,135),17,cv2.LINE_AA); cv2.line(NEN2,(a[0]-2,a[1]-2),(b[0]-2,b[1]-2),(240,236,232),11,cv2.LINE_AA)
+cv2.line(NEN2,(0,GB+3),(1500,GB+3),(222,236,230),8,cv2.LINE_AA)
+def g2(t):
+    p=t/2.42; k=t*1.75*6.283; bob=9*abs(np.sin(k/2)); z=.80+.42*ss(0,1,p*.92); I=NEN2.copy(); cam=(750,1060)
+    # thủ môn: nhún, lắc, dang tay
+    sw=34*np.sin(t*1.15*6.283); cr=10*np.sin(t*2.3*6.283); arm=ek(t,((0,0),(.35,16),(.6,-4),(.95,20),(1.3,2),(1.75,24),(2.1,16),(2.42,20))); hd=5*np.sin(t*1.15*6.283+.6)
+    n=1. if 1.28<t<1.36 else (.55 if 1.22<t<1.42 else .12)
+    q=min(t*30,78.9); i_=int(q); O=RB[i_]*(1-q+i_)+RB[i_+1]*(q-i_); J=kh_b(t); gm=float(np.clip(-1.6+.9*np.sin(t*1.7),-2.2,2.2)); BO.bo=BO.mat[int(round((gm+2.2)/4.4*6))]
+    for c in 'TP': y=1356-(O[1]+J[c+'c'][1]+34*SB); e=np.zeros(I.shape[:2],'f4'); cv2.ellipse(e,(int(O[0]+J[c+'c'][0]*.6+J[c+'n'][0]*.4),1358),(62,10),0,0,360,.7*np.exp(-max(0,y)/40),-1,cv2.LINE_AA); I*=1-cv2.GaussianBlur(e,(0,0),6)[...,None]
+    BO.tt=BT if vo(t)<.3 else [q for q in BT if q[0] not in('Pkhuyu','Tkhuyu','Ptay','Ttay')]+[q for q in BT if q[0] in('Pkhuyu','Tkhuyu')]+[q for q in BT if q[0] in('Ptay','Ttay')]; BO.ve(I,J,O,SB)
+    A=np.float32([[z,0,540-cam[0]*z],[0,z,905-cam[1]*z+bob*.4]]); F=cv2.warpAffine(I,A,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); F=cv2.GaussianBlur(F,(0,0),.8)
+    # cỏ gần và bóng trên chấm
+    zf=1+.55*ss(0,1,p*.92); by=1560+70*(zf-1)+bob; co=cv2.warpAffine(CO,np.float32([[zf,0,540-900*zf],[0,zf,1330+60*(zf-1)+bob]]),(W,H),borderMode=cv2.BORDER_REFLECT).astype('f4'); m=np.clip((np.arange(H)-(1330+60*(zf-1)+bob))/150,0,1)[:,None,None]; F=F*(1-m)+co*m
+    r=118*zf; e=np.zeros((H,W),'f4'); cv2.ellipse(e,(540,int(by+r*.86)),(int(r*1.12),int(r*.17)),0,0,360,1.,-1,cv2.LINE_AA); wh=cv2.GaussianBlur(e,(0,0),4)[...,None]*np.clip((co.mean(2,keepdims=True)-20)/70,.15,.95); F=F*(1-wh)+np.array([225,238,232])*wh
+    e=np.zeros((H,W),'f4'); cv2.ellipse(e,(552,int(by+r*.88)),(int(r*.95),int(r*.20)),0,0,360,.8,-1,cv2.LINE_AA); F*=1-cv2.GaussianBlur(e,(0,0),8)[...,None]
+    dat(F,*LBa,r/92,(0,0),(540,by),kieu=cv2.INTER_CUBIC); F=den(F,t)
+    if t<1.75: ghi(F,(('TEN MEN',W_),('AGAINST NINE',Y_)),138,90,(t-.1)/.13)
+    else: ghi(F,(('ONE PENALTY',Y_),),150,130,(t-1.85)/.13)
+    return F
+# ---- góc 3: cận mặt
+E1=dict(U=[(528,702),(544,690),(570,685),(592,692),(610,714)],L=[(530,708),(550,721),(576,724),(597,720),(610,716)]); E2=dict(U=[(417,705),(434,694),(452,690),(464,695)],L=[(419,717),(431,724),(446,721),(464,704)])
+E3=dict(U=[(882,905),(893,886),(910,882),(926,890),(934,910)],L=[(884,915),(898,932),(915,934),(934,914)]); E4=dict(U=[(804,905),(812,892),(824,888),(836,896)],L=[(805,918),(814,925),(828,919),(836,904)])
+NB=cv2.GaussianBlur(cv2.resize(N[480:2000],None,fx=1.6,fy=1.6),(0,0),9)
+def g3(t):
+    p=t/1.73; z=1.16+.10*ss(0,1.73,t); F=cv2.warpAffine(NB,np.float32([[1,0,-560-30*p],[0,1,-20]]),(W,H),borderMode=cv2.BORDER_REFLECT).astype('f4')
+    for i in range(14):
+        x=(i*173+int(40*np.sin(t*2+i)))%W; y=930+(i*97)%420; cv2.circle(F,(x,int(y)),5+i%4,(235,215,190) if np.sin(t*9+i*2)>.3 else (120,95,70),-1,cv2.LINE_AA)
+    F=cv2.GaussianBlur(F,(0,0),3); im,a,o=LO; im=im.copy(); g=ek(t,((0,1),(.38,1),(.55,0),(1.73,0))); n=.10
+    if .92<t<1.16: n=float(np.interp(t,[.92,1.0,1.06,1.16],[.1,1,1,.05]))
+    if t>=1.16: n=.0
+    mat(im,o,**E1,c=(551+34*g,705),r=15,nham=n,da=(85,140,205),k=3); mat(im,o,**E2,c=(429+20*g,707),r=12,nham=n,da=(80,130,195),k=3)
+    gm=ek(t,((0,0),(.2,0),(.28,1),(.5,1),(.58,0),(1.05,0),(1.13,1),(1.35,1),(1.43,0),(1.73,0))); mat(im,o,**E3,c=(894+26*gm,908),r=15,da=(75,125,185),k=3); mat(im,o,**E4,c=(812+13*gm,907),r=11,da=(75,125,185),k=3)
+    ch=6*abs(np.sin(t*9*6.283)); sl=ek(t,((0,0),(1.02,0),(1.2,-26),(1.42,0),(1.73,0))); fr=ek(t,((0,0),(.45,0),(.8,1),(1.73,1.2))); hd=ek(t,((0,1.2),(.4,1.2),(.75,-1.2),(1.05,-1.2),(1.2,.6),(1.45,-.8),(1.73,-.8))); bw=ek(t,((0,0),(.5,0),(.75,1),(1.73,1.3))); jx=1.8*np.sin(t*12*6.283)
+    def bO(u,v):
+        d=quay(u,v,(640,1200),hd,st(1160,900,v)*st(790,740,u)); A=G(u,v,545,1085,55,55); du=d[0]; dv=d[1]-sl*A
+        dv=dv-fr*17*G(u,v,508,826,46,26)+bw*9*G(u,v,590,655,60,30)-bw*6*G(u,v,520,672,40,24)
+        wm=st(800,850,u)*st(1230,1120,v); du=du+jx*wm; dv=dv-ch*G(u,v,850,1120,70,45); return du,dv
+    c=(648,1030); dat(F,im,a,o,z,c,(540,1010),bO,kieu=cv2.INTER_CUBIC)
+    # giọt mồ hôi thái dương
+    if t>.55:
+        y=640+ (t-.55)*150; x=655+6*np.sin(y*.03); q=(540+(x-c[0])*z,1010+(y-c[1])*z); d=np.zeros((H,W),'f4'); cv2.ellipse(d,(int(q[0]),int(q[1])),(9,14),0,0,360,1.,-1,cv2.LINE_AA); cv2.fillPoly(d,[np.int32([(q[0]-7,q[1]-5),(q[0]+7,q[1]-5),(q[0],q[1]-26)])],1.,cv2.LINE_AA); d=d[...,None]; F[:]=F*(1-.75*d)+np.array([250,240,225])*.75*d; cv2.circle(F,(int(q[0]-3),int(q[1]+3)),3,(255,255,255),-1,cv2.LINE_AA)
+    F=den(F,t); g=np.clip((np.arange(H)-1450)/470,0,1)[:,None,None]; F*=1-.45*g; ghi(F,(('TO WIN THE CUP',Y_),),150,1330,(t-.44)/.13); return F
+def anh(i):
+    t=i/30.
+    F=g1(t) if t<C1-1e-6 else g2(t-C1) if t<C2-1e-6 else g3(t-C2)
+    return np.clip(F,0,255).astype('u1')
+def loi(t): return None
+if __name__=='__main__':
+    if sys.argv[1]=='thu':
+        ts=[float(x) for x in sys.argv[2:]]; 
+        with Pool(4) as p: L=p.map(anh,[round(x*30) for x in ts])
+        cv2.imwrite('z.jpg',np.hstack([cv2.resize(x,(648,1152),interpolation=cv2.INTER_AREA) for x in L]))
+    else:
+        a,b,o=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]
+        with Pool(4) as p:
+            P=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r 30 -i - -c:v libx264 -crf 14 -preset fast -pix_fmt yuv420p {o}'.split(),stdin=-1)
+            for f in p.imap(anh,range(a,b),chunksize=2): P.stdin.write(f.tobytes())
+            P.stdin.close(); P.wait()
