@@ -23,6 +23,6 @@ bang.innerHTML=['SOCCER 365','REAL MATCHES, CARTOON PARODY','SOCCER 365','REAL M
 // middle of the head inside each file, px
 const H={R1:530,R2:405,R3:416,R4:368,M1:287,M2:410,M3:374,M4:396},v=new URLSearchParams(location.search).get('v')||'a'
 // [file, x of the head's middle, scale, top]; back to front. a = four ages, b = three ages
-const V={a:[['R1',572,.25,690],['R2',706,.33,632],['R3',830,.355,574],['R4',985,.40,516],['M1',1988,.24,690],['M2',1858,.33,632],['M3',1742,.355,574],['M4',1575,.40,516]]}
+const V={a:[['R1',572,.25,690],['R2',706,.33,632],['R3',830,.355,574],['R4',985,.40,516],['M1',1986,.258,697],['M2',1860,.35,644],['M3',1742,.363,582],['M4',1575,.40,516]]}
 for(const [n,x,s,y] of V[v]){const i=new Image;i.src=n+'.png';i.className='n';i.onload=()=>{i.width=i.naturalWidth*s;i.style.cssText=`position:absolute;left:${x-H[n]*s}px;top:${y-22*s}px`+(n=='M3'?';clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 62%,26% 62%,26% 43%,0 43%)':'')};doi.append(i)}
 </script>
