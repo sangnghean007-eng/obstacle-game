@@ -11,3 +11,9 @@ for k, (src, P, ear, s, rot) in F.items():
     q, S = lab(i, skin(i) & (m > .5)); sk = cv2.GaussianBlur((cv2.dilate(skin(i).astype('uint8'), np.ones((5, 5)))).astype(float), (0, 0), 3)[..., None]; q2 = np.clip(q + (S0.mean(0) - S.mean(0)) * sk * .8, 0, 255).astype('uint8')
     o = np.dstack([cv2.cvtColor(q2, cv2.COLOR_LAB2BGR), (i[..., 3] * m)]).astype(float); o[..., :3] *= o[..., 3:] / 255.
     M = cv2.getRotationMatrix2D(ear, -rot, s); M[:, 2] += np.array([275 + B, 132 + B]) - ear; w = cv2.warpAffine(o, M, (W, H), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR); a = w[..., 3:]; w[..., :3] = np.where(a > 0, w[..., :3] / np.maximum(a, 1e-3) * 255, 0); cv2.imwrite(f'm/GRS_1_{k}.png', np.clip(w, 0, 255).astype('uint8'))
+# Isidor: the smirk of the sprint drawing turned into regret (h2): mouth corner down, inner brow up. Points on the padded canvas
+i = cv2.imread('m/GSI_1_hd.png', -1).astype(np.float32); z = np.zeros(i.shape[:2], 'uint8'); cv2.fillPoly(z, [np.int32([(253, 340), (264, 331), (279, 325), (284, 334), (264, 354), (246, 354)])], 255); i[..., 3] *= 1 - cv2.GaussianBlur(z, (0, 0), .7) / 255.; cv2.imwrite('m/GSI_1_hd.png', i.astype('uint8'))
+Y, X = np.mgrid[:i.shape[0], :i.shape[1]].astype(np.float32); D = np.zeros((2,) + X.shape, np.float32)
+for x, y, dx, dy, sg in ((258, 279, -4, 17, 14), (244, 286, -2, 6, 12), (222, 284, 0, -5, 14), (268, 266, 0, 9, 13), (221, 221, 3, -17, 10), (240, 213, 0, -4, 10), (268, 216, 0, 9, 9), (196, 221, 1, -10, 7)):
+    w = np.exp(-((X - x - dx) ** 2 + (Y - y - dy) ** 2) / (2 * sg * sg)); D[0] += w * dx; D[1] += w * dy
+p = i.copy(); p[..., :3] *= p[..., 3:] / 255.; w = cv2.remap(p, X - D[0], Y - D[1], cv2.INTER_CUBIC); a = np.clip(w[..., 3:], 0, 255); w[..., :3] = np.where(a > 0, w[..., :3] / np.maximum(a, 1e-3) * 255, 0); w[..., 3] = a[..., 0]; cv2.imwrite('m/GSI_1_h2.png', np.clip(w, 0, 255).astype('uint8'))
