@@ -7,7 +7,7 @@ Writes m/R_zid_far, _near, _pel (from legs) and m/R_A_1 (each body), same canvas
 import json, sys, shutil, cv2, numpy as np
 import re
 SK = json.loads('{' + re.sub(r'^\s*(\w+):', r'"\1":', open('skel.js').read().split('const SKEL = {')[1].split('};')[0].strip().rstrip(','), flags=re.M) + '}')
-for l in (open('skel_ref.js') if __import__('os').path.exists('skel_ref.js') else ()):
+for l in open('skel_ref.js'):
     q = re.match(r'SKEL\.(\w+) = (\{.*?\});', l)
     if q: SK[q[1]] = json.loads(q[2])
     q = re.match(r'SKEL\.(\w+) = SKEL\.(\w+);', l)
@@ -28,7 +28,6 @@ for who, r in RUNS.items():
     n, lab, st, _ = cv2.connectedComponentsWithStats(below.astype('uint8')); below = lab == 1 + int(np.argmax(st[1:, 4]))
     wx, wy = r['waist']; cx, cy = r['crotch']
     line = np.where(Y < cy, wx + (cx - wx) * (Y - wy) / (cy - wy), cx)     # between the two legs
-    if 'split' in r: sx, sy = zip(*r['split']); line = np.interp(np.arange(h), sy, sx)[:, None] * np.ones((1, w))   # [[x, y], ...] downwards: everything right of it is the FAR leg (the near knee is in front)
     # above the hem the cloth goes on under the shirt: painted from the shorts next to it
     up = (Y <= hy + 5) & (Y > hy - 62) & (X > x0 + 6) & (X < x1 - 6)
     def part(mask, grow):
@@ -38,8 +37,8 @@ for who, r in RUNS.items():
         out = src.copy(); s = 2; a = cv2.inpaint(cv2.resize(src, (w // s, h // s), interpolation=3), cv2.resize(((hole2 > 0) | ~soft).astype('uint8') * 255, (w // s, h // s), interpolation=0), 3, cv2.INPAINT_TELEA); a = cv2.resize(a, (w, h)); out[hole2 > 0] = a[hole2 > 0]
         A = np.where(ok, im[..., 3], 0).astype('uint8'); A[hole > 0] = 255; return np.dstack([out, A])
     hip = lambda x, y, q: (X - x) ** 2 + (Y - y) ** 2 < q * q
-    far, near = (X > line, X <= line) if 'split' in r else (X <= line, X > line); J = SK[r['legs']]; cap_f, cap_n = hip(*J['HR'], 86), hip(*J['HL'], 88)
-    save(f'R_{who}_far', part(far & ((Y > hy + 5) | cap_f), near & cap_f & (Y < cy - 6) & (Y > hy - 62)), r['legs'])
+    far, near = X <= line, X > line; J = SK[r['legs']]; cap_f, cap_n = hip(*J['HR'], 86), hip(*J['HL'], 88)
+    save(f'R_{who}_far', part(far & ((Y > hy + 5) | cap_f), (X > line) & cap_f & (Y < cy - 6) & (Y > hy - 62)), r['legs'])
     save(f'R_{who}_near', part(near & ((Y > hy + 5) | cap_n), np.zeros_like(al)), r['legs'])
     pel = below | up; pel &= (Y < cy - 34) & (X > x0 + 34) & (X < x1 - 30); out = part(np.ones_like(al), np.zeros_like(al)); inner = cv2.erode((below | up).astype('uint8'), np.ones((25, 1), 'uint8')) > 0; inner = cv2.erode(inner.astype('uint8'), np.ones((1, 21), 'uint8')) > 0; out[..., 3] = np.where(pel & inner, 255, 0); out[..., 3] = cv2.GaussianBlur(out[..., 3], (5, 5), 0); save(f'R_{who}_pel', out, r['legs'])
     for b, q in r['bodies'].items():
