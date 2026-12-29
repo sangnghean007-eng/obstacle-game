@@ -114,7 +114,7 @@ def ve_ron(F,t):
     hx=CX+110; im,a,o=L['K7']; p=t-3.3; br=np.sin(t*5.2); rot=ek(p,((0,-9),(.22,3),(.4,0),(.8,1.5)))+.8*br; bongdo(F,hx+30,2196,340,36,.72); sh=6*np.sin(t*1.9*6.283); dat(F,im,a,o,1.12,HIP['K7'],(hx,2096+ek(p,((0,-14),(.2,6),(.35,0),(1,0)))),xoay('K7',rot,lambda u,v:quay(u,v,(1425*f,540*f),sh*.5+ek(p,((0,8),(.35,-3),(.8,2))),st(560*f,500*f,v))))
 CX=float(PR[-1,0])
 def ve_koul(F,t): 
-    O=tai(PK,t)+np.array([troi(t,1.)+(600 if t>3.3 else 0),0]); J=KO.khop(g_koul(t),SK); bongdo(F,O[0],2146,190,22,.6); bong_chan(F,J,O,SK,2144); KO.ve(F,J,O,SK)
+    O=tai(PK,t)+np.array([troi(t,1.)+(1500 if t>3.3 else 0),0]); J=KO.khop(g_koul(t),SK); bongdo(F,O[0],2146,190,22,.6); bong_chan(F,J,O,SK,2144); KO.ve(F,J,O,SK)
 def ve_bou(F,t):
     O=tai(PB,t)+np.array([troi(t,PG),0]); b=bong(t); g=float(np.clip(((b[0]-O[0])/330) if b else 1.6,-2.2,2.2)); BO.bo=BO.mat[int(round((g+2.2)/4.4*6))]; J=BO.khop(g_bou(t),SB); bong_chan(F,J,O,.62,2014,55); BO.ve(F,J,O,SB)
 def ve_dong(F,t): O=tai(PD_,t)+np.array([troi(t,PD),0]); J=DO.khop(g_dong(t),SD,bu_dong(t)); bongdo(F,O[0],2090,88,13,.6); DO.ve(F,J,O,SD,sang=.86)
