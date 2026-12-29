@@ -3,7 +3,7 @@ BACK = 'trafford.jpg';
 const sn = Math.sin, S01 = (t, a, b) => sm((t - a) / (b - a)), fr = x => Math.round(x * 30) / 30;
 // scenes and when they start, in film seconds
 const AT80 = { h1: 0, a1: fr(ST.amo[0]), a2: fr(ST.mon[0] - .03), k1: fr(ST.car[0] - .03), k2: fr(ST.con[0] - .03), u1: fr(ST.hul[0] - .03), u2: fr(ST.mths[0] - .04), o1: fr(ST.poc[0] - .03), o2: fr(ST.four[0] - .04), x1: fr(ST.xms[0] - .03), z1: fr(ST.froz[0] - .06), g1: fr(ST.go[0]), r1: fr(ST.two2[0] - .06), l1: fr(ST.lift[0]), l2: fr(ST.stop[0]), b1: fr(ST.btn[0]), s1: fr(ST.ask[0] - .05), e2: fr(ST.loop[0]), end: fr(ST.end[0]) };
-const NEW80 = ['AM_1', 'AM_2', 'CK_1', 'CK_2', 'CK_3', 'CK_4', 'PC_1', 'PC_2', 'PB_1', 'PB_2', 'TH_1', 'TS_1', 'TV_1', 'CO_1', 'PQ_1', 'PR_1', 'SD_1', 'SI_1', 'SG_1', 'SG_2', 'SG_3'].filter(n => typeof SKEL[n] !== 'undefined');
+const NEW80 = ['AM_1', 'AM_2', 'CK_1', 'CK_2', 'CK_3', 'CK_4', 'PC_1', 'PC_2', 'PB_1', 'PB_2', 'TH_1', 'TS_1', 'TV_1', 'CO_1', 'PQ_1', 'PR_1', 'SD_1', 'SI_1', 'SG_1', 'SG_2', 'SG_3', 'SI_2', 'SI_3', 'SM_1', 'SO_1', 'MM_1', 'MM_2', 'MG_1', 'ML_1'].filter(n => typeof SKEL[n] !== 'undefined');
 const AT0 = AT80, NXT = Object.keys(AT0), LENS = k => fr(AT0[NXT[NXT.indexOf(k) + 1]] - AT0[k]), when = (k, q, i = 0) => ST[q][i] - AT0[k];
 const says = (k, id, r = 11, a = 9) => t => { const b = when(k, id), e = when(k, id, 1); return t < b || t > e ? 0 : a * Math.abs(sn((t - b) * r)); };
 const word = (t, a, b, s, x, y, size, col, rot = -3) => { if (t >= a && t < b) type(s, x, y, size, col, t - a, rot, { a: 1 - sm((t - b + .08) / .08) }); };
