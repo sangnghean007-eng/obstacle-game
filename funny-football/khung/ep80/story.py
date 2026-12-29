@@ -22,16 +22,16 @@ mark('did'); say('did', 1.50, 2.75, [('DID', 1.52), ('IT', 1.76), ('*WORK?', 1.9
 say('beat', 12.8, 14.88, [('BEAT', 12.88), ('CITY!', 13.04), ('\nARSENAL!', 13.52), ('\nLIVERPOOL!', 14.08)], 1.1, .03, y=250, size=145, tempo=1.0)
 say('third', 14.9, 15.7, [('*THIRD!', 14.96)], 1.2, .08, y=280, size=230, hold=.08)
 # 3. a new season: Hull
-mark('hul'); t += .42; say('hull', 20.75, 22.5, [('HULL.', 20.8), ('*TWO-NIL.', 21.6)], 1.05, .10, .10, y=260, size=175)
+mark('hul'); t += .72; say('hull', 20.75, 22.5, [('HULL.', 20.8), ('*TWO-NIL.', 21.6)], 1.05, .10, .10, y=260, size=175)
 # 4. Pochettino
 mark('poc'); t += .12; say('inpoc', 28.85, 30.5, [('IN', 28.88), ('CAME', 29.12), ('*POCHETTINO!', 29.36)], 1.05, .04, y=260, size=155)
 say('four', 30.6, 31.95, [('FOUR-NIL', 30.64), ('DOWN.', 31.12)], 1.05, .10, y=260, size=170); say('twice', 32.2, 33.3, [('*TWICE.', 32.28)], 1.1, .10, y=270, size=220)
 mark('xms'); say('dead', 35.06, 36.4, [('DEAD', 35.12), ('*LAST.', 35.44)], 1.05, .22, .16, y=270, size=200)
 # 5. the last match: one real chance, then the goal (both recorded after the match)
 mark('froz'); say('last', 39.9, 41.45, [('LAST', 39.92), ('MATCH', 40.24), ('OF', 40.48), ('THE', 40.6), ('*YEAR.', 40.72)], 1., .06, y=345, size=140)
-mark('ch'); mute('chance', 1.9, [('%s...' % MT.get('chance', 'ISIDOR'), .25), ('\n*%s' % MT.get('chance2', 'SAVED!'), 1.0)], size=175, y=345, gap=.05)
+mark('ch'); mute('chance', 1.55, [('%s...' % MT.get('chance', 'ISIDOR'), .10), ('\n*%s' % MT.get('chance2', 'SAVED!'), .72)], size=175, y=345, gap=.05)
 mark('go'); t += .75; mark('hit')
-if BR == 'win': mute('sco', 1.2, [('*%s!' % MT['scorer'], .02)], size=205, y=350); mute('two2', 1.5, [('TWO', .05), ('LEAGUE', .2), ('WINS', .5), ('\nIN', .7), ('A', .8), ('*ROW!', .9)], y=345, size=160)
+if BR == 'win': mute('sco', 1.1, [('*%s!' % MT['scorer'], .02)], size=205, y=350, gap=0); mark('two2'); t += .75; T['two2'].append(round(t, 2))
 elif BR == 'draw': mute('sco', 1.0, [('THE', .02), ('*POST!', .2)], size=205, y=350); mute('two2', 1.1, [('ONE', .05), ('POINT.', .4)])
 else: mute('sco', 1.4, [('*%s!' % MT['scorer'], .02)], size=205, y=350); mute('two2', 1.1, [('FOR', .05), ('*SUNDERLAND.', .3)])
 # 6. the lift counts the year out: from 20 (Christmas) to the real place, and the fireworks go off as it stops
@@ -39,8 +39,8 @@ mark('lift'); t += .06; F = []
 CT = {20: (.04, .92), 19: (.92, 1.86), 18: (1.88, 2.72), 17: (2.76, 3.72)}; NM = {20: 'TWENTY', 19: 'NINETEEN', 18: 'EIGHTEEN', 17: 'SEVENTEEN', 16: 'SIXTEEN', 15: 'FIFTEEN', 14: 'FOURTEEN'}
 for n in ([17, 18, 19, 20][:PLACE - 16] if BR == 'loss' and PLACE > 16 else range(20, PLACE - 1, -1)):
     F.append([round(t, 2), n]); last = n == PLACE; h = '*' if last else ''
-    if n in CT: say(f'n{n}', *CT[n], [(h + NM[n] + ('!' if last else '...'), CT[n][0] + .04)], 1.1, .0 if not last else .08, .06, y=300, size=190, f='n2', tempo=1.5, hold=.02)
-    else: mute(f'n{n}', .55, [(h + NM[n] + '!', .02)], size=200, gap=.05)
+    if n == 20: a = t; say('n20', *CT[20], [('TWENTY...', .08)], 1.0, 0, .06, f='n2', tempo=1.1); CAP.pop(); t = a       # one shout, the numbers run under it
+    t += .42 if last else .35
 T['floors'] = F; mark('stop')
 say('hny', 3.80, 5.12, [('*HAPPY', 3.84), ('*NEW', 4.2), ('*YEAR!', 4.5)], 1.1, .12, y=300, size=190, f='n2', tempo=1.1)
 # 7. the question for the comments, and round again
@@ -71,17 +71,17 @@ boot(.03, 1.1); bed(0, .5, .8, .5); add(M, whoosh(.5, 2600, 200), .12, .4); hear
 add(M, clack(), g_('sack', 3) + .02, .9); add(M, flap(), g_('sack', 3) + .05, .8); add(M, flap(), g_('did') - .35, .5)
 for i, q in enumerate((g_('beat', 3), g_('beat', 4), g_('beat', 5))): boot(q - .02, .9); net(q + .34, .7); add(M, take('ooh_crowd')[int(.05 * R):int(.30 * R)], q + .36, .05)
 add(M, take('cheer_crowd')[:int(.8 * R)], g_('third') + .30, .16)
-add(M, clack(), g_('hul'), .9); boot(g_('hull') - .10, .8); add(M, slap(.06, 400, 2500), g_('hull', 3) - .06, .9); net(g_('hull', 3) + .22, .8); add(M, take('ooh_crowd')[:int(.5 * R)], g_('hull', 3) + .22, .10)
+add(M, clack(), g_('hul'), .4); boot(g_('hull') - .10, .8); add(M, slap(.06, 400, 2500), g_('hull', 3) - .06, .9); net(g_('hull', 3) + .22, .8); add(M, take('ooh_crowd')[:int(.5 * R)], g_('hull', 3) + .22, .10)
 add(M, steps(1.3, 3.4), g_('poc') + .05, .10)
 for q in (g_('four'), g_('twice')): boot(q + .02, .9); net(q + .30, .8); add(M, take('ooh_crowd')[:int(.4 * R)], q + .34, .07)
 add(M, slap(.07, 400, 3000), g_('dead', 3), .9); add(M, clack(), g_('dead', 3), .8); add(M, bp(nz(.10), 500, 2500) * np.exp(-t_(.10) * 40), g_('dead', 3) + .42, .35)
 add(M, whoosh(.3, 400, 2600), g_('froz') - .26, .35); bed(g_('froz'), g_('ch'), .6, .05)
-boot(g_('chance', 2) + .02, 1.); add(M, slap(.06, 300, 2200), g_('chance', 3) - .04, 1.); add(M, take('ooh_crowd')[:int(1.1 * R)], g_('chance', 3), .6)
+boot(g_('chance', 2) + .02, 1.); add(M, slap(.06, 300, 2200), g_('chance', 3) - .04, 1.); add(M, take('ooh_crowd')[:int(1.1 * R)], g_('chance', 3) + .05, .30)
 h = g_('hit'); boot(h - .45, 1.1)
 if BR == 'win': net(h, 1.1); add(M, take('cheer_crowd')[:int(2.4 * R)], h, .95); bed(h, g_('lift') - .1, 1., .4)
 elif BR == 'draw': add(M, ping(), h, .8, -.3); add(M, take('ooh_crowd')[:int(1.4 * R)], h + .05, .8)
 else: net(h, 1.); add(M, take('ooh_crowd')[:int(1.4 * R)], h + .05, .6)
-for i, (q, n) in enumerate(F): add(M, clack(), q, .55)
-for i in range(4 if BR == 'win' else 2): boom(g_('stop') + .02 + i * .30, .5, (-1) ** i * .5)
+for i, (q, n) in enumerate(F): add(M, clack(), q, .16)
+for i, q in enumerate((.02, .55, .93)): add(M, norm(bp(nz(.5), 1500, 8000) * np.exp(-t_(.5) * 9) * (nz(.5) > 1.0)), g_('stop') + q, .22, (-1) ** i * .5)      # fireworks far away: crackle only
 add(M, thump(180, .1), g_('ask'), .8); add(M, whoosh(.40, 300, 1700), END - .42, .35)
 finish(out, M, S, [(0, 0), (g_('did'), -2), (g_('beat'), 0), (g_('hul'), -1), (g_('xms'), -3), (g_('froz'), -2), (h - .02, -2), (h, 0), (g_('ask'), -1), (END, 0)]); print(round(END, 2), json.dumps(T))
