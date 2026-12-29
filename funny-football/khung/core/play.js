@@ -31,7 +31,7 @@ function odometer(at, dur) { const N = Math.ceil((dur + .2) * 60), S = [0]; let 
 let SW = 1;                                                               // height while a man changes drawing: he sinks before and springs up after
 const swap = (t, T, d = .2) => T.reduce((m, a) => { const u = t - a; return u < 0 ? m * (1 - d * sm((u + .13) / .13)) : m * (1 - d * Math.exp(-u * 11) * Math.cos(u * 17)); }, 1);
 function put3(n, pose, p, at, m, R = {}, o = {}) { if (SW !== 1) R = { ...R, sy: (R.sy || 1) * SW, sx: (R.sx || 1) * (1 + (1 - SW) * .45) }; const q = P3(...at); if (q[3] < .4) return; const haze = clamp((q[3] - 18) / 90) * .35; drawFig(n, ID, 7, pose, { ...R, p, s: (R.s || 1) * m * q[2], x: q[0] - p[0], y: q[1] - p[1] }, { ...LIGHT, tint: [.55, .72, .75, haze], ...o }); }
-const foot = (x, z, w, a = .55) => { const g = P3(x, 0, z), h = P3(x, 0, z + w * .5), l = P3(x + w, 0, z); if (g[3] < .4) return; shade(g[0], g[1], Math.abs(l[0] - g[0]), Math.max(3, Math.abs(h[1] - g[1])), a); };
+const foot = (x, z, w, a = .55) => { if (SHD) return; const g = P3(x, 0, z), h = P3(x, 0, z + w * .5), l = P3(x + w, 0, z); if (g[3] < .4) return; shade(g[0], g[1], Math.abs(l[0] - g[0]), Math.max(3, Math.abs(h[1] - g[1])), a); };
 // ---------------------------------------------------------------- ready-made actions
 // s: t scene time, u seconds since the action began, ph leg phase, v speed m/s, hit time of the strike, w and h size of the drawing, o the options of the action
 // Each returns { pose, R, lift }. Joints a drawing does not have are ignored, so one action serves every player.
@@ -85,7 +85,7 @@ function SCENE(k, d) {
   SH[k] = [0, d.dur, t => drawScene(S, t)]; S.cuts = [...new Set(S.men.flatMap(m => m.cuts))].sort((a, b) => a - b);
 }
 function drawScene(S, t) {
-  aim(camera(S, t)); wipe(); stage(t); const L = [], far = S.goal === 'far', zg = far ? 105 : 0, dir = far ? 1 : -1, D = (x, z) => P3(x, 0, z)[3];
+  aim(camera(S, t)); wipe(); window.DOF = typeof S.dof === 'function' ? S.dof(t) : S.dof ?? window.DOF0 ?? 0; stage(t); if (window.ATMOS) ATMOS(S, t); const L = [], far = S.goal === 'far', zg = far ? 105 : 0, dir = far ? 1 : -1, D = (x, z) => P3(x, 0, z)[3];
   for (const m of S.men) if (t >= m.from && t < m.to) { const [x, z] = m.at(t); L.push([D(x, z) - (m.pup && m.pup.grip ? .8 : 0), () => drawMan(m, t)]); }
   let bulge; if (S.ballAt) { const b = S.ballAt(t); L.push([D(b.x, b.z), () => { drawBall(b, S.spin || 1); flush(); }]); if (S.net !== undefined && t >= S.net) { const n = S.ballAt(S.net), q = t - S.net; bulge = [n.x, n.y, 1.4 * Math.exp(-q * 3.5) * Math.cos(q * 13)]; } }
   if (S.goal !== null) L.push([D(0, zg + dir * GD), () => { goalNet(zg, dir, .55, bulge); goalFrame(zg); flush(); }]);
