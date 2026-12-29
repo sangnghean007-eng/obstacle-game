@@ -99,9 +99,10 @@ def do(v):
         q=C[:,i:i+w]; e=np.sort(np.percentile(q,90,axis=1)-np.percentile(q,10,axis=1)); l=hi[i:i+w]; s=np.sign(np.where(abs(l)>.03,l,0)); s=s[s!=0]
         out.append((float(t[i]),float(e[-3]),int((np.diff(s)!=0).sum()) if np.ptp(l)>.25 and np.median(Z[i:i+w,13:17,2],0).min()>.4 else 0,float(np.hypot(*(v['X'][i+w-1]-v['X'][i]))/m),float(abs(np.polyfit(t[i:i+w],np.log(S[i:i+w]*v['g'][i:i+w]),1)[0])),float(np.nanmedian(np.r_[v['co'][i:i+w],np.nan if np.isfinite(v['co'][i:i+w]).any() else 0.]))))
     return out
-def loi(film,cuts=(),in_=False):
-    F=[]; V=[]
-    for v in vet(film,cuts):
+def loi(film,cuts=(),in_=False,luu=None):
+    F=[]; V=[]; Q=vet(film,cuts)
+    if luu: import pickle; pickle.dump(Q,open(luu,'wb'))                       # manh.py uses the same tracks
+    for v in Q:
         V.append((float(v['t'][0]),float(v['t'][-1])))
         D=do(v); S=float(np.median(v['S'])); x=float(np.median(v['Z'][:,19,0]))/W; cho='bên trái' if x<.36 else 'bên phải' if x>.64 else 'ở giữa'; to=S/H
         if in_: print(f"{v['t'][0]:.1f}-{v['t'][-1]:.1f} {cho} cao {to:.0%}"); [print('   %.1f gap %3.0f  buoc %d  di %.2f  to len %.2f  co %.2f'%q) for q in D]
@@ -116,6 +117,6 @@ def loi(film,cuts=(),in_=False):
                 run=[q[0]] if q and ok(q) else []
     return sorted(F,key=lambda q:q[2]),V
 if __name__=='__main__':
-    import json; cv2.setNumThreads(1); tai(); a=[q for q in sys.argv[1:] if q[:2]!='--']; F,V=loi(a[0],json.loads(a[1]) if len(a)>1 else (),'--do' in sys.argv)
+    import json; cv2.setNumThreads(1); tai(); a=[q for q in sys.argv[1:] if q[:2]!='--']; F,V=loi(a[0],json.loads(a[1]) if len(a)>1 else (),'--do' in sys.argv,a[2] if len(a)>2 else None)
     if '--json' in sys.argv: print(json.dumps([F,V]))
     else: [print(f'{l:5} {k:8} {x:.1f}-{y:.1f}  {w}') for l,k,x,y,w in F]

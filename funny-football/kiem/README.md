@@ -8,12 +8,12 @@ Every exported file, trial or final, gets <name>.da-kiem.json beside it. Check i
 ./cai.sh                                      # once per container, ~1 min (free models from GitHub)
 python3 kiem.py film.mp4 film.json --sheet loi.jpg   # look only
 ./xuat.sh film.mp4 film.json /mnt/project-files/dang-bai/epNN/film.mp4   # check, then export only without LOI
-./xuat.sh --thu scene.mp4 film.json /mnt/project-files/<film>/scene.mp4  # a TRIAL SCENE: film.json needs only "nguon"; missing sound, words or cover do not block
+./xuat.sh --thu scene.mp4 film.json /mnt/project-files/<film>/scene.mp4  # a TRIAL SCENE: film.json needs only "nguon", and the men looked at on the sheets; missing sound, words or cover do not block
 ```
 Kit episodes (`khung/tools/build.sh`) go through it by themselves. `loi.jpg` is ONE picture with every fault as before | after: read that instead of frame strips.
 
 film.json: `{"cover": "cover.jpg", "script": "every spoken word in order, with its . ! ?", "bang": "bang.json", "nguon": "nguon.json", "cuts": [seconds of planned cuts], "allow": [[from, to, "GIAT", "why this is right"]]}`
-`cover`, `script`, `bang` and `nguon` are required to export. `cuts` is optional: with it, a cut that keeps the same framing and is not in the list is a fault. `allow` is for faults looked at and meant (an explosion cloud, a button press); the reason stays in the report. Never allow something you have not looked at.
+`cover`, `script`, `bang` and `nguon` are required to export. `soi` (path of the table of men looked at) is optional: by default `<film>.soi.json` beside the film. `cuts` is optional: with it, a cut that keeps the same framing and is not in the list is a fault. `allow` is for faults looked at and meant (an explosion cloud, a button press); the reason stays in the report. Never allow something you have not looked at.
 
 | Code | What it finds | Blocks |
 |---|---|---|
@@ -32,6 +32,22 @@ film.json: `{"cover": "cover.jpg", "script": "every spoken word in order, with i
 | NGUON | the table of where every figure's movement comes from: missing, a shot left out, an unknown source. "chưa có nguồn" and fewer rows than men seen are printed for the reviewer | yes, `allow` does not lift it |
 | TAI-CHO | a man's legs run while he stays where he is against the scenery, does not grow, and the grass at his feet lies still | from 1 s |
 | GIU-DANG | no limb, trunk or head changes its angle (swaying the whole cut-out does not count) | 2 s and longer, man over 30 % of the picture height; smaller or shorter is printed |
+
+| SOI | the table of the men looked at on the enlarged sheets: missing, made for another render, a man left out, an empty field, a fault still named, two men with the same words. Trial scenes too | yes, `allow` does not lift it |
+| ONG-QUAN | the two legs of the shorts are not one garment: one hem has a dark band, the other has none | yes, `allow` does not lift it |
+| MAU-DA | thighs and knees take another tint (pinker, yellower) than the same man's a moment before | both legs; one leg alone is printed |
+| HO-DUI | thigh bare almost from the hip | from 3 moments of 1/12 s |
+
+## Cut pieces must not show (manh): the enlarged sheets
+Owner, 29 Dec 2026: "Quần cắt còn lỗi kìa", "Không lặp lại mấy lỗi này hộ tôi cái".
+1. Run `./xuat.sh --thu ...` once. It stops, and leaves `<film>.soi-1.jpg`, `-2.jpg`... beside the film: every man, 12 times a second, shoulders to knees (a pose that did not change is shown once), and an empty `<film>.soi.json`.
+2. Look at EVERY sheet, man by man. In `soi.json` write for each: `la_ai` (who), `hong` (hips and shorts), `goi` (thighs and knees), `vai` (shoulders and elbows): what was SEEN. A man's number can slide to another man when they cross: name both. `sot`: men in the shot whom the sheets lack (small or hidden ones), enlarged by hand, with what was seen, or "đủ".
+3. A fault seen = mend the film, not the table. A new render makes new sheets and an empty table; the old one is kept as `<film>.soi.cu.json`. Run again; it exports when all is filled.
+`python3 manh.py scene.mp4` makes the sheets and measures while building, without the rest.
+Look for: both legs of the shorts with the same stripes, trim and length, joined to the hips; no sawtooth edges; no patch of sock or cloth on a knee; both legs the same skin, the far one only a little darker.
+**A rig, before there is a film:** `manh.kiem_bo(ve, dang)`: `ve(pose)` returns the man alone as RGBA (`manh.hai_nen` makes that from a rig that can only draw onto a ground) and his hips, knees, elbows and wrists; `dang` = all the poses he will play. Same measures, plus RANG-CUA (sawtooth edge near hips and thighs; a hand beside the thigh can set it off: look). Puppets of kho also have `kiem_khop` in kho/ma/khau.py for seams inside the joints.
+Measured 29 Dec 2026: al-hilal/moc-bong-ban8.mp4 is stopped by measurement at 2.13-2.33 s (shorts of two kinds) and 2.40-2.53 s (pink thighs); pha-ronaldo-ban-6.mp4 passes once its table is filled; the accepted Messi film has no blocking fault from the measures.
+The measures are a net with holes: they said nothing about 1.9-2.1 s and after 2.53 s of that same clip, nor about the yellow patch on the knee at 2.47 s. All of it is plain on the sheet. The sheet is the check, the measures only a help.
 
 ## Where the movement comes from (nguon): fill it in BEFORE animating
 ```
@@ -66,5 +82,6 @@ LANG counts below -50 dB, so a held breath with crowd under it is fine.
 - Whether a source written in the table was really used: the reviewer compares. Men under 13 % of the picture height, shots under 1 s, and a man the finder loses are not judged for TAI-CHO and GIU-DANG.
 - Whether the words on screen are the question itself, whether the question is a good one, or whether the evidence in the list is true: the reviewer still reads those.
 - Small expression swaps (54.12, 54.48, 28.13 s in Ronaldo version 1 were missed), and players smaller than about 1/12 of the picture height: "các cầu thủ gần như đứng yên" in wide shots still needs an eye.
+- Whether the words in the soi table are true: the reviewer opens the same sheets.
 - Wrong kit, wrong foot, wrong direction, bad joints, stretched limbs, a dull story, a whisper. must-have.md still counts.
 - Speech recognition spells names its own way; near spellings are accepted, so a name said wrongly can pass.
