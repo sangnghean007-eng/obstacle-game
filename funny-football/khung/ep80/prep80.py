@@ -7,7 +7,7 @@ def light(q):                                                             # same
     N = np.dstack([-cv2.Sobel(z, 5, 1, 0) / 8, -cv2.Sobel(z, 5, 0, 1) / 8, np.ones_like(z)]); N /= np.linalg.norm(N, axis=2, keepdims=True); return ((N[..., ::-1] * .5 + .5) * 255).astype(np.uint8)
 new = []
 for a in sys.argv[1:]:
-    n, h, k = (a.split(':') + ['940', '1'])[:3] if a.count(':') < 2 else a.split(':'); q = cv2.imread(f'm/{n}.png', -1).astype(np.float32); b, g, r, al = [q[..., i] for i in range(4)]
+    n, h, k = (a.split(':') + ['940', '1'][a.count(':'):])[:3]; q = cv2.imread(f'm/{n}.png', -1).astype(np.float32); b, g, r, al = [q[..., i] for i in range(4)]
     lim = np.maximum(r, b); edge = cv2.dilate((al < 200).astype('uint8'), np.ones((13, 13))) > 0; plant = np.zeros(al.shape, bool)
     if n == 'CK_4': plant[330:540, :330] = True
     spill = (g > lim + 4) & ~plant; pure = (g > 95) & (g > 1.7 * r) & (g > 1.45 * b) & ~plant; al[pure] = 0; q[..., 1] = np.where(spill, lim, g); q[..., 3] = al

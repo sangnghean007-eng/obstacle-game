@@ -1,3 +1,3 @@
 // scenes and when they start, in film seconds
 const AT80 = { h1: 0, a1: fr(ST.amo[0]), a2: fr(ST.mon[0] - .03), k1: fr(ST.car[0] - .03), k2: fr(ST.con[0] - .03), u1: fr(ST.hul[0] - .03), u2: fr(ST.mths[0] - .04), o1: fr(ST.poc[0] - .03), o2: fr(ST.four[0] - .04), x1: fr(ST.xms[0] - .03), z1: fr(ST.froz[0] - .06), g1: fr(ST.go[0]), r1: fr(ST.two2[0] - .06), l1: fr(ST.lift[0]), l2: fr(ST.stop[0]), b1: fr(ST.btn[0]), s1: fr(ST.ask[0] - .05), e2: fr(ST.loop[0]), end: fr(ST.end[0]) };
-const NEW80 = ['AM_1', 'AM_2', 'CK_1', 'CK_2', 'CK_3', 'CK_4', 'PC_1', 'PC_2', 'PB_1', 'PB_2', 'TH_1', 'TS_1', 'TV_1'].filter(n => typeof SKEL[n] !== 'undefined');
+const NEW80 = ['AM_1', 'AM_2', 'CK_1', 'CK_2', 'CK_3', 'CK_4', 'PC_1', 'PC_2', 'PB_1', 'PB_2', 'TH_1', 'TS_1', 'TV_1', 'CO_1'].filter(n => typeof SKEL[n] !== 'undefined');

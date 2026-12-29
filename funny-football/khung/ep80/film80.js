@@ -2,7 +2,7 @@
 const _b2 = boot; boot = async sc => { await _b2(sc); IMG.dug = await load('dug.jpg'); };
 const IN = (t, a, b) => t >= a && t < b, lastOf = (t, K) => { let q = K[0]; for (const k of K) if (t >= k[0]) q = k; return q; };
 // trousers next to a hanging hand belong to the leg, not to the hand (else a spike grows out of the shin)
-window.SOLID.PO_1 = [[228, 688, 330, 740, 6], [228, 740, 330, 826, 7], [90, 690, 185, 735, 9]];
+window.SOLID.CO_1 = [[-20, -20, 9999, 9999, 0]]; window.SOLID.PO_1 = [[228, 688, 330, 740, 6], [228, 740, 330, 826, 7], [90, 690, 185, 735, 9]];
 // ------------------------------------------------------------ the dugout: one painting, the weather and the board belong to the code
 const BD = { x: 250, y: 535, w: 580, h: 236 };
 // keys: [[second, what is on the board, colour], ...]; it flips like an old station board
@@ -39,7 +39,7 @@ SCENE('a1', LS('a1', t => { const k = S01(t, A1T, A1T + .16), q = S01(t, when('a
 const A2W = when('a2', 'mon', 5);
 SCENE('a2', LS('a2', t => { const k = S01(t, .1, 1.0), q = S01(t, A2W - .05, A2W + .1); return { x: lerp(610, 540, k), y: lerp(1030, 1010, k) + 30 * q, z: lerp(1.14, 1.04, k) + .10 * q, r: 1.2 - k }; },
   (t, V) => { inV(V, () => { dug(t, 'snow', [[0, PLC(6), '#4dff72']]); cal(890, 1010, t, .05, 'SUNDAY', 4, 'MONDAY', 5); feet(480, 160, .35); }); flush();
-    if (t < A2W - .1) pup(V, 'AM_1', 480 + 7 * sn(t * 40) * S01(t, .7, A2W - .1), GY, S80.AM_1, { T: 1.6 * sn(t * 4), H: 7 * sn(t * 5) }, LIW.snow); else { pup(V, 'CO_1', 480, GY - 60, S80.CO_1, { T: 7 * sn(t * 6) * Math.exp(-(t - A2W) * 1.2) + 2 * sn(t * 3) }, LIW.snow); gone(V, 480, t, A2W - .1); }
+    if (t < A2W - .1) pup(V, 'AM_1', 480 + 7 * sn(t * 40) * S01(t, .7, A2W - .1), GY, S80.AM_1, { T: 1.6 * sn(t * 4), H: 7 * sn(t * 5) }, LIW.snow); else { const u = Math.max(0, t - A2W - .22), y = Math.min(0, -225 + 2600 * u * u), l = u - .294; pup(V, 'CO_1', 480, GY + 4 + y, S80.CO_1, { T: 6 * sn((t - A2W) * 9) * Math.exp(-(t - A2W) * 2.5), sy: l > 0 ? 1 - .16 * Math.exp(-l * 7) * Math.cos(l * 20) : 1, sx: l > 0 ? 1 + .10 * Math.exp(-l * 7) * Math.cos(l * 20) : 1 }, LIW.snow); gone(V, 480, t, A2W - .1); }
     vig(); tg(t, A2W + .12, 'SACKED. IN 6TH.', RE); }));
 // 3. Carrick
 const KB = [2, 3, 4].map((i, j) => when('k1', 'beat', [3, 4, 5][j] + 0)), KT = when('k1', 'third', 2);

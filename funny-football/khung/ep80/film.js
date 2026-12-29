@@ -3,7 +3,7 @@ BACK = 'trafford.jpg';
 const sn = Math.sin, S01 = (t, a, b) => sm((t - a) / (b - a)), fr = x => Math.round(x * 30) / 30;
 // scenes and when they start, in film seconds
 const AT80 = { h1: 0, a1: fr(ST.amo[0]), a2: fr(ST.mon[0] - .03), k1: fr(ST.car[0] - .03), k2: fr(ST.con[0] - .03), u1: fr(ST.hul[0] - .03), u2: fr(ST.mths[0] - .04), o1: fr(ST.poc[0] - .03), o2: fr(ST.four[0] - .04), x1: fr(ST.xms[0] - .03), z1: fr(ST.froz[0] - .06), g1: fr(ST.go[0]), r1: fr(ST.two2[0] - .06), l1: fr(ST.lift[0]), l2: fr(ST.stop[0]), b1: fr(ST.btn[0]), s1: fr(ST.ask[0] - .05), e2: fr(ST.loop[0]), end: fr(ST.end[0]) };
-const NEW80 = ['AM_1', 'AM_2', 'CK_1', 'CK_2', 'CK_3', 'CK_4', 'PC_1', 'PC_2', 'PB_1', 'PB_2', 'TH_1', 'TS_1', 'TV_1'].filter(n => typeof SKEL[n] !== 'undefined');
+const NEW80 = ['AM_1', 'AM_2', 'CK_1', 'CK_2', 'CK_3', 'CK_4', 'PC_1', 'PC_2', 'PB_1', 'PB_2', 'TH_1', 'TS_1', 'TV_1', 'CO_1'].filter(n => typeof SKEL[n] !== 'undefined');
 const AT0 = AT80, NXT = Object.keys(AT0), LENS = k => fr(AT0[NXT[NXT.indexOf(k) + 1]] - AT0[k]), when = (k, q, i = 0) => ST[q][i] - AT0[k];
 const says = (k, id, r = 11, a = 9) => t => { const b = when(k, id), e = when(k, id, 1); return t < b || t > e ? 0 : a * Math.abs(sn((t - b) * r)); };
 const word = (t, a, b, s, x, y, size, col, rot = -3) => { if (t >= a && t < b) type(s, x, y, size, col, t - a, rot, { a: 1 - sm((t - b + .08) / .08) }); };
@@ -63,7 +63,7 @@ const nameTag = (t, a, x, y, name, place, col) => { const k = S01(t, a, a + .12)
 const _b2 = boot; boot = async sc => { await _b2(sc); IMG.dug = await load('dug.jpg'); };
 const IN = (t, a, b) => t >= a && t < b, lastOf = (t, K) => { let q = K[0]; for (const k of K) if (t >= k[0]) q = k; return q; };
 // trousers next to a hanging hand belong to the leg, not to the hand (else a spike grows out of the shin)
-window.SOLID.PO_1 = [[228, 688, 330, 740, 6], [228, 740, 330, 826, 7], [90, 690, 185, 735, 9]];
+window.SOLID.CO_1 = [[-20, -20, 9999, 9999, 0]]; window.SOLID.PO_1 = [[228, 688, 330, 740, 6], [228, 740, 330, 826, 7], [90, 690, 185, 735, 9]];
 // ------------------------------------------------------------ the dugout: one painting, the weather and the board belong to the code
 const BD = { x: 250, y: 535, w: 580, h: 236 };
 // keys: [[second, what is on the board, colour], ...]; it flips like an old station board
@@ -100,7 +100,7 @@ SCENE('a1', LS('a1', t => { const k = S01(t, A1T, A1T + .16), q = S01(t, when('a
 const A2W = when('a2', 'mon', 5);
 SCENE('a2', LS('a2', t => { const k = S01(t, .1, 1.0), q = S01(t, A2W - .05, A2W + .1); return { x: lerp(610, 540, k), y: lerp(1030, 1010, k) + 30 * q, z: lerp(1.14, 1.04, k) + .10 * q, r: 1.2 - k }; },
   (t, V) => { inV(V, () => { dug(t, 'snow', [[0, PLC(6), '#4dff72']]); cal(890, 1010, t, .05, 'SUNDAY', 4, 'MONDAY', 5); feet(480, 160, .35); }); flush();
-    if (t < A2W - .1) pup(V, 'AM_1', 480 + 7 * sn(t * 40) * S01(t, .7, A2W - .1), GY, S80.AM_1, { T: 1.6 * sn(t * 4), H: 7 * sn(t * 5) }, LIW.snow); else { pup(V, 'CO_1', 480, GY - 60, S80.CO_1, { T: 7 * sn(t * 6) * Math.exp(-(t - A2W) * 1.2) + 2 * sn(t * 3) }, LIW.snow); gone(V, 480, t, A2W - .1); }
+    if (t < A2W - .1) pup(V, 'AM_1', 480 + 7 * sn(t * 40) * S01(t, .7, A2W - .1), GY, S80.AM_1, { T: 1.6 * sn(t * 4), H: 7 * sn(t * 5) }, LIW.snow); else { const u = Math.max(0, t - A2W - .22), y = Math.min(0, -225 + 2600 * u * u), l = u - .294; pup(V, 'CO_1', 480, GY + 4 + y, S80.CO_1, { T: 6 * sn((t - A2W) * 9) * Math.exp(-(t - A2W) * 2.5), sy: l > 0 ? 1 - .16 * Math.exp(-l * 7) * Math.cos(l * 20) : 1, sx: l > 0 ? 1 + .10 * Math.exp(-l * 7) * Math.cos(l * 20) : 1 }, LIW.snow); gone(V, 480, t, A2W - .1); }
     vig(); tg(t, A2W + .12, 'SACKED. IN 6TH.', RE); }));
 // 3. Carrick
 const KB = [2, 3, 4].map((i, j) => when('k1', 'beat', [3, 4, 5][j] + 0)), KT = when('k1', 'third', 2);
