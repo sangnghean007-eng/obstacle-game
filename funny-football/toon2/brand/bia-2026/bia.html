@@ -6,8 +6,8 @@ body>*{position:absolute}
 #tint{inset:0;background:linear-gradient(#33459c,#4a60c8 55%,#33459c);mix-blend-mode:multiply}
 #rays{inset:0;background:repeating-conic-gradient(from 3deg at 50% 50%,rgba(255,225,130,.09) 0 6deg,transparent 6deg 12deg)}
 #mid{left:640px;top:360px;width:1280px;height:720px;background:radial-gradient(closest-side,rgba(15,18,45,.88) 45%,transparent)}
-#co{left:0;right:0;top:1200px;bottom:0;background:repeating-linear-gradient(90deg,#2f8f3a 0 80px,#2a8034 80px 160px);border-top:9px solid #fff}
-#bang{left:-400px;right:-400px;top:1096px;height:104px;background:#ffd23f;border-top:8px solid #111;border-bottom:8px solid #111;color:#14161f;font-size:62px;line-height:90px;text-align:center;white-space:nowrap;letter-spacing:3px}
+#co{left:0;right:0;top:1104px;bottom:0;background:repeating-linear-gradient(90deg,#2f8f3a 0 80px,#2a8034 80px 160px);border-top:9px solid #fff}
+#bang{left:-400px;right:-400px;top:1000px;height:104px;background:#ffd23f;border-top:8px solid #111;border-bottom:8px solid #111;color:#14161f;font-size:62px;line-height:90px;text-align:center;white-space:nowrap;letter-spacing:3px}
 #bang span{margin:0 29px}
 .n{filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
 svg{left:0;top:0}
@@ -15,13 +15,14 @@ svg{left:0;top:0}
 <div id=doi></div>
 <div id=bang></div><div id=co></div>
 <svg width=2560 height=1440 font-family=B text-anchor=middle stroke-linejoin=round paint-order=stroke>
-<g transform="translate(1262 666) rotate(-3)"><text x=5 y=8 font-size=134 fill=#111 stroke=#111 stroke-width=36>SOCCER 365</text><text font-size=134 fill=#ffd23f stroke=#111 stroke-width=25>SOCCER 365</text></g>
-<g transform="translate(1262 758) rotate(-3)"><rect x=-280 y=-42 width=560 height=76 rx=12 fill=#c0281c stroke=#111 stroke-width=8 /><text y=16 font-size=48.5 fill=#fffaf0>REAL MATCHES · CARTOON PARODY</text></g>
-<text x=1258 y=876 font-size=60 fill=#fffaf0 stroke=#111 stroke-width=14 letter-spacing=2>NEW SHORT EVERY DAY</text></svg>
+<g transform="translate(1276 657) rotate(-4)"><text x=5 y=8 font-size=150 fill=#111 stroke=#111 stroke-width=36>SOCCER</text><text font-size=160 fill=#ffd23f stroke=#111 stroke-width=25>SOCCER</text></g>
+<g transform="translate(1290 812) rotate(-4)"><text x=5 y=8 font-size=190 fill=#111 stroke=#111 stroke-width=36>365</text><text font-size=190 fill=#fffaf0 stroke=#111 stroke-width=25>365</text></g>
+<g transform="translate(1280 886) rotate(-2)"><rect x=-192 y=-36 width=384 height=66 rx=12 fill=#c0281c stroke=#111 stroke-width=8 /><text y=15 font-size=48 fill=#fffaf0>NEW SHORT EVERY DAY</text></g></svg>
 <script>
-bang.innerHTML='<span>SOCCER 365</span>⚽'.repeat(7).slice(0,-1).replace(/⚽/g,'<span style="margin:0">•</span>')
-// [file, x of the head's middle, scale, y of the top]; back to front
-const S=.455,H={R1:300,R2:420,R3:440,R4:410,M1:300,M2:420,M3:390,M4:330}   // head middle inside each file, px
-const B=1160,L=[['R4',888,4],['R3',766,-22],['R2',660,-52],['R1',568,6],['M2',1922,-58],['M3',1804,-30],['M4',1636,4],['M1',1983,4]]
-for(const [n,x,d] of L){const i=new Image;i.src=n+'.png';i.className='n';i.onload=()=>{i.width=i.naturalWidth*S;i.style.cssText=`position:absolute;left:${x-H[n]*S}px;top:${B+d-i.naturalHeight*S}px`};doi.append(i)}
+bang.innerHTML=['SOCCER 365','REAL MATCHES, CARTOON PARODY','SOCCER 365','REAL MATCHES, CARTOON PARODY','SOCCER 365'].map(t=>`<span>${t}</span>`).join('•')
+// middle of the head inside each file, px
+const H={R1:530,R2:405,R3:416,R4:368,M1:287,M2:410,M3:374,M4:396},v=new URLSearchParams(location.search).get('v')||'a'
+// [file, x of the head's middle, scale, top]; back to front. a = four ages, b = three ages
+const V={a:[['R1',572,.25,690],['R2',706,.33,632],['R3',830,.355,574],['R4',985,.40,516],['M1',1988,.24,690],['M2',1858,.33,632],['M3',1742,.355,574],['M4',1575,.40,516]]}
+for(const [n,x,s,y] of V[v]){const i=new Image;i.src=n+'.png';i.className='n';i.onload=()=>{i.width=i.naturalWidth*s;i.style.cssText=`position:absolute;left:${x-H[n]*s}px;top:${y-22*s}px`+(n=='M3'?';clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 62%,26% 62%,26% 43%,0 43%)':'')};doi.append(i)}
 </script>
