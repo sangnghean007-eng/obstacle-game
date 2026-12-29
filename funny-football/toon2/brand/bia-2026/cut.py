@@ -31,7 +31,9 @@ for f,n in(('ronaldo-4-tuoi',['','R2','R3','']),('messi-4-tuoi',['','M3','M2',''
         for k_,(fx,y0,y1) in {'M5':(.23,.40,.68),'M3':(.26,.43,.62)}.items():
             if n[j]==k_: r[int(y0*len(r)):int(y1*len(r)),:int(fx*r.shape[1]),3]=0
         if n[j]=='R7':                                                          # longer shorts, so they reach the board while the hands stay in the phone strip
-            y0,y1,x0,x1=1225,len(r),340,900; pad=np.zeros((150,r.shape[1],4),r.dtype); r=np.vstack([r,pad])
+            y0,y1,x0,x1=1225,len(r),340,900; pad=np.zeros((240,r.shape[1],4),r.dtype); r=np.vstack([r,pad])
             r[y0:,x0:x1]=cv2.resize(r[y0:y1-2,x0:x1],(x1-x0,len(r)-y0),interpolation=cv2.INTER_CUBIC)
+            # shorter body under the chin: leaves room for the three shouts over his head
+            r=np.vstack([r[:625],cv2.resize(r[625:],(r.shape[1],int(.8*(len(r)-625))),interpolation=cv2.INTER_AREA)])
         cv2.imwrite(f'{n[j]}.png',np.clip(r,0,255).astype(np.uint8))
 bg=cv2.resize(cv2.imread(f'{K}/san/berlin-2006.jpg'),(2880,1440),interpolation=cv2.INTER_AREA)[:,160:2720]; cv2.imwrite('san.jpg',bg,[1,92])
