@@ -146,7 +146,12 @@ Evidence: % viewed from vidIQ (25 Dec) for 12 of our own Shorts of 20-30 s, meas
   one man to follow; no other match events. % viewed is not out yet, so why it spread is still a guess.
 - Third strong Short, hamid sahari, youtube.com/shorts/d_VdpkPrxfA, 1.2M views, 41 s: 4 jokes, 8 cuts, no real speech, longest gap about 2.5 s, no loop.
   It opens in mid-action on a penalty; the miss flies out of the stadium and hits the animator at his desk. Each result becomes a small human scene, not a replay of the goals. Same joke density as the other two.
-- [ ] About 29 Dec 2026: read % viewed and the retention curves of Ep72 and Ep73, and correct any rule that does not hold.
+- [x] **29 Dec 2026, retention curves (vidIQ), Ep73 and Ep74.** Share watching = watches of that moment / views; above 100% means rewatching. Ep72's curve was not bought.
+  Ep73 (26 s): about 102% viewed (estimate: mean of the curve). 162% at the start, 99% at 13 s, 84% at 21 s, 76% at 24 s, then 37% in the last 1.2 s, after the closing question is on screen. Above the median of similar-length videos throughout.
+  Ep74 (62 s): about 66% viewed (same estimate). 134% at the start, 102% at 6 s, 82% at 12 s, 69% at 19 s, 58% at 31 s, 50% at 56 s, 30% at the end.
+- [ ] **In a long film, the risk is the first 20 s, not the second half.** Ep74 lost about 65 points (134 to 69) by 19 s but under 10 from 37 to 58 s (toilet story, two goals, front page).
+  Its first 18 s are mostly one goal seen from one angle, goal after goal; the weakest stretch against similar videos is around 18 s. Claude's reading, not proven:
+  do not list events one by one early; change the picture or the kind of moment, and bring the twist (here the toilet, at 30 s) forward.
 
 ## 26 Dec 2026: Ep74 "STILL NOT OVER" (Brazil 1-7 Germany, 61 s; the owner's own beat order; feedback for next time: too little movement, see the MOVEMENT section)
 - Shape: one question ("Is it over?") asked after every goal, each "NOT YET" looks different and comes faster; ends on a front page, a breath, then "SATURDAY?!" on the opening picture (loops).
