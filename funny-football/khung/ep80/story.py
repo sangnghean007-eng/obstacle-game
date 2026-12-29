@@ -89,11 +89,11 @@ add(M, thump(40, .9), g_('hul'), 1.0); add(M, fade(rainy(g_('poc') - g_('hul')),
 for q in (g_('ten'), g_('ten', 5)): add(M, clack(), q, 1.0); add(M, thump(60, .3), q, .6)
 for q in range(5): add(M, swish(.12), g_('hull', 3) + .32 + q * .09, .28)
 add(M, norm(bp(nz(.28), 900, 6500) * np.exp(-t_(.28) * 13)), g_('mths') + .78, .40)          # the sneeze
-add(M, flap(), g_('first') + .05, .6); add(M, flap(), g_('first', 5), .9); add(M, clack(), g_('first', 5) + .03, .4)
-add(M, steps(.7, 3.2), g_('bye') - .30, .08)
-bed(g_('poc'), g_('four'), .5, .08)
-for q in (g_('four'), g_('twice')): add(M, clack(), q, 1.0); add(M, thump(52, .4), q, .9); add(M, take('ooh_crowd')[:int(.8 * R)], q + .05, .35)
-add(M, thump(40, .8), g_('xmas', 5), 1.1); add(M, clack(), g_('xmas', 5), .9)
+add(M, bp(nz(.10), 500, 2500) * np.exp(-t_(.10) * 40), g_('first', 5), .30)          # the crown drops
+
+bed(g_('poc'), g_('four'), .5, .04)
+for q in (g_('four'), g_('twice')): add(M, clack(), q, 1.0); add(M, thump(170, .1), q, .9); add(M, take('ooh_crowd')[:int(.8 * R)], q + .05, .35)
+add(M, thump(180, .1), g_('xmas', 5), .9); add(M, clack(), g_('xmas', 5), .9)
 add(M, whoosh(.4, 400, 2600), g_('froz') - .36, .4); heart(g_('froz') + .1, g_('go'), .56, .7)
 h = g_('hit')
 if BR == 'win': net(h, 1.1); add(M, take('cheer_crowd')[:int(2.8 * R)], h, .95); bed(h, g_('lift') - .1, 1., .5)
