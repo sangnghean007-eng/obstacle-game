@@ -27,7 +27,7 @@ def den(F,t):
 OI=np.load(MX+'Offensive_Idle.npz'); ON=[str(x).split(':')[1] for x in OI['N']]; OP=OI['P'].astype(float); oi=lambda k,f:OP[int(f)%318,ON.index(k)]*(1-f%1)+OP[(int(f)+1)%318,ON.index(k)]*(f%1)
 class Chan:
     def __init__(s,lop_,h0,h1,giua,goi,co,f0,nhip,rong=.45,lech=0.):
-        im,a,o=lop_; ox,oy=int(o[0]),int(o[1]); s.o=o; s.rong=rong; s.lech=lech/700./rong; s.f0=f0; s.nhip=nhip; s.goi=goi; s.co=co; s.h0=h0; big=im.copy(); al=a.copy(); y0,y1=h0-120,h1; S0=im[h0-oy:h1-oy]; A0=a[h0-oy:h1-oy]
+        im,a,o=lop_; ox,oy=int(o[0]),int(o[1]); s.o=o; s.rong=rong; s.lech=lech; s.f0=f0; s.nhip=nhip; s.goi=goi; s.co=co; s.h0=h0; big=im.copy(); al=a.copy(); y0,y1=h0-120,h1; S0=im[h0-oy:h1-oy]; A0=a[h0-oy:h1-oy]
         big[y0-oy:y1-oy]=cv2.resize(S0,(S0.shape[1],y1-y0),interpolation=cv2.INTER_CUBIC); al[y0-oy:y1-oy]=cv2.resize(A0,(S0.shape[1],y1-y0)); D=(big,al,o); P=(im,a,o); s.p={}
         gx=lambda y:float(np.interp(y,[q[1] for q in giua],[q[0] for q in giua])); ys=lambda a_,b_:[y for y in range(a_,b_,12)]+[b_]
         for c in 'PT':
@@ -37,8 +37,8 @@ class Chan:
             s.p[c]=dict(dui=Khuc(D,(K[0],K[1]-150),K,[(x+(14 if c=='P' else -14)*(y<h0-20)*0,y) for x,y in pol(h0-14,K[1]+14)]),cang=Khuc(P,K,C,pol(h1-4,C[1]+6)),giay=Khuc(P,C,(C[0],C[1]+80),pol(C[1]-10,2110)))
         s.L1=150.; s.ong={}; s.giua=giua[1][0]; s.up=a*np.clip((h0+3-np.arange(oy,oy+a.shape[0]))/3.,0,1)[:,None]                      # phần trên: áo quần, đầu, tay
     def tt(s,t):
-        f=s.f0+t*30*s.nhip; k=700.; kx=k*s.rong; b=np.mean([oi('Hips',q)[0]-oi('Hips',0)[0] for q in range(int(s.f0),int(s.f0+70*s.nhip),5)])-s.lech; R=dict(hong=((oi('Hips',f)[0]-oi('Hips',0)[0]-b)*kx,-(oi('Hips',f)[2]-oi('Hips',0)[2])*k))
-        for c,n in(('P','Right'),('T','Left')): R[c]=((oi(n+'Foot',f)[0]-oi(n+'Foot',0)[0]-b)*kx,-max(0,oi(n+'Foot',f)[2]-.112)*k*.8)
+        f=s.f0+t*30*s.nhip; k=700.; kx=k*s.rong; g=s.f0; R=dict(hong=((oi('Hips',f)[0]-oi('Hips',g)[0])*kx+s.lech*t/2.3,-(oi('Hips',f)[2]-oi('Hips',g)[2])*k*.6))
+        for c,n in(('P','Right'),('T','Left')): R[c]=((oi(n+'Foot',f)[0]-oi(n+'Foot',g)[0])*kx+s.lech*t/2.3,-max(0,oi(n+'Foot',f)[2]-max(.112,oi(n+'Foot',g)[2]))*k*.45)
         return R
     def quan(s,u,v,d):
         """ống quần đi theo đùi"""
@@ -70,9 +70,9 @@ def tay_P(F,t,S,O,hx,w):
         if w>=.5: n=-n
         c=(l1*l1+r*r-l2*l2)/(2*l1*r); J[s_+'k']=v+(u*c+n*np.sqrt(max(0,1-c*c)))*l1; J[s_+'t']=v+u*r
     tt=D2.tt; D2.tt=[q for q in tt if q[0][1:] not in('dui','cang','ban')]; D2.ve(F,J,O,S); D2.tt=tt
-CR=Chan(LR,1616,1650,[(783,1480),(781,1600),(783,1700),(820,1800),(830,1930),(822,2110)],dict(P=(728,1655),T=(848,1650)),dict(P=(748,1945),T=(921,1968)),52,1.1,.76,-22)
-CM=Chan(LM,1636,1668,[(1092,1480),(1090,1600),(1092,1690),(1114,1780),(1114,1960),(1112,2010),(1100,2024),(1096,2110)],dict(P=(1038,1665),T=(1143,1665)),dict(P=(1068,1942),T=(1178,1958)),30,1.15,.50,-42)
-CP=Chan(LP,1614,1650,[(1356,1480),(1358,1600),(1362,1690),(1378,1780),(1380,1950),(1380,2000),(1348,2022),(1340,2110)],dict(P=(1312,1660),T=(1406,1660)),dict(P=(1342,1938),T=(1430,1955)),248,.95,.18,-30)
+CR=Chan(LR,1616,1650,[(783,1480),(781,1600),(783,1700),(820,1800),(830,1930),(822,2110)],dict(P=(728,1655),T=(848,1650)),dict(P=(748,1945),T=(921,1968)),52,1.0,.20)
+CM=Chan(LM,1636,1668,[(1092,1480),(1090,1600),(1092,1690),(1114,1780),(1114,1960),(1112,2010),(1100,2024),(1096,2110)],dict(P=(1038,1665),T=(1143,1665)),dict(P=(1068,1942),T=(1178,1958)),34,1.15,.13,-26)
+CP=Chan(LP,1614,1650,[(1356,1480),(1358,1600),(1362,1690),(1378,1780),(1380,1950),(1380,2000),(1348,2022),(1340,2110)],dict(P=(1312,1660),T=(1406,1660)),dict(P=(1342,1938),T=(1430,1955)),250,.95,.14,16)
 # ---- số 19: đi bộ đo từ người thật (Standard_Walk), chiếu phối cảnh, đi xa dần tới chấm
 SW=np.load(MX+'Standard_Walk.npz'); SN=[str(x).split(':')[1] for x in SW['N']]; SP=SW['P'].astype(float)
 def buoc(f):
@@ -103,33 +103,33 @@ def g1(t):
     z=1.0+.055*p; S=1.225*.75*z; X=lambda x,y:(800+(x*.75-800)*z,1000+(y*.75-1000)*z)
     bx=X(262,1500); dat(F,*LBa,.085*z,(0,0),(bx[0],bx[1]-6)); ve19(F,t,X); at=lambda x,y:(lambda c:(c[0]+(x-GX)*S,c[1]+(y-GY)*S))(X(850,2140))
     # P: chắp tay lắc, gập ra trước ngửa ra sau
-    im,a,o=LP; pr=20*np.sin(t*2.2*6.283); hd=ek(t,((0,0),(.3,13),(.75,-12),(1.2,14),(1.65,-11),(2.05,12),(2.3,4))); sw=ek(t,((0,0),(.35,30),(.8,-24),(1.25,32),(1.7,-22),(2.1,28),(2.3,10)))
+    im,a,o=LP; pr=20*np.sin(t*2.2*6.283); hd=ek(t,((0,0),(.3,13),(.75,-12),(1.2,14),(1.65,-11),(2.05,12),(2.3,4))); sw=.6*ek(t,((0,0),(.35,30),(.8,-24),(1.25,32),(1.7,-22),(2.1,28),(2.3,10)))
     def bP(u,v):
         d1=quay(u,v,(1385,1000),hd,st(1010,945,v)*(1-G(u,v,1300,1000,62,75)*.55)); w=G(u,v,1300,1050,75,95); return -sw*st(1600,1000,v)+d1[0],w*pr+d1[1]-10*abs(sw)/30*st(1600,1200,v)
-    hx,hy=CP.ve(F,t,S,at); q=X(850,2140); wP=float(np.clip((t-.55)/.55,0,1)); O_=at(1330+hx,1460+hy)
-    if t<.55: dat(F,im,CP.up,o,S,(GX,GY),(q[0]+hx*S,q[1]+hy*S),lambda u,v:CP.quan(u,v,(lambda d:(d[0]-hx*.8*st(1560,1050,v),d[1]))(bP(u,v))))
+    hx,hy=CP.ve(F,t,S,at); q=X(850,2140); wP=0.; O_=at(1330+hx,1460+hy)
+    if True: dat(F,im,CP.up,o,S,(GX,GY),(q[0]+hx*S,q[1]+hy*S),lambda u,v:CP.quan(u,v,(lambda d:(d[0]-hx*.5*st(1560,1050,v),d[1]))(bP(u,v))))
     else: tay_P(F,t,S,O_,hx,wP)
     # M: run bần bật, mắt đảo
     im,a,o=LM; im=im.copy(); g=ek(t,((0,0),(.35,0),(.5,1),(.85,1),(1.0,0),(1.5,0),(1.62,1),(1.9,1),(2.02,0),(2.3,0))); mat(im,o,**MM,c=(1050+17*g,903),r=8.5,da=(75,125,185)); mat(im,o,**MM2,c=(1006+8*g,902),r=6.5,da=(75,125,185)); j=5.5*np.sin(t*9*6.283)*(.6+.4*np.sin(t*5)); du=30*ek(t,((0,0),(.35,0),(.6,1),(.95,1),(1.15,.1),(1.5,.1),(1.7,1.15),(2.0,1.15),(2.3,.4))); hm=ek(t,((0,-3),(.35,-3),(.55,14),(.9,14),(1.1,-7),(1.5,-7),(1.65,15),(1.95,15),(2.1,-2),(2.3,-2)))
     def bM(u,v):
         d1=quay(u,v,(1125,1050),hm,st(1060,975,v)*(1-.7*G(u,v,1020,1030,50,60))); w=st(1290,1000,v); kn=0; return j*w+d1[0]+kn,4*np.cos(t*9*6.283)*G(u,v,1010,1040,70,90)+d1[1]-du*.45*st(1610,1300,v)
-    hx,hy=CM.ve(F,t,S,at,du*1.15); q=X(850,2140); dat(F,im,CM.up,o,S,(GX,GY),(q[0]+hx*S,q[1]+hy*S),lambda u,v:CM.quan(u,v,(lambda d:(d[0]-hx*.8*st(1560,1050,v),d[1]))(bM(u,v))))
+    hx,hy=CM.ve(F,t,S,at,du*.5); q=X(850,2140); dat(F,im,CM.up,o,S,(GX,GY),(q[0]+hx*S,q[1]+hy*S),lambda u,v:CM.quan(u,v,(lambda d:(d[0]-hx*.5*st(1560,1050,v),d[1]))(bM(u,v))))
     # R: liếc người xem, rồi quay sang số 19, rồi liếc lại
     im,a,o=LR; im=im.copy(); g=ek(t,((0,1),(.45,1),(.62,0),(1.45,0),(1.62,1),(2.3,1))); n=ek(t,((0,.12),(1.42,.12),(1.5,.8),(1.6,.12),(2.3,.2))) if 1.42<t<1.6 else .10
     mat(im,o,**MR,c=(765+19*g,804),r=8,nham=n,da=(80,130,195)); mat(im,o,**MR2,c=(706+12*g,805),r=6.5,nham=n,da=(80,130,195)); hd=ek(t,((0,6),(.4,6),(.72,-9),(1.35,-9),(1.62,8),(2.3,7))); br=7*np.sin(t*4.2); nh=ek(t,((0,0),(.35,0),(.5,-16),(.72,0),(1.38,0),(1.55,-20),(1.85,-14),(2.05,0),(2.3,0))); lg=ek(t,((0,0),(.5,-14),(1.2,-14),(1.6,16),(2.3,14)))
     def bR(u,v):
         d1=quay(u,v,(812,985),hd,st(1010,925,v)); w=st(1420,1250,v)*st(1000,1060,v); return d1[0]-lg*st(1600,1000,v),d1[1]+br*st(1450,1150,v)-nh*st(1330,1080,v)-5*G(u,v,790,785,60,14)*(1-g)
-    hx,hy=CR.ve(F,t,S,at); q=X(850,2140); dat(F,im,CR.up,o,S,(GX,GY),(q[0]+hx*S,q[1]+hy*S),lambda u,v:CR.quan(u,v,(lambda d:(d[0]-hx*.8*st(1560,1050,v),d[1]))(bR(u,v))))
+    hx,hy=CR.ve(F,t,S,at); q=X(850,2140); dat(F,im,CR.up,o,S,(GX,GY),(q[0]+hx*S,q[1]+hy*S),lambda u,v:CR.quan(u,v,(lambda d:(d[0]-hx*.5*st(1560,1050,v),d[1]))(bR(u,v))))
     F=den(F,t); ghi(F,(('WOULD YOU BET',W_),('AGAINST THEM?',Y_)),104,44,1.); return F
 # ---- góc 2: sau bóng, thủ môn chờ. Goalkeeper_Idle_2 (nhún), Goalkeeper_Sidestep (bước ngang), Goalkeeper_Idle (đổi trọng tâm)
 BO=bo_bounou(dict(B=LB),mm); G1,G2,G3,G4=Do('Goalkeeper_Idle_2',0,True),Do('Goalkeeper_Sidestep_2',0),Do('Goalkeeper_Sidestep',0),Do('Goalkeeper_Idle',0,True); SB=.745; TA,TB=.50,1.32
 def g_b(t):
-    A=lambda t:G1.at(6+t*30*1.25)
-    B=lambda t:G2.at((t-TA)*26); C=lambda t:G3.at((t-TB)*26); I=lambda t:G4.at(20+t*30)
+    nh=lambda t,a:.55*a*(.5-.5*np.cos(t*2.3*6.283)); A=lambda t:tron(G1.at(6+t*30*1.25),G2.at(0),nh(t,1.))
+    B=lambda t:G2.at((t-TA)*26); C=lambda t:G3.at((t-TB)*26); I=lambda t:tron(G4.at(20+t*30),G3.at(0),nh(t-2.,float(ss(2.,2.08,t)))) if t>2. else G4.at(20+t*30)
     D_=[(0,A),(TA,B),(TA+.58,I),(TB,C),(TB+.62,I)]; k=max(i for i,(a,_) in enumerate(D_) if t>=a); w=float(ss(D_[k][0],D_[k][0]+.16,t)) if k else 1.; return D_[k][1](t) if w>=1 else tron(D_[k-1][1](t),D_[k][1](t),w)
 def vo(t):
     """vỗ găng hai cái: tay ước chừng"""
-    return ek(t,((0,0),(.10,0),(.22,1),(.30,.35),(.38,1),(.50,0),(1.98,0),(2.12,1),(2.20,.35),(2.28,1),(2.42,.3)))
+    return 0.
 def kh_b(t):
     J=BO.khop(g_b(t),SB,dict(dau=5*np.sin(t*2.2))); w=vo(t)
     if w>.01:

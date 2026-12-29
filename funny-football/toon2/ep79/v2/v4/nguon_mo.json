@@ -1,6 +1,6 @@
 {
- "phim": "mo-dau-ban5.mp4",
- "ma": "av:8ca0488d185b91e301ec395f95560118",
+ "phim": "mo-dau-ban6.mp4",
+ "ma": "av:bba1bdec5d887f9d52714c2f5ed15640",
  "canh": [
   {
    "tu": 0,
@@ -8,21 +8,21 @@
    "nguoi": [
     {
      "ten": "Ronaldo",
-     "lam": "đứng chờ, đổi chân, nhấc chân",
+     "lam": "đứng chờ, đổi trọng tâm nhẹ",
      "nguon": "mocap",
-     "ly_do": "Mixamo Offensive_Idle cho hông và bàn chân, bề ngang thu nhỏ (0,76 0,50 0,18); mặt, tay, đầu, khuỵu gối, đưa tay ôm đầu là ước chừng"
+     "ly_do": "Mixamo Offensive_Idle cho hông và bàn chân, thu nhỏ còn 0,13-0,20; mặt, mắt, tay, đầu là ước chừng"
     },
     {
      "ten": "Đồng đội 2",
-     "lam": "đứng chờ, đổi chân, nhấc chân",
+     "lam": "đứng chờ, đổi trọng tâm nhẹ",
      "nguon": "mocap",
-     "ly_do": "Mixamo Offensive_Idle cho hông và bàn chân, bề ngang thu nhỏ (0,76 0,50 0,18); mặt, tay, đầu, khuỵu gối, đưa tay ôm đầu là ước chừng"
+     "ly_do": "Mixamo Offensive_Idle cho hông và bàn chân, thu nhỏ còn 0,13-0,20; mặt, mắt, tay, đầu là ước chừng"
     },
     {
      "ten": "Đồng đội",
-     "lam": "đứng chờ, đổi chân, nhấc chân",
+     "lam": "đứng chờ, đổi trọng tâm nhẹ",
      "nguon": "mocap",
-     "ly_do": "Mixamo Offensive_Idle cho hông và bàn chân, bề ngang thu nhỏ (0,76 0,50 0,18); mặt, tay, đầu, khuỵu gối, đưa tay ôm đầu là ước chừng"
+     "ly_do": "Mixamo Offensive_Idle cho hông và bàn chân, thu nhỏ còn 0,13-0,20; mặt, mắt, tay, đầu là ước chừng"
     },
     {
      "ten": "Số 19",
@@ -44,9 +44,9 @@
    "nguoi": [
     {
      "ten": "Bounou",
-     "lam": "nhún, bước ngang hai bên, vỗ găng",
+     "lam": "nhún, bước ngang hai bên",
      "nguon": "mocap",
-     "ly_do": "Mixamo Goalkeeper_Idle_2, Sidestep_2, Idle, Sidestep; vỗ găng là ước chừng"
+     "ly_do": "Mixamo Goalkeeper_Idle_2, Sidestep_2, Idle, Sidestep"
     }
    ]
   },
