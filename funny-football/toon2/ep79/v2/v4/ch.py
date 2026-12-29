@@ -34,7 +34,7 @@ def mat(im,o,U,L,c,r,nham=0.,da=(70,120,185),k=5,iris=(28,42,70)):
     if nham>.15: q=(abs(yy-fu)<lw*.4)&tr; big[q]=big[q]*.5+np.array([30,50,85])*.5
     im[int(y0-o[1]):int(y1-o[1]),int(x0-o[0]):int(x1-o[0])]=np.clip(cv2.resize(big,(R.shape[1],R.shape[0]),interpolation=cv2.INTER_AREA),0,255)
 _B=None
-def bounou(F,t,x,y,s,g,lean,arm,cr,hd,nham=.05,sway=0.,bong=None,kieu=cv2.INTER_LINEAR):
+def bounou(F,t,x,y,s,g,lean,arm,cr,hd,nham=.05,sway=0.,bong=None,kieu=cv2.INTER_LINEAR,lat=False):
     """thủ môn: tay cắt rời, xoay ở mép tay áo; chân đứng, thân lắc"""
     global _B
     if _B is None:
@@ -44,6 +44,8 @@ def bounou(F,t,x,y,s,g,lean,arm,cr,hd,nham=.05,sway=0.,bong=None,kieu=cv2.INTER_
         _B=(im,a*(1-np.maximum(*R)),[a*r for r in R],o)
     im,base,tay,o=_B; im=im.copy(); s0=1/1.6; U=lambda P:[(X*s0-120,Y*s0+1290) for X,Y in P]; c1=(478*s0-120+g*3.5,217*s0+1290); c2=(536*s0-120+g*3,217*s0+1290)
     mat(im,o,U([(455,212),(466,203),(482,202),(498,210)]),U([(455,220),(470,230),(486,230),(498,222)]),c1,5.2,nham,(70,115,170),6); mat(im,o,U([(520,209),(532,202),(544,203),(554,211)]),U([(520,222),(532,230),(544,229),(554,220)]),c2,5.0,nham,(70,115,170),6)
+    if lat:
+        r=int(1540-o[1]); x_=int(177-o[0]); w_=min(x_,im.shape[1]-x_)-1; im[:r,x_-w_:x_+w_]=im[:r,x_-w_:x_+w_][:,::-1]; base=base.copy(); base[:r,x_-w_:x_+w_]=base[:r,x_-w_:x_+w_][:,::-1]
     def than(u,v):
         w=st(2010,1720,v); d=quay(u,v,(156,1990),lean,w); return d[0]-sway*w,d[1]-cr*w
     def dau(u,v):

@@ -21,8 +21,15 @@ B=cv2.resize(big,(B.shape[1],B.shape[0]),interpolation=cv2.INTER_AREA); np.savez
 # khung cận: bỏ bàn tay thừa
 O=cv2.imread('OL.png'); a=cv2.imread('a_O.png',0)
 pt=O[1122:1202,900:1005].copy(); pt=np.hstack([pt,pt[:,::-1]]); m=np.zeros(O.shape[:2],'f4'); cv2.fillPoly(m,[np.int32([(768,1096),(790,1084),(812,1090),(838,1094),(852,1102),(850,1135),(812,1152),(796,1162),(778,1158)])],1.); m=cv2.GaussianBlur(m,(0,0),3.5)[...,None]; t=np.zeros_like(O); t[1082:1162,745:955]=pt; O=(O*(1-m)+t*m).astype('u1')
-nk=np.zeros(O.shape[:2],'u1'); cv2.fillPoly(nk,[np.int32([(698,1096),(757,1074),(766,1100),(774,1128),(752,1129),(728,1138),(700,1148)])],255); O=cv2.inpaint(O,nk,9,cv2.INPAINT_NS); bl=cv2.GaussianBlur(O,(0,0),4); w=cv2.GaussianBlur(nk.astype('f4')/255,(0,0),2)[...,None]; O=(O*(1-w)+bl*w).astype('u1')
-cv2.polylines(O,[np.int32([(748,1040),(757,1074),(766,1104),(774,1132)])],False,(225,235,240),5,cv2.LINE_AA); cv2.polylines(O,[np.int32([(753,1040),(762,1074),(771,1104),(779,1132)])],False,(16,18,26),3,cv2.LINE_AA)
-bg=np.zeros(O.shape[:2],'u1'); cv2.fillPoly(bg,[np.int32([(764,1070),(806,1074),(792,1083),(780,1094),(776,1110),(780,1132)])],255); a=np.where(bg>0,0,a).astype('u1'); a[1190:1230,880:950]=np.maximum(a[1190:1230,880:950],255); 
+a=a.copy(); f=O.astype('f4')
+def lap(poly,src,mo=1.2):
+    global f
+    m=np.zeros(O.shape[:2],'f4'); cv2.fillPoly(m,[np.int32(poly)],1.,cv2.LINE_AA); m=cv2.GaussianBlur(m,(0,0),mo)[...,None]; f=f*(1-m)+src*m
+CO_=[(733,970),(741,1005),(749,1040),(754,1075),(757,1105),(758,1128)]   # mép gáy
+lap([(690,1078),(752,1062),(757,1105),(758,1128),(735,1135),(700,1150),(688,1130)],np.roll(f,(78,14),(0,1)),2.)
+nav=np.zeros_like(f); nav[:]=(78,44,24); lap([(700,1146),(728,1132),(757,1122),(768,1134),(772,1152),(745,1158),(712,1176),(690,1190)],nav)
+cv2.polylines(f,[np.int32([(690,1150),(728,1130),(757,1121),(769,1134),(773,1152)])],False,(18,16,22),4,cv2.LINE_AA); cv2.polylines(f,[np.int32(CO_)],False,(225,235,240),4,cv2.LINE_AA); cv2.polylines(f,[np.int32([(x+4,y) for x,y in CO_])],False,(18,18,26),3,cv2.LINE_AA)
+rau=np.zeros_like(f); ptt=O[1130:1200,850:950]; rau[1030:1170,740:940]=np.vstack([np.hstack([ptt,ptt[:,::-1]]),np.hstack([ptt[::-1],ptt[::-1,::-1]])]); lap([(794,1050),(787,1064),(783,1088),(784,1118),(792,1150),(815,1160),(828,1120),(812,1086),(806,1068)],rau,1.5)
+bg=np.zeros(O.shape[:2],'f4'); cv2.fillPoly(bg,[np.int32([(761,1040),(796,1040),(790,1052),(784,1066),(780,1088),(781,1118),(788,1148),(774,1150),(770,1134),(761,1122),(760,1100),(758,1075)])],1.,cv2.LINE_AA); a=(a*(1-bg)).astype('u1'); O=np.clip(f,0,255).astype('u1'); a[1190:1230,880:950]=np.maximum(a[1190:1230,880:950],255); 
 hm=np.zeros(O.shape[:2],'u1'); hm[1195:1225,884:936]=((cv2.imread('a_O.png',0)[1195:1225,884:936]<200)*255); O=cv2.inpaint(O,cv2.dilate(hm,np.ones((7,7))),5,cv2.INPAINT_TELEA)
 np.savez_compressed('L_O.npz',im=O[440:2060,300:1440],a=a[440:2060,300:1440],o=(300,440)); F=O*(a[...,None]/255.)+np.array([90,60,30])*(1-a[...,None]/255.); q=np.zeros((900,900,3),'u1'); q[:]=cv2.resize(F[1000:1300,650:950].astype('u1'),(900,900)); w=(b2*al[...,None]).astype('u1'); q2=np.zeros((900,1400,3),'u1'); q2[:n*3,:n*3]=cv2.resize(w,None,fx=3,fy=3); e=z['a'][...,None]/255.; q2[:760,600:600+B.shape[1]]=B*e+(1-e)*np.array([90,120,60]); cv2.imwrite('z.jpg',np.hstack([q,q2]))
