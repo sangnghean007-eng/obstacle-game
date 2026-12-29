@@ -22,13 +22,17 @@ class Khuc:
         s.cat(im,al*m,o); s.a=np.array(a,float); s.b=np.array(b,float); s.L=float(np.hypot(*(s.b-s.a)))
     def cat(s,im,al,o):
         y,x=np.where(al>.01); y0,y1,x0,x1=y.min(),y.max()+1,x.min(),x.max()+1; s.im=im[y0:y1,x0:x1].astype('f4'); s.al=al[y0:y1,x0:x1]; s.o=(o[0]+x0,o[1]+y0)
-    def ve(s,F,A,B,ngang=None,doi=1.,sang=1.):
+    def ve(s,F,A,B,ngang=None,doi=1.,sang=1.,nen=None):
         """a->A, b->B; ngang = phóng theo bề ngang; doi=-1 lật"""
         d=np.array(B,float)-A; l=max(np.hypot(*d),1e-3); e=d/l; u=(s.b-s.a)/s.L; sd=l/s.L; sn=ngang if ngang else sd
         S=np.array([[u[0],u[1]],[-u[1],u[0]]]); R=np.array([[e[0],-e[1]],[e[1],e[0]]]); M=R@np.diag([sd,sn*doi])@S; t=np.array(A)-M@(s.a-np.array(s.o))
         h,w=s.al.shape; c=np.array([[0,0],[w,0],[0,h],[w,h]])@M.T+t; x0,y0=np.floor(c.min(0)).astype(int)-1; x1,y1=np.ceil(c.max(0)).astype(int)+2; x0,y0=max(x0,0),max(y0,0); x1,y1=min(x1,F.shape[1]),min(y1,F.shape[0])
         if x1<=x0 or y1<=y0: return
-        W_=np.float32([[M[0,0],M[0,1],t[0]-x0],[M[1,0],M[1,1],t[1]-y0]]); q=cv2.warpAffine(np.dstack([s.im*s.al[...,None],s.al]),W_,(int(x1-x0),int(y1-y0)),flags=cv2.INTER_AREA if min(sd,sn)<.6 else cv2.INTER_LINEAR); F[y0:y1,x0:x1]=F[y0:y1,x0:x1]*(1-q[...,3:])+q[...,:3]*sang
+        W_=np.float32([[M[0,0],M[0,1],t[0]-x0],[M[1,0],M[1,1],t[1]-y0]]); q=cv2.warpAffine(np.dstack([s.im*s.al[...,None],s.al]),W_,(int(x1-x0),int(y1-y0)),flags=cv2.INTER_AREA if min(sd,sn)<.6 else cv2.INTER_LINEAR)
+        if nen is not None and hasattr(s,'mo'):
+            g=cv2.warpAffine(s.mo,W_,(int(x1-x0),int(y1-y0)),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); q=q*(1-cv2.erode(nen[y0:y1,x0:x1],np.ones((3,3),'u1'))*(1-g))[...,None]
+        F[y0:y1,x0:x1]=F[y0:y1,x0:x1]*(1-q[...,3:])+q[...,:3]*sang
+        if nen is not None and not hasattr(s,'mo'): nen[:]=0; nen[y0:y1,x0:x1]=q[...,3]
 class Nguoi:
     """bo: các khúc; dai: độ dài thật của từng khúc (điểm nguồn, trước phối cảnh); thutu: xếp trước sau"""
     def __init__(s,bo,dai,hong,vai,thutu,co=None,ngan=.62,ban=None): s.ban=ban; s.bo=bo; s.dai=dai; s.hong=hong; s.vai=vai; s.tt=thutu; s.co=co or {}; s.ngan=ngan
@@ -46,7 +50,7 @@ class Nguoi:
             v=s.vai[S]; J[S+'v']=J['co_']+(a*v[0]+e*v[1])*k; J[S+'k']=J[S+'v']+di(S+'tay',g[S+'tay']); J[S+'t']=J[S+'k']+di(S+'khuyu',g[S+'khuyu'])
         J['dau']=J['co_']+di('dau',g['dau']) if 'dau' in s.dai else J['co_']; return J
     def ve(s,F,J,O,k,sang=1.,toi=.86):
-        O=np.array(O,float)
+        O=np.array(O,float); mo={c[0] for c,p in s.bo.items() if hasattr(p,'mo')}; NEN={c:np.zeros(F.shape[:2],'f4') for c in mo}
         for t in s.tt:
             if callable(t): t(F,J,O,k,sang); continue
-            kh,A,B=t[:3]; far=len(t)>3 and t[3]; p=s.bo[kh]; ke=getattr(p,'keo',(0,1)); a_,b_=J[A]+(J[B]-J[A])*ke[0],J[A]+(J[B]-J[A])*ke[1]; p.ve(F,O+a_,O+b_,k*s.co.get(kh,1.),-1. if kh in getattr(s,'lat',()) else 1.,sang*(toi if far else 1.))
+            kh,A,B=t[:3]; far=len(t)>3 and t[3]; p=s.bo[kh]; ke=getattr(p,'keo',(0,1)); a_,b_=J[A]+(J[B]-J[A])*ke[0],J[A]+(J[B]-J[A])*ke[1]; p.ve(F,O+a_,O+b_,k*s.co.get(kh,1.),-1. if kh in getattr(s,'lat',()) else 1.,sang*(toi if far else 1.),nen=NEN.get(kh[0]) if kh[1:] in('dui','cang') else None)

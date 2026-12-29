@@ -9,9 +9,9 @@ for n in ('K1','K2','K3','K4','K5','K7'):
     im,a,o=L[n]; h=cv2.cvtColor(im,cv2.COLOR_BGR2HSV); q=((h[...,0]>150)|(h[...,0]<4))&(h[...,1]>60); h[...,0][q]=9; h[...,1][q]=np.minimum(h[...,1][q],150); L[n]=(cv2.cvtColor(h,cv2.COLOR_HSV2BGR),a,o)
 from sua import sua; sua(L); from sua_lop import tay_K7; L['K7']=tay_K7(L['K7'])
 N=cv2.imread('nen1.png'); M1=cv2.imread('/tmp/v3/M1.png'); rg=np.random.default_rng(5)
-def nenK():
+def nenK(ra=70):
     B=np.zeros((2560,1640,3),'f4'); c=N[0:1412].copy(); c[:,:720]=c[:,:719:-1]; c=cv2.resize(c,None,fx=1.42,fy=1.42,interpolation=cv2.INTER_CUBIC); x0=(c.shape[1]-1640)//2; B[:2005]=cv2.GaussianBlur(c[:2005,x0:x0+1640],(0,0),2.2)
-    p=M1[170:660,0:520].astype('f4'); p=np.clip(p-np.array([62,36,14]),0,None); p=cv2.resize(p,None,fx=1.25,fy=1.25); h,w=p.shape[:2]; m=np.clip((w-np.arange(w))/160,0,1)[None,:,None]*np.clip((h-np.arange(h))/120,0,1)[:,None,None]; p=p*m; B[40:40+h,70:70+w]+=p; B[40:40+h,1640-70-w:1640-70]+=p[:,::-1]
+    p=M1[170:660,0:520].astype('f4'); p=np.clip(p-np.array([62,36,14]),0,None); p=cv2.resize(p,None,fx=1.25,fy=1.25); h,w=p.shape[:2]; m=np.clip((w-np.arange(w))/160,0,1)[None,:,None]*np.clip((h-np.arange(h))/120,0,1)[:,None,None]; p=p*m; B[40:40+h,70:70+w]+=p; q_=p[:,::-1]; q_=q_[:,:min(w,w+ra)]; B[40:40+h,1640-ra-w:min(1640-ra,1640)]+=q_
     g=N[1990:2559,30:900]; g=np.hstack([g[:,::-1],g]); g=cv2.resize(g,(2000,655))[:,180:1820]; g2=cv2.resize(N[1440:1700,0:540],(1640,200)); B[2003:2560]=g[98:655]; w=np.clip((np.arange(2003,2150)-2003)/147,0,1)[:,None,None]; B[2003:2150]=cv2.GaussianBlur(g2,(0,0),1.5)[:147]*(1-w)+B[2003:2150]*w; return np.clip(B,0,255)
 def ve_khung(B,PX,top,gy,rung=0,day=True):
     """cột phải của khung thành ở PX, xà chạy sang trái"""

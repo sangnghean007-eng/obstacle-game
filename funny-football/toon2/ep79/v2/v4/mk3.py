@@ -72,8 +72,9 @@ _e=np.arange(iK)/iK; CAM[:iK]=CAM[:iK]
 def cam(t): x=np.clip(t*30,0,205); i=int(x); w=x-i; return float(CAM[i]*(1-w)+CAM[i+1]*w)
 def troi(t,p): return -cam(t)*p                                                # lớp xa dịch ít hơn (thị sai)
 PN,PG,PD=.12,.34,.55
+NK3=mk2.nenK(-10)      # đèn bên phải: mép cắt của tranh nằm ngoài khung
 def nen(t):
-    c=cam(t); y=np.arange(2560); p=np.where(y<1960,PN,np.interp(y,[1960,2004,GY,2560],[PN,PG,1.,1.55])); E=380*(1-ss(1960,2003,y)); mx=1640*(np.arange(1640)[None]+(c*p+E)[:,None])/(1640+E[:,None]); return cv2.remap(NK,mx.astype('f4'),np.repeat(y[:,None],1640,1).astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+    c=cam(t); y=np.arange(2560); p=np.where(y<1960,PN,np.interp(y,[1960,2004,GY,2560],[PN,PG,1.,1.55])); E=380*(1-ss(1960,2003,y)); mx=1640*(np.arange(1640)[None]+(c*p+E)[:,None])/(1640+E[:,None]); return cv2.remap(NK3,mx.astype('f4'),np.repeat(y[:,None],1640,1).astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
 # Koulibaly: lùi trước mặt Ronaldo rồi né cú vung chân
 SK=.715; RK=36.; T_L,T_X=1.32,1.58; T_H=1.08
 def fl(t): u=min(max(t-T_H,0),.36); return 5+RK*(min(t,T_H)+u-u*u/.72)      # chạy lùi rồi hãm lại
@@ -172,7 +173,7 @@ def canh1(t):
     if 0<=t-tK<.14:
         p=(t-tK)/.14
         for i in range(12): an=i*.5236+.2; a0,a1=95+90*p,125+190*p; cv2.line(F,(int(CH[0]+np.cos(an)*a0),int(CH[1]+np.sin(an)*a0)),(int(CH[0]+np.cos(an)*a1),int(CH[1]+np.sin(an)*a1)),(255,250,235),max(1,int(11*(1-p))),cv2.LINE_AA)
-    z=ek(t,((0,.98),(1.4,1.0),(2.1,1.03),(2.8,1.03),(3.7,1.08))); cx=ek(t,((0,850),(1.3,860),(2.2,892),(2.6,852),(2.8,750),(3.7,830))); cy=ek(t,((0,1480),(1.35,1440),(2.05,1180),(2.3,1220),(2.7,1480),(3.7,1540))); k=0
+    z=ek(t,((0,.98),(1.4,1.0),(1.95,.985),(2.15,.985),(2.45,1.03),(2.8,1.03),(3.7,1.08))); cx=ek(t,((0,850),(1.3,860),(1.6,872),(1.98,965),(2.1,965),(2.4,880),(2.6,852),(2.8,750),(3.7,830))); cy=ek(t,((0,1480),(1.35,1440),(2.05,1180),(2.3,1220),(2.7,1480),(3.7,1540))); k=0
     for tt,am in ((tK,13),(tP,9),(2.49,8)):
         if t>=tt: k+=am*np.exp(-(t-tt)*13)*np.cos((t-tt)*88)
     s=.75*z; cx=np.clip(cx+OX0-100,540/s,1640-540/s); cy=np.clip(cy,960/s,2560-960/s); A=np.float32([[s,0,540-cx*s+k*.5],[0,s,960-cy*s+k]]); return cv2.warpAffine(F,A,(W,H),flags=cv2.INTER_AREA if s<.8 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
