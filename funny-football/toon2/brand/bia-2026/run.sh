@@ -1,0 +1,1 @@
+set -e; cd "$(dirname "$0")"; python3 prep.py ${1:-/tmp/kho}; mkdir -p /tmp/w; node make.js; cd /tmp/w; convert bia.png -crop 2560x423+0+508 +repage desk.png; convert bia.png -crop 1546x423+507+508 +repage phone.png; convert bia.png -resize 1280x \( desk.png -resize 1280x \) \( phone.png -resize 1280x \) -append all.png

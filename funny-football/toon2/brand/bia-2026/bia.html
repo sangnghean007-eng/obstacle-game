@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:B;src:url(../../fonts/bangers.woff2)}
+*{box-sizing:border-box}body{margin:0;width:2560px;height:1440px;position:relative;overflow:hidden;background:#14161f;font-family:B}
+body>*{position:absolute}
+#san{inset:0;background:url(san.jpg);filter:grayscale(1) blur(3px) brightness(1.15)}
+#tint{inset:0;background:linear-gradient(#33459c,#4a60c8 55%,#33459c);mix-blend-mode:multiply}
+#rays{inset:0;background:repeating-conic-gradient(from 3deg at 50% 50%,rgba(255,225,130,.09) 0 6deg,transparent 6deg 12deg)}
+#mid{left:640px;top:360px;width:1280px;height:720px;background:radial-gradient(closest-side,rgba(15,18,45,.88) 45%,transparent)}
+#co{left:0;right:0;top:1294px;bottom:0;background:repeating-linear-gradient(90deg,#2f8f3a 0 80px,#2a8034 80px 160px);border-top:9px solid #fff}
+#bang{left:-400px;right:-400px;top:1190px;height:104px;background:#ffd23f;border-top:8px solid #111;border-bottom:8px solid #111;color:#14161f;font-size:62px;line-height:90px;text-align:center;white-space:nowrap;letter-spacing:3px}
+#bang span{margin:0 29px}
+.n{filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+svg{left:0;top:0}
+</style><body><div id=san></div><div id=tint></div><div id=rays></div><div id=mid></div>
+<img class=n src=ronaldo.png style="left:330px;top:494px"><img class=n src=rooney.png style="left:1430px;top:486px">
+<div id=bang></div><div id=co></div>
+<svg width=2560 height=1440 font-family=B text-anchor=middle stroke-linejoin=round paint-order=stroke>
+<g transform="translate(1262 672) rotate(-3)"><text x=7 y=11 font-size=176 fill=#111 stroke=#111 stroke-width=44>SOCCER 365</text><text font-size=176 fill=#ffd23f stroke=#111 stroke-width=30>SOCCER 365</text></g>
+<g transform="translate(1262 764) rotate(-3)"><rect x=-385 y=-50 width=770 height=92 rx=14 fill=#c0281c stroke=#111 stroke-width=9 /><text y=23 font-size=66 fill=#fffaf0>REAL MATCHES · CARTOON PARODY</text></g>
+<text x=1262 y=890 font-size=66 fill=#fffaf0 stroke=#111 stroke-width=14 letter-spacing=2>NEW SHORT EVERY DAY</text></svg>
+<script>bang.innerHTML='<span>SOCCER 365</span>⚽'.repeat(7).slice(0,-1).replace(/⚽/g,'<span style="margin:0">•</span>')</script>
