@@ -47,8 +47,8 @@ d.rectangle((215,160,325,232),outline=(245,245,245),width=5)
 for x in range(224,325,9): d.line((x,164,x,230),fill=(150,165,185),width=1)
 for y in range(170,232,9): d.line((219,y,321,y),fill=(150,165,185),width=1)
 BL=[(270,262,'k'),(150,330,1),(225,345,2),(305,340,1),(385,335,2),(120,440,2),(215,465,1),(320,470,2),(420,445,1)]
-YE=[(60,370,1),(265,410,1),(470,365,1),(55,540,1),(180,570,2),(300,585,1),(420,560,2),(110,720,1),(270,745,2),(440,730,1)]
-assert len(BL)==9 and len(YE)==10
+YE=[(60,370,1),(470,365,1),(55,540,1),(180,570,2),(300,585,1),(420,560,2),(110,720,1),(270,745,2),(440,730,1)]
+assert len(BL)==9 and len(YE)==9   # with the Al-Nassr keeper out of the picture: ten
 for x,y,k in sorted(BL+[(a,b,'y%d'%c) for a,b,c in YE],key=lambda q:q[1]):
     im=KP if k=='k' else B1 if k==1 else B2 if k==2 else Y1 if k=='y1' else Y2; hgt=int(56+y*.115); s_=im.resize((int(im.width*hgt/im.height),hgt),Image.LANCZOS)
     sh=Image.new('L',E8.size,0); ImageDraw.Draw(sh).ellipse((x-hgt*.3,y-5,x+hgt*.3,y+7),fill=110); E8.paste((10,30,12),(0,0),sh.filter(ImageFilter.GaussianBlur(3))); E8.paste(s_,(int(x-s_.width/2),int(y-hgt)),s_)
@@ -58,6 +58,12 @@ rep={'8':E8,'5b':panR(r3,0,1),'6':panR(q2,1,0),'9a':w1n.crop((14,0,178,217)).res
 def padv(q):      # keep the whole picture wide, sky above and grass below
     o=Image.new('RGB',(270,468)); o.paste(q.crop((0,0,270,3)).resize((270,60)),(0,0)); o.paste(q.crop((110,334,200,354)).resize((270,60)),(0,408)); o.paste(q,(0,56)); return o
 rep['9a']=padv(rep['9a']); rep['15']=padv(w1.crop((203,224,397,450)).resize((270,315),Image.LANCZOS).resize((270,357)))
+q=rep['13c'].resize((1080,1872),Image.LANCZOS); d=ImageDraw.Draw(q); rg=np.random.default_rng(4); K=(20,16,18)
+cx,cy=126,266
+d.pieslice((cx-104,cy-92,cx+104,cy+110),182,358,fill=K)
+for i in range(70):
+    a_=rg.uniform(3.2,6.22); r_=rg.uniform(.72,1.05); x=cx+100*r_*math.cos(a_); y=cy+92*r_*math.sin(a_)*1.0+4; R_=rg.uniform(13,21); d.ellipse((x-R_,y-R_,x+R_,y+R_),fill=K); d.arc((x-R_+3,y-R_+3,x+R_-3,y+R_-3),200,320,fill=(74,60,56),width=4)
+bm=Image.new('L',q.size,0); bd=ImageDraw.Draw(bm); bd.polygon([(30,340),(46,392),(74,416),(104,410),(136,414),(168,398),(206,335),(210,385),(188,440),(154,474),(116,484),(78,466),(44,422)],fill=205); bd.ellipse((86,424,140,440),fill=0); q.paste((26,20,20),(0,0),bm.filter(ImageFilter.GaussianBlur(4))); rep['13c']=q.resize((270,468),Image.LANCZOS)
 eye=[q for n,l,q in L if n=='10b'][0]; L2=[]
 for n,l,q in L:
     if n=='10b': L2+=[('10b','Al-Hassan, to win the cup.',wide(w0,0,0,62)),('10c','Goal, or save?',eye)]
@@ -68,3 +74,4 @@ def sheet(L,cols,name):
         x,y=16+(i%cols)*286,12+(i//cols)*600; O.paste(q,(x,y)); d=ImageDraw.Draw(O); d.rectangle((x,y,x+16+13*len(n),y+30),fill=(20,20,20)); d.text((x+8,y+4),n,font=f(18),fill=(255,220,60)); d.multiline_text((x,y+474),'\n'.join(textwrap.wrap(l,27)),font=f(15,False),fill=(20,20,20),spacing=3)
     O.save(name,quality=93)
 sheet(L2,11,'phac-v3.jpg'); ch=set(rep)|{'10b','10c'}; sheet([t for t in L2 if t[0] in ch],6,'phac-v3-sua.jpg')
+for k,(a,b) in enumerate(((0,11),(11,21),(21,31))): sheet(L2[a:b],6,'phac-v3-%d.jpg'%(k+1))
