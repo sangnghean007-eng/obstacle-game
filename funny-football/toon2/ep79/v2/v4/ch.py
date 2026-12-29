@@ -11,8 +11,11 @@ def G(u,v,x,y,sx,sy=None): sy=sy or sx; return np.exp(-((u-x)/sx)**2-((v-y)/sy)*
 def st(a,b,v): t=np.clip((v-a)/(b-a),0,1); return t*t*(3-2*t)
 def quay(u,v,c,deg,w):
     th=np.deg2rad(-deg); du,dv=u-c[0],v-c[1]; return w*(du*np.cos(th)-dv*np.sin(th)-du),w*(du*np.sin(th)+dv*np.cos(th)-dv)
+_LOP={}
 def lop(n):
-    z=np.load(f'/tmp/v4/L_{n}.npz'); return z['im'],z['a'].astype('f4')/255,z['o'].astype('f4')
+    if n not in _LOP:
+        import sua_lop; z=np.load(f'/tmp/v4/L_{n}.npz'); L_=(z['im'],z['a'].astype('f4')/255,z['o'].astype('f4')); _LOP[n]=sua_lop.sua(n,*L_,'/tmp/v4/chu.ttf') if n in('R','M','P','B','O','K1','K5','K7') else L_
+    return _LOP[n]
 def dat(F,im,a,o,s,g,t,bien=None,sang=1.,kieu=cv2.INTER_LINEAR):
     """đặt lớp: điểm nguồn g -> điểm hình t, phóng s; bien(u,v)->(du,dv) cộng vào tọa độ nguồn"""
     h,w=a.shape; x0=max(0,int((o[0]-g[0])*s+t[0]-40)); x1=min(F.shape[1],int((o[0]+w-g[0])*s+t[0]+40)); y0=max(0,int((o[1]-g[1])*s+t[1]-40)); y1=min(F.shape[0],int((o[1]+h-g[1])*s+t[1]+40))

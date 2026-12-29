@@ -45,7 +45,8 @@ class Nguoi:
             h=s.hong[S]; J[S+'h']=(a*h[0]+e*h[1])*k; J[S+'g']=J[S+'h']+di(S+'dui',g[S+'dui']); J[S+'c']=J[S+'g']+di(S+'cang',g[S+'cang']); J[S+'n']=J[S+'c']+(di(S+'ban',g[S+'ban']) if not s.ban else np.array(s.ban[S])*k)
             v=s.vai[S]; J[S+'v']=J['co_']+(a*v[0]+e*v[1])*k; J[S+'k']=J[S+'v']+di(S+'tay',g[S+'tay']); J[S+'t']=J[S+'k']+di(S+'khuyu',g[S+'khuyu'])
         J['dau']=J['co_']+di('dau',g['dau']) if 'dau' in s.dai else J['co_']; return J
-    def ve(s,F,J,O,k,sang=1.,toi=.78):
+    def ve(s,F,J,O,k,sang=1.,toi=.86):
         O=np.array(O,float)
         for t in s.tt:
-            kh,A,B=t[:3]; far=len(t)>3 and t[3]; p=s.bo[kh]; p.ve(F,O+J[A],O+J[B],k*s.co.get(kh,1.),-1. if kh in getattr(s,'lat',()) else 1.,sang*(toi if far else 1.))
+            if callable(t): t(F,J,O,k,sang); continue
+            kh,A,B=t[:3]; far=len(t)>3 and t[3]; p=s.bo[kh]; ke=getattr(p,'keo',(0,1)); a_,b_=J[A]+(J[B]-J[A])*ke[0],J[A]+(J[B]-J[A])*ke[1]; p.ve(F,O+a_,O+b_,k*s.co.get(kh,1.),-1. if kh in getattr(s,'lat',()) else 1.,sang*(toi if far else 1.))

@@ -7,7 +7,7 @@ T=6.9; tK,tP,tL,cA,cB=2.17,2.85,2.56,3.78,5.10; I0,I1=2.70,3.36
 L={n:lop(n) for n in ('K1','K2','K3','K4','K5','K6','K7','KK','B','P','ball','O')}
 for n in ('K1','K2','K3','K4','K5','K7'):
     im,a,o=L[n]; h=cv2.cvtColor(im,cv2.COLOR_BGR2HSV); q=((h[...,0]>150)|(h[...,0]<4))&(h[...,1]>60); h[...,0][q]=9; h[...,1][q]=np.minimum(h[...,1][q],150); L[n]=(cv2.cvtColor(h,cv2.COLOR_HSV2BGR),a,o)
-from sua import sua; sua(L)
+from sua import sua; sua(L); from sua_lop import tay_K7; L['K7']=tay_K7(L['K7'])
 N=cv2.imread('nen1.png'); M1=cv2.imread('/tmp/v3/M1.png'); rg=np.random.default_rng(5)
 def nenK():
     B=np.zeros((2560,1640,3),'f4'); c=N[0:1412].copy(); c[:,:720]=c[:,:719:-1]; c=cv2.resize(c,None,fx=1.42,fy=1.42,interpolation=cv2.INTER_CUBIC); x0=(c.shape[1]-1640)//2; B[:2005]=cv2.GaussianBlur(c[:2005,x0:x0+1640],(0,0),2.2)

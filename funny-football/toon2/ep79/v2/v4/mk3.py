@@ -55,7 +55,16 @@ def _noi():
 _noi()
 iK=round(tK*30); PR[:,0]+=640+OX0-PR[iK,0]
 def ron_at(t): x=np.clip(t*30,0,NR-1.001); i=int(x); w=x-i; return PR[i]*(1-w)+PR[i+1]*w
-def khop_ron(t): n,q=bo_ron(t); return n,q,RO[n].khop(g_ron(t),S0*q,bu_ron(n,fm(t)))
+def khop_ron(t):
+    n,q=bo_ron(t); J=RO[n].khop(g_ron(t),S0*q,bu_ron(n,fm(t)))
+    if n=='chay':                                                          # tay gần luôn ở bên phải lưng áo, không quét ngang tên và số
+        k=S0*q; e=J['co_']/np.hypot(*J['co_']); a=np.array([-e[1],e[0]]); u,f=J['Pk']-J['Pv'],J['Pt']-J['Pk']; L_=205*k; sp=lambda x,m,s:m+s*np.log1p(np.exp((x-m)/s)); ua,ue=sp(u@a,.16*L_,.10*L_),-sp(-(u@e),.62*L_,.10*L_); fa=sp(f@a,-.10*L_,.12*L_); J['Pk']=J['Pv']+a*ua+e*ue; J['Pt']=J['Pk']+a*fa+e*(f@e)
+        if t>1.40:                                                         # tay xa vung ra bên trái rồi lên, khớp đúng thế tay lúc bật (ước chừng), không biến mất sau lưng
+            w=float(ss(1.40,1.93,t)); g0=RO['chay'].khop(g_ron(1.40),k,{}); t1=1.934; n1,q1=bo_ron(t1); g1_=RO[n1].khop(g_ron(t1),S0*q1,bu_ron(n1,fm(t1)))
+            def huong(x,y,l):
+                a0,a1=[np.degrees(np.arctan2(*(G_[y]-G_[x])[::-1]))%360 for G_ in(g0,g1_)]; a1=a1+360 if a1<a0 else a1; r=np.deg2rad(a0+(a1-a0)*w); return np.array([np.cos(r),np.sin(r)])*l*k
+            J['Tk']=J['Tv']+huong('Tv','Tk',205); J['Tt']=J['Tk']+huong('Tk','Tt',170+35*w)
+    return n,q,J
 _n,_q,_J=khop_ron(tK); CH=ron_at(tK)+(_J['Pc']+_J['Pn'])/2+np.array([-6,-38])          # điểm chạm bóng
 # máy quay đi theo: vị trí theo người, trễ và mượt
 _c=np.array([ron_at(i/30)[0] for i in range(207)]); _c[NR-1:]=_c[NR-1]; _c[iK:]=_c[iK]; _k=np.hanning(23); _k/=_k.sum(); CAM=np.convolve(np.pad(_c,11,'edge'),_k,'valid'); CAM=CAM-CAM[iK]; CAM[iK:]=0; 
@@ -77,8 +86,8 @@ def g_koul(t):
     return B(t)
 def bu_koul(t): return dict(dau=ek(t,((0,4),(.7,6),(1.1,24),(2.1,26),(2.4,22),(2.7,20),(3.8,20))))
 def kh_koul(t):
-    J=KO.khop(g_koul(t),SK,bu_koul(t)); th=J['co_']; hd=J['dau']-th; g=np.degrees(np.arctan2(hd[0],-hd[1])-np.arctan2(th[0],-th[1])); g2=float(np.clip(g,-14,24)); r=np.deg2rad(g2)+np.arctan2(th[0],-th[1]); J['dau']=th+np.array([np.sin(r),-np.cos(r)])*np.hypot(*hd)
-    w=float(ss(T_L,T_X,t)); a,b=J['Pk']-J['Pv'],J['Pt']-J['Pk']; k1=np.array([.12,.99])*195*SK; k2=np.array([-.75,-.55])*190*SK; J['Pk']=J['Pv']+a*(1-w)+k1*w; J['Pt']=J['Pk']+b*(1-w)+k2*w; return J      # tay xa gập trước ngực, khuất sau lưng áo
+    J=KO.khop(g_koul(t),SK,bu_koul(t)); th=J['co_']; hd=J['dau']-th; g=np.degrees(np.arctan2(hd[0],-hd[1])-np.arctan2(th[0],-th[1])); g2=float(np.clip(g,-14,ek(t,((0,24),(1.6,24),(2.1,10),(9,10))))); r=np.deg2rad(g2)+np.arctan2(th[0],-th[1]); J['dau']=th+np.array([np.sin(r),-np.cos(r)])*np.hypot(*hd)
+    w=float(ss(T_L,T_X,t)); a,b=J['Pk']-J['Pv'],J['Pt']-J['Pk']; J['Pv']=J['Pv']+np.array([-46.,64.])*SK*w; k1=np.array([.12,.99])*150*SK; k2=np.array([-.75,-.55])*190*SK; J['Pk']=J['Pv']+a*(1-w)+k1*w; J['Pt']=J['Pk']+b*(1-w)+k2*w; return J      # tay xa gập trước ngực, khuất sau lưng áo
 def goi_koul(t):
     J=kh_koul(t)
     if t<T_L: F=fl(t); cao=day_('lui',F,True); d=D['lui']; return J,(d.at(F)['x']-d.at(fl(t-1/30))['x'] if cao>.02 else None),cao,None
@@ -98,6 +107,7 @@ PB=duong(lambda t:(BO.khop(g_bou(t),SB),None,0.,None),130,2012,300,30*SB); PB[:,
 SD=.56; T_D=tP+.02
 def g_dong(t):
     A=lambda t:D['di'].at(4+t*30); B=lambda t:D['buon'].at(min(14,max(0,(t-T_D+.1)*30))+max(0,(t-T_D-.4)*8))
+    _B=B; dung=D['di'].at(4+T_D*30); B=lambda t:{**_B(t),**{k_:dung[k_] for k_ in dung if k_=='dau' or k_[1:] in('dui','cang','ban')}}      # chân đứng yên, không giạng
     return A(t) if t<T_D-.25 else (tron(A(t),B(t),float(ss(T_D-.25,T_D+.05,t))) if t<T_D+.05 else B(t))
 def bu_dong(t): return dict(dau=ek(t,((0,-4),(.9,-2),(1.3,12),(2.1,15),(2.5,2),(2.8,-6),(9,-6))),than=1.6*np.sin(t*2.1*6.283)+ek(t,((0,0),(1.7,0),(2.1,-5),(2.35,4),(2.7,2),(9,2))))
 PD_=duong(lambda t:(DO.khop(g_dong(t),SD,bu_dong(t)),None,0.,None),130,2086,300,26*SD); PD_[:,0]+=985+OX0-PD_[iK,0]
@@ -122,18 +132,19 @@ def bong_chan(F,J,O,k,g,r=70):
     for s in 'TP': y=O[1]+J[s+'c'][1]; h=max(0,g-y-40*k)/PPM; bongdo(F,O[0]+J[s+'n'][0]*.6+J[s+'c'][0]*.4,g,r*k*1.7*(1+.4*h),15*k,.62*np.exp(-h*2.2))
 def ve_ron(F,t):
     if t<2.72:
-        n,q,J=khop_ron(t); O=ron_at(t)+np.array([troi(t,1.),0]);  h=max(0,(GY-O[1])/PPM-.25); bongdo(F,O[0]-10,GY+6,170+60*h,26,.60*np.exp(-h*.55)); bong_chan(F,J,O,S0,GY+4); RO[n].ve(F,J,O,S0*q); return
+        n,q,J=khop_ron(t); O=ron_at(t)+np.array([troi(t,1.),0]);  h=max(0,(GY-O[1])/PPM-.25); bongdo(F,O[0]-10,GY+6,170+60*h,26,.60*np.exp(-h*.55)); bong_chan(F,J,O,S0,GY+4); g_=RO[n]; tt=g_.tt; g_.tt=[x for x in tt ]; g_.ve(F,J,O,S0*q); g_.tt=tt; return
     hx=CX+110; im,a,o=L['K7']; p=t-3.3; br=np.sin(t*5.2); rot=ek(p,((0,-9),(.22,3),(.4,0),(.8,1.5)))+.8*br; bongdo(F,hx+30,2196,340,36,.72); sh=6*np.sin(t*1.9*6.283); dat(F,im,a,o,1.12,HIP['K7'],(hx,2096+ek(p,((0,-14),(.2,6),(.35,0),(1,0)))),xoay('K7',rot,lambda u,v:quay(u,v,(1425*f,540*f),sh*.5+ek(p,((0,8),(.35,-3),(.8,2))),st(560*f,500*f,v))))
 CX=float(PR[-1,0])
 def nga_koul(t,J):
     """ngả người ra sau né giày (1,85-2,40): xoay nửa trên quanh hông, chân giữ nguyên"""
     g=np.deg2rad(ek(t,((0,0),(1.80,0),(2.05,16),(2.14,16),(2.40,0),(9,0))))
+    sh=float(ss(1.75,2.2,t)); d_=np.array([10.,30.])*SK*sh; J=dict(J); J['cd']=J['co_']+d_; J['dau']=J['dau']+d_
     if abs(g)<1e-4: return J
-    R=np.array([[np.cos(g),-np.sin(g)],[np.sin(g),np.cos(g)]]); return {k:(R@v if k in('co_','dau') or k[1:] in('v','k','t') else v) for k,v in J.items()}
+    R=np.array([[np.cos(g),-np.sin(g)],[np.sin(g),np.cos(g)]]); return {k:(R@v if k in('co_','dau','cd') or k[1:] in('v','k','t') else v) for k,v in J.items()}
 def ve_koul(F,t): 
-    O=tai(PK,t)+np.array([troi(t,1.)+(1500 if t>3.3 else 0),0]); J=nga_koul(t,kh_koul(t)); bongdo(F,O[0],2146,190,22,.6); bong_chan(F,J,O,SK,2144); KO.ve(F,J,O,SK)
+    O=tai(PK,t)+np.array([troi(t,1.)+(1500 if t>3.3 else 0),0]); J=nga_koul(t,kh_koul(t)); bongdo(F,O[0],2146,190,22,.6); J.setdefault('cd',J['co_']); bong_chan(F,J,O,SK,2144); tt=KO.tt; KO.tt=[x for x in tt if not(t>T_X-.04 and not callable(x) and x[0] in('Ptay','Pkhuyu'))]; KO.ve(F,J,O,SK); KO.tt=tt
 def ve_bou(F,t):
-    O=tai(PB,t)+np.array([troi(t,PG),0]); b=bong(t); g=float(np.clip(((b[0]-O[0])/330) if b else 1.6,-2.2,2.2)); BO.bo=BO.mat[int(round((g+2.2)/4.4*6))]; J=BO.khop(g_bou(t),SB); bong_chan(F,J,O,.62,2014,55); BO.ve(F,J,O,SB)
+    O=tai(PB,t)+np.array([troi(t,PG)-175*float(ss(1.95,2.42,t)),0]); b=bong(t); g=float(np.clip(((b[0]-O[0])/330) if b else 1.6,-2.2,2.2)); BO.bo=BO.mat[int(round((g+2.2)/4.4*6))]; J=BO.khop(g_bou(t),SB); bong_chan(F,J,O,.62,2014,55); BO.ve(F,J,O,SB)
 def dong2(w,t,k=None):
     """hai tay từ trước ngực vụt lên ôm đầu; nhịp theo số đo Agony khung 0-12, chỗ đặt tay là ước chừng theo hình vẽ"""
     k=k or .66; J=DO2.khop(g_dong(t),k,dict(than=2.,dau=-10.+3*np.sin(t*5))); e=J['co_']/np.hypot(*J['co_']); a=np.array([-e[1],e[0]]); hd=J['dau']-J['co_']
@@ -142,8 +153,7 @@ def dong2(w,t,k=None):
     return J
 def ve_dong(F,t):
     O=tai(PD_,t)+np.array([troi(t,PD)+(290 if t>3.3 else 0),0]); bongdo(F,O[0],2090,88,13,.6)
-    if t>T_D-.02: DO2.ve(F,dong2(float(ss(3.30,3.70,t)),t,SD),O,SD,sang=.88)
-    else: DO.ve(F,DO.khop(g_dong(t),SD,bu_dong(t)),O,SD,sang=.86)
+    g=dict(g_dong(t)); w=float(ss(T_D-.25,T_D+.1,t)); d_=D['di'].at(4+t*30 if t<T_D else 4+T_D*30)['dau']; g['dau']=g['dau']*(1-w)+d_*w; DO.ve(F,DO.khop(g,SD,bu_dong(t)),O,SD,sang=.86)
 def canh1(t):
     F=nen(t).copy(); s1=troi(t,PN)
     for i in range(170):

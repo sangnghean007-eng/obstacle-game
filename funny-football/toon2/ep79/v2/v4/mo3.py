@@ -27,15 +27,18 @@ def den(F,t):
 OI=np.load(MX+'Offensive_Idle.npz'); ON=[str(x).split(':')[1] for x in OI['N']]; OP=OI['P'].astype(float); oi=lambda k,f:OP[int(f)%318,ON.index(k)]*(1-f%1)+OP[(int(f)+1)%318,ON.index(k)]*(f%1)
 class Chan:
     def __init__(s,lop_,h0,h1,giua,goi,co,f0,nhip,rong=.45,lech=0.):
-        im,a,o=lop_; ox,oy=int(o[0]),int(o[1]); s.o=o; s.rong=rong; s.lech=lech; s.f0=f0; s.nhip=nhip; s.goi=goi; s.co=co; s.h0=h0; big=im.copy(); al=a.copy(); y0,y1=h0-120,h1; S0=im[h0-oy:h1-oy]; A0=a[h0-oy:h1-oy]
-        big[y0-oy:y1-oy]=cv2.resize(S0,(S0.shape[1],y1-y0),interpolation=cv2.INTER_CUBIC); al[y0-oy:y1-oy]=cv2.resize(A0,(S0.shape[1],y1-y0)); D=(big,al,o); P=(im,a,o); s.p={}
+        im,a,o=lop_; ox,oy=int(o[0]),int(o[1]); s.o=o; s.rong=rong; s.lech=lech; s.f0=f0; s.nhip=nhip; s.goi=goi; s.co=co; s.h0=h0; big=im.copy(); al=a.copy(); im=im.astype('f4').copy(); big=im.copy(); al=a.copy(); r=h0+4-oy; big[h0-124-oy:r]=im[r:r+5].mean(0)[None]*np.interp(np.arange(124+4),[90,127],[.72,1.])[:,None,None]; w1=cv2.dilate(cv2.erode((a[r:r+5].min(0)>.6).astype('u1')[None],np.ones((1,21),'u1')),np.ones((1,21),'u1'))[0]*a[r:r+5].mean(0); al[h0-124-oy:r]=np.stack([np.minimum.reduce([np.roll(w1,z) for z in range(-c_,c_+1)]) for c_ in [int(min(12,(127-j)*.28)) for j in range(128)]])      # da kéo lên khuất trong ống quần, gối giữ nguyên nét vẽ
+        D=(big,al,o); P=(im,a,o); s.p={}
         gx=lambda y:float(np.interp(y,[q[1] for q in giua],[q[0] for q in giua])); ys=lambda a_,b_:[y for y in range(a_,b_,12)]+[b_]
         for c in 'PT':
             X0,X1=(ox-5,None) if c=='P' else (None,ox+a.shape[1]+5); K,C=goi[c],co[c]
             def pol(a_,b_):
                 m=[(gx(y),y) for y in ys(a_,b_)]; x=X0 if c=='P' else X1; return m+[(x,b_),(x,a_)]
-            s.p[c]=dict(dui=Khuc(D,(K[0],K[1]-150),K,[(x+(14 if c=='P' else -14)*(y<h0-20)*0,y) for x,y in pol(h0-14,K[1]+14)]),cang=Khuc(P,K,C,pol(h1-4,C[1]+6)),giay=Khuc(P,C,(C[0],C[1]+80),pol(C[1]-10,2110)))
-        s.L1=150.; s.ong={}; s.giua=giua[1][0]; s.up=a*np.clip((h0+3-np.arange(oy,oy+a.shape[0]))/3.,0,1)[:,None]                      # phần trên: áo quần, đầu, tay
+            s.p[c]=dict(dui=Khuc(D,(K[0],K[1]-150),K,[(x+(14 if c=='P' else -14)*(y<h0-20)*0,y) for x,y in pol(h0-90,K[1]-46)]),cang=Khuc((big,al*np.clip((np.arange(oy,oy+a.shape[0])-K[1]+92)/12.,0,1)[:,None].astype('f4'),o),K,C,pol(K[1]-94,C[1]+6)),giay=Khuc(P,C,(C[0],C[1]+80),pol(C[1]-10,2110)))
+        s.L1=150.; s.ong={}; s.giua=giua[1][0]; s.up=a*np.clip((h0+26-np.arange(oy,oy+a.shape[0]))/3.,0,1)[:,None]*s.vai(im,h0-22-oy)                      # phần trên: áo quần, đầu, tay; dưới gấu quần bỏ hết da và bóng
+    @staticmethod
+    def vai(im,y):
+        h=cv2.cvtColor(np.clip(im,0,255).astype('u1'),cv2.COLOR_BGR2HSV); m=((h[...,0]>19)&(h[...,0]<34)&(h[...,1]>120)&(h[...,2]>130)|(h[...,0]>95)&(h[...,0]<130)&(h[...,1]>120)&(h[...,2]>60)).astype('u1'); m[:y]=1; m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((11,11),'u1')); n,lb,st_,_=cv2.connectedComponentsWithStats(m); m=(lb==1+int(np.argmax(st_[1:,4]))).astype('f4'); return np.clip(cv2.GaussianBlur(cv2.dilate(m,np.ones((5,5),'u1')),(0,0),.8),0,1)
     def tt(s,t):
         f=s.f0+t*30*s.nhip; k=700.; kx=k*s.rong; g=s.f0; R=dict(hong=((oi('Hips',f)[0]-oi('Hips',g)[0])*kx+s.lech*t/2.3,-(oi('Hips',f)[2]-oi('Hips',g)[2])*k*.6))
         for c,n in(('P','Right'),('T','Left')): R[c]=((oi(n+'Foot',f)[0]-oi(n+'Foot',g)[0])*kx+s.lech*t/2.3,-max(0,oi(n+'Foot',f)[2]-max(.112,oi(n+'Foot',g)[2]))*k*.45)
@@ -72,17 +75,33 @@ def tay_P(F,t,S,O,hx,w):
     tt=D2.tt; D2.tt=[q for q in tt if q[0][1:] not in('dui','cang','ban')]; D2.ve(F,J,O,S); D2.tt=tt
 CR=Chan(LR,1616,1650,[(783,1480),(781,1600),(783,1700),(820,1800),(830,1930),(822,2110)],dict(P=(728,1655),T=(848,1650)),dict(P=(748,1945),T=(921,1968)),52,1.0,.20)
 CM=Chan(LM,1636,1668,[(1092,1480),(1090,1600),(1092,1690),(1114,1780),(1114,1960),(1112,2010),(1100,2024),(1096,2110)],dict(P=(1038,1665),T=(1143,1665)),dict(P=(1068,1942),T=(1178,1958)),34,1.15,.13,-26)
-CP=Chan(LP,1614,1650,[(1356,1480),(1358,1600),(1362,1690),(1378,1780),(1380,1950),(1380,2000),(1348,2022),(1340,2110)],dict(P=(1312,1660),T=(1406,1660)),dict(P=(1342,1938),T=(1430,1955)),250,.95,.14,16)
+CP=Chan(LP,1614,1650,[(1356,1480),(1357,1560),(1347,1604),(1348,1618),(1357,1650),(1363,1690),(1378,1780),(1380,1950),(1380,2000),(1348,2022),(1340,2110)],dict(P=(1312,1660),T=(1406,1660)),dict(P=(1342,1938),T=(1430,1955)),250,.95,.14,16)
 # ---- số 19: đi bộ đo từ người thật (Standard_Walk), chiếu phối cảnh, đi xa dần tới chấm
 SW=np.load(MX+'Standard_Walk.npz'); SN=[str(x).split(':')[1] for x in SW['N']]; SP=SW['P'].astype(float)
 def buoc(f):
     n=len(SP)-1; v,k=divmod(f,n); i=int(k); w=k-i; q=SP[i]*(1-w)+SP[i+1]*w; return q+(SP[-1,0]-SP[0,0])*np.array([0,1,0])*v
 _y9=np.arange(L9[1].shape[0])+L9[2][1]; _x9=np.arange(L9[1].shape[1])+L9[2][0]
+def s9():
+    im,a,o=L9; im=im.astype('f4').copy(); ox,oy=int(o[0]),int(o[1]); y0,y1=1366-oy,1411-oy; x=np.arange(114,146); q=im[y0:y1,(224-x)-ox]; w=np.clip((x-114)/5.,0,1)[None,:,None]; im[y0:y1,114-ox:146-ox]=im[y0:y1,114-ox:146-ox]*(1-w)+q*.95*w; im[1262-oy:1272-oy,96-ox:128-ox]=im[1259-oy:1262-oy,96-ox:128-ox].mean(0); return np.clip(im,0,255).astype('u1'),a,o
+L9=s9()
 def c9():
     im,a,o=L9; big=im.copy(); al=a.copy(); oy=int(o[1]); S0=im[1413-oy:1427-oy]; A0=a[1413-oy:1427-oy]; big[1360-oy:1427-oy]=cv2.resize(S0,(S0.shape[1],67)); al[1360-oy:1427-oy]=cv2.resize(A0,(S0.shape[1],67)); D=(big,al,o); P=(im,a,o); m=106
     f=lambda L_,a_,b_,x0,x1,y0,y1:Khuc(L_,a_,b_,[(x0,y0),(x1,y0),(x1,y1),(x0,y1)],mem=.6)
     return dict(P=dict(dui=f(D,(130,1366),(129,1424),m+3,152,1362,1429),cang=f(P,(129,1424),(118,1478),m,150,1419,1482),giay=f(P,(118,1478),(122,1503),103.5,142,1475,1506)),T=dict(dui=f(D,(94,1366),(95,1424),70,m+2,1362,1429),cang=f(P,(95,1424),(92,1476),76,m,1419,1480),giay=f(P,(92,1476),(94,1503),76,109,1473,1506)))
 C9=c9()
+def s9c():
+    """chân số 19: lấy chân phải sạch, bỏ mảnh giày thừa, viền xanh cỏ; chân trái = chân phải lật gương"""
+    import copy
+    P=C9['P']; T={}
+    for k,q in P.items():
+        im=q.im.astype('f4').copy(); al=q.al.astype('f4').copy(); h,w=al.shape
+        if k=='giay':
+            al[17:,:3+0]=0; al[17:,3]*=.5; al[8:18,18:]*=np.clip((np.arange(8,18)[:,None]-6+(18-np.arange(18,w))[None]*.9)/2,0,1)
+        if k=='dui': im[:]=cv2.resize(im[6:44].copy(),(w,h),interpolation=cv2.INTER_LINEAR)
+        lo=cv2.erode((al>.6).astype('u1'),np.ones((1,5),'u1')).astype('f4'); n=cv2.GaussianBlur(im*lo[...,None],(0,0),1.6); d=cv2.GaussianBlur(lo,(0,0),1.6)[...,None]; e=np.where(d>.02,n/np.maximum(d,.02),im); im=np.where((lo<.5)[...,None],e*.8,im)
+        q.im=im; q.al=al; r=copy.copy(q); r.im=im[:,::-1].copy(); r.al=al[:,::-1].copy(); r.o=(-(q.o[0]+w-1),q.o[1]); r.a=np.array([-q.a[0],q.a[1]]); r.b=np.array([-q.b[0],q.b[1]]); T[k]=r
+    C9['T']=T
+s9c()
 def ve19(F,t,X):
     f=4+t*30; Q=buoc(f); Q0=buoc(4.); hz=971.; fo=2160.; cam=.953; d0=10.; x_=lambda P_:(P_[0],)      # hình sau lưng: người đi ra xa, trục y đo âm
     di=lambda P_:d0-(P_[1]-Q0[0,1]); a0,a1=88.,150.; p=t/2.3; cx=a0+(a1-a0)*p; R={}
@@ -91,10 +110,11 @@ def ve19(F,t,X):
     e=np.zeros(F.shape[:2],'f4'); cv2.ellipse(e,(int(cx),int(g)),(int(46*s),int(7*s)),0,0,360,.6,-1,cv2.LINE_AA); F*=1-cv2.GaussianBlur(e,(0,0),4)[...,None]
     thu=sorted((('T','Left'),('P','Right')),key=lambda c:Q[SN.index(c[1]+'Foot')][1])                  # chân ở xa vẽ trước
     for c,n in thu:
-        A,B,C_,T_=pt(n+'UpLeg'),pt(n+'Leg'),pt(n+'Foot'),pt(n+'ToeBase'); u=C_-B; u=u/np.hypot(*u); q=C9[c]; toe=C_+np.array([(T_-C_)[0]*.5,max(9.,(T_-C_)[1]*1.+12)*1.]); q['dui'].ve(F,A+np.array([0,-10*s]),B,s); q['giay'].ve(F,C_,toe,s); q['cang'].ve(F,B,C_,s)
+        A,B,C_,T_=pt(n+'UpLeg'),pt(n+'Leg'),pt(n+'Foot'),pt(n+'ToeBase'); u=C_-B; u=u/np.hypot(*u); q=C9[c]; toe=C_+np.array([(T_-C_)[0]*.5,max(19.*s,(T_-C_)[1]*1.+12)*1.]); q['dui'].ve(F,A+np.array([0,-10*s]),B,s); q['giay'].ve(F,C_,toe,s); q['cang'].ve(F,B,C_,s)
     im,a,o=L9; up=a*np.clip((1412.5-_y9)/2.,0,1)[:,None].astype('f4'); vx=lambda k:(Q[SN.index(k)][1]-Q[0,1]); tl,tr=-vx('LeftHand'),-vx('RightHand'); sw=(pt('LeftShoulder')[1]-pt('RightShoulder')[1])
     def b(u,v): L_,R_=st(84,74,u)*st(1290,1350,v),st(136,146,u)*st(1290,1350,v); return 0*u,(tl*L_+tr*R_)*34+st(1330,1250,v)*(u-112)*sw*.004
     lac=(pt('Neck')[0]-Hq[0]); dat(F,im,up,o,s,(112,1372),(Hq[0]+lac*.2,Hq[1]),lambda u,v:(lambda q:(q[0]-lac/s*st(1370,1270,v),q[1]))(b(u,v)))
+    import sua_lop; k=4; T_=np.zeros((int(26*s*k),int(100*s*k),3),'f4'); c=(Hq[0]+lac*1.0+ (112-112)*s, Hq[1]+(1267-1372)*s); wd=int(54*s); x0,y0=int(c[0]-wd/2-4),int(c[1]-8*s); f_=sua_lop.ImageFont.truetype('/tmp/v4/chu.ttf',64); I=sua_lop.Image.new('L',(420,72)); d_=sua_lop.ImageDraw.Draw(I); b_=f_.getbbox('AL-HASSAN'); d_.text((4-b_[0],6-b_[1]),'AL-HASSAN',font=f_,fill=255); A_=np.array(I).astype('f4')[:b_[3]-b_[1]+12,:b_[2]-b_[0]+8]/255; A_=cv2.warpAffine(cv2.GaussianBlur(A_,(0,0),2.2),np.float32([[wd/A_.shape[1],0,c[0]-wd/2-x0],[0,11.5*s/A_.shape[0],c[1]-5.7*s-y0]]),(wd+10,int(17*s)),flags=cv2.INTER_AREA)[...,None]; R_=F[y0:y0+A_.shape[0],x0:x0+A_.shape[1]]; R_+=(np.array([74,34,14],'f4')-R_)*A_*.95
 # ---- góc 1
 MR=dict(U=[(755,803),(765,796),(778,794),(787,798),(792,806)],L=[(757,806),(767,811),(780,811),(792,808)]); MR2=dict(U=[(701,800),(709,796),(717,797),(723,803)],L=[(702,806),(709,811),(717,810),(723,804)])
 MM=dict(U=[(1042,902),(1048,889),(1060,885),(1072,891),(1078,904)],L=[(1043,908),(1052,918),(1064,921),(1078,907)]); MM2=dict(U=[(1002,900),(1007,890),(1015,889),(1021,897)],L=[(1003,908),(1011,914),(1021,906)])
