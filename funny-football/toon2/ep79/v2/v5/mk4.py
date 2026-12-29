@@ -2,9 +2,17 @@
 import mk3,mk2,sys; from mk3 import *; from quan2 import rai
 T0=.80                                                    # phim bắt đầu ở đây
 KH={}
+def sach(im,a):
+    """bỏ màu hồng của nền tách: ngón tay về màu da, viền giày và áo lấy màu bên trong, vụn đỏ rời xóa hẳn"""
+    h=cv2.cvtColor(im,cv2.COLOR_BGR2HSV); H,S,V=h[...,0].astype(int),h[...,1],h[...,2]; hong=((H>140)|(H<4))&(S>45)&(V>50)&(a>8)
+    tot=((a>200)&~hong).astype('f4'); da=((H>=4)&(H<18)&(S>70)&(V>90)&(a>200)).astype('f4')
+    tb=lambda m,s:cv2.GaussianBlur(im.astype('f4')*m[...,None],(0,0),s)/np.maximum(cv2.GaussianBlur(m,(0,0),s),1e-4)[...,None]
+    gan=cv2.GaussianBlur(da,(0,0),14)>.12; C=np.where(gan[...,None],tb(da,16),tb(tot,4)); L0=np.maximum(C@np.array([.114,.587,.299]),1); L1=im.astype('f4')@np.array([.114,.587,.299]); C=C*np.clip(L1/L0*1.12,.35,1.15)[...,None]
+    m=cv2.GaussianBlur(cv2.dilate(hong.astype('u1'),np.ones((3,3),'u1')).astype('f4'),(0,0),.8)[...,None]; im=np.clip(im*(1-m)+C*m,0,255).astype('u1')
+    trong=cv2.erode((a>90).astype('u1'),np.ones((15,15),'u1'))>0; a2=a.copy(); dac=cv2.morphologyEx(((a>90)&~hong).astype('u1'),cv2.MORPH_OPEN,cv2.getStructuringElement(2,(9,9))); xa=cv2.dilate(dac,np.ones((9,9),'u1'))==0; a2[xa&hong&~gan&(V>70)&~trong]=0; return im,a2
 def nap(n,k,hip):
-    d=np.load(f'L_{n}.npz'); im=d['im']; h=cv2.cvtColor(im,cv2.COLOR_BGR2HSV); q=cv2.GaussianBlur(((h[...,0]>2)&(h[...,0]<18)&(h[...,1]>70)&(h[...,2]>70)).astype('f4'),(0,0),1.)[...,None]; dh={'K2':-2,'K3':-1,'K4':0,'K5':0}.get(n,1); h2=h.copy(); h2[...,0]=np.clip(h[...,0].astype(int)+dh,0,179); im=im*(1-q)+cv2.cvtColor(h2,cv2.COLOR_HSV2BGR)*q      # một màu da ở mọi dáng
-    a=d['a'].astype('f4')/255; im=im.astype('f4'); y,x=np.nonzero(a>.004); KH[n]=dict(p=np.c_[x,y].astype('f8')+d['o'],C=im[y,x],A=a[y,x],h=np.array(hip,'f8'),k=k)
+    d=np.load(f'L_{n}.npz'); im,a_=sach(d['im'],d['a']); h=cv2.cvtColor(im,cv2.COLOR_BGR2HSV); q=cv2.GaussianBlur(((h[...,0]>2)&(h[...,0]<18)&(h[...,1]>70)&(h[...,2]>70)).astype('f4'),(0,0),1.)[...,None]; dh={'K2':-2,'K3':-1,'K4':0,'K5':0}.get(n,1); h2=h.copy(); h2[...,0]=np.clip(h[...,0].astype(int)+dh,0,179); im=im*(1-q)+cv2.cvtColor(h2,cv2.COLOR_HSV2BGR)*q      # một màu da ở mọi dáng
+    a=a_.astype('f4')/255; im=im.astype('f4'); y,x=np.nonzero(a>.004); KH[n]=dict(p=np.c_[x,y].astype('f8')+d['o'],C=im[y,x],A=a[y,x],h=np.array(hip,'f8'),k=k)
 for i in range(1,6): nap(f'R{i}',S0*.985,np.load(f'L_R{i}.npz')['hip'])
 
 for n in('K2','K3','K4','K5'): nap(n,S0,HIP[n])
@@ -29,6 +37,18 @@ def dat5(F,n,O,rot,goc={},sx=1.,sy=1.):
         q=lop==l
         if q.any(): rai(F,p[q],D_['C'][q],D_['A'][q])
 exec(open('nhip4.py').read())
+import ch
+_dat=ch.dat
+def nguoc_bou(u,v):
+    """bản cận mặt của thủ môn: cùng tỉ lệ to_bou, tính ngược bằng lặp"""
+    P=np.c_[u.ravel(),v.ravel()].astype('f8'); X=P.copy()
+    for _ in range(14): X-=.7*(to_bou(X)-P)
+    return X[:,0].reshape(u.shape).astype('f4'),X[:,1].reshape(u.shape).astype('f4')
+def dat_b(F,im,a,o,s,g,t,bien=None,sang=1.,kieu=cv2.INTER_LINEAR):
+    if tuple(g)!=(156,2015): return _dat(F,im,a,o,s,g,t,bien,sang,kieu)
+    def b(u,v): U,V=nguoc_bou(u,v); d=bien(U,V); return U-u+d[0],V-v+d[1]
+    return _dat(F,im,a,o,s,g,t,b,sang,kieu)
+ch.dat=dat_b
 mk3.ve_ron=ve_ron5; mk2.canh1=mk3.canh1
 _anh=mk3.anh
 def bong_bay(t):
@@ -37,11 +57,12 @@ def bong_bay(t):
     F=cv2.GaussianBlur(F,(0,0),2.2); r=np.interp(t,[0,T0],[128,150]); bx=540+150*(1-p)-60+14*np.sin(t*7); by=1000-90*np.sin(np.pi*p)
     im,a,o=L['ball']; c=(o[0]+a.shape[1]/2,o[1]+a.shape[0]/2); R0=a.shape[1]/2; an=t*430
     mk2.dat(F,im,a,o,r/R0,c,(bx,by),lambda u,v:mk2.quay(u,v,c,an,1.),kieu=cv2.INTER_CUBIC); return np.clip(F,0,255).astype('u1')
-def anh4(i): return bong_bay(i/30) if i<round(T0*30) else _anh(i)
+BO=15                                                      # cắt nửa giây đầu chỉ có bóng
+def anh4(i): i+=BO; return bong_bay(i/30) if i<round(T0*30) else _anh(i)
 if __name__=='__main__':
     if sys.argv[1]=='thu':
         ts=[float(x) for x in sys.argv[2:]]
-        with Pool(4) as p: Q=p.map(anh4,[round(x*30) for x in ts],chunksize=1)
+        with Pool(4) as p: Q=p.map(anh4,[round(x*30)-BO for x in ts],chunksize=1)
         n=8; Q=[cv2.resize(x,(324,576),interpolation=cv2.INTER_AREA) for x in Q]; Q+=[np.zeros_like(Q[0])]*(-len(Q)%n); cv2.imwrite('z.jpg',np.vstack([np.hstack(Q[i:i+n]) for i in range(0,len(Q),n)]))
     else:
         a,b,o=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]
