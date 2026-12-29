@@ -48,4 +48,4 @@ class Nguoi:
     def ve(s,F,J,O,k,sang=1.,toi=.78):
         O=np.array(O,float)
         for t in s.tt:
-            kh,A,B=t[:3]; far=len(t)>3 and t[3]; p=s.bo[kh]; p.ve(F,O+J[A],O+J[B],k*s.co.get(kh,1.),sang=sang*(toi if far else 1.))
+            kh,A,B=t[:3]; far=len(t)>3 and t[3]; p=s.bo[kh]; p.ve(F,O+J[A],O+J[B],k*s.co.get(kh,1.),-1. if kh in getattr(s,'lat',()) else 1.,sang*(toi if far else 1.))
