@@ -1,12 +1,11 @@
-# Gemini sheets on flat magenta -> clean cut-outs. R1 Sporting R2 United R3 Real R5 Juventus R6 Al-Nassr R7 EURO 2016; M1 Newell's M2 Barca 2005 M3 Barca 2017 M5 PSG M6 Miami M7 World Cup
+# Gemini sheets on flat magenta -> clean cut-outs. R1 Sporting R2 United R3 Real R5 Juventus R6 Al-Nassr R7 Portugal siuuu; M1 Newell's M2 Barca 2005 M3 Barca 2017 M5 PSG M6 Miami M7 World Cup
 import cv2,numpy as np,sys
 D,K=sys.argv[1:3]
 e=lambda r:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*r+1,2*r+1))
-for f,n in(('ronaldo-4-tuoi',['','R2','R3','']),('messi-4-tuoi',['','M3','M2','']),('ronaldo-cau-be',['R1']),('hai-cau-be',['','M1']),('ronaldo-nassr-juve-euro2016',['R6','R5','R7']),('messi-worldcup-psg-miami',['M7','M5','M6'])):   # left to right
+for f,n in(('ronaldo-4-tuoi',['','R2','R3','']),('messi-4-tuoi',['','M3','M2','']),('ronaldo-cau-be',['R1']),('hai-cau-be',['','M1']),('ronaldo-nassr-juve-euro2016',['R6','','']),('messi-worldcup-psg-miami',['M7','M5','M6']),('ronaldo-juventus-nghiem',['R5']),('ronaldo-siuuu-bo-dao-nha',['R7'])):   # left to right
     b=cv2.imread(f'{D}/{f}.jpg')
-    if 'euro2016' in f:                                                          # wipe the misspelt engraving off the cup
-        r=b[888:980,1900:2086]; g=cv2.cvtColor(r,cv2.COLOR_BGR2GRAY); t=cv2.morphologyEx(g,cv2.MORPH_BLACKHAT,e(9))>14
-        r[:]=cv2.inpaint(r,cv2.dilate(t.astype(np.uint8),e(2)),5,cv2.INPAINT_TELEA)
+    if 'siuuu' in f:                                                             # captain's armband green -> blue
+        r=b[950:1125,1520:1700]; h=cv2.cvtColor(r,cv2.COLOR_BGR2HSV); g=(h[...,0]>38)&(h[...,0]<85)&(h[...,1]>60); h[...,0][g]=112; r[:]=cv2.cvtColor(h,cv2.COLOR_HSV2BGR)
     b=b.astype(np.float32); H,W=b.shape[:2]
     B,G,R=b[...,0],b[...,1],b[...,2]; mg=np.minimum(B,R)-G                       # how magenta
     a=1-np.clip((mg-70)/110,0,1); m=(a>.5).astype(np.uint8)
@@ -31,5 +30,8 @@ for f,n in(('ronaldo-4-tuoi',['','R2','R3','']),('messi-4-tuoi',['','M3','M2',''
         # raised fists that would peep out behind the next man: (width, from, to) as fractions of the file
         for k_,(fx,y0,y1) in {'M5':(.23,.40,.68),'M3':(.26,.43,.62)}.items():
             if n[j]==k_: r[int(y0*len(r)):int(y1*len(r)),:int(fx*r.shape[1]),3]=0
+        if n[j]=='R7':                                                          # longer shorts, so they reach the board while the hands stay in the phone strip
+            y0,y1,x0,x1=1225,len(r),340,900; pad=np.zeros((150,r.shape[1],4),r.dtype); r=np.vstack([r,pad])
+            r[y0:,x0:x1]=cv2.resize(r[y0:y1-2,x0:x1],(x1-x0,len(r)-y0),interpolation=cv2.INTER_CUBIC)
         cv2.imwrite(f'{n[j]}.png',np.clip(r,0,255).astype(np.uint8))
 bg=cv2.resize(cv2.imread(f'{K}/san/berlin-2006.jpg'),(2880,1440),interpolation=cv2.INTER_AREA)[:,160:2720]; cv2.imwrite('san.jpg',bg,[1,92])

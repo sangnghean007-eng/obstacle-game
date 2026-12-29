@@ -22,14 +22,15 @@ svg{left:0;top:0}
 <svg width=2560 height=1440 font-family=B text-anchor=middle stroke-linejoin=round paint-order=stroke><g transform="translate(1291 722) scale(.82) translate(-1282 -722)">
 <g transform="translate(1276 657) rotate(-4)"><text x=5 y=8 font-size=160 fill=#111 stroke=#111 stroke-width=36>SOCCER</text><text font-size=160 fill=#ffd23f stroke=#111 stroke-width=25>SOCCER</text></g>
 <g transform="translate(1290 812) rotate(-4)"><text x=5 y=8 font-size=190 fill=#111 stroke=#111 stroke-width=36>365</text><text font-size=190 fill=#fffaf0 stroke=#111 stroke-width=25>365</text></g>
-<g transform="translate(1280 886) rotate(-2)"><rect x=-192 y=-36 width=384 height=66 rx=12 fill=#c0281c stroke=#111 stroke-width=8 /><text y=15 font-size=48 fill=#fffaf0>NEW SHORT EVERY DAY</text></g></g></svg>
+<g transform="translate(1306 880) rotate(-2) scale(.84)"><rect x=-192 y=-36 width=384 height=66 rx=12 fill=#c0281c stroke=#111 stroke-width=8 /><text y=15 font-size=48 fill=#fffaf0>NEW SHORT EVERY DAY</text></g></g>
+<g transform="translate(919 584) rotate(-24)" letter-spacing=1><text x=3 y=4 font-size=43 fill=#111 stroke=#111 stroke-width=11>SIUUU!</text><text font-size=43 fill=#ffd23f stroke=#111 stroke-width=0>SIUUU!</text></g></svg>
 <script>
 bang.innerHTML=['SOCCER 365','REAL MATCHES, CARTOON PARODY','SOCCER 365','REAL MATCHES, CARTOON PARODY','SOCCER 365'].map(t=>`<span>${t}</span>`).join('•')
 // middle of the head inside each file, px
-const H={R1:506,R2:398,R3:416,R5:430,R6:427,R7:520,M1:286,M2:419,M3:367,M5:407,M6:371,M7:399}
+const H={R1:506,R2:398,R3:416,R5:388,R6:427,R7:624,M1:286,M2:419,M3:367,M5:407,M6:371,M7:399}
 // [file, x of the head's middle, scale, top]; back to front
-const sau=[['R3',560,.265,522],['R5',690,.262,522],['R6',818,.25,522],['M3',1996,.274,522],['M5',1870,.25,522],['M6',1742,.25,522]],
-truoc_=[['R1',621,.198,732],['R2',757,.226,738],['M1',1938,.217,744],['M2',1806,.252,744],['R7',1036,.36,512],['M7',1550,.365,512]]
+const sau=[['R3',560,.265,522],['R5',690,.262,522],['R6',812,.25,522],['M3',1996,.274,522],['M5',1870,.25,522],['M6',1742,.25,522]],
+truoc_=[['R1',621,.198,732],['R2',757,.226,738],['M1',1938,.217,744],['M2',1806,.252,744],['R7',1034,.352,508],['M7',1550,.362,511]]
 const dat=(L,o)=>{for(const [n,x,s,y] of L){const i=new Image;i.src=n+'.png';i.className='n';i.onload=()=>{i.width=i.naturalWidth*s;i.style.cssText=`position:absolute;left:${x-H[n]*s}px;top:${y-31*s}px`};o.append(i)}}
 dat(sau,doi);dat(truoc_,truoc)
 </script>
