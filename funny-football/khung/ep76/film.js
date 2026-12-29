@@ -22,7 +22,7 @@ const ZJOG = ['A_1', 'A_2', 'A_3', 'A2_4'], MJOG = ['B2_1', 'B2_2', 'B2_3', 'B2_
 // The film is cut to the voice: ST (story.js, written by story.py) says when every line starts. Scene borders in film seconds, on whole frames:
 const fr = x => Math.round(x * 30) / 30, AT0 = { h1: 0, h2: fr(ST.land[0] - .75), r1: fr(ST.him[0] - .06), g1: fr(ST.who[0] - .06), r1b: fr(ST.blow[0] - .42), r2: fr(ST.lying[0] - .06), r3: fr(ST.you1[0] - .10), r4: fr(ST.you2[0] - .14), r5: fr(ST.away[0] - .06), r6: fr(ST.radio[0] - .02), r7: fr(ST.butt[0] - .02), r8: fr(ST.why[0] - .06), p1: fr(ST.rew[0]), p3: fr(ST.swat[0] - .26), p4: fr(ST.tug2[0] - .06), p6: fr(ST.m2[0] - .06), p7: fr(ST.m3[0] - .06), s2: fr(ST.hush[0]), h3: fr(ST.hit2[0] - .50), r9: fr(ST.back[0]), r10: fr(ST.acts[0] - .06), r11: fr(ST.look[0] - .08), r12: fr(ST.card[0] - .30), r13: fr(ST.cup[0] - .06), r14: fr(ST.swore[0] - .06), r15: fr(ST.coach[0] - .06), end: fr(ST.end[0]) }, NXT = Object.keys(AT0), LENS = k => fr(AT0[NXT[NXT.indexOf(k) + 1]] - AT0[k]), when = (k, q, i = 0) => ST[q][i] - AT0[k];      // when('p2', 'tug1') = that moment inside scene p2
 window.SOLID = { O_4: [[0, 0, 160, 232, 5]], M_4: [[0, 440, 140, 560, 5], [0, 250, 170, 440, 1]], M_2: [[130, 55, 288, 240, 5]], M_1: [[0, 440, 95, 560, 5]] };      // fists painted close to the head: they follow the forearm, not the head
-window.CLOTH = { Z_1: [[393, 545, 547, 700]], Z_3: [[466, 340, 700, 560]], Z_4: [[459, 379, 600, 600]] };      // the pulled part of the shirt moves with the body as one stiff piece of cloth
+window.CLOTH = { A_1: [[0, 430, 604, 1046]], Z_1: [[393, 545, 547, 700]], Z_3: [[466, 340, 700, 560]], Z_4: [[459, 379, 600, 600]] };      // the pulled part of the shirt moves with the body as one stiff piece of cloth
 Object.assign(RUNS, { zq: { legs: 'A_2', body: 'Z_1', bodies: ['Z_1', 'Z_4'] }, mq: { legs: 'B2_2', body: 'M_1', bodies: ['M_1', 'M_4'] } }); window.WHOLE.push('Z_1', 'Z_4', 'M_1', 'M_4');
 Object.assign(BUST, { HZ_1: [667, 783, 320, 425], HM_1: [741, 762, 355, 498], HZ_4: [686, 877, 285, 442], HM_4: [721, 706, 260, 450] });
 const PAIR = { 11: 1.55, 41: 1.58, 44: 1.60, 33: 1.40 }, GRIP2 = { id: 'zidane', arms: [2] };
@@ -73,7 +73,7 @@ SCENE('h1', hitScene('h1', ST.hit[0], 1));
 const TD = .75, air5 = t => t < TD ? .75 * (1 - t / TD) + 1.75 * 4 * (t / TD) * (1 - t / TD) : t < TD + .26 ? .34 * 4 * ((t - TD) / .26) * (1 - (t - TD) / .26) : 0;
 const JOGS = (n, s, v, d, r = 8, p = 0) => ({ path: t => W3(s + v * t, d), seq: [[0, 'keys', [[0, n], [9, n]]]], more: JOG(r, p) });
 SCENE('h2', { dur: LENS('h2'), goal: null,
-  cam: t => side(Q.s + key(t, [[0, 2.25], [.12, 2.95], [.3, 4.55], [TD, 7.25], [1.1, 8.45], [1.4, 8.85], [2.3, 9.02]]), lerp(300, 346, S01(t, .7, 1.4)) + 16 * S01(t, 1.4, 2.3), { yaw: -.4, sy: lerp(150, 170, S01(t, .8, 1.5)), h: key(t, [[0, 1.7], [.45, 2.35], [TD, 1.55], [2.3, 1.4]]), r: -3 * sn(clamp(t / TD) * 3.14) }),
+  cam: t => side(Q.s + key(t, [[0, 2.60], [.12, 3.62], [.2, 4.38], [.3, 5.10], [TD, 7.25], [1.1, 8.45], [1.4, 8.85], [2.3, 9.02]]), lerp(300, 346, S01(t, .7, 1.4)) + 16 * S01(t, 1.4, 2.3), { yaw: -.4, sy: lerp(150, 170, S01(t, .8, 1.5)), h: key(t, [[0, 1.7], [.45, 2.35], [TD, 1.55], [2.3, 1.4]]), r: -3 * sn(clamp(t / TD) * 3.14) }),
   men: {
     zidane: { path: PW([[0, Q.s + 1.1, .1], [.3, Q.s + 1.25, .1], [2.3, Q.s + .6, .1]]), anchor: 'feet', seq: [[0, 'keys', [[0, 'D_3'], [.35, 'D_4'], [2.3, 'D_4']]]] },
     materazzi: { path: PW([[0, Q.s + 3.2, 0], [TD, Q.s + 7.0, 0], [TD + .26, Q.s + 7.7, 0], [1.4, Q.s + 8.35, 0], [2.3, Q.s + 8.62, 0]]), air: air5, wave: 14, shadow: 1.6, seq: [[0, 'keys', [[0, 'E_4'], [.12, 'E_4'], [.46, 'F_1', x => x, { cw: 1 }], [TD - .04, 'F_2', x => x, { cw: 1 }], [TD + .06, 'F_2'], [TD + .30, 'F_4', sm, { cw: 1 }], [2.3, 'F_4']]]], more: s => { const f = 1 - S01(s.t, TD, TD + .2), g = S01(s.t, TD, TD + .1); return { u1: 26 * sn(s.t * 27) * f, u2: -26 * sn(s.t * 25 + 1) * f, a1: 20 * sn(s.t * 31) * f, l1: 16 * sn(s.t * 22) * f + 8 * sn(s.t * 15) * g, l2: -16 * sn(s.t * 21) * f - 8 * sn(s.t * 13) * g, H: 8 * sn(s.t * 24) * f + 9 * sn(s.t * 11) * g, sy: 1 - .05 * pulse(s.t, TD, .04, .16) }; } },
@@ -174,11 +174,10 @@ const L5r = LENS('r5'), X5 = t => 1.3 - 1.35 * t;
 SCENE('r5', { dur: L5r, goal: null,
   cam: t => side(X5(t) - .12 - .1 * t, lerp(372, 452, sm(t / L5r)), { yaw: lerp(1.4, -1.2, t / L5r), h: 1.6, sy: 190, r: 1.2 * sn(t * 2.2) }),
   men: {
-    makelele: JOGS('U_4', -3.8, .9, -5.2, 8), gattuso: JOGS('U_2', 3.3, -.8, -4.6, 8),
-    materazzi: LIE(2.0, -1.6), buffon: POINTS(-2.35, -2.1),
-    lin1: STAND('Q_2', 3.1, -3.6, q => ({ H: 6 * sn(q.t * 9), T: 2 * sn(q.t * 7), a1: 5 * sn(q.t * 15), a2: 5 * sn(q.t * 15 + 1) })),
+    makelele: JOGS('U_4', -5.2, 1.9, -5.2, 9),
+    materazzi: LIE(2.0, -1.6), buffon: POINTS(-.45, -2.1),
     elizondo: STAND('O_3', .55, -3.1, q => ({ sx: 1, H: 14 * sn(q.t * 5.2), T: 3 * sn(q.t * 5.2), u1: 4 * sn(q.t * 6), l1: 4 * sn(q.t * 5), l2: -4 * sn(q.t * 5) })),
-    zidane: { path: t => W3(X5(t), 0), seq: [[0, 'run', 'zid', { step: .50, duty: .57, lean: 0, bob: .03, body: 'A_1' }]], more: q => ({ H: 9 * sn(q.t * 4.5), u1: 8 * sn(q.t * 8), u2: -8 * sn(q.t * 8) }) },
+    zidane: { path: t => W3(X5(t), 0), seq: [[0, 'run', 'zid', { step: .50, duty: .57, lean: 0, bob: .03, arms: .62, body: 'A_1' }]], more: q => ({ H: 9 * sn(q.t * 4.5), u1: 8 * sn(q.t * 8), u2: -8 * sn(q.t * 8) }) },
   },
   extra: t => { CARD(3, t - when('r5', 'away', 5), null, 1560); SCORE(); } });
 // ------------------------------------------------------------ 8. a voice in his ear
@@ -196,7 +195,7 @@ SCENE('r7', { dur: L7r, goal: null,
 const Y8 = says('r8', 'why', 6, 16), WHY = when('r8', 'why'), NOI = when('r8', 'idea', 3), L8r = LENS('r8');
 const ID8 = when('r8', 'idea') - .06, Y8b = says('r8', 'idea', 8, 9);
 SCENE('r8', { dur: L8r, goal: null, men: { gattuso: JOGS('U_2', 6, -.8, -6), fourth: { ...STAND('W_4', 3.1, 0, q => { const z = S01(q.t, NOI - .08, NOI + .1); return { H: 5 * sn(q.t * 7) + 9 * z, T: 2 * sn(q.t * 5) - 3 * z, u1: lerp(22, -8, z) + 5 * sn(q.t * 9), u2: lerp(-22, 8, z) - 5 * sn(q.t * 9), a1: 5 * sn(q.t * 8), a2: -5 * sn(q.t * 8), _p: talk('W_4', Y8b(q.t)) }; }), sxx: 1 } }, cam: t => t < ID8 ? CROWDCAM(-6, 560, 2.8)(t) : side(3.12, lerp(372, 402, S01(t, ID8, L8r)), { yaw: lerp(1.6, -.4, S01(t, ID8, L8r)), h: 1.75, sy: 270, r: 2 }),
-  extra: t => { const a = Y8(t), p = pulse(t, WHY + .04, .05, .5), no = false, d = S01(t, NOI, NOI + .10), j = sn(t * 47) * p;
+  extra: t => { const a = Y8(t), p = pulse(t, WHY - .06, .17, .5), no = false, d = S01(t, NOI, NOI + .10), j = sn(t * 47) * p;
     if (t < ID8) bust([['RB_2', 1]], 505 + 10 * j, 1490 - 10 * p, 1.56 + .16 * p + .03 * t, -3 * p + 1.5 * j, { head: -7 * p + 3 * sn(t * 6) + 4 * j, _p: [[66, -118, 95, 60, 0, a]] }, { turn: 6 * sn(t * 4) });
     SCORE(); },
   post: t => ({ zb: .05 * pulse(t, WHY + .04, .06, .25) }) });
@@ -220,7 +219,7 @@ SCENE('p3', { dur: L3n, goal: null,
   men: {
     makelele: { path: PW([[0, -33, -7], [4, -26, -7]]), seq: [[0, 'keys', [[0, 'U_4'], [4, 'U_4']]]], more: JOG(8, 1) },
     zidane: { path: PW([[0, -34, 0], [4, -34, 0]]), seq: [[0, 'keys', [[0, 'Z_2'], [4, 'Z_2']]]], more: s => { const a = sy3(s.t), bow = pulse(s.t, DNG - .12, .16, .5); return { u1: sl(s.t) + (s.t > SLP + .35 ? 15 * sn((s.t - SLP) * 8.5) : 0) - 20 * bow, a1: .35 * sl(s.t) + (s.t > SLP + .35 ? 16 * sn((s.t - SLP) * 8.5 + .9) : 0), T: -7 * pulse(s.t, SLP - .1, .1, .2) + 9 * bow + 2.5 * sn(s.t * 4.2), H: 9 * sn(s.t * 6.5) * a + 13 * bow - 4 * pulse(s.t, SLP, .05, .2), u2: 3 * sn(s.t * 3), _p: talk('Z_2', 9 * a) }; } },
-    materazzi: { path: PW([[0, -34 + 1.60, .04], [SLP, -34 + 1.60, .04], [SLP + .14, -34 + 1.78, .04], [L3n - .5, -34 + 1.76, .04], [L3n, -34 + 1.70, .04]]), seq: [[0, 'keys', [[0, 'M_2'], [4, 'M_2']]]], more: s => { const d = s.t - SLP, r = Math.exp(-Math.max(0, d) * 5); return { u2: key(s.t, [[0, -58], [SLP, -62], [SLP + .14, 14], [SLP + .27, -4], [9, 0]]) + (d > .2 ? 20 * sn(s.t * 21) * Math.exp(-(d - .2) * 1.6) - 26 * S01(d, 1.1, 1.5) + 7 * sn(s.t * 9) * S01(d, 1.1, 1.5) : 0), a2: key(s.t, [[0, -30], [SLP, -30], [SLP + .09, 14], [SLP + .25, 0], [9, 0]]), T: d < 0 ? -5 : 7 * r * Math.cos(d * 14) + 3 * sn(s.t * 4) - 5 * S01(d, 1.1, 1.5), H: d < 0 ? -4 : 8 * r * Math.cos(d * 17) + 8 * sn(s.t * 7.5), u1: 14 * sn(s.t * 7) * S01(d, .1, .4), a1: 14 * sn(s.t * 7 + 1) * S01(d, .1, .4), l1: 5 * sn(s.t * 6), l2: -5 * sn(s.t * 6) }; } },
+    materazzi: { path: PW([[0, -34 + 1.60, .04], [SLP - .03, -34 + 1.60, .04], [SLP + .2, -34 + 1.78, .04], [L3n - .5, -34 + 1.76, .04], [L3n, -34 + 1.70, .04]]), seq: [[0, 'keys', [[0, 'M_2'], [4, 'M_2']]]], more: s => { const d = s.t - SLP, r = Math.exp(-Math.max(0, d) * 5); return { u2: key(s.t, [[0, -58], [SLP - .03, -62], [SLP + .17, 14], [SLP + .27, -4], [9, 0]]) + (d > .2 ? 20 * sn(s.t * 21) * Math.exp(-(d - .2) * 1.6) - 26 * S01(d, 1.1, 1.5) + 7 * sn(s.t * 9) * S01(d, 1.1, 1.5) : 0), a2: key(s.t, [[0, -30], [SLP, -30], [SLP + .09, 14], [SLP + .25, 0], [9, 0]]), T: lerp(-5, 7 * r * Math.cos(d * 14) + 3 * sn(s.t * 4) - 5 * S01(d, 1.1, 1.5), S01(d, -.05, .13)), H: lerp(-4, 8 * r * Math.cos(d * 17) + 8 * sn(s.t * 7.5), S01(d, -.05, .13)), u1: 14 * sn(s.t * 7) * S01(d, .1, .4), a1: 14 * sn(s.t * 7 + 1) * S01(d, .1, .4), l1: 5 * sn(s.t * 6), l2: -5 * sn(s.t * 6) }; } },
   },
   extra: (t, S) => { const Z = S.men[1], n = t - SLP; if (Z.J) { const w = spot(Z, 'w1'), e = spot(Z, 'e1'), x = w[0] + (w[0] - e[0]) * .5, y = w[1] - 60; if (n > 0) ring(x + 60, y, n, .42); const q = t - DNG; if (q > 0 && q < .5) { c2.save(); c2.translate(x + 10, y - 90); c2.fillStyle = YE; c2.strokeStyle = '#0b0a0d'; c2.lineWidth = 8; const r = 62 * eOut(q / .14) * (1 - S01(q, .3, .5)); c2.rotate(q * 1.5); c2.beginPath(); for (let i = 0; i < 8; i++) { const a = i * .7854, l = i % 2 ? r * .28 : r; c2.lineTo(Math.cos(a) * l, sn(a) * l); } c2.closePath(); c2.stroke(); c2.fill(); c2.restore(); } } SCORE(); },
   post: t => ({ zb: .05 * pulse(t, SLP, .02, .16) }) });
@@ -284,10 +283,10 @@ SCENE('r9', { dur: L9r, goal: null,
 // ------------------------------------------------------------ 17. so he acts: hands on his back, a little whistle
 const L10r = LENS('r10'), notes = (x, y, t) => { c2.save(); c2.font = '170px serif'; c2.textAlign = 'center'; for (let i = 0; i < 3; i++) { const u = (t * .9 + i / 3) % 1; c2.globalAlpha = Math.min(1, 5 * u) * (1 - u); c2.lineWidth = 14; c2.lineJoin = 'round'; c2.strokeStyle = '#0b0a0d'; c2.fillStyle = YE; const q = [x + 60 + 190 * u, y - 170 * u + 22 * sn(u * 12)]; c2.strokeText(i % 2 ? '♪' : '♫', ...q); c2.fillText(i % 2 ? '♪' : '♫', ...q); } c2.restore(); };
 SCENE('r10', { dur: L10r, goal: null,
-  cam: t => side(1.25 * t - .10, lerp(385, 430, t / L10r), { D: 5, yaw: lerp(1.8, -.6, t / L10r), h: .55, up: .42, sy: 215, r: 2 * sn(t * 4.8) }),
+  cam: t => side(1.25 * t - .10, lerp(352, 382, t / L10r), { D: 5, yaw: lerp(1.8, -.6, t / L10r), h: .55, up: .42, sy: 372, r: 2 * sn(t * 4.8) }),
   men: {
     buffon: POINTS(-1.6, -3), lin1: STAND('Q_2', 3.1, -1.2, q => ({ H: 5 * sn(q.t * 9), a1: 4 * sn(q.t * 15) })), materazzi: ROLL(5.0, -4.4), gattuso: RAGE('U_2', .5, -3.4, 1), cannavaro: RAGE('V_3', 4.4, -3.6, 2),
-    elizondo: { path: t => W3(1.25 * t - .35, 0), seq: [[0, 'keys', [[0, 'O_3'], [9, 'O_3']]]], more: q => ({ l1: 17 * sn(q.t * 9.6), l2: -17 * sn(q.t * 9.6), T: -4 + 3 * sn(q.t * 9.6), H: 8 * sn(q.t * 4.8), sy: 1 + .015 * sn(q.t * 19.2), _p: [[SKEL.O_3.N[0] + 5, SKEL.O_3.N[1] + 85, 40, 30, 5 * sn(q.t * 16), 0]] }) },
+    elizondo: { path: t => W3(1.25 * t - .35, 0), seq: [[0, 'keys', [[0, 'O_3'], [9, 'O_3']]]], more: q => ({ l1: 6 + 12 * sn(q.t * 9.6), l2: -6 - 12 * sn(q.t * 9.6), T: -4 + 3 * sn(q.t * 9.6), H: 8 * sn(q.t * 4.8), sy: 1 + .015 * sn(q.t * 19.2), _p: [[SKEL.O_3.N[0] + 5, SKEL.O_3.N[1] + 85, 40, 30, 5 * sn(q.t * 16), 0]] }) },
   },
   extra: (t, S) => { const M = S.men[5]; if (M.R) { const h = spot(M, 'H'); notes(h[0] + 150 * M.R.s, h[1] + 40, t); } lowGrass(t, 1.25 * t, 240); SCORE(); } });
 // ------------------------------------------------------------ 18. a very important conversation about nothing
@@ -320,14 +319,14 @@ SCENE('r13', { dur: L13r, goal: null,
   cam: t => side(-.10 - .55 * t, lerp(400, 452, sm(t / L13r)), { yaw: lerp(2.2, -.6, t / L13r), h: 1.25, up: .1, sy: 190, r: 1.1 * sn(t * 1.8) }),
   men: {
     elizondo: STAND('O_4', 2.0, -3.6, q => ({ T: 1.5 * sn(q.t * 5), H: 3 * sn(q.t * 4), u2: 3 * sn(q.t * 6), u1: 3 * sn(q.t * 7) })), thuram: JOGS('U_3', -3.4, .8, -5),
-    zidane: { path: t => W3(.75 - 1.05 * t, -.35), seq: [[0, 'keys', [[0, 'S_1'], [9, 'S_1']]]], more: q => ({ l1: 13 * sn(q.t * 7.4), l2: -13 * sn(q.t * 7.4), T: 2.5 * sn(q.t * 7.4), H: 3 + 3 * sn(q.t * 3.7), a1: 7 * sn(q.t * 9), a2: 7 * sn(q.t * 9 + 1.5), sy: 1 + .012 * sn(q.t * 14.8) }) },
+    zidane: { path: t => W3(.75 - 1.05 * t, -.35), seq: [[0, 'keys', [[0, 'S_1'], [9, 'S_1']]]], more: q => ({ l1: 4 + 10 * sn(q.t * 7.4), l2: -4 - 10 * sn(q.t * 7.4), T: 2.5 * sn(q.t * 7.4), H: 3 + 3 * sn(q.t * 3.7), a1: 7 * sn(q.t * 9), a2: 7 * sn(q.t * 9 + 1.5), sy: 1 + .012 * sn(q.t * 14.8) }) },
   },
   extra: t => { cupAt(-.95, .35); flush(); const [x, y] = P3(W3(-.95, .35)[0], 1.42, W3(-.95, .35)[1]); c2.save(); c2.globalCompositeOperation = 'lighter'; for (let i = 0; i < 3; i++) { const u = (t * .9 + i / 3) % 1, r = 70 * sn(u * Math.PI), a = [x + [-40, 34, 4][i], y + [-30, 10, -90][i]]; c2.fillStyle = 'rgba(255,240,180,.9)'; c2.beginPath(); for (let q = 0; q < 8; q++) { const l = q % 2 ? r * .13 : r, w = q * .7854; c2.lineTo(a[0] + Math.cos(w) * l, a[1] + sn(w) * l); } c2.closePath(); c2.fill(); } c2.restore(); SCORE(); } });
 // ------------------------------------------------------------ 21. he swears; the monitor beside him says something else
 const L14r = LENS('r14'), NOR = when('r14', 'swore', 10) - .1, Y14 = says('r14', 'swore', 6, 5), TVF = t => ((t * 13) % 24);
 const SW1 = when('r14', 'swore', 5) - .06, NOC = when('r14', 'swore', 10) - .06;
 SCENE('r14', { dur: L14r, goal: null,
-  cam: t => { const c = shake(t, .04 * pulse(t, SW1 + .04, .02, .3)); return t < SW1 ? side(lerp(-.20, .05, t / SW1), lerp(395, 440, t / SW1), { yaw: lerp(-1.8, .4, t / SW1), h: 1.5, sy: 215, r: -1.5 }) : t < NOC ? side(-.30 + c[0], lerp(440, 480, S01(t, SW1, NOC)), { yaw: lerp(1.8, .4, S01(t, SW1, NOC)), h: 1.75, sy: 170 + 300 * c[1], r: 2.5 }) : side(lerp(.52, .74, S01(t, NOC, NOC + .3)), 352 + 24 * (t - NOC), { yaw: .5, h: 1.32, sy: 300, r: -1.5 }); },
+  cam: t => { const c = shake(t, .04 * pulse(t, SW1 + .04, .02, .3)); return t < SW1 ? side(lerp(-.20, .05, t / SW1), lerp(395, 440, t / SW1), { yaw: lerp(-1.8, .4, t / SW1), h: 1.5, sy: 215, r: -1.5 }) : t < NOC ? side(-.30 + c[0], lerp(440, 480, S01(t, SW1, NOC)), { yaw: lerp(1.8, .4, S01(t, SW1, NOC)), h: 1.75, sy: 170 + 300 * c[1], r: 2.5 }) : side(lerp(.52, .74, S01(t, NOC, NOC + .3)), 352 + 24 * (t - NOC), { yaw: .5, h: 1.32, sy: 385, r: -1.5 }); },
   men: { makelele: JOGS('U_4', -3.4, .9, -5.4), thuram: JOGS('U_3', 1.2, -.9, -6),
     fourth: { ...STAND('W_4', 0, 0, q => { const z = S01(q.t, NOC, NOC + .12), m = q.t >= SW1 && q.t < NOC; return m ? { sx: 1, T: 2.5 * sn(q.t * 12) + 2, H: 5 * sn(q.t * 23), u2: 10 * sn(q.t * 14), a2: 6 * sn(q.t * 14 + 1), u1: 3 * sn(q.t * 9), l1: 3 * sn(q.t * 12), l2: -3 * sn(q.t * 12), _p: talk('Q_4', 9 * Math.abs(sn(q.t * 15))) } : { sx: -1, T: 4 * sn(q.t * 4.4), H: 9 * sn(q.t * 6) * (1 - z) - 12 * z + 3 * sn(q.t * 29) * z, u1: 12 * sn(q.t * 5.2) + 14 * z, a1: 9 * sn(q.t * 5.2 + 1), u2: -12 * sn(q.t * 5.2) - 14 * z, a2: -9 * sn(q.t * 5.2 + 1), l1: 4 * sn(q.t * 4), l2: -4 * sn(q.t * 4) }; }), seq: [[0, 'keys', [[0, 'W_4'], [SW1 - .002, 'W_4'], [SW1 - .001, 'Q_4'], [NOC - .002, 'Q_4'], [NOC - .001, 'W_4'], [9, 'W_4']]]] } },
   extra: (t, S) => { if (t < SW1 || t >= NOC) tvAt(1.42, .15, TVF(t)); const M = S.men[2]; if (M.R && t >= NOC) { const h = spot(M, 'H'); for (let i = 0; i < 3; i++) { const u = (t * 1.1 + i / 3) % 1, x = h[0] + [-105, 110, 60][i] * M.R.s, y = h[1] + (-60 + 210 * u * u) * M.R.s; c2.save(); c2.globalAlpha = 1 - u; c2.fillStyle = '#cfeeff'; c2.strokeStyle = '#2e5d78'; c2.lineWidth = 5; c2.beginPath(); c2.moveTo(x, y - 26); c2.quadraticCurveTo(x + 17, y + 3, x, y + 14); c2.quadraticCurveTo(x - 17, y + 3, x, y - 26); c2.fill(); c2.stroke(); c2.restore(); } } SCORE(); } });
@@ -335,5 +334,5 @@ SCENE('r14', { dur: L14r, goal: null,
 const L15r = LENS('r15'), YOU = when('r15', 'you');
 SCENE('r15', { dur: L15r, goal: null,
   cam: t => { const u = clamp(t / L15r), k = lerp(385, 1120, u * u * (3 - 2 * u)); return side(lerp(.70, 1.44, S01(t, .05, .75)), k, { yaw: lerp(-1.4, 0, u), h: lerp(1.30, 1.16, u), sy: lerp(300, 150, S01(t, .1, 1.2)), r: lerp(-3, 0, u) }); },
-  men: { fourth: { ...STAND('W_4', 0, 0, q => ({ sx: -1, T: -4 + 3 * sn(q.t * 6), H: 10 + 4 * sn(q.t * 9), u1: 10 * sn(q.t * 7), a1: 7 * sn(q.t * 7 + 1), u2: -10 * sn(q.t * 7), l1: 14 * sn(q.t * 14), l2: -14 * sn(q.t * 14) })), path: t => W3(-1.7 * S01(t, .02, .85), 0) } },
+  men: { fourth: { ...STAND('W_4', 0, 0, q => ({ sx: -1, T: -4 + 3 * sn(q.t * 6), H: 10 + 4 * sn(q.t * 9), u1: 10 * sn(q.t * 7), a1: 7 * sn(q.t * 7 + 1), u2: -10 * sn(q.t * 7), l1: 5 * sn(q.t * 14), l2: -5 * sn(q.t * 14) })), path: t => W3(-1.7 * S01(t, .02, .85), 0) } },
   extra: t => { const n = t < YOU - .28 ? Math.min(TVF(t), 20) : t < YOU ? 20 + (t - YOU + .28) * 14 : Math.min(15, (t - YOU) * 14); tvAt(1.42, .15, n); SCORE(); } });
