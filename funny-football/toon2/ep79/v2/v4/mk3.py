@@ -137,9 +137,9 @@ def ve_ron(F,t):
 CX=float(PR[-1,0])
 def nga_koul(t,J):
     """ngả người ra sau né giày (1,85-2,40): xoay nửa trên quanh hông, chân giữ nguyên"""
-    g=np.deg2rad(ek(t,((0,0),(1.80,0),(2.05,16),(2.30,19),(2.52,0),(9,0))))
+    g=np.deg2rad(ek(t,((0,0),(1.80,0),(2.06,24),(2.30,16),(2.52,0),(9,0))))
     sh=float(ss(1.75,2.2,t)); d_=np.array([10.,30.])*SK*sh; J=dict(J); J['cd']=J['co_']+d_; J['dau']=J['dau']+d_
-    r=np.deg2rad(50*float(ss(1.82,2.04,t))*(1-float(ss(2.40,2.66,t)))); J['Tt']=J['Tk']+np.array([[np.cos(r),-np.sin(r)],[np.sin(r),np.cos(r)]])@(J['Tt']-J['Tk'])      # rụt tay khỏi giày (ước chừng)
+    r=np.deg2rad(ek(t,((0,0),(1.82,0),(2.0,50),(2.08,50),(2.18,14),(2.36,14),(2.62,0),(9,0)))); J['Tt']=J['Tk']+np.array([[np.cos(r),-np.sin(r)],[np.sin(r),np.cos(r)]])@(J['Tt']-J['Tk'])      # rụt tay khỏi giày (ước chừng)
     if abs(g)<1e-4: return J
     R=np.array([[np.cos(g),-np.sin(g)],[np.sin(g),np.cos(g)]]); return {k:(R@v if k in('co_','dau','cd') or k[1:] in('v','k','t') else v) for k,v in J.items()}
 def ve_koul(F,t): 
