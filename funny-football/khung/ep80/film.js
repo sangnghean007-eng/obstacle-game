@@ -62,6 +62,8 @@ const nameTag = (t, a, x, y, name, place, col) => { const k = S01(t, a, a + .12)
 // ============================================================ Ep80
 const _b2 = boot; boot = async sc => { await _b2(sc); IMG.dug = await load('dug.jpg'); };
 const IN = (t, a, b) => t >= a && t < b, lastOf = (t, K) => { let q = K[0]; for (const k of K) if (t >= k[0]) q = k; return q; };
+// trousers next to a hanging hand belong to the leg, not to the hand (else a spike grows out of the shin)
+window.SOLID.PO_1 = [[228, 688, 330, 740, 6], [228, 740, 330, 826, 7], [90, 690, 185, 735, 9]];
 // ------------------------------------------------------------ the dugout: one painting, the weather and the board belong to the code
 const BD = { x: 250, y: 535, w: 580, h: 236 };
 // keys: [[second, what is on the board, colour], ...]; it flips like an old station board
@@ -69,7 +71,7 @@ const board = (t, K) => { const q = lastOf(t, K), u = t - q[0], k = q === K[0] ?
   c2.save(); c2.beginPath(); c2.rect(x, y, w, h); c2.clip(); c2.translate(x + w / 2, y + h / 2); c2.scale(1, Math.abs(Math.cos((1 - k) * 2.6)) * .999 + .001); c2.shadowColor = q[2] || '#ffb52b'; c2.shadowBlur = 22; q[1](q[2] || '#ffb52b', u); c2.restore();
   c2.save(); c2.globalAlpha = .28; c2.fillStyle = '#000'; for (let i = 0; i < h; i += 7) c2.fillRect(x, y + i, w, 2); c2.restore(); };
 const PLC = n => (c, u) => { TX('LEAGUE PLACE', 0, -92, 44, '#d8dbe6'); TX(String(n), 0, 34, 200, c); };
-const SCR = (a, s, b) => (c, u) => { TX(a, 0, -82, 70, WH); TX(s, 0, 6, 108, c); TX(b, 0, 86, 62, '#ff6a5a'); };
+const SCR = (a, s, b) => (c, u) => { const k = q => q === 'MAN UTD' ? '#ff6a5a' : WH; TX(a, 0, -82, 66, k(a)); TX(s, 0, 6, 108, c); TX(b, 0, 86, 66, k(b)); };
 const TEN = c => { TX('LAST TEN MATCHES', 0, -88, 48, '#d8dbe6'); for (let i = 0; i < 10; i++) { const x = -208 + (i % 5) * 104, y = -18 + Math.floor(i / 5) * 86; c2.save(); c2.lineCap = 'round'; c2.lineWidth = 15; c2.strokeStyle = i === 3 ? '#4dff72' : '#ff4a3d'; c2.beginPath(); if (i === 3) { c2.moveTo(x - 24, y); c2.lineTo(x - 6, y + 20); c2.lineTo(x + 26, y - 24); } else { c2.moveTo(x - 20, y - 20); c2.lineTo(x + 20, y + 20); c2.moveTo(x + 20, y - 20); c2.lineTo(x - 20, y + 20); } c2.stroke(); c2.restore(); } };
 const snow = (t, n = 90, a = .9) => { c2.save(); c2.fillStyle = `rgba(245,250,255,${a})`; for (let i = 0; i < n; i++) { const d = .4 + rnd(i * 3), y = ((rnd(i * 7) * 2050 + t * 260 * d) % 2050) - 60, x = ((rnd(i * 5) * 1240 + 60 * sn(t * 1.6 + i) - t * 90 * d) % 1240 + 1240) % 1240 - 80; c2.beginPath(); c2.arc(x, y, 3 + 6 * d, 0, 7); c2.fill(); } c2.restore(); };
 const wash = (c, m = 'multiply') => { c2.save(); c2.globalCompositeOperation = m; c2.fillStyle = c; c2.fillRect(-400, -400, 1880, 2720); c2.restore(); };
@@ -79,9 +81,9 @@ const dug = (t, w, K) => { c2.drawImage(IMG.dug, -108, -192, 1296, 2304);
   if (w === 'snow') { wash('rgb(178,200,236)'); c2.fillStyle = 'rgba(240,246,255,.93)'; c2.beginPath(); c2.moveTo(-200, 2200); c2.lineTo(-200, 1560); for (let x = -200; x <= 1300; x += 60) c2.lineTo(x, 1556 + 13 * sn(x * .013) + 7 * sn(x * .041)); c2.lineTo(1300, 2200); c2.fill(); }
   if (w === 'sun') { wash('rgba(255,214,140,.34)', 'soft-light'); c2.save(); c2.globalCompositeOperation = 'lighter'; for (let i = 0; i < 4; i++) { const g = c2.createLinearGradient(1100, 0, 100, 1700); g.addColorStop(0, 'rgba(255,220,150,.26)'); g.addColorStop(1, 'rgba(255,220,150,0)'); c2.fillStyle = g; c2.beginPath(); const x = 1000 - i * 210 + 20 * sn(t + i); c2.moveTo(x, -200); c2.lineTo(x + 110, -200); c2.lineTo(x - 480, 1800); c2.lineTo(x - 700, 1800); c2.fill(); } c2.restore(); }
   if (w === 'rain') wash('rgb(150,168,198)'); if (w === 'xmas') wash('rgb(120,130,196)');
-  board(t, K); if (w === 'xmas') { c2.save(); c2.translate(0, 60); bulbs(t); c2.restore(); } };
-const LIW = { snow: { amb: .86, key: [.26, .30, .38], rim: [.5, .6, .8] }, sun: { amb: .95, key: [.36, .32, .22], rim: [.8, .66, .4] }, rain: { amb: .68, key: [.2, .24, .3], rim: [.4, .5, .66] }, xmas: { amb: .74, key: [.3, .24, .3], rim: [.8, .5, .5] } };
-const feet = (x, w = 230, a = .6) => shade(x, GY + 6, w, 34, a);
+  if (w === 'snow') snow(t, 110); if (w === 'xmas') snow(t, 70, .75); board(t, K); if (w === 'xmas') { c2.save(); c2.translate(0, 60); bulbs(t); c2.restore(); } };
+const LIW = { snow: { amb: .92, key: [.32, .36, .44], rim: [.8, .95, 1.2] }, sun: { amb: .95, key: [.36, .32, .22], rim: [.8, .66, .4] }, rain: { amb: .84, key: [.3, .34, .42], rim: [.75, .9, 1.15] }, xmas: { amb: .86, key: [.36, .3, .36], rim: [1.1, .75, .75] } };
+const feet = (x, w = 230, a = .6) => { shade(x, GY - 8, w, 40, a); shade(x, GY - 10, w * .62, 20, a); };
 const sweat = (t, x, y) => { for (let i = 0; i < 3; i += 2) { const u = (t * .9 + i / 3) % 1; c2.save(); c2.globalAlpha = 1 - u; c2.fillStyle = '#8fd4ff'; c2.strokeStyle = '#0b0a0d'; c2.lineWidth = 5; c2.beginPath(); const X = x + (i - 1) * 78, Y = y + 120 * u * u; c2.moveTo(X, Y - 26); c2.quadraticCurveTo(X + 20, Y + 6, X, Y + 14); c2.quadraticCurveTo(X - 20, Y + 6, X, Y - 26); c2.fill(); c2.stroke(); c2.restore(); } };
 const tg = (t, a, s, col = YE, z = 118) => word(t, a, 99, s, 540, 1805, z, col, -2);
 const push = (L, a, b, x = 540, y0 = 960, y1 = 960) => t => { const k = sm(clamp(t / L)); return { x: 540 + (x - 540) * k + 5 * sn(t * 1.3), y: lerp(y0, y1, k) + 4 * sn(t * 1.7), z: lerp(a, b, k), r: .5 * sn(t * .9) }; };
@@ -91,15 +93,15 @@ const gone = (V, x, t, a) => { const u = t - a; if (u < 0 || u > .6) return; inV
 const cal = (x, y, t, a, d1, n1, d2, n2) => { const page = (d, n) => { RR(-130, -150, 260, 300, 12, '#fbf7ee', '#0b0a0d', 10); RR(-130, -150, 260, 84, 12, '#d01420', '#0b0a0d', 8); TX(d, 0, -106, 66, WH); TX(String(n), 0, 26, 170, '#16130f'); TX('JANUARY 2026', 0, 122, 40, '#6c665c'); }; c2.save(); c2.translate(x, y); c2.rotate(.03 * sn(t * 2)); if (t < a) page(d1, n1); else { page(d2, n2); const u = (t - a) / .7; if (u < 1) { c2.translate(-420 * u, -260 * u + 620 * u * u); c2.rotate(-2.2 * u); page(d1, n1); } } c2.restore(); };
 // 2. Amorim
 const A1 = when('a1', 'sun'), A1T = when('a1', 'sun', 4);
-SCENE('a1', LS('a1', t => { const k = S01(t, A1T, A1T + .16), q = S01(t, when('a1', 'sun', 11) - .05, when('a1', 'sun', 11) + .1), c = shake(t, 8 * pulse(t, when('a1', 'sun', 11), .04, .3)); return { x: 540 + c[0], y: 1000 + 26 * k + c[1], z: 1.02 + .06 * k + .07 * q, r: lerp(-1, 1.2, k) }; },
-  (t, V) => { const tk = t > A1T, m = tk ? 9 * Math.abs(sn(t * 13)) : 0; inV(V, () => { dug(t, 'snow', [[0, PLC(6), '#4dff72']]); cal(890, 1010, t, 99, 'SUNDAY', 4, '', 0); feet(500); }); flush();
+SCENE('a1', LS('a1', t => { const k = S01(t, A1T, A1T + .16), q = S01(t, when('a1', 'sun', 11) - .05, when('a1', 'sun', 11) + .1), c = shake(t, 8 * pulse(t, when('a1', 'sun', 11), .04, .3)); return { x: 540 + c[0], y: 1000 + 50 * k + c[1], z: 1.04 + .06 * k + .04 * q, r: lerp(-1, 1.2, k) }; },
+  (t, V) => { const tk = t > A1T, m = tk ? 9 * Math.abs(sn(t * 13)) : 0; inV(V, () => { dug(t, 'snow', [[0, PLC(6), '#4dff72']]); cal(870, 1010, t, 99, 'SUNDAY', 4, '', 0); feet(480); }); flush();
     if (!tk) pup(V, 'AM_1', 480, GY, S80.AM_1, { T: 1.6 * sn(t * 4), H: 5 * sn(t * 3), sy: 1 + .012 * sn(t * 7) }, LIW.snow); else pup(V, 'AM_2', 480, GY, S80.AM_2, { T: 2.5 * sn(t * 7), H: 6 * sn(t * 8), u1: 5 * sn(t * 9), u2: -5 * sn(t * 9), a2: 7 * sn(t * 10), _p: jaw('AM_2', m) }, LIW.snow);
-    snow(t); vig(); tg(t, .25, 'RUBEN AMORIM'); }));
+    vig(); tg(t, .25, 'RUBEN AMORIM'); }));
 const A2W = when('a2', 'mon', 5);
-SCENE('a2', LS('a2', t => { const k = S01(t, .1, 1.0), q = S01(t, A2W - .05, A2W + .1); return { x: lerp(760, 540, k), y: lerp(1050, 1010, k) + 60 * q, z: lerp(1.35, 1.06, k) + .10 * q, r: 1.2 - k }; },
+SCENE('a2', LS('a2', t => { const k = S01(t, .1, 1.0), q = S01(t, A2W - .05, A2W + .1); return { x: lerp(610, 540, k), y: lerp(1030, 1010, k) + 30 * q, z: lerp(1.14, 1.04, k) + .10 * q, r: 1.2 - k }; },
   (t, V) => { inV(V, () => { dug(t, 'snow', [[0, PLC(6), '#4dff72']]); cal(890, 1010, t, .05, 'SUNDAY', 4, 'MONDAY', 5); feet(480, 160, .35); }); flush();
     if (t < A2W - .1) pup(V, 'AM_1', 480 + 7 * sn(t * 40) * S01(t, .7, A2W - .1), GY, S80.AM_1, { T: 1.6 * sn(t * 4), H: 7 * sn(t * 5) }, LIW.snow); else { pup(V, 'CO_1', 480, GY - 60, S80.CO_1, { T: 7 * sn(t * 6) * Math.exp(-(t - A2W) * 1.2) + 2 * sn(t * 3) }, LIW.snow); gone(V, 480, t, A2W - .1); }
-    snow(t); vig(); tg(t, A2W + .12, 'SACKED. IN 6TH.', RE); }));
+    vig(); tg(t, A2W + .12, 'SACKED. IN 6TH.', RE); }));
 // 3. Carrick
 const KB = [2, 3, 4].map((i, j) => when('k1', 'beat', [3, 4, 5][j] + 0)), KT = when('k1', 'third', 2);
 const TRIO = [['TH_1', 0, '#7fd0ff', 'MAN CITY'], ['TS_1', 1, '#ff6a5a', 'ARSENAL'], ['TV_1', 2, '#ff6a5a', 'LIVERPOOL']];
@@ -128,16 +130,16 @@ SCENE('u2', LS('u2', t => { const k = S01(t, UL - .1, UL + .1); return { x: lerp
     rain(t, .5); vig(); word(t, .06, UM - .04, '24 MONTHS', 540, 1805, 118, WH, -2); word(t, UM, 99, '6 MONTHS', 540, 1805, 130, RE, -2); }));
 // 5. Pochettino
 SCENE('o1', LS('o1', t => { const k = S01(t, 0, .8); return { x: lerp(640, 540, k), y: 1020, z: 1.04 + .04 * k, r: lerp(1.5, -1, k) }; },
-  (t, V) => { const k = eOut(clamp(t / .75)), x = lerp(1300, 540, k), st = t * 10; inV(V, () => { dug(t, 'sun', [[0, PLC(18), '#ff4a3d']]); wash('rgba(150,160,190,.35)'); feet(x); }); flush();
+  (t, V) => { const k = 0, x = 1180 - 520 * t, st = t * 10; inV(V, () => { dug(t, 'sun', [[0, PLC(18), '#ff4a3d']]); wash('rgba(150,160,190,.35)'); feet(x); }); flush();
     pup(V, 'PC_1', x, GY - 14 * Math.abs(sn(st)) * (1 - k), S80.PC_1, { T: 3 * sn(t * 7), H: 6 * sn(t * 8), u1: 9 * sn(t * 9), u2: -9 * sn(t * 9 + .6), l1: 12 * sn(st) * (1 - k), l2: -12 * sn(st) * (1 - k), _p: jaw('PC_1', 4 * Math.abs(sn(t * 9))) }, LIW.sun); vig(); tg(t, .15, 'MAURICIO POCHETTINO', YE, 104); }));
 const O4 = when('o2', 'four'), OT = when('o2', 'twice');
-SCENE('o2', LS('o2', t => { const c = shake(t, 18 * pulse(t, O4, .03, .3) + 26 * pulse(t, OT, .03, .35)), k = S01(t, OT - .05, OT + .08); return { x: 540 + c[0], y: lerp(1000, 975, k) + c[1], z: lerp(1.04, 1.16, k), r: lerp(-1, 1.5, k) }; },
-  (t, V) => { const k = S01(t, OT - .04, OT + .1); inV(V, () => { dug(t, 'rain', [[0, PLC(18), '#ff4a3d'], [O4, SCR('LIVERPOOL', '4 - 0', 'MAN UTD')], [OT, SCR('BRENTFORD', '4 - 0', 'MAN UTD')]]); feet(540); }); flush();
+SCENE('o2', LS('o2', t => { const c = shake(t, 18 * pulse(t, O4, .03, .3) + 26 * pulse(t, OT, .03, .35)), k = S01(t, OT - .05, OT + .08); return { x: 540 + c[0], y: lerp(1000, 975, k) + c[1], z: lerp(1.08, 1.24, k), r: lerp(-1, 1.5, k) }; },
+  (t, V) => { const k = S01(t, OT - .04, OT + .1); inV(V, () => { dug(t, 'rain', [[0, PLC(18), '#ff4a3d'], [O4, SCR('LIVERPOOL', '4 - 0', 'MAN UTD')], [OT, SCR('MAN UTD', '0 - 4', 'BRENTFORD')]]); feet(540); }); flush();
     const n = t < O4 + .18 ? 'PC_1' : 'PC_2'; pup(V, n, 540, GY, S80[n], { T: (n === 'PC_1' ? 3 : 1.2) * sn(t * 7) + 1.4 * sn(t * 31) * k, H: 4 * sn(t * 5) + 5 * k, sy: 1 - .05 * pulse(t, OT, .03, .25) - .04 * pulse(t, O4, .03, .25), sx: 1 }, LIW.rain); rain(t, .3); if (k > .5) inV(V, () => sweat(t, 540, 930)); vig(); }));
-const X6 = when('x1', 'xmas', 5), X3 = when('x1', 'first', 5);
+const X6 = when('x1', 'xmas', 5), X3 = when('x1', 'first', 0) + .30;
 SCENE('x1', LS('x1', t => { const c = shake(t, 22 * pulse(t, X6, .03, .35)), k = S01(t, X6 - .05, X6 + .1), q = S01(t, X3 - .3, X3); return { x: 540 + c[0], y: lerp(980, 1010, k) + c[1] + 20 * q, z: lerp(1.0, 1.10, k) - .06 * q, r: lerp(.8, -1.2, k) + 1.4 * q }; },
-  (t, V) => { const q = S01(t, X3 - .30, X3 - .05), d = clamp((t - X6) * 3); inV(V, () => { dug(t, 'xmas', [[0, PLC(19), '#ff4a3d'], [X6, PLC(20), '#ff4a3d']]); feet(lerp(540, 380, q)); if (q > 0) { c2.save(); c2.translate(822, lerp(-300, 1190, q)); c2.rotate(.04 * sn(t * 5)); c2.scale(1.02, 1.02); RR(-190, -110, 380, 220, 12, '#b98a2e', '#0b0a0d', 10); RR(-174, -94, 348, 188, 6, null, '#6e4d10', 4); TX('LAST TIME BOTTOM', 0, -52, 50, '#2b1b05'); TX('AT CHRISTMAS', 0, -6, 46, '#2b1b05'); TX('1936', 0, 58, 88, '#2b1b05'); c2.restore(); } }); flush();
-    pup(V, 'PO_1', lerp(540, 380, q), GY, 1.0, { ...idle(t, 0, 1.3), H: 3 * sn(t * 3) + 11 * d, T: 2 * sn(t * 2.4) + 3 * d, sy: 1 - .06 * pulse(t, X6, .03, .3) }, LIW.xmas); snow(t, 60, .75); vig(); }));
+  (t, V) => { const q = S01(t, X3 - .30, X3 - .05), d = clamp((t - X6) * 3); inV(V, () => { dug(t, 'xmas', [[0, PLC(19), '#ff4a3d'], [X6, PLC(20), '#ff4a3d']]); feet(lerp(520, 360, q)); if (q > 0) { c2.save(); c2.translate(822, lerp(-300, 1190, q)); c2.rotate(.04 * sn(t * 5)); c2.scale(1.02, 1.02); RR(-190, -110, 380, 220, 12, '#b98a2e', '#0b0a0d', 10); RR(-174, -94, 348, 188, 6, null, '#6e4d10', 4); TX('LAST TIME BOTTOM', 0, -52, 50, '#2b1b05'); TX('AT CHRISTMAS', 0, -6, 46, '#2b1b05'); TX('1936', 0, 58, 88, '#2b1b05'); c2.restore(); } }); flush();
+    pup(V, 'PO_1', lerp(540, 380, q), GY, 1.0, { ...idle(t, 0, 1.3), H: 3 * sn(t * 3) + 11 * d, T: 2 * sn(t * 2.4) + 3 * d, sy: 1 - .06 * pulse(t, X6, .03, .3) }, LIW.xmas); vig(); }));
 // ------------------------------------------------------------ the shot (GUESS until the match has been played: Rashford, inside the box)
 let RT = 0; const slow = (id, clk) => { SH[id][2] = t => { RT = t; drawScene(SCENES[id], clk(t)); }; }, T0 = 1.0;
 const orbit = (a, b, L, f0, f1) => () => { const k = sm(clamp(RT / L)), A = lerp(a, b, k) * D2R, R0 = 5.1, c = RT < .5 ? shake(RT, .05 * Math.exp(-RT * 7)) : [0, 0], p = [HX - R0 * Math.cos(A) + c[0], 1.25 + .25 * k + c[1], HZ - .7 + R0 * sn(A)], u = [HX - p[0], HZ - .9 - p[2]], v = [-5 - p[0], -p[2]], n = w => { const l = Math.hypot(...w); return [w[0] / l, w[1] / l]; }, U = n(u), W = n(v), d = [U[0] * .62 + W[0] * .38, U[1] * .62 + W[1] * .38]; return { p, a: [p[0] + 6 * d[0], 1.45, p[2] + 6 * d[1]], f: lerp(f0, f1, k), sy: 210, r: lerp(-2.5, 2, k) }; };
@@ -163,11 +165,11 @@ SCENE('l1', LS('l1', t => { const q = lastOf(t, LF)[0], c = shake(t, 6 + 16 * pu
     const e = up ? g : .25; pup(V, up && t > LF[Math.max(0, LF.length - 2)][0] ? 'PO_3' : 'PO_1', 480, FL + 28, 1.02, { T: 5 * sn(t * 11) * e + 1.5 * sn(t * 3), H: (up ? -5 : 9) + 7 * sn(t * 12) * e + 3 * sn(t * 4), u1: 9 * sn(t * 13) * e, u2: -9 * sn(t * 13) * e, l1: 4 * sn(t * 11) * e, l2: -4 * sn(t * 11) * e, sy: 1 + .015 * sn(t * 22) * e }, COOL); vig();
     LF.forEach(([q, n], i) => bigNo(t, q, n, i === LF.length - 1 ? (up ? '#47ff6a' : '#ff4a3d') : YE)); }));
 const burst = (x, y, t, a, col, s = 1) => { const u = (t - a) / 1.1; if (u < 0 || u > 1) return; c2.save(); c2.globalCompositeOperation = 'lighter'; c2.lineCap = 'round'; for (let i = 0; i < 34; i++) { const A = i * .1848 + rnd(i), r = s * (160 + 190 * rnd(i * 3)) * eOut(u), X = x + Math.cos(A) * r, Y = y + sn(A) * r + 150 * s * u * u; c2.globalAlpha = (1 - u) * (.6 + .4 * sn(t * 30 + i)); c2.strokeStyle = col; c2.lineWidth = 9 * s * (1 - u * .6); c2.beginPath(); c2.moveTo(X, Y); c2.lineTo(X - Math.cos(A) * 46 * s * (1 - u), Y - sn(A) * 46 * s * (1 - u) - 20 * u * s); c2.stroke(); } c2.restore(); };
-const FW = [[330, 960, .0, '#ffd21f'], [760, 1060, .28, '#ff5a4a'], [500, 1150, .55, '#7fd0ff'], [690, 900, .82, '#8dff9f'], [370, 1100, 1.05, '#ff9bf0']], WON = MATCH.branch !== 'loss';
+const FW = [[650, 960, -.10, '#ffd21f'], [740, 1200, .14, '#ff5a4a'], [600, 1080, .38, '#7fd0ff'], [730, 930, .62, '#8dff9f'], [640, 1260, .86, '#ff9bf0']], WON = MATCH.branch !== 'loss';
 SCENE('l2', LS('l2', t => { const c = shake(t, 24 * Math.exp(-t * 6)); return { x: 540 + c[0], y: 1010 + c[1], z: 1.10 - .06 * S01(t, 0, .4), r: 1.2 * sn(t * 3) }; },
-  (t, V) => { const op = S01(t, .02, .28), h = Math.abs(sn(t * 6)); inV(V, () => { room(t, { floor: MATCH.place, up: 0, open: op }); if (op > .1) { c2.save(); c2.beginPath(); c2.rect(252, 756, 576, FL - 766); c2.clip(); FW.slice(0, WON ? 5 : 1).forEach(([x, y, a, c]) => burst(x, y, t, a + .08, c, WON ? 1.1 : .45)); c2.restore(); } redbtn(985, 1130, .62, 0, t); shade(500, FL + 20, 250, 38, .7); }); flush();
-    if (WON) pup(V, 'PO_3', 480, FL + 28 - 50 * h, 1.02, { T: 5 * sn(t * 9), H: 7 * sn(t * 11), u1: 13 * sn(t * 12), u2: -13 * sn(t * 12), a1: 8 * sn(t * 12 + 1), a2: -8 * sn(t * 12 + 1), l1: 6 * sn(t * 9), l2: -6 * sn(t * 9), _p: talk('PO_3', 7 * Math.abs(sn(t * 13))) }, COOL); else pup(V, 'PO_4', 480, FL + 28, 1.05, { T: 3 * sn(t * 6), H: 5 * sn(t * 7) }, COOL);
-    if (WON) confetti(t, 50); vig(); bigNo(t, 0, MATCH.place, WON ? '#47ff6a' : '#ff4a3d'); }));
+  (t, V) => { const op = S01(t, .02, .28), h = Math.abs(sn(t * 6)); inV(V, () => { room(t, { floor: MATCH.place, up: 0, open: op }); if (op > .1) { c2.save(); c2.beginPath(); c2.rect(252, 756, 576, FL - 766); c2.clip(); FW.slice(0, WON ? 5 : 1).forEach(([x, y, a, c]) => burst(x, y, t, a + .08, c, WON ? 1.1 : .45)); c2.restore(); } redbtn(985, 1130, .62, 0, t); shade(392, FL + 20, 250, 38, .7); }); flush();
+    if (WON) pup(V, 'PO_3', 372, FL + 28 - 50 * h, 1.02, { T: 5 * sn(t * 9), H: 7 * sn(t * 11), u1: 13 * sn(t * 12), u2: -13 * sn(t * 12), a1: 8 * sn(t * 12 + 1), a2: -8 * sn(t * 12 + 1), l1: 6 * sn(t * 9), l2: -6 * sn(t * 9), _p: talk('PO_3', 7 * Math.abs(sn(t * 13))) }, COOL); else pup(V, 'PO_4', 372, FL + 28, 1.05, { T: 3 * sn(t * 6), H: 5 * sn(t * 7) }, COOL);
+    if (WON) confetti(t, 50); vig(); TX(String(MATCH.place), 540, 1790, 250 + 40 * pulse(t, .02, .04, .4), WON ? '#47ff6a' : '#ff4a3d', 'center', 46); }));
 // ------------------------------------------------------------ RESTART 2027: the same table comes back
 const BP = when('b1', 'press'), BT = when('b1', 'same', 5), ROWS = MATCH.table || [['MAN UTD', 1]];
 const tbl = (t, k) => { RR(90, 560, 900, 640, 22, '#0c1430', '#0b0a0d', 16); RR(90, 560, 900, 104, 22, '#3a0f5c', '#0b0a0d', 10); TX(t > BT ? 'PREMIER LEAGUE 2027' : t > BP + .06 ? 'RESTARTING...' : 'PREMIER LEAGUE 2026', 540, 615, 70, WH); if (t > BP + .06 && t < BT) { const u = clamp((t - BP) / (BT - BP - .1)); RR(200, 850, 680, 80, 16, '#1b2650', '#0b0a0d', 8); RR(210, 860, 660 * u, 60, 10, '#47ff6a', '#000', 0); return; }
@@ -182,3 +184,5 @@ SCENE('s1', LS('s1', t => ({ x: 540, y: 960, z: 1.0 }), (t, V) => { const k = S0
     c2.save(); c2.lineWidth = 16; c2.strokeStyle = '#0b0a0d'; c2.beginPath(); c2.moveTo(580, 0); c2.lineTo(500, 1920); c2.stroke(); c2.lineWidth = 7; c2.strokeStyle = WH; c2.stroke(); c2.restore(); const z = 1 + .10 * k * Math.abs(sn(t * 6)); TX('6', 270, 720, 250 * z, '#4dff72', 'center', 40); TX(String(MATCH.place), 815, 720, 250, WON ? YE : '#ff4a3d', 'center', 40); TX('JANUARY', 270, 540, 88, WH, 'center', 20); TX('DECEMBER', 815, 540, 88, WH, 'center', 20); TX('SACKED', 270, 1790, 112, '#ff4a3d', 'center', 26); TX(WON ? 'FIREWORKS' : 'STILL HERE', 810, 1790, 104, YE, 'center', 26); }));
 SCENE('e2', strike80('e2', orbit(20, 20.5, LENS('e2') + .01, 1230, 1232)));
 slow('e2', t => .56 + t);
+// the film plays in the order of at80.js, not in the order of this file
+{ const o = Object.keys(AT80).filter(k => SCENES[k]).map(k => [k, SCENES[k]]); for (const [k] of o) delete SCENES[k]; for (const [k, S] of o) SCENES[k] = S; }
