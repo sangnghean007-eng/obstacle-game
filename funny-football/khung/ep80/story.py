@@ -19,8 +19,8 @@ say('six', .02, 2.8, [('REMEMBER', .08), ('WHEN', .56), ('\nMAN', .84), ('UNITED
 say('sack', 2.82, 4.4, [('AND', 2.85), ('*SACKED', 3.04), ('\nTHE', 3.44), ('MANAGER?!', 3.6)], 1.15, .16, y=300, size=175)
 # 2. Amorim, 4 and 5 January 2026
 mark('amo'); t += .06
-say('sun', 5.45, 8.85, [('ON', 5.5), ('SUNDAY', 5.6), ('HE', 6.4), ('SAID', 6.64), ('\nHE', 6.8), ('CAME', 7.0), ('TO', 7.24), ('BE', 7.44), ('THE', 7.68), ('*MANAGER.', 7.88)], .95, .10, y=250, size=130)
-mark('mon'); say('mon', 9.0, 10.85, [('ON', 9.04), ('MONDAY...', 9.6), ('\nHE', 10.08), ("*WASN'T.", 10.32)], .95, .16, .22, y=250, size=150)
+say('sun', 5.45, 8.85, [('ON', 5.5), ('SUNDAY', 5.6), ('HE', 6.4), ('SAID', 6.64), ('\nHE', 6.8), ('CAME', 7.0), ('TO', 7.24), ('BE', 7.44), ('THE', 7.68), ('*MANAGER.', 7.88)], .95, .10, y=205, size=122)
+mark('mon'); say('mon', 9.0, 10.85, [('ON', 9.04), ('MONDAY...', 9.6), ('\nHE', 10.08), ("*WASN'T.", 10.32)], .95, .16, .22, y=205, size=128)
 # 3. Carrick, 13 January to May
 mark('car'); say('incar', 11.75, 12.8, [('IN', 11.79), ('CAME', 11.92), ('*CARRICK!', 12.2)], 1.05, .02, y=260, size=170)
 say('beat', 12.8, 14.88, [('BEAT', 12.88), ('CITY!', 13.04), ('\nARSENAL!', 13.52), ('LIVERPOOL!', 14.08)], 1.1, .03, y=250, size=145)
@@ -30,13 +30,13 @@ say('champ', 17.95, 20.3, [('SO...', 18.0), ('*CHAMPIONS', 18.8), ('*NEXT?', 19.
 # 4. the rain: Hull 2-0, one win in ten, out after ten months in all, under six of the new contract
 mark('hul'); say('hull', 20.75, 22.5, [('HULL.', 20.8), ('*TWO-NIL.', 21.6)], 1.05, .10, .2, y=260, size=175)
 say('ten', 22.75, 25.1, [('ONE', 22.8), ('WIN...', 23.12), ('IN', 23.76), ('*TEN.', 24.08)], 1., .10, .2, y=260, size=160)
-say('mths', 25.4, 28.6, [('TWO', 25.44), ('YEARS...', 25.68), ('\nLASTED', 26.56), ('SIX', 27.12), ('*MONTHS.', 27.44)], .95, .14, .16, y=250, size=140)
+say('mths', 25.4, 28.6, [('TWO', 25.44), ('YEARS...', 25.68), ('\nLASTED', 26.56), ('SIX', 27.12), ('*MONTHS.', 27.44)], .95, .14, .16, y=205, size=128)
 mark('bye'); t += .30
 # 5. Pochettino, from 18 November
 mark('poc'); say('inpoc', 28.85, 30.5, [('IN', 28.88), ('CAME', 29.12), ('*POCHETTINO!', 29.36)], 1.05, .08, y=260, size=155)
 say('four', 30.6, 31.95, [('FOUR-NIL', 30.64), ('DOWN.', 31.12)], 1.05, .16, y=260, size=170); say('twice', 32.2, 33.3, [('*TWICE.', 32.28)], 1.1, .18, y=270, size=220)
-mark('xms'); say('xmas', 33.6, 36.4, [('CHRISTMAS', 33.68), ('DAY...', 34.16), ('\nDEAD', 35.12), ('*LAST.', 35.44)], .95, .12, .2, y=250, size=150)
-say('first', 36.6, 39.45, [('FIRST', 36.64), ('TIME', 36.96), ('SINCE', 37.28), ('\n*1936.', 37.6)], .9, .20, .16, y=250, size=150)
+mark('xms'); say('xmas', 33.6, 36.4, [('CHRISTMAS', 33.68), ('DAY...', 34.16), ('\nDEAD', 35.12), ('*LAST.', 35.44)], .95, .12, .2, y=205, size=128)
+say('first', 36.6, 39.45, [('FIRST', 36.64), ('TIME', 36.96), ('SINCE', 37.28), ('\n*1936.', 37.6)], .9, .20, .16, y=205, size=128)
 # 6. back to the frozen shot
 mark('froz'); say('last', 39.9, 41.45, [('LAST', 39.92), ('MATCH', 40.24), ('OF', 40.48), ('THE', 40.6), ('*YEAR.', 40.72)], 1., .06, y=300, size=140)
 say('guess', 41.5, 45.3, [('SO', 41.52), ('GUESS...', 41.68), ('\n*WHERE', 42.43), ('DO', 42.56), ('THEY', 42.64), ('FINISH', 43.08), ('\n2026?', 43.44)], 1.05, .22, y=290, size=145, hold=.2)
@@ -87,6 +87,9 @@ add(M, norm(bp(nz(.5), 2500, 7000) * np.abs(np.sin(6.283 * 5 * t_(.5)))), g_('tw
 add(M, flap(), g_('champ', 3), .4)
 add(M, thump(40, .9), g_('hul'), 1.0); add(M, fade(rainy(g_('poc') - g_('hul')), .05, .1), g_('hul'), .035); add(M, take('ooh_crowd')[:int(1.2 * R)], g_('hul') + .1, .3)
 for q in (g_('ten'), g_('ten', 5)): add(M, clack(), q, 1.0); add(M, thump(60, .3), q, .6)
+for q in range(5): add(M, swish(.12), g_('hull', 3) + .32 + q * .09, .28)
+add(M, norm(bp(nz(.28), 900, 6500) * np.exp(-t_(.28) * 13)), g_('mths') + .78, .40)          # the sneeze
+add(M, flap(), g_('first') + .05, .6); add(M, flap(), g_('first', 5), .9); add(M, clack(), g_('first', 5) + .03, .4)
 add(M, steps(.7, 3.2), g_('bye') - .30, .08)
 bed(g_('poc'), g_('four'), .5, .08)
 for q in (g_('four'), g_('twice')): add(M, clack(), q, 1.0); add(M, thump(52, .4), q, .9); add(M, take('ooh_crowd')[:int(.8 * R)], q + .05, .35)
