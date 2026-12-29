@@ -44,7 +44,7 @@ for n in ([17, 18, 19, 20][:PLACE - 16] if BR == 'loss' and PLACE > 16 else rang
 T['floors'] = F; mark('stop')
 say('hny', 3.80, 5.12, [('*HAPPY', 3.84), ('*NEW', 4.2), ('*YEAR!', 4.5)], 1.1, .12, y=300, size=190, f='n2', tempo=1.1)
 # 7. the question for the comments, and round again
-mark('ask'); say('ask', 47.95, 51.0, [('SO...', 48.0), ('WOULD', 48.96), ('*YOU', 49.36), ('\nTAKE', 49.68), ('*SIXTH', 50.0), ('NOW?', 50.48)], 1.1, 0, y=290, size=165, hold=.3); t += .30; mark('loop'); t += .40; END = t; T['end'] = [round(END, 2)]
+mark('ask'); say('ask', 47.95, 51.0, [('SO...', 48.0), ('WOULD', 48.96), ('*YOU', 49.36), ('\nTAKE', 49.68), ('*SIXTH', 50.0), ('NOW?', 50.48)], 1.1, 0, y=290, size=165, hold=.3); t += .30; mark('loop'); t += 0; END = t; T['end'] = [round(END, 2)]
 json.dump(T, open(f'{H}/story.json', 'w')); open(f'{H}/story.js', 'w').write('// written by story.py: when everything is said and done, in film seconds\nconst MATCH = ' + json.dumps(MT) + ', ST = ' + json.dumps(T) + ';\n'); json.dump(CAP, open(f'{H}/say.json', 'w'), indent=0, ensure_ascii=False)
 # ---------------------------------------------------------------- the sound round the voice: no music under words, only places and things
 _th = thump
@@ -75,13 +75,13 @@ add(M, clack(), g_('hul'), .4); boot(g_('hull') - .10, .8); add(M, slap(.06, 400
 add(M, steps(1.3, 3.4), g_('poc') + .05, .10)
 for q in (g_('four'), g_('twice')): boot(q + .02, .9); net(q + .30, .8); add(M, take('ooh_crowd')[:int(.4 * R)], q + .34, .07)
 add(M, slap(.07, 400, 3000), g_('dead', 3), .9); add(M, clack(), g_('dead', 3), .8); add(M, bp(nz(.10), 500, 2500) * np.exp(-t_(.10) * 40), g_('dead', 3) + .42, .35)
-add(M, whoosh(.3, 400, 2600), g_('froz') - .26, .35); bed(g_('froz'), g_('ch'), .6, .05)
-boot(g_('chance', 2) + .02, 1.); add(M, slap(.06, 300, 2200), g_('chance', 3) - .04, 1.); add(M, take('ooh_crowd')[:int(1.1 * R)], g_('chance', 3) + .05, .30)
+# nothing at all under the last-match line: any bed or click here is heard as music
+boot(g_('chance', 2) + .02, 1.); add(M, slap(.06, 300, 2200), g_('chance', 3) - .04, 1.); add(M, take('ooh_crowd')[:int(1.1 * R)], g_('chance', 3) + .05, .11)
 h = g_('hit'); boot(h - .45, 1.1)
 if BR == 'win': net(h, 1.1); add(M, take('cheer_crowd')[:int(2.4 * R)], h, .95); bed(h, g_('lift') - .1, 1., .4)
 elif BR == 'draw': add(M, ping(), h, .8, -.3); add(M, take('ooh_crowd')[:int(1.4 * R)], h + .05, .8)
 else: net(h, 1.); add(M, take('ooh_crowd')[:int(1.4 * R)], h + .05, .6)
 for i, (q, n) in enumerate(F): add(M, clack(), q, .16)
 for i, q in enumerate((.02, .55, .93)): add(M, norm(bp(nz(.5), 1500, 8000) * np.exp(-t_(.5) * 9) * (nz(.5) > 1.0)), g_('stop') + q, .22, (-1) ** i * .5)      # fireworks far away: crackle only
-add(M, thump(180, .1), g_('ask'), .8); add(M, whoosh(.40, 300, 1700), END - .42, .35)
+add(M, thump(180, .1), g_('ask'), .8); add(M, whoosh(.40, 300, 1700), END - .42, .10)
 finish(out, M, S, [(0, 0), (g_('did'), -2), (g_('beat'), 0), (g_('hul'), -1), (g_('xms'), -3), (g_('froz'), -2), (h - .02, -2), (h, 0), (g_('ask'), -1), (END, 0)]); print(round(END, 2), json.dumps(T))
