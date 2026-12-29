@@ -1,0 +1,70 @@
+{
+ "cover": "cover.jpg",
+ "script": "REMEMBER THIS? THE WHOLE WORLD SAW IT! EXCEPT, HIM? SO, WHO TOLD THE REF? TAKE A GUESS! REF! WHY IS HE, LYING DOWN? YOU? DIDN'T SEE IT. YOU?! DIDN'T SEE IT EITHER! SO ZIDANE GETS AWAY WITH IT?! HEADBUTT! RIGHT IN THE CHEST! WHY?! HONESTLY? NO IDEA. THIS, IS WHY. MY SHIRT? AFTER THE MATCH, MONSIEUR. BUT HE SAW, NOTHING. SO, DOES HE ADMIT IT? NO! HE ACTS! LOOK LIKE WE SAW IT! FOCUSED! THE 4TH OFFICIAL SWORE HE SAW IT LIVE. NO REPLAY! FRANCE'S COACH DIDN'T BUY IT. DO YOU?",
+ "bang": "bang.json",
+ "cuts": [
+  0.97,
+  2.43,
+  3.87,
+  6.67,
+  8.67,
+  10.67,
+  11.45,
+  12.9,
+  14.9,
+  16.87,
+  17.23,
+  17.95,
+  18.97,
+  19.89,
+  21.9,
+  23.27,
+  26.03,
+  26.97,
+  28.37,
+  29.8,
+  30.47,
+  31.97,
+  35.53,
+  37.53,
+  39.36,
+  40.17,
+  41.73,
+  43.47,
+  44.73,
+  46.23,
+  47.33
+ ],
+ "allow": [
+  [
+   16.85,
+   17.25,
+   "NGAN",
+   "một cái giật mình rất ngắn khi tai nghe kêu, cùng góc với cảnh 18,97, có chủ ý"
+  ],
+  [
+   18.95,
+   19.2,
+   "NGAN",
+   "không phải cảnh riêng: trọng tài giật mình khi chữ WHY hiện, cảnh thật dài 0,9 giây"
+  ],
+  [
+   23.6,
+   23.75,
+   "GIAT",
+   "cú gạt tay: vòng sáng va chạm hiện lên, đã xem từng khung, tay và người đi liền"
+  ],
+  [
+   30.15,
+   30.35,
+   "GIAT",
+   "hai người tắt cười: đổi nét mặt, thân và đầu giữ nguyên chỗ, đã xem từng khung"
+  ],
+  [
+   11.2,
+   11.4,
+   "GIAT",
+   "trọng tài biên quay đầu nhìn, đã xem từng khung"
+  ]
+ ]
+}

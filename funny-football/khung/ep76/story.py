@@ -96,4 +96,11 @@ add(M, fade(lp(nz(.7), 900), .25, .3) * 3, hush + .35, .12); add(M, steps(.45, 6
 add(M, whoosh(.40, 260, 1700), hit2 - .42, .34); blow(hit2, 1.1); add(M, take('gasp'), hit2 + .10, .35); add(M, thump(75, .3), hit2 + .62, .8)
 add(M, thump(120, .10), g_('acts') + .1, .5); add(M, swish(.3), g_('card') - .10, .55); add(M, whistle(.62), g_('card') - .02, .42); blow(g_('card') + .02, .55); add(M, take('ooh_crowd')[:int(1.5 * R)], g_('card') + .30, .55); add(M, steps(2.0, 1.9), g_('cup') + .05, .30); add(M, static(.3), g_('swore') - .2, .2); add(M, swish(.3), g_('coach') - .1, .3); add(M, whoosh(.5, 300, 1500), END - .42, .25)
 finish(out, M, S, [(0, 0), (hit + .5, 0), (g_('him') - .1, -2), (g_('him'), -3), (g_('blow') - .05, -3), (g_('blow'), 0), (g_('lying') - .1, -2), (g_('radio'), -1.5), (g_('rew'), -2), (g_('m1'), -1), (g_('m3'), 0), (hush, 0), (hush + .1, -4), (hit2 - .02, -4), (hit2, 0), (g_('back'), -2), (g_('focus'), -1), (g_('card') - .3, -2), (g_('card'), 0), (g_('cup') + .4, -3), (g_('swore'), -1), (END, 0)])
+# two shots, two captions: NO REPLAY! stands alone, clear of his forehead; NO! HE ACTS! a little smaller
+for i, c in enumerate(CAP):
+    w = [x[0].strip() for x in c.get('words', [])]
+    if '*REPLAY!' in w and len(w) > 2:
+        k = w.index('NO'); d = c['words'][k][1] - .05; tail = dict(c, a=round(d, 2), at=round(c['at'] + d, 2), words=[['NO', c['words'][k][1]], ['*REPLAY!', c['words'][k + 1][1]]], y=365, size=185); c.update(words=c['words'][:k], b=round(d - .11, 2), hold=0, y=345, size=150); CAP.insert(i + 1, tail); break
+for c in CAP:
+    if [x[0].strip() for x in c.get('words', [])][:1] == ['*NO!']: c.update(y=365, size=180)
 T['end'] = [round(END, 2)]; json.dump(T, open(f'{H}/story.json', 'w')); open(f'{H}/story.js', 'w').write('// written by story.py: when everything is said and done, in film seconds\nconst ST = ' + json.dumps(T) + ';\n'); json.dump(CAP, open(f'{H}/say.json', 'w'), indent=0, ensure_ascii=False); print(round(END, 2), T)

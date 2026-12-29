@@ -1,0 +1,220 @@
+{
+ "phim": "film.mp4",
+ "ma": "db11786786b15c43ae58a9bc82b3ee72",
+ "loi_da_biet": [],
+ "muc": {
+  "1": {
+   "viec": "0,1 giây đầu là ảnh bìa",
+   "giay": [
+    0,
+    0.05
+   ],
+   "bang_chung": "ba khung đầu đúng là cover.jpg: cú húc, chữ WHO TOLD THE REF?, thẻ đỏ dấu hỏi"
+  },
+  "2": {
+   "viec": "Lời dẫn dắt người xem: câu đầu là câu hỏi hỏi thẳng họ, có điều treo lại, có bất ngờ, không kể đều đều",
+   "giay": [
+    0.05,
+    4.0,
+    14.9,
+    33.8,
+    49.1
+   ],
+   "bang_chung": "câu đầu REMEMBER THIS? hỏi thẳng người xem; WHO TOLD THE REF? treo tới giây 17; kết bằng DO YOU?"
+  },
+  "3": {
+   "viec": "Chữ trên màn hình suốt phim, có cả câu hỏi",
+   "giay": [
+    0.05,
+    4,
+    17.3,
+    27,
+    35.6,
+    41.9,
+    49.1
+   ],
+   "bang_chung": "chữ theo từng câu nói, bốn ô A B C D, ONCE TWICE THREE TIMES, câu hỏi ở đầu giữa và cuối"
+  },
+  "4": {
+   "viec": "Mỗi nhân vật một giọng có cảm xúc, tiếng lúc to lúc nhỏ, không thì thầm, dồn tới cao trào",
+   "giay": [
+    7.1,
+    17.3,
+    23.7,
+    28.4,
+    39.4
+   ],
+   "bang_chung": "người dẫn, Buffon, trọng tài, hai trọng tài biên, trọng tài thứ tư, Zidane mỗi người một giọng; REF hét to, Zidane từ tốn, dồn tới THUD ở 30,9"
+  },
+  "5": {
+   "viec": "Mọi cầu thủ đều cử động, không đơ, không nhòe, không giật; đã xem khung liên tiếp của mọi đoạn chạy",
+   "giay": [
+    0.5,
+    1.5,
+    3,
+    7.5,
+    15.5,
+    22.5,
+    24.5,
+    36.5,
+    42.5
+   ],
+   "bang_chung": "mọi người trong khung đều bước, vung tay, quay đầu; đã xem khung liên tiếp các đoạn chạy h1, h2, r1, r5, p1, r10, r13"
+  },
+  "6": {
+   "viec": "Áo quần đủ và đúng theo ảnh của chính trận đó: tên, số, logo, màu, giày, bóng, tóc",
+   "giay": [
+    0.3,
+    2.6,
+    7.5,
+    12,
+    17.5,
+    23.5,
+    30
+   ],
+   "bang_chung": "Pháp áo trắng số 10, 6, 15 có gà trống và adidas, băng C; Ý áo xanh số 23, 5, 8 ba sao; Buffon áo vàng cát số 1; trọng tài áo đỏ FIFA; giày vàng, bóng vàng 2006"
+  },
+  "7": {
+   "viec": "Từng người đúng hướng, đúng hành động, đúng chân; không cụt đầu, không hỏng khớp, đủ hai tay đủ ngón, hai chân, hai giày, không tay lạ, không bị cỏ hay mép hình nuốt (đã phóng to và điểm từng người), không vô ý nhìn ống kính",
+   "giay": [
+    0.6,
+    8.7,
+    13.5,
+    15.5,
+    23.5,
+    31,
+    40.5,
+    42.5
+   ],
+   "bang_chung": "đã phóng to từng người và đếm hai tay, hai chân, hai giày, bóng dưới chân; tay trái Zidane có ống tay trắng nối vai; cờ trọng tài biên nằm trọn trong khung"
+  },
+  "8": {
+   "viec": "Góc máy như trận thật, hợp khung dọc, thấy cả tình huống, đủ lâu để hiểu",
+   "giay": [
+    0.3,
+    3.9,
+    8.7,
+    22,
+    36,
+    43.5
+   ],
+   "bang_chung": "toàn thân ở các cảnh diễn, cận mặt chỉ ở lúc nghe tai nghe, mắng áo, tắt cười và che miệng; toàn cảnh trước vòng cấm ở 3,9"
+  },
+  "9": {
+   "viec": "Sự kiện đã kiểm từ 2 nguồn, bám sát trận, kể kiểu châm biếm phóng đại",
+   "giay": [
+    17.3,
+    23.7,
+    30.9,
+    40.5,
+    45,
+    48
+   ],
+   "bang_chung": "facts.md mỗi ý có hai nguồn: Medina Cantalejo báo qua tai nghe, kéo áo và lời qua lại, thẻ đỏ 110, Domenech nghi có xem màn hình"
+  },
+  "10": {
+   "viec": "Hơn tập trước ở ít nhất một điểm nêu tên",
+   "giay": [
+    4.5,
+    10,
+    13,
+    14.9,
+    17.3
+   ],
+   "bang_chung": "hơn bản 7 ở trò đoán bốn đáp án có loại dần, lớp đèn đêm có bóng đổ và toàn thân nhân vật"
+  },
+  "11": {
+   "viec": "Không cảnh nào kém bản trước mà chủ kênh đã thích",
+   "giay": [
+    0.4,
+    22.5,
+    26.5,
+    28.6,
+    30.9
+   ],
+   "bang_chung": "giữ cú húc, kéo áo, quát sát mặt của bản 7, nay có thêm bóng đổ, viền sáng mịn và đủ tay"
+  },
+  "12": {
+   "viec": "Không gì giãn như cao su; tay nắm thật vào thứ đang kéo",
+   "giay": [
+    22.5,
+    26.2,
+    27.3
+   ],
+   "bang_chung": "tay chân chỉ xoay quanh khớp; nắm tay Materazzi khép quanh vạt áo Zidane suốt ba lần kéo"
+  },
+  "13": {
+   "viec": "Cuốn: khoảnh khắc lớn đến ngay giây đầu, cảnh nào cũng còn điều chờ trả lời",
+   "giay": [
+    0.3,
+    4,
+    7.1,
+    14.9,
+    19,
+    30.9,
+    35.6
+   ],
+   "bang_chung": "cú húc ở 0,3 giây; mỗi cảnh treo một câu: ai mách, vì sao húc, ông có nhận không, bạn có tin không"
+  },
+  "14": {
+   "viec": "Chuyển động dựng từ video thật, mỗi người một kiểu, không lộ chỗ ghép",
+   "giay": [
+    0.4,
+    1.5,
+    15.5,
+    36.5,
+    42.5
+   ],
+   "bang_chung": "cú húc vào ngực, Materazzi đổ ngửa, trọng tài không nhìn thấy rồi được báo qua tai nghe dựng theo hình trận đấu; mỗi người một nhịp bước riêng"
+  },
+  "15": {
+   "viec": "Cơ thể cân đối ở MỌI người, cả người nhỏ phía xa: đùi, tay chân bên xa bằng bên gần; đã phóng to từng cảnh",
+   "giay": [
+    3.9,
+    8.7,
+    12,
+    15.5,
+    22,
+    32,
+    40.5,
+    45
+   ],
+   "bang_chung": "đã phóng to cả người ở nền: Thuram, Makelele, Gattuso, Cannavaro, Buffon cân tay chân hai bên"
+  },
+  "16": {
+   "viec": "Instagram dịch được đa ngôn ngữ: một file dùng chung mọi nơi, không nhạc dưới lời, nhạc chỉ ở chỗ không ai nói; ghi số đo của tieng_ig.py",
+   "giay": [
+    0.05,
+    20,
+    29.5,
+    43
+   ],
+   "bang_chung": "tieng_ig.py đo: nhạc trung bình 0,08, giây có nhạc 6%, giây có lời 90%, một file dùng chung"
+  },
+  "17": {
+   "viec": "Người xem được đoán nhiều lần và có ít nhất một lần đoán sai; cú xoay chuyển là chuyện có thật trong hồ sơ trận. Ghi giây từng chỗ đoán và người xem mù đã đoán gì",
+   "giay": [
+    4,
+    6,
+    11.5,
+    13.5,
+    17.3,
+    33.8,
+    35.6,
+    40.5
+   ],
+   "bang_chung": "người xem mù (mô phỏng): ai báo trọng tài chọn người thứ tư 85%, đúng; vì sao húc chọn xúc phạm chị Zidane 90%, đúng một nửa; tiếp theo chọn thẻ đỏ 97% nhưng bất ngờ vì trọng tài diễn trước. Trong phim loại dần Buffon, biên 1, biên 2"
+  },
+  "18": {
+   "viec": "Phim cho người lớn mê bóng đá, không giống phim con nít: trận thật dẫn chuyện, trò phóng đại trong CỐT TRUYỆN nhiều nhất một lần và thoáng qua, lời sắc và có ý mỉa. NHƯNG mặt và dáng luôn là biếm họa phóng đại, nhìn nhận ra ai và buồn cười; nghiêm túc như áp phích cũng trượt. Ghi người xem mù nói phim dành cho lứa tuổi nào và có gửi bạn bè không",
+   "giay": [
+    7.5,
+    28.6,
+    35.6,
+    45,
+    49
+   ],
+   "bang_chung": "người xem mù (mô phỏng) nói phim cho người lớn khoảng 25-45 còn nhớ 2006; gửi bạn bè: có thể, nghiêng về có. Mặt biếm họa nhận ra từng người, lời mỉa trọng tài giả vờ đã thấy"
+  }
+ }
+}
