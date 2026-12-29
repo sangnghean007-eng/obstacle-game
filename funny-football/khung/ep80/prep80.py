@@ -10,6 +10,7 @@ for a in sys.argv[1:]:
     n, h, k = (a.split(':') + ['940', '1'][a.count(':'):])[:3]; q = cv2.imread(f'm/{n}.png', -1).astype(np.float32); b, g, r, al = [q[..., i] for i in range(4)]
     lim = np.maximum(r, b); edge = cv2.dilate((al < 200).astype('uint8'), np.ones((13, 13))) > 0; plant = np.zeros(al.shape, bool)
     if n == 'CK_4': plant[330:540, :330] = True
+    kit = n in ('KR_1', 'KW_1', 'ML_2'); plant |= kit & (cv2.erode((al > 200).astype('uint8'), np.ones((5, 5))) > 0)          # a green kit: only the outline is cleaned
     spill = (g > lim + 4) & ~plant; pure = (g > 95) & (g > 1.7 * r) & (g > 1.45 * b) & ~plant; al[pure] = 0; q[..., 1] = np.where(spill, lim, g); q[..., 3] = al
     dk = spill & edge & (lim < 70); q[..., :3][dk] *= .6
     o = (q[..., 3] > 128).astype('uint8'); c, l, st, _ = cv2.connectedComponentsWithStats(o); big = 1 + int(np.argmax(st[1:, 4])); keep = cv2.dilate((l == big).astype('uint8'), np.ones((3, 3))); q[..., 3] *= keep
