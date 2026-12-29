@@ -11,7 +11,7 @@ const VS = `layout(location=0) in vec2 a;layout(location=1) in vec2 b;layout(loc
 // painted figure: normal map from estimated depth, so flashes and floodlights really fall on it; rim follows the turned outline
 const FIG = prog(VS, `in vec2 uv;in float rot;in vec2 px;out vec4 o;uniform sampler2D t,n;uniform vec2 ts;uniform vec3 key,rimC;uniform vec2 kd;uniform float amb,al,bl,rimW;uniform vec3 add;uniform vec4 tint;
 void main(){vec4 c=texture(t,uv,bl);if(c.a<.004)discard;vec3 m=texture(n,uv).xyz*2.-1.;float s=sin(rot),k=cos(rot);m.xy=vec2(m.x*k-m.y*s,m.x*s+m.y*k);m=normalize(m);
-float d=max(0.,dot(m,normalize(vec3(kd,.45))));vec2 e=kd;e=vec2(e.x*k+e.y*s,-e.x*s+e.y*k);float ed=c.a*(1.-texture(t,uv+e*rimW/ts,bl).a);
+float d=max(0.,dot(m,normalize(vec3(kd,.45))));vec2 e=kd;e=vec2(e.x*k+e.y*s,-e.x*s+e.y*k);vec2 rs=e*rimW/ts;float ed=c.a*(1.-(texture(t,uv+rs*.45,bl+1.).a+texture(t,uv+rs*.75,bl+1.3).a+texture(t,uv+rs*1.05,bl+1.6).a+texture(t,uv+rs*1.35,bl+1.8).a)*.25);
 vec3 q=c.rgb*(amb+key*d)+rimC*ed*c.a+add*c.rgb;q=mix(q,tint.rgb*dot(q,vec3(.3,.59,.11))*1.6,tint.a);o=vec4(q,1.)*c.a*al;}`);
 const BG = prog(VS, `in vec2 uv;in vec2 px;in float rot;out vec4 o;uniform sampler2D t;uniform float T,jump,dim,bl,gy,fl;uniform vec3 wash;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
 float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
