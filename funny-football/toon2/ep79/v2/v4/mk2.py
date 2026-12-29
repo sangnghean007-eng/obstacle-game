@@ -229,7 +229,7 @@ def anh(i):
     elif t<cB-1e-6: F=canh2(t-cA)
     else: F=canh3(t-cB)
     F=np.ascontiguousarray(np.clip(den(F,t),0,255).astype('f4'))
-    if 1.75<=t<I0: ghi(F,(('OVERHEAD KICK...',W_),),118,1590,(t-1.75)/.13)
+    if 1.75<=t<I0: ghi(F,(('OVERHEAD KICK...',W_),),118,1668,(t-1.75)/.13)
     elif tP<=t<cA: ghi(F,(('THE POST!',Y_),),190,1500 if t<I1 else 1560,(t-tP)/.13)
     elif cA+.15<=t<cB: ghi(F,(('OFFSIDE ANYWAY',W_),),138,1640,(t-cA-.15)/.13)
     elif t>=cB+.1: ghi(F,(('REMEMBER',W_),('THE POST',Y_)),158,1440,(t-cB-.1)/.13)
