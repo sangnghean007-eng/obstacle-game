@@ -1,6 +1,6 @@
 import cv2,numpy as np,subprocess,sys
 from multiprocessing import Pool
-cv2.setNumThreads(1); W,H=1080,1920; FPS=30; T=4.0
+cv2.setNumThreads(1); W,H=1080,1920; FPS=30; T=5.2
 exec(open('mask.py').read().split("FG=[(")[0].replace("I=cv2.imread","I=cv2.imread"))
 rng=np.random.default_rng(3)
 def poly(P,b=1.2):
@@ -52,6 +52,12 @@ g=np.clip(row[:,None]/np.maximum(lum,8),1,2.6); g=1+(g-1)*zone; B=np.clip(B*g[..
 def tex(y0,y1,x0,x1,dx):
     s=B[y0:y1,x0+dx:x1+dx].astype('f4'); w=cv2.GaussianBlur((hole[y0:y1,x0:x1]>0).astype('f4'),(0,0),3)[...,None]; B[y0:y1,x0:x1]=(B[y0:y1,x0:x1]*(1-w)+s*w).astype('u1')
 tex(1014,1180,85,205,118)
+_st=I[872:974,204:248]; _st=np.hstack([_st[:,::-1],_st,_st[:,::-1]]).astype('f4')          # net and boards behind him: clean strip beside him, mirrored
+_w=cv2.GaussianBlur((hole[872:974,72:204]>0).astype('f4'),(0,0),2.5)[...,None]; B[872:974,72:204]=(B[872:974,72:204]*(1-_w)+_st*_w).astype('u1')
+_y0,_y1=1130,1400; _g=cv2.resize(I[1010:1160,212:334],(219,270),interpolation=cv2.INTER_CUBIC).astype('f4'); _g=np.hstack([_g[:,::-1],_g])[:,20:420]   # clean lawn beside his path, larger, over the painted shadow
+_t=B[_y0:_y1,0:400].astype('f4'); _a=np.median(I[1110:1150,230:330].astype('f4'),axis=(0,1)); _c=np.median(I[1370:1420,0:330].astype('f4'),axis=(0,1)); _v=np.linspace(0,1,_y1-_y0)[:,None]
+_g=np.clip(_g/np.maximum(cv2.GaussianBlur(_g,(0,0),40),1),.3,1.7)**1.7*(_a*(1-_v)+_c*_v)[:,None]
+_z=np.zeros((_y1-_y0,400),'f4'); cv2.fillPoly(_z,[np.int32([(90,30),(190,30),(330,110),(352,225),(-60,225),(-60,110)])],1); _z=cv2.GaussianBlur(_z,(0,0),12,borderType=cv2.BORDER_REPLICATE)[...,None]; B[_y0:_y1,0:400]=np.clip(_t*(1-_z)+_g*_z,0,255).astype('u1')
 yy,xx=np.mgrid[0:H,0:W].astype('f4')
 def warp(img,mx,my,b=cv2.BORDER_REPLICATE): return cv2.remap(img,mx,my,cv2.INTER_LINEAR,borderMode=b)
 def bump(x,y,sx,sy=None): sy=sy or sx; return np.exp(-((xx-x)/sx)**2-((yy-y)/sy)**2)
@@ -67,8 +73,8 @@ lights=((I.min(2)>205)&(yy>500)&(yy<930)&(goalz<.5)).astype('u1'); nl,ll,st,cen=
 fl=[(rng.uniform(0,T),rng.uniform(20,640),rng.uniform(590,840)) for _ in range(26)]
 def over(F,L,a): a=a[...,None]; return F*(1-a)+L.astype('f4')*a
 def kicker(F,t):
-    d0=15.; d=d0+1.35*t; s=d0/d; X0,Y0,Yh=146.,1163.,896.; X=X0+(178-X0)*(1-s); Y=Yh+(Y0-Yh)*s
-    ph=2*np.pi*.95*t+.4
+    d0=6.; q=np.clip(t/4.35,0,1); d=d0+1.95*(t if t<3.9 else 3.9+.45*(1-np.exp(-(t-3.9)/.35))); s=d0/d; go=1-ss(4.0,4.5,t); bend=ss(4.35,4.95,t); X0,Y0,Yh=146.,1163.,896.; X=X0+(204-X0)*ss(0,.56,1-s); Y=Yh+(Y0-Yh)*s
+    ph=2*np.pi*(d-d0)/1.75+.4
     # shadows, four floodlights
     S=np.zeros((H,W),'f4')
     for dx,dy,k in ((-150,190,.42),(-52,235,.5),(60,225,.42),(165,180,.36)):
@@ -77,20 +83,20 @@ def kicker(F,t):
     y0,y1=int(Y-30),min(H,int(Y+300)); S[y0:y1]=cv2.GaussianBlur(S[y0:y1],(0,0),5); F*=(1-S[...,None])
     # the man himself: legs take turns, arms and shoulders answer
     x0,x1,ya,yb=0,420,840,1240; gx,gy=xx[ya:yb,x0:x1],yy[ya:yb,x0:x1]
-    bob=4*abs(np.sin(ph)); roll=.03*np.sin(ph)
+    bob=4*abs(np.sin(ph))*go; roll=.03*np.sin(ph)*go
     u=(gx-X)/s; v=(gy-Y)/s+0.; u=u-roll*(-v-130)*1.; vv=v+bob*ss(-150,-70,-v*-1) if 0 else v+bob
-    sx=X0+u; sy=Y0+vv
+    hp=-101.; vv=np.where(vv<hp,hp+(vv-hp)/(1-.30*bend),vv); u=u*(1-.10*bend*ss(-101,-200,-0-(-vv))) if 0 else u; sx=X0+u; sy=Y0+vv
     side=(sx<142); 
     out=None
     for left in (True,False):
-        q=ph if left else ph+np.pi; lift=max(0,np.sin(q)); fwd=np.cos(q)
+        q=ph if left else ph+np.pi; lift=max(0,np.sin(q))*go; fwd=np.cos(q)*go
         L=1-.20*lift-.045*fwd                                        # the leg shortens as the knee bends and the boot leaves the grass
-        hip=1062.; my=np.where(sy>hip,hip+(sy-hip)/L,sy); mx=sx-(3.2*np.sin(q)*(1 if left else -1))*ss(hip,1160,sy)
+        hip=1062.; my=np.where(sy>hip,hip+(sy-hip)/L,sy); mx=sx-(3.2*go*np.sin(q)*(1 if left else -1))*ss(hip,1160,sy)
         m=warp(kk,mx.astype('f4'),my.astype('f4'),cv2.BORDER_CONSTANT); part=(mx<143) if left else (mx>=143)
         m=m*np.where(sy>hip,part,1)*(sy>hip); c=warp(I,mx.astype('f4'),my.astype('f4')); 
         if lift>.25: c=(c*(1-.25*lift*ss(1105,1150,my)[...,None])).astype('u1')
         F[ya:yb,x0:x1]=over(F[ya:yb,x0:x1],c,m)
-    arm=np.sin(ph); al=ss(118,106,sx) if 0 else (1-ss(104,118,sx)); ar=ss(174,186,sx); low=ss(955,1040,sy)
+    arm=np.sin(ph)*go; al=ss(118,106,sx) if 0 else (1-ss(104,118,sx)); ar=ss(174,186,sx); low=ss(955,1040,sy)
     mx=sx+low*(al*5*arm+ar*5*arm); my=sy+low*(al*9*np.clip(arm,-1,1)-ar*9*np.clip(arm,-1,1))*.8
     m=warp(kk,mx.astype('f4'),my.astype('f4'),cv2.BORDER_CONSTANT)*((sy<=1066)|((al+ar)>.5)); c=warp(I,mx.astype('f4'),my.astype('f4')); F[ya:yb,x0:x1]=over(F[ya:yb,x0:x1],c,np.clip(m,0,1))
     return F
@@ -103,13 +109,20 @@ def lid(L,P,skin,k,line=(18,16,20),w=4):
     """close an eye: skin comes down from the brow side, the ink line stays at its edge"""
     if k<=.02: return L
     up,lo=np.array(P[0],'f4'),np.array(P[1],'f4'); e=up*(1-k)+lo*k; p=np.vstack([up,e[::-1]]); L=L.copy(); cv2.fillPoly(L,[np.int32(p*8)],skin,cv2.LINE_AA,3); cv2.polylines(L,[np.int32(e*8)],False,line,w,cv2.LINE_AA,3); return L
+def openeye(L,k):
+    if k<.05: return L
+    L=L.copy(); y0,x0=870,430; c=L[y0:910,x0:495].copy(); U=8; big=cv2.resize(c,None,fx=U,fy=U,interpolation=2); g=lambda P:np.int32([((x-x0)*U,(y-y0)*U) for x,y in P])
+    up=[(445,891),(450,891-6*k),(459,890-8.5*k),(470,891-5.5*k),(481,892)]; lo=[(471,895.5),(457,896.5),(449,894.5)]
+    cv=[tuple(p) for p in up]; m=np.zeros(big.shape[:2],'u1'); cv2.fillPoly(m,[g(cv+lo)],255,cv2.LINE_AA); e=np.full_like(big,(205,212,220)); cv2.circle(e,tuple(int(v) for v in g([(454,889.5)])[0]),int(5.6*U),(20,38,66),-1,cv2.LINE_AA); cv2.circle(e,tuple(int(v) for v in g([(453.5,889.5)])[0]),int(3*U),(8,8,10),-1,cv2.LINE_AA); cv2.circle(e,tuple(int(v) for v in g([(456,887.5)])[0]),int(1*U),(240,240,240),-1,cv2.LINE_AA)
+    e=(e*np.clip(np.linspace(.62,1.2,e.shape[0]),0,1)[:,None,None]).astype('u1'); a=m[...,None]/255.; big=(big*(1-a)+e*a).astype('u1'); cv2.polylines(big,[g(up)],False,(12,10,12),int(2.6*U),cv2.LINE_AA); cv2.polylines(big,[g([up[-1]]+lo+[up[0]])],False,(18,16,22),int(1.0*U),cv2.LINE_AA)
+    L[y0:910,x0:495]=cv2.resize(big,(c.shape[1],c.shape[0]),interpolation=cv2.INTER_AREA); return L
 EYR=([(742,618),(752,611),(768,608),(784,612),(796,620)],[(744,634),(754,638),(768,636),(784,628),(796,621)])
 EY2=([(612,969),(624,966),(638,965),(650,968)],[(614,979),(626,982),(638,980),(650,970)])
 def man(L,A,t,head,neck,sh,dx,dy,br,rot,loc=()):
     """head turns about the neck, shoulders rise with the breath, chest fills; loc = small pulls (mouth, jaw, throat, hand)"""
     hx,hy=neck; w=head; c,s=np.cos(rot),np.sin(rot); mx=xx-dx; my=yy-dy
     rx=hx+(mx-hx)*c+(my-hy)*s; ry=hy-(mx-hx)*s+(my-hy)*c; mx=mx*(1-w)+rx*w; my=my*(1-w)+ry*w
-    cx,cy,r=sh; b=bump(cx,cy,r,r*1.25); mx=mx-br*5.5*b*np.clip((xx-cx)/r,-1,1)*1.2; my=my+br*7*bump(cx,cy-r*.55,r*1.2,r)
+    cx,cy,r=sh; b=bump(cx,cy,r,r*1.25); mx=mx-br*9.5*b*np.clip((xx-cx)/r,-1,1)*1.2; my=my+br*13*bump(cx,cy-r*.55,r*1.2,r)
     fold=2.2*np.sin(yy/62.+cx+t*2.6)*bump(cx,cy+260,r*1.3,330); mx=mx+fold
     for x,y,sx,sy,ax,ay in loc: q=bump(x,y,sx,sy); mx=mx-ax*q; my=my-ay*q
     mx,my=mx.astype('f4'),my.astype('f4'); return warp(L,mx,my),warp(A,mx,my,cv2.BORDER_CONSTANT if 0 else cv2.BORDER_REPLICATE)
@@ -132,21 +145,21 @@ def frame(i):
         if k>.02: x,y=int(x),int(y); r=26; q=np.exp(-(((np.mgrid[-r:r+1,-r:r+1])**2).sum(0))/60.)[...,None]; x=max(r,x); F[y-r:y+r+1,x-r:x+r+1]+=q*230*k
     F=keeper(F,t); F=kicker(F,t)
     hz=.5+.5*np.sin(xx/210+t*.9+np.sin(yy/170-t*.6)); F+=(ss(150,420,yy)*(1-ss(620,900,yy))*hz*9)[...,None]*np.array([1.3,1.05,.8],'f4')
-    z=1+.03*ss(0,T,t)*1.; M=np.float32([[z,0,(1-z)*230-4*t/T*3],[0,z,(1-z)*930]]); F=cv2.warpAffine(F,M,(W,H),flags=1,borderMode=1)
+    z=1.03+.03*ss(0,T,t); M=np.float32([[z,0,(1-z)*230-16*ss(0,T,t)],[0,z,(1-z)*930]]); F=cv2.warpAffine(F,M,(W,H),flags=1,borderMode=1)
     # three men, each with his own breath
     b1,b2,bR=[.5-.5*np.cos(2*np.pi*(f*t+p)) for f,p in ((.33,.1),(.52,.55),(.42,.3))]
-    P1=L1; pr=np.sin(2*np.pi*3.1*t)*(.4+.6*(np.sin(2*np.pi*.7*t)>-.3)); 
-    a=man(P1,A1,t,h1,(560,1130),(520,1330,170),-2*np.sin(t*1.3),0,b1,-.075*ss(.2,1.9,t)+.10*ss(2.3,3.1,t)+.014*np.sin(t*2.1),[(402,968,20,16,0,3.6*pr),(395,1010,34,26,0,3.2*pr),(388,1235,34,60,-3*pulse(t,1.5,.25)-3*pulse(t,2.9,.3),0)])
+    P1=openeye(L1,ss(1.5,1.75,t)*(1-pulse(t,2.7,.07))*(1-pulse(t,4.3,.07))); pr=np.sin(2*np.pi*3.1*t)*(.4+.6*(np.sin(2*np.pi*.7*t)>-.3)); 
+    a=man(P1,A1,t,h1,(560,1130),(520,1330,170),-2*np.sin(t*1.3),0,b1,-.075*ss(.2,1.9,t)+.10*ss(2.3,3.1,t)-.07*ss(3.7,4.5,t)+.014*np.sin(t*2.1),[(402,968,20,16,0,3.6*pr),(395,1010,34,26,0,3.2*pr),(388,1235,34,60,8*pulse(t,1.3,.22)+8*pulse(t,3.1,.3),4*pulse(t,1.3,.22)+4*pulse(t,3.1,.3))])
     m2h=L2; blk=max(pulse(t,.75,.07),pulse(t,2.45,.07)); m2h=lid(m2h,EY2,(52,92,150),min(1,blk*1.05),w=3)
-    ch2=np.sin(2*np.pi*1.7*t); b=man(m2h,A2,t,h2,(740,1120),(660,1330,140),3*np.sin(t*1.7+1),1.5*np.sin(t*2.2),b2,.065*ss(1.25,2.1,t)-.02+.014*np.sin(t*1.9+2),[(600,1080,26,16,1.5*ch2,3.4*ch2),(610,1130,46,34,0,2.8*ch2),(640,940,40,16,0,-4*ss(1.4,2.1,t))])
+    ch2=np.sin(2*np.pi*1.7*t); b=man(m2h,A2,t,h2,(740,1120),(660,1330,140),3*np.sin(t*1.7+1),1.5*np.sin(t*2.2),b2,.065*ss(1.25,2.1,t)-.02-.075*ss(3.2,3.9,t)+.014*np.sin(t*1.9+2),[(600,1080,26,16,1.5*ch2,3.4*ch2),(610,1130,46,34,0,2.8*ch2),(640,940,40,16,0,-4*ss(1.4,2.1,t))])
     R=LR; blr=max(pulse(t,1.15,.075),pulse(t,3.3,.07)); sq=.28*ss(2.2,2.7,t); R=lid(R,EYR,(66,118,190),min(1,max(blr*1.05,sq)))
     q=np.clip((t-.5)/2.9,0,1); 
-    if 0<q<1:
+    if 0:
         q2=q*q*(3-2*q); s_=q2*(len(drop)-1); j=min(int(s_),len(drop)-2); p=np.array(drop[j])*(1-s_+j)+np.array(drop[j+1])*(s_-j); R=R.copy(); x,y=p
         cv2.line(R,(int(x-1),int(y-26)),(int(x),int(y)),(120,170,225),3,cv2.LINE_AA); cv2.ellipse(R,(int(x),int(y)),(5,8),0,0,360,(30,60,110),-1,cv2.LINE_AA); cv2.ellipse(R,(int(x),int(y)-1),(4,6),0,0,360,(235,235,225),-1,cv2.LINE_AA)
-    cl=max(pulse(t,.7,.2),pulse(t,2.6,.35)); sw=pulse(t,1.75,.13)
-    c=man(R,AR,t,hR,(960,960),(900,1230,210),2*np.sin(t*1.1+2)-13*ss(2.1,3.0,t),5*ss(2.1,3.0,t),bR*1.3,.03*ss(.2,1.0,t)*(1-ss(1.6,2.3,t))-.05*ss(2.1,2.9,t)+.008*np.sin(t*1.6),[(885,790,40,46,5*cl,-2*cl),(706,765,26,18,2.5*cl,-3*cl),(850,945,24,34,-4*sw,-9*sw),(745,585,60,20,0,4*ss(2.2,2.7,t)),(700,790,26,30,0,-3*sw)])
-    fz=1+.055*ss(0,T,t); M=np.float32([[fz,0,(1-fz)*900+5*t/T],[0,fz,(1-fz)*820]])
+    cl=max(pulse(t,.7,.2),pulse(t,2.6,.35)); sw=pulse(t,1.75,.16)+pulse(t,3.9,.16); gl=ss(.35,.5,t)*(1-ss(1.05,1.2,t))+.55*ss(3.0,3.15,t)*(1-ss(3.45,3.6,t))
+    c=man(R,AR,t,hR,(960,960),(900,1230,210),2*np.sin(t*1.1+2)-13*ss(2.1,3.0,t),5*ss(2.1,3.0,t),bR*1.3,.03*ss(.2,1.0,t)*(1-ss(1.6,2.3,t))-.05*ss(2.1,2.9,t)+.008*np.sin(t*1.6),[(885,790,40,46,5*cl,-2*cl),(706,765,26,18,2.5*cl,-3*cl),(850,945,30,40,-6*sw,-16*sw),(765,621,20,13,13*gl,0),(745,585,60,20,0,4*ss(2.2,2.7,t)),(700,790,26,30,0,-3*sw)])
+    fz=1+.055*ss(0,T,t); M=np.float32([[fz,0,(1-fz)*900+34*ss(-.6,T,t)-34*ss(-.6,T,0)],[0,fz,(1-fz)*820]])
     for L,A in (a,b,c):
         L=cv2.warpAffine(L,M,(W,H),flags=1,borderMode=1); A=cv2.warpAffine(A,M,(W,H),flags=1,borderMode=1); F=over(F,L,A)
     F=np.clip(F,0,255); F=np.where(TM>0,F*(1-TM)+TX,F)
