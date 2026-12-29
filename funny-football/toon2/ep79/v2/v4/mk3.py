@@ -93,7 +93,7 @@ def goi_koul(t):
     if t<T_L: F=fl(t); cao=day_('lui',F,True); d=D['lui']; return J,(d.at(F)['x']-d.at(fl(t-1/30))['x'] if cao>.02 else None),cao,None
     if t<T_X: return J,.065*(1-float(ss(T_L,T_X,t))),0.,None
     f=fk(t); cao=day_('xo',f,False); d=D['xo']; return J,((d.at(f)['x']-d.at(f-1)['x'])*.25 if cao>.02 else None),cao,None
-PK=duong(goi_koul,130,2140,PPM,62*SK); PK[:,0]+=1450+OX0-100-PK[iK,0]
+PK=duong(goi_koul,130,2140,PPM,62*SK); PK[:,0]+=1450+34+OX0-100-PK[iK,0]
 # Bounou: nhún chờ, rồi bước ngang về phía bóng tới cột
 SB=.84; T_B=tK+.13
 def g_bou(t):
@@ -137,8 +137,9 @@ def ve_ron(F,t):
 CX=float(PR[-1,0])
 def nga_koul(t,J):
     """ngả người ra sau né giày (1,85-2,40): xoay nửa trên quanh hông, chân giữ nguyên"""
-    g=np.deg2rad(ek(t,((0,0),(1.80,0),(2.05,16),(2.14,16),(2.40,0),(9,0))))
+    g=np.deg2rad(ek(t,((0,0),(1.80,0),(2.05,16),(2.30,19),(2.52,0),(9,0))))
     sh=float(ss(1.75,2.2,t)); d_=np.array([10.,30.])*SK*sh; J=dict(J); J['cd']=J['co_']+d_; J['dau']=J['dau']+d_
+    r=np.deg2rad(50*float(ss(1.82,2.04,t))*(1-float(ss(2.40,2.66,t)))); J['Tt']=J['Tk']+np.array([[np.cos(r),-np.sin(r)],[np.sin(r),np.cos(r)]])@(J['Tt']-J['Tk'])      # rụt tay khỏi giày (ước chừng)
     if abs(g)<1e-4: return J
     R=np.array([[np.cos(g),-np.sin(g)],[np.sin(g),np.cos(g)]]); return {k:(R@v if k in('co_','dau','cd') or k[1:] in('v','k','t') else v) for k,v in J.items()}
 def ve_koul(F,t): 
@@ -171,7 +172,7 @@ def canh1(t):
     if 0<=t-tK<.14:
         p=(t-tK)/.14
         for i in range(12): an=i*.5236+.2; a0,a1=95+90*p,125+190*p; cv2.line(F,(int(CH[0]+np.cos(an)*a0),int(CH[1]+np.sin(an)*a0)),(int(CH[0]+np.cos(an)*a1),int(CH[1]+np.sin(an)*a1)),(255,250,235),max(1,int(11*(1-p))),cv2.LINE_AA)
-    z=ek(t,((0,.98),(1.4,1.0),(2.1,1.03),(2.8,1.03),(3.7,1.08))); cx=ek(t,((0,850),(1.3,860),(2.2,862),(2.6,825),(2.8,750),(3.7,830))); cy=ek(t,((0,1480),(1.35,1440),(2.05,1180),(2.3,1220),(2.7,1480),(3.7,1540))); k=0
+    z=ek(t,((0,.98),(1.4,1.0),(2.1,1.03),(2.8,1.03),(3.7,1.08))); cx=ek(t,((0,850),(1.3,860),(2.2,892),(2.6,852),(2.8,750),(3.7,830))); cy=ek(t,((0,1480),(1.35,1440),(2.05,1180),(2.3,1220),(2.7,1480),(3.7,1540))); k=0
     for tt,am in ((tK,13),(tP,9),(2.49,8)):
         if t>=tt: k+=am*np.exp(-(t-tt)*13)*np.cos((t-tt)*88)
     s=.75*z; cx=np.clip(cx+OX0-100,540/s,1640-540/s); cy=np.clip(cy,960/s,2560-960/s); A=np.float32([[s,0,540-cx*s+k*.5],[0,s,960-cy*s+k]]); return cv2.warpAffine(F,A,(W,H),flags=cv2.INTER_AREA if s<.8 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)

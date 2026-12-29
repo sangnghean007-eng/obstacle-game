@@ -1,6 +1,6 @@
 import sys; from mk3 import *
 def cua(i,ai,w,dy=0,dx=0):
-    t=i/30; P,p=dict(ron=(lambda t:ron_at(t),1.),koul=(lambda t:tai(PK,t),1.),dong=(lambda t:tai(PD_,t),PD),bou=(lambda t:tai(PB,t)+[-175*float(ss(1.95,2.42,t)),0],PG))[ai]; O=P(t)+np.array([troi(t,p)+(290 if ai=='dong' and t>3.3 else 0),0.]); z=ek(t,((0,.98),(1.4,1.0),(2.1,1.03),(2.8,1.03),(3.7,1.08))); cx=ek(t,((0,850),(1.3,860),(2.2,862),(2.6,825),(2.8,750),(3.7,830)))+OX0-100; cy=ek(t,((0,1480),(1.35,1440),(2.05,1180),(2.3,1220),(2.7,1480),(3.7,1540))); s=.75*z; cx=np.clip(cx,540/s,1640-540/s); cy=np.clip(cy,960/s,2560-960/s); h=w//2; return int(np.clip(540+(O[0]-cx)*s+dx,h,1080-h)),int(np.clip(960+(O[1]-cy)*s+dy,h,1920-h))
+    t=i/30; P,p=dict(ron=(lambda t:ron_at(t),1.),koul=(lambda t:tai(PK,t),1.),dong=(lambda t:tai(PD_,t),PD),bou=(lambda t:tai(PB,t)+[-175*float(ss(1.95,2.42,t)),0],PG))[ai]; O=P(t)+np.array([troi(t,p)+(290 if ai=='dong' and t>3.3 else 0),0.]); z=ek(t,((0,.98),(1.4,1.0),(2.1,1.03),(2.8,1.03),(3.7,1.08))); cx=ek(t,((0,850),(1.3,860),(2.2,892),(2.6,852),(2.8,750),(3.7,830)))+OX0-100; cy=ek(t,((0,1480),(1.35,1440),(2.05,1180),(2.3,1220),(2.7,1480),(3.7,1540))); s=.75*z; cx=np.clip(cx,540/s,1640-540/s); cy=np.clip(cy,960/s,2560-960/s); h=w//2; return int(np.clip(540+(O[0]-cx)*s+dx,h,1080-h)),int(np.clip(960+(O[1]-cy)*s+dy,h,1920-h))
 def tam(ra,V,cot=4,co=480):
     with Pool(4) as p: Q=p.map(anh,[v[1] for v in V])
     a=[]

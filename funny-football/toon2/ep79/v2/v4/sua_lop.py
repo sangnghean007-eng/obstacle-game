@@ -36,9 +36,10 @@ def sua(n,im,a,o,font):
         x0,x1,y0,y1=X(722),X(775),Y(880),Y(1138); c=im[y0:y1,x0:x1]; h=_hsv(c); m=((h[...,1]<95)&(h[...,2]>105)).astype('u1')*255; im[y0:y1,x0:x1]=cv2.inpaint(np.clip(c,0,255).astype('u1'),cv2.dilate(m,np.ones((5,5),'u1')),4,cv2.INPAINT_TELEA)
     if n=='K1':
         bang(im,a,o,[(256,436),(303,500)],[(212,470),(268,552)])
-        m=poly(im,o,[(452,142),(472,132),(494,131),(510,139),(515,150),(504,163),(480,158)],1.); a=np.maximum(a,m); im[cv2.dilate((m>.02).astype('u1'),np.ones((5,5),'u1'))>0]=(13,11,11); R=np.random.default_rng(5); toc=(im.max(2)<62)&(a>.8)
-        for i in range(46):                                              # vệt sáng ngắn trên tóc như các hình khác
-            u,v=R.random(),R.random()**1.3; p=np.array([505-150*u,140+v*62+95*u*u]); d=np.array([-1.,.18+1.0*u]); d/=np.hypot(*d); l_=9+R.random()*17; q=np.stack([p,p+d*l_*.5+[0,-1.5],p+d*l_]); m=np.zeros(im.shape[:2],'f4'); cv2.polylines(m,[np.int32((q-o)*8)],False,1.,int(2+R.random()*2.5),cv2.LINE_AA,3); tron_(im,cv2.GaussianBlur(m,(0,0),.8)*(.55-.3*v)*toc,(112,108,104))
+        import ch                                                          # tóc: lấy đúng mái tóc đã vẽ ở hình móc bóng (K6), uốn theo đầu này
+        im=np.clip(im,0,255).astype('u1'); b,ab,ob=ch.lop('K6'); p0,p1=np.array([486,545.])-ob,np.array([278,672.])-ob; q0,q1=np.array([516,146.])-o,np.array([342,246.])-o; pe=lambda a,b:a+np.array([-(b-a)[1],(b-a)[0]]); M=cv2.getAffineTransform(np.float32([p0,p1,pe(p0,p1)]),np.float32([q0,q1,pe(q0,q1)])); q=np.zeros(ab.shape,'f4'); cv2.fillPoly(q,[np.int32([((x-ob[0])*8,(y-ob[1])*8) for x,y in((262,700),(255,630),(300,580),(400,510),(460,490),(500,500),(500,560),(478,566),(440,572),(424,584),(405,602),(370,612),(340,622),(318,650),(306,690),(300,735))])],1.,cv2.LINE_AA,3)
+        q=cv2.GaussianBlur(q,(0,0),2.5)*ab; hw=(im.shape[1],im.shape[0]); B_=cv2.warpAffine(np.dstack([b.astype('f4')*q[...,None],q]),M,hw,flags=cv2.INTER_AREA); Y_,X_=np.mgrid[0:hw[1],0:hw[0]]; X_=X_+o[0]; Y_=Y_+o[1]; cu=((im.max(2)<120)&(Y_<205)&(X_<520)).astype('f4')*0
+        im=(im*(1-B_[...,3:])+B_[...,:3]); a=np.maximum(a,B_[...,3])
     if n=='K5': bang(im,a,o,[(1030,1176),(1106,1226)],[(994,1230),(1070,1282)])
     if n in('K5','K7'):
         w=cv2.GaussianBlur(da_(im)*(a>.5),(0,0),1.5); l=lab(im); k=(da_(im)*(a>.9))>0; T=DA; mu=np.median(l[k],0); l[...,1]+=T[1]-mu[1]; l[...,2]+=T[2]-mu[2]; l[...,0]+=(T[0]-mu[0])*.6; q=cv2.cvtColor(l,cv2.COLOR_LAB2BGR)*255; im+=(q-im)*w[...,None]
