@@ -12,7 +12,7 @@ def say(name, words, k=1., gap=.10, keep=.07, tempo=1.27, y=265, size=150, hold=
     else: W = [[w, round(.04 + d * .85 * i / max(1, len(words)), 2)] for i, w in enumerate(words)]
     T[name] = [round(t, 2), round(t + d, 2)] + [round(t + s, 2) for _, s in W]; CAP.append(dict(who='narrator', scene='h', at=round(t, 2), a=0, b=round(d, 2), words=W, y=y, size=size, hold=hold)); t += d + gap
 mark = lambda k, d=0.: T.__setitem__(k, [round(t + d, 2)])
-say('who', ["WHO'S", '*BETTER?', '\nMAN', 'UNITED...', '\nOR', '*SUNDERLAND?'], y=205, size=135, gap=.05, show=[0, .1, .35, .5, .72, .85])
+say('who', ['WHO', 'DO', '*YOU', 'THINK', '\nIS', '*BETTER?'], y=215, size=135, gap=0.); say('who2', ['MAN', 'UNITED...', '\nOR', '*SUNDERLAND?'], y=215, size=135, gap=.05)
 mark('r1'); say('go', ['*GOALS!'], size=200, gap=.04); say('gon', ['TWENTY-THREE...', '\nTO', 'SIXTEEN.'], size=140, gap=.04); say('gow', ['*UNITED!'], size=200, gap=.10)
 mark('r2'); say('let', ['GOALS', '*LET', '*IN?'], size=180, gap=.12); say('len', ['*THIRTY-FIVE!'], size=170, gap=.05); mark('r2b'); say('ltw', ['SUNDERLAND,', '\nTWENTY-FIVE.'], size=150, gap=.05); say('one', ['ONE', '*ALL.'], size=190, gap=.12)
 mark('r3'); say('cl', ['CLEAN', 'SHEETS!'], size=180, gap=.04); say('six', ['SUNDERLAND,', '*SIX!'], size=165, gap=.12); mark('r3b'); say('uone', ['UNITED...', '*ONE.'], size=180, gap=.05); say('sun', ['AND', 'IT', 'TOOK', 'TILL', '\n*SUNDAY!'], size=155, gap=.12)
