@@ -5,15 +5,21 @@ S0=.88; PPM=756*S0; GY=2180; FT=30; n0=115                                # đi�
 D={k:Do(*a) for k,a in dict(chay=('Running_4',250,True),moc=('Scissor_Kick',250),lui=('Run_Backward_3',110,True),xo=('Reaction',110),gon=('Goalkeeper_Idle_2',0,True),buoc=('Goalkeeper_Sidestep_2',0),di=('Walking',12,True),buon=('Agony',0)).items()}
 KF=25; fm=lambda t:KF+(t-tK)*30.                                         # cú móc: khung đo 25 là lúc chạm bóng, đúng nhịp thật
 T_R,T_C=1.34,1.56                                                        # hết chạy, bắt đầu theo cú móc
+def gap_dui(g):
+    """lúc tiếp đất: đùi không gập sát ngực quá mức hình vẽ cho phép (ước chừng), để luôn thấy hai ống quần; hướng ống chân giữ như đo"""
+    g=dict(g); a=np.arctan2(g['than'][1],g['than'][0])
+    for s,m in(('P',80.),('T',106.)):
+        v=g[s+'dui']; l=np.hypot(*v); r=(np.degrees(np.arctan2(v[1],v[0])-a)+180)%360-180; r=np.deg2rad(m+5*np.log1p(np.exp((r-m)/5)) if r>-60 else r)+a; g[s+'dui']=np.array([np.cos(r),np.sin(r)])*l
+    return g
 def g_ron(t):
     if t<T_R: g=D['chay'].at(3+t*30); d=D['chay'].day
     elif t<T_C: w=float(ss(T_R,T_C,t)); g=tron(D['chay'].at(3+T_R*30+(t-T_R)*14),D['moc'].at(fm(t)),w)
     else: g=D['moc'].at(fm(t))
-    return g
+    return gap_dui(g) if t>tK else g
 def bo_ron(t):
     f=fm(t)
     if t<T_C or f<17.6: return 'chay',1.
-    return ('moc',.82) if f<31.5 else ('roi',.93)
+    return 'moc',.82
 def bu_ron(n,f):
     if n=='moc': return dict(Ttay=float(np.interp(f,[17,24,28],[-28,-22,0])),Tkhuyu=float(np.interp(f,[17,24,28],[-45,-35,0])))
     if n=='roi': return dict(than=float(np.interp(f,[31.5,36,41],[8,26,30])),Tdui=float(np.interp(f,[33,41],[0,18])),Pdui=float(np.interp(f,[33,41],[0,10])))
@@ -53,6 +59,7 @@ def _noi():
     i0=int(np.ceil((tK+(18-KF)/30)*30)); d=PR[i0-1,1]+(PR[i0-1,1]-PR[i0-2,1])-PR[i0,1]
     for i in range(i0,NR): PR[i,1]+=d*max(0,1-(i-i0)/16)
 _noi()
+for i in range(NR): PR[i,1]-=78*float(ss(30.5,36.5,fm(i/30)))      # lưng nằm trên cỏ, không lún
 iK=round(tK*30); PR[:,0]+=640+OX0-PR[iK,0]
 def ron_at(t): x=np.clip(t*30,0,NR-1.001); i=int(x); w=x-i; return PR[i]*(1-w)+PR[i+1]*w
 def khop_ron(t):
