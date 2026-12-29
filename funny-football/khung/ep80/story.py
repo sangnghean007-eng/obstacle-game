@@ -60,46 +60,48 @@ mark('btn'); t += .10; mark('press'); say('same', 45.3, 47.9, [('NEW', 45.36), (
 mark('ask'); say('ask', 47.95, 51.0, [('SO...', 48.0), ('WOULD', 48.96), ('*YOU', 49.36), ('\nTAKE', 49.68), ('*SIXTH', 50.0), ('NOW?', 50.48)], 1.1, 0, y=290, size=165, hold=.3); t += .35; mark('loop'); t += .42; END = t; T['end'] = [round(END, 2)]
 json.dump(T, open(f'{H}/story.json', 'w')); open(f'{H}/story.js', 'w').write('// written by story.py: when everything is said and done, in film seconds\nconst MATCH = ' + json.dumps(MT) + ', ST = ' + json.dumps(T) + ';\n'); json.dump(CAP, open(f'{H}/say.json', 'w'), indent=0, ensure_ascii=False)
 # ---------------------------------------------------------------- the sound round the voice: no music under words, only places and things
+_th = thump
+def thump(f, d): return norm(bp(nz(.07), 180, 900) * np.exp(-t_(.07) * 55)) * .75 if f < 100 else _th(f, d)
 M = np.zeros((int(R * END), 2)); g_ = lambda k, i=0: T[k][i]
 def bed(a, b, br, k): add(M, fade(crowd(b - a, br), .10, .20), a, k); add(M, fade(crowd(b - a, br), .10, .20), a, k * .5, -.6)
 def bell(f, d=.5): x = t_(d); return norm(np.sin(6.283 * f * x) * np.exp(-x * 7) + .35 * np.sin(6.283 * f * 2.76 * x) * np.exp(-x * 13))
 def wind(d): x = nz(d); s = np.linspace(0, 1, len(x)); return norm(bp(x, 250, 700) * (.6 + .4 * np.sin(6.283 * 1.1 * s * d)) + .3 * bp(nz(d), 900, 1500))
-def rainy(d): return norm(bp(nz(d), 1200, 8000) + .5 * bp(nz(d), 300, 900))
+def rainy(d): x = nz(d); return norm(bp(x, 1200, 8000) + 1.2 * bp(x * (np.random.rand(len(x)) > .9985) * 9, 1500, 9000))
 def flap(): return norm(bp(nz(.12), 800, 6000) * np.exp(-t_(.12) * 30)) 
 def clack(): return norm(thump(210, .08)[:int(.08 * R)] + .7 * bp(nz(.08), 1500, 6000)[:int(.08 * R)] * np.exp(-t_(.08) * 60))
 def boot(h, k=1): add(M, thump(62, .4), h, 1.0 * k); add(M, thump(170, .08), h, .8 * k); add(M, bp(nz(.04), 600, 6000), h, .20 * k); add(M, whoosh(.35, 1800, 500), h + .02, .30 * k)
 def net(h, k=1): add(M, swish(.45), h, .55 * k); add(M, thump(90, .2), h, .3 * k)
 def ping(): x = t_(.9); return norm(np.sin(6.283 * 1180 * x) * np.exp(-x * 6) + .6 * np.sin(6.283 * 2710 * x) * np.exp(-x * 9) + .4 * np.sin(6.283 * 4380 * x) * np.exp(-x * 14))
-def heart(a, b, step=.62, k=.6):
+def tick(k=1): return norm(bp(nz(.03), 2500, 9000) * np.exp(-t_(.03) * 160)) * k
+def heart(a, b, step=.62, k=.6):                                          # the frozen moment: a stadium clock (a heartbeat is heard as music and stops Instagram's translation)
     s = a
-    while s < b: add(M, thump(50, .3), s, k); add(M, thump(46, .3), s + .17, k * .8); s += step
+    while s < b: add(M, tick(), s, k * .30); s += step * 2
 def boom(at, k=1, pan=0): add(M, whoosh(.45, 500, 2600), at - .45, .22 * k, pan); add(M, thump(48, .5), at, .8 * k, pan); add(M, norm(bp(nz(.9), 900, 7000) * np.exp(-t_(.9) * 5) * (nz(.9) > 1.2)), at + .03, .35 * k, pan)
-hum = lambda d: norm(np.sin(6.283 * 50 * t_(d)) + .5 * np.sin(6.283 * 100 * t_(d)) + .25 * bp(nz(d), 90, 300))
+hum = lambda d: norm(bp(nz(d), 150, 700) * (.8 + .2 * np.sin(6.283 * 7 * t_(d))))
 ding = lambda f=1320: norm(bell(f, 1.0) + .8 * np.concatenate([np.zeros(int(.16 * R)), bell(f * .8, 1.0)])[:R])
 boot(.03, 1.1); bed(0, .5, .8, .5); add(M, whoosh(.5, 2600, 200), .12, .4); heart(.7, g_('amo') - .2)
 add(M, flap(), g_('amo') - .02, .6); add(M, fade(wind(g_('car') - g_('amo')), .1, .1), g_('amo'), .13); add(M, flap(), g_('mon'), 1.0); add(M, thump(60, .4), g_('mon') + .04, .8); add(M, thump(46, .6), g_('mon', 1) - .35, .5)
 bed(g_('car') - .05, g_('con'), .9, .20); add(M, take('cheer_crowd')[:int(1.0 * R)], g_('third') - .02, .55)
 for q in (g_('beat', 2), g_('beat', 4), g_('beat', 5)): add(M, clack(), q, .9); add(M, thump(70, .2), q, .5)
 add(M, norm(bp(nz(.5), 2500, 7000) * np.abs(np.sin(6.283 * 5 * t_(.5)))), g_('two') + .25, .14)                                       # the pen
-add(M, bell(1568, .9), g_('champ', 3), .16)
-add(M, thump(40, .9), g_('hul'), 1.0); add(M, fade(rainy(g_('poc') - g_('hul')), .05, .1), g_('hul'), .14); add(M, take('ooh_crowd')[:int(1.2 * R)], g_('hul') + .1, .4)
+add(M, flap(), g_('champ', 3), .4)
+add(M, thump(40, .9), g_('hul'), 1.0); add(M, fade(rainy(g_('poc') - g_('hul')), .05, .1), g_('hul'), .035); add(M, take('ooh_crowd')[:int(1.2 * R)], g_('hul') + .1, .3)
 for q in (g_('ten'), g_('ten', 5)): add(M, clack(), q, 1.0); add(M, thump(60, .3), q, .6)
-add(M, steps(.7, 3.2), g_('bye') - .30, .35)
-bed(g_('poc'), g_('four'), .5, .16)
+add(M, steps(.7, 3.2), g_('bye') - .30, .08)
+bed(g_('poc'), g_('four'), .5, .08)
 for q in (g_('four'), g_('twice')): add(M, clack(), q, 1.0); add(M, thump(52, .4), q, .9); add(M, take('ooh_crowd')[:int(.8 * R)], q + .05, .35)
-add(M, bell(1047, 1.3), g_('xms') + .02, .20); add(M, bell(1319, 1.3), g_('xms') + .16, .14); add(M, thump(40, .8), g_('xmas', 5), 1.1); add(M, clack(), g_('xmas', 5), .9)
+add(M, thump(40, .8), g_('xmas', 5), 1.1); add(M, clack(), g_('xmas', 5), .9)
 add(M, whoosh(.4, 400, 2600), g_('froz') - .36, .4); heart(g_('froz') + .1, g_('go'), .56, .7)
 h = g_('hit')
 if BR == 'win': net(h, 1.1); add(M, take('cheer_crowd')[:int(2.8 * R)], h, .95); bed(h, g_('lift') - .1, 1., .5)
 elif BR == 'draw': add(M, ping(), h, .8, -.3); add(M, take('ooh_crowd')[:int(1.6 * R)], h + .05, .8); bed(h, g_('lift') - .1, .5, .25)
 else: add(M, thump(110, .2), h, .9); add(M, take('ooh_crowd')[:int(1.2 * R)], h + .05, .6); boot(g_('two2', 7) - .3, 1); net(g_('two2', 7)); bed(g_('two2', 7), g_('lift') - .1, .8, .18)
-add(M, fade(hum(g_('stop') - g_('lift')), .05, .05), g_('lift'), .14)
-for i, (q, n) in enumerate(F): add(M, ding(880 * 1.12 ** (i if BR != 'loss' else -i)), q, .22); add(M, thump(70, .2), q, .5)
+for i, (q, n) in enumerate(F): add(M, clack(), q, .55); add(M, tick(), q + .35, .15)
 if BR != 'loss':
-    for i in range(4 if BR == 'win' else 1): boom(g_('stop') + .06 + i * .32, .9 if BR == 'win' else .35, (-1) ** i * .5)
-bed(g_('stop'), g_('btn'), .9, .25 if BR != 'loss' else .06)
-add(M, clack(), g_('press'), 1.1); add(M, thump(56, .5), g_('press'), 1.0); add(M, fade(np.sin(np.cumsum(6.283 * (900 * np.exp(-t_(.4) * 6) + 60) / R)), .003, .05), g_('press') + .04, .2)
-for i in range(8): add(M, bell(660 + 60 * i, .1), g_('same') + .3 + i * .07, .10)
+    for i in range(4 if BR == 'win' else 1): boom(g_('stop') + .06 + i * .32, .55 if BR == 'win' else .3, (-1) ** i * .5)
+bed(g_('stop'), g_('btn'), .9, .16 if BR != 'loss' else .06)
+add(M, clack(), g_('press'), 1.1); add(M, thump(56, .5), g_('press'), 1.0); add(M, whoosh(.4, 2200, 300), g_('press') + .04, .2)
+for i in range(8): add(M, tick(), g_('same') + .3 + i * .07, .22)
 add(M, clack(), g_('same', 5), 1.0); add(M, thump(48, .5), g_('same', 5), .8)
 add(M, thump(50, .5), g_('ask'), .8); add(M, fade(wind(1.6), .1, .3), g_('ask'), .08, -.7); [boom(g_('ask') + .6 + i * .55, .3, .7) for i in range(3)]; add(M, whoosh(.40, 300, 1700), END - .42, .35)
 finish(out, M, S, [(0, 0), (g_('amo'), -1), (g_('mon'), -3), (g_('car'), 0), (g_('con'), -3), (g_('hul'), -1), (g_('poc'), -1), (g_('xms'), -4), (g_('froz'), -3), (h - .02, -3), (h, 0), (g_('lift'), -1), (g_('stop'), 0), (g_('btn'), -3), (g_('ask'), -1), (END, 0)]); print(round(END, 2), json.dumps(T))
