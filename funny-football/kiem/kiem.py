@@ -6,10 +6,11 @@ film.json (every key optional, but without "cover" and "script" those two checks
   script   every spoken word in order, as one text
            its first sentence must be a question put to the viewer, heard within the first second, with words on screen (MO-DAU)
   bang     path of the ticked list of the owner's demands (bang.py makes it)
+  nguon    path of the table that says where every figure's movement comes from (nguon.py makes it)
   allow    [[from, to, "GIAT", "reason"], ...]   a fault looked at and accepted on purpose; it is still printed, with its reason
 """
 import sys,os,json,subprocess,tempfile,re,difflib,argparse,time
-import numpy as np, cv2, bang
+import numpy as np, cv2, bang, nguon
 from multiprocessing import Pool
 MODELS=os.environ.get('KIEM_MODELS',os.path.expanduser('~/.cache/kiem'))
 W,H=270,480; TOP=0
@@ -187,13 +188,14 @@ def opening(script,heard,R,fps):
     return out
 
 # ---------- everything together
-def check(film,data=None,sheet=None):
+def check(film,data=None,sheet=None,thu=False):
     t0=time.time(); base=os.path.dirname(os.path.abspath(data)) if data else ''; K=json.load(open(data)) if data else {}; F=[]; add=lambda *a:F.append(a)
     snd=subprocess.Popen([sys.executable,os.path.abspath(__file__),'--sound',film],stdin=-1,stdout=-1); snd.stdin.write((K.get('script') or '').encode()); snd.stdin.close(); p,fps,n,raw,R=look(film); T=n/fps
     A=np.memmap(raw,'u1','r',shape=(n,H,W,3))
     try:
         if (p['width'],p['height'])!=(1080,1920): add('LOI','CO-HINH',0,0,f"{p['width']}x{p['height']}, cần 1080x1920")
         cuts,J,Q=jumps(R,A,fps,K.get('cuts'))
+        dg=subprocess.Popen([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'dang.py'),film,json.dumps([c/fps for c in cuts if c]),'--json'],stdout=-1)
         for i,e,_ in J: add('LOI' if e>=17 else 'NHAC','GIAT',i/fps,i/fps,f'nhân vật nhảy dáng trong 1 khung (mức {e:.0f})')
         for i,_ in Q: add('NHAC','GIAT',i/fps,i/fps,'cắt nhưng khung cảnh gần như cũ: cố ý cắt, hay bị giật?')
         for a,b,k,v in stiff(R,raw,n,fps,cuts): add('LOI' if k=='face' and b-a>=2 else 'NHAC','DO',a,b,f'nhân vật đơ, chỉ trôi cả khối (mức {v:.0f})' if k=='face' else 'cả khung hình gần như đứng yên')
@@ -245,24 +247,31 @@ def check(film,data=None,sheet=None):
                 need=max(1,round(.1*fps)-1); same=0
                 while same<min(n,3*need) and cv2.absdiff(np.array(A[same]),c).mean()<9: same+=1
                 if same<need: add('LOI','BIA',0,.1,f'0,1 giây đầu không phải ảnh bìa (chỉ khớp {same}/{need} khung)')
-        else: add('CHUA','BIA',0,0,'chưa kiểm: film.json không ghi "cover"')
+        elif not thu: add('CHUA','BIA',0,0,'chưa kiểm: film.json không ghi "cover"')
+        z=dg.stdout.read()
+        if dg.wait(): raise RuntimeError('phần kiểm dáng người bị lỗi')
+        D,vet=json.loads(z); F+=[tuple(q) for q in D]
+        if K.get('nguon'):
+            for l,a,b,why in nguon.soat(film,os.path.join(base,K['nguon']),T,vet): add(l,'NGUON',a,b,why)
+        else: add('CHUA','NGUON',0,0,'chưa có bảng nguồn chuyển động: film.json không ghi "nguon"')
         z=snd.stdout.read()
         if snd.wait(): raise RuntimeError('phần kiểm tiếng bị lỗi')
         s,info=json.loads(z); F+=s; heard=info.pop('words',[])
-        if K.get('script'):
+        if K.get('script') and not thu:
             for t,why in opening(K['script'],heard,R,fps): add('LOI','MO-DAU',t,t,why)
         if K.get('bang'):
             for t,why in bang.soat(film,os.path.join(base,K['bang']),T): add('LOI','BANG',t,t,why)
-        else: add('CHUA','BANG',0,0,'chưa đánh dấu các yêu cầu của chủ kênh: film.json không ghi "bang"')
-        if not K.get('script'): add('CHUA','LOI-DOC',0,0,'chưa so với kịch bản: film.json không ghi "script"')
+        elif not thu: add('CHUA','BANG',0,0,'chưa đánh dấu các yêu cầu của chủ kênh: film.json không ghi "bang"')
+        if not K.get('script') and not thu: add('CHUA','LOI-DOC',0,0,'chưa so với kịch bản: film.json không ghi "script"')
         out=[]
         for lv,k,a,b,why in F:
-            z=next((q for q in K.get('allow',[]) if q[2]==k and k not in('MO-DAU','BANG') and q[0]-.02<=a and b<=q[1]+.02),None) if lv in('LOI','NHAC') else None
+            if thu and lv=='LOI' and k in('TIENG','LANG','CHU','LOI-DOC'): lv='NHAC'          # a trial scene may still be without sound or words
+            z=next((q for q in K.get('allow',[]) if q[2]==k and k not in('MO-DAU','BANG','NGUON') and q[0]-.02<=a and b<=q[1]+.02),None) if lv in('LOI','NHAC') else None
             out.append(dict(level='CHO-QUA' if z else lv,kind=k,start=round(a,2),end=round(b,2),why=why+(f' | cho qua: {z[3]}' if z else '')))
         out.sort(key=lambda q:({'LOI':0,'NHAC':1,'CHUA':2,'CHO-QUA':3}[q['level']],q['start']))
         if sheet:
             O=[]
-            for q in [q for q in out if q['level'] in('LOI','NHAC') and q['kind'] in('GIAT','DO','CHE-MAT','NGAN')][:40]:
+            for q in [q for q in out if q['level'] in('LOI','NHAC') and q['kind'] in('GIAT','DO','CHE-MAT','NGAN','TAI-CHO','GIU-DANG')][:40]:
                 i=min(n-1,round(q['start']*fps)); a,b=(i-1,i) if q['kind']=='GIAT' else (i,max(i,min(n-1,round(q['end']*fps)-1))) if q['kind']!='CHE-MAT' else (i,(i+min(n-1,round(q['end']*fps)))//2)
                 im=np.hstack([A[max(0,a)],A[b]]).copy(); cv2.rectangle(im,(0,455),(540,480),(0,0,0),-1); cv2.putText(im,f"{q['kind']} {q['start']:.2f} {q['level']}",(6,474),0,.6,(255,70,70) if q['level']=='LOI' else (255,220,0),2); im[:,-3:]=(255,0,0); O.append(cv2.resize(im,(250,222),interpolation=cv2.INTER_AREA))
             if O: O+=[O[0]*0]*(-len(O)%8); cv2.imwrite(sheet,np.vstack([np.hstack(O[i:i+8]) for i in range(0,len(O),8)])[...,::-1])
@@ -271,8 +280,8 @@ def check(film,data=None,sheet=None):
     return dict(film=os.path.basename(film),seconds=round(T,2),fps=round(fps,2),cuts=[round(c/fps,2) for c in cuts],sound=info,faults=out,took=round(time.time()-t0))
 if __name__=='__main__':
     if sys.argv[1:2]==['--sound']: print(json.dumps(sound(sys.argv[2],sys.stdin.read()))); sys.exit()
-    P=argparse.ArgumentParser(); P.add_argument('film'); P.add_argument('data',nargs='?'); P.add_argument('--sheet'); P.add_argument('--json'); a=P.parse_args()
-    try: cv2.setNumThreads(1); r=check(a.film,a.data,a.sheet)
+    P=argparse.ArgumentParser(); P.add_argument('film'); P.add_argument('data',nargs='?'); P.add_argument('--sheet'); P.add_argument('--json'); P.add_argument('--thu',action='store_true'); a=P.parse_args()
+    try: cv2.setNumThreads(1); r=check(a.film,a.data,a.sheet,a.thu)
     except Exception as e:
         import traceback; traceback.print_exc(); print('MAY KIEM HONG, phim CHUA duoc kiem:',e); sys.exit(2)
     if a.json: json.dump(r,open(a.json,'w'),ensure_ascii=False,indent=1)

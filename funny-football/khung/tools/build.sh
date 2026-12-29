@@ -25,12 +25,12 @@ if [ -f "$SAY" ]; then node "$T/words.js" check "$W/times.json" "$SAY" || stop "
 python3 sound.py "$W/times.json" "$W/sound.wav"
 G=$(ffmpeg -hide_banner -i "$W/sound.wav" -af ebur128 -f null - 2>&1 | awk '/I:/{v=$2} END{printf "%.1f", -14-v}'); echo "sound gain $G dB"
 ffmpeg -v error -y -framerate 30 -i "$W/all/%05d.jpg" -i "$W/sound.wav" "${WORDS[@]}" -filter_complex "$V" -map '[v]' -map 1:a -af "volume=${G}dB,alimiter=limit=0.84:level=false,aresample=48000" -c:v libx264 -crf 20 -maxrate 14M -bufsize 28M -preset slow -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -c:a aac -b:a 192k -movflags +faststart -t "$(awk "BEGIN{print $i/30}")" "$W/film.mp4"
-# the owner's demands are ticked on the finished film: python3 ../../kiem/bang.py $W/film.mp4 bang.json (in the episode folder), then build again
+# the owner's demands are ticked on the finished film: python3 ../../kiem/bang.py $W/film.mp4 bang.json and ../../kiem/nguon.py $W/film.mp4 nguon.json (in the episode folder), then build again
 # the film is looked at and listened to by ../../kiem; with a fault it stays in the work folder (faults meant on purpose: kiem.json in the episode folder, [[from, to, "GIAT", "reason"], ...])
 python3 - "$W" "$SAY" "$PWD" <<'P'
 import json,sys,os,re
 W,SAY,D=sys.argv[1:]; T=json.load(open(W+'/times.json')); q=json.load(open(SAY)) if os.path.exists(SAY) else []; q=sorted((x for x in q if x.get('words')),key=lambda x:T[x['scene']]['at']+x['at'])
-json.dump(dict(cover='cover1080.jpg' if os.path.exists(D+'/cover.jpg') else None,script=' '.join(re.sub(r'[*\n]','',w[0]) for x in q for w in x['words']),cuts=[t['at'] for t in T.values()],bang=D+'/bang.json' if os.path.exists(D+'/bang.json') else None,allow=json.load(open(D+'/kiem.json')) if os.path.exists(D+'/kiem.json') else []),open(W+'/film.json','w'),ensure_ascii=False)
+json.dump(dict(cover='cover1080.jpg' if os.path.exists(D+'/cover.jpg') else None,script=' '.join(re.sub(r'[*\n]','',w[0]) for x in q for w in x['words']),cuts=[t['at'] for t in T.values()],bang=D+'/bang.json' if os.path.exists(D+'/bang.json') else None,nguon=D+'/nguon.json' if os.path.exists(D+'/nguon.json') else None,allow=json.load(open(D+'/kiem.json')) if os.path.exists(D+'/kiem.json') else []),open(W+'/film.json','w'),ensure_ascii=False)
 P
 if [ -n "$NOGATE" ]; then cp "$W/film.mp4" "$O"; echo "NOGATE: a draft, not checked"; else bash "$T/../../kiem/xuat.sh" "$W/film.mp4" "$W/film.json" "$O"; fi
 ls -la "$O"

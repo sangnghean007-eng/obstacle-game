@@ -5,10 +5,14 @@ MUC mirrors /channel_private/must-have.md in the project memory: when a line is 
 import sys,os,json,re,hashlib
 MUC={'1':'0,1 giây đầu là ảnh bìa','2':'Lời dẫn dắt người xem: câu đầu là câu hỏi hỏi thẳng họ, có điều treo lại, có bất ngờ, không kể đều đều','3':'Chữ trên màn hình suốt phim, có cả câu hỏi',
 '4':'Mỗi nhân vật một giọng có cảm xúc, tiếng lúc to lúc nhỏ, không thì thầm, dồn tới cao trào','5':'Mọi cầu thủ đều cử động, không đơ, không nhòe, không giật; đã xem khung liên tiếp của mọi đoạn chạy',
-'6':'Áo quần đủ và đúng theo ảnh của chính trận đó: tên, số, logo, màu, giày, bóng, tóc','7':'Từng người đúng hướng, đúng hành động, đúng chân; không cụt đầu, không hỏng khớp, không vô ý nhìn ống kính',
+'6':'Áo quần đủ và đúng theo ảnh của chính trận đó: tên, số, logo, màu, giày, bóng, tóc','7':'Từng người đúng hướng, đúng hành động, đúng chân; không cụt đầu, không hỏng khớp, đủ hai tay đủ ngón, hai chân, hai giày, không tay lạ, không bị cỏ hay mép hình nuốt (đã phóng to và điểm từng người), không vô ý nhìn ống kính',
 '8':'Góc máy như trận thật, hợp khung dọc, thấy cả tình huống, đủ lâu để hiểu','9':'Sự kiện đã kiểm từ 2 nguồn, bám sát trận, kể kiểu châm biếm phóng đại','10':'Hơn tập trước ở ít nhất một điểm nêu tên',
 '11':'Không cảnh nào kém bản trước mà chủ kênh đã thích','12':'Không gì giãn như cao su; tay nắm thật vào thứ đang kéo','13':'Cuốn: khoảnh khắc lớn đến ngay giây đầu, cảnh nào cũng còn điều chờ trả lời',
-'14':'Chuyển động dựng từ video thật, mỗi người một kiểu, không lộ chỗ ghép','15':'Cơ thể cân đối ở MỌI người, cả người nhỏ phía xa: đùi, tay chân bên xa bằng bên gần; đã phóng to từng cảnh'}
+'14':'Chuyển động dựng từ video thật (bảng nguon.json đã điền trước khi dựng), mỗi người một kiểu, không lộ chỗ ghép; đã xem khung liên tiếp','15':'Cơ thể cân đối ở MỌI người, cả người nhỏ phía xa: đùi, tay chân bên xa bằng bên gần; đã phóng to từng cảnh',
+'16':'Instagram dịch được đa ngôn ngữ: một file dùng chung mọi nơi, không nhạc dưới lời, nhạc chỉ ở chỗ không ai nói; ghi số đo của tieng_ig.py',
+'17':'Người xem được đoán nhiều lần và có ít nhất một lần đoán sai; cú xoay chuyển là chuyện có thật trong hồ sơ trận. Ghi giây từng chỗ đoán và người xem mù đã đoán gì',
+'18':'Phim cho người lớn mê bóng đá, không giống phim con nít: trận thật dẫn chuyện, trò phóng đại trong CỐT TRUYỆN nhiều nhất một lần và thoáng qua, lời sắc và có ý mỉa. NHƯNG mặt và dáng luôn là biếm họa phóng đại, nhìn nhận ra ai và buồn cười; nghiêm túc như áp phích cũng trượt. Ghi người xem mù nói phim dành cho lứa tuổi nào và có gửi bạn bè không',
+'19':'Chất lượng: đã đặt khung hình cạnh phim Messi (ep73) và phim gần nhất, đẹp và cuốn hơn thấy rõ','20':'Đúng trận, đúng sự kiện: không bịa trò hình ảnh; chi tiết không có nguồn đã báo chủ kênh','21':'Người vẫn là biếm họa mức vừa, nhận ra ai, cho người lớn','22':'Không người nào thiếu gì, toàn thân: đầu, tai, đủ tay chân, giày chạm cỏ, tên, số, logo; đã phóng to TỪNG người ở TỪNG cảnh'}
 THIEU=re.compile(r'\b(thiếu|chưa|còn lỗi|sẽ (sửa|làm|thêm)|để sau|todo|tbd|missing|not yet|n/a)\b',re.I)
 def ma(film):
     h=hashlib.md5()
