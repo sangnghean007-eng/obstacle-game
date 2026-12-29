@@ -1,0 +1,1 @@
+AM_2: after prep80.py the painted ground line between the shoes is erased (x 128-200, y 918-960)
