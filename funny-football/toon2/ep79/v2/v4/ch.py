@@ -45,7 +45,8 @@ def bounou(F,t,x,y,s,g,lean,arm,cr,hd,nham=.05,sway=0.,bong=None,kieu=cv2.INTER_
     im,base,tay,o=_B; im=im.copy(); s0=1/1.6; U=lambda P:[(X*s0-120,Y*s0+1290) for X,Y in P]; c1=(478*s0-120+g*3.5,217*s0+1290); c2=(536*s0-120+g*3,217*s0+1290)
     mat(im,o,U([(455,212),(466,203),(482,202),(498,210)]),U([(455,220),(470,230),(486,230),(498,222)]),c1,5.2,nham,(70,115,170),6); mat(im,o,U([(520,209),(532,202),(544,203),(554,211)]),U([(520,222),(532,230),(544,229),(554,220)]),c2,5.0,nham,(70,115,170),6)
     if lat:
-        r=int(1540-o[1]); x_=int(177-o[0]); w_=min(x_,im.shape[1]-x_)-1; im[:r,x_-w_:x_+w_]=im[:r,x_-w_:x_+w_][:,::-1]; base=base.copy(); base[:r,x_-w_:x_+w_]=base[:r,x_-w_:x_+w_][:,::-1]
+        x_=300; w_=min(x_,im.shape[1]-x_)-1; m_=np.zeros(base.shape,'f4'); m_[:222]=1; cv2.fillPoly(m_,[np.int32([(256,215),(344,215),(342,238),(330,252),(318,268),(300,288),(282,268),(270,252),(258,238)])],1.,cv2.LINE_AA); m_=cv2.GaussianBlur(m_,(0,0),1.)[:,x_-w_:x_+w_]; f1=im[:,x_-w_:x_+w_]; b1=base[:,x_-w_:x_+w_]
+        nb=b1*(1-m_)+b1[:,::-1]*m_; ni=(f1*(b1*(1-m_))[...,None]+f1[:,::-1]*(b1[:,::-1]*m_)[...,None])/np.maximum(nb,1e-3)[...,None]; ni=np.where(nb[...,None]>.02,ni,f1); im=im.copy(); base=base.copy(); im[:,x_-w_:x_+w_]=np.clip(ni,0,255).astype('u1'); base[:,x_-w_:x_+w_]=nb
     def than(u,v):
         w=st(2010,1720,v); d=quay(u,v,(156,1990),lean,w); return d[0]-sway*w,d[1]-cr*w
     def dau(u,v):
