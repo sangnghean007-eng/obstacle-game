@@ -9,13 +9,16 @@ body>*{position:absolute}
 #co{left:0;right:0;top:1104px;bottom:0;background:repeating-linear-gradient(90deg,#2f8f3a 0 80px,#2a8034 80px 160px);border-top:9px solid #fff}
 #bang{left:-400px;right:-400px;top:1000px;height:104px;background:#ffd23f;border-top:8px solid #111;border-bottom:8px solid #111;color:#14161f;font-size:62px;line-height:90px;text-align:center;white-space:nowrap;letter-spacing:3px}
 #bang span{margin:0 29px}
-.n{filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+/* floodlight haze behind the two rows, so black hair stands out without any outline */
+#den{left:0;top:300px;width:2560px;height:800px;background:radial-gradient(520px 330px at 800px 440px,rgba(150,185,255,.8),rgba(110,150,250,.5) 50%,transparent),radial-gradient(520px 330px at 1770px 440px,rgba(150,185,255,.8),rgba(110,150,250,.5) 50%,transparent);mix-blend-mode:screen}
+.n{filter:drop-shadow(0 6px 9px rgba(4,8,30,.6))}
 svg{left:0;top:0}
 </style><body><div id=san></div><div id=tint></div><div id=rays></div><div id=mid></div>
+<div id=den></div>
 <div id=doi></div>
 <div id=bang></div><div id=co></div>
 <svg width=2560 height=1440 font-family=B text-anchor=middle stroke-linejoin=round paint-order=stroke>
-<g transform="translate(1276 657) rotate(-4)"><text x=5 y=8 font-size=150 fill=#111 stroke=#111 stroke-width=36>SOCCER</text><text font-size=160 fill=#ffd23f stroke=#111 stroke-width=25>SOCCER</text></g>
+<g transform="translate(1276 657) rotate(-4)"><text x=5 y=8 font-size=160 fill=#111 stroke=#111 stroke-width=36>SOCCER</text><text font-size=160 fill=#ffd23f stroke=#111 stroke-width=25>SOCCER</text></g>
 <g transform="translate(1290 812) rotate(-4)"><text x=5 y=8 font-size=190 fill=#111 stroke=#111 stroke-width=36>365</text><text font-size=190 fill=#fffaf0 stroke=#111 stroke-width=25>365</text></g>
 <g transform="translate(1280 886) rotate(-2)"><rect x=-192 y=-36 width=384 height=66 rx=12 fill=#c0281c stroke=#111 stroke-width=8 /><text y=15 font-size=48 fill=#fffaf0>NEW SHORT EVERY DAY</text></g></svg>
 <script>
