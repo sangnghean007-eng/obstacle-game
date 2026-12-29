@@ -1,7 +1,7 @@
 #!/bin/bash
 # The only door out:  xuat.sh <finished.mp4> <film.json> <where/it/goes.mp4>          a trial scene:  xuat.sh --thu <scene.mp4> <film.json> <where/it/goes.mp4>
 # Checks the film; copies it to its place only when there is no fault. A picture of the faults and the list are left beside the source file.
-# A trial needs only "nguon" in film.json (no cover, script or ticked list), but is watched the same way. Beside the exported file: <name>.da-kiem.json. No such file, or another "ma" in it: it did not come through here, do not send it.
+# A trial needs only "nguon" in film.json (no cover, script or ticked list), but is watched the same way. Beside the exported file: <name>.da-kiem.json. python3 bang.py --soi <file.mp4> says whether they belong together. If not, it did not come through here, do not send it.
 set -e; T=$(cd "$(dirname "$0")" && pwd); THU=; [ "$1" = --thu ] && { THU=--thu; shift; }; [ $# = 3 ] || { sed -n 2,4p "$0"; exit 2; }
 [ -s "${KIEM_MODELS:-$HOME/.cache/kiem}/yunet.onnx" ] && ls "${KIEM_MODELS:-$HOME/.cache/kiem}"/nguoi/rtmpose* >/dev/null 2>&1 && python3 -c 'import cv2,sherpa_onnx,onnxruntime' 2>/dev/null || bash "$T/cai.sh"
 python3 - "$2" $THU <<'P' || exit 1

@@ -1,8 +1,9 @@
 """The owner's standing demands, ticked one by one on the exact film.   python3 bang.py film.mp4 bang.json   writes an empty list to fill in
+   python3 bang.py --soi film.mp4   did this file come through xuat.sh?
 Every line needs "giay" (seconds in this film where it can be seen or heard) and "bang_chung" (what is there, in your own words, for this film).
 An empty line, a line that still says something is missing, a known fault, or a list made for another file stops the export.
 MUC mirrors /channel_private/must-have.md in the project memory: when a line is added there, add it here."""
-import sys,os,json,re,hashlib
+import sys,os,json,re,hashlib,subprocess
 MUC={'1':'0,1 giây đầu là ảnh bìa','2':'Lời dẫn dắt người xem: câu đầu là câu hỏi hỏi thẳng họ, có điều treo lại, có bất ngờ, không kể đều đều','3':'Chữ trên màn hình suốt phim, có cả câu hỏi',
 '4':'Mỗi nhân vật một giọng có cảm xúc, tiếng lúc to lúc nhỏ, không thì thầm, dồn tới cao trào','5':'Mọi cầu thủ đều cử động, không đơ, không nhòe, không giật; đã xem khung liên tiếp của mọi đoạn chạy',
 '6':'Áo quần đủ và đúng theo ảnh của chính trận đó: tên, số, logo, màu, giày, bóng, tóc','7':'Từng người đúng hướng, đúng hành động, đúng chân; không cụt đầu, không hỏng khớp, đủ hai tay đủ ngón, hai chân, hai giày, không tay lạ, không bị cỏ hay mép hình nuốt (đã phóng to và điểm từng người), không vô ý nhìn ống kính',
@@ -15,16 +16,27 @@ MUC={'1':'0,1 giây đầu là ảnh bìa','2':'Lời dẫn dắt người xem: 
 '19':'Chất lượng: đã đặt khung hình cạnh phim Messi (ep73) và phim gần nhất, đẹp và cuốn hơn thấy rõ','20':'Đúng trận, đúng sự kiện: không bịa trò hình ảnh; chi tiết không có nguồn đã báo chủ kênh','21':'Người vẫn là biếm họa mức vừa, nhận ra ai, cho người lớn','22':'Không người nào thiếu gì, toàn thân: đầu, tai, đủ tay chân, giày chạm cỏ, tên, số, logo; đã phóng to TỪNG người ở TỪNG cảnh'}
 THIEU=re.compile(r'\b(thiếu|chưa|còn lỗi|sẽ (sửa|làm|thêm)|để sau|todo|tbd|missing|not yet|n/a)\b',re.I)
 def ma(film):
+    """code of the picture and sound alone: the shared folder writes a C2PA mark into every mp4 it stores, which changes the file but not the film"""
+    return 'av:'+subprocess.run(['ffmpeg','-v','error','-i',film,'-map','0:v','-map','0:a?','-c','copy','-f','md5','-'],stdout=-1,check=True).stdout.decode().strip().split('=')[1]
+def khop(film,c):
+    """does this code belong to this film? Codes without "av:" are of the old kind, md5 of the whole file"""
+    c=str(c or '')
+    if c.startswith('av:'): return c==ma(film)
     h=hashlib.md5()
     with open(film,'rb') as f:
         for b in iter(lambda:f.read(1<<20),b''): h.update(b)
-    return h.hexdigest()
+    return c==h.hexdigest()
+def soi(film):
+    """did this file come through xuat.sh? -> (yes or no, why)"""
+    p=os.path.splitext(film)[0]+'.da-kiem.json'
+    if not os.path.exists(p): return False,'không có tờ '+os.path.basename(p)
+    k=json.load(open(p)); return (True,f"đã kiểm {k.get('luc')}"+(', đoạn thử' if k.get('doan_thu') else '')) if khop(film,k.get('ma')) else (False,'tờ da-kiem.json là của một bản khác')
 def soat(film,path,T):
     """-> list of (seconds, what is wrong)"""
     try: B=json.load(open(path)); D=B.get('muc',{})
     except Exception as e: return [(0,f'không đọc được bảng đánh dấu {path}: {e}')]
     out=[]; seen={}
-    if B.get('ma')!=ma(film): out.append((0,'bảng đánh dấu làm cho một file khác: xem lại từng dòng trên đúng bản này (python3 bang.py)'))
+    if not khop(film,B.get('ma')): out.append((0,'bảng đánh dấu làm cho một file khác: xem lại từng dòng trên đúng bản này (python3 bang.py)'))
     if B.get('loi_da_biet')!=[]: out.append((0,'"loi_da_biet" phải là danh sách rỗng []: sửa hết lỗi đã biết rồi mới xuất'))
     for k,ten in MUC.items():
         q=D.get(k) or {}; g=q.get('giay'); s=str(q.get('bang_chung') or '').strip(); no=lambda w:out.append((0,f'mục {k} ({ten}): {w}'))
@@ -36,6 +48,7 @@ def soat(film,path,T):
         seen[s.lower()]=k
     return out
 if __name__=='__main__':
+    if len(sys.argv)==3 and sys.argv[1]=='--soi': ok,w=soi(sys.argv[2]); print('ĐÚNG:' if ok else 'KHÔNG:',w); sys.exit(0 if ok else 1)
     if len(sys.argv)!=3: print(__doc__); sys.exit(2)
     f,o=sys.argv[1:]
     if os.path.exists(o): os.replace(o,o+'.cu'); print('bảng cũ giữ ở',o+'.cu')

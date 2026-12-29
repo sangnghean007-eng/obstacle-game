@@ -2,7 +2,7 @@
 
 Why: "Những vấn đề đang gặp phải sao không tìm cách giải quyết hay tạo ra cái gì để giải quyết" (owner, 28 Dec 2026). Lists of advice were forgotten; this refuses the export.
 0 credits, about 4 to 5 times the film's length on 4 cores (25 s film: 2 minutes).
-Every exported file, trial or final, gets <name>.da-kiem.json beside it. No such file, or its "ma" is not the md5 of the mp4: it did not come through here, do not send it.
+Every exported file, trial or final, gets <name>.da-kiem.json beside it. Check it with `python3 bang.py --soi film.mp4`: "KHÔNG" = it did not come through here, do not send it. The code covers picture and sound only, because the shared folder adds a C2PA mark to stored mp4 files; codes of the old kind (whole file) are still accepted.
 
 ```
 ./cai.sh                                      # once per container, ~1 min (free models from GitHub)

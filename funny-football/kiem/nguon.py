@@ -7,7 +7,7 @@
   chưa có nguồn         posed by hand: "ly_do" must say what was tried; it is printed for the reviewer
 A shot without people: "nguoi": [] and "khong_nguoi": "why"."""
 import sys,os,json,numpy as np
-from bang import ma
+from bang import ma,khop
 T_=os.path.dirname(os.path.abspath(__file__)); KHO=[os.path.join(T_,p) for p in('../kho/dokhop/that','../../kho/that')]
 def co():
     for p in KHO:
@@ -18,7 +18,7 @@ def soat(film,path,T,vet=None):
     try: B=json.load(open(path)); C=B['canh']
     except Exception as e: return [('LOI',0,0,f'không đọc được bảng chuyển động {path}: {e}')]
     out=[]; base=os.path.dirname(os.path.abspath(path)); K=co(); het=0.
-    if B.get('ma')!=ma(film): out.append(('LOI',0,0,'bảng chuyển động làm cho một file khác: xem lại trên đúng bản này rồi sửa "ma" (python3 nguon.py)'))
+    if not khop(film,B.get('ma')): out.append(('LOI',0,0,'bảng chuyển động làm cho một file khác: xem lại trên đúng bản này rồi sửa "ma" (python3 nguon.py)'))
     if not isinstance(C,list) or any(not all(type(c.get(k)) in(int,float) for k in('tu','den')) for c in C): return out+[('LOI',0,0,'mỗi cảnh cần "tu" và "den" là số giây')]
     for c in sorted(C,key=lambda c:c['tu']):
         a,b=c['tu'],c['den']; dung={}
