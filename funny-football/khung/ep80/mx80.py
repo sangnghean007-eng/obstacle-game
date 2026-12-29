@@ -8,6 +8,10 @@ out = {}
 for nm, src in (('dive', 'Goalkeeper_Diving_Save'),):
     J, X, Z, N = load(src, 0); r = lambda v: [round(float(q), 2) for q in v]; low = Z[:, [N[k] for k in N if not k.startswith('LeftHand') and not k.startswith('RightHand') or k in ('LeftHand', 'RightHand')]].min(1)
     out[nm] = dict(tr=r(np.degrees(np.unwrap(np.arctan2(-(J('Neck')[0] - J('Hips')[0]), J('Neck')[1] - J('Hips')[1])))), hx=r(X[:, 0] - X[0, 0]), hz=r(Z[:, 0]), low=r(low - low.min()), **{s[0] + k: r(ang(J, s + a, s + b)) for s in ('Left', 'Right') for k, a, b in (('T', 'UpLeg', 'Leg'), ('S', 'Leg', 'Foot'), ('U', 'Arm', 'ForeArm'), ('O', 'ForeArm', 'Hand'))})
+for nm, az in (('head', 45), ('head2', -45)):                       # the header: crouch 20-24, off the ground 27, top 34, landing 43
+    J, X, Z, N = load('Soccer_Header', az); r = lambda v: [round(float(q), 2) for q in v]; sg = 1 if az > 0 else -1; low = np.minimum(np.minimum(J('LeftToeBase')[1], J('RightToeBase')[1]), np.minimum(J('LeftFoot')[1], J('RightFoot')[1]) - .06)
+    out[nm] = dict(tr=r(sg * np.degrees(np.unwrap(np.arctan2(-(J('Neck')[0] - J('Hips')[0]), J('Neck')[1] - J('Hips')[1])))), hd=r(sg * np.degrees(np.unwrap(np.arctan2(-(J('HeadTop_End')[0] - J('Neck')[0]), J('HeadTop_End')[1] - J('Neck')[1])))), low=r(low - low.min()), hip=r(Z[:, 0]), **{(s[0] if sg > 0 else 'LR'[s == 'Left']) + k: r(sg * ang(J, s + a, s + b)) for s in ('Left', 'Right') for k, a, b in (('T', 'UpLeg', 'Leg'), ('S', 'Leg', 'Foot'), ('F', 'Foot', 'ToeBase'), ('U', 'Arm', 'ForeArm'), ('O', 'ForeArm', 'Hand'))})
+    print(nm, {k: v[8:60:4] for k, v in out[nm].items()})
 act = {}
 for nm, src in (('stop', 'Run_To_Stop'), ('stop2', 'Running_To_Stop')):
     J, X, Z, N = load(src, 90); n = len(X); C = np.zeros((n, 18)); C[:, 0] = np.degrees(np.arctan2(-(J('Neck')[0] - J('Hips')[0]), J('Neck')[1] - J('Hips')[1]))

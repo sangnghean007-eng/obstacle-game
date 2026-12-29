@@ -32,11 +32,13 @@ def kick(n, a):                                                  # from a frames
     M = load(n); w = M[:, I['RT']] + M[:, I['RS']]; p = int(np.argmax(np.gradient(w))); h = p + int(np.argmax(M[p:p + 20, I['RS']] > -8)); print(n, 'hit frame', h, 'highest thigh', M[h:h + 40, I['RT']].max().round(), 'shin', M[h:h + 40, I['RS']].max().round()); return quick(M[h - a:h + 110], a)
 def shot(run, a, kk, hit, name, tail=None, at=0):
     M, j = join(run, kk, a, bmax=34); h = j + hit
-    if tail is not None: M, _ = join(M[:h + at + 16], tail, h + at, bmax=40)
+    if tail is not None: M, _ = join(M[:h + at + 16], tail, h + at, bmax=70 if name == 'shotO' else 40)
     mark[name] = h; O[name] = M; print(name, len(M), 'hit', h)
 [kick(n, 54) for n in ('m10_01', 'm10_02', 'm10_03', 'm10_05', 'm10_06')]
 kA, hA = kick('m11_01', 54); kB, hB = kick('m10_05', 54); go = swing(load('nhip-roi-chay')[55:], -10); q8 = swing(load('quay-duoi')[60:], -12)
 shot(cyc(dv, 34, 69, 5), 70, kA, hA, 'shotA', np.vstack([go, cyc(q8, 5, 39, 1)[:0]]), 20)       # Rashford: dribble at 5 m/s, the kick of CMU 11_01, then off he goes (a broadcast start from a jog)
+_t = slow(cyc(d1, 36, 107, 2), .72); _t[:, 15] *= .72
+shot(cyc(dv, 34, 69, 5), 70, kA, hA, 'shotO', _t, 16)                            # the opening: the same kick, he lands and is at once in a measured full sprint, arms and knees included
 shot(cyc(bl, 2, 40, 5), 114, kB, hB, 'shotB')       # Isidor: 8 m/s, then the kick of CMU 10_05
 for nm, src in (('kC', 'm10_02'), ('kD', 'm10_01'), ('kE', 'm10_06')): O[nm], mark[nm] = kick(src, 54)
 O['drib'] = cyc(db, 29, 103, 3); O['run5'] = cyc(dv, 34, 69, 6); O['run6'] = cyc(d3, 40, 75, 6); O['run8'] = cyc(bl, 2, 40, 5)
