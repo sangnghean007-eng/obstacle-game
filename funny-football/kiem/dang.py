@@ -91,13 +91,13 @@ def vet(film,cuts=()):
     return out
 CHI=[(5,7),(7,9),(6,8),(8,10),(11,13),(13,15),(12,14),(14,16),(19,18),(18,17)]
 def do(v):
-    """one man, second by second: (start, bend = third largest swing of a limb in degrees, steps, how far he got and how much he grew, in body sizes per second, how much the grass at his feet slid)"""
+    """one man, second by second: (start, bend = third largest swing of a limb in degrees, steps (0 when his legs are not in the picture), how far he got and how much he grew, in body sizes per second, how much the grass at his feet slid)"""
     Z,t,S,hz=v['Z'],v['t'],v['S'],v['hz']; n=len(t); w=round(hz); m=np.median(S); C=[]
     for a,b in CHI: q=np.degrees(np.unwrap(np.arctan2(Z[:,b,1]-Z[:,a,1],Z[:,b,0]-Z[:,a,0]))); C.append([np.median(q[max(0,i-1):i+2]) for i in range(n)])
     C=np.array(C); hi=(Z[:,15,1]-Z[:,16,1])/S; out=[]
     for i in range(0,n-w+1,max(1,round(.17*hz))):
         q=C[:,i:i+w]; e=np.sort(np.percentile(q,90,axis=1)-np.percentile(q,10,axis=1)); l=hi[i:i+w]; s=np.sign(np.where(abs(l)>.03,l,0)); s=s[s!=0]
-        out.append((float(t[i]),float(e[-3]),int((np.diff(s)!=0).sum()) if np.ptp(l)>.25 else 0,float(np.hypot(*(v['X'][i+w-1]-v['X'][i]))/m),float(abs(np.polyfit(t[i:i+w],np.log(S[i:i+w]*v['g'][i:i+w]),1)[0])),float(np.nanmedian(np.r_[v['co'][i:i+w],np.nan if np.isfinite(v['co'][i:i+w]).any() else 0.]))))
+        out.append((float(t[i]),float(e[-3]),int((np.diff(s)!=0).sum()) if np.ptp(l)>.25 and np.median(Z[i:i+w,13:17,2],0).min()>.4 else 0,float(np.hypot(*(v['X'][i+w-1]-v['X'][i]))/m),float(abs(np.polyfit(t[i:i+w],np.log(S[i:i+w]*v['g'][i:i+w]),1)[0])),float(np.nanmedian(np.r_[v['co'][i:i+w],np.nan if np.isfinite(v['co'][i:i+w]).any() else 0.]))))
     return out
 def loi(film,cuts=(),in_=False):
     F=[]; V=[]

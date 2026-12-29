@@ -41,7 +41,7 @@ python3 nguon.py                         # the movements in the store, and what 
 One entry per shot (`tu`, `den` in seconds), one row per figure: `{"ten": "Koulibaly", "lam": "chạy về cản", "nguon": "that:duoi-ve-1", "ly_do": ""}`. Sources: `that:<name>` from the store, `npz:<file>` measured from real video, `toc` the sprint from published measurements, `mocap` recorded people, or `chưa có nguồn` with what was tried. How to measure a new one: kho/README.md, "Chuyển động lấy từ video thật".
 Owner, 29 Dec 2026, third time asked: "Bữa có cách lấy rồi còn gì", "Làm thì phải nhớ mà làm lại".
 `python3 dang.py film.mp4 --do` prints what was measured for every man, second by second.
-Measured 29 Dec 2026: al-hilal/moc-bong-ban5.mp4 is stopped (Ronaldo running on the spot 0.3-1.5 s, Koulibaly one pose 0.2-2.4 s); pha-ronaldo-ban-6.mp4 and the accepted Messi film pass.
+Measured 29 Dec 2026: al-hilal/moc-bong-ban5.mp4 is stopped (Ronaldo running on the spot 0.3-1.5 s, Koulibaly one pose 0.2-2.4 s); pha-ronaldo-ban-6.mp4 and the accepted Messi film pass. The wink film version 8 has no man running on the spot; its two first false alarms were face close-ups, so legs outside the picture are now ignored.
 
 ## The ticked list (bang)
 ```
