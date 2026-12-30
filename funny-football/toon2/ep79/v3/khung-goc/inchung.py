@@ -8,7 +8,9 @@ k5=cv2.imread('goc/K6-5.png')
 def trang(x,y,w,h):
     c=cv2.resize(k5[y-h//2:y+h//2,x-w//2:x+w//2],None,fx=8,fy=8,interpolation=cv2.INTER_CUBIC).astype(np.float32); c=cv2.GaussianBlur(c,(0,0),2.5); a=((c.min(2)-105)/70).clip(0,1); return np.dstack([np.full(c.shape,238,np.float32),a*255])
 _a=cv2.resize(k5[440:940,230:560],None,fx=2,fy=2,interpolation=4)[312:360,466:502].astype(np.float32); _a=cv2.resize(_a,None,fx=5,fy=5,interpolation=cv2.INTER_CUBIC); H=np.dstack([np.full(_a.shape,240,np.float32),((cv2.GaussianBlur(_a,(0,0),1.5).min(2)-100)/70).clip(0,1)*255]); PM=trang(408,611,30,22)
-_b=cv2.imread('/mnt/project-files/al-hilal/v8/bong_goc.png')[52:402,28:378].astype(np.float32); _m=np.zeros((350,350),np.float32); cv2.circle(_m,(175,175),173,255,-1,cv2.LINE_AA); BG=np.dstack([_b,_m])
+_b=cv2.imread('/tmp/v8/bong_sach.png',-1).astype(np.float32)   # bong Oceaunz, cung kieu voi canh moc bong
+_ys,_xs=np.where(_b[...,3]>128); _c=_b[_ys.min():_ys.max()+1,_xs.min():_xs.max()+1]; _c=cv2.resize(_c,(480,480),interpolation=cv2.INTER_CUBIC).clip(0,255); _c[...,:3]=(_c[...,:3]+.7*(_c[...,:3]-cv2.GaussianBlur(_c[...,:3],(0,0),3))).clip(0,255)
+_m=np.zeros((500,500),np.float32); cv2.circle(_m,(250,250),238,255,-1,cv2.LINE_AA); _v=np.zeros((500,500),np.float32); cv2.circle(_v,(250,250),233,1.,11,cv2.LINE_AA); BG=np.zeros((500,500,4),np.float32); BG[...,:3]=235; BG[10:490,10:490,:3]=_c[...,:3]*(_c[...,3:]/255)+30*(1-_c[...,3:]/255); BG[...,:3]=BG[...,:3]*(1-_v[...,None])+14*_v[...,None]; BG[...,3]=_m
 MAU={'vang':((18,120,110),(34,256,256)),'xanh':((98,90,50),(128,256,256)),'luc':((60,60,25),(95,256,256))}
 class Tam:
     def __init__(s,f):
