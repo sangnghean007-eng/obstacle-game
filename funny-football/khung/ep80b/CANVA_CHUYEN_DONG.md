@@ -22,3 +22,8 @@ Lời tả hành động đã hiệu quả:
 
 ## Lấy tệp, giới hạn, lỗi hay gặp
 Xem bộ nhớ dự án `/chuyen-dong-canva.md`.
+
+## Trước khi cho cử động (rút từ cảnh Hull, 30/12/2026)
+- In ĐỦ áo thật (cổ, sọc, logo, găng, giày) lên khung tĩnh, đối chiếu ảnh đúng trận; in lên clip đang chạy sẽ rách và trôi. Mẫu: `aolammens.py`.
+- Khung có bóng bay thì xóa bóng khỏi khung tĩnh (`xoabong.py`), vẽ bóng bằng code sau. Xóa bóng khỏi clip làm chân tay chắp vá.
+- Góc sau lưới phải ngược trái phải với góc trước: kiểm hướng bay của thủ môn.
