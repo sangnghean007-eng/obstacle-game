@@ -10,7 +10,7 @@ d(KF,199,438,74,0,V); d(HH,229,407,20,0,V); d(NK,170,409,18,0,V); d(AR,198,415,2
 s.tocsam([(45,436),(78,436),(78,458),(45,458)])
 # B Al-Hassan sut, may cao phia sau: bo vach 16,5m va cung tron vi bong dat o cham phat den
 co_(408,520,792,615,[(408,536),(792,536),(792,602),(408,602)]); co_(588,468,614,484)
-d(N('AL-HASSAN',XB),536,541,44,6,V); d(N('19',XB),537,564,28,6,V); d(N('SAVVY'),604,362,22,0,'den')
+d(N('ALHASSAN',XB),536,541,44,6,V); d(N('19',XB),537,564,28,6,V); d(N('SAVVY'),604,362,22,0,'den')
 cv2.ellipse(s.o,(int(678*K),int(751*K)),(int(23*K),int(6*K)),0,0,360,(214,226,222),-1,cv2.LINE_AA); z=s.vung(560,700,672,775); g=s.G[z]; hm=(cv2.inRange(cv2.cvtColor(g.astype(np.uint8),cv2.COLOR_BGR2HSV),(30,60,20),(85,256,256))==0).astype(np.float32); hm=cv2.GaussianBlur(hm,(0,0),.7)[...,None]; s.o[z]=s.o[z]*(1-hm)+g*hm
 d(BG,667,733,2*21.5)
 # D chan cham bong
