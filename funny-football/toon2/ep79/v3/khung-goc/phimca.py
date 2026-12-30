@@ -47,7 +47,7 @@ def S(ten,giay,cam=((0,1.02,540,960),(1,1.08,540,940)),tg=None,rung=(),sua=None,
         return may(o,z,x,y)
     f.N=N; f.ten=ten; return f
 def A(tep,chon=None,net=0):
-    a=np.load(tep,mmap_mode='r'); L=list(range(len(a))) if chon is None else chon
+    a=np.load(tep,mmap_mode='r'); L=list(range(len(a))) if chon is None else list(chon)
     f=(lambda k:muc(np.array(a[L[k]]),net).astype(np.float32)) if net else (lambda k:np.array(a[L[k]],np.float32)); f.N=len(L); f.ten=tep; return f
 def vang(o,k,n):          # the do thanh the vang (canh the thu nhat, thu hai)
     h=cv2.cvtColor(o,cv2.COLOR_BGR2HSV); m=((h[...,0]<15)|(h[...,0]>172))&(h[...,1]>165)&(h[...,2]>120); m[H*30//100:]=0; n_,l,s,_=cv2.connectedComponentsWithStats(m.astype(np.uint8)); 
