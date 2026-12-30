@@ -14,9 +14,9 @@ def luoi(o,t,gio=0):
     """luoi luc giac ngay truoc ong kinh, mo nhe, rung khi cot bi trung"""
     s=88; L=[]; S=1; m=np.zeros((H,W),np.float32); e=m.copy(); h=s*np.sqrt(3)
     def w(p): x,y=p; g=gio*np.exp(-np.hypot(x-880,y-900)/900); return (int((x+3*np.sin(y/190+t*2)+g*np.sin(y/90-t*50))*16),int((y+2*np.sin(x/170+t*1.7)+g*.7*np.sin(x/80-t*46))*16))
-    for i in range(-1,int(W/h)+2):
+    for i in range(-2,int(W/h)+2):
         for j in range(-1,int(H/(1.5*s))+2):
-            cx=i*h+(j%2)*h/2; cy=j*1.5*s; v=[(cx,cy-s),(cx+h/2,cy-s/2),(cx+h/2,cy+s/2),(cx,cy+s)]
+            cx=i*h+(j%2)*h/2+62; cy=j*1.5*s-10; v=[(cx,cy-s),(cx+h/2,cy-s/2),(cx+h/2,cy+s/2),(cx,cy+s)]
             for a,b in zip(v,v[1:]):
                 n=4; q=np.array([w((a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u)) for u in np.linspace(0,1,n)],np.int32); cv2.polylines(e,[q],False,1.,10,cv2.LINE_AA,4); cv2.polylines(m,[q],False,1.,6,cv2.LINE_AA,4)
     m=cv2.GaussianBlur(m,(0,0),1.8)[...,None]*.62; e=cv2.GaussianBlur(e,(0,0),2.2)[...,None]*.28; o=o*(1-e)+30*e; return o*(1-m)+np.array([238,240,242])*m

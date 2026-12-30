@@ -1,6 +1,6 @@
 import cv2,numpy as np,subprocess,sys
 L=lambda c:list(np.load(f'/tmp/v8/seg{c}.npy')); K=[cv2.imread(f'/tmp/v8/dc{i}.png') for i in range(7)]
-S=[('A',L('A')),('K',K),('B',L('B')),('E',L('E')),('D',L('D'))]; F=[f for _,s in S for f in s]
+S=[('A',L('A')),('K',K),('B',L('B')[:10]),('E',L('E')[2:]),('D',L('D'))]; F=[f for _,s in S for f in s]
 p=subprocess.Popen('ffmpeg -y -v error -f rawvideo -pix_fmt bgr24 -s 1080x1920 -r 30 -i - -c:v libx264 -crf 15 -pix_fmt yuv420p -movflags +faststart /tmp/v8/moc5-nhap.mp4'.split(),stdin=subprocess.PIPE)
 for f in F: p.stdin.write(f.tobytes())
 p.stdin.close(); p.wait(); r=[]
