@@ -43,7 +43,13 @@ def main():
     co(o,(357,574),(388,617),(422,574),12); co(o,(537,689),(552,713),(600,676),12)
     m=cv2.morphologyEx((o.max(2)<92).astype(np.uint8),cv2.MORPH_OPEN,np.ones((9,9),np.uint8)); m=cv2.GaussianBlur(cv2.erode(m,np.ones((3,3),np.uint8)).astype(np.float32),(0,0),.7)[...,None]; q=o.copy()
     for P in ([(313,945),(330,951),(347,949)],[(414,947),(430,952),(448,945)],[(462,1023),(479,1025),(500,1011)],[(516,1085),(537,1090),(563,1080)]):  # tất đen cổ đỏ viền trắng
-        P=np.array(P,float); ve(q,P+(0,5),(188,36,38),13); ve(q,P+(0,12),(235,232,228),2)
-    o[:]=o*(1-m)+q*m; C=o
-    for n,q in (('cuoi-1',A),('cuoi-3',B),('hlv-4',C)): cv2.imwrite(f'mau/{n}.jpg',cv2.cvtColor(q.clip(0,255).astype(np.uint8),cv2.COLOR_RGB2BGR),[1,95])
+        P=np.array(P,float); ve(q,P+(0,5),(188,36,38),13);
+    o[:]=o*(1-m)+q*m
+    ao(o,None,None,(349,647),0); ao(o,None,None,(531,741),-14)
+    for (a,b),s in (((318,828),1),((456,828),-1)):    # ba sọc đen quần Maguire
+        for d in (3,6,9): ve(o,[(a+s*d,b),(( 303 if s>0 else 455)+s*d,896)],(38,34,36),1.5)
+    C=o
+    o=doc('mau/may-hlv-1.jpg').clip(0,255).astype(np.uint8); m=np.zeros((1280,720),np.uint8); m[668:726,512:538]=(cv2.GaussianBlur(o,(0,0),6).max(2).astype(int)-o.max(2)>7)[668:726,512:538]; D1=cv2.inpaint(o,cv2.dilate(m,np.ones((5,5),np.uint8)),4,cv2.INPAINT_TELEA).astype(np.float32)
+    o=doc('mau/may-hlv-2.jpg'); z=np.zeros((1280,720),np.uint8); cv2.fillPoly(z,[np.int32([(566,900),(584,898),(594,912),(592,942),(566,943),(564,915)])],1); v=o.max(2); a=(z*(v<130)).astype(np.float32); a=cv2.GaussianBlur(cv2.morphologyEx(a,cv2.MORPH_CLOSE,np.ones((3,3))),(0,0),.8)[...,None]; o[:]=o*(1-a)+np.array((150,42,44.))*np.clip(.55+v/170,.55,1.05)[...,None]*a; D2=o
+    for n,q in (('cuoi-1',A),('cuoi-3',B),('hlv-4',C),('hlv-1',D1),('hlv-2',D2)): cv2.imwrite(f'mau/{n}.jpg',cv2.cvtColor(q.clip(0,255).astype(np.uint8),cv2.COLOR_RGB2BGR),[1,95])
 if __name__=='__main__': main()
