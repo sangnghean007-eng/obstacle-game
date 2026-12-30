@@ -42,7 +42,9 @@ STAMP={}
 def spr(n):
     im=np.asarray(Image.open(CAT+n+'.png').convert('RGBA')).astype(np.float32)
     for f in STAMP.get(n,()): im=f(im.copy())
+    q=((im[...,1]>im[...,0]+45)&(im[...,2]>im[...,0]+30)); q=cv2.dilate(q.astype(np.uint8),np.ones((3,3)))>0 if q.sum()>150 else q; im[...,3][q]=0         # nền còn kẹt trong khe
     q=(np.minimum(im[...,1],im[...,2])>im[...,0]+14)&(im[...,:3].max(2)<150); im[...,:3][q]*=.25                    # viền còn ám xanh ngọc
+    al=im[...,3]; im[...,3]=np.minimum(al,cv2.GaussianBlur(cv2.erode((al>127).astype(np.float32)*255,np.ones((3,3))),(0,0),1.1)*1.0)              # viền mượt
     im[...,:3]*=im[...,3:]/255
     im=cv2.copyMakeBorder(im,4,4,4,4,cv2.BORDER_CONSTANT,value=0)
     h=im.shape[0]; b=im[int(h*.95):,:,3].sum(0); ax=(np.nonzero(b>b.max()*.1)[0][[0,-1]]).mean()
@@ -161,10 +163,10 @@ def confetti(o,t,n=120,cols=((220,20,40),(255,255,255),(255,205,40))):
         pts=np.array([[x+r*np.cos(q),y+r*np.sin(q)],[x-r*.5*np.sin(q)*np.cos(t*9+d*6),y+r*.5*np.cos(q)],[x-r*np.cos(q),y-r*np.sin(q)],[x+r*.5*np.sin(q)*np.cos(t*9+d*6),y-r*.5*np.cos(q)]]); cv2.fillConvexPoly(o,np.int32(pts*8),cols[i%len(cols)],cv2.LINE_AA,3)
 def firework(o,t,x,y,col,r=330,seed=0):
     if t<0 or t>1.5: return
-    g=np.zeros((H//2,W//2,3),np.float32); u=out(t/.75); f=clip(1.5-t); rg=np.random.default_rng(seed)
-    for i in range(54):
-        q=6.283*i/54+rg.random()*.1; m=r*(.55+.45*rg.random()); a=(x+m*u*np.cos(q),y+m*u*np.sin(q)+90*t*t); v=max(0,u-.16); b=(x+m*v*np.cos(q),y+m*v*np.sin(q)+80*t*t); cv2.line(g,(int(b[0]/2),int(b[1]/2)),(int(a[0]/2),int(a[1]/2)),[c*f for c in col],2,cv2.LINE_AA)
-    g=g+1.3*cv2.GaussianBlur(g,(0,0),7); g=cv2.resize(g,(W,H)); o+=g; 
+    g=np.zeros((H,W,3),np.uint8); u=out(t/.75); f=clip(1.5-t); rg=np.random.default_rng(seed)
+    for i in range(96):
+        q=6.283*i/96+rg.random()*.1; m=r*(.55+.45*rg.random()); a=(x+m*u*np.cos(q),y+m*u*np.sin(q)+90*t*t); v=max(0,u-.16); b=(x+m*v*np.cos(q),y+m*v*np.sin(q)+80*t*t); cv2.line(g,(int(b[0]*8),int(b[1]*8)),(int(a[0]*8),int(a[1]*8)),[c*f for c in col],3,cv2.LINE_AA,3)
+    g=g.astype(np.float32); s_=cv2.GaussianBlur(cv2.resize(g,None,fx=.25,fy=.25,interpolation=cv2.INTER_AREA),(0,0),5); o+=g+1.6*cv2.resize(s_,(W,H))
     if t<.35: o+=np.array(col,np.float32)*.10*(1-t/.35)
 def ball(o,c,x,y,d,q=0,trail=None):
     im=BALL(); 

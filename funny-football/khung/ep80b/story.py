@@ -23,7 +23,7 @@ say('third', 14.9, 15.7, [('*THIRD!', 14.96)], 1.2, .08, y=280, size=230, hold=.
 # 3. a new season: Hull
 mark('hul'); t += .55; say('hull', 20.75, 22.5, [('HULL.', 20.8), ('*TWO-NIL.', 21.6)], 1.05, .10, .10, y=260, size=175)
 # 4. Pochettino
-mark('poc'); t += .12; say('inpoc', 28.85, 30.5, [('IN', 28.88), ('CAME', 29.12), ('*POCHETTINO!', 29.36)], 1.05, .04, y=260, size=155)
+t += .34; mark('poc'); t += .12; say('inpoc', 28.85, 30.5, [('IN', 28.88), ('CAME', 29.12), ('*POCHETTINO!', 29.36)], 1.05, .04, y=260, size=155)
 say('four', 30.6, 31.95, [('FOUR-NIL', 30.64), ('DOWN.', 31.12)], 1.05, .10, y=260, size=170); say('twice', 32.2, 33.3, [('*TWICE.', 32.28)], 1.1, .10, y=270, size=220)
 mark('xms'); say('dead', 35.06, 36.4, [('DEAD', 35.12), ('*LAST.', 35.44)], 1.05, .22, .16, y=270, size=200)
 # 5. the last match: one real chance, then the goal (both recorded after the match)
