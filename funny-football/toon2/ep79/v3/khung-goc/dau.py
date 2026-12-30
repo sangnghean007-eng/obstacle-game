@@ -11,6 +11,13 @@ def sach(f):
     dx=dy=np.zeros((H,W),np.float32)
     for x,y in((263,241),(355,239)): g=np.exp(-((X-x)/11)**4-((Y-y)/9)**4); dx=dx+4*g; dy=dy-3*g
     a=cv2.remap(a.astype(np.float32),X-dx,Y-dy,cv2.INTER_CUBIC)
+    # mũi to và rõ hơn
+    g=np.exp(-((X-336)/34)**2-((Y-306)/30)**2); a=cv2.remap(a.astype(np.float32),X-(X-332)*.24*g,Y-(Y-296)*.24*g,cv2.INTER_CUBIC)
+    n=np.zeros((H,W),np.float32); cv2.fillPoly(n,[np.int32([(318,190),(338,190),(368,300),(372,336),(296,336),(294,296),(318,280)])],1); n=cv2.GaussianBlur(n,(0,0),2); e=cv2.GaussianBlur(cv2.erode(a,np.ones((3,3))),(0,0),.7); l=np.clip((a.mean(2)-e.mean(2)-22)/30,0,1)*n; a=a*(1-l[...,None])+e*l[...,None]
+    # da cùng màu với cẳng tay, bóng dưới gò má và hàm
+    L=a.mean(2); da2=np.median(a[285:320,225:285].reshape(-1,3),0); ty=np.array([232,172,132.])/da2; w=((a[...,0]-a[...,2]>48)&(L>100)).astype(np.uint8); w[:,:104]=0; w=cv2.GaussianBlur(cv2.morphologyEx(w,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8)).astype(np.float32),(0,0),.8)[...,None]; a=a*(1-w)+np.clip(a*ty,0,250)*w
+    b=np.zeros((H,W),np.uint8); cv2.fillPoly(b,[np.int32([(190,290),(228,322),(262,352),(284,400),(300,440),(290,446),(204,398),(186,345)])],255); cv2.fillPoly(b,[np.int32([(300,428),(345,424),(366,400),(362,440),(320,450),(296,448)])],255); b=cv2.GaussianBlur(b.astype(np.float32)/255,(0,0),1.2)*w[...,0]; a=a*(1-.13*b[...,None]*np.array([.8,1.1,1.25]))
+    b=np.zeros((H,W),np.uint8); cv2.fillPoly(b,[np.int32([(196,150),(212,148),(206,200),(188,270),(180,262)])],255); b=cv2.GaussianBlur(b.astype(np.float32)/255,(0,0),1.5)*w[...,0]; a=a*(1-.1*b[...,None]*np.array([.8,1.1,1.25]))
     # môi hé
     a=net(a,[((312,364),(330,366.5)),((330,366.5),(350,365.5))],4.2,(70,26,24)); a=net(a,[((318,363),(345,364))],1.6,(232,224,214))
     return a
@@ -29,9 +36,11 @@ def ghep(g,f,k=.222,X0=387.,Y0=474.,ky=1.):
     for x,y,u,v in((85,345,140,390),(465,270,465,390),(465,390,510,440),(510,440,570,420)): bg=net(bg,[tuple(P([(x,y),(u,v)]))],1.1,E_)
     g=g*(1-N[...,None])+bg*N[...,None]
     # cổ áo: lấp phần cổ cũ bằng vải, rồi khoét cổ mới
-    c=np.zeros((H*4,W*4),np.uint8); cv2.fillPoly(c,[np.int32(np.array(P([(150,503),(200,480),(440,480),(468,503),(470,600),(425,712),(360,765),(300,778),(240,762),(180,700),(152,600)]))*4)],255); c=cv2.resize(c,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)[...,None]/255; g=g*(1-c)+np.array([44,44,45.])*c
+    c=np.zeros((H*4,W*4),np.uint8); cv2.fillPoly(c,[np.int32(np.array(P([(150,560),(205,600),(440,480),(468,503),(470,600),(425,712),(360,765),(300,778),(240,762),(180,700),(152,600)]))*4)],255); c=cv2.resize(c,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)[...,None]/255; g=g*(1-c)+np.array([44,44,45.])*c
+    V=np.zeros((H*4,W*4),np.uint8); cv2.fillPoly(V,[np.int32(np.array(P([(74,470),(230,470),(230,622),(190,614),(162,578),(134,552),(106,538),(82,533),(74,535)]))*4)],255); V=cv2.resize(V,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)[...,None]/255; g=g*(1-V)+bg*V
+    vai=P([(70,537),(84,534),(106,539),(134,553),(162,579),(190,614)]); g=net(g,[(vai[i],vai[i+1]) for i in range(5)],2.6,(10,10,11))
     # viền cổ áo tròn, cổ chỉ hiện trong vòng cổ
-    t=np.linspace(0,1,40); cx=np.array([(172+t_*236,560+4*t_*(1-t_)*190) for t_ in t]); v=np.zeros((H*4,W*4),np.uint8); cv2.fillPoly(v,[np.int32(np.array(P([tuple(p) for p in cx]+[(660,560),(660,0),(0,0),(0,560)]))*4)],255); v=cv2.resize(v,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)/255; fm=np.zeros(m.shape,np.uint8); cv2.fillPoly(fm,[np.int32([(0,0),(512,0),(512,470),(362,452),(330,454),(290,449),(202,396),(184,352),(160,352),(0,352)])],1); fm=cv2.warpAffine(cv2.GaussianBlur((fm*m).astype(np.float32),(0,0),sig),A,(W,H)); fm=np.clip((fm-.28)/.5,0,1); mm=mm*v
+    t=np.linspace(0,1,40); cx=np.array([(188+t_*212,612+4*t_*(1-t_)*142) for t_ in t]); v=np.zeros((H*4,W*4),np.uint8); cv2.fillPoly(v,[np.int32(np.array(P([tuple(p) for p in cx]+[(660,612),(660,0),(0,0),(0,612)]))*4)],255); v=cv2.resize(v,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)/255; fm=np.zeros(m.shape,np.uint8); cv2.fillPoly(fm,[np.int32([(0,0),(512,0),(512,470),(362,452),(330,454),(290,449),(202,396),(184,352),(160,352),(0,352)])],1); fm=cv2.warpAffine(cv2.GaussianBlur((fm*m).astype(np.float32),(0,0),sig),A,(W,H)); fm=np.clip((fm-.28)/.5,0,1); mm=mm*v
     g=g*(1-mm[...,None])+q*mm[...,None]
     pp=P([tuple(p) for p in cx]); g=net(g,[(pp[i],pp[i+1]) for i in range(2,37)],2.2,(10,10,11)); po=P([(290+(x-290)*1.16,y+20) for x,y in cx]); g=net(g,[(po[i],po[i+1]) for i in range(4,35)],1.1,(18,18,19))
     g=g*(1-fm[...,None])+q*fm[...,None]
