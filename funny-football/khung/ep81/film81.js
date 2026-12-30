@@ -7,10 +7,10 @@ const MPP = 2.12 / 1790, AC = (n, t, x, z, o = {}) => { const J = UJ[n], g = P3(
 const top81 = f => t => { snow(t, 40, .6); flush(); f(t); vig(); };
 const SC81 = (k, cam, draw, o = {}) => SCENE(k, { dur: L81(k), cam, dof: .3, men: {}, goal: null, extra: t => { snow(t, 40, .6); flush(); draw(t); vig(); if (o.duel) duel(t, o.duel); }, ...o });
 // ---- 1 the race: shoulder to shoulder, Bruno has the ball and glances back
-const Hr0 = pair(34, gap([[0, 1.0], [.3, .80, .75], [1.2, 1.0, .8]])), Hrun = { b: LOOK(LANE(Hr0.b, t => -3.9), [[0, 1], [.42, 2], [.80, 1], [1.10, 4], [1.42, 1]]), i: LOOK(LANE(Hr0.i, t => -5.2), [[0, 1], [.9, 2], [1.5, 1]]) };
-RACE('h', { ...Hrun, ball: DRIB(Hr0.b, 3, .20), cam: (t, m) => side81(m - .26, 3150 + 60 * t, 1.9, 0, -2 + t, -14.2, 1.22), top: t => { if (window.NOTAG) return; tagR(Hrun.b(t), 'MAN UTD', MUR, 1.1, -40); tagR(Hrun.i(t), 'SUNDERLAND', SUP, 1.1, 60); } });
+const Hr0 = pair(34, gap([[0, 1.12], [.3, 1.02, .75], [.9, 1.15, .75], [1.2, 1.2, .8]])), Hrun = { b: LOOK(LANE(Hr0.b, t => -3.9), [[0, 1], [.38, 2], [.80, 1], [1.10, 3], [1.45, 1]]), i: LOOK(LANE(Hr0.i, t => -5.2), [[0, 1], [.9, 2], [1.5, 1]]) };
+RACE('h', { ...Hrun, ball: DRIB(Hr0.b, 3, .20), cam: (t, m) => side81(m - .16, 3000 + 60 * t, 1.9, 0, -2 + t, -14.2, 1.22), top: t => { if (window.NOTAG) return; tagR(Hrun.b(t), 'MAN UTD', MUR, 1.1, -40); tagR(Hrun.i(t), 'SUNDERLAND', SUP, 1.1, 60); } });
 // ---- 2 from the grass, wide: they come at the ball, the camera lies on the ground and lets them run past
-{ const G = pair(30, gap([[0, 1.3], [.1, .9, .7]])), b = LANE(G.b, t => -3.6), i = LOOK(LANE(G.i, t => -5.0), [[0, 2], [.4, 1]]), z0 = b(0).z; RACE('h2', { b: LOOK(b, [[0, 2], [.45, 1]]), i, ball: DRIB(G.b, 3, .20), cam: (t, m) => D2(-9.6, z0 + 1.1 - 4.9 * t, 1850, 82 + 8 * t, .30, -40, 4 - 4 * t, 1.45) }); }
+{ const G = pair(30, gap([[0, 1.3], [.1, .9, .7]])), b = LANE(G.b, t => -3.6), i = LOOK(LANE(G.i, t => -5.0), [[0, 2], [.4, 1]]), z0 = b(0).z; RACE('h2', { b: LOOK(b, [[0, 2], [.50, 1]]), i, ball: DRIB(G.b, 3, .20), cam: (t, m) => D2(-9.6, z0 + 1.1 - 4.9 * t, 1850, 82 + 8 * t, .30, -40, 4 - 4 * t, 1.45) }); }
 // ---- 4 Bruno shoots straight at us
 const TL = o => { BK = o; };
 SC81('s', t => { TL(.42); const h = .50, u = Math.max(0, t - h), c = shake(t, .05 * pulse(t, h, .03, .2)); return D2(.15 + c[0], 11.9 - .4 * t, 2230 + 200 * t, 180, .42 + c[1], 60, -3 + 3 * t, 1.05); }, t => { const h = .50, X = 0, Z = 16.4; const p0 = [.18, BR * .62, Z - .42], u = t - h, p = u < 0 ? [p0[0] - .35 * (1 - t / h), p0[1], p0[2] + .25 * (1 - t / h)] : [p0[0] + .1 * u, p0[1] + 1.3 * u, p0[2] - 14 * u];
