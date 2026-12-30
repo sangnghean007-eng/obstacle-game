@@ -1,0 +1,17 @@
+// ============================================================ Whole-drawn sprinters: eight complete drawings per man (vong.py), no body cut into turning pieces.
+// Steps sit on fixed spots of grass: every D metres a boot lands; the drawing whose boot is nearest to that spot is shown and leans the last few centimetres.
+// off = hip minus ball of the standing boot, lead = head minus hip, x = hip in the drawing (sheet units, .45 of a pixel). step 0 and step 1 = the two feet; a = shown in the air before the landing.
+const VQ = { GFE_1: { t: 'VB', h: 490, m: 2.12, lead: 16, ST: [[1, 2, 3, 4], [5, 6, 7, 8]], air: [1, 5], P: { 1: [207, 182, 30], 2: [133, 107, 32], 3: [93, 41, -7], 4: [133, -102, 5], 5: [200, 175, 16], 6: [123, 95, 22], 7: [98, 16, 1], 8: [130, -95, 5] } },
+  GSI_1: { t: 'VI', h: 495, m: 2.12, lead: 18, ST: [[2, 3, 4, 5], [6, 7, 8, 1]], air: [2, 6], P: { 1: [128, -101, 26], 2: [128, 120, 27], 3: [131, 99, 33], 4: [115, -29, 18], 5: [129, -100, 14], 6: [130, 124, 18], 7: [144, 110, 18], 8: [73, 40, 7] } } }, VIM = {};
+{ const _b = boot; boot = async sc => { await _b(sc); for (const q of Object.values(VQ)) for (let i = 1; i <= 8; i++) { const im = new Image(); im.src = `m/${q.t}_${i}.png`; await im.decode(); VIM[q.t + i] = im; } }; }
+const VC = document.createElement('canvas');
+window.VONG = m => { const Q = VQ[m.n]; if (!Q || !(m.o.act in { spB: 1, spI: 1 })) return false; const g = P3(m.x, 0, m.z); if (g[3] < .6) return true;
+  const U = Q.m / Q.h, D = m.o.D || 1.7, d = -m.z + (m.o.ph || 0), k = Math.floor(d / D), st = ((k % 2) + 2) % 2, u = d - k * D, T = Q.ST[st], oc = Q.P[T[0]][1] * U, op = Q.P[T[3]][1] * U, S = Math.min(oc - op, D * .92); let id, need = null, fly = 0;
+  if (u <= S) { const o = oc - u; id = T.reduce((a, b) => Math.abs(Q.P[b][1] * U - o) < Math.abs(Q.P[a][1] * U - o) ? b : a); need = o; } else { const w = (u - S) / (D - S); fly = 4 * w * (1 - w); id = w < .42 ? T[3] : Q.air[1 - st]; }
+  const [hx, off, lead] = Q.P[id], im = VIM[Q.t + id], s = U * .45 * g[2], W = im.width * s, H = im.height * s, X = hx / .45 * s, hipY = H * .515, y0 = g[1] - fly * (m.o.jump ?? .055) * g[2], cx = m.o.lx || 0;
+  const sun = need === null ? 0 : (off * U - need) * g[2], tilt = (lead - Q.lead - cx) * U * g[2] * (fly && need === null ? 1 : 1);                                    // + = to the right
+  const w = 330 * RK * (m.o.m || 1) * g[2]; shade(g[0], g[1], w, w * .15, .5 - .18 * fly); shade(g[0], g[1], w * .55, w * .09, .35 - .2 * fly); flush();
+  const pad = Math.ceil(.25 * H), CW = Math.ceil(W + 2 * pad), CH = Math.ceil(H + 8); if (VC.width < CW || VC.height < CH) { VC.width = Math.max(VC.width, CW); VC.height = Math.max(VC.height, CH); } const c = VC.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, VC.width, VC.height); c.imageSmoothingQuality = 'high';
+  const part = (a, b, dx) => { c.save(); c.beginPath(); c.rect(0, Math.round(a), CW, Math.round(b) - Math.round(a)); c.clip(); c.transform(1, 0, dx, 1, pad - dx * hipY, 0); c.drawImage(im, 0, 0, W, H); c.restore(); };
+  part(0, hipY, -tilt / (hipY * .78) * 1); part(hipY, CH, sun / (H - hipY)); c.globalCompositeOperation = 'source-atop'; const G = c.createLinearGradient(0, 0, 0, H); G.addColorStop(.35, 'rgba(10,16,44,0)'); G.addColorStop(1, 'rgba(10,16,44,.20)'); c.fillStyle = G; c.fillRect(0, 0, CW, CH);
+  c2.drawImage(VC, 0, 0, CW, CH, g[0] - pad - X, y0 - H, CW, CH); flush(); return true; };
