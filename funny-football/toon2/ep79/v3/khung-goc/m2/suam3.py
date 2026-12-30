@@ -12,7 +12,7 @@ v=np.zeros((1920,1080),np.uint8); ax=np.float32([780,-245]); ax/=np.linalg.norm(
 t=np.linspace(0,np.pi,60); P=np.float32([C+ax*np.cos(a)*285+n*np.sin(a)*300 for a in t]); cv2.polylines(v,[np.int32(P)],False,1,10,cv2.LINE_AA); v=cv2.GaussianBlur((v*co).astype(np.float32),(0,0),.9)[...,None]; rng=np.random.default_rng(3); v*=np.clip(.86+cv2.GaussianBlur(rng.normal(0,1,(1920,1080)).astype(np.float32),(0,0),2)[...,None]*1.6,.5,1); o=o*(1-v)+np.float32([208,228,214])*v
 # so tren, ten duoi
 P=da_giac([(575,1160),(722,1132),(738,1290),(615,1308)],1.); b=((o[...,0]>o[...,2]+30)|(o.min(2)>120)).astype(np.uint8); b=cv2.erode(cv2.morphologyEx(b,cv2.MORPH_CLOSE,np.ones((15,15))),np.ones((5,5))); P=P*cv2.GaussianBlur(b.astype(np.float32),(0,0),1)[...,None]; base=np.median(o[(P[...,0]>.5)&(o.min(2)<90)],0); lon=cv2.GaussianBlur(o,(0,0),1); o=o*(1-P)+base*P
-o=chu(o,'77',657,1200,98,g=-9,cao=92); o=chu(o,'MALCOM',676,1276,112,g=-9); ghi('M9-C',o)
+o=chu(o,'77',657,1200,98,g=-9,cao=92); o=chu(o,'MALCOM',676,1276,112,g=-9); ghi('M9-C',bop(o,1.13,1000))
 # M8-B
 o=doc('M8-B'); o=phang(o,[(632,1405),(728,1405),(728,1455),(632,1455)]); o=phang(o,[(645,1472),(712,1472),(712,1532),(645,1532)])
 o=chu(o,'TELLES',681,1432,84,(30,70,150)); o=chu(o,'15',679,1502,54,(30,70,150),cao=56)
