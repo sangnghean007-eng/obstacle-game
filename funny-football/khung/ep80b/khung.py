@@ -8,7 +8,7 @@ B={'may-hull':([(0,730),(751,1483),(1505,2236),(2258,2986)],[
  (SN,[(300,351),(352,350),(352,360),(300,361)]),(CR,[(341,333),(349,333),(349,343),(341,343)]),
  (SN,[(706,497),(795,511),(792,530),(702,515)]),(CR,[(797,473),(815,476),(812,497),(794,494)]),
  (SN,[(1004,500),(1078,497),(1079,513),(1005,516)]),(CR,[(1076,456),(1094,455),(1095,477),(1077,478)])]),
- 'may-thumon':(None,[])}
+ 'may-thumon':(None,[]),'may-hlv':(None,[])}
 for n,(P,A_) in B.items():
     im=np.asarray(Image.open(NEN.replace('nen-','')+n+'.jpg').convert('RGB')).astype(np.float32); im=np.dstack([im,np.full(im.shape[:2],255,np.float32)])
     for art,q in A_: im=stamp(art,[(x*K,y*K) for x,y in q],ivory)(im)
