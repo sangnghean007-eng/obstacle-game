@@ -3,16 +3,18 @@ import sys,os,json,subprocess,numpy as np,cv2,functools
 from PIL import Image,ImageDraw,ImageFont
 W,H=1080,1920; HERE=os.path.dirname(os.path.abspath(__file__)); CLIP=os.environ.get('CLIP','/tmp/w/fw/ra/'); T=json.load(open(HERE+'/story2.json')); SAY=json.load(open(HERE+'/say2.json')); FT='/tmp/bangers.ttf'
 clip=lambda x,a=0.,b=1.:max(a,min(b,x)); g=lambda k,i=0:T[k][i]; END=T['end'][0]
+import inlai,suaclip; INLAI=json.load(open(HERE+'/inlai.json')); THIEU=set()
 BD=dict(np.load(HERE+'/bd.npz')) if 0 else {}
 @functools.lru_cache(4)
 def tai(n):
     """đọc clip, kéo màu về đúng tranh gốc, giữ khung gốc cỡ nhỏ; trả mảng khung BGR"""
+    if not os.path.exists(f'{CLIP}{n}.mp4'): THIEU.add(n); f=cv2.resize(cv2.imread(f"{HERE}/mau/{n.split('_')[0]}-goc.jpg"),(576,1024)); return [f]*49
     c=cv2.VideoCapture(f'{CLIP}{n}.mp4'); F=[]
     while 1:
         ok,f=c.read()
         if not ok: break
         F.append(f)
-    n0=n.split('_')[0]; o=cv2.imread(f'{HERE}/mau/{n0}-goc.jpg'); h,w=F[0].shape[:2]; o=cv2.cvtColor(cv2.resize(o,(w,h),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2LAB).astype(np.float32); q=np.linspace(1,99,33)
+    inlai.ap(F,INLAI.get(n,[])); suaclip.S.get(n,lambda F:0)(F); n0=n.split('_')[0]; o=cv2.imread(f'{HERE}/mau/{n0}-goc.jpg'); h,w=F[0].shape[:2]; o=cv2.cvtColor(cv2.resize(o,(w,h),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2LAB).astype(np.float32); q=np.linspace(1,99,33)
     O=[np.percentile(o[...,k],q) for k in range(3)]; out=[]; L=[cv2.cvtColor(f,cv2.COLOR_BGR2LAB).astype(np.float32) for f in F]; P=np.array([[np.percentile(l[::3,::3,k],q) for k in range(3)] for l in L])
     for i,l in enumerate(L):
         a,b=max(0,i-2),i+3; m=P[a:b].mean(0)
@@ -68,7 +70,7 @@ def loi(o,t):
             for a,c,t0,x,y,s in B:
                 n=t-t0+.04
                 if n>=0: k=1+.35*(1-min(1,n/.14))**3; dan(o,chu(a,s,c),x,y-.35*s+60,k,2.,min(1,n/.05)*min(1,(e-t)/.06))
-def bien(o,t,a,b,s1,s2,y=1500):
+def bien(o,t,a,b,s1,s2,y=1540):
     """bảng tỉ số nhỏ kiểu truyền hình, đặt thấp vừa, không ở đáy"""
     if not a<=t<b: return
     u=1-(1-clip((t-a)/.22))**3; k=clip((t-a-.25)/.12); x=540; w=int(640*u)
