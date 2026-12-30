@@ -12,6 +12,12 @@ def so(o,q,s,col,co=(.30,.92),nen=None):                                    # ch
     M=cv2.getPerspectiveTransform(np.float32([(0,0),(W,0),(W,H),(0,H)]),np.float32([u(r[0],.06),u(r[1],.06),u(r[1],.94),u(r[0],.94)])); S=np.diag([4.,4,1]); L=cv2.resize(cv2.warpPerspective(k,S@M,(2880,5120)),(720,1280),interpolation=cv2.INTER_AREA); a=L[...,3:]/255
     if nen: z=cv2.GaussianBlur(a,(0,0),9)[...,None]*.8; o[:]=np.minimum(255,o+z*np.array(col,float))
     o[:]=o*(1-a)+L[...,:3]*a
+def vach(o,rs):                                                             # xóa vạch chuyển động nhỏ vẽ sẵn quanh giày
+    u=o.clip(0,255).astype(np.uint8); v=u.max(2); d=(cv2.morphologyEx(v,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8)).astype(int)-v>14).astype(np.uint8); n,l,st,_=cv2.connectedComponentsWithStats(d,connectivity=8); m=np.zeros_like(d); nen=cv2.erode(((hsv(o)[...,0]>28)&(hsv(o)[...,0]<60)).astype(np.uint8),np.ones((3,3),np.uint8))
+    for k in range(1,n):
+        x,y,w,h,a=st[k]
+        if a<70 and u.max(2)[l==k].min()>18 and any(x0<=x and y0<=y and x+w<=x1 and y+h<=y1 for x0,y0,x1,y1 in rs) and (y<868 or cv2.dilate((l[max(0,y-3):y+h+3,max(0,x-3):x+w+3]==k).astype(np.uint8),np.ones((5,5),np.uint8))[nen[max(0,y-3):y+h+3,max(0,x-3):x+w+3]>0].sum()>a*.8): m[l==k]=1
+    z=cv2.GaussianBlur(cv2.erode(cv2.morphologyEx(u,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8)),np.ones((3,3),np.uint8)),(0,0),1).astype(np.float32); g=(cv2.dilate(m,np.ones((3,3),np.uint8))*((nen>0)|(np.arange(1280)[:,None]<868)|(m>0)))[...,None]; o[:]=np.where(g>0,z,o)
 def third():
     o=doc('mau/third-goc.jpg'); h=hsv(o)
     P=np.int32([(214,436),(240,440),(266,458),(272,490),(300,512),(332,524),(342,533),(338,566),(318,566),(290,553),(255,535),(226,512),(212,478)]); z=np.zeros(o.shape[:2],np.uint8); cv2.fillPoly(z,[P],1)   # tay Bruno thành tay dài
@@ -27,12 +33,12 @@ def third():
     for P,d in (([(284,912),(305,923),(329,921)],(0,1)),([(162,703),(186,716),(211,722)],(-.15,1)),([(401,735),(423,742),(444,741)],(0,1)),([(462,906),(483,914),(505,909)],(0,1))):
         for k in (3,8,13): ve(o,np.array(P,float)+np.array(d)*k,(232,230,228),1.7)
     ao(o,(314,622,126),None,(272,588),2); ao(o,(511,644,100),None,(470,602),6)
-    ghi('third',o)
+    vach(o,((50,840,80,868),(0,868,720,1090))); ghi('third',o)
 def main():
     third()
     o=doc('mau/sixth-goc.jpg'); so(o,[(386,174),(638,100),(651,283),(422,344)],'6',(255,62,40),nen=True); ghi('sixth',o)
-    o=doc('mau/giang-goc.jpg'); so(o,[(270,605),(456,588),(463,698),(278,722)],'6',(196,30,34)); ghi('giang',o)
+    o=doc('mau/giang-goc.jpg'); ghi('giang',o)
     o=doc('mau/poch-goc.jpg'); y,x=np.mgrid[0:1280,0:720].astype(np.float32); X=x.copy()
-    for cx,cy in ((410.6,393),(447,393)): X+=3.4*np.exp(-(((x-cx+1.5)/6)**4+((y-cy)/5)**4))
+    for cx,cy in ((411.5,393),(448,393)): X+=3.4*np.exp(-(((x-cx+1.5)/6)**4+((y-cy)/5)**4))
     ghi('poch',cv2.remap(o,X,y,cv2.INTER_CUBIC))
 if __name__=='__main__': main()
