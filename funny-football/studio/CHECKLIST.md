@@ -194,3 +194,9 @@ Check, BEFORE the full render and again on any changed shot (targets are Claude'
 - Ep77 v2 (28 Dec 2026): rivals who laugh must be FAMOUS players, not invented fans ("Nhân vật càng nổi tiếng thì càng thu hút"). Search first for a true story: Haaland as Santa ("They struggle a bit, don't they?", 18 Dec 2026) replaced a made-up pub scene.
 - Every runner body needs one common shirt hem (prep2.py); a body that leans over its own thigh is closed by hand. Look at 2x stills of every kick at contact, +3 and +6 frames before the full export.
 - `creative_generate_image` with estimate_only and no aspect ratio showed 184 credits; the 3:2 picture cost 259. Estimate with the same settings that will be used.
+
+## 30 Dec 2026: COVER, seen in the Shorts grid on a phone (from Ep81)
+- [ ] Nothing that must be read at the bottom of the cover: the view count sits there. No team names or words in the lowest fifth.
+- [ ] Words keep a clear margin from both side edges (Ep77 and Ep78 covers sit too close).
+- [ ] One big face, doing something. Two men glaring at each other look tiny in the grid.
+- [ ] Before it is final, look at the cover at about 130 px wide, beside our other covers.
