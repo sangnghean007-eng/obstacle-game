@@ -35,7 +35,7 @@ for n in range(20, 14, -1):
     F.append([round(t, 2), n]); a = t; f = 'n2' if n > 16 else 'tran'; hh = {20: .40, 19: .40, 18: .40, 17: .46, 16: .50, 15: .70}[n]
     x = voice(f'{H}/../ep80/vo/{f}.mp3', *CT[n], 1.25 if n > 15 else 1.05); x = fade(x[:int((hh + .10) * R)] if n > 15 else x, .004, .05); S.append((x, t, 1.0 if n > 15 else 1.2)); t += hh
 T['floors'] = F; mark('stop')
-say('hny', 3.80, 5.12, [('*HAPPY', 3.84), ('*NEW', 4.2), ('\n*YEAR!', 4.5)], 1.1, .75, y=1330, size=180, f='n2', tempo=1.05, hold=.5)
+say('hny', 3.80, 5.12, [('*HAPPY', 3.84), ('*NEW', 4.2), ('\n*YEAR!', 4.5)], 1.1, .75, y=1500, size=165, f='n2', tempo=1.05, hold=.5)
 mark('ask'); say('ask', 47.95, 51.0, [('SO...', 48.0), ('WOULD', 48.96), ('*YOU', 49.36), ('\nTAKE', 49.68), ('*SIXTH', 50.0), ('NOW?', 50.48)], 1.1, .0, y=205, size=150, hold=.3); t += .22; END = t; T['end'] = [round(END, 2)]
 json.dump(T, open(f'{H}/story2.json', 'w')); open('/dev/null', 'w').write('// written by story.py: when everything is said and done, in film seconds\nconst MATCH = ' + json.dumps(MT) + ', ST = ' + json.dumps(T) + ';\n'); json.dump(CAP, open(f'{H}/say2.json', 'w'), indent=0, ensure_ascii=False)
 # ---------------------------------------------------------------- the sound round the voice: no music under words, only places and things

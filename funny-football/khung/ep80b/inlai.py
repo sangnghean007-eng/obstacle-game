@@ -49,6 +49,8 @@ def ap(F,ds):
             if d.get('to'): # tô kín hộp bằng màu vải rồi in số
                 m=cv2.GaussianBlur(hop(o.shape,x,y,w*bw,w*bh,a).astype(np.float32),(0,0),.8)[...,None]; o[:]=(o*(1-m)+np.array(d['to'],float)*m).astype(np.uint8)
             q=hop(o.shape,x,y,w*bw,w*r*bh,a)&(vet(o,nen)>8); q=lan(q,o,nen,hop(o.shape,x,y,w*bw*1.45,w*r*bh*1.6,a),d.get('lon',.45)*w*w*r); q=cv2.dilate(q,np.ones((5,5),np.uint8)); q=q&(1-hop(o.shape,*noi(d['che'],f))) if d.get('che') else q; x0,x1,y0,y1=int(max(0,x-w*1.2)),int(min(o.shape[1],x+w*1.2)),int(max(0,y-w*1.2)),int(min(o.shape[0],y+w*1.2)); R=o[y0:y1,x0:x1]
+            if d.get('son'):   # tô vệt chữ cũ bằng màu vải sáng ngay trong hộp (không hút viền đen vào)
+                u=o[hop(o.shape,x,y,w*bw,w*r*bh,a)>0]; u=u[u.min(1)>200]; m_=cv2.GaussianBlur(q.astype(np.float32),(0,0),.8)[...,None]; o[:]=(o*(1-m_)+(np.median(u,0) if len(u)>20 else np.array([244,244,243.]))*m_).astype(np.uint8); q=q*0
             if d.get('vai'):
                 z=hop(o.shape,x,y,w*bw,w*r*bh,a)&(vet(o,nen)>-60); z=cv2.dilate(z,np.ones((3,3),np.uint8))[y0:y1,x0:x1].astype(np.float32); z=(z*(1-LU[y0:y1,x0:x1]))[...,None]; u=o[int(y-w*.6):int(y+w*.6),int(x-w*.7):int(x+w*.7)].reshape(-1,3); u=u[(u[:,1]>150)&(u[:,0]<110)]; vv=np.median(u,0) if len(u)>40 else np.array(d['vai'],float); R[:]=(R*(1-z)+vv*z).astype(np.uint8)
             else: R[:]=R if d.get('to') else cv2.inpaint(R,q[y0:y1,x0:x1],4,cv2.INPAINT_TELEA)

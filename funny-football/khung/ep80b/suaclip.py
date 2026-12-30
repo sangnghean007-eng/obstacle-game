@@ -41,4 +41,43 @@ def d5e(F):
         x,y,_,_,a=B[i]; M=cv2.getRotationMatrix2D((W_/2,H/2),-a,1/K); M[0,2]+=x-W_/2; M[1,2]+=y-H/2; sh=(o.shape[1],o.shape[0])
         n=cv2.warpAffine(np.full((H+16*K,W_+12*K),255,np.uint8),cv2.getRotationMatrix2D((0,0),0,1)*0+np.array([[M[0,0],M[0,1],M[0,2]-M[0,0]*6*K-M[0,1]*8*K],[M[1,0],M[1,1],M[1,2]-M[1,0]*6*K-M[1,1]*8*K]]),sh,flags=cv2.INTER_AREA).astype(np.float32)[...,None]/255
         m=cv2.warpAffine(cv2.GaussianBlur(G,(0,0),K*.45),M,sh,flags=cv2.INTER_AREA).astype(np.float32)/255; q=cv2.GaussianBlur(m,(0,0),4)[...,None]*.45; m=m[...,None]; f=o*(1-n)+np.array([9,5,5.])*n; f=f+q*np.array([5,5,110.]); f=f*(1-m)+np.array([40,45,255.])*m; o[:]=np.clip(f,0,255).astype(np.uint8)
-S={'d5e_2':d5e,'d5a':d5a,'d3c':d3c,'d4c':d4c}
+def _da(o,x0,y0,x1,y1,k,tru=None):
+    # sạm da Reinildo như người thật; giày xanh đổi đỏ. k: độ tối
+    q=o[y0:y1,x0:x1]; f=q.astype(np.float32); b,g,r=f[...,0],f[...,1],f[...,2]; m=((r>78)&(r-b>32)&(r-g>14)&(g-b>4)&(r<245)&(g<r*.86)&(g>r*.42)&(b>r*.18)).astype(np.uint8)
+    if tru is not None: m&=1-tru[y0:y1,x0:x1]
+    n,L,S_,_=cv2.connectedComponentsWithStats(m)
+    for i in range(1,n):
+        if S_[i,4]<60: m[L==i]=0
+    m=cv2.GaussianBlur(cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8)).astype(np.float32),(0,0),.9)[...,None]; q[:]=np.clip(f*(1-m)+f*np.array(k)*m,0,255).astype(np.uint8)
+def _giay(o,x0,y0,x1,y1):
+    q=o[y0:y1,x0:x1]; f=q.astype(np.float32); b,g,r=f[...,0],f[...,1],f[...,2]; m=((b>62)&(b-r>.36*b)&(b-g>8)).astype(np.float32); m=cv2.GaussianBlur(m,(0,0),.8)[...,None]; q[:]=np.clip(f*(1-m)+np.dstack([r*.35+18,g*.18+16,b*.92+18])*m,0,255).astype(np.uint8)
+def d1a(F):
+    for o in F: _da(o,283,560,515,790,(.50,.56,.64)); _giay(o,280,822,510,935)
+def d1b(F):
+    for i,o in enumerate(F):
+        Y,X=np.mgrid[:1024,:576]; t=((X<(300+(i-4)*13 if i>4 else 0))&(Y<738)).astype(np.uint8); _da(o,300,505,576,860,(.52,.57,.64),t)
+def d2a(F):
+    for o in F: _giay(o,0,760,335,905)
+def d2d(F):
+    # tóc Roefs: máy đổi sang đen; trả về nâu như các cảnh khác
+    K=[(2,278,605),(4,285,591),(6,285,584),(8,275,567),(19,250,542),(22,236,559),(26,229,567),(32,229,570)]; a=np.array(K,float)
+    for i,o in enumerate(F):
+        if i<2: continue
+        x,y=np.interp(i,a[:,0],a[:,1]),np.interp(i,a[:,0],a[:,2]); Y,X=np.mgrid[:1024,:576]; e=np.clip((1.12-np.hypot((X-x)/46,(Y-y)/50))/.12,0,1); f=o.astype(np.float32); v=f.max(2); c=f.max(2)-f.min(2); m=e*np.clip((92-v)/25,0,1)*(c<60); m=cv2.GaussianBlur(m.astype(np.float32),(0,0),.7)[...,None]
+        o[:]=np.clip(f*(1-m)+np.array([21,54,108.])*(.42+v[...,None]/70)*m,0,255).astype(np.uint8)
+def d4d(F):
+    # quần Maguire: máy viết 13/15; xoá trong mép quần rồi in số 5 lên vải, không đè viền
+    import inlai; A=inlai.mang('@5'); K=np.array([(24,362,562,382,671,633),(30,368,565,382,672,631),(36,371,569,386,674,640),(42,374,572,388,675,641),(48,376,575,389,677,644)],float)
+    for i in range(23,len(F)):
+        o=F[i]; xa,ya,xb,yb,yc=[np.interp(i,K[:,0],K[:,j]) for j in range(1,6)]; Y,X=np.mgrid[:1024,:576].astype(np.float32); e=8.2+xa+(Y-ya)/(yb-ya)*(xb-xa); R=((X>e-40)&(X<e-2.2)&(np.abs(Y-yc)<24)); f=o.astype(np.float32)
+        m=(f.max(2)<205)&R; m=cv2.dilate(m.astype(np.uint8),np.ones((5,5)))&R; w=f[R&(f.min(2)>215)]; w=np.median(w,0) if len(w)>30 else np.array([244,244,243.]); m=cv2.GaussianBlur(m.astype(np.float32),(0,0),.6)[...,None]*R[...,None]; f=f*(1-m)+w*m
+        cx=xa+(yc-ya)/(yb-ya)*(xb-xa)-10; k=18/A.shape[1]; M=np.float32([[k,k*.06,cx-9],[0,k,yc-A.shape[0]*k/2]]); q=cv2.warpAffine(cv2.GaussianBlur(A,(0,0),.45/k),M,(576,1024),flags=cv2.INTER_AREA)[...,None]; f=f*(1-q)+np.array([26,22,24.])*q
+        v=np.clip(1.6-np.abs(X-(e-.8)),0,1)*np.clip((25-np.abs(Y-yc))/3,0,1); v=v[...,None]; o[:]=np.clip(f*(1-v)+np.array([20,17,18.])*v,0,255).astype(np.uint8)
+S={'d4d':d4d,'d2d':d2d,'d1a':d1a,'d1b':d1b,'d2a':d2a,'d5e_2':d5e,'d5e_1':d5e,'d5a':d5a,'d3c':d3c,'d4c':d4c}
+def _gau(c,F):
+    import gauquan,json; gauquan.ve(F,json.load(open(f'{H_}/mau/{c}-gau.json')))
+_d1a=S['d1a']
+def d1a_(F): _d1a(F); _gau('d1a',F)
+S['d1a']=d1a_
+def d3b_(F): _gau('d3b',F)
+S['d3b']=d3b_
