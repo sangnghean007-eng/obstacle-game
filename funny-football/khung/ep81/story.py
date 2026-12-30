@@ -10,7 +10,7 @@ def say(name, words, k=1., gap=.10, keep=.07, tempo=1.27, y=265, size=150, hold=
     global t
     if name in W0: a, b, *q = W0[name]; x, at = squeeze(voice(VO, a, b, tempo), keep); S.append((x, t, k)); d = len(x) / R; W = [[w, round(at[min(len(at) - 1, max(0, int((s - a) / tempo * 100)))], 2)] for w, s in zip(words, q)]; W[0][1] = min(W[0][1], .05); W = [[w, h] for (w, _), h in zip(W, show)] if show else W
     else: W = [[w, round(.04 + d * .85 * i / max(1, len(words)), 2)] for i, w in enumerate(words)]
-    T[name] = [round(t, 2), round(t + d, 2)] + [round(t + s, 2) for _, s in W]; CAP.append(dict(who='narrator', scene='h', at=round(t, 2), a=0, b=round(d, 2), words=W, y=y, size=size, hold=hold)); t += d + gap
+    T[name] = [round(t, 2), round(t + d, 2)] + [round(t + s, 2) for _, s in W]; CAP.append(dict(who='narrator', scene='h', at=round(t, 2), a=0, b=round(d, 2), words=W, y=y, size=size, hold=hold, mid=1)); t += d + gap
 mark = lambda k, d=0.: T.__setitem__(k, [round(t + d, 2)])
 say('who', ['WHO', 'DO', '*YOU', 'THINK', '\nIS', '*BETTER?'], y=215, size=135, gap=0.); say('who2', ['MAN', 'UNITED...', '\nOR', '*SUNDERLAND?'], y=215, size=135, gap=.05)
 mark('r1'); say('go', ['*GOALS!'], size=200, gap=.04); say('gon', ['TWENTY-THREE...', '\nTO', 'SIXTEEN.'], size=140, gap=.04); say('gow', ['*UNITED!'], size=200, gap=.10)
