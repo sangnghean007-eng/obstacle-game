@@ -1,5 +1,5 @@
 # canh_hull.py: tình huống Hull 2-0, 5 cú máy từ clip hull-2.mp4. python3 canh_hull.py ra.mp4 [wav] | --soi sheet.jpg fps t0 t1
-import sys; from phim import *; import luoi,bongbay as bb
+import sys; from phim import *; import luoi,bongbay as bb,aohull
 f='hull-2.mp4'; END=4.6; NET=1.60
 C=[(0.,f,[(0,.75),(.60,1.32)],[(0,1.0,540,960),(.60,1.08,640,800)]),
    (.60,f,[(0,5.0),(.30,5.33),(.36,5.37),(.365,5.95),(.50,6.55)],[(0,1.24,520,560),(.30,1.36,520,520),(.50,1.30,560,560)],[(.30,18)]),
@@ -45,6 +45,11 @@ def over(o,t,i,v):
         pass
     if i==1: name(o,t,.62,'MENDY',215,300); name(o,t,.66,'MAGUIRE',870,1010)
     caption(o,t,CAP)
+class AO(list):                                                              # khung lấy ra là áo đã sửa
+    def __getitem__(s,n):
+        if n not in s.d: s.d[n]=np.clip(aohull.ao(s.g,n),0,255).astype(np.uint8)
+        return s.d[n]
+_g=src(f); _a=AO(range(len(_g))); _a.g=_g; _a.d={}; F[f]=_a
 if __name__=='__main__':
     if sys.argv[1]=='--soi':
         fp,a,b=map(float,sys.argv[3:6]); L=[]
