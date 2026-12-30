@@ -10,10 +10,22 @@ def lerp(K,t):
     return K[-1][1:]
 _g={}
 def hinh(ten,n):
-    c=CLIP.get(ten); f=f'goc/{ten}.png'
-    if c: f=f'{c[0]}/{Rn(c[1]+min(c[2]-1,max(0,int(round(n)))))+1:03d}.png'
+    c=CLIP.get(ten)            # [thu muc, khung that dau, so khung]; n le: noi bang luong quang hoc tu khung GAN hon
+    if not c: return doc(f'goc/{ten}.png')
+    n=min(c[2]-1,max(0,n)); a=int(np.floor(n+1e-6)); u=float(n-a); F=lambda k:doc(f'{c[0]}/{c[1]+k:03d}.jpg')
+    if u<.08 or a+1>=c[2]: return F(a)
+    if u>.92: return F(a+1)
+    key=(c[0],c[1]+a)
+    if key not in _f:
+        if len(_f)>3: _f.clear()
+        g=lambda i:cv2.GaussianBlur(cv2.resize(cv2.cvtColor(i,cv2.COLOR_BGR2GRAY),(W//2,H//2)),(0,0),1.); D=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); _f[key]=[cv2.resize(D.calc(g(p),g(q),None),(W,H))*2 for p,q in ((F(a),F(a+1)),(F(a+1),F(a)))]
+    fw,bw=_f[key]; Y,X=np.mgrid[0:H,0:W].astype(np.float32)
+    if u<=.5: return cv2.remap(F(a),X-fw[...,0]*u,Y-fw[...,1]*u,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    return cv2.remap(F(a+1),X-bw[...,0]*(1-u),Y-bw[...,1]*(1-u),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+_f={}
+def doc(f):
     if f not in _g:
-        if len(_g)>6: _g.clear()
+        if len(_g)>8: _g.clear()
         _g[f]=cv2.imread(f)
     return _g[f]
 def may(im,z,x,y): 
