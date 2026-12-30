@@ -16,7 +16,7 @@ def luoi():
     dat(g,chu('Snapdragon',XR),540,555,96,33); dat(g,adi(XR),478,498,20,30); dat(g,CRF,548,496,20,28); o[:]=o*(1-a)+g*a
     hull(o,317,772,60,-10); dat(o,SN,447,780,42,2); dat(o,CRF,460,757,10,0); dat(o,adi(DE),428,757,9,0); luu('hc-luoi',o)
 def dat_mat():
-    o=doc('mau/hc-dat-goc.jpg'); dat(o,CO,362,520,112,6); dat(o,HC,404,489,24,8); dat(o,OX,333,480,19,6); dat(o,SN,590,870,112,14); dat(o,CRF,632,818,20,14); dat(o,adi(DE),574,800,18,14); dat(o,chu('32',(38,34,36)),272,632,30,-12); luu('hc-dat',o)
+    o=doc('mau/hc-dat-goc.jpg'); dat(o,CO,362,520,112,6); dat(o,HC,404,489,24,8); dat(o,OX,333,480,19,6); dat(o,SN,590,870,112,14); dat(o,CRF,632,818,20,14); dat(o,adi(DE),574,800,18,14); dat(o,chu('32',(38,34,36)),292,618,27,-10); luu('hc-dat',o)
     o=doc('mau/hc-mat-goc.jpg'); Y,X=np.mgrid[:1280,:720].astype(np.float32)          # liếc mắt lên khán đài, không nhìn ống kính
     for x,y in((331,424),(442,370)): k=np.exp(-(((X-x)/11)**2+((Y-y)/9)**2)); X=X-7*k; Y=Y+3*k
     o=cv2.remap(o,X,Y,cv2.INTER_CUBIC); hull(o,590,905,300,14); dat(o,SN,120,712,34,2); dat(o,CRF,132,697,7,0); luu('hc-mat',o)
