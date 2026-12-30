@@ -19,13 +19,13 @@ def cam_M(i,v):
     z=max(z,1.); hx,hy=W/2/z,H/2/z; x=clip(x,hx,W-hx); y=clip(y,hy,H-hy); return np.float32([[z,0,540-z*x],[0,z,960-z*y]])
 def duong(v):                                                               # bóng từ sau máy bay qua đầu máy vào góc cao, chạm lưới trong rồi rơi sau lưng anh
     if v<HIT+.06: u=(v-.44)/(HIT+.06-.44); r=1/(1/170+(1/62-1/170)*u); return 640+(872-640)*u**.9,-190+(470+190)*u**.85,r,-160*u
-    e=v-HIT-.06; k=min(1,e/.07); g=max(0,e-.17); return 872+22*k-125*(1-np.exp(-g*5)),470-14*k+2350*g**2,62-13*k,-160-e*90
+    e=v-HIT-.06; k=min(1,e/.07); g=max(0,e-.14); return 872+22*k-125*(1-np.exp(-g*5)),470-14*k+4700*g**2,62-13*k,-160-e*90
 def luoilom(o,v):                                                            # lưới trong lõm theo bóng rồi bật lại
     e=v-HIT-.09
     if e<0: return
-    A=(1-np.exp(-e*60))*np.exp(-e*7)*np.cos(e*20); M=cam_M(0,v); x,y=M@np.array([890,456,1.]); z=M[0,0]; d2=((X_-x)**2+(Y_-y)**2)/(150*z)**2
-    bien=np.clip((M[0,0]*945+M[0,2]-X_)/40,0,1)*np.clip((Y_-(M[1,1]*(215+.135*X_)+M[1,2]))/50,0,1); w=(A*np.exp(-d2)*bien).astype(np.float32)
-    mx=(X_-60*w+(X_-x)*.55*w).astype(np.float32); my=(Y_+40*w+(Y_-y)*.55*w).astype(np.float32); o[:]=cv2.remap(o.astype(np.float32),mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    A=(1-np.exp(-e*60))*np.exp(-e*7)*np.cos(e*20); M=cam_M(0,v); x,y=M@np.array([890,456,1.]); z=M[0,0]; d2=((X_-x)**2+(Y_-y)**2)/(230*z)**2
+    bien=np.clip((M[0,0]*945+M[0,2]-X_)/40,0,1)*np.clip((Y_-(M[1,1]*(215+.135*X_)+M[1,2]))/50,0,1)*np.clip((M[1,1]*665+M[1,2]-Y_)/120,0,1); w=(A*np.exp(-d2)*bien).astype(np.float32)
+    mx=(X_-120*w+(X_-x)*.85*w).astype(np.float32); my=(Y_+85*w+(Y_-y)*.85*w).astype(np.float32); o[:]=cv2.remap(o.astype(np.float32),mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
 def bongbay(o,v):
     if v<.44: return
     x,y,r,q=duong(v); M=cam_M(0,v); m=None
