@@ -48,7 +48,7 @@ def A(tep,chon=None):
     a=np.load(tep,mmap_mode='r'); L=list(range(len(a))) if chon is None else chon
     f=lambda k:np.array(a[L[k]],np.float32); f.N=len(L); f.ten=tep; return f
 def vang(o,k,n):          # the do thanh the vang (canh the thu nhat, thu hai)
-    h=cv2.cvtColor(o,cv2.COLOR_BGR2HSV); m=((h[...,0]<6)|(h[...,0]>172))&(h[...,1]>150)&(h[...,2]>120); m[H*45//100:]=0; n_,l,s,_=cv2.connectedComponentsWithStats(m.astype(np.uint8)); 
+    h=cv2.cvtColor(o,cv2.COLOR_BGR2HSV); m=((h[...,0]<15)|(h[...,0]>172))&(h[...,1]>165)&(h[...,2]>120); m[H*30//100:]=0; n_,l,s,_=cv2.connectedComponentsWithStats(m.astype(np.uint8)); 
     if n_>1: m=l==1+np.argmax(s[1:,4])
     m=cv2.GaussianBlur(cv2.dilate(m.astype(np.uint8),np.ones((5,5))).astype(np.float32),(0,0),1.2)[...,None]; g=o.max(2,keepdims=True)/215.; return (o*(1-m)+np.float32([40,214,250])*g.clip(.3,1.03)*m).clip(0,255).astype(np.uint8)
 if __name__=='__main__': sys.modules['phimca']=sys.modules['__main__']
