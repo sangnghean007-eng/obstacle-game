@@ -90,7 +90,7 @@ def bang(j):
         if h==0 and j>=33 and j<37 and j%2: cv2.circle(c:=np.zeros(L.shape[:2],np.float32),(80,y+15),5,1.,1); L[:]=np.maximum(L,c[...,None]*np.float32(TR))
     a=sum(q for i,q in enumerate(AH[:5]) if j>=B[(0,i)]); b=sum(q for i,q in enumerate(AN) if j>=B[(1,i)])
     L[64:65]=np.float32(XL)*.7; dat(L,vet(f'{a} - {b}',18),68,46,HO)
-    tre=j>=37; o=nen(j,'goc/M1-B.png',40-j*1.6); im=np.exp(-max(0,j-37)/3.) if tre else (.28 if any(j-k in (0,1) for k in B.values()) else 0); sh=np.random.default_rng(j).normal(0,1,2)*13*im
+    tre=j>=37; o=nen(j,'goc/M1-B.png',40-j*1.6); im=np.exp(-max(0,j-37)/3.) if tre else (.28 if any(j-k in (0,1) for k in B.values()) else 0); sh=np.random.default_rng(abs(j)).normal(0,1,2)*13*im
     o=bang3(o,den(L),540+sh[0],800+sh[1],900,np.interp(j,[0,30,60],[-.26,-.05,.10]),.0)
     khan(o,t,np.interp(j,[0,8,30,36,37,41,60],[.4,.7,.5,.05,.05,1,.9]),[(40,196,244),(36,186,236)] if tre else [(40,196,244),(214,96,40),(36,186,236)])
     z=np.interp(j,[0,28,36,38,60],[1.0,1.02,1.04,1.10,1.14]); o=may(o,z,np.interp(j,[28,38],[0,24]),np.interp(j,[28,38],[-60,-130]))

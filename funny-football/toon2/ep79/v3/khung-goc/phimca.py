@@ -39,11 +39,12 @@ def vang(o,k,n):          # the do thanh the vang (canh the thu nhat, thu hai)
     h=cv2.cvtColor(o,cv2.COLOR_BGR2HSV); m=((h[...,0]<6)|(h[...,0]>172))&(h[...,1]>150)&(h[...,2]>120); m[H*45//100:]=0; n_,l,s,_=cv2.connectedComponentsWithStats(m.astype(np.uint8)); 
     if n_>1: m=l==1+np.argmax(s[1:,4])
     m=cv2.GaussianBlur(cv2.dilate(m.astype(np.uint8),np.ones((5,5))).astype(np.float32),(0,0),1.2)[...,None]; g=o.max(2,keepdims=True)/215.; return (o*(1-m)+np.float32([40,214,250])*g.clip(.3,1.03)*m).clip(0,255).astype(np.uint8)
+if __name__=='__main__': sys.modules['phimca']=sys.modules['__main__']
 from lich import PHIM,CAP,TEN          # lich phim o tep rieng
 BD=np.cumsum([0]+[f.N for f in PHIM]); TONG=int(BD[-1])
 def khung(i):
     s=int(np.searchsorted(BD,i,side='right')-1); o=PHIM[s](i-BD[s])[...,::-1].copy(); t=i/30
-    for a,b,ten,x,y in TEN: name(o,t,a,ten,x,y,b=b)
+    for a,b,ten,x,y in TEN: name(o,t,a,ten,x,y,b=b,z=84)
     caption(o,t,CAP); return np.clip(o,0,255).astype(np.uint8)[...,::-1]
 if __name__=='__main__':
     cv2.setNumThreads(1)
