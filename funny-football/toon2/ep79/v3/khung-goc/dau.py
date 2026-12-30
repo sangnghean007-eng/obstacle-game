@@ -2,15 +2,21 @@
 import cv2,numpy as np,sys
 from sua_goc2 import net
 def sach(f):
-    a=cv2.imread(f)[...,::-1].astype(np.float32); r,g,b=a[...,0],a[...,1],a[...,2]
-    m=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(m,[np.int32([(170,270),(178,370),(215,410),(300,462),(352,462),(368,425),(372,385),(368,335),(330,325),(290,318),(240,300)])],1); cv2.fillPoly(m,[np.int32([(286,366),(330,344),(368,366),(366,388),(320,388)])],0)
-    L=a.mean(2); s=(m>0)&(L>105)&(r-b<100)&(r<232); s=cv2.dilate(s.astype(np.uint8),np.ones((5,5)))*(L>95); base=np.array([228,166,126.]); k=cv2.GaussianBlur(s.astype(np.float32),(0,0),1.2)[...,None]; q=a*(1-k)+base*k
-    w=np.zeros(m.shape,np.uint8); cv2.fillPoly(w,[np.int32([(255,150),(350,146),(350,178),(255,182)]),np.int32([(205,292),(250,350),(258,345),(214,288)]) ],1); w=((w>0)&(cv2.morphologyEx(L.astype(np.uint8),cv2.MORPH_BLACKHAT,np.ones((13,13),np.uint8))>10)).astype(np.uint8); q=cv2.inpaint(q.clip(0,255).astype(np.uint8),cv2.dilate(w,np.ones((4,4),np.uint8)),4,cv2.INPAINT_TELEA).astype(np.float32)
-    # rút dọc nhẹ, bớt biếm họa
-    return q
-def ghep(g,f,k=.232,X0=384.,Y0=469.,ky=.95):
+    a=cv2.imread(f)[...,::-1].astype(np.float32); H,W=a.shape[:2]; Y,X=np.mgrid[:H,:W].astype(np.float32)
+    # râu lún phún: đưa về màu da, giữ môi, nét viền và bóng dưới môi
+    m=np.zeros((H,W),np.uint8); cv2.fillPoly(m,[np.int32([(186,325),(196,385),(222,412),(300,444),(345,444),(366,415),(372,330),(350,322),(320,326),(285,335),(230,330)])],1); cv2.fillPoly(m,[np.int32([(286,366),(318,346),(362,348),(362,368),(350,372),(296,373)])],0)
+    L=a.mean(2); da=np.median(a[285:320,225:290].reshape(-1,3),0); s=(m>0)&(L>98); s=cv2.morphologyEx(s.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5),np.uint8))*(L>70)*(m>0); k=cv2.GaussianBlur(s.astype(np.float32),(0,0),1.)[...,None]
+    bong=1/(1+np.exp(-((X-352)+(Y-390)*.25)/2)); nen=da*(1-.13*bong[...,None]); a=a*(1-k)+nen*k
+    # mắt ngước về phía bóng
+    dx=dy=np.zeros((H,W),np.float32)
+    for x,y in((263,241),(355,239)): g=np.exp(-((X-x)/11)**4-((Y-y)/9)**4); dx=dx+4*g; dy=dy-3*g
+    a=cv2.remap(a.astype(np.float32),X-dx,Y-dy,cv2.INTER_CUBIC)
+    # môi hé
+    a=net(a,[((312,364),(330,366.5)),((330,366.5),(350,365.5))],4.2,(70,26,24)); a=net(a,[((318,363),(345,364))],1.6,(232,224,214))
+    return a
+def ghep(g,f,k=.222,X0=387.,Y0=474.,ky=1.):
     a=sach(f); r,gg,b=a[...,0],a[...,1],a[...,2]; key=(gg>r+35)&(gg>b+20); m=(~key).astype(np.uint8); n,l,st,_=cv2.connectedComponentsWithStats(m); m=(l==1+np.argmax(st[1:,4])).astype(np.uint8)
-    ao=np.zeros_like(m); ao[555:]=1; cv2.fillPoly(ao,[np.int32([(0,470),(165,488),(168,505),(200,535),(245,555),(285,552),(297,520),(300,478),(512,470),(512,640),(0,640)])],1); m[ao>0]=0
+    ao=np.zeros_like(m); ao[548:]=1; cv2.fillPoly(ao,[np.int32([(0,455),(156,462),(170,485),(215,520),(262,544),(300,545),(318,525),(322,470),(512,460),(512,640),(0,640)])],1); m[ao>0]=0
     a[key]=0; H,W=g.shape[:2]; Y0=Y0+(1-ky)*k*468; A=np.float32([[k,0,X0],[0,k*ky,Y0]]); sig=.42/k
     q=cv2.warpAffine(cv2.GaussianBlur(a,(0,0),sig),A,(W,H),flags=cv2.INTER_LINEAR); mm=cv2.warpAffine(cv2.GaussianBlur(m.astype(np.float32),(0,0),sig),A,(W,H)); mm=np.clip((mm-.28)/.5,0,1)
     q=np.clip(q+.5*(q-cv2.GaussianBlur(q,(0,0),1.1)),0,255); q=q*np.array([.97,.955,.93])
@@ -25,12 +31,12 @@ def ghep(g,f,k=.232,X0=384.,Y0=469.,ky=.95):
     # cổ áo: lấp phần cổ cũ bằng vải, rồi khoét cổ mới
     c=np.zeros((H*4,W*4),np.uint8); cv2.fillPoly(c,[np.int32(np.array(P([(150,503),(200,480),(440,480),(468,503),(470,600),(425,712),(360,765),(300,778),(240,762),(180,700),(152,600)]))*4)],255); c=cv2.resize(c,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)[...,None]/255; g=g*(1-c)+np.array([44,44,45.])*c
     # viền cổ áo tròn, cổ chỉ hiện trong vòng cổ
-    t=np.linspace(0,1,40); cx=np.array([(172+t_*236,560+4*t_*(1-t_)*190) for t_ in t]); v=np.zeros((H*4,W*4),np.uint8); cv2.fillPoly(v,[np.int32(np.array(P([tuple(p) for p in cx]+[(660,560),(660,0),(0,0),(0,560)]))*4)],255); v=cv2.resize(v,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)/255; fm=np.zeros(m.shape,np.uint8); cv2.fillPoly(fm,[np.int32([(0,0),(512,0),(512,500),(330,476),(300,470),(204,408),(186,360),(160,352),(0,352)])],1); fm=cv2.warpAffine(cv2.GaussianBlur((fm*m).astype(np.float32),(0,0),sig),A,(W,H)); fm=np.clip((fm-.28)/.5,0,1); mm=mm*v
+    t=np.linspace(0,1,40); cx=np.array([(172+t_*236,560+4*t_*(1-t_)*190) for t_ in t]); v=np.zeros((H*4,W*4),np.uint8); cv2.fillPoly(v,[np.int32(np.array(P([tuple(p) for p in cx]+[(660,560),(660,0),(0,0),(0,560)]))*4)],255); v=cv2.resize(v,(W,H),interpolation=cv2.INTER_AREA).astype(np.float32)/255; fm=np.zeros(m.shape,np.uint8); cv2.fillPoly(fm,[np.int32([(0,0),(512,0),(512,470),(362,452),(330,454),(290,449),(202,396),(184,352),(160,352),(0,352)])],1); fm=cv2.warpAffine(cv2.GaussianBlur((fm*m).astype(np.float32),(0,0),sig),A,(W,H)); fm=np.clip((fm-.28)/.5,0,1); mm=mm*v
     g=g*(1-mm[...,None])+q*mm[...,None]
     pp=P([tuple(p) for p in cx]); g=net(g,[(pp[i],pp[i+1]) for i in range(2,37)],2.2,(10,10,11)); po=P([(290+(x-290)*1.16,y+20) for x,y in cx]); g=net(g,[(po[i],po[i+1]) for i in range(4,35)],1.1,(18,18,19))
     g=g*(1-fm[...,None])+q*fm[...,None]
     return g
 if __name__=='__main__':
-    g=ghep(np.load('m5d.npy').astype(np.float32),sys.argv[1]); np.save('m5e.npy',g); f=g.clip(0,255).astype(np.uint8)[...,::-1]; cv2.imwrite('goc/K6-5e.png',f)
+    g=ghep(np.load('m5d.npy').astype(np.float32),sys.argv[1]); u=g[1186:1212,180:206].clip(0,255).astype(np.uint8); w=((u[...,2]>110)|(u[...,0]<205)).astype(np.uint8); w[:3]=0; g[1186:1212,180:206]=cv2.inpaint(u,cv2.dilate(w,np.ones((3,3),np.uint8)),4,cv2.INPAINT_TELEA); e=np.zeros(g.shape[:2],np.float32); e[1187:1214,168:219]=1; e=cv2.GaussianBlur(e,(0,0),2.2)[...,None]; g=g*(1-e)+np.median(g[1216:1230,170:225].reshape(-1,3),0)*e; np.save('m5e.npy',g); f=g.clip(0,255).astype(np.uint8)[...,::-1]; cv2.imwrite('goc/K6-5e.png',f)
     s=sach(sys.argv[1]).clip(0,255).astype(np.uint8)[...,::-1]; r=lambda i,h:cv2.resize(i,None,fx=h/i.shape[0],fy=h/i.shape[0],interpolation=3)
     cv2.imwrite('z.jpg',np.hstack([r(s,800),r(f[460:620,390:500],800),r(f[400:800,180:640],800)]))
