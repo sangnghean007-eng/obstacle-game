@@ -37,3 +37,20 @@ class Tam:
         for (a,b,t),n in zip(cot,ten):
             w=b-a; h=w*16/9; c=o[int(t*K):int((t+h)*K),int(a*K):int(b*K)]; c=cv2.resize(c,(1080,1920),interpolation=cv2.INTER_LANCZOS4); c=np.clip(c+.35*(c.astype(np.float32)-cv2.GaussianBlur(c,(0,0),2)),0,255).astype(np.uint8); cv2.imwrite(f'goc/{n}.png',c); R.append(cv2.resize(c,(xem,xem*16//9),interpolation=3))
         cv2.imwrite('z.jpg',np.hstack(R))
+    def tocsam(s,P,ref=190):
+        h_=s.h.copy(); p=np.zeros(s.h.shape[:2],np.uint8); cv2.fillPoly(p,[np.int32(np.float32(P)*s.K)],1); s.h[p==0]=0; x=[q[0] for q in P]; y=[q[1] for q in P]
+        s.tay(s.vung(min(x)-4,min(y)-4,max(x)+4,max(y)+4),(5,60,45),(30,256,256),(34,38,52),ref); s.h=h_
+    def datay(s,x0,y0,x1,y1):
+        v=np.zeros(s.h.shape[:2],np.uint8); q=s.vung(x0,y0,x1,y1); m=((s.h[...,0]<19)&(s.h[...,1]>70)&(s.h[...,2]>60)).astype(np.uint8); v[q]=m[q]; v=cv2.morphologyEx(v,cv2.MORPH_CLOSE,np.ones((9,9))); v=cv2.morphologyEx(v,cv2.MORPH_OPEN,np.ones((5,5))); return cv2.GaussianBlur(cv2.dilate(v,np.ones((7,7))).astype(np.float32),(0,0),.8)
+    def gang(s,P):
+        p=np.zeros(s.h.shape[:2],np.uint8); cv2.fillPoly(p,[np.int32(np.float32(P)*s.K)],1); g=s.o.mean(2); m=p*((s.o.max(2)-s.o.min(2))<26).astype(np.uint8)*(g<140); m=cv2.GaussianBlur(cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((3,3))).astype(np.float32),(0,0),.8)[...,None]; k=np.clip((g-34)/38,0.08,1.12)[...,None]; s.o=s.o*(1-m)+np.float32([188,212,222])*k*m
+    def da(s,P,gau):
+        g=cv2.GaussianBlur(s.G.mean(2),(0,0),.7); xam=((s.G.max(2)-s.G.min(2))<34)&(g<115); p=np.zeros(s.h.shape[:2],np.uint8); cv2.fillPoly(p,[np.int32(np.float32(P)*s.K)],1)
+        x=cv2.morphologyEx(xam.astype(np.uint8),cv2.MORPH_OPEN,np.ones((5,5))); x=cv2.morphologyEx(x,cv2.MORPH_CLOSE,np.ones((9,9))); D=cv2.distanceTransform(x,cv2.DIST_L2,5); toi=(g<26).astype(np.uint8); dam=cv2.dilate(cv2.morphologyEx(toi,cv2.MORPH_OPEN,np.ones((6,6))),np.ones((3,3)))
+        sang=np.float32([112,152,204])*np.clip(.86+(g-34)/90,.86,1.1)[...,None]; bongm=cv2.GaussianBlur((dam>0).astype(np.float32),(0,0),1.2)[...,None]; mau=sang*(1-bongm)+np.float32([78,112,164])*bongm
+        net=((toi>0)&(dam==0))|(D<4.2); net=cv2.GaussianBlur((net&(g<40)).astype(np.float32),(0,0),.7)[...,None]; mau=mau*(1-net)+14*net
+        m=cv2.GaussianBlur((p*x).astype(np.float32),(0,0),.7)[...,None]; s.o=s.o*(1-m)+mau*m
+        l=np.zeros(s.h.shape[:2],np.uint8); cv2.polylines(l,[np.int32(np.float32(gau)*s.K)],False,1,5,cv2.LINE_AA); l=cv2.GaussianBlur((l*x).astype(np.float32),(0,0),.6)[...,None]; s.o=s.o*(1-l)+12*l
+
+    def danho(s,P):
+        p=np.zeros(s.h.shape[:2],np.uint8); cv2.fillPoly(p,[np.int32(np.float32(P)*s.K)],1); g=s.G.mean(2); m=cv2.GaussianBlur((p*((s.G.max(2)-s.G.min(2))<34)*(g<100)*(g>22)).astype(np.float32),(0,0),.7)[...,None]; s.o=s.o*(1-m)+np.float32([112,152,204])*np.clip(.8+(g-30)/120,.7,1.05)[...,None]*m
