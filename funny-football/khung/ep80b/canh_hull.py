@@ -1,12 +1,12 @@
 # canh_hull.py: tình huống Hull 2-0, 5 cú máy từ clip hull-2.mp4. python3 canh_hull.py ra.mp4 [wav] | --soi sheet.jpg fps t0 t1
-import sys; from phim import *; import luoi
-f='hull-2.mp4'; END=5.45; NET=2.05
-C=[(0.,f,[(0,.35),(.80,1.32)],[(0,1.0,540,960),(.80,1.10,640,800)]),
-   (.80,f,[(0,5.07),(.25,5.33),(.33,5.36),(.34,5.55),(.70,6.30)],[(0,1.30,520,520),(.33,1.42,520,480),(.70,1.36,560,560)],[(.25,16)]),
-   (1.50,f,[(0,2.66),(.55,4.13),(1.05,4.40)],[(0,1.0,540,960),(1.05,1.0,540,960)],[(.55,14)]),
-   (2.55,f,[(0,7.27),(1.10,9.35)],[(0,1.04,540,960),(1.10,1.16,540,860)]),
-   (3.65,f,[(0,10.85),(1.80,13.2)],[(0,1.0,540,960),(1.80,1.30,430,900)])]
-CAP=[dict(at=.10,a=0,b=.62,words=[('HULL.',.0)],y=1360,size=190,hold=.05),dict(at=2.10,a=0,b=.85,words=[('*TWO-NIL.',0.)],y=1360,size=200,hold=.12)]
+import sys; from phim import *; import luoi,bongbay as bb
+f='hull-2.mp4'; END=4.6; NET=1.60
+C=[(0.,f,[(0,.75),(.60,1.32)],[(0,1.0,540,960),(.60,1.08,640,800)]),
+   (.60,f,[(0,5.0),(.30,5.33),(.36,5.37),(.365,5.95),(.50,6.55)],[(0,1.24,520,560),(.30,1.36,520,520),(.50,1.30,560,560)],[(.30,18)]),
+   (1.10,f,[(0,2.87),(.50,3.85),(1.05,4.08)],[(0,1.0,540,960),(1.05,1.0,540,960)],[(.50,14)]),
+   (2.15,f,[(0,10.85),(.45,11.5),(.75,12.3),(1.35,13.1)],[(0,1.0,540,960),(.35,1.03,520,960),(.75,1.72,400,1000),(1.35,1.84,400,1000)]),
+   (3.50,f,[(0,7.27),(1.10,9.35)],[(0,1.04,540,960),(1.10,1.16,540,860)])]
+CAP=[dict(at=.06,a=0,b=.60,words=[('HULL.',.0)],y=1360,size=190,hold=.05),dict(at=1.63,a=0,b=.48,words=[('*TWO-NIL.',0.)],y=190,size=200,hold=.02)]
 # bảng điện tử trên khán đài (toạ độ khung nguồn ở giây 12.0), bám theo khán đài bằng điểm ảnh
 TX=[0,365,695,892,1080]; TOP=[248,292,330,343,349]; BOT=[306,347,378,397,398]
 def bang():
@@ -34,10 +34,16 @@ def cam_M(C,i,v):
 def over(o,t,i,v):
     if i in (0,2):                                                          # lưới thật trước máy
         d=t-NET; ph=0. if d<0 else (1-np.exp(-d*30))*(.95+.35*np.exp(-d*7)*np.cos(d*21))
-        z,x,y=lerp(C[i][3],v); n=luoi.luoi(o,545,690,max(0,ph),r=470,t=t,day=4); o[:]=n
-    if i==4:
-        k=int(round(lerp(C[4][2],v)[0]*30)); M=cam_M(C,i,v)@np.vstack([bam(k),[0,0,1]]); a=cv2.warpAffine(BO,M,(W,H)); m=cv2.warpAffine(BM,M,(W,H)); m=m[...,None] if m.ndim==2 else m; o[:]=o*(1-m)+a*m
-        name(o,t,3.73,'MAGUIRE',330,1640)
+        if i==2:
+            S_=src(f); k=int(round(lerp(C[2][2],v)[0]*30)); o[:]=bb.sach(S_,k); u=min(1,v/.50); D=1/(1/48+(1/205-1/48)*u); e=max(0,v-.50)        # khoảng cách giảm đều: to dần tự nhiên
+            x,y=640-95*u**1.6,560+250*u**1.5; r=D+(38*(1-np.exp(-e*16)) if e else 0); y+=2100*max(0,e-.10)**2
+            gx,gy=x-10,1330+430*u; sh=np.zeros((H,W),np.float32); cv2.ellipse(sh,(int(gx),int(gy)),(int(r*.8),int(r*.16)),0,0,360,1,-1); o[:]=o*(1-.28*cv2.GaussianBlur(sh,(0,0),4)[...,None]*(u<.75))
+            o[:]=bb.ve(o,x,y,r,-70*(1-u)-e*25,S_)
+        n=luoi.luoi(o,545,820,max(0,ph),r=470,t=t,day=4); o[:]=n
+    if i==3:
+        k=int(round(lerp(C[3][2],v)[0]*30)); M=cam_M(C,i,v)@np.vstack([bam(k),[0,0,1]]); a=cv2.warpAffine(BO,M,(W,H)); m=cv2.warpAffine(BM,M,(W,H)); m=m[...,None] if m.ndim==2 else m; o[:]=o*(1-m)+a*m
+        pass
+    if i==1: name(o,t,.62,'MENDY',215,300); name(o,t,.66,'MAGUIRE',870,1010)
     caption(o,t,CAP)
 if __name__=='__main__':
     if sys.argv[1]=='--soi':
