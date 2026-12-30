@@ -1,10 +1,10 @@
 # canh_thumon.py: "Four-nil down. Twice." Lammens ở Anfield, 3 cú máy từ clip thumon-1.mp4. python3 canh_thumon.py ra.mp4 [wav] | --soi sheet.jpg fps t0 t1
 import sys; from phim import *
-f='thumon-1.mp4'; HIT=.70; NET2=1.36; END=3.35                                # .70 bóng qua đầu găng; 1.36 bóng căng lưới sát máy
+f='thumon-1.mp4'; HIT=.70; NET2=1.36; END=3.0                                # .70 bóng qua đầu găng; 1.36 bóng căng lưới sát máy
 C=[(0.,f,[(0,.45),(.34,1.45),(.70,2.62),(1.33,5.45)],[(0,1.0,540,960),(.70,1.03,560,940),(1.33,1.07,570,1010)],[(1.16,16)]),
    (1.33,f,[(0,5.99),(.14,6.50),(.45,7.35)],[(0,1.16,470,960),(.12,1.0,540,960),(.45,1.05,520,980)],[(.03,30)]),
-   (1.78,f,[(0,11.1),(1.57,13.9)],[(0,1.0,540,960),(1.57,1.14,520,1010)])]
-CAP=[dict(at=.06,a=0,b=1.18,words=[('FOUR-NIL',.0),('DOWN.',.44)],y=215,size=150,hold=.02),dict(at=1.36,a=0,b=.72,words=[('*TWICE.',0.)],y=230,size=230,hold=.02)]
+   (1.78,f,[(0,11.1),(1.22,13.7)],[(0,1.0,540,960),(1.22,1.14,520,1010)])]
+CAP=[dict(at=.06,a=0,b=1.18,words=[('FOUR-NIL',.0),('DOWN.',.44)],y=205,size=132,hold=.02),dict(at=1.36,a=0,b=.72,words=[('*TWICE.',0.)],y=230,size=230,hold=.02)]
 def mau():                                                                   # bóng vàng mẫu từ khung tĩnh cũ
     a=cv2.cvtColor(cv2.imread(HERE+'/mau/may-thumon-2.jpg'),cv2.COLOR_BGR2RGB); r=54.5; return cv2.warpAffine(a,np.float32([[380/r,0,400-577*380/r],[0,380/r,400-334*380/r]]),(800,800),flags=cv2.INTER_CUBIC).astype(np.float32)
 SP=mau(); Y_,X_=np.mgrid[0:1920,0:1080]
@@ -18,7 +18,7 @@ def cam_M(i,v):
         if d>=0: x+=k*np.exp(-d*14)*np.sin(d*95); y+=k*np.exp(-d*14)*np.cos(d*80)
     z=max(z,1.); hx,hy=W/2/z,H/2/z; x=clip(x,hx,W-hx); y=clip(y,hy,H-hy); return np.float32([[z,0,540-z*x],[0,z,960-z*y]])
 def duong(v):                                                               # bóng từ sau máy bay qua đầu máy vào góc cao, chạm lưới trong rồi rơi sau lưng anh
-    if v<HIT+.06: u=(v-.44)/(HIT+.06-.44); r=1/(1/170+(1/62-1/170)*u); return 640+(872-640)*u**.9,-190+(470+190)*u**.85,r,-160*u
+    if v<HIT+.06: u=(v-.44)/(HIT+.06-.44); r=1/(1/170+(1/62-1/170)*u); return 1290+(872-1290)*u**.95,40+(470-40)*u**1.05,r,-160*u
     e=v-HIT-.06; k=min(1,e/.07); g=max(0,e-.14); return 872+22*k-125*(1-np.exp(-g*5)),470-14*k+4700*g**2,62-13*k,-160-e*90
 def luoilom(o,v):                                                            # lưới trong lõm theo bóng rồi bật lại
     e=v-HIT-.09
