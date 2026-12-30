@@ -31,10 +31,10 @@ cu=cv2.imread('/tmp/v8/k6f/271.png'); bx,by=559,392
 def tim():
     # bong sach cat tu hinh tinh K6-5 (bong lon hon, net)
     b=cv2.imread('/tmp/v8/goc/K6-3q.png')[70:260,405:590]; return b
-_b=tim(); _h,_w=_b.shape[:2]; _c=(507-405,163-70); _r=81
+_b=tim(); _h,_w=_b.shape[:2]; _b=cv2.resize(_b,(_w,177),interpolation=cv2.INTER_AREA); _h=177; _c=(89.6,87.); _r=79.
 _h=cv2.cvtColor(_b.clip(0,255).astype(np.uint8),cv2.COLOR_BGR2HSV).astype(np.float32); _g=((_h[...,0]>28)&(_h[...,0]<85)&(_h[...,1]>40)); _h[...,1][_g]*=.08; _b=cv2.cvtColor(_h.astype(np.uint8),cv2.COLOR_HSV2BGR).astype(np.float32); _h,_w=_b.shape[:2]   # khu xanh giay con dinh
 def bong(o,tam_,r,quay):
-    a=np.zeros((_h,_w),np.float32); cv2.circle(a,_c,_r,1.,-1,cv2.LINE_AA); s=r/_r; M=cv2.getRotationMatrix2D(_c,quay,s); M[0,2]+=tam_[0]-_c[0]; M[1,2]+=tam_[1]-_c[1]
+    a=np.zeros((_h,_w),np.float32); cv2.circle(a,(int(_c[0]*16),int(_c[1]*16)),int(_r*16),1.,-1,cv2.LINE_AA,4); s=r/_r; M=cv2.getRotationMatrix2D(_c,quay,s); M[0,2]+=tam_[0]-_c[0]; M[1,2]+=tam_[1]-_c[1]
     q=cv2.warpAffine(cv2.GaussianBlur(_b,(0,0),max(.01,.4/s)),M,(1080,1920),flags=cv2.INTER_AREA); a=cv2.warpAffine(a,M,(1080,1920),flags=cv2.INTER_LINEAR)[...,None]; return o*(1-a)+q*a
 def canh3(k,b=None,N=10):
     """b=((x,y,r) dau, cuoi khung, quay)"""
