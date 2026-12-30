@@ -1,13 +1,14 @@
 # canh_moc.py: cú móc bóng của Ronaldo, 5 cú máy từ clip/cu-moc-1.mp4. python3 canh_moc.py ra.mp4 [wav] | --soi sheet.jpg fps t0 t1 [rộng]
-import sys; from phim import *; import luoi79 as lu
+import sys; from phim import *; import luoi79 as lu,tach
 f='cu-moc-1.mp4'; END=6.45; CH,CO=2.95,3.4666                                  # chạm chân, trúng cột
-C=[(0.,f,[(0,.03),(1.1,1.35),(2.2,2.52)],[(0,1.03,540,940),(2.2,1.13,600,900)]),
-   (2.2,f,[(0,3.1),(.75,4.57),(.79,4.6),(1.05,4.95)],[(0,1.02,540,960),(1.05,1.05,530,930)],[(.75,10)]),
-   (3.25,f,[(0,8.08),(.20,8.42),(.27,8.55),(.85,9.4)],[(0,1.02,540,960),(.85,1.09,600,900)],[(.20,16)]),
-   (4.1,f,[(0,5.55),(.33,6.3),(.65,6.75)],[(0,1.16,560,1130),(.65,1.24,620,1180)],[(.30,12)]),
+C=[(0.,f,[(0,.03),(1.12,1.14),(1.74,2.05),(2.25,2.55)],[(0,1.02,540,940),(1.0,1.05,560,930),(1.7,1.12,610,880),(2.25,1.24,690,820)]),
+   (2.25,f,[(0,3.2),(.70,4.57),(.74,4.6),(.85,4.75)],[(0,1.02,540,960),(.85,1.05,530,930)],[(.71,14)]),
+   (3.1,f,[(0,8.0),(.35,8.42),(.42,8.55),(1.1,9.55)],[(0,1.02,540,960),(1.1,1.10,600,900)],[(.367,18)]),
+   (4.2,f,[(0,5.85),(.55,6.75)],[(0,1.16,560,1130),(.55,1.24,620,1180)],[(.20,16)]),
    (4.75,f,[(0,11.11),(.40,11.41)],[(0,1.02,540,960),(.40,1.07,565,930)]),
-   (5.15,f,[(0,12.25),(.27,12.72),(.65,13.55),(1.35,14.6)],[(0,1.66,755,580),(1.2,1.74,760,565)])]
-CAP=[dict(at=2.50,a=0,b=.72,words=[('OVERHEAD',.0),('\n*KICK.',.22)],x=745,y=1400,size=160,hold=.0),dict(at=3.62,a=0,b=1.05,words=[('*THE',.0),('*POST!',.10)],x=470,w=640,y=150,size=200,hold=.03),dict(at=5.55,a=0,b=.9,words=[('*OFFSIDE.',0.)],x=292,w=465,y=105,size=190,hold=0)]
+   (5.15,f,[(0,12.25),(.25,12.72),(.6,13.45)],[(0,1.66,755,580),(.6,1.72,758,570)]),
+   (5.75,f,[(0,13.45),(.25,13.75),(.7,14.7)],[(0,2.76,884,350),(.7,2.95,890,335)])]
+CAP=[dict(at=2.50,a=0,b=.57,words=[('OVERHEAD',.0),('\n*KICK.',.22)],x=745,y=1400,size=160,hold=.0),dict(at=3.62,a=0,b=1.05,words=[('*THE',.0),('*POST!',.10)],x=470,w=640,y=150,size=200,hold=.03),dict(at=5.79,a=0,b=.7,words=[('*OFFSIDE.',0.)],x=305,w=560,y=1395,size=190,hold=0)]
 _b=np.asarray(Image.open('/tmp/v8/bong_goc.png').convert('RGB')).astype(np.float32); K=427/381.; BX,BY,BR=182*K,203*K,150*K   # tâm, bán kính bóng mẫu (px ảnh 427)
 def bong(o,x,y,r,q,vet=None):
     """vẽ quả bóng của tranh gốc; vet=(dx,dy) kéo vệt mờ theo hướng bay"""
@@ -54,28 +55,34 @@ def sach(o,i,k):
         B=cv2.warpAffine(PD['b'],PD[k],(W,H)); m=np.zeros((H,W),np.float32); m[400:690,380:600]=1; m=cv2.GaussianBlur(m,(0,0),14)[...,None]*clip((411-k)/8); o[:]=o*(1-m)+B*m
     if i>=4 and k<=396:
         y0,y1,x0,x1=540,800,690,900; q=o[y0:y1,x0:x1]; hs=cv2.cvtColor(np.clip(q,0,255).astype(np.uint8),cv2.COLOR_RGB2HSV); m=((hs[...,0]<23)&(hs[...,1]>125)&(hs[...,2]>150)).astype(np.float32); m=cv2.GaussianBlur(m,(0,0),1)[...,None]; o[y0:y1,x0:x1]=q*(1-m)+np.array([236,212,62],np.float32)*np.clip(q.max(2,keepdims=True)/235,.6,1.05)*m    # cờ lúc hạ: cùng một màu vàng
+def dep(o,q0,z):
+    """ép bóng dẹt vào cột: chỉ lấy vùng bóng của q0, nén ngang quanh mép cột"""
+    m=np.zeros((H,W),np.float32); cv2.circle(m,(830,690),46,1,-1,cv2.LINE_AA); M=np.float32([[z,0,874*(1-z)],[0,1.07,-690*.07]]); mm=cv2.warpAffine(m,M,(W,H))[...,None]; return o*(1-mm)+cv2.warpAffine(q0*m[...,None],M,(W,H))
 def nguon(o,i,v,k):
     """mọi thứ vẽ trên khung nguồn (trước khi máy quay phóng)"""
     sach(o,i,k)
     if i==0:
-        u=v/1.05; x=528+110*u; y=418-455*u+30*u*u
-        if y>-60: bong(o,x,y,20+7*u,v*300)
+        x=528+118*v; y=62+356*((v-1.25)/1.25)**2; r_=30+7*v; g=np.exp(-((np.arange(W)[None]-x)**2+(np.arange(H)[:,None]-y)**2)/(2*(r_*1.45)**2))[...,None]*.42; o[:]=o*(1-g)+np.array([235,240,250],np.float32)*g; bong(o,x,y,r_,v*300)
         lu_=lu.sau(o,v); o[:]=lu_
     if i==1:
-        d=v-(CH-2.2)
-        if d<.045: u=clip((v-.38)/(CH-2.2-.38)); 
-        if v>.36 and d<=0: bong(o,340-70*u,-150+527*u**1.15,78,200*v)
-        elif 0<d<=.040: bong(o,271,374,78,160)
-        elif d>.040 and d<.30: e=(d-.04)*30; bong(o,290+235*e,366-34*e,78-1.5*e,160-60*e,vet=(150,-22))
+        d=v-(CH-2.25); L=max(0,58*(1-((v-.72)/.36)**2))                    # bật khỏi cỏ 0,36 giây trước lúc chạm bóng
+        if L>0:
+            m,_=tach.mot(k); m=m.astype(np.float32)[...,None]/255; ng=o.copy(); nen=tach.mot(k)[1].astype(np.float32); lo=cv2.dilate(m[...,0],np.ones((19,19)))[...,None]; nn=o*(1-lo)+nen*lo
+            co=nn[1700:1920].copy(); w=np.clip(np.arange(220)/40,0,1)[:,None,None]; nn[1700:1920]=co*(1-.45*w*L/58)+cv2.GaussianBlur(np.minimum(co+26,np.array([112,132,66],np.float32)),(0,0),1.2)*(.45*w*L/58)
+            M=np.float32([[1,0,0],[0,1,-L]]); mm=cv2.warpAffine(m,M,(W,H))[...,None]; o[:]=nn*(1-mm)+cv2.warpAffine(ng,M,(W,H),borderMode=cv2.BORDER_REPLICATE)*mm
+        yc=374-L
+        if d<=0: u=clip(v/(CH-2.25)); bong(o,430-159*u,40+(yc-40)*u**1.7,78,-150+310*u)
+        elif d<=.040: bong(o,271,yc,78,160)
+        elif d<.30: e=(d-.04)*30; bong(o,290+235*e,yc-8-34*e,78-1.5*e,160-60*e,vet=(150,-22))
     if i==2:
-        d=v-(CO-3.25); X=np.arange(W)
-        if d<0: u=clip(v/(CO-3.25)); bong(o,150+(812-150)*u,250+(690-250)*u**1.1,30+13*u,400*v,vet=(62*(u>.05),44*(u>.05)))
+        d=v-(CO-3.1); X=np.arange(W)
+        if d<0: u=clip(v/(CO-3.1)); bong(o,150+(822-150)*u,250+(690-250)*u**1.1,30+13*u,400*v,vet=(62*(u>.05),44*(u>.05)))
         else:
-            e=d; bong(o,812-640*(1-np.exp(-e*4.2))-120*e,690-430*e*2.2+520*e*e,43-22*e,80+500*e,vet=(-34*np.exp(-e*4),-26*np.exp(-e*4)) if e>.03 else None)
-            a=7*np.exp(-d*7)*np.sin(d*95); w=np.clip((X-835)/22,0,1)*np.clip((1012-X)/22,0,1); mx=(X-a*w)[None].repeat(H,0).astype(np.float32); my=np.arange(H)[:,None].repeat(W,1).astype(np.float32); o[:]=cv2.remap(o,mx,my,cv2.INTER_LINEAR)
+            e=max(0,d-.034); q0=o.copy(); bong(q0,830-655*(1-np.exp(-e*4.2))-120*e,690-430*e*2.2+520*e*e,43-22*e,80+500*e,vet=(-34*np.exp(-e*4),-26*np.exp(-e*4)) if e>.03 else None); z=.86 if e==0 else 1.; o[:]=q0 if z==1 else dep(o,q0,z)
+            a=8*np.exp(-d*10)*np.sin(d*47+.5); w=np.clip((X-835)/22,0,1)*np.clip((1012-X)/22,0,1); mx=(X-a*w)[None].repeat(H,0).astype(np.float32); my=np.arange(H)[:,None].repeat(W,1).astype(np.float32); o[:]=cv2.remap(o,mx,my,cv2.INTER_LINEAR)
             if d<.10:                                                       # tia va chạm ngắn
-                g=np.zeros((H,W),np.uint8); r0,r1=52+d*420,95+d*620
-                for q in (100,128,158,190,220,250): c,s=np.cos(np.radians(q)),np.sin(np.radians(q)); cv2.line(g,(int(850+c*r0),int(690+s*r0)),(int(850+c*r1),int(690+s*r1)),255,5,cv2.LINE_AA)
+                g=np.zeros((H,W),np.uint8); r0,r1=62+d*420,112+d*620
+                for q in (98,118,140,220,242,262): c,s=np.cos(np.radians(q)),np.sin(np.radians(q)); cv2.line(g,(int(866+c*r0),int(690+s*r0)),(int(866+c*r1),int(690+s*r1)),255,5,cv2.LINE_AA)
                 g=(g/255.)[...,None]*(1-d/.10); o[:]=o*(1-g)+250*g
         o[:]=lu.hong(o,v,d if d>=0 else None)
 def anh(t):
@@ -83,11 +90,13 @@ def anh(t):
     z,x,y=lerp(cam,v)
     for h,m in (C[i][4] if len(C[i])>4 else ()):
         d=v-h
-        if d>=0: x+=m*np.exp(-d*14)*np.sin(d*95); y+=m*np.exp(-d*14)*np.cos(d*80)
+        if d>=0: x+=m*np.exp(-d*14)*np.sin(d*47+.6); y+=m*np.exp(-d*14)*np.cos(d*80)
     hx,hy=W/2/z,H/2/z; x=clip(x,hx,W-hx); y=clip(y,hy,H-hy); M=np.float32([[z,0,540-z*x],[0,z,960-z*y]]); o=np.clip(cv2.warpAffine(o,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE),0,255)
-    if i==0: name(o,t,.30,'RONALDO',*NM(v,z,x,y),b=1.95)
+    if z>2: o=np.clip(o+.6*(o-cv2.GaussianBlur(o,(0,0),3.)),0,255)
+    if i==5: X,Y=np.meshgrid(np.arange(W),np.arange(H)); g=np.clip((Y-1130)/420,0,1); o=cv2.remap(o,X.astype(np.float32),(Y+6*np.sin(6.283*v/1.15)*g*g*(3-2*g)).astype(np.float32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    if i==0: name(o,t,.30,'RONALDO',*NM(v,z,x,y),b=1.8)
     caption(o,t,CAP); return np.clip(o,0,255).astype(np.uint8)
-def NM(v,z,x,y): return (540+z*(np.interp(v,[0,.5,1.0,2.2],[830,800,800,850])-x), 960+z*(300-y))
+def NM(v,z,x,y): return (540+z*(np.interp(v,[0,.5,1.0,1.8],[830,800,800,820])-x), 960+z*(300-y))
 def lerp2(K,t):
     x=[p[0] for p in K]; return float(np.interp(t,x,[p[1] for p in K]))
 if __name__=='__main__':
