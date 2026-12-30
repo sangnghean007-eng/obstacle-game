@@ -13,7 +13,7 @@ def cut(n, a, d, at, k, p=0.): x = take(n); x = x if x.ndim == 1 else x.mean(1);
 def kick(q, k=1.): add(M, slap(.09, 200, 3200), q, k); add(M, clack(), q, .5 * k)
 np.random.seed(4)
 # 1, 2, 3 the race and the lunge: feet, ball touches, a crowd that swells
-run(0, 2.49, .20); cr(0, 2.6, .055); [kick(q, .30) for q in (.42, 1.10, 1.78, 2.3)]; cr(1.6, 3.25, .10, 1.); add(M, whoosh(.40, 2400, 300), g_('r1') + .12, .32); add(M, slap(.25, 300, 2200), g_('r1') + .30, .25)
+run(0, 2.19, .20); cr(0, 2.6, .055); [kick(q, .30) for q in (.42, 1.10, 1.78)]; cr(1.6, 3.25, .10, 1.); add(M, whoosh(.40, 2400, 300), g_('r1') - .18, .32); add(M, slap(.25, 300, 2200), g_('r1') + .02, .25)
 # 4 the shot: the crowd holds its breath, one kick, the ball flies at us; 5 a gasp; 6 the roof comes off
 s0 = g_('gon'); kick(s0 + .50, 1.5); add(M, whoosh(.36, 300, 3400), s0 + .52, .55); cut('gasp', 0, .5, g_('gon', 3) + .06, .22); num(g_('gon', 2), .6); num(g_('gon', 4), .6)
 cut('goal_roar', .2, 1.05, g_('gow'), .62); num(g_('gow') + .22, .8)

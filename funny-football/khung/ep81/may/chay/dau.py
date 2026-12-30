@@ -31,6 +31,23 @@ def tone(t,im,i=0):
     A=im[...,3:]/255; f=im[...,:3]/np.maximum(A,1e-3); sk=(f[...,2]>70)&(f[...,2]-f[...,0]>30)&(f[...,1]>f[...,2]*.40)&(f[...,0]<f[...,1]*.92)&(f[...,1]<f[...,2]*.82); q=cv2.GaussianBlur(sk.astype('f4'),(0,0),1.5)[...,None]; g=np.clip(f*np.array(BT[t],'f4'),0,255); im[...,:3]=(f*(1-q)+g*q)*A; return im
 # bodies whose arms are taken from a neighbour, where a drawing would be bent too far (body number: arms of body)
 ARM=dict(VB={4:6,5:6,8:7.6,9:7.8,10:12,11:12,44:47,45:47,46:47,50:49,61:59.7,62:60},VI={})
+def plain(im):                                              # the shorts lose their drawn number and chevrons (a clean set is laid on after bending)
+    A=im[...,3]; f=im[...,:3]/np.maximum(A[...,None]/255,1e-3); dk=((f.max(2)<62)&(A>250)).astype('u1'); y0,y1=int(CH*.40),int(CH*.66); dk[:y0]=0; dk[y1:]=0; dk=cv2.morphologyEx(dk,cv2.MORPH_OPEN,np.ones((9,9))); n,l,st,_=cv2.connectedComponentsWithStats(dk)
+    if n<2: return im
+    k=(l==1+st[1:,4].argmax()).astype('u1'); full=cv2.morphologyEx(cv2.copyMakeBorder(k,60,60,60,60,cv2.BORDER_CONSTANT),cv2.MORPH_CLOSE,cv2.getStructuringElement(2,(61,61)))[60:-60,60:-60]; w=((full>0)&(f.min(2)>58)&((f.max(2)-f.min(2))<46)).astype('u1'); w=cv2.dilate(w,np.ones((9,9)))&(full); red=((full>0)&(f[...,2]>70)&(f[...,1]<45)&(f[...,0]<60)).astype('u1'); w|=cv2.dilate(red,np.ones((5,5)))&full; w=(w>0)&(A>200)
+    g=cv2.inpaint(f.clip(0,255).astype('u1'),w.astype('u1'),5,cv2.INPAINT_TELEA).astype('f4'); g=np.where(w[...,None],np.minimum(g,np.array([40,36,36.])),f); im=im.copy(); im[...,:3]=g*A[...,None]/255; return im
+_DE=None
+def decal():
+    global _DE
+    if _DE is None:
+        W,H=300,420; s=np.zeros((H,W,4),'u1'); from PIL import Image,ImageDraw,ImageFont; import glob; p=Image.fromarray(s); d=ImageDraw.Draw(p); ft=ImageFont.truetype([x for x in glob.glob('/usr/share/fonts/**/*.ttf',recursive=True) if 'LiberationSans-Bold.ttf' in x][0],138); d.text((2,196),'18',font=ft,fill=(248,248,248,255))
+        for j in range(5): y=26+j*74; d.line([(222,y),(252,y+28),(282,y)],fill=(248,248,248,255),width=19,joint='curve')
+        _DE=np.array(p).astype('f4'); _DE[...,:3]*=_DE[...,3:]/255
+    return _DE
+def stamp(f,o):
+    q=fk(o); a,b=q['Nhip'],q['Nkn']; v=b-a; L=np.hypot(*v); u=v/L; n=np.array([u[1],-u[0]]); n=-n if n[0]>0 else n            # n: towards the front (left)
+    D_=decal(); h=L*.64; k=h/420; c=a+u*(L*.37)+n*(-12); ex=-n*k; ey=u*k; T=np.float32([[ex[0],ey[0],c[0]-ex[0]*160-ey[0]*210],[ex[1],ey[1],c[1]-ex[1]*160-ey[1]*210]]); g=cv2.warpAffine(cv2.GaussianBlur(D_,(0,0),1.0),T,(f.shape[1],f.shape[0]),flags=cv2.INTER_AREA)
+    A=f[...,3:]/255; dk=(((f[...,:3]/np.maximum(A,1e-3)).max(2)<66)&(f[...,3]>240)).astype('u1'); dk=cv2.morphologyEx(dk,cv2.MORPH_OPEN,np.ones((7,7))); dk=cv2.erode(dk,np.ones((5,5))); dk=cv2.GaussianBlur(dk.astype('f4'),(3,3),0)[...,None]; g=g*dk; return g+f*(1-g[...,3:]/255)
 class Runner(Man):
     def at(s,d):
         o=s.at0(d); n=ARM[s.t].get(int(d%(2*D)/(2*D)*68+1e-6))
@@ -38,7 +55,7 @@ class Runner(Man):
         return o
     def __init__(s,t):
         super().__init__(t); s.at0=s.__dict__.pop('at'); s.np_=neckpath(s); s.sp={i:sprite(t,i) for i in (1,2,3,4)}
-        for i in s.K: s.K[i]['im']=tone(t,cut_head(t,i,s.K[i]['im'].copy()),i)
+        for i in s.K: q=tone(t,cut_head(t,i,s.K[i]['im'].copy()),i); s.K[i]['im']=plain(q) if t=='VI' else q
     def bend(s,i,o,only=None):
         if s.t!='VI': return super().bend(i,o)
         q=pars(joints('VI',i)); o=dict(o); wr=lambda a:(a+np.pi)%(2*np.pi)-np.pi; st={3:.16,6:.16}.get(i,.34)     # an arm never leaves its own drawing by more than a small swing: no torn cloth
@@ -47,6 +64,8 @@ class Runner(Man):
         return super().bend(i,o,only)
     def mix(s,d):
         if s.t!='VI': return s.mixb(d)
+        f,i=s.mixv(d); return stamp(f,s.at(d%(2*D))),i
+    def mixv(s,d):
         d=d%(2*D); o=s.at(d); lo=[n for x,n in SW['VI'] if d>=x][-1]; hi=[n for x,n in SWA if d>=x][-1]; A=s.bend(hi,o)
         if hi==lo: return A,hi
         B=s.bend(lo,o,0); C=s.bend(hi,o,1); y=o['H'][1]-(34 if lo==4 else 10); w=np.clip((np.arange(CH)-y)/10+.5,0,1)[:,None,None].astype('f4'); return C+(A*(1-w)+B*w)*(1-C[...,3:]/255),(hi,lo)
