@@ -1,9 +1,9 @@
 """tiếng cú móc bóng bản v8: nền lặng dần trước cú chạm, bụp, keng cột, vỡ òa rồi hụt"""
 import sys,os; sys.path.insert(0,'/tmp/snd'); os.chdir('/tmp/snd')
 from lib import *
-T=6.45; CH,CO,NG,TAY,CC=3.0333,3.6,4.42,4.95,5.75     # chạm, cột, Bounou đập cỏ, tay lên đầu, cờ
+T=6.45; CH,CO,NG,TAY,CC=3.0333,3.5333,4.30,4.95,5.75     # chạm, cột, Bounou đập cỏ, tay lên đầu, cờ
 M=np.zeros((int(R*T),2)); n=len(M)
-e=np.interp(np.arange(n)/R,[0,1.6,2.4,2.83,3.03,3.58,3.70,4.7,6.45],[.5,1.1,.9,.12,.12,.35,1.6,.8,.55])
+e=np.interp(np.arange(n)/R,[0,1.6,2.4,2.83,3.03,3.51,3.63,4.6,6.45],[.5,1.1,.9,.12,.12,.35,1.6,.8,.55])
 for p in (.4,-.4): add(M,lp(crowd(T,.55),2600)*e[:len(crowd(T,.55))]*1.0,0,.10,p)
 buoc=lambda a,k,p=0:add(M,fade(lp(nz(.12),1500)*np.exp(-t_(.12)*32),.002,.02),a,k,p)
 for a in (.20,.52,.86,1.18): buoc(a,.2,-.1)
