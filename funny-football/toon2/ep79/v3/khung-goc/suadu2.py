@@ -10,7 +10,7 @@ def lay(o,B,k=2.25,thr=26,g=3):     # xoa vet la (khac mau nen) trong hop
 def giay(o,B,k=2.25,col=(75,205,95)):     # giay trang -> xanh la
     h=cv2.cvtColor(o,cv2.COLOR_BGR2HSV); m=np.zeros(o.shape[:2],np.uint8)
     for b in B:
-        x0,y0,x1,y1=[int(v*k) for v in b]; q=h[y0:y1,x0:x1]; m[y0:y1,x0:x1]=((q[...,1]<75)&(q[...,2]>95))
+        x0,y0,x1,y1=[int(v*k) for v in b]; q=h[y0:y1,x0:x1]; m[y0:y1,x0:x1]=((q[...,1]<75)|((q[...,0]>5)&(q[...,0]<30)&(q[...,1]<140)))&(q[...,2]>95)
     m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((3,3),np.uint8)); a=cv2.GaussianBlur(m.astype(np.float32),(0,0),1)[...,None]; g=o.max(2,keepdims=True)/235.; return (o*(1-a)+np.float32(col)*g*a).clip(0,255).astype(np.uint8)
 if __name__=='__main__':
     o=R('M7-C'); ve('M7-C',lay(o,[(136,404,163,464)],g=4))

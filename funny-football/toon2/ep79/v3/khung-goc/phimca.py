@@ -1,6 +1,7 @@
 """ca phim. python3 phimca.py soi ra.jpg fps [t0 t1] | render ra.mp4 [wav]  (canh chua co clip thi dung khung tinh)"""
 import sys,os,cv2,numpy as np,subprocess,json
 from dan import caption,name,ease
+from muc import muc
 W,H=1080,1920; Rn=lambda n:5*(n//4)+(0,2,3,4)[n%4]
 CLIP=json.load(open('clip.json')) if os.path.exists('clip.json') else {}   # ten: [thu muc, khung that dau, so khung that]
 def lerp(K,t):
@@ -32,21 +33,22 @@ def may(im,z,x,y):
     z=max(z,1.); hx,hy=W/2/z,H/2/z; x=min(max(x,hx),W-hx); y=min(max(y,hy),H-hy); o=cv2.warpAffine(im,np.float32([[z,0,540-z*x],[0,z,960-z*y]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     if z>1.6: o=np.clip(o+.5*(o-cv2.GaussianBlur(o,(0,0),2.5)),0,255)
     return o
-def S(ten,giay,cam=((0,1.02,540,960),(1,1.08,540,940)),tg=None,rung=(),sua=None,khoa=None):
+def S(ten,giay,cam=((0,1.02,540,960),(1,1.08,540,940)),tg=None,rung=(),sua=None,khoa=None,net=0):
     """tg: [(khung ra, khung that)]; mac dinh chay thang tu khung 3"""
     N=round(giay*30)
     def f(k):
         n=np.interp(k,*zip(*tg)) if tg else 3+k; o=hinh(ten,n)
         if sua: o=sua(o.copy(),k,n)
+        if net: o=muc(o,net)
         z,x,y=lerp([(a*(N-1),*b) for a,*b in cam],k)
         for h,m in rung:
             d=(k-h)/30
             if d>=0: x+=m*np.exp(-d*14)*np.sin(d*47+.6); y+=m*np.exp(-d*14)*np.cos(d*80)
         return may(o,z,x,y)
     f.N=N; f.ten=ten; return f
-def A(tep,chon=None):
+def A(tep,chon=None,net=0):
     a=np.load(tep,mmap_mode='r'); L=list(range(len(a))) if chon is None else chon
-    f=lambda k:np.array(a[L[k]],np.float32); f.N=len(L); f.ten=tep; return f
+    f=(lambda k:muc(np.array(a[L[k]]),net).astype(np.float32)) if net else (lambda k:np.array(a[L[k]],np.float32)); f.N=len(L); f.ten=tep; return f
 def vang(o,k,n):          # the do thanh the vang (canh the thu nhat, thu hai)
     h=cv2.cvtColor(o,cv2.COLOR_BGR2HSV); m=((h[...,0]<15)|(h[...,0]>172))&(h[...,1]>165)&(h[...,2]>120); m[H*30//100:]=0; n_,l,s,_=cv2.connectedComponentsWithStats(m.astype(np.uint8)); 
     if n_>1: m=l==1+np.argmax(s[1:,4])
