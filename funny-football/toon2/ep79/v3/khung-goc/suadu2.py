@@ -16,7 +16,7 @@ if __name__=='__main__':
     o=R('M7-C'); ve('M7-C',lay(o,[(136,404,163,464)],g=4))
     o=R('M5-Ak'); X=(538,587,642,698,756,812,863,912); 
     for i,x in enumerate(X):
-        a,b=(325,340) if i==3 else (339,353); x0,y0,x1,y1=[int(v*2.25) for v in (x-480-14,a,x-480+14,b)]; q=o[y0:y1,x0:x1].astype(np.float32); hs=cv2.cvtColor(o[y0:y1,x0:x1],cv2.COLOR_BGR2HSV); y_=(hs[...,0]>17)&(hs[...,0]<32)&(hs[...,2]>150)&(hs[...,1]>120)
+        a,b=(325,340) if i==3 else (339,353); x0,y0,x1,y1=[int(v*2.25) for v in (x-480-(-3 if i==4 else 14),a,x-480+(8 if i==0 else 14),b)]; q=o[y0:y1,x0:x1].astype(np.float32); hs=cv2.cvtColor(o[y0:y1,x0:x1],cv2.COLOR_BGR2HSV); y_=(hs[...,0]>17)&(hs[...,0]<32)&(hs[...,2]>150)&(hs[...,1]>120)
         bg=np.median(q[y_],0); m=(~y_).astype(np.float32); m=cv2.GaussianBlur(cv2.dilate(m,np.ones((3,3))),(0,0),.7)[...,None]; o[y0:y1,x0:x1]=(q*(1-m)+bg*m)
     h=cv2.cvtColor(o,cv2.COLOR_BGR2HSV); x0,y0,x1,y1=[int(v*2.25) for v in (299,466,321,501)]; q=h[y0:y1,x0:x1]; m=np.zeros(o.shape[:2],np.float32); m[y0:y1,x0:x1]=((q[...,0]>95)&(q[...,0]<130)&(q[...,1]>90)); m=cv2.GaussianBlur(cv2.dilate(m,np.ones((3,3))),(0,0),1)[...,None]; L=o.max(2,keepdims=True)/150.; o=(o*(1-m)+np.float32((45,185,235))*L.clip(.3,1.05)*m).astype(np.uint8)
     o=giay(o,[(178,808,247,852),(262,790,322,832)]); ve('M5-Ak',o)
