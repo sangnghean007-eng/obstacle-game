@@ -8,11 +8,11 @@ Lời lấy từ giọng đã thu. Lượt: K = móc bóng, M1-M8 = các lượt
 | 3.4-5.0 | M1 | cận mặt, ngang, dài tiêu cự | Bounou mắt lờ đờ, nhai nhẹ, vỗ hai găng, hạ người | One penalty | BOUNOU cạnh vai |
 | 5.0-6.3 | M1 | cận mặt, chéo | Ronaldo nụ cười đông cứng, nuốt nước bọt, mắt nheo | to win the cup. | chữ trên trán |
 | 6.3-7.2 | code | cận, ngang | số 120:00 quay ngược về 07:00, đèn chớp | Two hours earlier. | 2 HOURS EARLIER giữa khung |
-| 7.2-8.0 | M2 | rộng, sau lưới | bóng tạt từ cánh, Mitrović 9 bật ở cột xa, đè hậu vệ | Seven minutes, | trên cao |
+| 7.2-8.0 | M2 | rộng, sau lưới | bóng tạt từ mép trái hình, Mitrović 9 bật ở cột xa, đè hậu vệ | Seven minutes, | trên cao |
 | 8.0-8.8 | M2 | cận, thấp trong khung thành | bóng xé vào lưới, Ospina bay hụt phía sau | Mitrović. | 1-0 trên cao |
-| 8.8-10.3 | K | toàn thân, thấp, sau lưới cột trái | bóng tạt vồng từ cánh phải; Ronaldo lùi hai bước quay lưng vào khung thành, Koulibaly lao tới, đồng đội chạy phía sau; Bounou ở gần máy lùi từng bước | Ronaldo, for Al-Nassr. | RONALDO dưới hông |
-| 10.3-11.9 | K | cận, ngang, thấp ngang hông | Ronaldo nằm ngang trên không, chân phải vung như lưỡi kéo quất trúng bóng, mặt gầm; Koulibaly rụt cổ né | Overhead kick. | OVERHEAD KICK. trên cao, trước lúc chạm |
-| 11.9-13.0 | K | cận, sát cỏ, cạnh cột | bóng nổ vào mép trong cột, cột rung, bụi sơn và nước bắn; Bounou bay hụt phía sau, bóng dội ngược sượt qua găng | The post! | THE POST! trên cao cạnh cột |
+| 8.8-10.3 | K | toàn thân, thấp, sau lưới cột trái | bóng tạt vồng từ mép trái hình; Ronaldo lùi hai bước quay lưng vào khung thành, Koulibaly lao tới, đồng đội số 10 tóc cạo sát chạy phía sau; Bounou ở gần máy lùi từng bước | Ronaldo, for Al-Nassr. | RONALDO cạnh vai |
+| 10.3-11.9 | K | cận, ngang, thấp ngang hông | khung thành bên phải; Ronaldo bật ngửa, đầu về phía khung thành, chân phải quất bóng ở bên trái, ngực về phía máy, rồi lưng đập cỏ; Koulibaly rụt cổ né | Overhead kick. | OVERHEAD KICK. trên cao, trước lúc chạm |
+| 11.9-13.0 | K | cận, sát cỏ, cạnh cột | bóng từ trái đập vào cột, cột rung, sương bắn, bóng dội về trái; Bounou phía sau rụt vai, quay đầu theo tiếng cột | The post! | THE POST! trên cao cạnh cột |
 | 13.0-14.0 | K | trung, thấp, trước mặt | Ronaldo ngồi bật dậy trên cỏ, hai tay ôm đầu, miệng há; phía sau Koulibaly thở phào chống gối | He was | không |
 | 14.0-14.9 | K | trung, thấp, chếch lên | trợ lý trọng tài giơ thẳng cờ, Ronaldo nhỏ phía sau hất tay cãi | offside anyway. | OFFSIDE. trên trời cạnh cờ |
 | 14.9-17.0 | M2 | toàn thân, ngang, chạy theo | Malcom 77 thoát xuống, Ospina lao ra khỏi vòng cấm, bóng đập vào người anh, cả hai ngã lăn trên vòng cung | goalkeeper handles it outside the box. | không |
@@ -23,14 +23,14 @@ Lời lấy từ giọng đã thu. Lượt: K = móc bóng, M1-M8 = các lượt
 | 27.3-29.0 | M4 | toàn thân, sau lưng người ném | Al-Ghannam ưỡn người ném biên thật dài, bóng bay lên đèn | The very next throw-in. Long. | 88' góc trên |
 | 29.0-30.9 | M4 | cận, thấp, từ cột gần | Yahya 23 bật cao hơn hai áo xanh, đánh đầu, bóng qua Bounou vào lưới | Yahya. One-one. | YAHYA 1-1 trên cao |
 | 30.9-33.0 | M4 | toàn thân, ngang thấp | thủ môn dự bị ôm bóng, Koulibaly lao đầu gối vào, hai người đổ; Koulibaly đứng dậy dang hai tay "tôi làm gì?" | Then Koulibaly clatters the goalkeeper. Second yellow. | KOULIBALY OFF trên cao |
-| 33.0-35.5 | M5 | rộng, cao, chếch xuống | mười áo vàng khoác vai thành hàng dài, chín áo xanh co cụm; Ronaldo ở gần quay lại cười khẩy | Nine men. So who wins it now? | 10 v 9. AL-NASSR, SURELY? nửa trên |
+| 33.0-35.5 | M5 | rộng, cao, chếch xuống | chín áo vàng khoác vai thành hàng dài, tám áo xanh co cụm, hai thủ môn đi về khung thành; Ronaldo ở gần quay lại cười khẩy | Nine men. So who wins it now? | 10 v 9. AL-NASSR, SURELY? nửa trên |
 | 35.5-38.0 | M5 | toàn thân, sau lưng Neves | Neves 8 chạy đà, sút, bóng đập cột bật ra, anh túm tóc | Penalties. Neves, for Al-Hilal... the post! | NEVES ✗ trên cao |
 | 38.0-39.4 | M5 | cận, thấp, trước mặt | Ronaldo thổi hơi, sút, gầm nắm đấm | (không lời) | bảng ✗✓ ✗✓ nửa trên |
 | 39.4-41.4 | code | cận, ngang | các ô sáng dần tới 4-4, ô Al-Hilal tiếp theo đỏ ✗, mặt áo vàng ló sau bảng há miệng | Four-all. Al-Hilal miss again. | bảng giữa khung |
 | 41.4-44.0 | M6 | toàn thân, sau lưng số 19 | Al-Hassan chạy đà ba bước, sút; Bounou đổ người | Al-Hassan, to win the cup. Goal, or save? | AL-HASSAN 19; GOAL OR SAVE? |
 | 44.0-45.6 | M6 | cận, ngang, sát cỏ | Bounou bay ngang người, hai găng đẩy bóng ra, đập cỏ rồi bật dậy gầm | Save! | SAVED trên cao |
 | 45.6-47.2 | M6 | cận mặt, chéo | Ronaldo trợn mắt, tay từ từ che miệng | Ronaldo knows that goalkeeper. | QATAR, 2022 cuối cảnh |
-| 47.2-49.4 | M7 | toàn thân, sau lưng, thấp | Ronaldo áo đỏ đi vào đường hầm tối, một tay che mắt, phía sau xa Bounou được tung lên | Qatar, 2022. | MOROCCO 1-0 PORTUGAL trên cao |
+| 47.2-49.4 | M7 | toàn thân, sau lưng, thấp | Ronaldo áo đỏ đi vào đường hầm tối, một tay che mắt, phía sau mờ các cầu thủ Maroc ăn mừng | Qatar, 2022. | MOROCCO 1-0 PORTUGAL trên cao |
 | 49.4-51.8 | M7 | trung, thấp, trước mặt | Al-Nemer 30 lau mồ hôi, đặt bóng, ngẩng lên; phía sau mờ cả hàng áo vàng | Al-Hilal score, so Al-Nemer has to. | SUDDEN DEATH 5-4; SCORE OR LOSE |
 | 51.8-54.0 | M7 | cận, sau lưới | bóng lao tới, Bounou bay, đầu găng chạm bóng, bóng vẫn đi về phía lưới; hình khựng | Bounou gets a glove on it, and... | IN? nhỏ, trên cao |
 | 54.0-55.6 | M7 | cận, sát cỏ, cạnh cột, như cảnh móc bóng | bóng đập cột bật ra sân, cột rung | The post! Again! | THE POST! AGAIN! |
