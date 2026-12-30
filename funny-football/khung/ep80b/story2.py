@@ -24,9 +24,9 @@ mark('m1'); say('last', 39.9, 41.45, [('LAST', 39.92), ('MATCH', 40.24), ('\nOF'
 mark('m2'); say('two', 0, .78, [('TWO', .04), ('*MINUTES.', .30)], 1.1, .12, y=1130, size=180, f='tran', tempo=1.05)
 mark('kick'); t += .34; mark('g1'); t += .10; say('rash', 1.06, 1.98, [('*RASHFORD!', 1.12)], 1.2, .95, y=300, size=205, f='tran', tempo=1.0, hold=.5)
 mark('pen'); t += .12; say('pen_', 1.90, 2.88, [('*PENALTY!', 1.94)], 1.2, .45, y=300, size=215, f='tran', tempo=1.0, hold=.3)
-mark('cho'); t += .12; say('hai', .12, 1.24, [('*2-0?', .16)], 1.15, .0, y=300, size=240, f='them2', tempo=1.0, hold=.15); t = max(t, T['cho'][0] + 1.25); mark('chan'); t += .55; mark('sv')
+mark('cho'); t += .12; say('hai', .12, 1.24, [('*2-0?', .16)], 1.15, .0, y=300, size=240, f='them2', tempo=1.0, hold=.0); t = max(t, T['cho'][0] + 1.25); mark('chan'); t += .55; mark('sv')
 t += .08; say('saved', 2.84, 3.80, [('*SAVED?!', 2.90)], 1.2, .30, y=290, size=230, f='tran', tempo=1.0, hold=.2)
-mark('om'); t += .10; say('guess', 3.96, 4.76, [('GUESS', 4.02), ('*WHO?', 4.40)], 1.15, .10, y=290, size=210, f='tran', tempo=1.0, hold=.3)
+mark('om'); t += .10; say('guess', 3.96, 4.76, [('GUESS', 4.02), ('*WHO?', 4.40)], 1.15, .10, y=170, size=165, f='tran', tempo=1.0, hold=.3)
 mark('m3'); t += .12; say('mai', 1.40, 2.72, [('MAINOO', 1.44), ('WINS', 2.0), ('*IT!', 2.24)], 1.1, .0, y=300, size=170, f='them2', tempo=1.08); t = T['m3'][0] + 1.0; mark('cua'); t += .55; mark('g2'); t += .10; say('bruno', 4.82, 5.84, [('*BRUNO!', 4.90)], 1.25, .25, y=300, size=240, f='tran', tempo=1.0, hold=.5)
 mark('truot'); t += .02; say('cao', 2.92, 5.2, [('SO...', 2.96), ('HOW', 3.8), ('*HIGH', 4.0), ('\nDOES', 4.16), ('THAT', 4.32), ('TAKE', 4.6), ('THEM?', 4.84)], 1.1, .04, y=1450, size=130, f='them2', tempo=1.08, keep=.25, hold=.05); e_ = max(t, T['truot'][0] + 2.0); t = T['truot'][0] + 1.15; mark('dau'); t = e_
 mark('lift'); t += .06; F = []
@@ -35,8 +35,8 @@ for n in range(20, 14, -1):
     F.append([round(t, 2), n]); a = t; f = 'n2' if n > 16 else 'tran'; hh = {20: .40, 19: .40, 18: .40, 17: .46, 16: .50, 15: .70}[n]
     x = voice(f'{H}/../ep80/vo/{f}.mp3', *CT[n], 1.25 if n > 15 else 1.05); x = fade(x[:int((hh + .10) * R)] if n > 15 else x, .004, .05); S.append((x, t, 1.0 if n > 15 else 1.2)); t += hh
 T['floors'] = F; mark('stop')
-say('hny', 3.80, 5.12, [('*HAPPY', 3.84), ('*NEW', 4.2), ('\n*YEAR!', 4.5)], 1.1, .75, y=290, size=190, f='n2', tempo=1.05, hold=.5)
-mark('ask'); say('ask', 47.95, 51.0, [('SO...', 48.0), ('WOULD', 48.96), ('*YOU', 49.36), ('\nTAKE', 49.68), ('*SIXTH', 50.0), ('NOW?', 50.48)], 1.1, .0, y=290, size=165, hold=.3); t += .22; END = t; T['end'] = [round(END, 2)]
+say('hny', 3.80, 5.12, [('*HAPPY', 3.84), ('*NEW', 4.2), ('\n*YEAR!', 4.5)], 1.1, .75, y=1330, size=180, f='n2', tempo=1.05, hold=.5)
+mark('ask'); say('ask', 47.95, 51.0, [('SO...', 48.0), ('WOULD', 48.96), ('*YOU', 49.36), ('\nTAKE', 49.68), ('*SIXTH', 50.0), ('NOW?', 50.48)], 1.1, .0, y=205, size=150, hold=.3); t += .22; END = t; T['end'] = [round(END, 2)]
 json.dump(T, open(f'{H}/story2.json', 'w')); open('/dev/null', 'w').write('// written by story.py: when everything is said and done, in film seconds\nconst MATCH = ' + json.dumps(MT) + ', ST = ' + json.dumps(T) + ';\n'); json.dump(CAP, open(f'{H}/say2.json', 'w'), indent=0, ensure_ascii=False)
 # ---------------------------------------------------------------- the sound round the voice: no music under words, only places and things
 _th = thump
@@ -63,14 +63,14 @@ boot(.03, 1.0); bed(0, g_('sack', 3), .7, .30); add(M, whoosh(.4, 300, 1600), .1
 add(M, clack(), g_('sack', 3) + .05, .8); add(M, bp(nz(.12), 600, 4000) * np.exp(-t_(.12) * 25), g_('sack', 4), .7)
 add(M, take('cheer_crowd')[:int(.9 * R)], g_('third') + .05, .28); add(M, wind(1.3), g_('xms'), .16); add(M, flap(), g_('dead', 3) + .1, .6)
 bed(g_('m1'), g_('g1'), .8, .30); add(M, steps(1.4, 6.5), g_('m1'), .04); boot(g_('m2') + .30, .8); boot(g_('kick') + .12, 1.2); add(M, whoosh(.30, 3000, 900), g_('kick') + .15, .12)
-h = g_('g1'); net(h, 1.2); add(M, slap(.08, 250, 1600), h, .7); add(M, fade(take('cheer_crowd')[:int(2.2 * R)], .02, .4), h, .75); bed(h, g_('pen'), 1., .3)
+h = g_('g1'); net(h, .8); add(M, slap(.08, 250, 1600), h, .7); add(M, fade(take('cheer_crowd')[:int(2.2 * R)], .02, .4), h, .5); bed(h, g_('pen'), 1., .18)
 add(M, slap(.07, 300, 2200), g_('pen'), .8)
 wh = lambda d: norm(np.sin(6.283 * (2750 * t_(d) + 14 * np.sin(6.283 * 32 * t_(d)))) * np.minimum(1, (d - t_(d)) * 30))
-add(M, wh(.22), g_('pen') + .02, .06, .3); add(M, take('ooh_crowd')[:int(.9 * R)], g_('pen') + .1, .30)
+add(M, take('ooh_crowd')[:int(.9 * R)], g_('pen') + .1, .05)
 boot(g_('chan') + .28, 1.2); add(M, slap(.09, 180, 1500), g_('sv'), 1.2); add(M, slap(.12, 120, 900), g_('sv') + .28, .7); add(M, take('ooh_crowd')[:int(1.4 * R)], g_('sv') + .03, .9)
 bed(g_('m3'), g_('g2'), .9, .34); add(M, steps(1.0, 7), g_('m3'), .04); boot(g_('m3') + .30, .7); boot(g_('cua') + .10, 1.2); add(M, whoosh(.45, 3000, 700), g_('cua') + .12, .12)
 h = g_('g2'); net(h, 1.7); add(M, slap(.08, 250, 1600), h, .7); add(M, fade(take('cheer_crowd')[:int(3.3 * R)], .02, .5), h, 1.0); bed(h, g_('lift'), 1., .55); add(M, fade(norm(bp(nz(.7), 700, 4000)), .04, .5), g_('truot') + .05, .22)
-for q, n in F: add(M, slap(.06, 400, 3000), q, .12)
+for q, n in F: add(M, slap(.05, 600, 4000), q, .05)
 for i, q in enumerate((.0, .32, .62, .95, 1.3, 1.65)): add(M, slap(.16, 90, 900), g_('stop') + q, .3, (-1) ** i * .5); add(M, norm(bp(nz(.5), 1500, 8000) * np.exp(-t_(.5) * 8) * (nz(.5) > .9)), g_('stop') + q + .04, .35, (-1) ** i * .5)
 add(M, fade(take('cheer_crowd')[:int(1.9 * R)], .02, .4), g_('stop'), .30)
 add(M, rainy(END - g_('ask')), g_('ask'), .055); add(M, slap(.08, 250, 1800), g_('ask') + .02, .7)

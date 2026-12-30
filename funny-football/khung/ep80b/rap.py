@@ -14,11 +14,11 @@ def tai(n):
         ok,f=c.read()
         if not ok: break
         F.append(f)
-    inlai.ap(F,INLAI.get(n,[])); suaclip.S.get(n,lambda F:0)(F); n0=n.split('_')[0]; o=cv2.imread(f'{HERE}/mau/{n0}-goc.jpg'); h,w=F[0].shape[:2]; o=cv2.cvtColor(cv2.resize(o,(w,h),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2LAB).astype(np.float32); q=np.linspace(1,99,33)
+    inlai.ap(F,INLAI.get(n,[])); suaclip.S.get(n,lambda F:0)(F); n0=n.split('_')[0].replace('d5e','d5d'); o=cv2.imread(f'{HERE}/mau/{n0}-goc.jpg'); h,w=F[0].shape[:2]; o=cv2.cvtColor(cv2.resize(o,(w,h),interpolation=cv2.INTER_AREA),cv2.COLOR_BGR2LAB).astype(np.float32); q=np.linspace(1,99,33)
     O=[np.percentile(o[...,k],q) for k in range(3)]; out=[]; L=[cv2.cvtColor(f,cv2.COLOR_BGR2LAB).astype(np.float32) for f in F]; P=np.array([[np.percentile(l[::3,::3,k],q) for k in range(3)] for l in L])
     for i,l in enumerate(L):
         a,b=max(0,i-2),i+3; m=P[a:b].mean(0)
-        for k in range(3): l[...,k]+=.75*(np.interp(l[...,k],np.maximum.accumulate(m[k]+np.arange(33)*1e-3),O[k])-l[...,k])
+        for k in range(3): l[...,k]+=(.75,.3,.3)[k]*(np.interp(l[...,k],np.maximum.accumulate(m[k]+np.arange(33)*1e-3),O[k])-l[...,k])
         out.append(cv2.cvtColor(np.clip(l,0,255).astype(np.uint8),cv2.COLOR_LAB2BGR))
     return out
 DIS=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
@@ -99,6 +99,10 @@ if __name__=='__main__':
         for k in range(int((t1-t0)*f)): t=t0+k/f; q=cv2.resize(np.clip(khung(t),0,255).astype(np.uint8),(w,int(w*16/9)),interpolation=cv2.INTER_AREA); cv2.putText(q,f'{t:.2f}',(4,16),0,.5,(0,255,255),1); A.append(q)
         while len(A)%int(cot): A.append(A[-1]*0)
         cv2.imwrite(r,np.vstack([np.hstack(A[i:i+int(cot)]) for i in range(0,len(A),int(cot))]))
+    elif sys.argv[1]=='--doan':
+        r,a,b=sys.argv[2],int(sys.argv[3]),int(sys.argv[4]); p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-crf','17','-preset','fast','-threads','1','-pix_fmt','yuv420p',r],stdin=subprocess.PIPE)
+        for n in range(a,min(b,round(END*30))): p.stdin.write(np.clip(khung(n/30),0,255).astype(np.uint8).tobytes())
+        p.stdin.close(); p.wait()
     else:
         wav=sys.argv[2:3]; p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-']+(['-i',wav[0]] if wav else [])+['-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-shortest',sys.argv[1]],stdin=subprocess.PIPE)
         for n in range(round(END*30)): p.stdin.write(np.clip(khung(n/30),0,255).astype(np.uint8).tobytes())
