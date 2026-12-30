@@ -22,10 +22,13 @@ def ra(a,n,x0,y0,w):
 def tachden(a,P,trang=()):
     """tách thủ môn áo đen trong đa giác P"""
     m=np.full(a.shape[:2],cv2.GC_BGD,np.uint8); poly=np.zeros_like(m); cv2.fillPoly(poly,[np.int32(P)],1); u=a.astype(np.uint8); hsv=cv2.cvtColor(u,cv2.COLOR_RGB2HSV)
-    m[poly>0]=cv2.GC_PR_FGD; m[(hsv[...,2]<75)&(poly>0)&(hsv[...,1]<130)]=cv2.GC_FGD; m[(hsv[...,0]>33)&(hsv[...,0]<70)&(hsv[...,1]>90)&(hsv[...,2]>70)]=cv2.GC_BGD
+    m[poly>0]=cv2.GC_PR_FGD; xd=u[...,2].astype(int)-u[...,0]; m[(hsv[...,2]<62)&(poly>0)&(abs(xd)<14)]=cv2.GC_FGD; m[(xd>20)&(hsv[...,2]<200)]=cv2.GC_BGD; m[(hsv[...,0]>33)&(hsv[...,0]<70)&(hsv[...,1]>90)&(hsv[...,2]>70)]=cv2.GC_BGD
     for x0,y0,x1,y1 in trang:
         q=np.zeros_like(m); q[y0:y1,x0:x1]=((u.min(2)>120)&(u.max(2).astype(int)-u.min(2)<38))[y0:y1,x0:x1]; q=cv2.morphologyEx(q,cv2.MORPH_OPEN,np.ones((3,3))); q=cv2.morphologyEx(q,cv2.MORPH_CLOSE,np.ones((9,9))); m[(cv2.dilate(q,np.ones((5,5)))>0)&(poly>0)]=cv2.GC_FGD
     cv2.grabCut(cv2.cvtColor(u,cv2.COLOR_RGB2BGR),m,None,np.zeros((1,65)),np.zeros((1,65)),6,cv2.GC_INIT_WITH_MASK); M=((m==1)|(m==3)).astype(np.uint8); n,l,s,_=cv2.connectedComponentsWithStats(M); return cv2.morphologyEx((l==1+np.argmax(s[1:,4])).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5)))
+def cat_(M,c):
+    """bỏ mảng nền tối dính vào người: chỉ giữ phần nối với thân sau khi mở hình, và nền trên tóc"""
+    k=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7)); return cv2.morphologyEx(M,cv2.MORPH_OPEN,k)
 if __name__=='__main__':
     # A
     a=np.asarray(Image.open('khung/sua1b.png').convert('RGB')).astype(np.float32); n=g('k4',1); m=np.zeros(a.shape[:2],np.float32); m[600:865,296:399]=1; m=cv2.GaussianBlur(m,(0,0),2)[...,None]; a=a*(1-m)+n*m
@@ -45,14 +48,19 @@ if __name__=='__main__':
     c=g('k4',3)[:, ::-1].copy(); H,W=c.shape[:2]
     P=[(120,560),(190,555),(235,590),(240,690),(270,740),(300,850),(355,900),(355,950),(300,945),(285,980),(320,1020),(335,1150),(385,1185),(385,1215),(275,1215),(270,1060),(210,1010),(130,1010),(75,1070),(50,1215),(4,1215),(4,1140),(20,1040),(50,980),(60,945),(4,960),(4,860),(20,770),(60,690),(115,650)]
     P=cv2.dilate(cv2.fillPoly(np.zeros((H,W),np.uint8),[np.int32(P)],1),np.ones((15,15))); P[:,:3]=0
-    ct=cv2.findContours(P,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0][0][:,0]; M=tachden(c,ct,[(0,865,66,965),(290,860,360,955),(0,1140,46,1212),(275,1140,392,1216)]); np.save('Mc.npy',M); al=cv2.GaussianBlur(M.astype(np.float32),(0,0),.8)
+    ct=cv2.findContours(P,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0][0][:,0]; M=tachden(c,ct,[(0,865,66,965),(290,860,360,955),(0,1140,46,1212),(275,1140,392,1216)]); np.save('Mc.npy',M); M=cat_(M,c); al=cv2.GaussianBlur(M.astype(np.float32),(0,0),.8)
     z=g('k3',3)[:, ::-1]; Dm=cv2.dilate(M,np.ones((9,9))); Dm[:,:4]|=(cv2.dilate(M,np.ones((9,41)))[:,:4])
     n=cv2.inpaint(c.astype(np.uint8),(Dm*(np.arange(W)[None]<W)).astype(np.uint8),4,cv2.INPAINT_TELEA).astype(np.float32); bad=cv2.dilate(M,np.ones((13,13)))   # nền: chép ngang từ bên phải cùng hàng
-    lab=np.zeros((H,W),bool); acc=np.zeros_like(c); WW=np.zeros((H,W,1),np.float32); yy=np.arange(H)[:,None]
-    for dx in (330,300,360,270,390,240,210,180,150,120):
-        X=np.clip(np.arange(W)+dx,0,W-1); ok=(Dm>0)&~lab&(bad[:,X]==0)&(np.arange(W)[None]+dx<405); lab|=ok; w=cv2.GaussianBlur(ok.astype(np.float32),(0,0),3)*((bad[:,X]==0)&(np.arange(W)[None]+dx<415)); acc+=c[:,X]*w[...,None]; WW+=w[...,None]
-    w=cv2.GaussianBlur((Dm==0).astype(np.float32),(0,0),2)*(Dm==0); acc+=c*w[...,None]; WW+=w[...,None]; print('hở',int(((Dm>0)&~lab).sum())); n=np.where((Dm>0)[...,None]&(WW>.02),acc/np.maximum(WW,.02),n)
-    q=np.zeros((H,W),np.float32); cv2.ellipse(q,(300,1200),(105,17),0,0,360,1,-1); q=cv2.GaussianBlur(q,(0,0),7)[...,None]; n=n*(1-.38*q)
+    hang=[(x,1040+int(np.argmax(c[1040:1072,x].min(1)))) for x in list(range(150,270,6))+list(range(350,372,4)) if c[1040:1072,x].min(1).max()>150 and M[1040:1072,x].max()==0]; print('vạch',hang[:3],hang[-2:]); pf=np.polyfit(*zip(*hang),1); YL=lambda x:np.polyval(pf,x)
+    G=np.zeros_like(c); xx=np.arange(W)                                       # nền sạch: gấp gương phần trống giữa người và cột
+    def gap(y0,y1,x0,x1,dy=0):
+        w=x1-x0; k=(x1-1-xx)%(2*w); k=np.where(k<w,k,2*w-1-k); G[y0:y1]=c[y0+dy:y1+dy][:,x1-1-k]
+    gap(0,700,262,412); gap(700,845,318,412); gap(845,965,366,412); gap(965,1135,338,412); gap(1040,1072,338,412,40); gap(1135,1190,338,412,-50); gap(1190,1215,338,412,-85); gap(1215,H,300,412)
+    F=np.zeros((H,W),np.float32); F[Dm>0]=1; F[1168:1212,36:398]=1; vach=(c.min(2)>105)&(np.arange(H)[:,None]>1170)&(Dm==0); vach=cv2.dilate(cv2.morphologyEx(vach.astype(np.uint8),cv2.MORPH_OPEN,np.ones((4,4))),np.ones((9,9))); F[vach>0]=0
+    ok=((F==0)&(xx[None]<412)).astype(np.float32); lf=lambda im,f,s_:cv2.GaussianBlur(im*f[...,None],(0,0),s_)/np.maximum(cv2.GaussianBlur(f,(0,0),s_),1e-4)[...,None]
+    G=np.clip(G+np.clip(lf(c-G,ok*(vach==0),22),-22,22),0,255); w=cv2.GaussianBlur(cv2.dilate(F,np.ones((7,7))),(0,0),4)*(vach==0); w=np.maximum(w,F)[...,None]; w[:,412:]=0; n=c*(1-w)+G*w
+    e=np.zeros((H,W),np.float32); cv2.line(e,(0,int(YL(0)*16)),(330*16,int(YL(330)*16)),1,4,cv2.LINE_AA,4); e=cv2.GaussianBlur(e,(0,0),.8)*np.clip(w[...,0]*1.2,0,1); n=n*(1-.85*e[...,None])+np.array([222,230,212])*.85*e[...,None]
+    q=np.zeros((H,W),np.float32); cv2.ellipse(q,(205,1196),(190,13),0,0,360,1,-1); cv2.ellipse(q,(320,1206),(75,12),0,0,360,1,-1); q=cv2.GaussianBlur(q,(0,0),8)[...,None]; n=n*(1-.36*q); Image.fromarray(n.astype(np.uint8)).save('nenC.png')
     T=np.float32([[1,0,27],[0,1,4]]); k=cv2.warpAffine(c*al[...,None],T,(W,H)); ka=cv2.warpAffine(al,T,(W,H))[...,None]; c=n*(1-ka)+k
-    sv=ka[...,0]; c=chu(c,'37',196,775,46,(240,243,245),2,.72,toi=True); c=chu(c,'BOUNOU',196,822,17,(240,243,245),2,.74,toi=True); C=ra(c,'C',5,262,640)
+    c=chu(c,'37',196,775,46,(240,243,245),2,.72,toi=True); c=chu(c,'BOUNOU',196,822,17,(240,243,245),2,.74,toi=True); C=ra(c,'C',5,262,640)
     o=Image.new('RGB',(1920,853)); [o.paste(q.resize((480,853)),(480*i,0)) for i,q in enumerate((A,B,C,D))]; o.save('khung/K-tam.jpg',quality=90)
