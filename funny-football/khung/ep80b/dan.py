@@ -51,7 +51,15 @@ def spr(n):
     im=cv2.resize(im,None,fx=1,fy=1) ; return im,float(ax)
 def blend(o,p,x0,y0,al=1.):
     h,w=p.shape[:2]; a=p[...,3:]*(al/255); r=o[y0:y0+h,x0:x0+w]; r*=1-a; r+=p[...,:3]*al
+_G=[None]
+@functools.lru_cache(None)
+def feet(n):                                                              # từng bàn chân gần mặt đất: (giữa, rộng, cách đáy), theo px ảnh gốc
+    a=spr(n)[0][...,3]>120; h=a.shape[0]; b=a[int(h*.925):]; col=b.any(0); x=np.flatnonzero(np.diff(np.r_[0,col.astype(int),0])); out_=[]
+    for p,q in zip(x[::2],x[1::2]):
+        if q-p>h*.02: r=np.nonzero(b[:,p:q].any(1))[0].max(); out_.append(((p+q)/2,q-p,b.shape[0]-1-r))
+    return out_
 def shadow(o,c,x,y,w,k=.5):
+    _G[0]=y; k*=.62; y-=6
     X,Y=c.pt(x,y); w*=c.z; ov=np.zeros((int(w*.5)|1,int(w*1.3)|1),np.float32); h_,w_=ov.shape
     cv2.ellipse(ov,(w_//2,h_//2),(int(w*.48),int(w*.075)),0,0,360,1,-1); ov=cv2.GaussianBlur(ov,(0,0),max(2,w*.03))*k
     x0,y0=int(X-w_/2),int(Y-h_/2); a,b,c_,d=max(0,-x0),max(0,-y0),min(w_,W-x0),min(h_,H-y0)
@@ -60,7 +68,14 @@ def fig(o,c,n,x,y,h,rot=0,sx=1.,sy=1.,sway=0.,flip=False,al=1.,tint=None,full=No
     """x,y: chỗ bàn chân (mid=True: tâm ảnh); h: cao; sway: thân trên đưa ngang; nod: đầu cúi (phần trên 25%)"""
     im,a0=spr(n) if img is None else (img,img.shape[1]/2); hh,ww=im.shape[:2]; a0=a0 if ax is None else ax
     if mid: a0=ww/2
-    s=h/(full or hh); R=max(ww,hh)*s*1.25*max(sx,sy)
+    s=h/(full or hh)
+    if img is None and not mid and _G[0] is not None:
+        lift=max(0,_G[0]-y); f_=clip(1-lift/110)
+        for fx,fw,fb in (feet(n) if f_>.05 else ()):
+            X,Y=c.pt(x+(fx-a0)*s*sx*(-1 if flip else 1),_G[0]-fb*s-5); w_=fw*s*c.z*.62; m=int(w_*1.6); x0,y0=int(X-m),int(Y-m*.4); ov=np.zeros((int(m*.8)|1,2*m|1),np.float32); cv2.ellipse(ov,(m,ov.shape[0]//2),(int(w_),int(max(5,w_*.17))),0,0,360,1,-1); ov=cv2.GaussianBlur(ov,(0,0),max(2,w_*.07))*.72*f_*al
+            p_,q_,u_,v_=max(0,-x0),max(0,-y0),min(ov.shape[1],W-x0),min(ov.shape[0],H-y0)
+            if u_>p_ and v_>q_: o[y0+q_:y0+v_,x0+p_:x0+u_]*=1-ov[q_:v_,p_:u_,None]
+    R=max(ww,hh)*s*1.25*max(sx,sy)
     X,Y=c.pt(x,y); z=c.z; up=R*z if not mid else R*z*.75
     x0,x1=int(max(0,X-R*z)),int(min(W,X+R*z)); y0,y1=int(max(0,Y-up)),int(min(H,Y+(R*z*.35 if not mid else up)))
     if x1-x0<2 or y1-y0<2: return

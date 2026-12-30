@@ -54,14 +54,13 @@ def s_carrick(t,a,b):
     shadow(o,c,x,1700,460); sw=.05*np.sin((t-a)*11) if n=='carrick_1' else .01*np.sin(t*6)
     fig(o,c,n,x,1700,1120,rot=1.5*np.sin((t-a)*11)*(n=='carrick_1'),sway=sw,sx=sx,sy=sy,nod=0 if n!='carrick_2' else .014*(1-ease((age-.15)/.2)),tint=NIGHT); name(o,t,a+.05,'CARRICK',830,760); return o
 def s_om(t,a,b):
-    m=a+.18; m2=a+.56; c=Cam(1.0+.07*out((t-m)/.5),560,1080); o,_=back('ot',c,1.05,.5,.62); snow(o,t,40); n='om-0_1' if t<m else 'om-1_1'; v=t-m; hop=0 if v<0 else 70*abs(np.sin(v*6.6))*np.exp(-v*1.2)
+    m=a+.18; m2=a+.56; c=Cam(1.0+.07*out((t-m)/.5),560,1080); o,_=back('ot',c,1.05,.5,.62); snow(o,t,40); n='om-0_1' if t<m else 'om-1_1'; v=t-m; v>-.16 and confetti(o,v+.34); hop=0 if v<0 else 70*abs(np.sin(v*6.6))*np.exp(-v*1.2)
     y=1730; shadow(o,c,540,y,820,.5*(1-hop/200)); lean=-.03*(1-ease((t-a)/.2)) if v<0 else .035*spring(v,2.4,3.5)
     if t>=m2: w=t-m2; fig(o,c,'them-1_3',540,y-50*abs(np.sin(w*8)),1080,sway=.03*np.sin(w*15),rot=1.5*np.sin(w*15),sy=1+.06*spring(w,3.4,7),sx=1-.04*spring(w,3.4,7),tint=(.97,.97,1.))
     else: fig(o,c,n,540,y-hop,1190 if n=='om-0_1' else 1201,sway=lean,sy=1 if v<0 else 1+.05*spring(v,3.4,5),sx=1 if v<0 else 1-.035*spring(v,3.4,5),tint=(.97,.97,1.))
-    if v>0: confetti(o,v)
     led(o,'3',150,500,200,t-A('third',2)); 
     if t<m2: name(o,t,m,'BRUNO',930,620); name(o,t,m+.05,'MAGUIRE',900,1010); name(o,t,m+.10,'MAINOO',150,1130)
-    else: name(o,t,m2-.3,'BRUNO',900,1330); name(o,t,m2-.3,'MAGUIRE',545,1250); name(o,t,m2-.3,'MAINOO',190,1330)
+    else: name(o,t,m2-.3,'BRUNO',880,1815); name(o,t,m2-.3,'MAGUIRE',560,1815); name(o,t,m2-.3,'MAINOO',235,1815)
     return o
 def s_hull(t,a,b):
     h=A('hull',3); u=ease((t-a)/(b-a)); c=Cam(1.0+.05*u,560,1000); w=t-h; jt=h-.42; up=out(clip((t-jt)/.36)); gx,gy=880,1330
@@ -134,7 +133,7 @@ def cho(t,a,b): o,_=back('vongcam',Cam(),1.); snow(o,t); put(o,word('CHỜ TRẬ
 c0=A('six',7)-.12
 ORDER=[(0,cho),(c0,s_muoi),(A('sack'),s_ham),(A('did')-.10,s_carrick),(A('third')-.02,s_om),(A('hul'),s_hull),(A('poc'),s_poch),(A('four')-.02,s_bon),(A('xms'),s_bet),(A('froz'),cho),(A('lift'),s_thang),(A('stop'),s_phao),(A('ask')-.05,s_hoi),(A('end'),None)]
 def ve(t):
-    i=max(k for k,q in enumerate(ORDER[:-1]) if q[0]<=t+1e-6); a,f=ORDER[i]; b=ORDER[i+1][0]; o=np.ascontiguousarray(f(t,a,b)).astype(np.float32); caption(o,t,CAP); return finish(o)
+    import dan; dan._G[0]=None; i=max(k for k,q in enumerate(ORDER[:-1]) if q[0]<=t+1e-6); a,f=ORDER[i]; b=ORDER[i+1][0]; o=np.ascontiguousarray(f(t,a,b)).astype(np.float32); caption(o,t,CAP); return finish(o)
 if __name__=='__main__':
     from multiprocessing import Pool
     if sys.argv[1]=='--to':
