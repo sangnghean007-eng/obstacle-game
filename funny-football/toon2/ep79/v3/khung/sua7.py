@@ -58,7 +58,7 @@ if __name__=='__main__':
     gap(0,700,262,412); gap(700,845,318,412); gap(845,965,366,412); gap(965,1135,338,412); gap(1040,1072,338,412,40); gap(1135,1190,338,412,-50); gap(1190,1215,338,412,-85); gap(1215,H,300,412)
     F=np.zeros((H,W),np.float32); F[Dm>0]=1; F[1168:1212,36:398]=1; vach=(c.min(2)>105)&(np.arange(H)[:,None]>1170)&(Dm==0); vach=cv2.dilate(cv2.morphologyEx(vach.astype(np.uint8),cv2.MORPH_OPEN,np.ones((4,4))),np.ones((9,9))); F[vach>0]=0
     ok=((F==0)&(xx[None]<412)).astype(np.float32); lf=lambda im,f,s_:cv2.GaussianBlur(im*f[...,None],(0,0),s_)/np.maximum(cv2.GaussianBlur(f,(0,0),s_),1e-4)[...,None]
-    G=np.clip(G+np.clip(lf(c-G,ok*(vach==0),22),-22,22),0,255); w=cv2.GaussianBlur(cv2.dilate(F,np.ones((7,7))),(0,0),4)*(vach==0); w=np.maximum(w,F)[...,None]; w[:,412:]=0; n=c*(1-w)+G*w
+    G=np.clip(G+np.clip(lf(c-G,ok*(vach==0),22),-22,22),0,255); w=cv2.GaussianBlur(cv2.dilate(F,np.ones((7,7))),(0,0),4)*(vach==0); w=np.maximum(np.maximum(w,cv2.GaussianBlur(F,(0,0),9)*(vach==0)),(Dm>0).astype(np.float32)*(vach==0))[...,None]; w[:,412:]=0; n=c*(1-w)+G*w
     e=np.zeros((H,W),np.float32); cv2.line(e,(0,int(YL(0)*16)),(330*16,int(YL(330)*16)),1,4,cv2.LINE_AA,4); e=cv2.GaussianBlur(e,(0,0),.8)*np.clip(w[...,0]*1.2,0,1); n=n*(1-.85*e[...,None])+np.array([222,230,212])*.85*e[...,None]
     q=np.zeros((H,W),np.float32); cv2.ellipse(q,(205,1196),(190,13),0,0,360,1,-1); cv2.ellipse(q,(320,1206),(75,12),0,0,360,1,-1); q=cv2.GaussianBlur(q,(0,0),8)[...,None]; n=n*(1-.36*q); Image.fromarray(n.astype(np.uint8)).save('nenC.png')
     T=np.float32([[1,0,27],[0,1,4]]); k=cv2.warpAffine(c*al[...,None],T,(W,H)); ka=cv2.warpAffine(al,T,(W,H))[...,None]; c=n*(1-ka)+k
