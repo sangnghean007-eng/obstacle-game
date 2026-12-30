@@ -54,3 +54,11 @@ class Tam:
 
     def danho(s,P):
         p=np.zeros(s.h.shape[:2],np.uint8); cv2.fillPoly(p,[np.int32(np.float32(P)*s.K)],1); g=s.G.mean(2); m=cv2.GaussianBlur((p*((s.G.max(2)-s.G.min(2))<34)*(g<100)*(g>22)).astype(np.float32),(0,0),.7)[...,None]; s.o=s.o*(1-m)+np.float32([112,152,204])*np.clip(.8+(g-30)/120,.7,1.05)[...,None]*m
+    def co(s,x,y,r,w=6,ry=None):
+        """co ao trang: vai xanh sat da co, trong elip (x,y,r)"""
+        p=np.zeros(s.h.shape[:2],np.uint8); cv2.ellipse(p,(int(x*s.K),int(y*s.K)),(int(r*s.K),int((ry or r)*s.K)),0,0,360,1,-1)
+        da=((s.h[...,0]<19)&(s.h[...,1]>60)&(s.h[...,2]>60)).astype(np.uint8)*p; da=cv2.morphologyEx(da,cv2.MORPH_OPEN,np.ones((5,5))); D=cv2.distanceTransform(1-da,cv2.DIST_L2,5)
+        m=(cv2.inRange(s.h,(98,80,60),(128,256,256))>0)&(p>0)&(D<w*s.K); m=cv2.GaussianBlur(cv2.morphologyEx(m.astype(np.uint8),cv2.MORPH_OPEN,np.ones((3,3))).astype(np.float32),(0,0),.8)[...,None]; k=np.clip(s.G.max(2,keepdims=True)/150,.8,1.03); s.o=s.o*(1-m)+238*k*m
+        v=((D>(w-1.1)*s.K)&(D<w*s.K)&(cv2.inRange(s.h,(98,80,60),(128,256,256))>0)&(p>0)); v=cv2.GaussianBlur(v.astype(np.float32),(0,0),.6)[...,None]*.8; s.o=s.o*(1-v)+22*v
+    def jahez(s,x,y,w,g=0,cat=None):
+        t=np.zeros((60,150,4),np.float32); t[...,:3]=(38,30,200); t[...,3]=255; a=chuanh('jahez',44,(245,245,245)); a=cv2.resize(a.astype(np.float32),(118,int(118*a.shape[0]/a.shape[1]))); y0=(60-a.shape[0])//2; q=t[max(0,y0):max(0,y0)+min(60,a.shape[0]),16:134]; a=a[:q.shape[0]]; al=a[...,3:]/255; q[...,:3]=q[...,:3]*(1-al)+a[...,:3]*al; t=cv2.copyMakeBorder(t,4,4,4,4,cv2.BORDER_CONSTANT,value=(38,30,200,0)); s.dat(t,x,y,w,g,'xanh',cat=cat)
