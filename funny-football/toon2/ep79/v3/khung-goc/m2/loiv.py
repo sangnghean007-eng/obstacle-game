@@ -1,0 +1,36 @@
+import json
+D="2D hand-drawn comic cartoon animation, heavy black ink outlines, flat bold colours, night stadium floodlights. "
+C=" Fast energetic motion with real body weight, consistent faces and kits, sharp clean ink lines, nobody looks at the camera."
+L={
+'C1':"Two footballers stand forehead to forehead and push. The dark skinned man in blue with a short afro and beard shouts furiously, his jaw opens and closes, he jabs his open hand. The dark skinned man in yellow clenches his teeth and pushes back. A bearded man in blue behind them pulls the arm of the blue man.",
+'C2':"Close up of two faces, forehead against forehead. The man on the left with a short afro and black beard screams, his mouth opens and closes, eyes blazing. The man on the right grits his teeth and pushes his head forward. Sweat drops fly. Both heads shake with the push.",
+'C3':"Close up. A bearded man in a blue shirt with messy black hair pulls his team mate back with both hands, shouts a warning, turns his head from side to side with a worried face.",
+'D1':"A referee in an orange shirt seen from behind raises a red card high with his right arm and keeps it up. The dark skinned footballer in blue with a short afro opens his mouth in shock, shakes his head and spreads his hands. A bearded team mate behind holds him back by the waist.",
+'D2':"Close up. A dark skinned footballer in blue with a short afro and black beard stares in shock, his mouth opens wide, he shakes his head no and shouts, eyebrows up. The bearded team mate behind him turns his head and speaks.",
+'O1':"The big white football rolls fast towards the camera and out of frame. The bald bearded goalkeeper in a green shirt flies sideways, crashes on the grass and slides. Behind him the striker in blue runs with both arms wide and roars.",
+'O2':"The bearded goalkeeper in green slides on the grass and claws the ball with both blue gloves. The dark skinned footballer in blue trips over him, tumbles forward and falls, arms flying. Grass and dirt spray up.",
+'O3':"Close up on the grass. The bald goalkeeper with a thick black beard and green shirt slams both blue gloves on the football and drags it to his chest, teeth clenched, he slides forward, grass sprays up.",
+'H2':"High broadcast camera panning over the pitch. The footballer in blue number 77 sprints with the ball at his feet towards the goal. The goalkeeper in green slides across the grass to stop him. Two defenders in yellow sprint behind him.",
+'Y1':"The dark skinned footballer in yellow hangs in the air, arches his back, then snaps his head and body forward hard to head a ball, and drops down to the grass. The two defenders in blue turn their heads. The goalkeeper in black seen from behind throws up his gloves too late.",
+'S1':"The dark skinned bald defender in blue swings his leg and kicks into the goalkeeper in green who curls around the ball and rolls over in pain. Dirt sprays up. The defender stumbles forward over him.",
+'S2':"Close up. A green football boot hits the goalkeeper's gloves and the ball. The bald bearded goalkeeper in green winces, shouts in pain, curls up and hugs the ball. Dirt flies.",
+'S3':"High broadcast camera. Footballers in yellow run towards the dark skinned bald defender in blue and wave their arms angrily. The referee in orange runs in. The goalkeeper in green lies on the grass hugging the ball and rolls.",
+'S4':"The dark skinned bald footballer in blue spreads both open hands to plead his innocence, shakes his head and talks. The footballer in yellow shouts at him with a wide open mouth and throws his hands up.",
+'N1':"Camera behind a footballer in blue number 8. He runs up towards the football on the penalty spot with quick powerful strides, arms pumping, legs alternating. The goalkeeper in green far away on the goal line bounces and spreads his arms.",
+'N2':"Low camera on the grass. The bearded footballer in blue swings his right leg through and smashes the football from the penalty spot, the ball shoots away out of frame, grass flies, he follows through and lands.",
+'N3':"Camera behind the goal. The football smashes into the white post and bounces away out of frame. Far away the bearded footballer in blue grabs his head with both hands and bends his knees in despair.",
+'B1':"The goalkeeper in black flies through the air to the right, punches the football with both white gloves, the ball shoots away out of frame, his body drops down and he falls onto the grass. The net behind sways.",
+'B2':"Close up. The goalkeeper in black with long face and wavy black hair clenches his teeth, his hair flies, his white gloves push the ball away, his head turns to follow the ball as he falls.",
+'A1':"The young dark skinned footballer in yellow squats and places the football on the grass, breathes heavily, his chest and shoulders rise and fall, he looks down at the ball then up with frightened eyes. His team mates behind him in a line shuffle with arms around each other.",
+'A2':"Close up of a young dark skinned footballer in yellow with short curly hair. He swallows, blinks, sweat runs down, his frightened eyes dart left and right, he breathes out through his mouth.",
+'G1':"Camera behind the goal looking out through the net. The goalkeeper in black dives to the right with a fully stretched arm, his white glove touches the football and pushes it sideways to the right, his body flies and drops. Far away the footballer in yellow follows through after his kick.",
+'P1':"The football smashes against the white post and bounces away fast out of frame. The goalkeeper in black lying on the grass whips his head round to follow the ball, pushes himself up on his gloves, mouth open.",
+'P2':"Close up. The goalkeeper in black lying on the grass with wavy black hair stares with wide eyes, his head turns quickly to follow the ball, his mouth opens, then a huge relieved smile breaks out.",
+'W1':"The goalkeeper in black leaps with both fists up and roars. The footballers in blue around him jump up and down, hug him, shout and laugh. Everybody bounces.",
+'W2':"Close up. The goalkeeper in black with wavy black hair roars with joy, pumps both fists in white gloves, shakes his head, the players in blue jump around him.",
+'E1':"A footballer in yellow sits on the grass, crying, his shoulders shake with sobs, his head drops down. A man in a grey polo shirt pats his shoulder, a team mate in yellow squeezes his arm and leans in. In the background the players in blue jump in a huddle.",
+'E2':"Close up. A dark haired footballer in a yellow shirt cries, his lips tremble, tears roll down his cheeks, he shuts his eyes tight, sobs, his shoulders shake and his head drops.",
+'T1':"High broadcast camera. The footballer in yellow number 2 throws the football with both hands over his head into the penalty area. Players in yellow and blue push, run and jump for the ball. The goalkeeper in black moves sideways on his line.",
+'M1':"High broadcast camera. The big bearded striker in blue leaps straight up above everybody and snaps his head forward to head the football towards the goal, then lands. Players in yellow and blue jump and push around him. The goalkeeper in green dives.",
+}
+json.dump({k:D+v+C for k,v in L.items()},open('/tmp/w/fw/loi.json','w'))
