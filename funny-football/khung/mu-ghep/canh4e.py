@@ -1,9 +1,9 @@
 """Mẫu chuyển động 4e: nền san.py dựng theo góc máy, khán giả nhấp nhô, lưới rung thật theo mét, người từ ghep.py, máy đẩy vào mặt Bruno.
-KHAN=khan.png python3 canh4e.py anh 0 2 4 | python3 canh4e.py i/n   (thay bruno/roefs bằng tranh mới: sửa hai dòng B=, R=)"""
-import sys,os; sys.path[:0]=['/tmp/san','/mnt/project-files/mu-sunderland/sau-tran/lam-lai/nen']; os.environ.setdefault('KHAN','/tmp/san/khan.png')
+python3 canh4e.py anh 0 2 4 | python3 canh4e.py i/n   (thay bruno/roefs bằng tranh mới: sửa hai dòng B=, R=)"""
+import sys,os; sys.path.insert(0,'/mnt/project-files/mu-sunderland/sau-tran/lam-lai/nen'); os.environ.setdefault('KHAN',sys.path[0]+'/khan-gia/khan-hut.png'); os.environ.setdefault('BIEN','1.75')
 from ghep import *; from san import San; from thu import B0,R
-CAM=((3.4616,17.245,1.3),(1.6016,0,.5454),24.827); HOR,CAO=772,1.3; GIAY=4.; FPS=24
-S=San(*CAM,W=2160,H=3840,ss=1); f='/tmp/nen4e_2x.png'
+NEN='/mnt/project-files/mu-sunderland/sau-tran/lam-lai/nen'; import json; Q=json.load(open(NEN+'/nen.json'))['4e']; CAM=(Q['may'],Q['nhin'],Q['goc']); HOR,CAO=Q['chan_troi_y'],Q['cao_may_m']; GIAY=4.; FPS=24
+S=San(*CAM,W=2160,H=3840,ss=1); f='/tmp/nen4e_ban3.png'
 if not os.path.exists(f): cv2.imwrite(f,S.ve(khung=False)[...,::-1])
 N=cv2.imread(f); BT=int(S.diem((0,-7,1.18))[1]); YK=max(200,min(BT,1660)); K=N[:YK].copy()
 r=np.random.default_rng(6); w0=135; g=lambda lo,hi: cv2.resize(r.uniform(lo,hi,(YK//150+2,2160//w0+2)).astype('f4'),(2160,YK),interpolation=cv2.INTER_CUBIC)

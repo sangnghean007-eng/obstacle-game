@@ -2,7 +2,7 @@
 Nguoi(anh, chan=(x,y) điểm giữa hai chân, cao_px=chiều cao trong ảnh, cao_m=chiều cao thật tương ứng, **bang)
  tho=(y_vai,y_thắt,biên_m,chu_kỳ)  ngực thở   dau=dict(tam=(x,y) khớp cổ, hop=(x0,y0,x1,y1))  xoay đầu
  dua=(x,y,y_trên,y_dưới)  đung đưa cả thân quanh điểm ngồi   mat=[(cx,cy,rx,ry,da BGR)]  hai mắt
- lich: hàm t -> dict(dau=độ, dua=độ, mi=(trái,phải) 0..1, vai=mét, ham=mét)   ham=(x,y,rx,ry): hàm run
+ lich: hàm t -> dict(dau=độ, dua=độ, mi=(trái,phải) 0..1, vai=mét, ham=mét)   ham=(x,y,rx,ry): hàm run   de=[(x,y,rx)]: bóng sát đế giày
 Canh(nen, HOR, CAM).khung(danh sách (nguoi,X,s), t, may=(cx,cy,phóng)): X điểm trên hình, s điểm/mét; chân tự rơi đúng mặt cỏ."""
 import cv2,numpy as np
 muot=lambda x,a,b: (lambda k:k*k*(3-2*k))(np.clip((x-a)/(b-a),0,1))
@@ -13,11 +13,11 @@ def KH(t,P):                                                                # n�
 def nhay(t,luc,xuong=.07,giu=.04,len_=.12):                                 # một cái chớp: 0..1
     d=t-luc; return float(muot(d,0,xuong)*(1-muot(d,xuong+giu,xuong+giu+len_)))
 class Nguoi:
-    def __init__(s,anh,chan,cao_px,cao_m,lich=lambda t:{},tho=None,dau=None,dua=None,mat=(),ham=None,bong=None):
+    def __init__(s,anh,chan,cao_px,cao_m,lich=lambda t:{},tho=None,dau=None,dua=None,mat=(),ham=None,bong=None,de=()):
         a=cv2.imread(anh,-1) if isinstance(anh,str) else anh; a=a.astype(np.float32); al=a[...,3:]/255; s.rgb=a[...,:3]; s.al=al; s.a=np.dstack([a[...,:3]*al,a[...,3:]]); s.h,s.w=a.shape[:2]
         s.chan,s.pm,s.lich,s.tho,s.dau,s.dua,s.mat,s.ham=chan,cao_px/cao_m,lich,tho,dau,dua,mat,ham
         k=.25; Y,X=np.mgrid[0:s.h*k:1,0:s.w*k:1].astype(np.float32); s.X,s.Y,s.k=X/k,Y/k,k
-        s.bong=bong or (.55,.11)
+        s.bong=bong or (.55,.11); s.de=de
     def ve_mat(s,mi):
         a=s.a
         if max(mi)<.02: return a
@@ -52,7 +52,10 @@ class Nguoi:
         else: g=src
         p=cv2.remap(g,u2,v2,cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT); R=O[y0:y1,x0:x1]; R[:]=R*(1-p[...,3:]/255)+p[...,:3]
     def bong_co(s,O,X,chan_y,sm,cam,HOR,ngoi=False):                        # bóng dẹt trên cỏ, mép mềm
-        H,W=O.shape[:2]; cx,cy,z=cam; z_=np.zeros((H//2,W//2),np.float32); a,b=s.bong; c=(int((W/2+(X-cx)*z)/2),int((H/2+(chan_y-cy)*z)/2)); cv2.ellipse(z_,c,(max(1,int(a*sm*z/2)),max(1,int(b*sm*z/2))),0,0,360,1.,-1); m=cv2.resize(cv2.GaussianBlur(z_,(0,0),max(1,.035*sm*z/2)),(W,H))[...,None]*.42; O[:]=O*(1-m)+O*np.array((.38,.45,.35),np.float32)*m
+        H,W=O.shape[:2]; cx,cy,z=cam; z_=np.zeros((H//2,W//2),np.float32); a,b=s.bong; c=(int((W/2+(X-cx)*z)/2),int((H/2+(chan_y-cy)*z)/2)); cv2.ellipse(z_,c,(max(1,int(a*sm*z/2)),max(1,int(b*sm*z/2))),0,0,360,1.,-1); m=cv2.resize(cv2.GaussianBlur(z_,(0,0),max(1,.035*sm*z/2)),(W,H))[...,None]*.45; O[:]=O*(1-m)+O*np.array((.38,.45,.35),np.float32)*m
+        f=sm/s.pm*z; z_[:]=0
+        for x,y,rx in s.de: cv2.ellipse(z_,(int((W/2+(X-cx)*z+(x-s.chan[0])*f)/2),int((H/2+(chan_y-cy)*z+(y-s.chan[1])*f)/2)),(max(1,int(rx*f/2)),max(1,int(rx*f*.17/2))),0,0,360,1.,-1)     # bóng sát đế
+        m=cv2.resize(cv2.GaussianBlur(z_,(0,0),max(.8,.008*sm*z/2)),(W,H))[...,None]*.8; O[:]=O*(1-m)+O*np.array((.28,.33,.26),np.float32)*m
 class Canh:
     def __init__(s,nen,HOR,CAM,W=1080,H=1920): s.n=cv2.imread(nen).astype(np.float32) if isinstance(nen,str) else nen; s.HOR,s.CAM,s.W,s.H=HOR,CAM,W,H; s.q=s.n.shape[1]/W
     def nenkhung(s,cam,rung=None):
