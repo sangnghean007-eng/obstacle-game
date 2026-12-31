@@ -144,7 +144,12 @@ for k in list(N):
         n2,L2,st2,_=cv2.connectedComponentsWithStats(nho,8)
         cham=np.isin(L2,[t for t in range(1,n2) if st2[t,4]<14]).astype('u1')
         if cham.any(): im[...,:3]=np.where((cv2.dilate(cham,np.ones((3,3),'u1'))&trong_.astype('u1'))[...,None]>0, cv2.medianBlur(np.ascontiguousarray(im[...,:3]),7), im[...,:3])
-        cv2_=np.ascontiguousarray(im); cv2.drawContours(cv2_,cs,-1,(20,22,18,255),3,cv2.LINE_AA); im=cv2_
+        t_=max(1.2,H*.0036)     # vien giay manh nhu vien tat, theo co cua tung tranh
+        d_=cv2.distanceTransform(m.astype('u1'),cv2.DIST_L2,5)
+        dam=m&(d_<3*t_)&(im[...,:3].max(2)<135)
+        im[dam,:3]=(168,170,170)
+        w_=(np.clip(t_-(d_-1),0,1)*m)[...,None]
+        im[...,:3]=(im[...,:3]*(1-w_)+np.array([18.,22,20])*w_).astype('u1')
     # gang hong do, mep min
     n,L,st,_=cv2.connectedComponentsWithStats((a&(h[...,1]<75)&(h[...,2]>150)&(Y<ys[0]+.6*H)).astype('u1'),8)
     xs=np.nonzero(a.any(0))[0]; gang=np.zeros(a.shape,'u1')
@@ -155,6 +160,9 @@ for k in list(N):
     vung_=cv2.dilate(gang,np.ones((7,7),'u1'))>0
     mo=cv2.GaussianBlur(im,(3,3),0); mo[...,:3]=cv2.medianBlur(np.ascontiguousarray(mo[...,:3]),3); im[vung_]=mo[vung_]
     if k=='n9': im=tay_ao(im)
+    if k=='n3':   # xoa cham den o gau quan phai
+        g0=im.copy(); yy,xx=np.mgrid[550:588,416:446]; m=((xx-430)**2+((yy-567)/1.35)**2<=13**2)&(cv2.erode((g0[...,3]>200).astype("u1"),np.ones((5,5),"u1"))[yy,xx]>0)
+        im[yy[m],xx[m]]=g0[yy[m]-30,xx[m]]
     N[k]=(im,)+tuple(N[k][1:])
 pickle.dump(N,open('full/N-ao.pkl','wb'))
 def nen(k):
