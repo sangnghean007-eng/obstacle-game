@@ -42,14 +42,14 @@ class San:
         for f in(y,105-y): V|=seg(f-16.5,x,-20.16,20.16)|seg(abs(x)-20.16,f,0,16.5)|seg(f-5.5,x,-9.16,9.16)|seg(abs(x)-9.16,f,0,5.5)|(np.hypot(x,f-11)<.16)|((abs(np.hypot(x,f-11)-9.15+j)<w)&(f>16.5))
         V|=(abs(np.hypot(x,y-52.5)-9.15+j)<w); C[V]=(238,243,232); im[g]=C[g]
         im=im.clip(0,255).astype('u1').copy(); q=np.random.default_rng(3)     # chùm cỏ có nét
-        for _ in range(9000):
+        for _ in range(2600):
             a,b=q.uniform(-34,34),q.uniform(.4,60); p=s.diem((a,b,0))
             if p[2]<.4 or not(0<p[0]<s.W and 0<p[1]<s.H): continue
             e=s.k/p[2]
-            if e<45 or q.random()>min(1,.10+e/2600): continue
+            if e<45 or e>420 or q.random()>min(1,.10+e/2600): continue
             for j in range(int(q.integers(3,7))):
                 x0=p[0]+q.normal()*.05*e; h=q.uniform(.018,.04)*e; d=q.normal()*.012*e
-                pts=np.array([[x0,p[1]],[x0+d*.35,p[1]-h*.6],[x0+d,p[1]-h]])*S; cv2.polylines(im,[(pts*8).astype('i4')],False,(58,104,34) if q.random()<.7 else (150,196,84),max(1,int(e*.0035*S)),cv2.LINE_AA,3)
+                w=np.linspace(0,1,7); d+=(j-2)*.006*e; pts=np.c_[x0+d*w**2,p[1]-h*w]*S; cv2.polylines(im,[(pts*8).astype('i4')],False,(58,104,34) if q.random()<.7 else (150,196,84),max(1,int(e*.0035*S)),cv2.LINE_AA,3)
         im=im.astype('f4')
         im=cv2.resize((im*sang).clip(0,255).astype('u1'),(s.W,s.H),interpolation=cv2.INTER_AREA)
         return s.gon(im,luoi) if khung else im
@@ -86,21 +86,27 @@ class San:
             for e in np.arange(o,2,o): s.day(a,(sx,y0-h*e,0),(sx,y0-h*e,min(Z,(2-e)*Z)),.006,(236,238,240))
         return cv2.addWeighted(a,dam,im,1-dam,0)
     def cot(s,im,y0=0):
-        X,Z=3.72,2.5; h=1 if y0==0 else -1; v=max(1.5,s.k/max(1,abs(s.diem((0,y0,1))[2]))*.012)
+        X,Z=3.72,2.5; h=1 if y0==0 else -1; v=max(1.5,s.k/max(1.6,min(q for q in [abs((np.array([x,y0,1])-s.c)@s.f) for x in(-X,0,X)] if q>.5))*.012)
         for sx in(-X,X): s.day(im,(sx,y0-h*1.,Z),(sx,y0-h*2.,0),.025,(200,204,210),v*.6); s.day(im,(sx,y0,Z),(sx,y0-h*1.,Z),.025,(200,204,210),v*.6)
         for a,b in(((-X,y0,0),(-X,y0,Z)),((X,y0,0),(X,y0,Z)),((-X,y0,Z),(X,y0,Z))): s.day(im,a,b,.06,(26,24,30),v)
         for a,b in(((-X,y0,0),(-X,y0,Z)),((X,y0,0),(X,y0,Z)),((-X,y0,Z),(X,y0,Z))): s.day(im,a,b,.06,(246,247,250))
         return im
     def gon(s,im,luoi=True):
         for y0 in(105,0):
-            if (np.array([0,y0,1])-s.c)@s.f>.3: im=s.luoi(im,y0) if luoi else im; im=s.cot(im,y0)
+            if max((np.array([x,y0,1])-s.c)@s.f for x in(-3.7,0,3.7))>.5: im=s.luoi(im,y0) if luoi else im; im=s.cot(im,y0)
         return im
-CANH={ # tên: camera, nhìn vào, góc
- '1a_4a_truoc_mat':((.3,2.2,.9),(-.2,12,1.2),31),'1a2_sau_bruno':((1.6,20,2.2),(-.3,0,1.2),36),'4b_roefs':((-2.6,6.5,.7),(.3,0,1.45),44),
- '2a_cao':((34,30,17),(2,11,0),40),'2b_sau_rashford':((1.2,15.5,1.1),(-.6,0,1.5),44),'4d_cao_sau_gon':((1.5,-6,5.2),(-.3,9,0),58),
- '4e':((3.4,17.2,1.3),(1.55,0,.55),25),'6a_sat_cot':((-6.2,-1.6,.55),(1.4,6.5,1.1),38),'6c_sau_luoi':((.2,-2.6,1.4),(-.3,6,1.5),56),'7a_cao':((-36,50,18),(-6,40,0),42),'8a_goc_san':((18,2.2,.8),(4,2.2,1.4),46),'3b_sat_co':((0,9,.25),(3,2,.45),40)}
-if __name__=='__main__':
-    import sys,time; O=sys.argv[1]; os.makedirs(O,exist_ok=True)
-    for n,(c,l,g) in CANH.items():
-        if len(sys.argv)>2 and not any(n.startswith(a) for a in sys.argv[2:]): continue
-        t=time.time(); s=San(c,l,g); cv2.imwrite(f'{O}/{n}.png',s.ve()[...,::-1]); print(n,round(time.time()-t,1))
+CANH={ # cảnh trong bảng: camera, nhìn vào, góc, khán giả, dời chữ biển (mét)
+ '1a':((.3,2.2,.9),(-.2,12,1.2),31,'lo',0),'1a2':((1.6,20,2.2),(-.3,0,1.2),36,'lo',0),'1b':((1.2,9.5,1.35),(0,13,1.7),36,'lo',0),'1c':((1.6,12.8,1.75),(-.6,0,1.25),21,'lo',0),'1d':((.35,12.8,.28),(0,0,1.),38,'lo',0),
+ '2a':((34,30,17),(2,11,0),40,'lo',0),'2b':((1.2,15.5,1.1),(-.6,0,1.5),44,'lo',0),'2c':((-21,9,.9),(-31,1,1.9),38,'vui',0),'2d':((1.9,-3.1,1.0),(-.8,5,1.4),46,'vui',0),
+ '3a':((10,6,1.3),(-9,6.6,1.3),30,'lo',0),'3b':((0,9,.25),(3,2,.45),40,'lo',0),'3c':((5,13,.8),(-2,4,1.7),42,'vui',0),
+ '4a':((-1,8,2.),(1,14,1.5),42,'lo',0),'4b':((-2.6,6.5,.7),(.3,0,1.45),44,'lo',0),'4c':((4.8,11.4,.3),(-5,11,.6),26,'lo',0),'4d':((1.5,-6,5.2),(-.3,9,0),58,'lo',0),'4e':((3.4,17.2,1.3),(1.55,0,.55),25,'hut',2.05),
+ '4h':((27,50,1.4),(41,53,1.6),32,'hut',0),'5a':((10,40,1.4),(-34,45,1.7),24,'hut',0),'5b':((0,40,1.6),(6,105,13),40,'hut',0),'5c':((28,56,1.2),(41,51,1.8),36,'lo',0),
+ '6a':((-5.8,-1.3,.5),(.4,3.2,1.55),56,'hut',0),'6b':((3,31,7),(0,3,.6),34,'lo',0),'6c':((.2,-2.6,1.4),(-.3,6,1.5),56,'hut',0),'6d':((-.2,-2.4,1.4),(3.3,.75,1.3),42,'hut',0),
+ '7a':((-36,50,18),(-6,40,0),42,'lo',0),'7b':((1.5,13,1.2),(-1,24,1.4),36,'lo',0),'7c':((-2,9,.55),(.5,14,1.2),38,'lo',0),'7d':((-1.5,-3.8,.6),(.6,4,1.45),52,'vui',0),'7e':((3.6,6.8,.5),(-.8,0,1.),38,'vui',0),
+ '8a':((18,2.2,.8),(4,2.2,1.4),46,'vui',0),'8c':((22,9,1.5),(31,0,1.7),34,'vui',0),'9a':((2,44,1.),(-2,105,10),42,'vui',0),'9b':((29,47,1.),(41,52,1.8),34,'vui',0),'9c':((3,15.5,1.4),(-1,3,1.45),34,'vui',0)}
+if __name__=='__main__':   # python3 san.py thư_mục [mã cảnh...]   ; GAP=2 để vẽ gấp đôi cỡ
+    import sys,time; O=sys.argv[1]; os.makedirs(O,exist_ok=True); G=int(os.environ.get('GAP','1'))
+    for n,(c,l,g,kh,b) in CANH.items():
+        if len(sys.argv)>2 and n not in sys.argv[2:]: continue
+        T=None; os.environ['KHAN']=f'/tmp/san/khan-{kh}.png'; os.environ['BIEN']=str(b)
+        cv2.imwrite(f'{O}/{n}.png',San(c,l,g,1080*G,1920*G,2 if G==1 else 1).ve(luoi=n!='6d')[...,::-1]); print(n,flush=True)
