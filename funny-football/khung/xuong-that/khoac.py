@@ -205,3 +205,26 @@ def bong(O, ai, t, bong_xy, pm, v=24., dich_x=3.2):
     B = O.copy(); cv2.ellipse(B, (int(g[0]), int(g[1])), (int(R), int(R*.3)), 0, 0, 360, (20, 45, 20), -1, cv2.LINE_AA); O[:] = O*.5+B*.5
     cv2.circle(O, (int(c[0]), int(c[1])), int(R), (250, 250, 250), -1, cv2.LINE_AA); cv2.circle(O, (int(c[0]), int(c[1])), int(R), (20, 20, 20), max(1, int(R/14)), cv2.LINE_AA)
     return O
+
+def va_lo_tu_to(n, im):
+    """sọc quần trắng bị tách nền thành lỗ: lấy lại đúng điểm ảnh từ tờ gốc; khe giữa tay và thân (viền đỏ da) giữ nguyên"""
+    S = cv2.imread(f'{DIR}/../{n.split("_")[0]}.png'); a = im[..., 3] > 250
+    r = cv2.matchTemplate(S, im[..., :3], cv2.TM_SQDIFF, mask=np.dstack([a.astype('u1')*255]*3)); v, _, (x0, y0), _ = cv2.minMaxLoc(np.nan_to_num(r, nan=1e18, posinf=1e18))
+    goc = S[y0:y0+im.shape[0], x0:x0+im.shape[1]]
+    N_, L, st, _ = cv2.connectedComponentsWithStats((im[..., 3] < 128).astype('u1'), connectivity=4)
+    for i in range(1, N_):
+        x, y, w, h, dt = st[i]
+        if x > 0 and y > 0 and x+w < im.shape[1] and y+h < im.shape[0] and dt > 100:
+            c = np.median(im[..., :3][L == i], axis=0)
+            if c[0] > c[2]+10:
+                m = (cv2.dilate((L == i).astype('u1'), np.ones((5, 5), 'u1')) > 0) & (im[..., 3] < 250); im[..., :3][m] = goc[m]; im[..., 3][m] = 255
+    return v/a.sum()/3
+
+CO_NY2 = dict(NY2_1=(369, 134), NY2_2=(367, 131), NY2_3=(322, 130), NY2_4=(322, 137))   # gốc cổ
+def thu_dau(n, im, k=.83):
+    """đầu tờ NY2 to hơn tờ NY1: thu nhỏ quanh gốc cổ, đầu nằm dưới cổ áo"""
+    x, y = CO_NY2[n]; Y, X = np.mgrid[0:im.shape[0], 0:im.shape[1]]; m = (Y < y) & (np.abs(X-x) < 115)
+    dau = im.copy(); dau[~((Y < y+10) & (np.abs(X-x) < 115) & (im[..., 3] > 0))] = 0; than = im.copy(); than[m] = 0
+    a = cv2.warpAffine(dau.astype(np.float32), np.float32([[k, 0, x*(1-k)], [0, k, y*(1-k)]]), (im.shape[1], im.shape[0]))
+    t = than.astype(np.float32); tren = t[..., 3:]/255; al = a[..., 3:]/255*(1-tren); tong = tren+al
+    t[..., :3] = (t[..., :3]*tren+a[..., :3]*al)/np.maximum(tong, 1e-6); t[..., 3:] = tong*255; return t.clip(0, 255).astype('u1')
