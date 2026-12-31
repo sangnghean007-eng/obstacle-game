@@ -50,10 +50,12 @@ U={'n3':(3,pan('n3','260,75 250,115 160,165 110,205 35,270 320,185 360,270 390,3
  'l13':(13,pan('l13','210,75 200,140 250,190 290,250 370,270 115,200 75,245 40,340'))}
 AI={'neuer':dict(pm=330.,h=(620,1220),v=24.,ten='Neuer',
    duoi=['n0','n0','n2','n3','n4','n5','n6','n7','n8','n9','n10','n11','n12','n13','n14','n14','n14'],
-   tren=['n3']*4+['n9']*9+['n4']*4),
- 'lampard':dict(pm=217.,h=(720,1220),v=8.,ten='Lampard',
+   tren=['n9']*17,
+    tay={'T':[38,38,36,26,13,0,0,0,0,0,0,0,0,13,26,36,38],'P':[0]*17}),
+ 'lampard':dict(pm=217.,h=(580,1220),v=10.,ten='Lampard',
    duoi=['l2','l2','l2','l3','l4','l5','l7','l7','l8','l9','l10','l11','l12','l13','l14','l14','l14'],
-   tren=['l2']*4+['l11']*9+['l13']*4)}
+   tren=['l11']*17,
+    tay={'T':[-48,-46,-40,-30,-18,-8,0,0,0,0,0,0,0,-6,-12,-16,-18],'P':[36,34,30,22,14,6,0,0,0,0,0,0,0,9,18,25,28]})}
 def chay(ai):
     c=AI[ai]; pm=c['pm']; goc=K.MAY[ai][1]; may=K.May(goc,cao=K.MAY[ai][2],xa=6.,tieu=2200,W=520,H=900,dat=.53); g0=K.BONG*[1,1,0]+[0,0,.9]
     P0,_=may.chieu(K.BONG[None],g0); s=pm/(may.f/6.)
@@ -105,6 +107,38 @@ def chay(ai):
         ku=c['tren'][i]; fr,tren=U[ku]; up=N[ku][0].copy(); h4=D[ku][0]; ru=R[N[ku][1]]*he[i]
         Y,Xx=np.mgrid[0:up.shape[0],0:up.shape[1]]; yg=h4[0,1]+(Xx-h4[0,0])*(h4[1,1]-h4[0,1])/(h4[1,0]-h4[0,0])
         su=1/R[N[ku][1]]*1.3
+        Y,Xx=np.mgrid[0:up.shape[0],0:up.shape[1]]
+        if ai=='neuer':
+            cx_=pan('n9','214,157'); cuts={'T':(cx_,(Xx<cx_[0][0])&(Y<pan('n9','0,235')[0][1]),27/crop_s('n9'))}
+        else:
+            a_,b_=sheet('l11','971,341'),sheet('l11','877,328')
+            qa,qb=(Xx-a_[0][0])*.98+(Y-a_[0][1])*.2,(Xx-b_[0][0])*-.78+(Y-b_[0][1])*.62
+            cuts={'T':(a_,(qa>0)&(Y<sheet('l11','0,385')[0][1]),5.5),'P':(b_,(qb>0)&(Xx<sheet('l11','886,0')[0][0])&(Y<sheet('l11','0,400')[0][1]),9.)}
+        tren=tren.copy(); base=up.copy(); arms=[]
+        for side,(pv,mk,rad) in cuts.items():
+            pv=pv[0]
+            th_=c['tay'][side][i]
+            if not th_: continue
+            Mr=cv2.getRotationMatrix2D((float(pv[0]),float(pv[1])),th_,1.)
+            arm=up.copy(); arm[~mk]=0; base[...,3][mk]=0
+            joint=((Xx-pv[0])**2+(Y-pv[1])**2<=rad**2); base[...,3][joint]=up[...,3][joint]
+            arms.append(cv2.warpAffine(arm,Mr,(up.shape[1],up.shape[0]),flags=cv2.INTER_LINEAR))
+            for j,nm in enumerate(TT):
+                if nm.startswith(side) and nm[1:] in ('khuyu','tay'): tren[j]=Mr[:,:2]@tren[j]+Mr[:,2]
+        if arms:
+            def chong(tr,du):
+                f_=tr[...,3:]/255.; return np.dstack([tr[...,:3]*f_+du[...,:3]*(1-f_),np.maximum(tr[...,3],du[...,3])]).astype('u1')
+            if ai=='neuer':
+                up=base
+                for arm in arms: up=chong(arm,up)
+            else:
+                dia=np.zeros_like(base)
+                for side,(pv,mk,rad) in cuts.items():
+                    j_=((Xx-pv[0][0])**2+(Y-pv[0][1])**2<=rad**2); dia[j_]=up[j_]; 
+                    if c['tay'][side][i]: base[...,3][((Xx-pv[0][0])**2+(Y-pv[0][1])**2<=rad**2)&mk]=0
+                up=dia
+                for arm in arms: up=chong(arm,up)
+                up=chong(base,up)
         wl,wr=(32,38) if ai=='neuer' else (10,10)
         tu=(Xx-h4[:,0].mean())/((h4[1,0]-h4[0,0])/2); D_=10 if ai=='neuer' else 4
         up[...,3][(Y>yg+(D_*np.clip(1-tu**2,0,None)+2)*su)&(Xx>h4[0,0]-wl*su)&(Xx<h4[1,0]+wr*su)]=0
@@ -158,8 +192,8 @@ def chay(ai):
         for j,nm in enumerate(TT):
             if nm in K.TEN: Q[nm]=M[:,:2]@tren[j]+M[:,2]+(dx,dy)
         hs=Q['Thang']
-        g.nguoi(0,c['ten'],Q,pm=pm*he[i],tranh=f'khung{i}'); cq,Rb=K.LASTB; g.bong(0,cq,Rb)
-        if i==11: g.cham(0,c['ten'],'P')
+        g.nguoi(i,c['ten'],Q,pm=pm*he[i],tranh=f'khung{i}'); cq,Rb=K.LASTB; g.bong(i,cq,Rb)
+        if i==11: g.cham(i,c['ten'],'P')
         le=[np.linalg.norm((Q[a_]-hs)-(S[I[a_]]-S[I['hong']]))/(pm*he[i]) for a_ in ('Tgoi','Tco','Pgoi','Pco')]
         lh=np.linalg.norm(hs-S[I['hong']])/(pm*he[i])
         lech.append((i,lh,le)); print(i,k,'hong',round(float(lh),2),'goiT coT goiP coP',' '.join(f'{v:.2f}' for v in le))
