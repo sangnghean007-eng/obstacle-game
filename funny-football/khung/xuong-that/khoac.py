@@ -220,11 +220,16 @@ def va_lo_tu_to(n, im):
                 m = (cv2.dilate((L == i).astype('u1'), np.ones((5, 5), 'u1')) > 0) & (im[..., 3] < 250); im[..., :3][m] = goc[m]; im[..., 3][m] = 255
     return v/a.sum()/3
 
-CO_NY2 = dict(NY2_1=(369, 134), NY2_2=(367, 131), NY2_3=(322, 130), NY2_4=(322, 137))   # gốc cổ
-def thu_dau(n, im, k=.83):
+CO_NY2 = dict(NY2_1=(369, 134), NY2_2=(367, 131), NY2_3=(322, 132), NY2_4=(320, 137))   # gốc cổ
+def thu_dau(n, im, k=.8):
     """đầu tờ NY2 to hơn tờ NY1: thu nhỏ quanh gốc cổ, đầu nằm dưới cổ áo"""
     x, y = CO_NY2[n]; Y, X = np.mgrid[0:im.shape[0], 0:im.shape[1]]; m = (Y < y) & (np.abs(X-x) < 115)
     dau = im.copy(); dau[~((Y < y+10) & (np.abs(X-x) < 115) & (im[..., 3] > 0))] = 0; than = im.copy(); than[m] = 0
     a = cv2.warpAffine(dau.astype(np.float32), np.float32([[k, 0, x*(1-k)], [0, k, y*(1-k)]]), (im.shape[1], im.shape[0]))
     t = than.astype(np.float32); tren = t[..., 3:]/255; al = a[..., 3:]/255*(1-tren); tong = tren+al
     t[..., :3] = (t[..., :3]*tren+a[..., :3]*al)/np.maximum(tong, 1e-6); t[..., 3:] = tong*255; return t.clip(0, 255).astype('u1')
+
+def den_so(im):
+    """tờ NY1 in số và tên màu xanh than, tờ NY2 in đen: cho cùng màu đen"""
+    v = im[..., :3].astype(int); m = (v.max(-1) < 110) & (v[..., 0] > v[..., 2]+8); m[int(.45*len(m)):] = False
+    g = (v[m].min(-1)*.8).astype(np.uint8); im[..., :3][m] = g[:, None]; return im

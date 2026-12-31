@@ -1,8 +1,8 @@
 import cv2,numpy as np,sys
-sys.path.insert(0,'xuong-that'); from khoac import va_lo_tu_to, thu_dau
+sys.path.insert(0,'xuong-that'); from khoac import va_lo_tu_to, thu_dau, den_so
 D='/mnt/project-files/lampard-2010/gemini/dang-nguyen-nguoi/cat/'
 def doc(n):
-    im=cv2.imread(D+n+'.png',-1); y,x=np.nonzero(im[...,3]>128); im=im[y.min():y.max()+1,x.min():x.max()+1].copy(); va_lo_tu_to(n,im); return thu_dau(n,im) if n.startswith('NY2') else im
+    im=cv2.imread(D+n+'.png',-1); y,x=np.nonzero(im[...,3]>128); im=im[y.min():y.max()+1,x.min():x.max()+1].copy(); va_lo_tu_to(n,im); return thu_dau(n,im) if n.startswith('NY2') else (den_so(im) if n.startswith("NY1") else im)
 def so(im,toi):
     v=im[...,:3].astype(int); m=((im[...,3]>250)&((v.max(-1)<60) if toi else (v.min(-1)>200))).astype('u1')
     m[int(.45*len(m)):]=0; m[:int(.17*len(m))]=0
