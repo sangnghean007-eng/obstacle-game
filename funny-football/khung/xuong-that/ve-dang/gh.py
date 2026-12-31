@@ -9,9 +9,9 @@ from tu_soi import Ghi
 I=K.I; XU=K.XUONG
 T_='D N sX eX wX gX sG eG wG gG hX kX aX tX hG kG aG tG'.split()
 TEN=dict(co='N',dau='D',Tvai='sX',Tkhuyu='eX',Ttay='wX',Pvai='sG',Pkhuyu='eG',Ptay='wG',Thang='hX',Tgoi='kX',Tco='aX',Tmui='tX',Phang='hG',Pgoi='kG',Pco='aG',Pmui='tG')
-CO=dict(tl=1.73,tn=1.37,n=1.55,v=2.62,g=1.43,gl=1.,gn=1.)
-BO=dict(neuer=['gn01','tn02','n01','gn03','gn04','gn05','n02','n03','gn06','tn04','gn07'],
-        lampard=['gl02','g02','gl05','v01','tl02','gl06','v02','tl01','v03','tl03','tl04','g05','gl08','g01','g03','gl09','gl10','g08','gl11'])
+CO=dict(tl=1.58,tn=1.34,n=1.53,v=2.4,g=1.28,gl=1.,gn=1.,q=2.13,r=2.83,s=1.08)
+BO=dict(neuer=['gn01','tn02','r01','r02','n01','r03','gn03','gn04','gn05','s06','r04','n02','n03','gn06','tn04','gn07'],
+        lampard=['gl02','q01','q02','q03','q04','g02','gl05','v01','tl02','gl06','v02','tl01','v03','tl03','tl04','g05','gl08','g01','g03','gl09','gl10','g08','gl11'])
 PM=dict(neuer=330.,lampard=217.); HX=dict(neuer=(620,1220),lampard=(720,1220))
 CHAN=[('Thang','Tgoi'),('Tgoi','Tco'),('Tco','Tmui'),('Phang','Pgoi'),('Pgoi','Pco'),('Pco','Pmui')]
 TAY=[('Tvai','Tkhuyu'),('Tkhuyu','Ttay'),('Pvai','Pkhuyu'),('Pkhuyu','Ptay')]
@@ -93,7 +93,7 @@ for ai in A_:
         O=np.zeros((1920,1080,3),np.float32); O[:]=(62,128,66); O[:600]=(60,40,32); cv2.line(O,(0,1220),(1080,1220),(230,230,230),4)
         for m in ('Tmui','Pmui'):
             f_=c['Q'][I[m]]; cv2.ellipse(O,(int(f_[0]),int(max(f_[1],S[i][I[m]][1]))),(int(.15*pm),int(.045*pm)),0,0,360,(40,90,42),-1,cv2.LINE_AA)
-        K.bong(O,ai,t_,HX[ai],pm,v=24. if ai=='neuer' else 12.)
+        K.bong(O,ai,t_,HX[ai],pm,v=24. if ai=='neuer' else 8.)
         im,le=K._nan(t,c['d']); M=np.float32([[c['r'],0,c['o'][0]-le*c['r']],[0,c['r'],c['o'][1]-le*c['r']]])
         a=cv2.warpAffine(im,M,(1080,1920),flags=cv2.INTER_AREA if c['r']<.6 else cv2.INTER_LINEAR); al=a[...,3:]/255; O=O*(1-al)+a[...,:3]*al
         o=O.clip(0,255).astype('u1'); p.stdin.write(o.tobytes())
