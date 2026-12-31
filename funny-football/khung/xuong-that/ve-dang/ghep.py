@@ -97,7 +97,7 @@ def chay(ai):
         if ai=='lampard' and i==6:   # uon cang chan truoc ve sat thang dung 18 do
             Y,Xx=np.mgrid[0:lo.shape[0],0:lo.shape[1]]; kn=X_[0]; mk=(Y>kn[1]-3*sc)&(Xx>(X_[0][0]+Gp[0][0])/2)
             Mr=cv2.getRotationMatrix2D((float(kn[0]),float(kn[1])),-18,1.)
-            front=lo.copy(); front[~mk]=0; lo=lo.copy(); lo[...,3][mk&(Y>kn[1]+12*sc)]=0
+            front=lo.copy(); front[~mk]=0; lo=lo.copy(); lo[...,3][(Y>kn[1]+3*sc)&(Xx>(X_[0][0]+Gp[0][0])/2)]=0
             front=cv2.warpAffine(front,Mr,(lo.shape[1],lo.shape[0])); af=front[...,3:]/255.
             lo=np.dstack([front[...,:3]*af+lo[...,:3]*(1-af),np.maximum(front[...,3],lo[...,3])]).astype('u1')
             X_=np.array([X_[0],Mr[:,:2]@X_[1]+Mr[:,2],Mr[:,:2]@X_[2]+Mr[:,2]])
@@ -117,11 +117,15 @@ def chay(ai):
         uw=cv2.warpAffine(up.astype(np.float32),M,(1080,1920),flags=cv2.INTER_LINEAR)
         planted=1<=i<=6 or i>=9
         ay=max((Gp if i<9 else X_)[1,1]*r+o[1],0); k_=(S[I['hong']][0]-hs[0])/max(ay-hs[1],1.) if planted else 0.
-        dx=0.
+        dx=0.; dy=0.; vy=1.
         if planted:
             Yy,Xs=np.mgrid[0:1920,0:1080].astype(np.float32); lw=cv2.remap(lw,(Xs-k_*np.clip(ay-Yy,0,None)).astype(np.float32),Yy,cv2.INTER_LINEAR)
-            dx=k_*max(ay-(M[:,:2]@h4.mean(0)+M[:,2])[1],0); uw=cv2.warpAffine(uw,np.float32([[1,0,dx],[0,1,0]]),(1080,1920))
-        e0,e1=[M[:,:2]@q+M[:,2]+(dx,0) for q in h4]
+            # keo/nen doc quanh co chan tru cho tam hong dung do cao lich
+            vy=float(np.clip((ay-S[I['hong']][1])/max(ay-hs[1],1.),.86,1.14))
+            lw=cv2.warpAffine(lw,np.float32([[1,0,0],[0,vy,ay*(1-vy)]]),(1080,1920))
+            hy=(M[:,:2]@h4.mean(0)+M[:,2])[1]; dx=k_*max(ay-hy,0); dy=(vy-1)*(hy-ay)
+            uw=cv2.warpAffine(uw,np.float32([[1,0,dx],[0,1,dy]]),(1080,1920))
+        e0,e1=[M[:,:2]@q+M[:,2]+(dx,dy) for q in h4]
         Xs=np.arange(1080,dtype=np.float32)[None,:]; Yy=np.arange(1920,dtype=np.float32)[:,None]
         yl=e0[1]+(Xs-e0[0])*(e1[1]-e0[1])/(e1[0]-e0[0])
         lw[...,3][(Yy<yl-7)&(uw[...,3]<200)]=0
@@ -136,7 +140,7 @@ def chay(ai):
         (None and cv2.polylines(ng,[np.int32([(q[0],y_) for q,y_ in zip(pts,ys_)])],False,(60,36,24,255),2,cv2.LINE_AA))
         # va khe nho o cho noi ao - quan
         band=np.zeros(ng.shape[:2],'u1'); dv=(e1-e0)/np.linalg.norm(e1-e0)
-        cv2.line(band,tuple((e0+dv*(30 if ku=='l2' else -14)).astype(int)),tuple((e1+dv*14).astype(int)),255,44)
+        cv2.line(band,tuple((e0+dv*(10 if ku=='l2' else -14)).astype(int)),tuple((e1+dv*14).astype(int)),255,44)
         am=(ng[...,3]>110).astype('u1')*255; cl=cv2.morphologyEx(am,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)))
         new=((cl>0)&(ng[...,3]<200)&(band>0)).astype('u1')*255
         src=ng[...,:3].copy(); src[ng[...,3]<200]=ng[...,:3][ng[...,3]<200]
@@ -148,11 +152,11 @@ def chay(ai):
         K.bong(O,ai,(i-11)/24,c['h'],pm,v=c['v'])
         al=ng[...,3:]/255.; O=O*(1-al)+ng[...,:3]*al
         u=O.clip(0,255).astype('u1'); p.stdin.write(u.tobytes())
-        day=lambda q:q+np.array([k_*max(ay-q[1],0),0])
+        day=lambda q:np.array([q[0]+k_*max(ay-q[1],0),ay+vy*(q[1]-ay) if planted else q[1]])
         Q={'Thang':hs,'Phang':hs,'Tgoi':X_[0]*r+o,'Tco':X_[1]*r+o,'Tmui':X_[2]*r+o,'Pgoi':Gp[0]*r+o,'Pco':Gp[1]*r+o,'Pmui':Gp[2]*r+o}
         Q={a_:day(v) for a_,v in Q.items()}
         for j,nm in enumerate(TT):
-            if nm in K.TEN: Q[nm]=M[:,:2]@tren[j]+M[:,2]+(dx,0)
+            if nm in K.TEN: Q[nm]=M[:,:2]@tren[j]+M[:,2]+(dx,dy)
         hs=Q['Thang']
         g.nguoi(0,c['ten'],Q,pm=pm*he[i],tranh=f'khung{i}'); cq,Rb=K.LASTB; g.bong(0,cq,Rb)
         if i==11: g.cham(0,c['ten'],'P')
