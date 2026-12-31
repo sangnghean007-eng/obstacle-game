@@ -65,6 +65,8 @@ def d2d(F):
         if i<2: continue
         x,y=np.interp(i,a[:,0],a[:,1]),np.interp(i,a[:,0],a[:,2]); Y,X=np.mgrid[:1024,:576]; e=np.clip((1.12-np.hypot((X-x)/46,(Y-y)/50))/.12,0,1); f=o.astype(np.float32); v=f.max(2); c=f.max(2)-f.min(2); m=e*np.clip((92-v)/25,0,1)*(c<60); m=cv2.GaussianBlur(m.astype(np.float32),(0,0),.7)[...,None]
         o[:]=np.clip(f*(1-m)+np.array([21,54,108.])*(.42+v[...,None]/70)*m,0,255).astype(np.uint8)
+        # nét mực quanh tóc như mọi người khác trong tranh
+        b=(cv2.morphologyEx((m[...,0]>.5).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((9,9)))); n,L,S_,_=cv2.connectedComponentsWithStats(b); b=(L==1+int(np.argmax(S_[1:,4]))).astype(np.uint8) if n>1 else b; g=cv2.dilate(b,np.ones((3,3)))-cv2.erode(b,np.ones((3,3))); g[int(y+22):]=0; g=cv2.GaussianBlur(g.astype(np.float32),(0,0),.6)[...,None]; o[:]=np.clip(o*(1-.9*g)+np.array([14,16,22.])*.9*g,0,255).astype(np.uint8)
 def d4d(F):
     # quần Maguire: máy viết 13/15; xoá trong mép quần rồi in số 5 lên vải, không đè viền
     import inlai; A=inlai.mang('@5'); K=np.array([(24,362,562,382,671,633),(30,368,565,382,672,631),(36,371,569,386,674,640),(42,374,572,388,675,641),(48,376,575,389,677,644)],float)
@@ -81,3 +83,26 @@ def d1a_(F): _d1a(F); _gau('d1a',F)
 S['d1a']=d1a_
 def d3b_(F): _gau('d3b',F)
 S['d3b']=d3b_
+_d5e=S['d5e_1']
+def d5e1_(F):
+    # khung máy làm nhòe mặt, tay: thay bằng khung rõ sát bên
+    for a,b in((10,11),(13,14),(17,18),(22,21),(23,24),(25,26)): F[a][:]=F[b]
+    _d5e(F)
+S['d5e_1']=d5e1_
+_d4c=S['d4c']
+def d4c_(F): F[21][:]=F[22]; _d4c(F)
+S['d4c']=d4c_
+def d2b(F):
+    # tất hậu vệ Sunderland: máy vẽ xanh, thật là trắng kem; tất MU: đen
+    for i,o in enumerate(F):
+        y0=int(508+i*.6); q=o[y0:580,76:118]; f=q.astype(np.float32); b,g,r=f[...,0],f[...,1],f[...,2]; v=f.max(2); m=((b>r*1.35)&(b>g*1.12)&(v>52)&(v<158)).astype(np.uint8); m=cv2.morphologyEx(m,cv2.MORPH_CLOSE,np.ones((3,3)))
+        n,L,S_,_=cv2.connectedComponentsWithStats(m)
+        if n>1: m=(L==1+int(np.argmax(S_[1:,4]))).astype(np.uint8)
+        m=cv2.GaussianBlur(m.astype(np.float32),(0,0),.6)[...,None]; q[:]=np.clip(f*(1-m)+np.array([205,226,234.])*np.clip(.55+(v-60)/110,.55,1)[...,None]*m,0,255).astype(np.uint8)
+        q=o[y0-6:600,0:60]; f=q.astype(np.float32); m=((f[...,0]>f[...,2]*1.25)&(f[...,0]>f[...,1]*1.1)).astype(np.float32); m=cv2.GaussianBlur(m,(0,0),.7)[...,None]; q[:]=np.clip(f*(1-m)+(f.mean(2,keepdims=True)*.55+8)*m,0,255).astype(np.uint8)
+S['d2b']=d2b
+def d2c(F):
+    # băng đội trưởng thừa ở tay phải: nhuộm thành tay áo đỏ
+    for o in F[7:]:
+        q=o[332:398,136:204]; f=q.astype(np.float32); m=np.clip((f.min(2)-85)/40,0,1); m=cv2.GaussianBlur(cv2.dilate(m,np.ones((3,3))),(0,0),.8)[...,None]; v=f.mean(2,keepdims=True)/235; q[:]=np.clip(f*(1-m)+v*np.array([38,30,196.])*m,0,255).astype(np.uint8)
+S['d2c']=d2c

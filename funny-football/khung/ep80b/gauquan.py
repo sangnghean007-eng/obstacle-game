@@ -31,11 +31,18 @@ def ve(F,R):
         i=int(i)
         if i>=len(F): continue
         o=F[i]; K=4; m=np.zeros((o.shape[0],o.shape[1]),np.float32)
+        # chỉ vẽ ngay mép vải trắng, không tràn ra cỏ; hai nét cắt nhau thì bỏ một
+        f=o.astype(np.int16); vai=((f.min(2)>135)&(f.max(2)-f.min(2)<60)).astype(np.uint8); vai=cv2.dilate(cv2.morphologyEx(vai,cv2.MORPH_OPEN,np.ones((3,3))),np.ones((5,5))); G2=[]
         for q in L:
+            a,b=np.array(q['p'][0]),np.array(q['p'][-1])
+            def cat(z):
+                c,d=np.array(z['p'][0]),np.array(z['p'][-1]); x=lambda u,v,w:(v[0]-u[0])*(w[1]-u[1])-(v[1]-u[1])*(w[0]-u[0]); return x(a,b,c)*x(a,b,d)<0 and x(c,d,a)*x(c,d,b)<0
+            if not any(cat(z) for z in G2): G2.append(q)
+        for q in G2:
             p=np.array(q['p']); x0,y0=np.floor(p.min(0)-8).astype(int); x1,y1=np.ceil(p.max(0)+8).astype(int); G=np.zeros(((y1-y0)*K,(x1-x0)*K),np.uint8); cv2.polylines(G,[((p-[x0,y0])*K).round().astype(np.int32)],False,255,max(1,round(q['w']*K)),cv2.LINE_AA)
             if x0<0 or y0<0 or x1>o.shape[1] or y1>o.shape[0]: continue
             m[y0:y1,x0:x1]=np.maximum(m[y0:y1,x0:x1],cv2.resize(G,None,fx=1/K,fy=1/K,interpolation=cv2.INTER_AREA)/255)
-        m=m[...,None]*.92; o[:]=np.clip(o*(1-m)+np.array([26,20,24.])*m,0,255).astype(np.uint8)
+        m=(m*cv2.GaussianBlur(vai.astype(np.float32),(0,0),.7))[...,None]*.92; o[:]=np.clip(o*(1-m)+np.array([26,20,24.])*m,0,255).astype(np.uint8)
 if __name__=='__main__':
     c=cv2.VideoCapture(f'/tmp/w/fw/ra/{sys.argv[1]}.mp4'); F=[]
     while 1:
