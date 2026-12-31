@@ -1,6 +1,6 @@
 # nối 6a+6b+6c: chữ, tiếng. python ghep6.py ra.mp4 (khung ở /tmp/p1/kh/6a,6b,6c)
 import sys,os,glob; sys.path.insert(0,'/tmp/c6'); from nv6 import *
-import subprocess,soundfile as sf
+import subprocess,c6a as A6,soundfile as sf
 R=48000; V=L+'/tieng-tam/'; B='/home/user/obstacle-game/funny-football/toon2/'; ra=sys.argv[1]; G='/tmp/c6/g6'
 os.makedirs(G,exist_ok=True); [os.remove(f) for f in glob.glob(G+'/*')]
 F=[]; [F.extend((c,i/24,p) for i,p in enumerate(sorted(glob.glob(f'/tmp/p1/kh/6{c}/*.jpg')))) for c in 'abc']
@@ -8,10 +8,11 @@ n1=len(glob.glob('/tmp/p1/kh/6a/*.jpg')); n2=len(glob.glob('/tmp/p1/kh/6b/*.jpg'
 for n,(c,t,p) in enumerate(F):
     O=cv2.imread(p).astype(np.float32)
     if c=='a':
-        if 1.02<t<1.84: chu(O,'MBEUMO',1690,84,x=540,k=nay(t,1.02))
+        if 1.02<t<1.86:
+            g=rakhung(A6.S.p((*A6.pM(t),1.86)),A6.cam(t)); w_=170; chu(O,'MBEUMO',g[1]-38,62,x=min(g[0],1080-w_),k=nay(t,1.02))
         if t>1.86: chu(O,'OVER!',300,200,VANG,k=nay(t,1.86))
     elif c=='b':
-        if .02<t<.95: chu(O,'BRUNO',1560,84,x=800,k=nay(t,.02))
+        if .02<t<.95: chu(O,'BRUNO',1570,84,x=850,k=nay(t,.02))
         if t>1.02: chu(O,'SAVED AGAIN!',300,128,VANG,k=nay(t,1.02))
     else:
         if .02<t<.70: chu(O,'MAGUIRE',1690,84,x=540,k=nay(t,.02))

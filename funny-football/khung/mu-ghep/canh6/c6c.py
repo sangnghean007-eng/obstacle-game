@@ -18,9 +18,9 @@ def g0(t):                                                                      
     u=1-float(muot(t,.0,.2)); v=float(muot(t,.6,.78)-muot(t,.8,1.0)); d=1-float(muot(t,.5,.75)); 
     return {'hG':0,'kG':-20*u-10*v,'aG':24*u+14*v,'kX':-20*u-10*v,'aX':30*u+14*v,'D':float(KH(t,[(0,2),(.34,-9),(DAU,6),(.6,2),(.95,0),(1.1,-7),(1.25,8)])),'N':float(KH(t,[(0,4),(.32,-6),(DAU,5),(.62,0),(.95,0),(1.25,6)])),'eX':float(KH(t,[(.9,0),(1.1,-5),(1.25,0)])),'eG':float(KH(t,[(.9,0),(1.1,5),(1.25,0)]))}
 CM=Chuoi([(0,a0),(.33,a0),(DAU,a1,'n',.45),(.56,a1),(.86,a2,'m',.5),(2,a2)],them=g0)
-f3=T6('nguoi-phu_3',G=5,thu='XTG'); f4=T6('nguoi-phu_4',G=5,thu='TXG')
-C3=Chuoi([(0,f3),(3,f3)],them=lambda t:{'eG':float(KH(t,[(0,35),(.5,20),(.8,-15)])),'D':float(KH(t,[(0,-8),(.45,-6),(.85,6)])),'kG':8*np.sin(t*9)*(t<.7),'kX':-8*np.sin(t*9)*(t<.7)})
-C4=Chuoi([(0,f4),(3,f4)],them=lambda t:{'D':float(KH(t,[(0,-8),(.45,-4),(.9,5)])),'N':float(KH(t,[(0,-3),(.8,4),(1.2,1)]))})
+f2,f3,f4=[T6(f'sunderland-canh6_{i}',G=5,thu='XTG') for i in(2,3,4)]                 # hậu vệ: một người bật theo rồi tiếp đất, Reinildo đứng nhìn theo bóng; không ai ôm đầu
+C3=Chuoi([(0,f3),(.12,f3),(.32,f2,'m',.5),(.56,f2),(.76,f3,'m',.5),(3,f3)],them=lambda t:{'kX':float(KH(t,[(0,-10),(.14,-22),(.32,0),(.62,0),(.78,-10),(1.0,0)])),'kG':float(KH(t,[(0,8),(.14,18),(.32,0),(.62,0),(.78,10),(1.0,0)])),'N':float(KH(t,[(.8,0),(1.2,5)])),'eG':float(KH(t,[(.8,0),(1.15,-22)])),'D':float(KH(t,[(.7,0),(1.0,7)]))})
+C4=Chuoi([(0,f4),(3,f4)],them=lambda t:{'N':float(KH(t,[(0,-5),(.45,-2),(.9,6)])),'D':float(KH(t,[(0,-12),(.45,-4),(.85,8)])),'eX':float(KH(t,[(0,0),(.5,6),(.95,24)])),'eG':float(KH(t,[(0,0),(.5,-6),(.95,-26)])),'kX':float(KH(t,[(0,0),(.4,-9),(.8,0)])),'kG':float(KH(t,[(0,0),(.4,7),(.8,0)]))})
 ro=T6('roefs-do_1',G=5,thu='TXG')
 CK=Chuoi([(0,ro),(3,ro)],them=lambda t:{'N':float(KH(t,[(0,-3),(.5,0),(.8,12)])),'eG':float(KH(t,[(.45,0),(.75,14),(1.25,20)])),'wG':float(KH(t,[(.45,0),(.75,10)])),'gG':float(KH(t,[(.45,0),(.75,10)])),'eX':float(KH(t,[(0,6),(.4,-6),(.8,20)])),'D':float(KH(t,[(0,-8),(.45,-2),(.75,10)]))})
 PM_=np.array((2.62,2.75)); CH=np.array((3.66,.10,1.62))
@@ -52,15 +52,14 @@ def F(t):
     def ng(C,P,b=None):
         P=np.array(P,float); z,Q=dung_dat(C,t); z=z if b is None else b; bchan(O,c,Q,P,z); nguoi(O,S,c,C,t,{'H':(*P,z)})
     if B[1]>4.9: bong(O,S,c,B,q)
-    ng(C4,(4.35,5.2)); 
-    ng(C3,(3.35-.2*float(muot(t,0,.6)),4.5))
+    ng(C4,(4.75,4.9))
+    ng(C3,(1.45,4.4),None if not .14<t<.74 else dung_dat(C3,t)[0]+.34*max(0,1-((t-.44)/.30)**2))
     if 2.9<B[1]<=4.9: bong(O,S,c,B,q)
     ng(CM,pM(t),cao(t))
-    if B[1]<=2.9 or t>COT: bong(O,S,c,B,q)
+    if B[1]<=2.9: bong(O,S,c,B,q)
     ng(CK,(1.5-.75*float(muot(t,.40,.66)),1.25))
     rung=9*float(np.exp(-(t-COT)*7))*np.sin((t-COT)*85)*(t>=COT)                        # khung gỗ rung
     f=c[2]/S.q; M=np.float32([[f,0,W/2-c[0]*c[2]+rung],[0,f,H/2-c[1]*c[2]]]); m=cv2.warpAffine(LU,M,(W,H),flags=cv2.INTER_LINEAR).astype(np.float32); O[:]=O*(1-m[...,3:]/255)+m[...,:3]
-    if COT-.02<=t: bong(O,S,c,B,q) if t>COT+.03 and B[0]>3.72 else None
     g=rakhung(S.p(CH),c); O=np.ascontiguousarray(O); tia(O,g[0]+g[2]*.05,g[1],g[2]*.55,t); return O
 if __name__=='__main__':
     a=sys.argv[1]
