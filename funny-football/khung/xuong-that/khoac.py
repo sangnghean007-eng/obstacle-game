@@ -8,7 +8,7 @@ DIR = os.environ.get('TRANH', '/mnt/project-files/lampard-2010/gemini/dang-nguye
 MAY = dict(neuer=('PN', -89, 1.1), drogba=('DG', -94, 1.9), lampard=('LP', -9, .5))
 NHIP = [-.55, -.3, -.13, 0, .15, .42]
 # Drogba có đủ dáng giữa
-DANG = dict(drogba=[('DG1_1', -.55), ('DG5_1', -.42), ('DG1_2', -.3), ('DG5_2', -.2), ('DG1_3', -.13), ('DG5_3', -.05), ('DG2_1', 0), ('DG2_2', .05), ('DG4_1', .1), ('DG4_2', .15), ('DG4_3', .25), ('DG4_4', .42)])
+DANG = dict(drogba=[('DG1_1', -.55), ('DG5_1', -.42), ('DG5_2', -.25), ('DG1_3', -.13), ('DG5_3', -.05), ('DG2_1', 0), ('DG2_2', .075), ('DG4_2', .15), ('DG4_3', .25), ('DG4_4', .42)])
 a0 = nap('Soccer_Penalty_Kick')
 CT = int(np.linalg.norm(np.gradient(a0[:, I['Pco']], axis=0), axis=1).argmax())
 A, CHAM = bam_co(a0[:CT+48])
@@ -24,6 +24,20 @@ def lap_lo(im):
         x, y, w, h, dt = st[i]
         if x > 0 and y > 0 and x+w < im.shape[1] and y+h < im.shape[0] and dt > 15 and cv2.distanceTransform(np.pad((L[y:y+h, x:x+w] == i).astype('u1'), 1), cv2.DIST_L2, 3).max() <= 11:   # lỗ hẹp kiểu sọc
             m = cv2.dilate((L == i).astype('u1'), np.ones((3, 3), 'u1')) > 0; m &= im[..., 3] < 250; im[m] = (245, 245, 245, 255)
+
+def thay_dau(T, nguon):
+    """thay đầu (trên cổ áo) của T bằng đầu của nguon, khớp ở gốc cổ; đầu quay đi quay lại giữa các tranh nhìn như lắc"""
+    def vung(t, rong, day):                          # điểm ảnh của đầu: trên đường cổ áo, quanh tâm đầu; không lấy áo xanh
+        im = t['im']; iD, iN = I['dinh'], I['co']; N_ = t['J'][iN]; D_ = (t['J'][iD]+.6*N_)/1.6; R = np.linalg.norm(D_-N_)
+        h = cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2HSV); ao = (h[..., 0] > 95) & (h[..., 0] < 135) & (h[..., 1] > 130) & (h[..., 2] > 90)
+        ao = cv2.dilate(ao.astype('u1'), np.ones((int(.14*R)|1,)*2, 'u1')) > 0          # giữ viền và sọc trắng trên vai
+        Y, X = np.mgrid[0:im.shape[0], 0:im.shape[1]]
+        return (im[..., 3] > 0) & ~ao & (Y < N_[1]+day*R) & (np.abs(X-D_[0]) < rong*R), N_, R
+    m0, N0, R0 = vung(T, 1.8, -.05); m1, N1, R1 = vung(nguon, .95, .35); r = R0/R1
+    lop = nguon['im'].copy(); lop[..., 3][~m1] = 0; T['im'][..., 3][m0] = 0
+    a = cv2.warpAffine(lop.astype(np.float32), np.float32([[r, 0, N0[0]-N1[0]*r], [0, r, N0[1]-N1[1]*r]]), (T['im'].shape[1], T['im'].shape[0]))
+    im = T['im'].astype(np.float32); tren = im[..., 3:]/255; al = a[..., 3:]/255*(1-tren); ra_ = tren+al      # đầu mới nằm DƯỚI thân áo
+    im[..., :3] = (im[..., :3]*tren+a[..., :3]*al)/np.maximum(ra_, 1e-6); im[..., 3:] = ra_*255; T['im'] = im.clip(0, 255).astype('u1')
 
 class Nguoi:
     def __init__(s, ai):
@@ -42,6 +56,8 @@ class Nguoi:
             P, _z = s.may.chieu(A[k], A[k, 0].copy())
             than = lambda Q: np.linalg.norm(Q[I['co']]-(Q[I['Thang']]+Q[I['Phang']])/2)
             T.append(dict(n=n, im=im, J=J, P=P, ti=than(J)/than(P)))
+        if ai == 'drogba':
+            G_ = {t['n']: t for t in T}; thay_dau(G_['DG1_3'], G_['DG5_3'])
         for to_ in {t['n'].split('_')[0] for t in T}:        # mỗi tờ Gemini một cỡ riêng
             G_ = [t for t in T if t['n'].split('_')[0] == to_]; ti = float(np.median([t['ti'] for t in G_]))
             for t in G_: t['pm'] = s.may.f/6.*ti
