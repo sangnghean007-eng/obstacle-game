@@ -52,7 +52,7 @@ n_=lambda v:np.array(v,float)/np.linalg.norm(v)
 # ---- Drogba: tay trai gap ngang truoc bung tu khung 11 (bang that), dau cui nhin bong
 drog0=drog
 def drog(i):
-    J=drog0(i).copy(); w=float(np.clip((i-9)/2,0,1)); w=w*w*(3-2*w)
+    J=drog0(i).copy(); w=float(np.clip((i-7)/4,0,1)); w=w*w*(3-2*w)
     if w>0:
         S=J[I['Tvai']]; a=dai(J,'Tvai','Tkhuyu'); b=dai(J,'Tkhuyu','Ttay')
         phai=n_((J[I['Pvai']]-J[I['Tvai']])*[1,1,0]); truoc=np.array([0,-1.,0])
@@ -76,7 +76,7 @@ def khoa():
     return {14:k14,
       18:K_(1.10,.62,38,(2.15,.55),(2.00,.75),(.72,.10),(.14,.05)),
       21:K_(1.75,.48,12,(2.95,.28),(2.85,.45),(1.00,.14),(.72,.22)),
-      22:K_(1.92,.38,7,(3.08,.08),(3.00,.18),(1.12,.14),(.90,.24)),
+      22:K_(1.92,.38,7,(3.08,.08),(3.00,.09),(1.12,.14),(.90,.24)),
       24:K_(2.08,.23,4,(3.22,.07),(3.10,.10),(1.25,.15),(1.12,.28)),
       26:K_(2.17,.21,5,(3.28,.06),(3.16,.10),(1.58,.32),(1.48,.46))}
 cech0=cech
@@ -101,12 +101,18 @@ def cech(i):
     J[I['dinh']]=J[I['dau']]+n_(n_(v14('dinh','dau'))*(1-w)+n_(u+[0,0,.1])*w)*dai(B,'dinh','dau')
     for s,d in (('P',-1),('T',1)):
         # vai: hai vai chong len nhau khi nam nghieng, vai P o duoi
-        vai=J[I['co']]+n_(n_(v14(s+'vai','co'))*(1-w)+n_(ben*d+[0,.25,0])*w)*dai(B,s+'vai','co'); J[I[s+'vai']]=vai
+        vai=J[I['co']]+n_(n_(v14(s+'vai','co'))*(1-w)+n_(ben*d*(1-.7*np.clip((i-20)/2,0,1))+[0,.25+.6*np.clip((i-20)/2,0,1),0])*w)*dai(B,s+'vai','co'); J[I[s+'vai']]=vai
         J[I[s+'khuyu']],J[I[s+'tay']]=ik(vai,noi(i,s+'tay'),dai(B,s+'vai',s+'khuyu'),dai(B,s+'khuyu',s+'tay'),(0,.6,-.8))
         hg=hip+n_(n_(v14(s+'hang','hong'))*(1-w)+n_(ben*d+[0,.2,0])*w)*dai(B,s+'hang','hong'); J[I[s+'hang']]=hg
         J[I[s+'goi']],J[I[s+'co']]=ik(hg,noi(i,s+'co'),dai(B,s+'hang',s+'goi'),dai(B,s+'goi',s+'co'),(.3,1.,.2))
         J[I[s+'mui']]=J[I[s+'co']]+n_(n_(v14(s+'mui',s+'co'))*(1-w)+n_([-.6,.7,-.3])*w)*dai(B,s+'mui',s+'co')
         J[I[s+'mui']][2]=max(J[I[s+'mui']][2],.02)
+        if s=='P' and i<=21:   # chan dap: ghim mui tai cho khung 14-18, roi moi keo theo nguoi
+            q=float(np.clip((i-18)/3,0,1)); q=q*q*(3-2*q)
+            mui=B[I['Pmui']]*(1-q)+J[I['Pmui']]*q
+            co=(B[I['Pco']])*(1-q)+J[I['Pco']]*q
+            J[I['Pgoi']],J[I['Pco']]=ik(hg,co,dai(B,'Phang','Pgoi'),dai(B,'Pgoi','Pco'),(.3,1.,.2))
+            J[I['Pmui']]=J[I['Pco']]+n_(mui-J[I['Pco']])*dai(B,'Pmui','Pco')
     return J
 FC=np.arange(6,27)
 md='# Lịch chân Cech và Drogba (24 khung/giây, chạm bóng = khung 11), đo từ mocap, không dò giờ\n\nDrogba: cùng động tác diễn viên với Neuer, máy -94 độ, khung 14 sửa cổ chân phải như đã dặn. Mét so với bóng.\nCech: khung 6-14 là mocap Goalkeeper_Diving_Save, khung 15-26 dựng theo cú đổ thật quay chậm: 18 thân chéo thấp, 21 nằm ngang hông 0,5 m, 22 tay chạm cỏ cạnh cột, 24 ngực nằm cỏ, 26 co chân. Nhìn từ sau người sút, Cech đổ về trái màn hình. Mét so với chỗ đứng ban đầu.\n'
