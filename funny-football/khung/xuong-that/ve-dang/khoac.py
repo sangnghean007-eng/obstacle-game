@@ -162,6 +162,7 @@ def _nan(T, dich, G=6, sig=.09):
     X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); V = cv2.remap(V, X/G, Y/G, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     return cv2.remap(im, X-V[..., 0], Y-V[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT), le
 
+SAU = None
 def ve(O, ai, t, bong_xy, pm, gioi_han=12., bong_do=True):
     N = lay(ai); f = float(np.clip(CT+t*FPS, 0, len(A)-1.001)); k = int(f); u = f-k; J3 = A[k]*(1-u)+A[k+1]*u
     moc = np.array(N.K, float); xa_ = np.abs(moc-f); j = int(xa_.argmin()); T = N.T[j]
@@ -194,6 +195,7 @@ def ve(O, ai, t, bong_xy, pm, gioi_han=12., bong_do=True):
             y_ = chan[1] + min(cao_, .12)*pm
             cv2.ellipse(B, (int(chan[0]), int(y_)), (int(.17*pm/(1+cao_*2)), int(.05*pm/(1+cao_*2))), 0, 0, 360, (20, 45, 20), -1, cv2.LINE_AA)
         O[:] = O*.5+B*.5
+    if SAU: SAU(O)
     a = cv2.warpAffine(im, M, (O.shape[1], O.shape[0]), flags=cv2.INTER_AREA if r < .6 else cv2.INTER_LINEAR)
     al = a[..., 3:]/255; O[:] = O*(1-al)+a[..., :3]*al
     return O
