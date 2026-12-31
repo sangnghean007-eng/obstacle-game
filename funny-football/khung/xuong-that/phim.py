@@ -75,7 +75,7 @@ def khung():
                 i = int(t); u = t-i; f = a[i]*(1-u)+a[min(i+1, len(a)-1)]*u; tam = cam[i]*(1-u)+cam[min(i+1, len(a)-1)]*u
                 F = nen(may, tam)
                 if sut:
-                    s = max(0, (t-ct)/FPS); B = bong0+d*14*s; B[2] = max(.11, .11+3.2*s-4.9*s*s)
+                    s = max(0, (t-ct)/FPS); B = bong0+d*24*s; B[2] = max(.11, .11+3.2*s-4.9*s*s)
                     Q, z = may.chieu(B, tam); G, _ = may.chieu(np.array([B[0], B[1], 0]), tam); r = max(3, int(may.f*.11/z))
                     truoc = z < may.chieu(f[0], tam)[1]
                     def qua():
