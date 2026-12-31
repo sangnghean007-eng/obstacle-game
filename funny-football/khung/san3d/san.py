@@ -32,7 +32,7 @@ class San:
         A,B=np.array([112,164,52.]),np.array([88,141,42.]); C=np.where(st[...,None]>0,A,B)+n[...,None]*np.array([.9,1.,.6])
         # ngọn cỏ đứng: hạt dọc theo màn hình, càng gần càng to
         pm=1/np.maximum(mx,1e-4)/S; q=np.random.default_rng(8)
-        for sx,sy,lo,am in((1.,3.5,70,7.),(2.2,9,240,9.),(5,20,620,9.)):
+        for sx,sy,lo,am in((1.2,3.5,70,3.),(2.6,9,240,3.6),(6,20,620,3.6)):
             b=cv2.GaussianBlur(q.normal(size=(H//2,W//2)).astype('f4'),(0,0),sigmaX=sx*S/2,sigmaY=sy*S/2); b=cv2.resize(b/b.std(),(W,H)); C+=(b*np.clip((pm-lo)/lo,0,1)*am)[...,None]*np.array([.8,1.,.55])
         gan=np.clip((t*s.k)/9,0,1)[...,None]; C=C*(.72+.28*gan)
         # vạch vôi 12 cm, mép hơi răng cưa như cỏ
