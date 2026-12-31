@@ -4,7 +4,7 @@ import cv2,numpy as np,os
 T=None
 def tex():
     global T
-    if T is None: T=cv2.imread(os.environ.get('KHAN','/tmp/san/khan.png'))[...,::-1]
+    if T is None: T=cv2.imread(os.environ.get('KHAN','/tmp/san/khan.png'))[...,::-1].copy(); b=int(float(os.environ.get('BIEN','0'))*131); T[2996:3144]=np.roll(T[2996:3144],b,1)     # BIEN: dời chữ trên biển, mét
     return T
 rng=np.random.default_rng(5); NZ=[cv2.GaussianBlur(np.pad(rng.normal(size=(1024,1024)).astype('f4'),64,'wrap'),(0,0),s)[64:-64,64:-64] for s in(.8,3,14)]; NZ=[n/n.std() for n in NZ]
 def nz(k,u,v): return cv2.remap(NZ[k],(u%1023).astype('f4'),(v%1023).astype('f4'),cv2.INTER_LINEAR)
@@ -28,13 +28,13 @@ class San:
             c=cv2.remap(tt,(u/2**lv).astype('f4'),(w/2**lv).astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT); im[ok]=c[ok]; best[ok]=t[ok]
         t=-s.c[2]/np.where(D[2]>-1e-6,-1e-6,D[2]); g=(D[2]<0)&(t<best); x=s.c[0]+t*D[0]; y=s.c[1]+t*D[1]; g&=(abs(x)<41)&(y>-7)&(y<112)
         mx=t/S; st=(np.floor((y+200)/5.5)%2); fade=np.clip(.35/np.maximum(mx,1e-3)/40,0,1)
-        n=nz(0,x*160,y*160)*np.clip(.012/mx,0,1)*5+nz(1,x*40,y*40)*np.clip(.03/mx,0,1)*4+nz(2,x*14,y*14)*4
-        A,B=np.array([112,164,52.]),np.array([88,141,42.]); C=np.where(st[...,None]>0,A,B)+n[...,None]*np.array([.9,1.,.6])
+        n=nz(0,x*160,y*160)*np.clip(.012/mx,0,1)*3+nz(1,x*40,y*40)*np.clip(.03/mx,0,1)*2.5+nz(2,x*14,y*14)*2.5
+        A,B=np.array([154,185,86.]),np.array([133,167,74.]); C=np.where(st[...,None]>0,A,B)+n[...,None]*np.array([.9,1.,.6])
         # ngọn cỏ đứng: hạt dọc theo màn hình, càng gần càng to
         pm=1/np.maximum(mx,1e-4)/S; q=np.random.default_rng(8)
-        for sx,sy,lo,am in((1.2,3.5,70,3.),(2.6,9,240,3.6),(6,20,620,3.6)):
+        for sx,sy,lo,am in((1.5,3.2,70,1.1),(3,7,240,1.2)):
             b=cv2.GaussianBlur(q.normal(size=(H//2,W//2)).astype('f4'),(0,0),sigmaX=sx*S/2,sigmaY=sy*S/2); b=cv2.resize(b/b.std(),(W,H)); C+=(b*np.clip((pm-lo)/lo,0,1)*am)[...,None]*np.array([.8,1.,.55])
-        gan=np.clip((t*s.k)/9,0,1)[...,None]; C=C*(.72+.28*gan)
+        gan=np.clip((t*s.k)/9,0,1)[...,None]; C=C*(.86+.14*gan)
         # vạch vôi 12 cm, mép hơi răng cưa như cỏ
         j=nz(0,x*90,y*90)*.007; w=.065+np.maximum(0,mx*.45-.02); 
         seg=lambda d,a,lo,hi:(abs(d+j)<w)&(a>=lo-.06)&(a<=hi+.06)
@@ -66,7 +66,12 @@ class San:
         cv2.line(im,P[0],P[1],mau,max(1,int(round(wd))),cv2.LINE_AA,4)
     def luoi(s,im,y0=0,phinh=None,o=.16,dam=.62):
         """phinh(x,z)->mét: lưới sau bị đẩy ra. Lưới vẽ lên lớp riêng rồi hòa."""
-        h=1 if y0==0 else -1; a=im.copy(); X,Z=3.66,2.44; P=phinh or(lambda x,z:0)
+        h=1 if y0==0 else -1; X,Z=3.66,2.44; P=phinh or(lambda x,z:0)
+        try:                      # trong khung thành hơi tối, chân lưới có bóng: có chiều sâu
+            L=lambda pts:np.int32([s.diem(p)[:2]*8 for p in pts]); b=np.zeros(im.shape[:2],'u1'); cv2.fillPoly(b,[L([(-X,y0,0),(-X,y0,Z),(X,y0,Z),(X,y0,0),(X,y0-h*2,0),(-X,y0-h*2,0)])],70,cv2.LINE_AA,3); cv2.fillPoly(b,[L([(-X,y0-h*1.75,0),(X,y0-h*1.75,0),(X,y0-h*2.1,0),(-X,y0-h*2.1,0)])],150,cv2.LINE_AA,3)
+            k=cv2.GaussianBlur(b,(0,0),2).astype('f4')[...,None]/255; im=(im*(1-k*.75)).astype('u1')
+        except Exception: pass
+        a=im.copy()
         d=lambda z:-(1.0+(1-z/Z)*1.0)      # đáy sâu 2 m, trên sâu 1 m
         for x in np.arange(-X,X+.01,o):
             zz=np.arange(0,Z+.01,.24 if phinh else Z); L=[(x,y0+h*(d(z)-P(x,z)),z) for z in zz]

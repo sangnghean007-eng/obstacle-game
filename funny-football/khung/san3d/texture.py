@@ -8,9 +8,12 @@ thin=cv2.morphologyEx(lum.astype('u1'),cv2.MORPH_OPEN,np.ones((3,3)))
 m=(lum<95)&(np.arange(150)[:,None]<128); sky[m]=np.broadcast_to(g,sky.shape)[m]; im[:150]=sky.clip(0,255)
 o=phong(im[...,::-1])[...,::-1]; p=Image.fromarray(o); d=ImageDraw.Draw(p); y0,y1=749*4,784*4; d.rectangle([0,y0,W*4,y1],fill=(200,34,38)); d.line([0,y0,W*4,y0],fill=(25,20,24),width=10); d.line([0,y1-2,W*4,y1-2],fill=(25,20,24),width=12)
 F=lambda s:ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',s)
-for k in range(4):
-    x=k*W+W//2; d.text((x,(y0+y1)//2+2),"Season's Greetings" if k%2==0 else 'MANCHESTER UNITED',font=F(92),fill=(250,246,238),anchor='mm')
-    for s in(-1,1):
-        cx,cy=x+s*760,(y0+y1)//2
-        for a in range(6): c,q=np.cos(a*np.pi/3)*44,np.sin(a*np.pi/3)*44; d.line([cx,cy,cx+c,cy+q],fill=(250,246,238),width=9)
+def tuyet(cx,cy,R):
+    for a in range(6):
+        c,q=np.cos(a*np.pi/3+np.pi/6),np.sin(a*np.pi/3+np.pi/6); d.line([cx,cy,cx+c*R,cy+q*R],fill=(250,246,238),width=6)
+        for e,l in((.5,.34),(.78,.24)):
+            for s in(-1,1): b=a*np.pi/3+np.pi/6+s*np.pi/3.2; d.line([cx+c*R*e,cy+q*R*e,cx+c*R*e+np.cos(b)*R*l,cy+q*R*e+np.sin(b)*R*l],fill=(250,246,238),width=5)
+cy=(y0+y1)//2+2
+for k in range(8):      # biển chúc mừng thật của Old Trafford 30/12/2026, ba dòng
+    x=k*1024+512; d.text((x,cy-40),"Season's Greetings",font=F(40),fill=(250,246,238),anchor='mm'); d.text((x,cy-2),'from everyone at',font=F(24),fill=(250,246,238),anchor='mm'); d.text((x,cy+36),'Manchester United',font=F(40),fill=(250,246,238),anchor='mm'); tuyet(k*1024+4,cy,48)
 p.save(sys.argv[2]); print(p.size)
