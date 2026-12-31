@@ -36,11 +36,11 @@ def dang(t):                                                               # đi
 import xuong as XG_
 K_DO=dict(N=(463,400),D=(463,180),sX=(190,520),eX=(120,890),wX=(95,1235),gX=(95,1320),sG=(770,520),eG=(830,890),wG=(790,1235),gG=(780,1320),hX=(325,1190),hG=(585,1190),kX=(316,1580),kG=(628,1580),aX=(295,2035),aG=(684,2057),tX=(130,2140),tG=(690,2210))
 Q_M=dict(N=(761,379),D=(885,185),sX=(494,494),eX=(321,802),wX=(255,1090),gX=(267,1152),sG=(1049,535),eG=(1062,905),wG=(967,1234),gG=(913,1317),hX=(494,1111),hG=(790,1152),kX=(362,1461),kG=(720,1502),aX=(288,1893),aG=(625,1934),tX=(103,2058),tG=(584,2100))
-K_R3=dict(N=(598,576),D=(606,376),sX=(261,642),eX=(106,576),wX=(142,288),gX=(195,155),sG=(859,642),eG=(1036,620),wG=(983,332),gG=(947,199),hX=(372,1284),hG=(637,1284),kX=(359,1638),kG=(704,1638),aX=(359,2036),aG=(757,2058),tX=(239,2169),tG=(784,2249))
-Q_R=dict(N=(1296,432),D=(1267,206),sX=(1049,470),eX=(760,430),wX=(930,640),gX=(990,700),sG=(1523,514),eG=(1625,782),wG=(1880,985),gG=(1950,1045),hX=(1049,1173),hG=(1337,1173),kX=(1008,1481),kG=(1420,1481),aX=(967,1913),aG=(1564,1934),tX=(823,2016),tG=(1584,2078))
+K_R3=dict(N=(598,576),D=(606,376),sX=(322,612),eX=(106,576),wX=(142,288),gX=(195,155),sG=(792,630),eG=(1036,620),wG=(983,332),gG=(947,199),hX=(372,1284),hG=(637,1284),kX=(359,1638),kG=(704,1638),aX=(359,2036),aG=(757,2058),tX=(239,2169),tG=(784,2249))
+Q_R=dict(N=(1296,432),D=(1267,206),sX=(1062,452),eX=(760,430),wX=(930,640),gX=(990,700),sG=(1480,490),eG=(1625,782),wG=(1880,985),gG=(1950,1045),hX=(1049,1173),hG=(1337,1173),kX=(1008,1481),kG=(1420,1481),aX=(967,1913),aG=(1564,1934),tX=(823,2016),tG=(1584,2078))
 BUONG,HET=1.0,1.21                                                         # tay rời cổ .. hai người đứng rời
 def goc_(Q): Q={k:np.array(v,float) for k,v in Q.items()}; Q['H']=(Q['hG']+Q['hX'])/2; return {c:(np.arctan2(*(Q[c]-Q[p])[::-1]),np.hypot(*(Q[c]-Q[p]))) for c,p in XG_.CHA.items()}
-TM_=XG_.Tranh(C+'x_do.png',K_DO,1000.,le=0); TR_=XG_.tach_tay(XG_.Tranh(C+'x_r3.png',K_R3,1000.,le=0,cung=6),310,870,500); LE_=700
+import tachdo; TM_=XG_.Tranh(C+'x_do.png',K_DO,1000.,le=0); TR_=tachdo.tachr(XG_.Tranh(C+'x_r3.png',K_R3,1000.,le=0,cung=6)); LE_=700
 def uonxuong(T,Kn,Qa,k,duong=None):                                         # ảnh T uốn từ dáng Qa (k=0) về dáng gốc (k=1), lề LE_
     A,B=goc_(Qa),goc_(Kn); G={}
     for c in A:
@@ -52,7 +52,20 @@ def nghieng(t):                                                            # gó
     if t<1.36: u=t-1.10; return -9*np.exp(-11*max(u,0))*np.cos(17*max(u,0))*float(muot(t,BUONG,1.12))-.6
     u=(t-1.36)/.54; return -.6-75*u**2.4
 T_DOI=1.90; CHAM=2.02; TRU=np.float32([-505,-28])                            # đổi sang nằm sấp; chạm cỏ; mũi giày trái
+NGA=[(1.36,{}),(1.47,dict(N=-9,sX=-9,sG=-9,D=-3,eX=34,wX=52,gX=52,eG=-30,wG=-46,gG=-46,kX=14,aX=-10,kG=12,aG=-10)),   # khuỵu gối, tay quờ
+ (1.66,dict(N=-34,sX=-34,sG=-34,D=-22,eX=50,wX=66,gX=60,eG=34,wG=52,gG=52,kX=44,aX=-34,kG=38,aG=-38)),
+ (1.80,dict(N=-62,sX=-62,sG=-62,D=-40,eX=22,wX=34,gX=30,eG=16,wG=30,gG=30,kX=40,aX=-66,kG=30,aG=-70,tX=-50,tG=-55)),        # gối chạm cỏ, hai tay chống
+ (1.90,dict(N=-80,sX=-76,sG=-76,D=-48,eX=26,wX=50,gX=60,eG=20,wG=46,gG=56,kX=14,aX=-84,kG=4,aG=-88,tX=-70,tG=-72))]
+import tachdo; TN_=tachdo.tach(XG_.Tranh(C+'x_do.png',K_DO,1000.,le=0,cung=9))
+TNM_=tachdo.tach(XG_.Tranh(C+'x_do_meu.png',K_DO,1000.,le=0,cung=9))
+def nga(O,cam,t):
+    for (a,A),(b,B) in zip(NGA,NGA[1:]):
+        if t<=b: k=(t-a)/(b-a); k=k*k*(3-2*k) if a<1.4 else k; D={c:A.get(c,0)*(1-k)+B.get(c,0)*k for c in set(A)|set(B)}; break
+    else: D=NGA[-1][1]
+    pm=1000*cam.f; Q=XG_.dungxuong(TN_.goc(),(0,0),pm,{c:(v,1.) for c,v in D.items()}); day=max(max(Q['aX'][1],Q['aG'][1])+.15*pm,max(Q['kX'][1],Q['kG'][1])+.085*pm,max(Q['gX'][1],Q['gG'][1])+.05*pm)
+    x,y=cam.mh(K_DO['aX'][0]-OD[0],0); k=float(muot(t,1.6,1.9)); x-=k*160*cam.f; d=np.array((x-Q['aX'][0],y-day)); Q={a:b+d for a,b in Q.items()}; XG_.ve(O,TN_ if t<1.56 else TNM_,Q,pm); return Q
 def maguire(O,cam,t):
+    if 1.36<=t<T_DOI: nga(O,cam,t); return
     if t<T_DOI:
         g=nghieng(t); u=float(np.clip((t-1.36)/.54,0,1)); ng=1-.17*u**3; to=1+.10*u**3; tay=-16*np.sin(np.clip((t-1.1)/.26,0,1)*np.pi)-30*u**2
         tam=TRU if g<-.6 else np.float32([0,-20])
@@ -91,7 +104,7 @@ r_=np.random.default_rng(6); lu=lambda lo,hi: cv2.resize(r_.uniform(lo,hi,(YK//7
 def nen(t): n=N.copy(); hung=.55; n[:YK]=cv2.remap(K,UX,(VY+MEP*BD*hung*np.sin(TS*t+PH)).astype('f4'),1,borderMode=cv2.BORDER_REPLICATE); return np.where(GM,NG,n).astype('f4')
 def phu_(f,chan,cao,X,sm,sgn,hop,tam):
     P=Nguoi(C+f+'.png',chan,cao,1.83,lambda t:dict(dau=sgn*(3*np.sin(t*2)+13*float(muot(t,1.55,2.0))),dua=sgn*(1.5*np.sin(t*3.1)-4*float(muot(t,1.9,2.02))),vai=0),tho=(170,500,.008,1.1),dua=(chan[0],chan[1]-10,chan[1]-160,chan[1]-20),dau=dict(tam=tam,hop=hop,mep=14)); return P,X,sm
-PHU=[phu_('p2',(215,1015),1000,880,300,1,(105,-20,240,160),(170,185)),phu_('p1b',(265,985),975,1215,250,-1,(150,-20,310,150),(230,175)),phu_('p3',(270,985),975,1350+390,235,-1,(240,-20,440,170),(350,190))]
+PHU=[phu_('p2',(215,1015),1000,880,300,1,(105,-20,240,160),(170,185)),phu_('p1b',(265,985),975,1215,250,-1,(150,-20,310,150),(230,175)),phu_('p3b',(270,985),975,1350+390,235,-1,(240,-20,440,170),(350,190))]
 X0=1350
 def camera(t):
     k=float(muot(t,1.36,1.90)); g=float(muot(t,0,1.2)); cx=1460+20*g+(800-1480)*k; cy=1140-10*g+(1046-1130)*k; z=1.24+.08*g+(1.11-1.32)*k
@@ -122,7 +135,7 @@ def F(t):
         T=dang(t); bong(O,cam,[(T[22,0]+90,T[22,1]+20,190),(T[23,0],T[23,1]-5,130),(T[43,0],T[43,1]-5,130),(T[44,0]+90,T[44,1]+25,170)]); cap(O,cam,t)
     else:
         bong(O,cam,[(905+20,-12,130),(480,-75,170)]); rein(O,cam,t)
-        if t<T_DOI: u=float(np.clip((t-1.36)/.54,0,1)); bong(O,cam,[(-420,-20,190),(0,-10,130*(1-u))]+[(-700-900*u,40*u,900*u+1)],.42)
+        if t<T_DOI: u=float(np.clip((t-1.36)/.54,0,1)); k_=float(muot(t,1.6,1.9)); bong(O,cam,[(-420-160*k_,-20,190),(0-160*k_,-10,150)]+([(-330-780*u,20*u,300+620*u)] if u>0 else []),.42)
         else: bong(O,cam,[(-1330,30,1000),(-1500,130,560)],.5)
         co(O,cam,t,False); maguire(O,cam,t); co(O,cam,t,True)
     return O.clip(0,255).astype(np.uint8)

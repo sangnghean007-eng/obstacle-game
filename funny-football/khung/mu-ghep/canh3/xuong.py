@@ -60,6 +60,9 @@ class Chuoi:
         T,G=s.xuong(t); Q=dungxuong(G,(0,0),pm,s.them(t)); (k,xy),=dat.items(); d=np.array(xy,float)-Q[k]; Q={a:b+d for a,b in Q.items()}; ve(O,T,Q,pm); return Q
 CANG=6.
 def ve(O,T,Q,pm):
+    if hasattr(T,'phu'):
+        for q in T.phu: ve(O,q,Q,pm)
+        return
     V=T.uon(Q,pm).reshape(-1,2); U=V[np.unique(T.T)]; H,W=O.shape[:2]; x0,y0=np.maximum(0,np.floor(U.min(0)-2)).astype(int); x1,y1=np.ceil(U.max(0)+2).astype(int); x1,y1=min(W,x1),min(H,y1)
     if x1<=x0 or y1<=y0: return
     f=pm/T.pm; src=T.im if f>.75 else cv2.GaussianBlur(T.im,(0,0),.36/f); R=O[y0:y1,x0:x1]; A=np.zeros((y1-y0,x1-x0,4),np.float32)
@@ -78,3 +81,16 @@ def xemkhop(T):
 def tach_tay(T,x0,x1,y1):                                                    # tay giơ cạnh đầu: vùng ngoài x0..x1 phía trên y1 không dính đầu, thân
     P=T.P-60 if T.K['N'][0]>0 and T.le else T.P
     m=((P[...,0]<x0)|(P[...,0]>x1))&(P[...,1]<y1); W=T.W.copy(); W[m,0:2]=0; W[m,8:]=0; W[(P[...,0]<x0)&m,2:5]=0; W[(P[...,0]>x1)&m,5:8]=0; T.W=(W/np.maximum(W.sum(-1,keepdims=True),1e-9)).astype(np.float32); return T
+
+def tay_roi(T,x0,x1,y1,thutu=((11,12,13),(8,9,10),(0,1),(5,),(2,))):
+    """hai cánh tay trần thành lớp riêng: thân và tay áo không dính cẳng tay, tay không dính thân. x0,x1,y1: vùng có tay trần trên ảnh gốc"""
+    im=T.im; le=T.le; al=np.maximum(im[...,3:],1)/255; h=cv2.cvtColor((im[...,:3]/al).clip(0,255).astype(np.uint8),cv2.COLOR_BGR2HSV); Y,X=np.mgrid[0:T.h,0:T.w]; X=X-le; Y=Y-le; vung=((X<x0)|(X>x1))&(Y<y1)&(Y>=-le)
+    da=(((h[...,0]<24)|(h[...,0]>172))&(h[...,1]>45)&(h[...,2]>85)&(im[...,3]>60)&vung).astype(np.uint8); da=cv2.morphologyEx(da,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8)); n,l,st,_=cv2.connectedComponentsWithStats(da); da=np.isin(l,[i for i in range(1,n) if st[i,4]>3000]).astype(np.uint8)
+    dam=(im[...,3]>5)&(h[...,2]<95)|(im[...,3]<=200); xa=cv2.dilate(da,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(45,45)))>0; m=(da>0)|(xa&dam&vung); m=cv2.GaussianBlur(m.astype(np.float32),(0,0),.7)[...,None]; chi=cv2.dilate(da,np.ones((3,3),np.uint8)); than=1-cv2.GaussianBlur(((da>0)|(xa&dam&vung&~(cv2.dilate(((h[...,0]>95)&(h[...,0]<130)&(h[...,1]>80)&(im[...,3]>200)).astype(np.uint8),np.ones((13,13),np.uint8))>0))).astype(np.float32),(0,0),.7)[...,None]
+    R=[]
+    for anh,bo in ((im*than,[3,4,6,7]),(im*m,[0,1]+list(range(8,14)))):
+        q=T.__class__.__new__(T.__class__); q.__dict__=dict(T.__dict__); q.im=anh; W=T.W.copy(); W[...,bo]=0
+        if bo[0]==0: gan=np.argmin(np.abs(np.stack([T.P[...,0]-le-T.K['sX'][0]+le,T.P[...,0]-T.K['sG'][0]],-1)),-1); W[gan==0,2:5]=0; W[gan==1,5:8]=0; t0=W.sum(-1)<1e-6; W[t0&(gan==0),5]=1; W[t0&(gan==1),2]=1
+        s_=W.sum(-1,keepdims=True); W=np.where(s_>1e-7,W/np.maximum(s_,1e-7),np.eye(14,dtype=np.float32)[0]); q.W=W.astype(np.float32)
+        TT=T.T; on=anh[...,3][np.clip(T.P[...,1],0,T.h-1).astype(int),np.clip(T.P[...,0],0,T.w-1).astype(int)]; al2=cv2.dilate((anh[...,3]>2).astype(np.uint8),np.ones((13,13),np.uint8)); on=al2[np.clip(T.P[...,1],0,T.h-1).astype(int),np.clip(T.P[...,0],0,T.w-1).astype(int)].ravel()>0; TT=TT[on[TT].any(1)]; tt=((11,12,13),(8,9,10),(5,),(2,),(0,1)) if bo[0]==3 else ((5,6,7),(2,3,4)); wt=q.W.reshape(-1,14)[TT].sum(1); L=np.argmax(np.stack([wt[:,list(g)].sum(1) for g in tt],1),1); q.L=[TT[L==i] for i in range(len(tt))]; q.T=TT; R.append(q)
+    T.phu=R; return T
