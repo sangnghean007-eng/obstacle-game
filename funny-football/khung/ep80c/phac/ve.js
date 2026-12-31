@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs'),d=__dirname,out=process.argv[2],mode=process.argv[3]||'to',fps=+process.argv[4]||12;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:540,height:960}});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.setContent('<canvas id=c width=720 height=1280></canvas>');await p.addScriptTag({content:fs.readFileSync(d+'/nguoi.js','utf8')+fs.readFileSync(d+'/canh.js','utf8')+';C=document.getElementById("c").getContext("2d");C.scale(4/3,4/3);window.shot=T=>{ve(T);return document.getElementById("c").toDataURL("image/jpeg",.9)};window.DS=CANH.map(c=>[c[0],c[1],c[2]]);'});
+const ds=await p.evaluate(()=>DS);fs.mkdirSync(out,{recursive:true});let l=[];if(mode==='to')ds.forEach(c=>l.push([c[2],c[0]+c[1]*.35],[c[2]+'z',c[0]+c[1]*.9]));else{const n=Math.round(62*fps),[i,k]=(process.argv[5]||'0/1').split('/').map(Number);for(let f=0;f<n;f++)if(f%k===i)l.push([String(f).padStart(5,'0'),f/fps])}
+for(const[n,T]of l){const u=await p.evaluate(T=>shot(T),T);fs.writeFileSync(`${out}/${n}.jpg`,Buffer.from(u.split(',')[1],'base64'))}await b.close()})();
