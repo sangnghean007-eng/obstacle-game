@@ -52,12 +52,12 @@ for k in list(N):
     ys=np.nonzero(a.any(1))[0]; H=ys[-1]-ys[0]; Y=np.arange(im.shape[0])[:,None]
     toi=(a&(im[...,:3].max(2)<95)&(Y>ys[0]+.62*H)).astype('u1')
     loi=cv2.morphologyEx(toi,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7)))
-    loi=cv2.morphologyEx(loi,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11)))&a.astype('u1')
+    loi=cv2.morphologyEx(loi,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(11,11)))
     n,L,st,_=cv2.connectedComponentsWithStats(loi,8)
     for j in range(1,n):
         if st[j,4]<120: continue
-        m=L==j; v=cv2.medianBlur(im[...,:3].max(2),5)[m].astype(float); im[m,:3]=np.clip(205+v*.55,0,245)[:,None]
-        vien=m&(cv2.erode(a.astype('u1'),np.ones((5,5),'u1'))==0); im[vien,:3]=(60,50,45)
+        m=L==j; v=cv2.medianBlur(im[...,:3].max(2),5)[m].astype(float); im[m,:3]=np.clip(205+v*.55,0,245)[:,None]; im[m,3]=255
+        cs,_=cv2.findContours(m.astype('u1'),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); vv=np.ascontiguousarray(im); cv2.drawContours(vv,cs,-1,(60,50,45,255),2,cv2.LINE_AA); im=vv
     n,L,st,_=cv2.connectedComponentsWithStats((a&(h[...,1]<75)&(h[...,2]>150)&(Y<ys[0]+.6*H)).astype('u1'),8)
     xs=np.nonzero(a.any(0))[0]
     for j in range(1,n):
