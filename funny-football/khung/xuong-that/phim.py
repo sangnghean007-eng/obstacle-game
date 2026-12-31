@@ -45,7 +45,7 @@ def _bo(F, s, y, co=1.6, mau=(255, 255, 255)):
     w = cv2.getTextSize(s, cv2.FONT_HERSHEY_DUPLEX, co, 2)[0][0]; co = min(co, co*(F.shape[1]-60)/max(w, 1)); w = cv2.getTextSize(s, cv2.FONT_HERSHEY_DUPLEX, co, 2)[0][0]
     cv2.putText(F, s, ((F.shape[1]-w)//2, y), cv2.FONT_HERSHEY_DUPLEX, co, mau, 2, cv2.LINE_AA)
 
-CANH = []
+CANH = []; CHAY = __name__ == "__main__"
 def canh(ten, a, goc, sut=False, dau=0, sau=None, da=None):
     a = a[dau:]
     if da: a = deu_da(a, *da)
@@ -55,10 +55,10 @@ def canh(ten, a, goc, sut=False, dau=0, sau=None, da=None):
     a = a - np.array([a[0, 0, 0], a[0, 0, 1], np.percentile(a[:, [I['Tmui'], I['Pmui']], 2], 2)-.03])
     CANH.append((ten, a, goc, sut, r)); print(ten, r, flush=True)
 
-canh('ĐÁ PHẠT ĐỀN', nap('Soccer_Penalty_Kick'), 0, sut=True, sau=48)
-canh('CHẠY RỒI SÚT', noi(noi(nap('Standard_Run'), nap('Standard_Run'))[0], nap('Strike_Foward_Jog'))[0], 0, sut=True, sau=55, da=(40, 60))
-canh('THỦ MÔN BAY NGƯỜI', nap('Goalkeeper_Diving_Save'), 80, dau=22)
-canh('VẤP NGÃ', nap('Soccer_Trip'), 0)
+CHAY and canh('ĐÁ PHẠT ĐỀN', nap('Soccer_Penalty_Kick'), 0, sut=True, sau=48)
+CHAY and canh('CHẠY RỒI SÚT', noi(noi(nap('Standard_Run'), nap('Standard_Run'))[0], nap('Strike_Foward_Jog'))[0], 0, sut=True, sau=55, da=(40, 60))
+CHAY and canh('THỦ MÔN BAY NGƯỜI', nap('Goalkeeper_Diving_Save'), 80, dau=22)
+CHAY and canh('VẤP NGÃ', nap('Soccer_Trip'), 0)
 
 def khung():
     for ten, a, goc, sut, _ in CANH:

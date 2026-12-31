@@ -121,7 +121,7 @@ def bam_co(a, chuyen=6):
     return b, cham
 
 class May:
-    """máy quay phối cảnh; goc 0 = nhìn ngang, 90 = nhìn từ sau lưng người chạy về -y; cao = độ cao máy (m)"""
+    """máy quay phối cảnh; goc 0 = nhìn ngang, -90 = nhìn từ sau lưng người chạy về -y; cao = độ cao máy (m)"""
     def __init__(s, goc=0, cao=1.6, xa=9., tieu=2600, W=1080, H=1920, dat=.72):
         s.g, s.cao, s.xa, s.f, s.W, s.H, s.dat = np.radians(goc), cao, xa, tieu, W, H, dat
     def chieu(s, P, tam):
