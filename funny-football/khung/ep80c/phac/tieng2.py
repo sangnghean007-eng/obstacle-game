@@ -1,0 +1,21 @@
+# tiếng tạm phần 2: python3 tieng2.py ra.wav   (giọng máy Kokoro ở cùng thư mục, tiếng sân có sẵn trong toon2)
+import numpy as np, subprocess, sys, soundfile as sf
+R=48000; N=int(22.1*R); M=np.zeros(N+R*3); B='/home/user/obstacle-game/funny-football/toon2/'
+def rd(f): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(R),'-f','f32le','-'],capture_output=True).stdout,np.float32).copy()
+def add(x,t,k=1.): i=int(t*R); x=x[:len(M)-i]; M[i:i+len(x)]+=x*k
+def nz(x): return x/(abs(x).max()+1e-9)
+def fd(x,a=.05,b=.2): x=x.copy(); n=int(a*R); m=int(b*R); x[:n]*=np.linspace(0,1,n); x[-m:]*=np.linspace(1,0,m); return x
+c=nz(rd(B+'ep34/snd/crowd.mp3')); x=int(.5*R); bed=np.zeros(N)
+for t in np.arange(0,22.1,2.3):
+    s=fd(c,.5,.5); i=int(t*R); s=s[:N-i]; bed[i:i+len(s)]+=s
+lv=np.interp(np.arange(N)/R,[0,2.3,5,6,7.5,8,9.4,10.7,11.1,12.5,14,15.5,16.9,17.9,18.1,18.88,19.1,19.45,22.1],[.12,.10,.10,.13,.18,.16,.18,.20,.10,.08,.14,.20,.16,.12,.02,.02,.04,.18,.18]); M[:N]+=bed*lv
+rng=np.random.default_rng(3); ooh=nz(rd(B+'sfx/ooh_crowd.wav')); roar=nz(rd(B+'sfx/el/goal_roar.mp3'))
+def kick(t,k=.7): n=int(.09*R); y=np.arange(n)/R; add(nz(np.sin(6.28*95*y)*np.exp(-y*38)+.5*rng.normal(size=n)*np.exp(-y*120)),t,k)
+def cot(t,k=.5): n=int(.28*R); y=np.arange(n)/R; add(nz(sum(np.sin(6.28*f*y)*np.exp(-y*d) for f,d in((410,16),(1130,24),(2300,40)))),t,k)
+kick(2.95,.6); kick(6.95,.3); kick(7.5,.75); kick(8.8,.75); kick(9.4,.45); kick(10.3,.4); cot(10.7)
+for q,k in((8.0,.28),(9.5,.32),(10.8,.42)): add(fd(ooh[:int(1.1*R)],.02,.5),q,k)
+kick(14.3,.3); kick(16.9,.45); kick(18.82,.85); add(fd(roar[:int(2.6*R)],.02,.6),19.43,.42)
+V=[('ra1',.7),('dan6',1.85),('dan7',5.2),('dan7a',7.25),('dan7b',8.55),('dan7c',10.2),('dan8',13.95),('br2',15.85),('dan9',16.85),('dan10',19.43)]
+import os; Dm=os.path.dirname(os.path.abspath(__file__))
+for n,t in V: x=rd(f'{Dm}/{n}.wav'); x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.17; add(x,t,1.)
+M=np.tanh(M[:N]*1.25)*.85; sf.write(sys.argv[1],M,R)

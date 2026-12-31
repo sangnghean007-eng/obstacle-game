@@ -14,7 +14,7 @@ const AI={bruno:{da:'#efc6a0',toc:'bru',rau:'#2a211d',may:'#231a16',kit:'mu',so:
  mbeu:{da:'#a5704c',toc:'troc',rau:'#16110f',may:'#1c1512',kit:'mu',so:'19',ten:'MBEUMO'},
  magu:{da:'#f2cdb0',toc:'mag',may:'#2b1f18',kit:'mu',so:'5',ten:'MAGUIRE',to:1.12,ngan:1,giay:'#26262b'},
  main:{da:'#7f5437',toc:'xoan',may:'#1c1512',kit:'mu',so:'37',ten:'MAINOO'},
- rein:{da:'#7c5238',toc:'flat',may:'#1c1512',kit:'sun',so:'17',ten:'REINILDO'},
+ rein:{da:'#7c5238',toc:'flat',may:'#1c1512',kit:'sun',so:'17',ten:'REINILDO',giay:'#e2482a',ngan:1},
  sun:{da:'#c79a78',toc:'flat',may:'#1c1512',kit:'sun',so:'',ten:''},
  mu:{da:'#d9ab86',toc:'mag',may:'#1c1512',kit:'mu',so:'',ten:''},
  roefs:{da:'#f3d2b6',toc:'roe',may:'#5a3d25',kit:'gk',so:'22',ten:'ROEFS'},
@@ -38,9 +38,9 @@ function nguoi(ai,X,Y,S,P,M,o={}){ const A=AI[ai],k={...KIT[o.kit||A.kit]};P={..
   C.save();C.translate(f[0],f[1]);C.rotate(-rad((l[0]+l[1])*.6));C.beginPath();C.ellipse(fd*.3,.16,.18+Math.abs(fd)*.3,.17,0,0,7);C.fillStyle=k.giay;C.fill();C.stroke();C.restore();
   limb(h,kn,.4,.32,A.da);const q=[mix(h[0],kn[0],.62),mix(h[1],kn[1],.62)];limb(h,q,.47,.44,k.quan)};
  // o.tay=[[x,y]|null,[x,y]|null]: đặt hai bàn tay vào điểm trên hình (tự tính khuỷu)
- const ik=(sh,g,s)=>{const dx=(g[0]-X)/S*(o.flip?-1:1)-sh[0],dy=(g[1]-Y)/S-sh[1],d=clamp(Math.hypot(dx,dy),.35,2.5),a=Math.atan2(dx,dy),A1=Math.acos(clamp((1.25**2+d*d-1.28**2)/(2.5*d),-1,1)),A0=s*Math.sin(a+A1)>s*Math.sin(a-A1)?A1:-A1,a0=(a+A0)*180/Math.PI,el=go(sh,a0,1.25);return[a0,Math.atan2(sh[0]+dx-el[0],sh[1]+dy-el[1])*180/Math.PI-a0]};
- const arm=(a,s)=>{const sh=at(s*shw,2.28);let g=o.tay&&o.tay!=='tai'&&o.tay[s<0?0:1];if(o.tay==='tai'){const n=at(0,2.45),w=rad(P.lean+P.hd),z=1.12*(o.dau?o.dau/1.12:1)*to,hx=n[0]+Math.sin(w)*.95+Math.cos(w)*s*.62*z,hy=n[1]-Math.cos(w)*.95+Math.sin(w)*s*.62*z+.06;g=[X+hx*S*(o.flip?-1:1),Y+hy*S]}
-  if(g){const q=ik(sh,g,s),b=a;let u=q[0],v=q[1];while(u-b[0]>180)u-=360;while(u-b[0]<-180)u+=360;while(v-b[1]>180)v-=360;while(v-b[1]<-180)v+=360;const f=o.k===undefined?1:o.k;a=[mix(b[0],u,f),mix(b[1],v,f)]}const el=go(sh,a[0],1.25),ha=go(el,a[0]+a[1],1.12);
+ const ik=(sh,g,s,ha)=>{const dx=(g[0]-X)/S*(o.flip?-1:1)-sh[0],dy=(g[1]-Y)/S-sh[1],d=clamp(Math.hypot(dx,dy),.35,2.5),a=Math.atan2(dx,dy),A1=Math.acos(clamp((1.25**2+d*d-1.28**2)/(2.5*d),-1,1)),A0=(ha?Math.cos(a+A1)>Math.cos(a-A1):s*Math.sin(a+A1)>s*Math.sin(a-A1))?A1:-A1,a0=(a+A0)*180/Math.PI,el=go(sh,a0,1.25);return[a0,Math.atan2(sh[0]+dx-el[0],sh[1]+dy-el[1])*180/Math.PI-a0]};
+ const arm=(a,s)=>{const sh=at(s*shw,2.28);const mi=o.tay==='mieng';let g=o.tay&&typeof o.tay!=='string'&&o.tay[s<0?0:1];if(o.tay==='tai'||mi){const n=at(0,2.45),w=rad(P.lean+P.hd),z=1.12*(o.dau?o.dau/1.12:1)*to,hx=n[0]+Math.sin(w)*.95+Math.cos(w)*s*(mi?.2:.62)*z,hy=n[1]-Math.cos(w)*(mi?.5:.95)+Math.sin(w)*s*(mi?.2:.62)*z+.06;g=[X+hx*S*(o.flip?-1:1),Y+hy*S]}
+  if(g){const q=ik(sh,g,s,mi),b=a;let u=q[0],v=q[1];while(u-b[0]>180)u-=360;while(u-b[0]<-180)u+=360;while(v-b[1]>180)v-=360;while(v-b[1]<-180)v+=360;const f=o.k===undefined?1:o.k;a=[mix(b[0],u,f),mix(b[1],v,f)]}const el=go(sh,a[0],1.25),ha=go(el,a[0]+a[1],1.12);
   limb(el,ha,.24,.17,k.dai?(k.tay||k.ao):A.da);limb(sh,el,.31,.24,k.tay||k.ao);if(!k.dai){const q=[mix(sh[0],el[0],.7),mix(sh[1],el[1],.7)];limb(q,el,.23,.22,A.da)}
   if(k.soc&&k.dai){C.strokeStyle='#fff';C.lineWidth=.05;for(const e of[-.07,.07]){path([[sh[0]+e,sh[1]-.1],[el[0]+e,el[1]],[ha[0]+e*.7,ha[1]]]);C.stroke()}C.strokeStyle=INK;C.lineWidth=.075}
   if(A.bang&&s===(back?-1:1)*(o.flip?-1:1)){const a1=[mix(sh[0],el[0],.5),mix(sh[1],el[1],.5)],a2=[mix(sh[0],el[0],.78),mix(sh[1],el[1],.78)];limb(a1,a2,.28,.26,'#f7f3e2')}
