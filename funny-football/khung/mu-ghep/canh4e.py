@@ -12,13 +12,14 @@ if not os.path.exists(f): cv2.imwrite(f,S.ve(khung=False)[...,::-1])
 N=cv2.imread(f); BT=int(S.diem((0,-7,1.18))[1]); YK=max(200,min(BT,1660)); K=N[:YK].copy()
 r=np.random.default_rng(6); w0=135; g=lambda lo,hi: cv2.resize(r.uniform(lo,hi,(YK//150+2,2160//w0+2)).astype('f4'),(2160,YK),interpolation=cv2.INTER_CUBIC)
 PH,TS,BD,PX=g(0,6.28),g(1.6,3.2),g(4.,11.),g(0,6.28); UX,VY=np.meshgrid(np.arange(2160,dtype='f4'),np.arange(YK,dtype='f4')); MEP=np.clip((YK-VY)/60,0,1)
-def khan(t): return cv2.remap(K,(UX+MEP*2.2*np.sin(TS*.7*t+PX)).astype('f4'),(VY+MEP*BD*np.sin(TS*t+PH)).astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+GUC=g(18.,52.)
+def khan(t): return cv2.remap(K,(UX+MEP*2.2*np.sin(TS*.7*t+PX)).astype('f4'),(VY-MEP*GUC*muot(t,.2,2.5)+MEP*BD*np.sin(TS*t+PH)).astype('f4'),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
 def nen(t):
     n=N.copy(); n[:YK]=khan(t); a=np.exp(-.35*t)
     ph=lambda x,z: float(np.sin(np.pi*(x+3.66)/7.32)*np.sin(np.pi*min(z,2.4)/2.44)*(.05*np.sin(2.3*t+1.7*x+1.2*z)+.07*a*np.sin(5.2*t-.8*x)))
     rgb=S.luoi(n[...,::-1].copy(),0,ph); return S.cot(rgb,0)[...,::-1].astype('f4')
 def F(t):
-    k=float(muot(t,-.2,2.9)); z=1+.22*k; k=(1-1/z)/(1-1/1.22); cam=(540+k*45,960+k*95,z)      # đẩy chậm, còn đủ đế giày và cả hai người
+    z=1+.7*float(muot(t,-.15,2.95))**1.25; k=(1-1/z)/(1-1/1.7); cam=(540+k*212,960-k*175,z)      # đẩy sát vào mặt Bruno
     return Canh(nen(t),HOR,CAO).khung([(R,345,450),(B0,790,740)],t,cam)
 if __name__=='__main__':
     if sys.argv[1]=='anh': cv2.imwrite('z.jpg',np.hstack([F(float(x)) for x in sys.argv[2:]]))
