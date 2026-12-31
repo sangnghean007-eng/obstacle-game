@@ -9,4 +9,6 @@ def khoa(u):
     return np.dstack([c,al*255]).clip(0,255).astype(np.uint8)
 def lam(f,box,ten,k=2):
     a=cv2.imread(V+f); x0,y0,x1,y1=[int(v*1.68) for v in box]; u=T.phong(a[y0:y1,x0:x1]); u=cv2.resize(u,None,fx=k/4,fy=k/4,interpolation=cv2.INTER_AREA); q=khoa(u); cv2.imwrite(ten,q); print(ten,q.shape)
-lam('bruno-than.jpg',(90,30,360,890),'than.png'); lam('bruno-mat.jpg',(425,130,780,705),'mat.png'); lam('roefs.jpg',(50,190,560,860),'roefs.png')
+def lam2(f,box,ten,k=2):
+    a=cv2.imread(f); x0,y0,x1,y1=box; u=T.phong(a[y0:y1,x0:x1]); u=cv2.resize(u,None,fx=k/4,fy=k/4,interpolation=cv2.INTER_AREA); q=khoa(u); cv2.imwrite(ten,q); print(ten,q.shape)
+if __name__=='__main__': lam2(V+'roefs-2.jpg',(83,283,800,1213),'/tmp/n2/roefs2.png')

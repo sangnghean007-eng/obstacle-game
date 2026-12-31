@@ -10,3 +10,9 @@
 - Nền vẽ gấp đôi cỡ để đẩy máy không mờ. Khán giả nhấp nhô, lưới tính phồng theo mét bằng hàm phinh của san.py.
 - Bóng sát đế giày: de=[(x,y,rx)] khi tạo Nguoi (gộp từ ghep-bong-de.py, từ nay chỉ dùng ghep.py).
 - Tranh Gemini về: thay ảnh và số đo ở hai dòng B0=, R= trong thu.py.
+
+## Cảnh 4e với người mới (31/12, 02:10 UTC)
+- `canh4e.py anh 0 2` xem khung, `canh4e.py i/n` chạy phim. `thu3.py` = khung cử động của Bruno (B0) và Roefs (R). Hình đã tách và in áo: `nguoi/`.
+- Cắt tờ Gemini: `nguoi/tach.py`; in áo Bruno: `nguoi/bruno3.py`; Roefs: `nguoi/roefs4.py` (thay bóng, găng trắng, tách tay trên thành lớp riêng để vỗ bóng).
+- Roefs cọ má (xoay đầu, bóng lăn theo), lắc lư, vỗ bóng (`vo(t)`). Đẩy máy 1 -> 1,3 để giữ cả hai người.
+- Biển riêng góc này chỉ còn "Season's Greetings" (hàm `bien()`), đặt nửa trên vì đầu người ngồi luôn che nửa dưới.
