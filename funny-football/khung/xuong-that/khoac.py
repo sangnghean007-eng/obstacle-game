@@ -8,7 +8,7 @@ DIR = os.environ.get('TRANH', '/mnt/project-files/lampard-2010/gemini/dang-nguye
 MAY = dict(neuer=('PN', -89, 1.1), drogba=('DG', -94, 1.9), lampard=('LP', -9, .5))
 NHIP = [-.55, -.3, -.13, 0, .15, .42]
 # Drogba có đủ dáng giữa
-DANG = dict(drogba=[('DG1_1', -.55), ('DG5_1', -.42), ('DG5_2', -.25), ('DG1_3', -.13), ('DG5_3', -.05), ('DG2_1', 0), ('DG2_2', .075), ('DG4_2', .15), ('DG4_3', .25), ('DG4_4', .42)])
+DANG = dict(drogba=[('DG1_1', -.55), ('DG5_1', -.38), ('DG1_2', -.28), ('DG5_2', -.18), ('DG1_3', -.13), ('DG5_3', -.05), ('DG2_1', 0), ('DG2_2', .075), ('DG4_2', .15), ('DG4_3', .25), ('DG4_4', .42)])
 a0 = nap('Soccer_Penalty_Kick')
 CT = int(np.linalg.norm(np.gradient(a0[:, I['Pco']], axis=0), axis=1).argmax())
 A, CHAM = bam_co(a0[:CT+48])
@@ -29,15 +29,49 @@ def thay_dau(T, nguon):
     """thay đầu (trên cổ áo) của T bằng đầu của nguon, khớp ở gốc cổ; đầu quay đi quay lại giữa các tranh nhìn như lắc"""
     def vung(t, rong, day):                          # điểm ảnh của đầu: trên đường cổ áo, quanh tâm đầu; không lấy áo xanh
         im = t['im']; iD, iN = I['dinh'], I['co']; N_ = t['J'][iN]; D_ = (t['J'][iD]+.6*N_)/1.6; R = np.linalg.norm(D_-N_)
-        h = cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2HSV); ao = (h[..., 0] > 95) & (h[..., 0] < 135) & (h[..., 1] > 130) & (h[..., 2] > 90)
+        h = cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2HSV); ao = ((h[..., 0] > 95) & (h[..., 0] < 135) & (h[..., 1] > 130) & (h[..., 2] > 90)) | ((h[..., 1] < 50) & (h[..., 2] > 200) & (im[..., 3] > 200))
         ao = cv2.dilate(ao.astype('u1'), np.ones((int(.14*R)|1,)*2, 'u1')) > 0          # giữ viền và sọc trắng trên vai
         Y, X = np.mgrid[0:im.shape[0], 0:im.shape[1]]
         return (im[..., 3] > 0) & ~ao & (Y < N_[1]+day*R) & (np.abs(X-D_[0]) < rong*R), N_, R
-    m0, N0, R0 = vung(T, 1.8, -.05); m1, N1, R1 = vung(nguon, .95, .35); r = R0/R1
+    m0, N0, R0 = vung(T, 1.8, .25); m1, N1, R1 = vung(nguon, .95, .35); r = R0/R1
+    Y_, X_ = np.mgrid[0:nguon['im'].shape[0], 0:nguon['im'].shape[1]]; D1 = (nguon['J'][I['dinh']]+.6*N1)/1.6
+    m1 = m1 | ((nguon['im'][..., 3] > 0) & (Y_ >= N1[1]-.15*R1) & (Y_ < N1[1]+.35*R1) & (np.abs(X_-D1[0]) < .55*R1))   # cổ kèm mép áo, để không hở dưới cổ
     lop = nguon['im'].copy(); lop[..., 3][~m1] = 0; T['im'][..., 3][m0] = 0
+    a0_ = (T['im'][..., 3] > 0).astype('u1'); mo = cv2.morphologyEx(a0_, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21)))
+    Yt, Xt = np.mgrid[0:a0_.shape[0], 0:a0_.shape[1]]
+    T['im'][..., 3][(mo == 0) & (Yt < N0[1]+.3*R0) & (np.abs(Xt-N0[0]) < 2*R0)] = 0        # bỏ cọng tóc cũ còn thò trên vai
     a = cv2.warpAffine(lop.astype(np.float32), np.float32([[r, 0, N0[0]-N1[0]*r], [0, r, N0[1]-N1[1]*r]]), (T['im'].shape[1], T['im'].shape[0]))
     im = T['im'].astype(np.float32); tren = im[..., 3:]/255; al = a[..., 3:]/255*(1-tren); ra_ = tren+al      # đầu mới nằm DƯỚI thân áo
     im[..., :3] = (im[..., :3]*tren+a[..., :3]*al)/np.maximum(ra_, 1e-6); im[..., 3:] = ra_*255; T['im'] = im.clip(0, 255).astype('u1')
+
+def ha_tay(T, do):
+    """hạ tay trái đang giơ quá đầu: xoay quanh khớp vai, góc tăng dần từ vai ra (vai cong liền, không cắt rời); do > 0: hạ xuống"""
+    im = T['im']; S = T['J'][I['Tvai']]; h_, w_ = im.shape[:2]; r1 = .45*np.linalg.norm(T['J'][I['Tkhuyu']]-S); r0 = .05*r1
+    le = int(np.linalg.norm(T['J'][I['Ttay']]-S)*1.4); to = cv2.copyMakeBorder(im, le, le, le, le, cv2.BORDER_CONSTANT); S2 = S+le
+    Y, X = np.mgrid[0:to.shape[0], 0:to.shape[1]].astype(np.float32)
+    tay = (X < S2[0]+.05*r1) & (Y < S2[1]+.35*r1)                      # chỉ phần tay ở bên trái, phía trên vai
+    lop = to.copy(); lop[~tay] = 0; than = to.copy(); than[tay] = 0
+    r = np.hypot(X-S2[0], Y-S2[1]); u = np.clip((r-r0)/(r1-r0), 0, 1); a = np.radians(do)*u*u*(3-2*u)      # góc ảnh: âm chiều kim đồng hồ
+    g = np.arctan2(Y-S2[1], X-S2[0])+a                                  # điểm nguồn của mỗi điểm đích
+    q = cv2.remap(lop.astype(np.float32), (S2[0]+r*np.cos(g)).astype(np.float32), (S2[1]+r*np.sin(g)).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    than = than.astype(np.float32); tren = than[..., 3:]/255; al = q[..., 3:]/255*(1-tren); tong = tren+al
+    than[..., :3] = (than[..., :3]*tren+q[..., :3]*al)/np.maximum(tong, 1e-6); than[..., 3:] = tong*255
+    for t_ in ('Tkhuyu', 'Ttay'):
+        v = T['J'][I[t_]]-S; c, s_ = np.cos(-np.radians(do)), np.sin(-np.radians(do)); T['J'][I[t_]] = S+[c*v[0]-s_*v[1], s_*v[0]+c*v[1]]
+    y, x = np.nonzero(than[..., 3] > 128); x0, y0 = min(x.min(), le), min(y.min(), le); x1, y1 = max(x.max()+1, le+w_), max(y.max()+1, le+h_)
+    T['im'] = than[y0:y1, x0:x1].clip(0, 255).astype('u1'); T['J'] += [le-x0, le-y0]
+    va(T)
+
+def va(T):
+    """vá khấc nhỏ trên vai và bỏ mảnh vụn rời sau khi sửa tranh"""
+    im = T['im']; a = (im[..., 3] > 128).astype('u1'); k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))
+    gan = np.zeros_like(a); 
+    for j in ('Tvai', 'co'): cv2.circle(gan, tuple(map(int, T['J'][I[j]])), int(.11*T['im'].shape[0]), 1, -1)
+    moi = (cv2.morphologyEx(a, cv2.MORPH_CLOSE, k) > 0) & (a == 0) & (gan > 0)
+    im[..., :3] = cv2.inpaint(np.ascontiguousarray(im[..., :3]), (a == 0).astype('u1')*moi, 5, cv2.INPAINT_TELEA); im[..., 3][moi] = 255
+    n, L, st, _ = cv2.connectedComponentsWithStats((im[..., 3] > 0).astype('u1'))
+    for i in range(1, n):
+        if st[i, 4] < .002*a.sum(): im[..., 3][L == i] = 0
 
 class Nguoi:
     def __init__(s, ai):
@@ -57,7 +91,7 @@ class Nguoi:
             than = lambda Q: np.linalg.norm(Q[I['co']]-(Q[I['Thang']]+Q[I['Phang']])/2)
             T.append(dict(n=n, im=im, J=J, P=P, ti=than(J)/than(P)))
         if ai == 'drogba':
-            G_ = {t['n']: t for t in T}; thay_dau(G_['DG1_3'], G_['DG5_3'])
+            G_ = {t['n']: t for t in T}; thay_dau(G_['DG1_3'], G_['DG5_3']); thay_dau(G_['DG1_2'], G_['DG5_3']); ha_tay(G_['DG1_2'], 58.)
         for to_ in {t['n'].split('_')[0] for t in T}:        # mỗi tờ Gemini một cỡ riêng
             G_ = [t for t in T if t['n'].split('_')[0] == to_]; ti = float(np.median([t['ti'] for t in G_]))
             for t in G_: t['pm'] = s.may.f/6.*ti
