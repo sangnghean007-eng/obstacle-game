@@ -17,7 +17,7 @@ def mu(o,al,ax,g,k=1.,adis=-125,huys=140,tay=(),quan=(),gau=(),tat=(),chan=(),xo
     for l,x,y,w,q in quan: dan(o,huy() if l=='huy' else chu('5',DEN,FN),x,y,w,q,M['T'])
     for Q in gau: Q=np.array(Q,float); ve(o,Q+(0,-13),(200,40,42),8,ma=M['T'])
     for Q in tat: ve(o,Q,TR,7,ma=al*mat(Q,40))
-    for x,y,q in chan: dan(o,chu('MUFC',TR),x,y,50,q,M['D']); dan(o,adi(TR),x,y+18,36,q,M['D'])
+    for x,y,q in chan: dan(o,chu('MUFC',TR),x,y-16,50,q,M['D']); dan(o,adi(TR),x,y+18,36,q,M['D'])
 def sun(o,al,ds):
     M=mk(o,al)
     for l,x,y,w,q in ds: dan(o,{'hum':lambda:hummel(CT),'huy':huysun,'so':lambda:chu('17',TR,FN),'phu':phu}[l](),x,y,w,q,M['N'])
