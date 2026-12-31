@@ -7,6 +7,8 @@ from khop_tranh import KH
 DIR = os.environ.get('TRANH', '/mnt/project-files/lampard-2010/gemini/dang-nguyen-nguoi/cat')
 MAY = dict(neuer=('PN', -89, 1.1), drogba=('DG', -94, 1.9), lampard=('LP', -9, .5))
 NHIP = [-.55, -.3, -.13, 0, .15, .42]
+# Drogba có đủ dáng giữa
+DANG = dict(drogba=[('DG1_1', -.55), ('DG5_1', -.42), ('DG1_2', -.3), ('DG5_2', -.2), ('DG1_3', -.13), ('DG5_3', -.05), ('DG2_1', 0), ('DG2_2', .05), ('DG4_1', .1), ('DG4_2', .15), ('DG4_3', .25), ('DG4_4', .42)])
 a0 = nap('Soccer_Penalty_Kick')
 CT = int(np.linalg.norm(np.gradient(a0[:, I['Pco']], axis=0), axis=1).argmax())
 A, CHAM = bam_co(a0[:CT+48])
@@ -25,11 +27,12 @@ def lap_lo(im):
 
 class Nguoi:
     def __init__(s, ai):
-        s.tt, s.goc, s.cao = MAY[ai]; s.K = [int(np.clip(CT+round(t*FPS), 0, len(A)-1)) for t in NHIP]
+        s.tt, s.goc, s.cao = MAY[ai]; D_ = DANG.get(ai) or [(f'{s.tt}{1+i//3}_{1+i%3}', t) for i, t in enumerate(NHIP)]
+        s.K = [int(np.clip(CT+round(t*FPS), 0, len(A)-1)) for _, t in D_]
         s.may = May(s.goc, cao=s.cao, xa=6., tieu=2200, W=520, H=900, dat=.53)
         T = []
         for i, k in enumerate(s.K):
-            n = f'{s.tt}{1+i//3}_{1+i%3}'; im = cv2.imread(f'{DIR}/{n}.png', -1)
+            n = D_[i][0]; im = cv2.imread(f'{DIR}/{n}.png', -1)
             assert im is not None, n
             lap_lo(im); y, x = np.nonzero(im[..., 3] > 128); im = im[y.min():y.max()+1, x.min():x.max()+1].copy()
             K_ = {a_: np.array(v) for a_, v in KH[n].items()}
@@ -39,9 +42,9 @@ class Nguoi:
             P, _z = s.may.chieu(A[k], A[k, 0].copy())
             than = lambda Q: np.linalg.norm(Q[I['co']]-(Q[I['Thang']]+Q[I['Phang']])/2)
             T.append(dict(n=n, im=im, J=J, P=P, ti=than(J)/than(P)))
-        for to_ in (0, 3):                                   # mỗi tờ Gemini một cỡ riêng
-            ti = float(np.median([t['ti'] for t in T[to_:to_+3]]))
-            for t in T[to_:to_+3]: t['pm'] = s.may.f/6.*ti
+        for to_ in {t['n'].split('_')[0] for t in T}:        # mỗi tờ Gemini một cỡ riêng
+            G_ = [t for t in T if t['n'].split('_')[0] == to_]; ti = float(np.median([t['ti'] for t in G_]))
+            for t in G_: t['pm'] = s.may.f/6.*ti
         if s.tt == 'PN':                                     # hai tờ lệch màu vàng chanh: kéo tờ sau về tờ đầu
             def mau(t):
                 h = cv2.cvtColor(t['im'][..., :3], cv2.COLOR_BGR2HSV); m = (t['im'][..., 3] > 250) & (h[..., 0] > 20) & (h[..., 0] < 50) & (h[..., 1] > 120) & (h[..., 2] > 150); return h, m
@@ -49,10 +52,19 @@ class Nguoi:
             for t in T[3:]:
                 h, m = mau(t); h = h.astype(float); h[m] += dich-np.median(h[m], axis=0); t['im'][..., :3] = cv2.cvtColor(h.clip(0, 255).astype('u1'), cv2.COLOR_HSV2BGR)
         if s.tt == 'DG':
+            def so11(t):                                     # cỡ người theo chiều cao số áo, giống nhau ở mọi tranh
+                im = t['im']; m = ((im[..., 3] > 250) & (im[..., :3].min(-1) > 200)).astype('u1'); m[int(.45*len(m)):] = 0
+                cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+                h_ = sorted((max(cv2.minAreaRect(c)[1]) for c in cs if cv2.contourArea(c) > 400), reverse=True)
+                h_ = [v for v in h_ if v < .2*len(m)][:2]; assert len(h_) == 2, (t['n'], h_); return float(np.mean(h_))
+            for t in T: t['so'] = so11(t)
+            k_ = float(np.median([t['pm']/t['so'] for t in T if t['n'].startswith('DG1')]))
+            for t in T: print(t['n'], round(t['so'], 1), 'cu', round(t['pm']), 'moi', round(k_*t['so'])); t['pm'] = k_*t['so']
             def giay(t):
                 h = cv2.cvtColor(t['im'][..., :3], cv2.COLOR_BGR2HSV); m = (t['im'][..., 3] > 128) & ((h[..., 0] < 25) | (h[..., 0] > 170)) & (h[..., 1] > 150) & (h[..., 2] > 170); m[:int(.8*len(m))] = False; return h, m
-            G3 = [giay(t) for t in T]; dich = np.median(np.concatenate([h[m] for h, m in G3[:3]]).astype(float), axis=0)
-            for t, (h, m) in zip(T[3:], G3[3:]):
+            G3 = [giay(t) for t in T]; goc_to = [h[m] for t, (h, m) in zip(T, G3) if t['n'].startswith('DG1')]; dich = np.median(np.concatenate(goc_to).astype(float), axis=0)
+            for t, (h, m) in zip(T, G3):
+                if t['n'].startswith('DG1'): continue
                 h = h.astype(float); d = dich-np.median(h[m], axis=0); h[..., 0][m] = (h[..., 0][m]+d[0]) % 180; h[m, 1:] += d[1:]; t['im'][..., :3] = cv2.cvtColor(h.clip(0, 255).astype('u1'), cv2.COLOR_HSV2BGR)
         if s.tt == 'LP':
             def xanh(t):
@@ -103,7 +115,7 @@ def ve(O, ai, t, bong_xy, pm, gioi_han=12., bong_do=True):
         for c in ('Tmui', 'Pmui'):
             chan = (dich[I[c]]+le)*r+o; cao_ = max(0., J3[I[c], 2]-.05)
             san = ra(moi.chieu((J3[I[c]]*[1, 1, 0])[None], goc_)[0][0])[1]      # mặt cỏ dưới bàn chân theo khung xương
-            y_ = chan[1] if cao_ < .06 else min(max(san, chan[1]), chan[1]+.15*pm)
+            y_ = chan[1] + min(cao_, .12)*pm
             cv2.ellipse(B, (int(chan[0]), int(y_)), (int(.17*pm/(1+cao_*2)), int(.05*pm/(1+cao_*2))), 0, 0, 360, (20, 45, 20), -1, cv2.LINE_AA)
         O[:] = O*.5+B*.5
     a = cv2.warpAffine(im, M, (O.shape[1], O.shape[0]), flags=cv2.INTER_AREA if r < .6 else cv2.INTER_LINEAR)
