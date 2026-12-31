@@ -11,7 +11,7 @@ f3=T6('nguoi-phu_3',G=5,thu='XTG'); f4=T6('duoi-bong_4L',G=5,thu='XTG')
 def v3(t): u=muot(t,.45,1.05); return {'eG':-30*(1-u)+10*u,'wG':10*u,'kG':12*np.sin(t*10)*(t<.5),'D':10*u}
 C3=Chuoi([(0,f3),(3,f3)],them=v3)
 def v4(t): a=np.sin(2*np.pi*(t+.05)/.5); k=1-float(muot(t,.6,.9)); return {'kG':-14*a*k,'aG':-10*a*k,'kX':14*a*k,'aX':16*a*k,'eG':-14*a*k,'eX':12*a*k,'D':float(KH(t,[(.5,0),(.95,8),(1.4,2)]))}
-f5=T6('them-dang_3',G=5,thu='XTG'); C4=Chuoi([(0,f4),(.72,f4),(1.02,f5,'m',.5),(3,f5)],them=v4)
+d_={'G':'X','X':'G'}; f5=Tranh(IN+'phan-ung_5.png',{(k[:-1]+d_[k[-1]] if k[-1] in d_ and k[0] in 'sewg' and len(k)>1 else k):v for k,v in KH0['phan-ung_5'].items()},PM0['phan-ung'],G=5,thu='XTG'); C4=Chuoi([(0,f4),(.66,f4),(1.04,f5,'m',.55),(3,f5)],them=v4)
 PB=lambda t:np.array(KH(t,[(0,(.80,20.95)),(.3,(.78,20.35)),(.5,(.76,20.2)),(.8,(.72,20.05)),(9,(.72,20.05))],'t'),float)
 B0=np.array((*(PB(SUT)+R*.10+V*.42),.11)); TOP=np.array((-2.55,.55,2.42))
 def pB(t):
