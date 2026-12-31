@@ -40,6 +40,7 @@ class Nguoi:
             x0,y0,x1,y1=s.dau['hop']; e=s.dau.get('mep',.12*(x1-x0)); w=muot(s.X,x0-e,x0+e)*(1-muot(s.X,x1-e,x1+e))*(1-muot(s.Y,y1-e*2,y1+e)); a,b=xoay(*s.dau['tam'],L['dau'],w); dx+=a; dy+=b
         if s.ham: x,y,rx,ry=s.ham; dy+=np.exp(-((s.X-x)/rx)**2-((s.Y-y)/ry)**2)*L['ham']*s.pm
         if s.dua: x,y,yt,yd=s.dua; a,b=xoay(x,y,L['dua'],1-muot(s.Y,yt,yd)); dx+=a; dy+=b
+        if hasattr(s,'them'): s.them(t,dx,dy)                                  # nét mặt có thời gian (mày, khóe miệng...)
         # nghịch đảo trường dời bằng ba vòng lặp
         ix,iy=dx.copy(),dy.copy()
         for _ in range(3): mx,my=((s.X-ix)*s.k).astype(np.float32),((s.Y-iy)*s.k).astype(np.float32); ix=cv2.remap(dx,mx,my,1,borderMode=cv2.BORDER_REPLICATE); iy=cv2.remap(dy,mx,my,1,borderMode=cv2.BORDER_REPLICATE)
