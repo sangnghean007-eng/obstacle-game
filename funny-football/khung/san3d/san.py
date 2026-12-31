@@ -40,7 +40,8 @@ class San:
         seg=lambda d,a,lo,hi:(abs(d+j)<w)&(a>=lo-.06)&(a<=hi+.06)
         V=seg(y,x,-34,34)|seg(y-105,x,-34,34)|seg(y-52.5,x,-34,34)|seg(abs(x)-34,y,0,105)
         for f in(y,105-y): V|=seg(f-16.5,x,-20.16,20.16)|seg(abs(x)-20.16,f,0,16.5)|seg(f-5.5,x,-9.16,9.16)|seg(abs(x)-9.16,f,0,5.5)|(np.hypot(x,f-11)<.16)|((abs(np.hypot(x,f-11)-9.15+j)<w)&(f>16.5))
-        V|=(abs(np.hypot(x,y-52.5)-9.15+j)<w); C[V]=(238,243,232); im[g]=C[g]
+        V|=(abs(np.hypot(x,y-52.5)-9.15+j)<w); nd=(np.floor(y/.35)%2>0); nx=(np.floor(x/.35)%2>0); V|=((abs(x-36+j)<w)&(y>44)&(y<59)&nd)|(((abs(y-44)<w)|(abs(y-59)<w))&(x>36)&(x<41)&nx)     # khu huấn luyện, nét đứt
+        C[V]=(238,243,232); im[g]=C[g]
         im=im.clip(0,255).astype('u1').copy(); q=np.random.default_rng(3)     # chùm cỏ có nét
         for _ in range(2600):
             a,b=q.uniform(-34,34),q.uniform(.4,60); p=s.diem((a,b,0))
