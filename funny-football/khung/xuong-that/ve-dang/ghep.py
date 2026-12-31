@@ -1,200 +1,173 @@
-import json,sys,numpy as np,cv2
-from PIL import Image
-D='/mnt/project-files/lampard-2010/gemini/dang-nguyen-nguoi/cat/'
-NEN=(196,192,190)  # BGR cua (190,192,196)
-P=180
-def doc(n):
-    a=np.array(Image.open(D+n+'.png').convert('RGBA'))
-    return cv2.copyMakeBorder(a,P,P,P,P,cv2.BORDER_CONSTANT,value=0)
-import sys as _s; _s.path.insert(0,'/tmp/kx/xuong-that')
-from khoac import va_lo_tu_to
-_doc0=doc
-def doc(n):
-    a=_doc0(n)
-    if not n.startswith('LP1'): return a
-    a=a[P:-P,P:-P]; c=a[...,[2,1,0,3]].copy(); va_lo_tu_to(n,c); a=c[...,[2,1,0,3]].copy()
-    x0,y0,x1,y1=dict(LP1_2=(90,300,270,660),LP1_3=(240,280,420,690)).get(n,(0,0,0,0)); r=a[y0:y1,x0:x1]; v=r[...,:3].astype(int)
-    m=(np.ptp(v,axis=-1)<40)&(v.mean(-1)>110)&(v.mean(-1)<215)&(r[...,3]>200)
-    nb,l,st,_=cv2.connectedComponentsWithStats(m.astype(np.uint8)); m=np.isin(l,[i for i in range(1,nb) if st[i,4]>250])
-    r[m,:3]=240; r[m,3]=255
-    return cv2.copyMakeBorder(a,P,P,P,P,cv2.BORDER_CONSTANT,value=0)
-def mask(a,pts):
-    m=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(m,[np.int32(pts)+P],255); return m>0
-def cat(a,pts): o=a.copy(); o[~mask(a,pts)]=0; return o
-def xoa(a,pts): o=a.copy(); o[mask(a,pts)]=0; return o
-def bien(a,s0,s1,d0,d1,size):
-    s0,s1,d0,d1=[np.array(v,float)+P for v in (s0,s1,d0,d1)]
-    u,v=s1-s0,d1-d0; k=np.linalg.norm(v)/np.linalg.norm(u); g=np.arctan2(v[1],v[0])-np.arctan2(u[1],u[0])
-    A=k*np.array([[np.cos(g),-np.sin(g)],[np.sin(g),np.cos(g)]]); M=np.column_stack([A,d0-A@s0])
-    return cv2.warpAffine(a,M,(size[1],size[0]),flags=cv2.INTER_LINEAR)
-def quay(a,tam,goc,size):
-    s0=np.array(tam,float); e=s0+(100,0); g=np.deg2rad(goc); return bien(a,s0,e,s0,s0+100*np.array([np.cos(g),np.sin(g)]),size)
-def chong(*ls):
-    O=np.zeros_like(ls[0],np.float32)
-    for l in ls:
-        al=l[...,3:]/255.; O[...,:3]=O[...,:3]*(1-al)+l[...,:3]*al; O[...,3:]=O[...,3:]+al*255*(1-O[...,3:]/255)
-    return O.clip(0,255).astype(np.uint8)
-def luu(ten,a):
-    n,l,st,_=cv2.connectedComponentsWithStats((a[...,3]>40).astype(np.uint8)); lon=1+st[1:,4].argmax(); a=a.copy(); a[cv2.dilate((l==lon).astype(np.uint8),np.ones((3,3),np.uint8))==0]=0
-    ys,xs=np.nonzero(a[...,3]>40); a=a[ys.min():ys.max()+1,xs.min():xs.max()+1]
-    Image.fromarray(a[...,[0,1,2,3]]).save(f'f/{ten}.png')
-    s=min(1,672/a.shape[0]); a=cv2.resize(a,None,fx=s,fy=s,interpolation=cv2.INTER_AREA)
-    H,W=[(v+56+15)//16*16 for v in a.shape[:2]]; o=np.full((H,W,3),(196,192,190),np.float32)
-    y,x=(H-a.shape[0])//2,(W-a.shape[1])//2; al=a[...,3:]/255.; o[y:y+a.shape[0],x:x+a.shape[1]]=o[y:y+a.shape[0],x:x+a.shape[1]]*(1-al)+a[...,:3]*al
-    Image.fromarray(o.astype(np.uint8)).save(f'a/{ten}.png')
-# ---- Neuer: chan phai (xa) dung tu chan trai cua NY2_1
-def soc(a,pts,hg):
-    for d in (9,17):
-        cv2.polylines(a,[np.int32([(x+hg*d,y) for x,y in pts])+P],False,(52,62,48,255),3,cv2.LINE_AA)
-    return a
-b=doc('NY2_1'); S=b.shape
-b=soc(b,[(246,400),(248,450),(250,508)],1); b=soc(b,[(396,412),(392,450),(381,492)],-1)
-luu('n-010',b)
-gan=[(250,512),(325,510),(322,575),(328,600),(338,690),(346,745),(346,800),(272,800),(274,745),(284,720),(272,620),(258,560)]
-chanxa=[(326,512),(400,505),(380,640),(350,660),(322,660),(322,575),(325,520)]
-nen=xoa(b,chanxa); than=xoa(nen,gan); trai=cat(b,gan)
-chan=cat(b,[(250,517),(325,517),(322,575),(328,600),(338,690),(346,745),(346,800),(272,800),(274,745),(284,720),(272,620),(258,560)])
-da=np.median(chan[mask(chan,[(280,528),(300,528),(300,540),(280,540)])][:,:3],0)
-def diem(p,s0,s1,d0,d1):
-    u,v=np.subtract(s1,s0),np.subtract(d1,d0); z=complex(*np.subtract(p,s0))*complex(*v)/complex(*u); return (d0[0]+z.real,d0[1]+z.imag)
-def noi(a,T):
-    q=np.int32([(332,488),(384,484),T((322,540)),T((264,540))])+P
-    cv2.fillPoly(a,[q],tuple(int(v) for v in da)+(255,),cv2.LINE_AA)
-    for i,j in ((1,2),(3,0)): cv2.line(a,tuple(int(v) for v in q[i]),tuple(int(v) for v in q[j]),(30,44,26,255),4,cv2.LINE_AA)
-    return a
-r=524+P
-for y in range(466+P,r): 
-    d=int((r-y)*.06); chan[y,256+P:332+P]=np.roll(chan[r,256+P:332+P],d,0)
-BEN={}
-CHAN_N=chan.copy()
-def noi_chan(goi,giay):
-    x=bien(CHAN_N,(292,490),(310,768),(352,478),giay,CHAN_N.shape); x[...,:3]=(x[...,:3]*.93).astype(np.uint8); return x
-for ten,goi,giay in [('n000',(360,600),(392,742)),('n008',(318,590),(258,722)),('n015',(300,585),(222,696)),('n030',(385,600),(432,752))]:
-    xa=bien(chan,(292,490),(310,768),(352,478),giay,S)
-    xa[...,:3]=(xa[...,:3]*.93).astype(np.uint8)
-    xa=xoa(xa,[(374,380),(520,380),(520,498),(386,492)])
-    than2=xoa(than,[(326,505),(350,508),(366,501),(382,490),(420,470),(428,700),(350,700),(330,600),(322,540)])
-    cv2.polylines(than2,[np.int32([(328,503),(350,505),(366,499),(381,488)])+P],False,(30,44,14,255),5,cv2.LINE_AA)
-    BEN[ten]=(xa,than2,trai)
-    luu(ten,chong(xa,than2,trai))
-# ---- Neuer -0.30: tay trai NY1_2 ha xuong
-b=doc('NY1_2'); S=b.shape
-tay=[(-5,180),(100,150),(196,138),(212,205),(100,240),(30,280),(-5,280)]
-luu('n-030',chong(quay(cat(b,tay),(198,142),-24,S),xoa(b,tay)))
-# ---- Lampard -0.05: LY1_1, chan gan gap ra sau, chan xa tru
-b=doc('LY1_1'); S=b.shape
-cg=[(290,522),(356,530),(348,600),(352,660),(392,688),(388,712),(278,704),(280,660),(292,600)]   # cang+giay chan truoc
-cx=[(0,566),(55,560),(155,522),(190,578),(75,612),(60,674),(0,678)]                              # cang+giay chan sau
-dui=[(176,436),(250,488),(234,540),(218,578),(174,566),(168,520),(174,480)]                    # dui xa
-than=xoa(xoa(xoa(b,cg),cx),dui)
-duix=quay(cat(b,dui),(215,430),-30,S)
-tru=bien(cat(b,cg),(325,528),(322,690),(255,552),(238,708),S); tru[...,:3]=(tru[...,:3]*.94).astype(np.uint8)
-gap=bien(cat(b,cx),(170,552),(30,620),(330,505),(185,558),S)
-BENG=(tru,duix,than,gap)
-luu('l005',chong(tru,duix,than,gap))
-# ---- Lampard -0.20: than LY1_2 + chan LP1_3 (chan xa vuon toi)
-a=doc('LY1_2'); b=doc('LP1_3'); S=b.shape
-m=mask(b,[(338,500),(420,500),(418,552),(338,552)]); da=(b[...,0].astype(int)>b[...,2].astype(int)+40)
-b=b.copy(); xam=(np.ptp(b[...,:3].astype(int),axis=-1)<45)&(b[...,:3].mean(-1)>90); q=mask(b,[(265,540),(340,540),(330,695),(270,695)])&xam&(b[...,3]>0); b[q,:3]=238; b[m&~da&(b[...,3]>0),:3]=np.median(b[mask(b,[(270,600),(290,600),(290,660),(270,660)])][:,:3],0)
-chan=cat(b,[(240,503),(425,503),(490,640),(520,720),(565,875),(665,875),(665,980),(30,980),(30,780),(230,700),(250,660)])
-truoc=[(392,530),(425,520),(490,635),(510,705),(565,875),(665,875),(665,975),(500,975),(455,820),(432,740),(385,690),(368,655)]
-chan=chong(quay(cat(chan,truoc),(380,540),-9,S),xoa(chan,truoc))
-tren=cat(a,[(0,0),(385,0),(385,365),(290,372),(288,398),(240,398),(232,378),(140,378),(0,378)])
-T=np.zeros_like(b); T[:tren.shape[0],:tren.shape[1]]=tren[:T.shape[0],:T.shape[1]]
-luu('l020',chong(bien(chan,(262,508),(414,508),(148,372),(266,374),S),T))
-# ---- Lampard +0.33: LY2_4, chan sut nhac nhe
-b=doc('LY2_4'); S=b.shape
-tr=[(236,392),(300,385),(325,430),(358,470),(366,530),(366,630),(438,650),(435,692),(322,694),(305,560),(300,500),(250,470),(228,430)]
-o33=chong(xoa(b,tr),quay(cat(b,tr),(245,405),-9,S)); luu('l033',o33)
-b=doc('NY1_1'); luu('n-055',soc(b,[(92,348),(90,395),(88,436)],1))
-b=doc('NY1_3'); luu('n-013',soc(b,[(248,348),(252,400),(262,455)],1))
-b=doc('LP1_3')
-def bang(a,pts):
-    q=np.int32(pts)+P; m=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(m,[q],255); m=(m>0)&(a[...,3]>60)
-    toi=a[...,:3].astype(int).sum(-1)<170; a[m&~toi,:3]=(236,203,52)
-    for i,j in ((0,1),(3,2)):
-        l=np.zeros_like(m,np.uint8); cv2.line(l,tuple(int(v) for v in q[i]),tuple(int(v) for v in q[j]),255,4,cv2.LINE_AA); a[(l>0)&m,:3]=(28,52,128)
-    c=q.mean(0).astype(int); cv2.putText(a,'C',(int(c[0])-7,int(c[1])+7),cv2.FONT_HERSHEY_SIMPLEX,.7,(28,40,90,255),2,cv2.LINE_AA)
-    return a
-luu('l013',bang(doc('LP1_3'),[(183,262),(222,241),(245,299),(204,318)]))
-for n in ('LY2_4',):
-    luu('l042',bang(doc(n),[(117,196),(146,232),(127,245),(100,208)]))
-b=doc('LP1_2')
-h=xoa(b,[(226,388),(305,378),(305,468),(212,468),(214,430)])
-luu('l025',h)
-
-# ---- N2: tay trai ha dan, than nghieng ; N1: co dau bang nhau
-def dau(a,k,y0,cx):
-    # phong/thu phan tren co ao (y<y0) quanh diem co (cx,y0)
-    hop=[(cx-62,-60),(cx+90,-60),(cx+90,y0+16),(cx+22,y0+16),(cx+8,y0),(cx-62,y0)]; top=cat(a,hop); rest=xoa(a,[(cx-62,-60),(cx+90,-60),(cx+90,y0+13),(cx+24,y0+13),(cx+10,y0-3),(cx-62,y0-3)])
-    M=np.float32([[k,0,(cx+P)*(1-k)],[0,k,(y0+P)*(1-k)]]); top=cv2.warpAffine(top,M,(a.shape[1],a.shape[0]),flags=cv2.INTER_LINEAR)
-    return chong(rest,top)
-TAY=[(-20,150),(108,150),(214,165),(246,168),(232,196),(226,224),(110,232),(-20,240)]
-def neuer(ten,xa,than,trai,ha,khuyu,nghieng,k=.725):
-    S=than.shape; goc=chong(than,trai)
-    arm=cat(goc,TAY); body=xoa(goc,TAY)
-    if khuyu:
-        ng=cat(arm,[(-20,140),(122,150),(122,250),(-20,250)]); tr=xoa(arm,[(-20,140),(118,150),(118,250),(-20,250)])
-        arm=chong(quay(ng,(122,205),-khuyu,S),tr)
-    arm=quay(arm,(238,178),-ha,S) if ha else arm
-    o=chong(arm,body)
-    o=dau(o,k,152,378)
-    al=(o[...,3]>128).astype(np.uint8); kv=np.zeros_like(al); kv[135+P:215+P,185+P:300+P]=1
-    moi=(cv2.morphologyEx(al,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(41,41)))>0)&(al==0)&(kv>0)
-    o[moi,:3]=np.median(o[mask(o,[(285,190),(300,190),(300,210),(285,210)])][:,:3],0); o[moi,3]=255
-    if nghieng:
-        tren=o.copy(); tren[402+P:]=0; duoi=o.copy(); duoi[:392+P]=0
-        o=chong(xa,duoi,quay(tren,(320,400),-nghieng,S))
-    else: o=chong(xa,o)
-    luu(ten,o)
-rong=np.zeros_like(doc('NY2_1'))
-b=soc(doc('NY2_1'),[(246,400),(248,450),(250,508)],1); b=soc(b,[(396,412),(392,450),(381,492)],-1)
-neuer('n-010',rong,b,rong,0,0,0)
-for ten,ha,kh,ng in [('n000',0,0,4),('n008',15,0,3),('n015',30,0,2),('n022',42,8,1),('n026',50,12,0),('n030',55,15,0)]:
-    xa,than2,trai=BEN['n015' if ten=='n022' else ('n030' if ten=='n026' else ten)]
-    if ten=='n026':
-        x_=noi_chan((345,595),(335,732)); xa=xoa(x_,[(374,380),(520,380),(520,498),(386,492)])
-    neuer(ten,xa,than2,trai,ha,kh,ng)
-
-b=doc('NY1_2'); b=soc(b,[(259,362),(253,400),(249,442)],1); b=soc(b,[(380,362),(420,405),(462,455)],-1)
-o=chong(quay(cat(b,tay),(198,142),-24,b.shape),xoa(b,tay))
-luu('n-030',dau(o,1.074,78,360))
-# ---- G: than tren tay ngang suon (LP1_2 khong tay xa) + chan G
-tru,duix,than,gap=BENG
-h=doc('LP1_2'); h=xoa(h,[(226,388),(305,378),(305,468),(212,468),(214,430)])
-tren=cat(h,[(-20,-20),(440,-20),(440,455),(212,470),(208,505),(150,505),(140,466),(40,455),(-20,455)])
-T=np.zeros_like(than); hh,ww=min(T.shape[0],tren.shape[0]),min(T.shape[1],tren.shape[1])
-up=bien(tren,(55,458),(206,471),(186,362),(308,377),than.shape)
-quan=xoa(than,[(-50,-50),(500,-50),(500,362),(300,372),(190,358),(-50,358)]); quan=xoa(quan,[(300,250),(500,250),(500,400),(300,400)])
-goi=np.zeros_like(than); q=np.int32([(230,520),(274,528),(268,575),(234,570)])+P
-cv2.fillPoly(goi,[q],(236,178,140,255),cv2.LINE_AA)
-for i,j in ((1,2),(3,0)): cv2.line(goi,tuple(map(int,q[i])),tuple(map(int,q[j])),(25,25,35,255),4,cv2.LINE_AA)
-luu('l005',chong(goi,tru,duix,quan,up,gap))
-# ---- F: va phang cho ho giua quan
-a=np.array(Image.open('f/l020.png'))
-q=np.int32([(240,371),(298,373),(284,420),(270,492),(250,492),(248,420)]); m=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(m,[q],255)
-v=a[...,:3].astype(int); xanh=(v[...,2]>v[...,0]+50)&(a[...,3]>240); mau=np.median(a[xanh&(m>0)][:,:3],0)
-yy=np.arange(a.shape[0])[:,None]; sua=(m>0)&((a[...,3]<250)|((v[...,0]>v[...,2]+30)&(yy>392))); sua=cv2.dilate(sua.astype(np.uint8),np.ones((3,3),np.uint8))>0; a[sua,:3]=mau; a[sua,3]=255
-Image.fromarray(a).save('f/l020.png')
-a=np.array(Image.open('f/l005.png'))
-def da(pts,mau,vien=()):
-    cv2.fillPoly(a,[np.int32(pts)],mau+(255,),cv2.LINE_AA)
-    if vien: cv2.polylines(a,[np.int32(vien)],False,(22,26,36,255),4,cv2.LINE_AA)
-skin=(248,184,146); blue=tuple(int(v) for v in np.median(a[420:440,90:110,:3].reshape(-1,3),0))
-a[505:560,0:18]=0
-da([(166,474),(188,484),(204,500),(204,514),(196,526),(183,524),(176,500)],skin,[(183,524),(194,526)])
-da([(30,436),(52,444),(46,458),(34,452)],blue,[(31,438),(36,456)])
-da([(30,357),(64,360),(66,368),(31,366)],blue)
-Image.fromarray(a).save('f/l005.png')
-a=np.array(Image.open('f/l020.png'))
-blue=tuple(int(v) for v in np.median(a[420:450,285:300,:3].reshape(-1,3),0))
-m=np.zeros(a.shape[:2],np.uint8); cv2.fillPoly(m,[np.int32([(244,370),(272,372),(274,396),(246,396)])],255); a[m>0]=blue+(255,)
-cv2.line(a,(245,371),(270,375),(20,30,55,255),4,cv2.LINE_AA)
-cv2.line(a,(268,396),(252,488),(24,44,90,255),3,cv2.LINE_AA)
-Image.fromarray(a).save('f/l020.png')
-a=np.array(Image.open('f/l025.png'))
-cv2.polylines(a,[np.int32([(224,378),(212,408),(206,440),(206,468)])],False,(16,22,40,255),5,cv2.LINE_AA)
-Image.fromarray(a).save('f/l025.png')
-
-b=doc('NY1_2'); b=soc(b,[(259,362),(253,400),(249,442)],1); b=soc(b,[(380,362),(420,405),(462,455)],-1)
-luu('n-021',dau(chong(quay(cat(b,tay),(198,142),-10,b.shape),xoa(b,tay)),1.074,78,360))
+import sys,json,subprocess,pickle,numpy as np,cv2
+sys.path.insert(0,'.'); sys.path.insert(0,'/mnt/project-files/bo-khung/duyet')
+import khoac as K
+from tu_soi import Ghi
+I=K.I; N=pickle.load(open('full/N.pkl','rb'))
+def P(s): return np.array([tuple(map(float,v.split(','))) for v in s.split()])
+def crop_s(k):
+    h,w=N[k][0].shape[:2]; return min(600/h,600/w)
+def pan(k,s): return (P(s)-(10,20))/crop_s(k)
+def sheet(k,s): return P(s)-N[k][2]
+# duoi: gau(2) | X goi co mui | G goi co mui
+L={ 'n0':'80,312 196,318|127,438 55,545 68,602|176,425 208,540 240,548',
+ 'n2':'142,325 268,316|188,450 150,525 148,598|265,450 265,575 285,600',
+ 'n3':'185,320 310,310|198,440 245,450 245,505|270,450 270,575 275,600',
+ 'n4':'182,320 312,318|200,435 208,560 202,592|272,445 262,585 268,605',
+ 'n5':'200,322 325,325|246,445 258,535 250,585|325,455 340,575 362,595',
+ 'n6':'190,322 313,325|242,450 258,540 255,590|325,455 345,575 368,598',
+ 'n7':'238,322 365,318|292,440 312,550 312,600|385,440 415,565 445,598',
+ 'n8':'230,315 355,315|295,440 298,580 300,600|375,440 375,560 410,590',
+ 'n9':'238,315 352,308|290,440 315,578 322,602|385,430 390,550 430,595',
+ 'n10':'235,315 360,308|298,450 312,578 312,600|400,430 375,555 415,590',
+ 'n11':'232,315 352,308|290,445 298,578 300,600|388,440 385,555 430,585',
+ 'n12':'235,315 352,305|295,440 315,575 320,600|385,420 330,500 350,558',
+ 'n13':'235,318 362,310|292,440 312,578 312,602|362,412 325,480 345,530',
+ 'n14':'230,315 358,308|290,440 298,575 300,600|340,400 270,490 258,500',
+ 'l0':'212,318 310,332|190,465 70,485 45,535|350,430 355,565 415,580',
+ 'l2':'158,312 250,325|180,455 65,478 35,525|250,445 205,570 275,600',
+ 'l3':'118,315 215,325|180,455 55,495 35,545|188,455 140,565 195,598',
+ 'l4':'52,315 145,325|185,435 100,510 130,575|115,445 45,550 80,600',
+ 'l5':'130,315 240,318|280,410 190,525 225,572|135,455 40,555 75,600',
+ 'l7':'175,335 275,338|335,450 365,575 425,585|185,475 60,530 55,595',
+ 'l13':'150,320 250,300|270,450 205,570 260,600|335,380 425,465 470,455',
+ 'l14':'150,320 250,298|270,450 205,575 260,600|345,365 435,445 490,425'}
+D={}
+for k,v in L.items():
+    g,x,y=v.split('|'); D[k]=(pan(k,g),pan(k,x),pan(k,y))
+for k,(g,x,y) in {'l8':('132,393 188,397','205,455 232,505 258,505','135,465 80,492 70,522'),
+ 'l9':('232,390 325,385','330,540 315,630 362,655','268,520 130,530 100,570'),
+ 'l10':('622,392 718,385','712,535 702,630 750,655','678,510 600,565 590,590'),
+ 'l11':('905,385 952,388','945,465 938,515 965,528','975,440 962,500 988,515'),
+ 'l12':('1155,390 1200,395','1208,455 1198,512 1225,525','1232,430 1280,485 1305,478')}.items():
+    D[k]=(sheet(k,g),sheet(k,x),sheet(k,y))
+# tren: dau co Tvai Tkhuyu Ttay Pvai Pkhuyu Ptay
+TT=['dau','co','Tvai','Tkhuyu','Ttay','Pvai','Pkhuyu','Ptay']
+U={'n3':(3,pan('n3','260,75 250,115 160,165 110,205 35,270 320,185 360,270 390,340')),
+ 'n9':(9,pan('n9','335,70 325,115 220,145 140,145 45,130 385,200 430,275 470,335')),
+ 'n4':(4,pan('n4','295,65 280,115 170,160 100,200 40,235 340,190 375,290 405,350')),
+ 'l2':(2,pan('l2','280,75 260,140 275,160 290,250 345,280 170,180 140,230 135,300')),
+ 'l11':(11,sheet('l11','945,280 925,310 945,325 970,345 1005,352 890,325 855,350 818,372')),
+ 'l13':(13,pan('l13','210,75 200,140 250,190 290,250 370,270 115,200 75,245 40,340'))}
+AI={'neuer':dict(pm=330.,h=(620,1220),v=24.,ten='Neuer',
+   duoi=['n0','n0','n2','n3','n4','n5','n6','n7','n8','n9','n10','n11','n12','n13','n14','n14','n14'],
+   tren=['n3']*4+['n9']*9+['n4']*4),
+ 'lampard':dict(pm=217.,h=(720,1220),v=8.,ten='Lampard',
+   duoi=['l2','l2','l2','l3','l4','l5','l7','l7','l8','l9','l10','l11','l12','l13','l14','l14','l14'],
+   tren=['l2']*4+['l11']*9+['l13']*4)}
+def chay(ai):
+    c=AI[ai]; pm=c['pm']; goc=K.MAY[ai][1]; may=K.May(goc,cao=K.MAY[ai][2],xa=6.,tieu=2200,W=520,H=900,dat=.53); g0=K.BONG*[1,1,0]+[0,0,.9]
+    P0,_=may.chieu(K.BONG[None],g0); s=pm/(may.f/6.)
+    def xuong(i):
+        f=K.CT+(i-11)/24*K.FPS; k=int(f); u=f-k; J=K.A[k]*(1-u)+K.A[k+1]*u
+        p,_=may.chieu(J,g0); return np.array(c['h'],float)+(p-P0[0])*s,J
+    def xa(i):   # co theo chieu sau
+        _,J=xuong(i); h=J[I['hong']]; q,_=may.chieu(np.array([h,h+[0,0,1.]]),g0); return np.linalg.norm(q[1]-q[0])*s
+    he={i:xa(i)/xa(11) for i in range(17)}
+    # moi to tranh mot co: khoang dinh dau -> gau ao
+    top=lambda k:np.nonzero((N[k][0][...,3]>128).any(1))[0][0]
+    than_=lambda k:D[k][0][:,1].mean()-D[k][0][:,0].mean()*0-top(k)
+    dai=lambda k:(lambda g,x,y:sum(np.linalg.norm(a-b) for h in [g.mean(0)] for a,b in ((x[0],h),(x[1],x[0]),(y[0],h),(y[1],y[0]))))(*D[k])
+    def dk(i):
+        J=xuong(i)[1]; return sum(np.linalg.norm(J[I[a]]-J[I[b]]) for a,b in (('Thang','Tgoi'),('Tgoi','Tco'),('Phang','Pgoi'),('Pgoi','Pco')))
+    ref='neuer-que-5-8' if ai=='neuer' else 'lampard-que-8-12'
+    ks=[(i,k) for i,k in enumerate(c['duoi']) if N[k][1]==ref]
+    rr=pm*np.median([dk(i) for i,k in ks])/np.median([dai(k) for i,k in ks])
+    H=rr*np.median([than_(k) for i,k in ks])
+    S_={}
+    for k in set(c['duoi'])|set(c['tren']): S_.setdefault(N[k][1],[]).append(k)
+    R={f:H/np.median([than_(k) for k in v]) for f,v in S_.items()}
+    print(ai,'co',{f:round(float(v),3) for f,v in R.items()})
+    T_=lambda Q: np.arctan2(*(Q[I['co']]-Q[I['hong']])[::-1])
+    S3,_=xuong(3); S11,_=xuong(11)
+    g=Ghi(24,1080,1920); frames=[]; over=[]; full=[]
+    import os; os.makedirs(f'full/{ai}',exist_ok=True)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','24','-i','-','-c:v','libx264','-crf','17','-pix_fmt','yuv420p',f'full/{ai}.mp4'],stdin=subprocess.PIPE)
+    lech=[]
+    for i in range(17):
+        k=c['duoi'][i]; S,J=xuong(i); im=N[k][0]; G_,X_,Gp=D[k]; r=R[N[k][1]]*he[i]; h=G_.mean(0); sc=1/R[N[k][1]]*1.3
+        if 1<=i<=6: o=S3[I['Pmui']]-Gp[2]*r
+        elif i>=9: o=S11[I['Tmui']]-X_[2]*r
+        else: o=S[I['hong']]-h*r
+        # phan duoi: bo moi thu tren gau ao
+        lo=im.copy(); Y,Xx=np.mgrid[0:lo.shape[0],0:lo.shape[1]]
+        tl=(Xx-G_[:,0].mean())/((G_[1,0]-G_[0,0])/2); D_=10 if ai=='neuer' else 4
+        lo[...,3][Y<G_[0,1]+(Xx-G_[0,0])*(G_[1,1]-G_[0,1])/(G_[1,0]-G_[0,0])+(D_*np.clip(1-tl**2,0,None)-3)*sc]=0
+        if k in ('l2','l3'): lo[...,3][(Xx<G_[0,0]-3*sc)&(Y<G_[0,1]+28*sc)]=0
+        _,l_,st_,_=cv2.connectedComponentsWithStats((lo[...,3]>40).astype('u1'),8); lo[...,3][l_!=1+st_[1:,4].argmax()]=0
+        if ai=='lampard' and i==6:   # uon cang chan truoc ve sat thang dung 18 do
+            Y,Xx=np.mgrid[0:lo.shape[0],0:lo.shape[1]]; kn=X_[0]; mk=(Y>kn[1]-3*sc)&(Xx>(X_[0][0]+Gp[0][0])/2)
+            Mr=cv2.getRotationMatrix2D((float(kn[0]),float(kn[1])),-18,1.)
+            front=lo.copy(); front[~mk]=0; lo=lo.copy(); lo[...,3][mk&(Y>kn[1]+12*sc)]=0
+            front=cv2.warpAffine(front,Mr,(lo.shape[1],lo.shape[0])); af=front[...,3:]/255.
+            lo=np.dstack([front[...,:3]*af+lo[...,:3]*(1-af),np.maximum(front[...,3],lo[...,3])]).astype('u1')
+            X_=np.array([X_[0],Mr[:,:2]@X_[1]+Mr[:,2],Mr[:,:2]@X_[2]+Mr[:,2]])
+        # phan tren
+        ku=c['tren'][i]; fr,tren=U[ku]; up=N[ku][0].copy(); h4=D[ku][0]; ru=R[N[ku][1]]*he[i]
+        Y,Xx=np.mgrid[0:up.shape[0],0:up.shape[1]]; yg=h4[0,1]+(Xx-h4[0,0])*(h4[1,1]-h4[0,1])/(h4[1,0]-h4[0,0])
+        su=1/R[N[ku][1]]*1.3
+        wl,wr=(32,38) if ai=='neuer' else (10,10)
+        tu=(Xx-h4[:,0].mean())/((h4[1,0]-h4[0,0])/2); D_=10 if ai=='neuer' else 4
+        up[...,3][(Y>yg+(D_*np.clip(1-tu**2,0,None)+2)*su)&(Xx>h4[0,0]-wl*su)&(Xx<h4[1,0]+wr*su)]=0
+        _,l_,st_,_=cv2.connectedComponentsWithStats((up[...,3]>40).astype('u1'),8); up[...,3][l_!=1+st_[1:,4].argmax()]=0
+        hs=h*r+o
+        d_=tren[1]-h4.mean(0); a=T_(S)-np.arctan2(d_[1],d_[0])+np.radians(8 if ai=='lampard' else 0)
+        a=(a+np.pi)%(2*np.pi)-np.pi; c_,s_=np.cos(a),np.sin(a); Ro=np.array([[c_,-s_],[s_,c_]])
+        M=np.hstack([Ro*ru,(hs-Ro@h4.mean(0)*ru)[:,None]]).astype(np.float32)
+        lw=cv2.warpAffine(lo.astype(np.float32),np.float32([[r,0,o[0]],[0,r,o[1]]]),(1080,1920),flags=cv2.INTER_LINEAR)
+        uw=cv2.warpAffine(up.astype(np.float32),M,(1080,1920),flags=cv2.INTER_LINEAR)
+        planted=1<=i<=6 or i>=9
+        ay=max((Gp if i<9 else X_)[1,1]*r+o[1],0); k_=(S[I['hong']][0]-hs[0])/max(ay-hs[1],1.) if planted else 0.
+        dx=0.
+        if planted:
+            Yy,Xs=np.mgrid[0:1920,0:1080].astype(np.float32); lw=cv2.remap(lw,(Xs-k_*np.clip(ay-Yy,0,None)).astype(np.float32),Yy,cv2.INTER_LINEAR)
+            dx=k_*max(ay-(M[:,:2]@h4.mean(0)+M[:,2])[1],0); uw=cv2.warpAffine(uw,np.float32([[1,0,dx],[0,1,0]]),(1080,1920))
+        e0,e1=[M[:,:2]@q+M[:,2]+(dx,0) for q in h4]
+        Xs=np.arange(1080,dtype=np.float32)[None,:]; Yy=np.arange(1920,dtype=np.float32)[:,None]
+        yl=e0[1]+(Xs-e0[0])*(e1[1]-e0[1])/(e1[0]-e0[0])
+        lw[...,3][(Yy<yl-7)&(uw[...,3]<200)]=0
+        # lop nguoi RGBA
+        au=uw[...,3:]/255; al=lw[...,3:]/255; A_=au+al*(1-au); C=(uw[...,:3]*au+lw[...,:3]*al*(1-au))/np.maximum(A_,1e-6)
+        ng=np.dstack([C,A_*255]).clip(0,255).astype('u1')
+        ua=uw[...,3]>128; pts=[]
+        for cx in range(int(e0[0])+(5 if ku=='l2' else -6),int(e1[0])+3):
+            yy=int(e0[1]+(cx-e0[0])*(e1[1]-e0[1])/(e1[0]-e0[0])); col=np.nonzero(ua[yy-18:yy+14,cx])[0]
+            if len(col): pts.append((cx,yy-18+col.max()))
+        ys_=np.array([q[1] for q in pts]); ys_=[np.median(ys_[max(j-7,0):j+8]) for j in range(len(ys_))]
+        (None and cv2.polylines(ng,[np.int32([(q[0],y_) for q,y_ in zip(pts,ys_)])],False,(60,36,24,255),2,cv2.LINE_AA))
+        # va khe nho o cho noi ao - quan
+        band=np.zeros(ng.shape[:2],'u1'); dv=(e1-e0)/np.linalg.norm(e1-e0)
+        cv2.line(band,tuple((e0+dv*(30 if ku=='l2' else -14)).astype(int)),tuple((e1+dv*14).astype(int)),255,44)
+        am=(ng[...,3]>110).astype('u1')*255; cl=cv2.morphologyEx(am,cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(19,19)))
+        new=((cl>0)&(ng[...,3]<200)&(band>0)).astype('u1')*255
+        src=ng[...,:3].copy(); src[ng[...,3]<200]=ng[...,:3][ng[...,3]<200]
+        fill=cv2.inpaint(src,(((ng[...,3]<250)&((new>0)|(band>0)))).astype('u1')*255,5,cv2.INPAINT_NS)
+        ng[new>0,:3]=fill[new>0]; ng[new>0,3]=255
+        cv2.imwrite(f'full/{ai}/k{i:02d}.png',ng)
+        O=np.zeros((1920,1080,3),np.float32); O[:]=(62,128,66); O[:600]=(60,40,32)
+        if ai=='lampard': cv2.line(O,(0,1220),(1080,1220),(230,230,230),4)
+        K.bong(O,ai,(i-11)/24,c['h'],pm,v=c['v'])
+        al=ng[...,3:]/255.; O=O*(1-al)+ng[...,:3]*al
+        u=O.clip(0,255).astype('u1'); p.stdin.write(u.tobytes())
+        day=lambda q:q+np.array([k_*max(ay-q[1],0),0])
+        Q={'Thang':hs,'Phang':hs,'Tgoi':X_[0]*r+o,'Tco':X_[1]*r+o,'Tmui':X_[2]*r+o,'Pgoi':Gp[0]*r+o,'Pco':Gp[1]*r+o,'Pmui':Gp[2]*r+o}
+        Q={a_:day(v) for a_,v in Q.items()}
+        for j,nm in enumerate(TT):
+            if nm in K.TEN: Q[nm]=M[:,:2]@tren[j]+M[:,2]+(dx,0)
+        hs=Q['Thang']
+        g.nguoi(0,c['ten'],Q,pm=pm*he[i],tranh=f'khung{i}'); cq,Rb=K.LASTB; g.bong(0,cq,Rb)
+        if i==11: g.cham(0,c['ten'],'P')
+        le=[np.linalg.norm((Q[a_]-hs)-(S[I[a_]]-S[I['hong']]))/(pm*he[i]) for a_ in ('Tgoi','Tco','Pgoi','Pco')]
+        lh=np.linalg.norm(hs-S[I['hong']])/(pm*he[i])
+        lech.append((i,lh,le)); print(i,k,'hong',round(float(lh),2),'goiT coT goiP coP',' '.join(f'{v:.2f}' for v in le))
+        e=u.copy()
+        for a_,b_ in K.XUONG:
+            nm=K.TEN[b_]; col=(255,120,0) if nm[0]=='T' else (0,0,255) if nm[0]=='P' else (0,0,0)
+            cv2.line(e,tuple(S[a_].astype(int)),tuple(S[b_].astype(int)),col,3,cv2.LINE_AA)
+        x0=c['h'][0]-600; 
+        frames.append(u[480:1330,max(x0,0):max(x0,0)+860]); over.append(e[480:1330,max(x0,0):max(x0,0)+860])
+    p.stdin.close(); p.wait()
+    luoi=lambda F:np.vstack([np.hstack(F[a:a+6]+[np.zeros_like(F[0])]*(6-len(F[a:a+6]))) for a in range(0,17,6)])
+    cv2.imwrite(f'full/{ai}-to.jpg',luoi(frames)); cv2.imwrite(f'full/{ai}-que.jpg',luoi(over))
+    g.luu(f'full/{ai}.json'); j=json.load(open(f'full/{ai}.json')); j['may_dung']=1; json.dump(j,open(f'full/{ai}.json','w'))
+    print(subprocess.run(['../v/bin/python','/mnt/project-files/bo-khung/duyet/tu_soi.py','soi',f'full/{ai}.json',f'full/{ai}.mp4'],capture_output=True,text=True).stdout[:2500])
+for ai in sys.argv[1:]: chay(ai)
