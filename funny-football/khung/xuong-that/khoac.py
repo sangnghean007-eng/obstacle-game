@@ -15,6 +15,14 @@ A = A-np.array([A[CT, 0, 0], A[CT, 0, 1], np.percentile(A[:, [I['Tmui'], I['Pmui
 BONG = A[CT, I['Pmui']]*[1, 1, 0]+[0, -.1, 0]        # bóng ngay trước mũi giày lúc chạm
 XG = [(c, p) for p, c in XUONG]
 
+def lap_lo(im):
+    """sọc trắng trên quần bị tách nền thành lỗ hẹp nằm kín trong người: tô trắng lại"""
+    n, L, st, _ = cv2.connectedComponentsWithStats((im[..., 3] < 128).astype('u1'), connectivity=4)
+    for i in range(1, n):
+        x, y, w, h, dt = st[i]
+        if x > 0 and y > 0 and x+w < im.shape[1] and y+h < im.shape[0] and dt > 15 and cv2.distanceTransform(np.pad((L[y:y+h, x:x+w] == i).astype('u1'), 1), cv2.DIST_L2, 3).max() <= 11:   # lỗ hẹp kiểu sọc
+            m = cv2.dilate((L == i).astype('u1'), np.ones((3, 3), 'u1')) > 0; m &= im[..., 3] < 250; im[m] = (245, 245, 245, 255)
+
 class Nguoi:
     def __init__(s, ai):
         s.tt, s.goc, s.cao = MAY[ai]; s.K = [int(np.clip(CT+round(t*FPS), 0, len(A)-1)) for t in NHIP]
@@ -23,7 +31,7 @@ class Nguoi:
         for i, k in enumerate(s.K):
             n = f'{s.tt}{1+i//3}_{1+i%3}'; im = cv2.imread(f'{DIR}/{n}.png', -1)
             assert im is not None, n
-            y, x = np.nonzero(im[..., 3] > 128); im = im[y.min():y.max()+1, x.min():x.max()+1].copy()
+            lap_lo(im); y, x = np.nonzero(im[..., 3] > 128); im = im[y.min():y.max()+1, x.min():x.max()+1].copy()
             K_ = {a_: np.array(v) for a_, v in KH[n].items()}
             J = np.zeros((len(TEN), 2)); hong = (K_['hX']+K_['hG'])/2
             for a_, b_ in dict(co='N', dau='D', Tvai='sX', Tkhuyu='eX', Ttay='wX', Pvai='sG', Pkhuyu='eG', Ptay='wG', Thang='hX', Tgoi='kX', Tco='aX', Tmui='tX', Phang='hG', Pgoi='kG', Pco='aG', Pmui='tG').items(): J[I[a_]] = K_[b_]
@@ -40,6 +48,18 @@ class Nguoi:
             dich = np.median(np.concatenate([mau(t)[0][mau(t)[1]] for t in T[:3]]), axis=0)
             for t in T[3:]:
                 h, m = mau(t); h = h.astype(float); h[m] += dich-np.median(h[m], axis=0); t['im'][..., :3] = cv2.cvtColor(h.clip(0, 255).astype('u1'), cv2.COLOR_HSV2BGR)
+        if s.tt == 'DG':
+            def giay(t):
+                h = cv2.cvtColor(t['im'][..., :3], cv2.COLOR_BGR2HSV); m = (t['im'][..., 3] > 128) & ((h[..., 0] < 25) | (h[..., 0] > 170)) & (h[..., 1] > 150) & (h[..., 2] > 170); m[:int(.8*len(m))] = False; return h, m
+            G3 = [giay(t) for t in T]; dich = np.median(np.concatenate([h[m] for h, m in G3[:3]]).astype(float), axis=0)
+            for t, (h, m) in zip(T[3:], G3[3:]):
+                h = h.astype(float); d = dich-np.median(h[m], axis=0); h[..., 0][m] = (h[..., 0][m]+d[0]) % 180; h[m, 1:] += d[1:]; t['im'][..., :3] = cv2.cvtColor(h.clip(0, 255).astype('u1'), cv2.COLOR_HSV2BGR)
+        if s.tt == 'LP':
+            def xanh(t):
+                h = cv2.cvtColor(t['im'][..., :3], cv2.COLOR_BGR2HSV); m = (t['im'][..., 3] > 250) & (h[..., 0] > 95) & (h[..., 0] < 130) & (h[..., 1] > 120); return h, m
+            G3 = [xanh(t) for t in T]; dich = np.median(np.concatenate([h[m] for h, m in G3[3:]]).astype(float), axis=0)
+            for t, (h, m) in zip(T[:3], G3[:3]):
+                h = h.astype(float); h[m] += dich-np.median(h[m], axis=0); t['im'][..., :3] = cv2.cvtColor(h.clip(0, 255).astype('u1'), cv2.COLOR_HSV2BGR)
         s.T = T
 
 _C = {}
@@ -60,7 +80,7 @@ def _nan(T, dich, G=6, sig=.09):
 
 def ve(O, ai, t, bong_xy, pm, gioi_han=12., bong_do=True):
     N = lay(ai); f = float(np.clip(CT+t*FPS, 0, len(A)-1.001)); k = int(f); u = f-k; J3 = A[k]*(1-u)+A[k+1]*u
-    moc = np.array(N.K, float); xa_ = np.abs(moc-f); xa_[[i for i, t_ in enumerate(N.T) if t_['n'] == 'DG2_2']] = 1e9; j = int(xa_.argmin()); T = N.T[j]   # DG2_2 vẽ sai chân
+    moc = np.array(N.K, float); xa_ = np.abs(moc-f); j = int(xa_.argmin()); T = N.T[j]
     tam = J3[0].copy(); P, _ = N.may.chieu(J3, tam); P0 = T['P']   # dáng lúc này so với dáng đã vẽ
     dich = T['J'].copy(); lim = np.radians(gioi_han)
     for p, c in XUONG:                       # đi từ hông ra: mỗi xương xoay tối đa gioi_han độ quanh khớp cha
@@ -73,10 +93,31 @@ def ve(O, ai, t, bong_xy, pm, gioi_han=12., bong_do=True):
     goc_ = BONG*[1, 1, 0]+[0, 0, .9]; Q = np.stack([J3[I['Tmui']], J3[I['Pmui']], J3[0], BONG]); Pm, z = moi.chieu(Q, goc_); s = pm/(moi.f/6.)
     ra = lambda p: np.array(bong_xy, float)+(p-Pm[3])*s
     thap = ra(Pm[:2][Pm[:2, 1].argmax()]); hong = ra(Pm[2])
-    r = pm/T['pm']; neo = np.array([dich[I['hong']][0], max(dich[I['Tmui']][1], dich[I['Pmui']][1])])+le
-    M = np.float32([[r, 0, hong[0]-neo[0]*r], [0, r, thap[1]-neo[1]*r]])
-    if bong_do:
-        B = O.copy(); cv2.ellipse(B, (int(hong[0]), int(thap[1])), (int(.36*pm), int(.08*pm)), 0, 0, 360, (20, 45, 20), -1, cv2.LINE_AA); O[:] = O*.45+B*.55
+    r = pm/T['pm']; neo = np.array([dich[I['hong']][0], max(dich[I['Tmui']][1], dich[I['Pmui']][1])])+le; o = np.array([hong[0], thap[1]])-neo*r
+    w = float(np.clip(min((t+.13)/.08, (.34-t)/.08), 0, 1))      # 1: chân trụ đã đặt, giữ nguyên trên cỏ
+    if w > 0:
+        Qt = A[int(round(CT+.05*FPS))][I['Tmui']]; tru = ra(moi.chieu(Qt[None], goc_)[0][0]); o2 = tru-(dich[I['Tmui']]+le)*r; o = o*(1-w)+o2*w
+    M = np.float32([[r, 0, o[0]], [0, r, o[1]]])
+    if bong_do:                                                  # bóng đổ dưới từng bàn chân
+        B = O.copy()
+        for c in ('Tmui', 'Pmui'):
+            chan = (dich[I[c]]+le)*r+o; cao_ = max(0., J3[I[c], 2]-.05)
+            san = ra(moi.chieu((J3[I[c]]*[1, 1, 0])[None], goc_)[0][0])[1]      # mặt cỏ dưới bàn chân theo khung xương
+            y_ = chan[1] if cao_ < .06 else min(max(san, chan[1]), chan[1]+.15*pm)
+            cv2.ellipse(B, (int(chan[0]), int(y_)), (int(.17*pm/(1+cao_*2)), int(.05*pm/(1+cao_*2))), 0, 0, 360, (20, 45, 20), -1, cv2.LINE_AA)
+        O[:] = O*.5+B*.5
     a = cv2.warpAffine(im, M, (O.shape[1], O.shape[0]), flags=cv2.INTER_AREA if r < .6 else cv2.INTER_LINEAR)
     al = a[..., 3:]/255; O[:] = O*(1-al)+a[..., :3]*al
+    return O
+
+def bong(O, ai, t, bong_xy, pm, v=24., dich_x=3.2):
+    """quả bóng nhìn từ máy của người sút: nằm yên rồi bay về khung thành (dich_x > 0: phía trái người sút), nhỏ dần"""
+    N = lay(ai); moi = May(N.goc, cao=N.cao, xa=6., tieu=2200, W=520, H=900, dat=.53); goc_ = BONG*[1, 1, 0]+[0, 0, .9]
+    h = np.array([dich_x, -11., 0.]); h /= np.linalg.norm(h); d = max(0., t)*v
+    p = BONG*[1, 1, 0]+h*d+[0, 0, .11+.05*d/(1+.1*d)]
+    Q = np.stack([p, p*[1, 1, 0], BONG]); P, z = moi.chieu(Q, goc_); s = pm/(moi.f/6.); ra = lambda q: np.array(bong_xy, float)+(q-P[2])*s
+    if z[0] < .5: return O
+    c = ra(P[0]); g = ra(P[1]); R = max(2., .11*moi.f/z[0]*s)
+    B = O.copy(); cv2.ellipse(B, (int(g[0]), int(g[1])), (int(R), int(R*.3)), 0, 0, 360, (20, 45, 20), -1, cv2.LINE_AA); O[:] = O*.5+B*.5
+    cv2.circle(O, (int(c[0]), int(c[1])), int(R), (250, 250, 250), -1, cv2.LINE_AA); cv2.circle(O, (int(c[0]), int(c[1])), int(R), (20, 20, 20), max(1, int(R/14)), cv2.LINE_AA)
     return O
