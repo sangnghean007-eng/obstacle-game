@@ -4,3 +4,9 @@
 - Tranh mới về: nền trơn, tách, phóng nét bằng sr.py, đo khớp cổ, hai mắt, vai, rồi thay vào thu.py.
 - KHÔNG làm được: đổi tư thế tay chân. Tư thế mới phải vẽ mới.
 - bruno.png, roefs.png chỉ là hình thử: Bruno còn ôm đầu, viền tóc còn dính lưới.
+
+## Mẫu chuyển động 4e trên nền mới (thu-4e-2.mp4, 4 giây, chưa duyệt)
+- `KHAN=khan-hut.png python3 canh4e.py i/n` rồi ghép khung trong f4/. Khoảng 96 khung một phút trên ba nhân.
+- Góc máy dò ngược từ 4e-ban-2.png (may4e.py): cam (3,46; 17,25; 1,3), nhìn (1,60; 0; 0,545), góc 24,83. Lệch bản gốc vài điểm ảnh; có số gốc thì thay dòng CAM.
+- Nền vẽ gấp đôi cỡ để đẩy máy không mờ. Khán giả nhấp nhô, lưới tính phồng theo mét bằng hàm phinh của san.py.
+- Tranh Gemini về: thay ảnh và số đo ở hai dòng B0=, R= trong thu.py.
