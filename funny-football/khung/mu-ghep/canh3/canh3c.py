@@ -14,10 +14,11 @@ def dat(O,T,G,th,cam,X,sm,neo,day=.10):                                      # �
     pm=sm*cam[2]; Q_=X_.dungxuong(G,(0,0),pm,th); x,y=mh(cam,X,HOR+CAO*sm); a=(Q_['aX']+Q_['aG'])/2 if neo=='2' else Q_[neo]; d=np.array((x,y-day*pm))-a; bong_(O,x,y,.5*pm); Q_={k:v+d for k,v in Q_.items()}; X_.ve(O,T,Q_,pm); return Q_
 CHI=.33                                                                      # tiếng còi, tay chỉ dứt khoát
 def trongtai(O,t,cam):
+    lui=float(muot(t,.70,1.15)); ha=float(muot(t,.78,1.02))
     k=nay((t-CHI+.13)/.30); b=float(muot(t,0,.34)); g=-105*(1-k)+20*k; rung=2.5*np.sin(t*30)*float(muot(t,.4,.6))
     th=dict(N=(3*(1-b)+2*k,1.),D=(6*k+1.5*np.sin(t*9),1.),eG=(-14*(1-b)+6*np.sin(t*7),1.),wG=(-10*(1-b),1.),kX=(6*(1-b),1.),aX=(10*(1-b),1.))
-    Q_=dat(O,TT,TT.goc(),th,cam,88+30*b,318,'aG',.115)
-    f=318*cam[2]/TT.pm; r=np.deg2rad(-46*(1-k)+17*k+rung); vx=np.array((192,286.))-K_TT['sX']; p=Q_['sX']+vx*f; M=np.float32([[np.cos(r)*f,-np.sin(r)*f,0],[np.sin(r)*f,np.cos(r)*f,0]]); M[:,2]=p-M[:,:2]@np.float32((192,286)); w=cv2.warpAffine(TAY,M,(1080,1920),flags=cv2.INTER_AREA if f<.6 else cv2.INTER_LINEAR); O[:]=O*(1-w[...,3:]/255)+w[...,:3]
+    Q_=dat(O,TT,TT.goc(),th,cam,196+14*b-95*lui,500,'aG',.115)
+    f=500*cam[2]/TT.pm; r=np.deg2rad(-46*(1-k)+17*k+rung+62*ha); vx=np.array((192,286.))-K_TT['sX']; p=Q_['sX']+vx*f; M=np.float32([[np.cos(r)*f,-np.sin(r)*f,0],[np.sin(r)*f,np.cos(r)*f,0]]); M[:,2]=p-M[:,:2]@np.float32((192,286)); w=cv2.warpAffine(TAY,M,(1080,1920),flags=cv2.INTER_AREA if f<.6 else cv2.INTER_LINEAR); O[:]=O*(1-w[...,3:]/255)+w[...,:3]
 D0,O0,O1=.36,.96,1.10                                                         # dang tay; thu tay về cằm; úp mặt
 SPR=dict(eX=(-14,1.),wX=(-44,1.),gX=(-40,1.),eG=(14,1.),wG=(44,1.),gG=(40,1.))
 GIUA=dict(eX=(-30,1.),wX=(40,.94),gX=(22,1.),eG=(12,1.),wG=(-42,.94),gG=(-30,1.),N=(-5,.97),D=(-7,.9))   # dáng chuyển: hai tay ngang cằm, đầu cúi
@@ -26,10 +27,10 @@ def rein(O,t,cam):
     if t<O1+.10:
         G=R3.goc(); th={}
         for c in set(SPR)|set(GIUA): a,_=SPR.get(c,(0,1.)); b,f=GIUA.get(c,(0,1.)); th[c]=(a*k*(1-m)+b*m,1+(f-1)*m)
-        e=float(np.clip((t-O1)/.10,0,1)); th['wX']=(th['wX'][0]+7*e,th['wX'][1]); th['wG']=(th['wG'][0]-7*e,th['wG'][1]); th['D']=(th['D'][0]+7*s+(1-m)*2*np.sin(t*8)-3*e,th['D'][1]); th['N']=(th['N'][0]+(1-m)*1.2*np.sin(t*6),th['N'][1]-.02*e); th['eX']=(th['eX'][0]+4*s,1.); th['eG']=(th['eG'][0]-4*s,1.)
+        e=float(np.clip((t-O1)/.10,0,1)); th['wX']=(th['wX'][0]+7*e,th['wX'][1]); th['wG']=(th['wG'][0]-7*e,th['wG'][1]); th['D']=(th['D'][0]+7*s+(1-m)*2*np.sin(t*8)-9*e,th['D'][1]); th['N']=(th['N'][0]+(1-m)*1.2*np.sin(t*6),th['N'][1]-.05*e); th['eX']=(th['eX'][0]+4*s,1.); th['eG']=(th['eG'][0]-4*s,1.)
         R3.phu=(R3.phu_ if m<.35 else [R3.phu_[2],R3.phu_[1],R3.phu_[0]]); dat(O,R3,G,th,cam,RX,RS,'2'); return
-    u=t-O1-.10; g=float(muot(t,1.22,1.45)); dat(O,OM,OM.goc(),dict(D=(2.5*np.sin(u*17)*g,1.),N=(0,.985-.03*g+.02*np.exp(-u*20))),cam,RX+22,RS,'2')
-RX,RS=650,520; R3.phu_=list(R3.phu)
+    u=t-O1-.10; g=float(muot(t,1.22,1.45)); q=float(muot(u,-.02,.13)); dat(O,OM,OM.goc(),dict(D=(2.5*np.sin(u*17)*g+7*(1-q),1.),N=(0,.93+.055*q-.03*g)),cam,RX+22-14*(1-q),RS*(.94+.06*q),'2')
+RX,RS=795,520; R3.phu_=list(R3.phu)
 PL=C+'nen3c.png'; S=San((5,13,.8),(-2,4,1.7),42,W=int(1080*Q),H=int(1920*Q),ss=1)
 if not os.path.exists(PL): cv2.imwrite(PL,S.ve(khung=False)[...,::-1]); cv2.imwrite(PL[:-4]+'g.png',S.ve()[...,::-1])
 N=cv2.imread(PL); NG=cv2.imread(PL[:-4]+'g.png'); GM=(np.abs(NG.astype(int)-N).max(2)>1)[...,None]; hh,ww=N.shape[:2]; r_=np.random.default_rng(3)
@@ -41,7 +42,7 @@ def nen(t):
     h=float(muot(t,CHI-.02,CHI+.12)); y=VY+MEP*(BD*(.12+.88*h)*np.sin(TS*t+PH)); return np.where(GM,NG,cv2.remap(N,UX,y.astype('f4'),1,borderMode=cv2.BORDER_REPLICATE)).astype('f4')
 SAP=Nguoi(C+'x_sap.png',(900,700),1470,1.83,lambda t:dict(dau=3*np.sin(t*15)*(1-float(muot(t,.4,.5)))-9*float(muot(t,.42,.6)),dua=0,vai=0),dau=dict(tam=(440,430),hop=(270,30,520,450),mep=40),dua=(900,700,560,640))
 def camera(t):
-    k=float(muot(t,.42,1.45)); z=1.0+.02*t+.42*k; cx=540+(640-540)*k; cy=960+(958-960)*k; u=t-CHI
+    k=float(muot(t,.60,1.30)); z=1.0+.02*t+.42*k; cx=540+(790-540)*k; cy=960+(958-960)*k; u=t-CHI
     if u>0: cy+=9*np.exp(-u*14)*np.cos(u*55)
     return (max(540/z+1,min(1080-540/z-1,cx)),max(960/z+1,min(1920-960/z-1,cy)),z)
 def F(t):

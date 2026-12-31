@@ -51,19 +51,14 @@ def uonxuong(T,Kn,Qa,k,duong=None):                                         # �
 def nghieng(t):                                                            # góc Maguire sau khi được buông (độ, âm = sang trái)
     if t<1.36: u=t-1.10; return -9*np.exp(-11*max(u,0))*np.cos(17*max(u,0))*float(muot(t,BUONG,1.12))-.6
     u=(t-1.36)/.54; return -.6-75*u**2.4
-T_DOI=1.90; CHAM=2.02; TRU=np.float32([-505,-28])                            # đổi sang nằm sấp; chạm cỏ; mũi giày trái
-NGA=[(1.36,{}),(1.47,dict(N=-9,sX=-9,sG=-9,D=-3,eX=34,wX=52,gX=52,eG=-30,wG=-46,gG=-46,kX=14,aX=-10,kG=12,aG=-10)),   # khuỵu gối, tay quờ
- (1.66,dict(N=-34,sX=-34,sG=-34,D=-22,eX=50,wX=66,gX=60,eG=34,wG=52,gG=52,kX=44,aX=-34,kG=38,aG=-38)),
- (1.80,dict(N=-62,sX=-62,sG=-62,D=-40,eX=22,wX=34,gX=30,eG=16,wG=30,gG=30,kX=40,aX=-66,kG=30,aG=-70,tX=-50,tG=-55)),        # gối chạm cỏ, hai tay chống
- (1.90,dict(N=-80,sX=-76,sG=-76,D=-48,eX=26,wX=50,gX=60,eG=20,wG=46,gG=56,kX=14,aX=-84,kG=4,aG=-88,tX=-70,tG=-72))]
+T_DOI=1.875; CHAM=1.96; TRU=np.float32([-505,-28])                            # đổi sang nằm sấp; chạm cỏ; mũi giày trái
 import tachdo; TN_=tachdo.tach(XG_.Tranh(C+'x_do.png',K_DO,1000.,le=0,cung=9))
 TNM_=tachdo.tach(XG_.Tranh(C+'x_do_meu.png',K_DO,1000.,le=0,cung=9))
 def nga(O,cam,t):
-    for (a,A),(b,B) in zip(NGA,NGA[1:]):
-        if t<=b: k=(t-a)/(b-a); k=k*k*(3-2*k) if a<1.4 else k; D={c:A.get(c,0)*(1-k)+B.get(c,0)*k for c in set(A)|set(B)}; break
-    else: D=NGA[-1][1]
-    pm=1000*cam.f; Q=XG_.dungxuong(TN_.goc(),(0,0),pm,{c:(v,1.) for c,v in D.items()}); day=max(max(Q['aX'][1],Q['aG'][1])+.15*pm,max(Q['kX'][1],Q['kG'][1])+.085*pm,max(Q['gX'][1],Q['gG'][1])+.05*pm)
-    x,y=cam.mh(K_DO['aX'][0]-OD[0],0); k=float(muot(t,1.6,1.9)); x-=k*160*cam.f; d=np.array((x-Q['aX'][0],y-day)); Q={a:b+d for a,b in Q.items()}; XG_.ve(O,TN_ if t<1.56 else TNM_,Q,pm); return Q
+    u=float(np.clip((t-1.36)/(T_DOI-1.36),0,1)); g=.6+71*u**2.1; w=np.sin(np.pi*min(1,u*1.5))         # đổ thẳng như cây quanh mũi giày, tay trễ theo thân
+    D=dict(N=-g,sX=-g,sG=-g,D=-g+7*u-8*w,eX=-g*.80,wX=-g*.66,gX=-g*.6,eG=-g*.86,wG=-g*.74,gG=-g*.7,kX=-g+7*w,aX=-g-7*w,kG=-g+5*w,aG=-g-6*w,tX=-g*.92,tG=-g*.92)
+    pm=1000*cam.f; Q=XG_.dungxuong(TN_.goc(),(0,0),pm,{c:(v,1.) for c,v in D.items()}); r=np.deg2rad(g); lech=pm*(.15*np.cos(r)+.075*np.sin(r)); day=max(Q['aX'][1]+lech,Q['tX'][1]+.07*pm,Q['aG'][1]+lech*.9)
+    x,y=cam.mh(K_DO['tX'][0]-OD[0],0); d=np.array((x-Q['tX'][0],y-day)); Q={a:b+d for a,b in Q.items()}; XG_.ve(O,TN_ if t<1.60 else TNM_,Q,pm); return Q
 def maguire(O,cam,t):
     if 1.36<=t<T_DOI: nga(O,cam,t); return
     if t<T_DOI:
@@ -77,7 +72,7 @@ def maguire(O,cam,t):
         if t<HET:
             k=float(muot(t,BUONG-.02,HET-.04)); im=uonxuong(TM_,K_DO,Q_M,{'':k,'D':min(1,k*1.2)}); ve_lop(O,im,lambda q:ham(q)+np.float32([LE_,150]),cam,(-2700,-2500,1200,240)); return
         ve_lop(O,DO_,ham,cam,(-2700,-2500,1200,240)); return
-    k=1.42; g=27*(1-float(np.clip((t-T_DOI)/(CHAM-T_DOI),0,1)))**.9 if t<CHAM else 0; u=t-CHAM; y=0; dep=0
+    k=1.30; g=13*(1-float(np.clip((t-T_DOI)/(CHAM-T_DOI),0,1)))**.9 if t<CHAM else 0; u=t-CHAM; y=0; dep=0
     if u>0: y=-62*np.sin(np.pi*min(u/.13,1))*(u<.13)-16*np.sin(np.pi*np.clip((u-.13)/.08,0,1)); dep=.10*np.exp(-u/.03)+.05*np.exp(-((u-.15)/.03)**2)
     tr=np.float32([1190,640]); ch=TRU+(70,30)
     gd=3.2*np.sin((t-CHAM)*15)*float(muot(t,CHAM+.05,CHAM+.15))
@@ -135,7 +130,7 @@ def F(t):
         T=dang(t); bong(O,cam,[(T[22,0]+90,T[22,1]+20,190),(T[23,0],T[23,1]-5,130),(T[43,0],T[43,1]-5,130),(T[44,0]+90,T[44,1]+25,170)]); cap(O,cam,t)
     else:
         bong(O,cam,[(905+20,-12,130),(480,-75,170)]); rein(O,cam,t)
-        if t<T_DOI: u=float(np.clip((t-1.36)/.54,0,1)); k_=float(muot(t,1.6,1.9)); bong(O,cam,[(-420-160*k_,-20,190),(0-160*k_,-10,150)]+([(-330-780*u,20*u,300+620*u)] if u>0 else []),.42)
+        if t<T_DOI: u=float(np.clip((t-1.36)/.54,0,1)); k_=0; bong(O,cam,[(-420-160*k_,-20,190),(0-160*k_,-10,150)]+([(-330-780*u,20*u,300+620*u)] if u>0 else []),.42)
         else: bong(O,cam,[(-1330,30,1000),(-1500,130,560)],.5)
         co(O,cam,t,False); maguire(O,cam,t); co(O,cam,t,True)
     return O.clip(0,255).astype(np.uint8)

@@ -45,7 +45,7 @@ def dau(O,t,cam,n):
 def maguire(O,t,cam):
     n=3.*np.sin(t*25)*(0 if HE0<=t<HE1 else 1)-10*abs(va(t))*.6; h=nang(t); thuong_=thuong(cam,n,0.); dan(O,THAN,thuong_); dau(O,t,cam,n)
     # tay ôm cổ: khuỷu tì cỏ, cẳng tay gập lên cổ (0..0,2 giây rời cỏ)
-    k=float(muot(t,-.05,.17)); el=np.array((262,652.)); g0=np.arctan2(712-600,150-275); g1=np.deg2rad(-60+3*np.sin(t*25)); g1-=2*np.pi if g1>g0 else 0; g=g0+(g1+2*np.pi-g0 if g1+2*np.pi-g0<np.pi*1.6 else g1-g0)*k; l=168+50*k; e1=np.array((275,600.))*(1-k)+el*k
+    k=float(muot(t,-.05,.17)); el=np.array((288,655.)); g0=np.arctan2(712-600,150-275); g1=np.deg2rad(-52+3*np.sin(t*25)); g1-=2*np.pi if g1>g0 else 0; g=g0+(g1+2*np.pi-g0 if g1+2*np.pi-g0<np.pi*1.6 else g1-g0)*k; l=168+84*k; e1=np.array((275,600.))*(1-k)+el*k
     tay2(TT,[(335,545),(275,600),(150,712)],[(318,548),e1,e1+l*np.array((np.cos(g),np.sin(g)))],O,cam,n)
     co_truoc(O,t,cam,True)
     a=np.array((720,508.)); b=np.array((752,612.)); c=np.array((520,735.)); b2=xoay(b,a,16*h); c2=xoay(b2+(c-b),b2,27*h); tay2(TP,[a,b,c],[a,b2,c2],O,cam,n*(1-.6*(h<.1)))
@@ -58,7 +58,7 @@ def dat(O,T,th,cam,X,sm,neo,day=.10):
     z=np.zeros((960,540),np.float32); cv2.ellipse(z,(int(x/2),int(y/2)),(int(.5*pm/2),int(.04*pm/2)),0,0,360,1.,-1); m=cv2.resize(cv2.GaussianBlur(z,(0,0),4),(1080,1920))[...,None]*.45; O[:]=O*(1-m)+O*np.array((.3,.36,.28),np.float32)*m
     Q={k:v+d for k,v in Q.items()}; X_.ve(O,T,Q,pm); return Q
 def trongtai(O,t,cam):
-    Q=dat(O,TR,dict(D=(6+3*np.sin(t*3),1.),N=(3+1.*np.sin(t*4),1.),eG=(5*np.sin(t*5),1.)),cam,128+16*t,330,'aG',.115); f=330*cam[2]/TR.pm; g=58+6*np.sin(t*4)-16*float(muot(t,1.2,1.6)); r=np.deg2rad(g); p=Q['sX']+(np.array((192,286.))-K_TT['sX'])*f; M=np.float32([[np.cos(r)*f,-np.sin(r)*f,0],[np.sin(r)*f,np.cos(r)*f,0]]); M[:,2]=p-M[:,:2]@np.float32((192,286)); dan(O,TAY,M)
+    Q=dat(O,TR,dict(D=(6+3*np.sin(t*3),1.),N=(3+1.*np.sin(t*4),1.),eG=(5*np.sin(t*5),1.)),cam,128+16*t,330,'aG',.115); f=330*cam[2]/TR.pm; g=84+2.5*np.sin(t*3); r=np.deg2rad(g); p=Q['sX']+(np.array((192,286.))-K_TT['sX'])*f; M=np.float32([[np.cos(r)*f,-np.sin(r)*f,0],[np.sin(r)*f,np.cos(r)*f,0]]); M[:,2]=p-M[:,:2]@np.float32((192,286)); dan(O,TAY,M)
 def rein(O,t,cam): w=np.sin(t*15); dat(O,R3,dict(D=(9*np.sin(t*13),1.),eX=(5*w,1.),wX=(17*w,1.),gX=(12*np.sin(t*15-.7),1.),eG=(-5*w,1.),wG=(-17*w,1.),gG=(-12*np.sin(t*15-.7),1.),N=(1.6*np.sin(t*6),1.)),cam,850,300,'2')
 r_=np.random.default_rng(4); LA=sorted([(r_.uniform(-40,1120),r_.uniform(0,1),r_.uniform(50,95),r_.uniform(-.5,.5),r_.uniform(0,6.28),r_.integers(4)) for _ in range(900)],key=lambda b:b[1]); LB=sorted([(r_.uniform(-40,1120),r_.uniform(0,1),r_.uniform(45,85),r_.uniform(-.5,.5),r_.uniform(0,6.28),r_.integers(4)) for _ in range(330)],key=lambda b:b[1]); MAU=((58,122,78),(66,146,100),(78,166,126),(92,184,148)); BAN=[(r_.uniform(-150,150),r_.uniform(.5,1),r_.uniform(9,20),r_.uniform(0,6.28),r_.uniform(-9,9),r_.integers(4)) for _ in range(26)]
 def co_truoc(O,t,cam,sau=False):

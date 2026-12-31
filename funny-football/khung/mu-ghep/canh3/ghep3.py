@@ -22,13 +22,13 @@ def add(x,t,k=1.): i=int(t*R); x=x[:len(M)-i]; M[i:i+len(x)]+=x*k
 nz=lambda x:x/(abs(x).max()+1e-9); rng=np.random.default_rng(3)
 def fd(x,a=.02,b=.2): x=x.copy(); n=int(a*R); m=int(b*R); x[:n]*=np.linspace(0,1,n); x[-m:]*=np.linspace(1,0,m); return x
 cr=nz(rd(B+'ep34/snd/crowd.mp3'))[5*R:5*R+int((L+.1)*R)]; tt=np.arange(len(cr))/R
-M[:len(cr)]+=cr*np.interp(tt,[0,1.9,2.1,T1+.55,T1+.62,T1+1.08,T1+1.2,T2+.3,T2+.5,L],[.20,.20,.34,.24,.05,.05,.24,.28,.58,.5])
+M[:len(cr)]+=cr*np.interp(tt,[0,1.85,2.0,T1+.55,T1+.62,T1+1.08,T1+1.2,T2+.3,T2+.5,L],[.16,.16,.27,.19,.04,.04,.19,.22,.45,.4])
 def cu(t,k,f=95,d=38,n0=.5): n=int(.2*R); y=np.arange(n)/R; add(nz(np.sin(6.28*f*y)*np.exp(-y*d)+n0*rng.normal(size=n)*np.exp(-y*90)),t,k)
 for t in(.1,.36,.62): cu(t,.20,170,60,.8)                                       # vỗ ngực
-cu(1.80,.35,80,30,.6); cu(2.02,.95,58,16,.35)                                   # gối, cả người xuống cỏ
+cu(1.96,.85,75,26,.9)                                   # gối, cả người xuống cỏ
 for t in(.10,.31,.50,1.25,1.42,1.60): cu(T1+t,.42,85,34,.9)                     # đập cỏ
 def coi(t,d,k): n=int(d*R); y=np.arange(n)/R; x=(np.sin(6.28*3050*y+2.2*np.sin(6.28*34*y))+.5*np.sin(6.28*3420*y))*(.75+.25*np.sin(6.28*34*y)); add(fd(nz(x),.01,.06),t,k)
-coi(T2+.08,.12,.22); coi(T2+.26,.55,.26)
+coi(T2+.24,.5,.24)
 add(fd(nz(rd(B+'sfx/ooh_crowd.wav'))[:int(1.1*R)],.02,.4),T2+.42,.35)
 def noi(n,t,k=1.,b=9): x=rd(V+n+'.wav')[:int(b*R)]; x=x/np.sqrt((x[abs(x)>.02]**2).mean())*.18; add(x,t,k)
 subprocess.run(['ffmpeg','-v','error','-y','-i',V+'dan3.wav','-af','atempo=1.14','/tmp/c3/dan3n.wav']); V_=V; V='/tmp/c3/'; noi('dan3n',.0); V=V_; noi('ma1',T1+.04,1.05); noi('ma1',T1+1.10,1.5)

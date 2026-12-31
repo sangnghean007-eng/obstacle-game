@@ -50,7 +50,7 @@ def rao():                                                                    # 
     return nhan(Z)
 RAO=rao()
 XEP=.21                                                                       # giây 26,9 của phim: bên đỏ xẹp xuống
-def nhom(t,ph): return 30*(1-muot(t,XEP,XEP+.10))*(.8+.2*np.sin(ph))+0*t-9*np.exp(-((t-XEP-.12)/.05)**2)
+def nhom(t,ph): return (62+22*np.sin(t*19+ph))*(1-muot(t,XEP,XEP+.10))*(.8+.2*np.sin(ph))-16*np.exp(-((t-XEP-.12)/.05)**2)
 def nhay(t,ph,A): u=(t*2.5+ph/6.28)%1; a=4*u*(1-u); return A*a,1-.05*(a<.12)*(1-a/.12)
 def khan5(im,t):                                                               # khăn giơ cao lượn sóng
     h,w=im.shape[:2]; X,Y=np.meshgrid(np.arange(w,dtype='f4'),np.arange(h,dtype='f4')); k=np.clip((h*.20-Y)/(h*.05),0,1)*np.clip((X-w*.12)/40,0,1)*np.clip((w*.88-X)/40,0,1); return cv2.remap(im,X,(Y+k*15*np.sin(X/w*9-t*26)).astype('f4'),1)
@@ -77,7 +77,7 @@ def F1(t):
     return O
 def F(t):
     v=abs(camera(t+.01)[0]-camera(t-.01)[0])/.02/24                             # vệt máy quật: trung bình vài lát trong nửa khung, đúng như máy quay thật
-    n=1 if v<60 else 7; return (sum(F1(t+(k-(n-1)/2)/n*.45/24) for k in range(n))/n).clip(0,255).astype(np.uint8)
+    n=1 if v<60 else 19; return (sum(F1(t+(k-(n-1)/2)/n*.45/24) for k in range(n))/n).clip(0,255).astype(np.uint8)
 if __name__=='__main__':
     if sys.argv[1]=='anh': cv2.imwrite('z.jpg',np.hstack([cv2.resize(F(float(x)),None,fx=.4,fy=.4,interpolation=3) for x in sys.argv[2:]]))
     else:
