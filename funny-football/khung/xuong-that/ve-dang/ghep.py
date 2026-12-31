@@ -58,7 +58,7 @@ AI={'neuer':dict(pm=330.,h=(620,1220),v=24.,ten='Neuer',
     tay={'T':[-48,-46,-40,-30,-18,-8,0,0,0,0,0,0,0,-6,-12,-16,-18],'P':[36,34,30,22,14,6,0,0,0,0,0,0,0,9,18,25,28]})}
 def chay(ai):
     c=AI[ai]; pm=c['pm']; goc=K.MAY[ai][1]; may=K.May(goc,cao=K.MAY[ai][2],xa=6.,tieu=2200,W=520,H=900,dat=.53); g0=K.BONG*[1,1,0]+[0,0,.9]
-    P0,_=may.chieu(K.BONG[None],g0); s=pm/(may.f/6.)
+    P0,_=may.chieu(K.BONG[None],g0); s=pm/(may.f/6.); s_px=s
     def xuong(i):
         f=K.CT+(i-11)/24*K.FPS; k=int(f); u=f-k; J=K.A[k]*(1-u)+K.A[k+1]*u
         p,_=may.chieu(J,g0); return np.array(c['h'],float)+(p-P0[0])*s,J
@@ -98,7 +98,10 @@ def chay(ai):
         _,l_,st_,_=cv2.connectedComponentsWithStats((lo[...,3]>40).astype('u1'),8); lo[...,3][l_!=1+st_[1:,4].argmax()]=0
         if ai=='lampard' and i==6:   # uon cang chan truoc ve sat thang dung 18 do
             Y,Xx=np.mgrid[0:lo.shape[0],0:lo.shape[1]]; kn=X_[0]; mk=(Y>kn[1]-3*sc)&(Xx>(X_[0][0]+Gp[0][0])/2)
-            Mr=cv2.getRotationMatrix2D((float(kn[0]),float(kn[1])),-18,1.)
+            tg=(S[I['Tco']]-o)/r-kn; v0=X_[1]-kn
+            ang=float(np.degrees(np.arctan2(v0[1],v0[0])-np.arctan2(tg[1],tg[0]))); ang=-3.
+            print('khung 6 xoay cang chan',round(ang,1))
+            Mr=cv2.getRotationMatrix2D((float(kn[0]),float(kn[1])),ang,1.)
             front=lo.copy(); front[~mk]=0; lo=lo.copy(); lo[...,3][(Y>kn[1]+3*sc)&(Xx>(X_[0][0]+Gp[0][0])/2)]=0
             front=cv2.warpAffine(front,Mr,(lo.shape[1],lo.shape[0])); af=front[...,3:]/255.
             lo=np.dstack([front[...,:3]*af+lo[...,:3]*(1-af),np.maximum(front[...,3],lo[...,3])]).astype('u1')
@@ -119,26 +122,21 @@ def chay(ai):
             pv=pv[0]
             th_=c['tay'][side][i]
             if not th_: continue
-            Mr=cv2.getRotationMatrix2D((float(pv[0]),float(pv[1])),th_,1.)
-            arm=up.copy(); arm[~mk]=0; base[...,3][mk]=0
-            joint=((Xx-pv[0])**2+(Y-pv[1])**2<=rad**2); base[...,3][joint]=up[...,3][joint]
-            arms.append(cv2.warpAffine(arm,Mr,(up.shape[1],up.shape[0]),flags=cv2.INTER_LINEAR))
+            yy_,xx_=np.mgrid[0:up.shape[0],0:up.shape[1]].astype(np.float32); ux,uy=xx_-pv[0],yy_-pv[1]
+            du_,dv_=(-1.,0.) if ai=='neuer' else ((.98,.2) if side=='T' else (-.78,.62))
+            a2=np.radians(th_)*np.clip((ux*du_+uy*dv_)/(rad*(1.8 if ai=='neuer' else 1.6)),0,1)
+            sx_=(pv[0]+np.cos(a2)*ux-np.sin(a2)*uy).astype(np.float32); sy_=(pv[1]+np.sin(a2)*ux+np.cos(a2)*uy).astype(np.float32)
+            # nua mat phang cua canh tay, chong len than 1.5 diem anh
+            md=cv2.dilate(mk.astype('u1'),np.ones((3,3),np.uint8))>0
+            arm=up.copy(); arm[~md]=0; base[...,3][mk]=0
+            arms.append(cv2.remap(arm,sx_,sy_,cv2.INTER_LINEAR))
             for j,nm in enumerate(TT):
-                if nm.startswith(side) and nm[1:] in ('khuyu','tay'): tren[j]=Mr[:,:2]@tren[j]+Mr[:,2]
-        if arms:
-            def chong(tr,du):
-                f_=tr[...,3:]/255.; return np.dstack([tr[...,:3]*f_+du[...,:3]*(1-f_),np.maximum(tr[...,3],du[...,3])]).astype('u1')
-            if ai=='neuer':
-                up=base
-                for arm in arms: up=chong(arm,up)
-            else:
-                dia=np.zeros_like(base)
-                for side,(pv,mk,rad) in cuts.items():
-                    j_=((Xx-pv[0][0])**2+(Y-pv[0][1])**2<=rad**2); dia[j_]=up[j_]; 
-                    if c['tay'][side][i]: base[...,3][((Xx-pv[0][0])**2+(Y-pv[0][1])**2<=rad**2)&mk]=0
-                up=dia
-                for arm in arms: up=chong(arm,up)
-                up=chong(base,up)
+                if nm.startswith(side) and nm[1:] in ('khuyu','tay'):
+                    Mr=cv2.getRotationMatrix2D((float(pv[0]),float(pv[1])),th_,1.); tren[j]=Mr[:,:2]@tren[j]+Mr[:,2]
+        def chong(tr,du):
+            f_=tr[...,3:]/255.; return np.dstack([tr[...,:3]*f_+du[...,:3]*(1-f_),np.maximum(tr[...,3],du[...,3])]).astype('u1')
+        up=base
+        for arm in arms: up=chong(arm,up) if ai=='neuer' else chong(up,arm)
         wl,wr=(32,38) if ai=='neuer' else (10,10)
         tu=(Xx-h4[:,0].mean())/((h4[1,0]-h4[0,0])/2); D_=10 if ai=='neuer' else 4
         up[...,3][(Y>yg+(D_*np.clip(1-tu**2,0,None)+2)*su)&(Xx>h4[0,0]-wl*su)&(Xx<h4[1,0]+wr*su)]=0
@@ -171,7 +169,7 @@ def chay(ai):
             yy=int(e0[1]+(cx-e0[0])*(e1[1]-e0[1])/(e1[0]-e0[0])); col=np.nonzero(ua[yy-18:yy+14,cx])[0]
             if len(col): pts.append((cx,yy-18+col.max()))
         ys_=np.array([q[1] for q in pts]); ys_=[np.median(ys_[max(j-7,0):j+8]) for j in range(len(ys_))]
-        (None and cv2.polylines(ng,[np.int32([(q[0],y_) for q,y_ in zip(pts,ys_)])],False,(60,36,24,255),2,cv2.LINE_AA))
+        ys_hem=ys_; (None and cv2.polylines(ng,[np.int32([(q[0],y_) for q,y_ in zip(pts,ys_)])],False,(60,36,24,255),2,cv2.LINE_AA))
         # va khe nho o cho noi ao - quan
         band=np.zeros(ng.shape[:2],'u1'); dv=(e1-e0)/np.linalg.norm(e1-e0)
         cv2.line(band,tuple((e0+dv*(10 if ku=='l2' else -14)).astype(int)),tuple((e1+dv*14).astype(int)),255,44)
@@ -180,9 +178,44 @@ def chay(ai):
         src=ng[...,:3].copy(); src[ng[...,3]<200]=ng[...,:3][ng[...,3]<200]
         fill=cv2.inpaint(src,(((ng[...,3]<250)&((new>0)|(band>0)))).astype('u1')*255,5,cv2.INPAINT_NS)
         ng[new>0,:3]=fill[new>0]; ng[new>0,3]=255
-        cv2.imwrite(f'full/{ai}/k{i:02d}.png',ng)
+        # don cho noi: dong khe, cat gai, to mau ao ben canh, ve lai vien
+        def dia(p,rad):
+            z=np.zeros(ng.shape[:2],'u1'); cv2.circle(z,tuple(np.round(p).astype(int)),int(rad),255,-1); return z
+        lam=ai=='lampard'; vung=[(e0,34,23,7),(e1,30,7 if lam else 11,15 if lam else 11)]
+        el=lambda k:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k))
+        for p_,rad,kc,ko in vung:
+            z=dia(p_,rad)>0; am=(ng[...,3]>127).astype('u1')*255
+            m2=cv2.morphologyEx(cv2.morphologyEx(am,cv2.MORPH_CLOSE,el(kc)),cv2.MORPH_OPEN,el(ko))
+            ys_,xs_=np.nonzero(z); y0,y1,x0,x1=ys_.min()-20,ys_.max()+20,xs_.min()-20,xs_.max()+20
+            sub=ng[y0:y1,x0:x1]; zz=z[y0:y1,x0:x1]; mm=m2[y0:y1,x0:x1]>0; a0=am[y0:y1,x0:x1]>0
+            them=zz&mm&~a0; bo=zz&~mm&a0
+            if them.any():
+                toi=sub[...,:3].max(2)<90
+                hole=(them|(cv2.dilate(them.astype('u1'),el(7))>0)&toi|~a0|toi).astype('u1')*255
+                fill=cv2.inpaint(np.ascontiguousarray(sub[...,:3]),hole,4,cv2.INPAINT_TELEA)
+                sel=them|((cv2.dilate(them.astype('u1'),el(7))>0)&toi&mm)
+                sub[sel,:3]=fill[sel]; sub[them,3]=255
+            sub[bo,3]=0
+            # vien ngoai lien, chi trong vung vua don
+            cur=(sub[...,3]>127).astype('u1'); edge=(cur>0)&(cv2.erode(cur,el(5))==0)&(cv2.erode(zz.astype('u1'),el(5))>0)
+            sub[edge,:3]=(60,36,24) if lam else (30,45,40)
+        xp=np.array([q[0] for q in pts]); cf=np.polyfit(xp,np.array(ys_hem),2); xp=xp[3:-3]; pts2=np.int32([(x_,np.polyval(cf,x_)-1) for x_ in xp])
+        lc=np.zeros(ng.shape[:2],'u1'); cv2.polylines(lc,[pts2],False,255,2,cv2.LINE_AA)
+        sel=(lc>100)&(ng[...,3]>200); ng[sel,:3]=(60,36,24) if lam else (30,45,40)
+        # bong do duoi chan: dam khi cham co, nhat khi nhac
+        sh=np.zeros(ng.shape[:2],np.float32); J_=xuong(i)[1]
+        for chan,q in (('T',X_),('P',Gp)):
+            w=J_[I[chan+'mui']]; cao=max(float(w[2])-.03,0.)
+            gp,_=may.chieu(np.array([[w[0],w[1],0.]]),g0); gy=float((np.array(c['h'],float)+(gp[0]-P0[0])*s_px)[1])+8
+            m_=(q[1]+q[2])/2*r+o; mx_=float(m_[0]+k_*max(ay-m_[1],0)); ty=float((q[2]*r+o)[1]); gy=(ay+vy*(ty-ay) if planted else ty)+cao*pm*he[i]+8
+            a_=.5*max(1-cao/.45,0)+.08; lop=np.zeros_like(sh)
+            cv2.ellipse(lop,(int(mx_),int(gy)),(int(pm*he[i]*.16*(1+cao)),int(pm*he[i]*.035*(1+cao))),0,0,360,float(a_),-1,cv2.LINE_AA)
+            sh=np.maximum(sh,cv2.GaussianBlur(lop,(0,0),3))
+        pa=ng[...,3:]/255.; A2=pa[...,0]+sh*(1-pa[...,0]); C2=ng[...,:3]*pa/np.maximum(A2[...,None],1e-6)
+        cv2.imwrite(f'full/{ai}/k{i:02d}.png',np.dstack([C2,A2*255]).clip(0,255).astype('u1'))
         O=np.zeros((1920,1080,3),np.float32); O[:]=(62,128,66); O[:600]=(60,40,32)
         if ai=='lampard': cv2.line(O,(0,1220),(1080,1220),(230,230,230),4)
+        O=O*(1-sh[...,None])
         K.bong(O,ai,(i-11)/24,c['h'],pm,v=c['v'])
         al=ng[...,3:]/255.; O=O*(1-al)+ng[...,:3]*al
         u=O.clip(0,255).astype('u1'); p.stdin.write(u.tobytes())
