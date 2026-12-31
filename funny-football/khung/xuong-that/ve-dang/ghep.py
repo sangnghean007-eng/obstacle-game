@@ -2,7 +2,7 @@ import sys,json,subprocess,pickle,numpy as np,cv2
 sys.path.insert(0,'.'); sys.path.insert(0,'/mnt/project-files/bo-khung/duyet')
 import khoac as K
 from tu_soi import Ghi
-I=K.I; N=pickle.load(open('full/N.pkl','rb'))
+I=K.I; N=pickle.load(open('full/N-ao.pkl','rb'))
 def P(s): return np.array([tuple(map(float,v.split(','))) for v in s.split()])
 def crop_s(k):
     h,w=N[k][0].shape[:2]; return min(600/h,600/w)
