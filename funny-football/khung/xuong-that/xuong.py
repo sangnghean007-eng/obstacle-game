@@ -69,6 +69,11 @@ def noi(A, B, tron=.3, tim=.5):
         u = k/n; C[k] += x0*(1-10*u**3+15*u**4-6*u**5) + v0*n*(u-6*u**3+8*u**4-3*u**5)
     return giu_dai(np.concatenate([A[:i], C]), L), i
 
+def deu_da(a, i0, i1):
+    """cho tốc độ hông đổi đều từ khung i0 đến i1 (hết phanh rồi vọt ở chỗ nối); phần sau dời theo. Gọi trước bam_co."""
+    d = np.diff(a[:, 0, :2], axis=0); v = np.linalg.norm(d, axis=1); dich = v.copy(); dich[i0:i1] = np.linspace(v[i0-1], v[i1], i1-i0)
+    them = d/np.maximum(v, 1e-9)[:, None]*(dich-v)[:, None]; off = np.concatenate([np.zeros((1, 2)), np.cumsum(them, axis=0)]); b = a.copy(); b[..., :2] += off[:, None]; return b
+
 def _cham(a, s):
     """khung nào bàn chân s đang đứng trên cỏ: mũi giày thấp và gần như đứng yên"""
     m = a[:, I[s+'mui']]; v = np.linalg.norm(np.gradient(m[:, :2], axis=0), axis=1)*FPS
@@ -87,16 +92,28 @@ def bam_co(a, chuyen=6):
     """khóa mũi giày chân trụ tại một điểm, giải lại gối (IK hai khúc), hông và nửa trên giữ nguyên"""
     L = dai(a); b = a.copy(); cham = {}
     for s in 'TP':
-        c = _cham(a, s); cham[s] = c; H, G, C, M = (I[s+k] for k in ('hang', 'goi', 'co', 'mui')); lech = np.zeros((len(a), 3)); w = np.zeros(len(a)); k = 0
-        while k < len(c):
+        c = _cham(a, s); cham[s] = c; H, G, C, M = (I[s+k] for k in ('hang', 'goi', 'co', 'mui')); lech = np.zeros((len(a), 3)); doan = []; k = 0; n = len(c)
+        while k < n:
             if not c[k]: k += 1; continue
             e = k
-            while e < len(c) and c[e]: e += 1
-            moc = np.median(a[k:e, M], axis=0)
-            for t in range(max(0, k-chuyen), min(len(a), e+chuyen)):
-                q = 1 if k <= t < e else 1-((k-t) if t < k else (t-e+1))/(chuyen+1); q = q*q*(3-2*q)
-                if q > w[t]: w[t] = q; lech[t] = (moc-a[t, M])*q
-            k = e
+            while e < n and c[e]: e += 1
+            moc = np.median(a[k:e, M], axis=0); lech[k:e] = moc-a[k:e, M]; doan.append((k, e)); k = e
+        muot_ = lambda q: q*q*(3-2*q)
+        def tat(dau, buoc, gia, dai_):     # tắt dần độ lệch về 0
+            for j in range(dai_):
+                t = dau+j*buoc
+                if 0 <= t < n: lech[t] = gia*(1-muot_((j+1)/(dai_+1)))
+        for i, (k, e) in enumerate(doan):
+            if i == 0: tat(k-1, -1, lech[k], min(chuyen, k))
+            sau = doan[i+1][0] if i+1 < len(doan) else None
+            if sau is None: tat(e, 1, lech[e-1], min(2*chuyen, n-e))
+            elif sau-e <= 3*chuyen:          # hai lần khóa gần nhau: chuyển dần từ điểm này sang điểm kia
+                for t in range(e, sau): q = muot_((t-e+1)/(sau-e+1)); lech[t] = lech[e-1]*(1-q)+lech[sau]*q
+            else: tat(e, 1, lech[e-1], 2*chuyen); tat(sau-1, -1, lech[sau], 2*chuyen)
+        trong = np.zeros(n)                # 4 khung đầu/cuối mỗi lần khóa cho bàn chân tới nơi êm
+        for k, e in doan: trong[k:e] = muot_(np.clip(np.minimum(np.arange(e-k), np.arange(e-k)[::-1])/5., 0, 1))
+        lech = lech*trong[:, None]+_gauss(lech, 2.0)*(1-trong[:, None])
+        w = np.linalg.norm(lech, axis=1) > 1e-5
         for t in np.nonzero(w)[0]:
             hang = a[t, H]; dich = a[t, C]+lech[t]; v = dich-hang; d = np.linalg.norm(v); e = v/d; l1, l2 = L[G], L[C]; d = np.clip(d, abs(l1-l2)+.01, (l1+l2)*.9995)
             x = (l1*l1-l2*l2+d*d)/(2*d); h = np.sqrt(max(l1*l1-x*x, 0)); n = a[t, G]-hang; n = n-e*np.dot(n, e); n /= max(np.linalg.norm(n), 1e-9)
@@ -114,6 +131,10 @@ class May:
         d2 = sau*np.cos(t) - z*np.sin(t); z2 = z*np.cos(t) + sau*np.sin(t)
         d2 = np.maximum(d2, .3)
         return np.stack([s.W/2 + s.f*ngang/d2, s.H*s.dat - s.f*(z2-(nhin-s.cao)*np.cos(t)-s.xa*np.sin(t))/d2], -1), d2
+
+def giat_them(a, b):
+    """độ giật mà bước khóa chân THÊM vào, từng khớp: (cm/khung^2 lớn nhất, khớp, khung)"""
+    g = np.linalg.norm(np.diff(b, 2, axis=0), axis=2)-np.linalg.norm(np.diff(a, 2, axis=0), axis=2); t, j = np.unravel_index(g.argmax(), g.shape); return round(float(g[t, j]*100), 1), TEN[j], int(t+1)
 
 def kiem(a, cham):
     """số đo để duyệt: chân trụ trượt (mm/khung), xương đổi dài (mm), cú nhảy khớp lớn nhất (cm/khung^2)"""

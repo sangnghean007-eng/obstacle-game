@@ -46,23 +46,27 @@ def _bo(F, s, y, co=1.6, mau=(255, 255, 255)):
     cv2.putText(F, s, ((F.shape[1]-w)//2, y), cv2.FONT_HERSHEY_DUPLEX, co, mau, 2, cv2.LINE_AA)
 
 CANH = []
-def canh(ten, a, goc, sut=False, dau=0, sau=None):
+def canh(ten, a, goc, sut=False, dau=0, sau=None, da=None):
     a = a[dau:]
+    if da: a = deu_da(a, *da)
     if sau:
         ct = int(np.linalg.norm(np.gradient(a[:, I['Pco']], axis=0), axis=1).argmax()); a = a[:ct+sau]
-    a, c = bam_co(a); r = kiem(a, c)
+    g = a; a, c = bam_co(a); r = kiem(a, c); r['giat_them'] = giat_them(g, a)
     a = a - np.array([a[0, 0, 0], a[0, 0, 1], np.percentile(a[:, [I['Tmui'], I['Pmui']], 2], 2)-.03])
     CANH.append((ten, a, goc, sut, r)); print(ten, r, flush=True)
 
 canh('ĐÁ PHẠT ĐỀN', nap('Soccer_Penalty_Kick'), 0, sut=True, sau=48)
-canh('CHẠY RỒI SÚT', noi(noi(nap('Standard_Run'), nap('Standard_Run'))[0], nap('Strike_Foward_Jog'))[0], 0, sut=True, sau=55)
+canh('CHẠY RỒI SÚT', noi(noi(nap('Standard_Run'), nap('Standard_Run'))[0], nap('Strike_Foward_Jog'))[0], 0, sut=True, sau=55, da=(40, 60))
 canh('THỦ MÔN BAY NGƯỜI', nap('Goalkeeper_Diving_Save'), 80, dau=22)
 canh('VẤP NGÃ', nap('Soccer_Trip'), 0)
 
 def khung():
     for ten, a, goc, sut, _ in CANH:
         if sut:
-            v = np.linalg.norm(np.gradient(a[:, I['Pco']], axis=0), axis=1); ct = int(v.argmax()); d = a[min(ct+4, len(a)-1), I['Pmui']]-a[ct-4, I['Pmui']]; d[2] = 0; d /= np.linalg.norm(d)
+            v = np.linalg.norm(np.gradient(a[:, I['Pco']], axis=0), axis=1); ct = int(v.argmax()); zm = a[:, I['Pmui'], 2]
+            if zm[ct] > .12: ct = ct-10+int(zm[ct-10:ct+1].argmin())
+            if sut: print('cham', ten, 'khung', ct, 'mui cao', round(float(zm[ct]), 2), 'bong truoc chan tru', round(float(a[ct, I['Tmui'], 1]-a[ct, I['Pmui'], 1]+.1), 2))
+            d = a[min(ct+4, len(a)-1), I['Pmui']]-a[ct-4, I['Pmui']]; d[2] = 0; d /= np.linalg.norm(d)
             bong0 = a[ct, I['Pmui']]+d*.1; bong0[2] = .11
         cam = _gauss(a[:, 0].copy(), 14)
         for pha, (g, cham_, nhan) in enumerate(((goc, 1, 'tốc độ thật'), (goc+55, 1, 'góc máy khác'), (goc+20, .3, 'quay chậm'))):
