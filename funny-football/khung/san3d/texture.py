@@ -15,5 +15,5 @@ def tuyet(cx,cy,R):
             for s in(-1,1): b=a*np.pi/3+np.pi/6+s*np.pi/3.2; d.line([cx+c*R*e,cy+q*R*e,cx+c*R*e+np.cos(b)*R*l,cy+q*R*e+np.sin(b)*R*l],fill=(250,246,238),width=5)
 cy=(y0+y1)//2+2
 for k in range(8):      # biển chúc mừng thật của Old Trafford 30/12/2026, ba dòng
-    x=k*1024+512; d.text((x,cy-40),"Season's Greetings",font=F(40),fill=(250,246,238),anchor='mm'); d.text((x,cy-2),'from everyone at',font=F(24),fill=(250,246,238),anchor='mm'); d.text((x,cy+36),'Manchester United',font=F(40),fill=(250,246,238),anchor='mm'); tuyet(k*1024+4,cy,48)
+    x=k*1024+512; d.text((x,cy-40),"Season's Greetings",font=F(36),fill=(250,246,238),anchor='mm'); d.text((x,cy-2),'from everyone at',font=F(22),fill=(250,246,238),anchor='mm'); d.text((x,cy+36),'Manchester United',font=F(36),fill=(250,246,238),anchor='mm'); tuyet(k*1024+4,cy,48)
 p.save(sys.argv[2]); print(p.size)
