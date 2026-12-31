@@ -12,7 +12,7 @@ const KIT={mu:{ao:DO,quan:'#f7f5ef',tat:'#26262b',day:'#d8312c',giay:'#e9f2ef',d
 const AI={bruno:{da:'#efc6a0',toc:'bru',rau:'#2a211d',may:'#231a16',kit:'mu',so:'8',ten:'B.FERNANDES',bang:1},
  rash:{da:'#a8714b',toc:'corn',ria:1,may:'#1c1512',kit:'mu',so:'9',ten:'RASHFORD',gang:'#1c1c20'},
  mbeu:{da:'#a5704c',toc:'troc',rau:'#16110f',may:'#1c1512',kit:'mu',so:'19',ten:'MBEUMO'},
- magu:{da:'#f2cdb0',toc:'mag',may:'#2b1f18',kit:'mu',so:'5',ten:'MAGUIRE',to:1.12},
+ magu:{da:'#f2cdb0',toc:'mag',may:'#2b1f18',kit:'mu',so:'5',ten:'MAGUIRE',to:1.12,ngan:1,giay:'#26262b'},
  main:{da:'#7f5437',toc:'xoan',may:'#1c1512',kit:'mu',so:'37',ten:'MAINOO'},
  rein:{da:'#7c5238',toc:'flat',may:'#1c1512',kit:'sun',so:'17',ten:'REINILDO'},
  sun:{da:'#c79a78',toc:'flat',may:'#1c1512',kit:'sun',so:'',ten:''},
@@ -26,7 +26,7 @@ function path(p,close){C.beginPath();p.forEach((q,i)=>i?C.lineTo(q[0],q[1]):C.mo
 function limb(a,b,w1,w2,col){const d=Math.atan2(b[1]-a[1],b[0]-a[0]);C.beginPath();C.arc(a[0],a[1],w1,d+Math.PI/2,d-Math.PI/2);C.arc(b[0],b[1],w2,d-Math.PI/2,d+Math.PI/2);C.closePath();C.fillStyle=col;C.fill();C.stroke()}
 const go=(p,ang,l)=>[p[0]+Math.sin(rad(ang))*l,p[1]+Math.cos(rad(ang))*l];
 // ai: tên; X,Y: chỗ hai bàn chân (gót) hoặc hông nếu P.hip; S: cỡ một đầu (px)
-function nguoi(ai,X,Y,S,P,M,o={}){ const A=AI[ai],k={...KIT[o.kit||A.kit]};P={...DUNG,...P};M={...NGUYEN,...M};const back=o.back;const to=A.to||1;
+function nguoi(ai,X,Y,S,P,M,o={}){ const A=AI[ai],k={...KIT[o.kit||A.kit]};P={...DUNG,...P};if(A.ngan)k.dai=0;if(A.giay)k.giay=A.giay;M={...NGUYEN,...M};const back=o.back;const to=A.to||1;
  C.save();C.translate(X,Y);C.scale(o.flip?-S:S,S);C.lineWidth=.075;C.strokeStyle=INK;C.lineJoin='round';C.lineCap='round';
  const legL=l=>1.75*Math.cos(rad(l[0]))+1.75*Math.cos(rad(l[0]+l[1]));
  const hip=[P.x,P.y-(P.hip!==undefined?P.hip:Math.max(legL(P.ll),legL(P.rl)))-.22];
@@ -37,9 +37,12 @@ function nguoi(ai,X,Y,S,P,M,o={}){ const A=AI[ai],k={...KIT[o.kit||A.kit]};P={..
   limb(kn,f,.3,.2,A.da);const mid=[mix(kn[0],f[0],.18),mix(kn[1],f[1],.18)];limb(mid,f,.31,.21,k.tat);const m2=[mix(kn[0],f[0],.3),mix(kn[1],f[1],.3)];limb(mid,m2,.31,.3,k.day);
   C.save();C.translate(f[0],f[1]);C.rotate(-rad((l[0]+l[1])*.6));C.beginPath();C.ellipse(fd*.3,.16,.18+Math.abs(fd)*.3,.17,0,0,7);C.fillStyle=k.giay;C.fill();C.stroke();C.restore();
   limb(h,kn,.4,.32,A.da);const q=[mix(h[0],kn[0],.62),mix(h[1],kn[1],.62)];limb(h,q,.47,.44,k.quan)};
- const arm=(a,s)=>{const sh=at(s*shw,2.28),el=go(sh,a[0],1.25),ha=go(el,a[0]+a[1],1.12);
+ // o.tay=[[x,y]|null,[x,y]|null]: đặt hai bàn tay vào điểm trên hình (tự tính khuỷu)
+ const ik=(sh,g,s)=>{const dx=(g[0]-X)/S*(o.flip?-1:1)-sh[0],dy=(g[1]-Y)/S-sh[1],d=clamp(Math.hypot(dx,dy),.35,2.5),a=Math.atan2(dx,dy),A1=Math.acos(clamp((1.25**2+d*d-1.28**2)/(2.5*d),-1,1)),A0=s*Math.sin(a+A1)>s*Math.sin(a-A1)?A1:-A1,a0=(a+A0)*180/Math.PI,el=go(sh,a0,1.25);return[a0,Math.atan2(sh[0]+dx-el[0],sh[1]+dy-el[1])*180/Math.PI-a0]};
+ const arm=(a,s)=>{const sh=at(s*shw,2.28);let g=o.tay&&o.tay!=='tai'&&o.tay[s<0?0:1];if(o.tay==='tai'){const n=at(0,2.45),w=rad(P.lean+P.hd),z=1.12*(o.dau?o.dau/1.12:1)*to,hx=n[0]+Math.sin(w)*.95+Math.cos(w)*s*.62*z,hy=n[1]-Math.cos(w)*.95+Math.sin(w)*s*.62*z+.06;g=[X+hx*S*(o.flip?-1:1),Y+hy*S]}
+  if(g){const q=ik(sh,g,s),b=a;let u=q[0],v=q[1];while(u-b[0]>180)u-=360;while(u-b[0]<-180)u+=360;while(v-b[1]>180)v-=360;while(v-b[1]<-180)v+=360;const f=o.k===undefined?1:o.k;a=[mix(b[0],u,f),mix(b[1],v,f)]}const el=go(sh,a[0],1.25),ha=go(el,a[0]+a[1],1.12);
   limb(el,ha,.24,.17,k.dai?(k.tay||k.ao):A.da);limb(sh,el,.31,.24,k.tay||k.ao);if(!k.dai){const q=[mix(sh[0],el[0],.7),mix(sh[1],el[1],.7)];limb(q,el,.23,.22,A.da)}
-  if(k.soc){C.strokeStyle='#fff';C.lineWidth=.05;for(const e of[-.07,.07]){path([[sh[0]+e,sh[1]-.1],[el[0]+e,el[1]],[ha[0]+e*.7,ha[1]]]);C.stroke()}C.strokeStyle=INK;C.lineWidth=.075}
+  if(k.soc&&k.dai){C.strokeStyle='#fff';C.lineWidth=.05;for(const e of[-.07,.07]){path([[sh[0]+e,sh[1]-.1],[el[0]+e,el[1]],[ha[0]+e*.7,ha[1]]]);C.stroke()}C.strokeStyle=INK;C.lineWidth=.075}
   if(A.bang&&s===(back?-1:1)*(o.flip?-1:1)){const a1=[mix(sh[0],el[0],.5),mix(sh[1],el[1],.5)],a2=[mix(sh[0],el[0],.78),mix(sh[1],el[1],.78)];limb(a1,a2,.28,.26,'#f7f3e2')}
   C.beginPath();C.arc(...go(el,a[0]+a[1],1.28),k.gang?.32:.23,0,7);C.fillStyle=k.gang||A.gang||A.da;C.fill();C.stroke();return ha};
  const torso=()=>{path([at(-shw,2.45),at(shw,2.45),at(shw*.93,1.2),at(hw+.05,-.12),at(-hw-.05,-.12),at(-shw*.93,1.2)],1);C.fillStyle=k.ao;C.fill();C.stroke();
@@ -54,7 +57,7 @@ function nguoi(ai,X,Y,S,P,M,o={}){ const A=AI[ai],k={...KIT[o.kit||A.kit]};P={..
  torso();if(o.arms1){arm(P.la,-1);arm(P.ra,1);head()}else{head();if(!o.armsBack){if(!o.side)arm(P.la,-1);arm(P.ra,1)}}
  if(o.after)o.after(at,go);
  C.restore();}
-function dau(A,M,o){ const lx=M.look[0],ly=M.look[1],back=o.back;C.lineWidth=.065;
+function dau(A,M,o){ const lx=M.look[0],ly=M.look[1],back=o.back&&!o.quay;C.lineWidth=.065;
  if(A.toc==='poc'){C.beginPath();C.ellipse(0,-.05,.74,.82,0,0,7);C.fillStyle='#5a3a25';C.fill();C.stroke()}
  // tai
  for(const s of[-1,1]){C.beginPath();C.ellipse(s*.58,.05,.13,.2,0,0,7);C.fillStyle=A.da;C.fill();C.stroke()}
@@ -65,7 +68,7 @@ function dau(A,M,o){ const lx=M.look[0],ly=M.look[1],back=o.back;C.lineWidth=.06
  if(A.rau){C.beginPath();C.moveTo(-.57,.02);C.quadraticCurveTo(-.62,.72,0,.86);C.quadraticCurveTo(.62,.72,.57,.02);C.quadraticCurveTo(.42,.3,.3,.24);C.quadraticCurveTo(0,.16,-.3,.24);C.quadraticCurveTo(-.42,.3,-.57,.02);C.fillStyle=A.rau;C.fill();C.stroke()}
  // mắt
  for(const s of[-1,1]){const ex=s*.23+lx*.09,ey=-.1+ly*.07;C.beginPath();C.ellipse(ex,ey,.15,.13*Math.max(.12,M.lid),0,0,7);C.fillStyle='#fff';C.fill();C.stroke();if(M.lid>.25){C.beginPath();C.arc(ex+lx*.08,ey+ly*.06*M.lid,.055,0,7);C.fillStyle='#111';C.fill()}
-  C.save();C.translate(ex,ey-.2-.07*Math.max(0,M.lid-1)*3);C.rotate(s*M.brow*.5);C.beginPath();C.moveTo(-.17,0);C.lineTo(.17,-.02);C.lineWidth=.1;C.strokeStyle=A.may;C.stroke();C.restore();C.lineWidth=.065;C.strokeStyle=INK}
+  C.save();C.translate(ex,ey-.2-.07*Math.max(0,M.lid-1)*3);C.rotate(-s*M.brow*.5);C.beginPath();C.moveTo(-.17,0);C.lineTo(.17,-.02);C.lineWidth=.1;C.strokeStyle=A.may;C.stroke();C.restore();C.lineWidth=.065;C.strokeStyle=INK}
  // mũi
  C.beginPath();C.moveTo(lx*.12,-.05);C.lineTo(lx*.2+.07,.2);C.lineTo(lx*.12-.05,.22);C.stroke();
  // miệng
