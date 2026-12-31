@@ -20,7 +20,7 @@ def trongtai(O,t,cam):
     Q_=dat(O,TT,TT.goc(),th,cam,196+14*b-95*lui,500,'aG',.115)
     f=500*cam[2]/TT.pm; r=np.deg2rad(-46*(1-k)+17*k+rung+62*ha); vx=np.array((192,286.))-K_TT['sX']; p=Q_['sX']+vx*f; M=np.float32([[np.cos(r)*f,-np.sin(r)*f,0],[np.sin(r)*f,np.cos(r)*f,0]]); M[:,2]=p-M[:,:2]@np.float32((192,286)); w=cv2.warpAffine(TAY,M,(1080,1920),flags=cv2.INTER_AREA if f<.6 else cv2.INTER_LINEAR); O[:]=O*(1-w[...,3:]/255)+w[...,:3]
 D0,O0,O1=.36,.96,1.10                                                         # dang tay; thu tay về cằm; úp mặt
-SPR=dict(eX=(-14,1.),wX=(-44,1.),gX=(-40,1.),eG=(14,1.),wG=(44,1.),gG=(40,1.))
+SPR=dict(eX=(-10,1.),wX=(-34,1.),gX=(-34,1.),eG=(6,1.),wG=(24,1.),gG=(26,1.))
 GIUA=dict(eX=(-30,1.),wX=(40,.94),gX=(22,1.),eG=(12,1.),wG=(-42,.94),gG=(-30,1.),N=(-5,.97),D=(-7,.9))   # dáng chuyển: hai tay ngang cằm, đầu cúi
 def rein(O,t,cam):
     k=float(np.clip(nay((t-D0)/.30),0,1.08)); m=float(muot(t,O0,O1)); s=np.sin(t*24)*float(muot(t,.55,.65))*(1-float(muot(t,.88,.96)))
@@ -30,7 +30,7 @@ def rein(O,t,cam):
         e=float(np.clip((t-O1)/.10,0,1)); th['wX']=(th['wX'][0]+7*e,th['wX'][1]); th['wG']=(th['wG'][0]-7*e,th['wG'][1]); th['D']=(th['D'][0]+7*s+(1-m)*2*np.sin(t*8)-9*e,th['D'][1]); th['N']=(th['N'][0]+(1-m)*1.2*np.sin(t*6),th['N'][1]-.05*e); th['eX']=(th['eX'][0]+4*s,1.); th['eG']=(th['eG'][0]-4*s,1.)
         R3.phu=(R3.phu_ if m<.35 else [R3.phu_[2],R3.phu_[1],R3.phu_[0]]); dat(O,R3,G,th,cam,RX,RS,'2'); return
     u=t-O1-.10; g=float(muot(t,1.22,1.45)); q=float(muot(u,-.02,.13)); dat(O,OM,OM.goc(),dict(D=(2.5*np.sin(u*17)*g+7*(1-q),1.),N=(0,.93+.055*q-.03*g)),cam,RX+22-14*(1-q),RS*(.94+.06*q),'2')
-RX,RS=795,520; R3.phu_=list(R3.phu)
+RX,RS=772,520; R3.phu_=list(R3.phu)
 PL=C+'nen3c.png'; S=San((5,13,.8),(-2,4,1.7),42,W=int(1080*Q),H=int(1920*Q),ss=1)
 if not os.path.exists(PL): cv2.imwrite(PL,S.ve(khung=False)[...,::-1]); cv2.imwrite(PL[:-4]+'g.png',S.ve()[...,::-1])
 N=cv2.imread(PL); NG=cv2.imread(PL[:-4]+'g.png'); GM=(np.abs(NG.astype(int)-N).max(2)>1)[...,None]; hh,ww=N.shape[:2]; r_=np.random.default_rng(3)
