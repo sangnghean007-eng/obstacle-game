@@ -85,6 +85,7 @@ def chay(ai):
     import os; os.makedirs(f'full/{ai}',exist_ok=True)
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','24','-i','-','-c:v','libx264','-crf','17','-pix_fmt','yuv420p',f'full/{ai}.mp4'],stdin=subprocess.PIPE)
     lech=[]
+    NANG=30.
     for i in range(17):
         k=c['duoi'][i]; S,J=xuong(i); im=N[k][0]; G_,X_,Gp=D[k]; r=R[N[k][1]]*he[i]; h=G_.mean(0); sc=1/R[N[k][1]]*1.3
         if 1<=i<=6: o=S3[I['Pmui']]-Gp[2]*r
@@ -106,6 +107,12 @@ def chay(ai):
             front=cv2.warpAffine(front,Mr,(lo.shape[1],lo.shape[0])); af=front[...,3:]/255.
             lo=np.dstack([front[...,:3]*af+lo[...,:3]*(1-af),np.maximum(front[...,3],lo[...,3])]).astype('u1')
             X_=np.array([X_[0],Mr[:,:2]@X_[1]+Mr[:,2],Mr[:,:2]@X_[2]+Mr[:,2]])
+        if ai=='lampard' and i==6:
+            hy_=h[1]; fy_=max(X_[1][1],X_[2][1]); mid=(X_[0][0]+Gp[0][0])/2
+            Yg,Xg=np.mgrid[0:lo.shape[0],0:lo.shape[1]].astype(np.float32); len_=NANG/r
+            w_=np.clip((Yg-hy_)/max(X_[0][1]-hy_,1),0,1)*np.clip((Xg-(mid-14*sc))/(28*sc),0,1)
+            lo=cv2.remap(lo,Xg,(Yg+len_*w_).astype(np.float32),cv2.INTER_LINEAR)
+            X_=np.array([q-(0,len_) for q in X_])
         # phan tren
         ku=c['tren'][i]; fr,tren=U[ku]; up=N[ku][0].copy(); h4=D[ku][0]; ru=R[N[ku][1]]*he[i]
         Y,Xx=np.mgrid[0:up.shape[0],0:up.shape[1]]; yg=h4[0,1]+(Xx-h4[0,0])*(h4[1,1]-h4[0,1])/(h4[1,0]-h4[0,0])
@@ -199,7 +206,43 @@ def chay(ai):
             # vien ngoai lien, chi trong vung vua don
             cur=(sub[...,3]>127).astype('u1'); edge=(cur>0)&(cv2.erode(cur,el(5))==0)&(cv2.erode(zz.astype('u1'),el(5))>0)
             sub[edge,:3]=(60,36,24) if lam else (30,45,40)
-        xp=np.array([q[0] for q in pts]); cf=np.polyfit(xp,np.array(ys_hem),2); xp=xp[3:-3]; pts2=np.int32([(x_,np.polyval(cf,x_)-1) for x_ in xp])
+        if lam:
+            def mep(p_,trai,tren_,duoi_):
+                px_,py_=int(p_[0]),int(p_[1]); x0,x1=(px_-45,px_+40) if trai else (px_-40,px_+70)
+                def bien(y):
+                    c_=np.nonzero(ng[y,x0:x1,3]>127)[0]; return x0+int(c_.min() if trai else c_.max())
+                ya,yb=py_-tren_,py_+duoi_; xa,xb=bien(ya),bien(yb); sg=1 if trai else -1
+                sub=ng[ya:yb+1,x0:x1]; Yg,Xg=np.mgrid[ya:yb+1,x0:x1]
+                xl=xa+(Yg-ya)*(xb-xa)/(yb-ya); d_=(Xg-xl)*sg   # >0 la phia trong
+                sub[...,3][d_<0]=0
+                ho=(d_>=0)&(d_<22)&(sub[...,3]<200)
+                if ho.any():
+                    fill=cv2.inpaint(np.ascontiguousarray(sub[...,:3]),((sub[...,3]<250)*255).astype('u1'),5,cv2.INPAINT_TELEA)
+                    sub[ho,:3]=fill[ho]; sub[ho,3]=255
+                # xoa net vien cu nam phia trong mep moi
+                cu=(d_>=3)&(d_<14)&(sub[...,:3].max(2)<75)&(sub[...,3]>0)
+                if cu.any():
+                    fill=cv2.inpaint(np.ascontiguousarray(sub[...,:3]),(cv2.dilate(cu.astype('u1'),el(3))*255),4,cv2.INPAINT_TELEA)
+                    sub[cu,:3]=fill[cu]
+                cv2.line(ng,(xa+sg,ya),(xb+sg,yb),(60,36,24,255),2,cv2.LINE_AA)
+            if i<=5: mep(e0,True,24,42)
+            if i==9 or i>=12:   # mau nhon o mep truoc: cat theo duong noi mep ao voi mep quan
+                px_,py_=np.round(e1).astype(int)
+                ya=py_-14; xa=px_-45+int(np.nonzero(ng[ya,px_-45:px_+12,3]>127)[0].max())
+                xb=px_+18; yb=py_-30+int(np.nonzero(ng[py_-30:py_+30,xb,3]>127)[0].min())
+                sub=ng[py_-30:yb+1,xa:xb+1]; Yg,Xg=np.mgrid[py_-30:yb+1,xa:xb+1]
+                yl_=ya+(Xg-xa)*(yb-ya)/(xb-xa)
+                sub[...,3][Yg<yl_-1]=0
+                ho=(Yg>=yl_-1)&(Yg<yl_+7)&(sub[...,3]<200)
+                if ho.any():
+                    fill=cv2.inpaint(np.ascontiguousarray(sub[...,:3]),((sub[...,3]<250)*255).astype('u1'),4,cv2.INPAINT_TELEA)
+                    sub[ho,:3]=fill[ho]; sub[ho,3]=255
+                cu=(Yg>=yl_)&(Yg<yl_+18)&(sub[...,:3].max(2)<95)&(sub[...,3]>0)
+                if cu.any():
+                    fill=cv2.inpaint(np.ascontiguousarray(sub[...,:3]),cv2.dilate(cu.astype('u1'),el(5))*255,5,cv2.INPAINT_TELEA)
+                    gan=(cv2.dilate(cu.astype('u1'),el(3))>0)&(Yg>=yl_)&(sub[...,3]>0); sub[gan,:3]=fill[gan]
+                cv2.line(ng,(int(xa),int(ya)),(int(xb),int(yb)),(60,36,24,255),2,cv2.LINE_AA)
+        xp=np.array([q[0] for q in pts]); cf=np.polyfit(xp,np.array(ys_hem),2); xp=np.arange(xp[0]-30,xp[-1]+(2 if i==9 or i>=12 else 30)) if lam else xp[3:-3]; pts2=np.int32([(x_,np.polyval(cf,x_)-1) for x_ in xp if not lam or ys_hem[0]-18<np.polyval(cf,x_)<max(ys_hem)+10])
         lc=np.zeros(ng.shape[:2],'u1'); cv2.polylines(lc,[pts2],False,255,2,cv2.LINE_AA)
         sel=(lc>100)&(ng[...,3]>200); ng[sel,:3]=(60,36,24) if lam else (30,45,40)
         # bong do duoi chan: dam khi cham co, nhat khi nhac
@@ -208,6 +251,7 @@ def chay(ai):
             w=J_[I[chan+'mui']]; cao=max(float(w[2])-.03,0.)
             gp,_=may.chieu(np.array([[w[0],w[1],0.]]),g0); gy=float((np.array(c['h'],float)+(gp[0]-P0[0])*s_px)[1])+8
             m_=(q[1]+q[2])/2*r+o; mx_=float(m_[0]+k_*max(ay-m_[1],0)); ty=float((q[2]*r+o)[1]); gy=(ay+vy*(ty-ay) if planted else ty)+cao*pm*he[i]+8
+            if lam: gy=float(xuong(3 if chan=='P' else 11)[0][I[chan+'mui']][1])+8
             a_=.5*max(1-cao/.45,0)+.08; lop=np.zeros_like(sh)
             cv2.ellipse(lop,(int(mx_),int(gy)),(int(pm*he[i]*.16*(1+cao)),int(pm*he[i]*.035*(1+cao))),0,0,360,float(a_),-1,cv2.LINE_AA)
             sh=np.maximum(sh,cv2.GaussianBlur(lop,(0,0),3))
