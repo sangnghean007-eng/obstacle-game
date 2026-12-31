@@ -41,7 +41,7 @@ def nen(t):
     h=float(muot(t,CHI-.02,CHI+.12)); y=VY+MEP*(BD*(.12+.88*h)*np.sin(TS*t+PH)); return np.where(GM,NG,cv2.remap(N,UX,y.astype('f4'),1,borderMode=cv2.BORDER_REPLICATE)).astype('f4')
 SAP=Nguoi(C+'x_sap.png',(900,700),1470,1.83,lambda t:dict(dau=3*np.sin(t*15)*(1-float(muot(t,.4,.5)))-9*float(muot(t,.42,.6)),dua=0,vai=0),dau=dict(tam=(440,430),hop=(270,30,520,450),mep=40),dua=(900,700,560,640))
 def camera(t):
-    k=float(muot(t,.42,1.45)); z=1.0+.02*t+.42*k; cx=540+(640-540)*k; cy=960+(905-960)*k; u=t-CHI
+    k=float(muot(t,.42,1.45)); z=1.0+.02*t+.42*k; cx=540+(640-540)*k; cy=960+(958-960)*k; u=t-CHI
     if u>0: cy+=9*np.exp(-u*14)*np.cos(u*55)
     return (max(540/z+1,min(1080-540/z-1,cx)),max(960/z+1,min(1920-960/z-1,cy)),z)
 def F(t):
