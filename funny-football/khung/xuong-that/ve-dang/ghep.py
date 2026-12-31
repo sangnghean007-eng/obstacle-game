@@ -181,7 +181,7 @@ def chay(ai):
         # don cho noi: dong khe, cat gai, to mau ao ben canh, ve lai vien
         def dia(p,rad):
             z=np.zeros(ng.shape[:2],'u1'); cv2.circle(z,tuple(np.round(p).astype(int)),int(rad),255,-1); return z
-        lam=ai=='lampard'; vung=[(e0,34,23,7),(e1,30,7 if lam else 11,15 if lam else 11)]
+        lam=ai=='lampard'; vung=[(e0,34,23,7),(e1,30,7 if lam else 11,15 if lam else 11)]+([(e1+np.array([6.,-14.]),28,1,25)] if lam and i>=12 else [])
         el=lambda k:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(k,k))
         for p_,rad,kc,ko in vung:
             z=dia(p_,rad)>0; am=(ng[...,3]>127).astype('u1')*255
