@@ -73,6 +73,25 @@ def va(T):
     for i in range(1, n):
         if st[i, 4] < .002*a.sum(): im[..., 3][L == i] = 0
 
+def ghep_chan(T):
+    """thân DG5_2 giữ nguyên, quần và chân lấy của DG1_2 (đặt dưới gấu áo) để hai chân không đổi chỗ trong một khung"""
+    goc = cv2.imread(f'{DIR}/DG1_2.png', -1); lap_lo(goc); y, x = np.nonzero(goc[..., 3] > 128); goc = goc[y.min():y.max()+1, x.min():x.max()+1]
+    gau1 = np.array([(278, 482), (330, 496), (405, 507), (450, 499), (490, 488)], float)      # gấu áo DG1_2
+    gau0 = np.array([(272, 399), (330, 418), (370, 417), (420, 409), (452, 397)], float)      # gấu áo DG5_2
+    r = (gau0[-1, 0]-gau0[0, 0])/(gau1[-1, 0]-gau1[0, 0]); d = gau0.mean(0)-gau1.mean(0)*r
+    im = T['im']; Y, X = np.mgrid[0:im.shape[0], 0:im.shape[1]]
+    duoi = ((Y > np.interp(X, gau0[:, 0], gau0[:, 1])+3) & (X > gau0[0, 0]-12) & (X < gau0[-1, 0]+22)) | ((Y > 446) & (X > gau0[0, 0]))
+    tren = im.copy(); tren[duoi] = 0
+    Y1, X1 = np.mgrid[0:goc.shape[0], 0:goc.shape[1]]
+    lop = goc.copy(); lop[~((Y1 > np.interp(X1, gau1[:, 0], gau1[:, 1])-14) & (X1 > gau1[0, 0]-20) & (X1 < 600))] = 0
+    H = max(im.shape[0], int(goc.shape[0]*r+d[1])+2); W = max(im.shape[1], int(600*r+d[0])+2)
+    tren = cv2.copyMakeBorder(tren, 0, H-im.shape[0], 0, W-im.shape[1], cv2.BORDER_CONSTANT).astype(np.float32)
+    a = cv2.warpAffine(lop.astype(np.float32), np.float32([[r, 0, d[0]], [0, r, d[1]]]), (W, H), flags=cv2.INTER_LINEAR)
+    al0 = tren[..., 3:]/255; al = a[..., 3:]/255*(1-al0); tong = al0+al
+    tren[..., :3] = (tren[..., :3]*al0+a[..., :3]*al)/np.maximum(tong, 1e-6); tren[..., 3:] = tong*255; T['im'] = tren.clip(0, 255).astype('u1')
+    K1 = {k: np.array(v, float) for k, v in KH['DG1_2'].items()}
+    for ten, k in dict(Thang='hX', Tgoi='kX', Tco='aX', Tmui='tX', Phang='hG', Pgoi='kG', Pco='aG', Pmui='tG').items(): T['J'][I[ten]] = K1[k]*r+d
+
 class Nguoi:
     def __init__(s, ai):
         s.tt, s.goc, s.cao = MAY[ai]; D_ = DANG.get(ai) or [(f'{s.tt}{1+i//3}_{1+i%3}', t) for i, t in enumerate(NHIP)]
@@ -92,7 +111,9 @@ class Nguoi:
             T.append(dict(n=n, im=im, J=J, P=P, ti=than(J)/than(P)))
         if ai == 'drogba':
             G_ = {t['n']: t for t in T}; thay_dau(G_['DG1_3'], G_['DG5_3'])
-            ii = [i for i, t in enumerate(T) if t['n'] == 'DG5_2']; ha_tay(T[ii[0]], 20.); ha_tay(T[ii[1]], 10.)      # tay hạ dần qua ba khung
+            ii = [i for i, t in enumerate(T) if t['n'] == 'DG5_2']
+            for i in ii[:2]: ghep_chan(T[i])
+            ha_tay(T[ii[0]], 20.); ha_tay(T[ii[1]], 10.)      # tay hạ dần qua ba khung
         for to_ in {t['n'].split('_')[0] for t in T}:        # mỗi tờ Gemini một cỡ riêng
             G_ = [t for t in T if t['n'].split('_')[0] == to_]; ti = float(np.median([t['ti'] for t in G_]))
             for t in G_: t['pm'] = s.may.f/6.*ti
