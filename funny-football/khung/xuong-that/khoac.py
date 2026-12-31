@@ -8,7 +8,7 @@ DIR = os.environ.get('TRANH', '/mnt/project-files/lampard-2010/gemini/dang-nguye
 MAY = dict(neuer=('PN', -89, 1.1), drogba=('DG', -94, 1.9), lampard=('LP', -9, .5))
 NHIP = [-.55, -.3, -.13, 0, .15, .42]
 # Drogba có đủ dáng giữa
-DANG = dict(drogba=[('DG1_1', -.55), ('DG5_1', -.38), ('DG1_2', -.28), ('DG5_2', -.18), ('DG1_3', -.13), ('DG5_3', -.05), ('DG2_1', 0), ('DG2_2', .075), ('DG4_2', .15), ('DG4_3', .25), ('DG4_4', .42)])
+DANG = dict(drogba=[('DG1_1', -.55), ('DG5_1', -.37), ('DG5_2', -.30), ('DG5_2', -.258), ('DG5_2', -.21), ('DG1_3', -.13), ('DG5_3', -.05), ('DG2_1', 0), ('DG2_2', .075), ('DG4_2', .15), ('DG4_3', .25), ('DG4_4', .42)])
 a0 = nap('Soccer_Penalty_Kick')
 CT = int(np.linalg.norm(np.gradient(a0[:, I['Pco']], axis=0), axis=1).argmax())
 A, CHAM = bam_co(a0[:CT+48])
@@ -46,10 +46,10 @@ def thay_dau(T, nguon):
 
 def ha_tay(T, do):
     """hạ tay trái đang giơ quá đầu: xoay quanh khớp vai, góc tăng dần từ vai ra (vai cong liền, không cắt rời); do > 0: hạ xuống"""
-    im = T['im']; S = T['J'][I['Tvai']]; h_, w_ = im.shape[:2]; r1 = .45*np.linalg.norm(T['J'][I['Tkhuyu']]-S); r0 = .05*r1
+    im = T['im']; S = T['J'][I['Tvai']]; h_, w_ = im.shape[:2]; r1 = .9*np.linalg.norm(T['J'][I['Tkhuyu']]-S); r0 = .1*r1
     le = int(np.linalg.norm(T['J'][I['Ttay']]-S)*1.4); to = cv2.copyMakeBorder(im, le, le, le, le, cv2.BORDER_CONSTANT); S2 = S+le
     Y, X = np.mgrid[0:to.shape[0], 0:to.shape[1]].astype(np.float32)
-    tay = (X < S2[0]+.05*r1) & (Y < S2[1]+.35*r1)                      # chỉ phần tay ở bên trái, phía trên vai
+    tay = (X < S2[0]+.05*r1) & (Y < S2[1]+2.5*r1)                      # chỉ phần tay ở bên trái, phía trên vai
     lop = to.copy(); lop[~tay] = 0; than = to.copy(); than[tay] = 0
     r = np.hypot(X-S2[0], Y-S2[1]); u = np.clip((r-r0)/(r1-r0), 0, 1); a = np.radians(do)*u*u*(3-2*u)      # góc ảnh: âm chiều kim đồng hồ
     g = np.arctan2(Y-S2[1], X-S2[0])+a                                  # điểm nguồn của mỗi điểm đích
@@ -91,7 +91,8 @@ class Nguoi:
             than = lambda Q: np.linalg.norm(Q[I['co']]-(Q[I['Thang']]+Q[I['Phang']])/2)
             T.append(dict(n=n, im=im, J=J, P=P, ti=than(J)/than(P)))
         if ai == 'drogba':
-            G_ = {t['n']: t for t in T}; thay_dau(G_['DG1_3'], G_['DG5_3']); thay_dau(G_['DG1_2'], G_['DG5_3']); ha_tay(G_['DG1_2'], 58.)
+            G_ = {t['n']: t for t in T}; thay_dau(G_['DG1_3'], G_['DG5_3'])
+            ii = [i for i, t in enumerate(T) if t['n'] == 'DG5_2']; ha_tay(T[ii[0]], 20.); ha_tay(T[ii[1]], 10.)      # tay hạ dần qua ba khung
         for to_ in {t['n'].split('_')[0] for t in T}:        # mỗi tờ Gemini một cỡ riêng
             G_ = [t for t in T if t['n'].split('_')[0] == to_]; ti = float(np.median([t['ti'] for t in G_]))
             for t in G_: t['pm'] = s.may.f/6.*ti
