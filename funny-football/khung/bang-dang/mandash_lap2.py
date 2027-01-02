@@ -21,6 +21,9 @@ ref=lab_med(fm,skin(fm))
 da=skin(o)&(Y>C['da_y'][0])&(Y<C['da_y'][1]); md=lab_med(o,da)
 l=cv2.cvtColor(o,cv2.COLOR_BGR2LAB).astype(np.float32); q=cv2.cvtColor(np.clip(l+(ref-md),0,255).astype(np.uint8),cv2.COLOR_LAB2BGR)
 s=cv2.GaussianBlur(cv2.morphologyEx(da.astype(np.uint8),cv2.MORPH_CLOSE,np.ones((5,5))).astype(np.float32),(0,0),1.2)[...,None]; o=(o*(1-s)+q*s).astype(np.float32)
+for q in C.get('xoabang',[]):   # bỏ băng cổ tay trái của anh (bên phải hình)
+    hq=cv2.cvtColor(np.clip(o,0,255).astype(np.uint8),cv2.COLOR_BGR2HSV); z=np.zeros((H,W),np.uint8); cv2.fillPoly(z,[P(q)],255); w_=((z>0)&(hq[...,1]<75)&(hq[...,2]>110)).astype(np.uint8); w_=cv2.GaussianBlur(cv2.dilate(w_,np.ones((3,3))).astype(np.float32),(0,0),.8)
+    lum=np.clip(o.max(2)/235.,0,1.05)[...,None]; o=o*(1-w_[...,None])+np.float32([190,105,38])*lum*w_[...,None]
 h=cv2.cvtColor(np.clip(o,0,255).astype(np.uint8),cv2.COLOR_BGR2HSV).astype(np.float32); va=h[...,2]
 xa=cv2.GaussianBlur(((h[...,0]>98)&(h[...,0]<130)&(h[...,1]>80)&(va>45)).astype(np.float32),(0,0),1.1); rx=np.median(va[xa>.9])
 for vung,mau in ((Y<C['tat_y'],(205,100,24)),(Y>=C['tat_y'],(172,76,17))):
